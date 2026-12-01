@@ -592,7 +592,9 @@ test('a roadmap: notes in the order of their steps, a broken link between them, 
   for (const needle of ['## concerns', 'review: the runner keeps state in SQLite', '## questions raised', 'Q9', '## blocked', 'T02: openTasks()', '## decisions', 'D1  Rows follow list order']) assert.ok(r.json.text.includes(needle), `lessons lack ${needle}\n${r.json.text}`);
   r = spex(repo, 'show', 'specs/002-runner', '--inherited');
   assert.equal(r.code, 0, r.stdout);
-  for (const needle of ['from 001-ticket-model', '## 001-ticket-model — Export open tasks as CSV · built', 'goal:', 'interfaces: cli (cli, ', 'D1  Rows follow list order', 'produces:', 'exportCsv(store: TaskStore, out: Writable): Promise<number>  (T01)', 'exactly']) assert.ok(r.json.text.includes(needle), `inherited lacks ${needle}\n${r.json.text}`);
+  for (const needle of ['from 001-ticket-model', '## 001-ticket-model — Export open tasks as CSV · built', 'goal:', 'interfaces: cli (cli, ', 'produces:', 'exportCsv(store: TaskStore, out: Writable): Promise<number>  (T01)', 'exactly', 'spex show specs/002-runner --decisions --project']) assert.ok(r.json.text.includes(needle), `inherited lacks ${needle}\n${r.json.text}`);
+  // a decision that binds later specs comes from the project's list; the others bind only the spec that made them
+  assert.ok(!r.json.text.includes('D1  Rows follow list order'), r.json.text);
   assert.ok(spex(repo, 'show', 'specs/003-runner-cli', '--inherited').json.text.includes('(nothing settled yet)'), 'a dependency that is a note has nothing yet');
 
   // the turn of step 2 has come: plan opens the note. The note line goes, the sections it left out come with their hints, its words stay
@@ -640,7 +642,7 @@ test('update keeps the config a person wrote and adds what a newer plugin needs;
   assert.ok(before.startsWith('# The example repo'));
   let r = spex(repo, 'update');
   assert.equal(r.code, 0, r.stdout);
-  assert.deepEqual(r.json.changes, ['added drivers: {}', 'added repos: {}', 'added live: []', 'added people: []', 'added verify_rounds: 3', 'added auto: false', 'added commit: false', 'added base: ""', 'added close: {"cmd":""}', 'added worktree: {"setup":""}', 'added limits.tests_scenarios: 12', 'added limits.step_introduces: 10']);
+  assert.deepEqual(r.json.changes, ['added drivers: {}', 'added repos: {}', 'added live: []', 'added people: []', 'added verify_rounds: 3', 'added auto: false', 'added commit: false', 'added base: ""', 'added close: {"cmd":""}', 'added worktree: {"setup":""}', 'added limits.tests_scenarios: 12', 'added limits.step_introduces: 10', 'added limits.decisions_bytes: 8000']);
   const after = readFileSync(path, 'utf8');
   assert.ok(after.startsWith('# The example repo'), `the header comment stays first:\n${after}`);
   assert.ok(after.includes('acceptance_cmd: node --test --test-name-pattern="{ids}"'), 'values kept');

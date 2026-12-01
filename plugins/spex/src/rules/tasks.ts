@@ -2,6 +2,7 @@
 
 import { join } from 'node:path';
 import { testDirs } from '../config.js';
+import { DECISION_ID, projectDecisions } from '../decisions.js';
 import { patternsOverlap, pathMatches, underAny } from '../glob.js';
 import { bytes, fileExists, lineCount, readText } from '../io.js';
 import { fromRoot, repoFindings, repoPath } from '../repos.js';
@@ -81,7 +82,13 @@ export function checkTasks(ctx: RuleContext): Finding[] {
     if (t.paths.length > config.limits.task_files) f('error', 'TASK-LIMITS', `${t.id}: ${t.paths.length} paths, above limits.task_files ${config.limits.task_files}`, 'Split the task. Never shrink scope: two tasks, each inside the limit.', t.id);
     if (bytes(t.instructions) > config.limits.instructions_bytes) f('error', 'TASK-LIMITS', `${t.id}: instructions are ${bytes(t.instructions)} bytes, above limits.instructions_bytes ${config.limits.instructions_bytes}`, 'Instructions carry decisions, quoted constraints and names, not function bodies. Move shared decisions to design.decisions.', t.id);
     // TASK-DESIGN
-    for (const d of t.design ?? []) if (!designIds.has(d)) f('error', 'TASK-DESIGN', `${t.id}: design id ${d} is not in the design block`, 'Add the entry to design.modules, design.entities or design.decisions, or fix the id.', t.id);
+    for (const d of t.design ?? []) {
+      if (DECISION_ID.test(d)) {
+        // A log id: an accepted decision of the project that binds the task's work.
+        const logged = (ctx.decisions ??= projectDecisions(ctx.root).decisions).find((x) => x.id === d);
+        if (logged?.status !== 'accepted') f('error', 'TASK-DESIGN', `${t.id}: design id ${d} is ${logged ? `${logged.status === 'open' ? 'not accepted yet: its spec is not closed' : `superseded by ${logged.superseded_by}`}` : 'no decision of the project'}`, `\`spex show ${feature.dir} --decisions --project\` lists the accepted ones. Name one of them, or drop the id.`, t.id);
+      } else if (!designIds.has(d)) f('error', 'TASK-DESIGN', `${t.id}: design id ${d} is not in the design block`, 'Add the entry to design.modules, design.entities or design.decisions, or fix the id.', t.id);
+    }
     // TASK-CONTEXT
     out.push(...contextCheck(ctx, file, t));
     // TASK-POINTER

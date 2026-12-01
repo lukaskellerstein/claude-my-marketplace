@@ -4,6 +4,7 @@
 import Ajv, { type ErrorObject } from 'ajv';
 import addFormats from 'ajv-formats';
 import configSchema from '../schemas/config.schema.json' with { type: 'json' };
+import seedSchema from '../schemas/decisions-seed.schema.json' with { type: 'json' };
 import findingsSchema from '../schemas/findings.schema.json' with { type: 'json' };
 import requirementsSchema from '../schemas/requirements.schema.json' with { type: 'json' };
 import tasksSchema from '../schemas/tasks.schema.json' with { type: 'json' };
@@ -18,6 +19,7 @@ const validators = {
   tests: ajv.compile(testsSchema),
   config: ajv.compile(configSchema),
   findings: ajv.compile(findingsSchema),
+  seed: ajv.compile(seedSchema),
 };
 
 export type SchemaName = keyof typeof validators;

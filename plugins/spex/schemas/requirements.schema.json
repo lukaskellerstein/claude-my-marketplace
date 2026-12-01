@@ -187,6 +187,64 @@
         }
       }
     },
+    "decisions": {
+      "type": "array",
+      "description": "The lasting decisions of this spec: each binds beyond it, so every later plan reads it (spex show --decisions --project). Its text stays under Decisions in spec.md, with the same D number. Log id: DEC-<feature>-S<n>.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "by",
+          "paths"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^D[0-9]+$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 5
+          },
+          "why": {
+            "type": "string",
+            "minLength": 3
+          },
+          "by": {
+            "enum": [
+              "you",
+              "agent"
+            ],
+            "description": "you: the person said it (a line marked (you)). agent: an agent decided it; an answer nobody gave counts as agent."
+          },
+          "paths": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Path globs the decision binds; ** binds the whole project."
+          },
+          "supersedes": {
+            "type": "string",
+            "pattern": "^DEC-[0-9]{3}-[ST]?[0-9]+$"
+          },
+          "status": {
+            "enum": [
+              "superseded"
+            ],
+            "description": "Written by the close, never by an agent. Absent: accepted once the spec is closed."
+          },
+          "superseded_by": {
+            "type": "string",
+            "pattern": "^DEC-[0-9]{3}-[ST]?[0-9]+$"
+          }
+        }
+      }
+    },
     "requirements": {
       "type": "array",
       "minItems": 1,

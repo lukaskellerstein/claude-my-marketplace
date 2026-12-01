@@ -7,8 +7,9 @@ really built, and against the code. Most times it fits.
 ## 1. Compare
 
 Say `Fit: 1 analyst`, then start one `spex:analyst` with `<dir>. Fit.` It changes
-nothing. It returns `misfits:`, one line for each name or fact of the note that the code
-or a closed spec says otherwise, with the file and the line; or `fits`.
+nothing. It returns `misfits:`, one line for each name or fact of the note that the code,
+a closed spec or an accepted decision (`SPEX show <dir> --decisions --project`) says
+otherwise, with the file and the line; or `fits`.
 
 `fits`: say so in one line and go to `shape.md`. No agent sizes anything.
 

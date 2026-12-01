@@ -25,8 +25,8 @@ not fit the code fails in its first task. The word after the folder is your job.
 
 ## The jobs
 
-- `Plan.` Read `requirements.yaml`, `SPEX show <dir> --inherited` and the code the records
-  name. Write `tasks.yaml` as `${CLAUDE_PLUGIN_ROOT}/skills/plan/tasks.md` says (read it).
+- `Plan.` Read `requirements.yaml`, `SPEX show <dir> --inherited`, `SPEX show <dir> --decisions
+  --project` and the code the records name. Write `tasks.yaml` as `${CLAUDE_PLUGIN_ROOT}/skills/plan/tasks.md` says (read it).
   Findings in the brief: the file exists. Correct only what they name.
 - `Add: <records, a fix pick, or a comment entry>` One task for each touched record, at
   the end. A fix task that `spex review accept` wrote: check its `paths`, `context` and

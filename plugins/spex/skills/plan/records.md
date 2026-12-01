@@ -53,7 +53,14 @@ for whom), `out_of_scope`, `interfaces` (`id`, `kind`: http-api | cli | ui | ipc
   carries its reason), `ref` (`research.md#u1`).
 - "Not this" becomes `out_of_scope`, and unwanted-behavior records where the code must
   refuse.
-- A record never contradicts what a closed spec settled (`SPEX show <dir> --inherited`).
+- `decisions[]`: each lasting decision, one that binds beyond this spec (a library,
+  where files are kept, an interface, a rule such as `do not do Z, it broke Y`). `id`
+  (its D number), `text` (one sentence), `why`, `by` (`you`, or `agent` for an answer
+  nobody gave too), `paths` (globs; `**` is the whole project). One that replaces an
+  accepted decision: `supersedes: DEC-003-S2`, and `why` says what no longer holds.
+  Never `status`: the close writes it.
+- A record never contradicts what a closed spec settled (`SPEX show <dir> --inherited`),
+  nor an accepted decision it does not supersede.
   One that builds on such a record: `relationships` with `depends-on` and its id.
 - `SPEX index --scope <scope>` for each capability the spec touches. A contradiction
   with a live record is `conflicts-with`, and a question.

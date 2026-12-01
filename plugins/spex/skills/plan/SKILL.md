@@ -91,6 +91,7 @@ before NEXT.
 - `The note did not fit the code:` one line for each correction, with its reason. The
   ones that changed a line of the person come first.
 - `Filled in (you did not say):` every assumption, one line each, with its reason.
+- `Replaced:` each decision of the project this plan supersedes: `DEC-003-S2 → D4`, why.
 - In auto mode, `An agent answered:` each answer, with its evidence and confidence.
 - `You answered: 1 · An agent decided: 2`, from the `answers:` line.
 - `You:` what a test needs from the person (the line `the tests need:`): a token, an

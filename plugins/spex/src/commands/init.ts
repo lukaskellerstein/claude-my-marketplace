@@ -127,7 +127,7 @@ function render(s: Scan): string {
     `banned_words: []                    # added to the built-in list`,
     `live: []                            # real systems a test may write (github:org/repo, gitlab:group/project, cluster:laptop): the one-time yes`,
     `people: []                          # names that never appear as an actor in a task or a test step`,
-    `limits: {task_files: 12, instructions_bytes: 1500, approach_bytes: 1200, context_kb: 24, diff_kb: 120, file_kb: 40, tests_scenarios: 12, verify_minutes: 20, step_introduces: 10}`,
+    `limits: {task_files: 12, instructions_bytes: 1500, approach_bytes: 1200, context_kb: 24, diff_kb: 120, file_kb: 40, tests_scenarios: 12, verify_minutes: 20, step_introduces: 10, decisions_bytes: 8000}`,
     `review_rounds: 3`,
     `verify_rounds: 3                    # whole-feature verify rounds before a person reads it`,
     `auto: false                         # true: nobody is asked; the decider agent answers every question with evidence, and each digest lists its answers`,

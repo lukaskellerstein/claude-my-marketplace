@@ -4,7 +4,7 @@
 // `claude -w spex/<spec>` does); the other commands work from anywhere in the repo, as a chat does.
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { appendFileSync, cpSync, existsSync, mkdtempSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
+import { appendFileSync, chmodSync, cpSync, existsSync, mkdtempSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -140,4 +140,29 @@ export function reviewing(before, fixture = 'csv-export') {
   const s = builtSpec(before, fixture);
   ok(s.wt, 'start', 'review', DIR);
   return s;
+}
+
+/** A stand-in for `gh pr create --fill && gh pr merge --squash --delete-branch`: push the branch, squash it into the base on the remote. */
+export function forge() {
+  const path = join(tempDir('spex-forge-'), 'forge.sh');
+  writeFileSync(
+    path,
+    [
+      '#!/bin/sh',
+      'set -e',
+      'git push -q origin "$SPEX_BRANCH"',
+      'tmp=$(mktemp -d "${TMPDIR:-/tmp}/spex-forge-clone-XXXXXX")',
+      'git clone -q "$(git remote get-url origin)" "$tmp/c"',
+      'cd "$tmp/c"',
+      'git config user.name forge; git config user.email forge@test; git config commit.gpgsign false',
+      'git checkout -q "$SPEX_BASE"',
+      'git merge --squash "origin/$SPEX_BRANCH" >/dev/null',
+      'git commit -q -m "squash: $SPEX_BRANCH"',
+      'git push -q origin "$SPEX_BASE"',
+      'git push -q origin --delete "$SPEX_BRANCH"',
+      '',
+    ].join('\n'),
+  );
+  chmodSync(path, 0o755);
+  return path;
 }

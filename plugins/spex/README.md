@@ -8,7 +8,7 @@ builds the code and proves it. `review` reads the diff and closes the spec. A
 script, not the model, says when each step is done. The one who writes a claim
 never writes its proof.
 
-> **Status:** spex 3.1.0 · 2026-11-18 · data format 3. `spex update` moves a
+> **Status:** spex 3.2.0 · 2026-12-01 · data format 3. `spex update` moves a
 > repo from format 2. [What changed in v3.0](#what-changed-in-v30) lists the
 > differences from spex 2.2, and [What changed in v3.1](#what-changed-in-v31)
 > what came after the 3.0 build.
@@ -343,9 +343,9 @@ of them.
 | Step | What the script does | When it cannot |
 |:--|:--|:--|
 | `sync` | Commits the work of the review. If the base branch moved (a teammate merged, or `new`, `new-bug` or `delete` wrote notes), it merges the base branch into the branch of the spec | `CLOSE-CONFLICT`: a developer reads both changes and joins them, then the step runs again |
-| `later` | Lists the notes with a higher number, the deferred findings, and what was passed on already. The decider sizes what the spec learned, and the analyst corrects the later notes | With no later spec, no agent runs, and the last reply lists a deferred finding |
+| `later` | Lists the notes with a higher number, the deferred findings, the lasting decisions of the spec (no note gets a line for them: every plan reads the project's decisions), and what was passed on already. The decider sizes what the spec learned, and the analyst corrects the later notes | With no later spec, no agent runs, and the last reply lists a deferred finding |
 | `prove` | Is the proof still good? The same tree: yes. Only notes changed since the proof: yes, and no test runs. The code changed: no | `CLOSE-PROOF` (exit 7): the deploy, `spex verify` and each session run again. A red test goes to the decider, as in `implement` |
-| `built` | Records `approved` → `built`, superseded records → `retired`, `status.yaml`: `review`, `done`, one commit. It prints the answers no person gave | `CLOSE-TASKS`, `CLOSE-REVIEW`, `CLOSE-PROOF` |
+| `built` | Records `approved` → `built`, superseded records → `retired`, superseded decisions → `superseded` in the file that holds each, `status.yaml`: `review`, `done`, one commit. It prints the answers no person gave, the decisions it superseded, and its lasting decisions, for the last reply | `CLOSE-TASKS`, `CLOSE-REVIEW`, `CLOSE-PROOF` |
 | `merge` | Merges each other repo of the spec first, then runs `close.cmd` (push, open the request, merge it). With `local`, the merge is in the next step. With no command, the run waits for you (`CLOSE-WAIT`) | `CLOSE-MERGE-FAILED`: a developer fixes the cause, the fix is tested, at most 3 tries. When the forge wants a person, the run waits |
 | `finish` | Runs in the main folder, after the chat left the worktree (`CLOSE-LEAVE`). It pulls the base branch, merges the branch itself with `close.cmd: local`, checks that the base branch has the spec as closed, runs `env.down`, and removes the worktree and the branch | `CLOSE-WORKTREE` (exit 8): the folder is not fully removed. Run the printed command one time outside the sandbox |
 
@@ -518,13 +518,14 @@ and a done task stays done.
 ```text
 specs/                             on the base branch: notes, and closed specs
 ├── reports.roadmap.md             only for a design file: the idea, the order, one coverage row per design section
+├── decisions-seed.yaml            only in a project with decisions from before spex: written once by spex seed-decisions
 ├── 008-dashboard/                 a note: no status.yaml yet
 │   ├── source.md                  your text, word for word
 │   └── spec.md                    the boundary, your details with their links, what is open
 └── 007-csv-export/                the open spec: this folder is in its worktree until the close
     ├── source.md                  your text, word for word; nobody rewrites it
     ├── spec.md                    the full spec in words, by the analyst
-    ├── requirements.yaml          EARS records + scenarios, the answers and the decisions of the research: the claim, by the analyst
+    ├── requirements.yaml          EARS records + scenarios, the answers, the decisions of the research, the lasting decisions: the claim, by the analyst
     ├── research.md                optional: one section per missing fact, with its sources; for people
     ├── tests.yaml                 the proof plan, by the test analyst: one test per scenario and per task
     ├── tasks.yaml                 approach, design, one task record per agent run, by the planner
@@ -693,9 +694,9 @@ each one feeds:
 | Who | `interfaces`, `applies_to` |
 | Constraints | `scope`, the limits; what the code gives |
 | Success | `measure` on the scenarios |
-| Alternatives | `decisions`, with the why-not |
+| Alternatives | the why-not of each pick; the planner reads it when a `rationale` points there |
 | Open questions | `questions[]` (a person decides), `unknowns[]` (research) |
-| Decisions | kept as they are: each with who made it, and why |
+| Decisions | kept as they are: each with who made it, and why. A lasting one goes to `decisions[]` too |
 
 `spex check` warns (`SPEC-SECTIONS`) while a note has no words under Why, What
 or Not this, or while a full spec has none under Why, What, Not this or
@@ -820,6 +821,7 @@ same command, typed again, finishes it.
 | `glossary` | term → meaning, for words the feature uses in a narrow sense |
 | `questions[]` | for a person: `id`, `ask`, `why`, `options[]` (one `recommended`), then `answer` and `by` (`human`, `agent` or `default`); an agent's answer carries `evidence` (the design section, file and line, or finding it rests on) and `confidence` (`high` or `medium`) |
 | `unknowns[]` | the facts of the research: `id`, `ask`, then a one-line `decision` that keeps its "because", and a `ref` into `research.md` (`research.md#u1`) |
+| `decisions[]` | the lasting decisions of this spec only: those that bind later specs (a library, where files are kept, an interface, a rule such as "do not do Z, it broke Y"). `id` (its `D` number under Decisions in `spec.md`), `text` (one sentence), `why`, `by` (`you` or `agent`; an answer nobody gave is `agent`), `paths` (globs it binds; `**` is the whole project), optional `supersedes` (the decision it replaces). `status: superseded` and `superseded_by` are written by the close of a later spec, never by an agent. Log id: `DEC-007-S2`. See [Decisions that last](#decisions-that-last) |
 | `requirements[]` | the records below |
 
 Each requirement record:
@@ -997,7 +999,7 @@ spec-kit task. Inside the run the agent keeps its own step list.
 | `feature` | `"007"` |
 | `approach` | at most `limits.approach_bytes`: the shape of the solution |
 | `boundaries` | `always[]` and `never[]`: rules every task obeys |
-| `design` | `modules[]` (`id` M1, `path`, `role`), `entities[]` (`id` E1, `name`, `fields[]` or `schema` path), `decisions[]` (`id` D1, `text`, `why`) — the part of `plan.md` and `data-model.md` that tasks need |
+| `design` | `modules[]` (`id` M1, `path`, `role`), `entities[]` (`id` E1, `name`, `fields[]` or `schema` path), `decisions[]` (`id` D1, `text`, `why`; one that binds later specs has `lasting: true` and `paths`, log id `DEC-007-T1`, and may `supersede` an accepted decision) — the part of `plan.md` and `data-model.md` that tasks need |
 | `deferred[]` | review findings left for later, each with `finding`, `why`, `by` and `severity`. `spex review accept` writes one for each `defer` pick, and the close reads them for the later specs |
 | `approvals` | written by the script, never by a skill: `tasks`, `spec` and `requirements`, the hashes of this file, of `spec.md` and of the records as the plan ended. Statuses, `deferred` and the fix tasks of an answered review are left out. `spex start implement` computes them again, so a file changed by hand goes back to `plan` |
 | `tasks[]` | the records below |
@@ -1013,7 +1015,7 @@ Each task record:
 | `repo` | the repo it writes, a key of `repos` in the config; absent: this repo. Its `paths` and `context` are inside it |
 | `paths` | the files it may write — the write allowlist; never a `protected` path and never a test folder |
 | `context` | the files it reads, as `path` or `path:from-to`; the total is capped by `limits.context_kb` |
-| `design` | ids of design entities and decisions this task needs; modules are matched by path on their own |
+| `design` | ids of design entities and decisions this task needs, and the log id of each accepted decision of the project its work must follow (`DEC-006-S2`: `spex show <task>` prints its text and why); modules are matched by path on their own |
 | `interfaces` | `consumes[]` and `produces[]`: exact signatures shared with other tasks; every `consumes` must be a `produces` of a task it depends on |
 | `instructions` | at most `limits.instructions_bytes`: decisions, quoted constraints, one name per value. Every file or id it names must be in `context`, `paths`, `design` or `requirements`. No person is an actor in it (`TASK-PERSON`) |
 | `done_when` | one observable sentence a script can check; the test analyst turns it into a test record. No person in it either |
@@ -1124,6 +1126,7 @@ limits:
   tests_scenarios: 12               # script tests per batch of test developers
   verify_minutes: 20                # the timeout of one command the script runs
   step_introduces: 10               # names one spec of a roadmap may introduce; more is two specs (SPEC-SIZE)
+  decisions_bytes: 8000             # the project's decision list, read whole by every plan; more is a warning (DEC-LIST-SIZE)
 review_rounds: 3
 verify_rounds: 3                    # whole-spec verify rounds before a person reads it
 auto: false                         # true: nobody is asked; the decider agent answers every question with evidence, and each digest lists its answers
@@ -1207,7 +1210,7 @@ generator as "large, unverified, stale on arrival".)*
 are one contract, so one integer covers them, and one migration per repo. It
 goes up when a key changes meaning, moves or goes away; never for a new
 optional key. The script carries the one format it reads: `spex --version`
-prints `spex 3.1.0 (format 3)`. A repo on a newer format fails with
+prints `spex 3.2.0 (format 3)`. A repo on a newer format fails with
 `CONFIG-FORMAT` (update the plugin: an older script would read changed keys
 wrong). A repo on an older format is told to run `spex update`. *(Git's
 `core.repositoryformatversion`, Cargo's `version` in `Cargo.lock`, Terraform's
@@ -1437,7 +1440,7 @@ output of `spex --version`.
 need. The source is TypeScript under `src/`, bundled with esbuild together with
 its YAML parser (`yaml`, core schema, so `no` and dates stay strings) and its
 JSON Schema validator (`ajv`), so the plugin works with no install step. `spex
---version` prints `spex 3.1.0 (format 3)`. This is `spex --help`:
+--version` prints `spex 3.2.0 (format 3)`. This is `spex --help`:
 
 ```text
 spex — spec-driven development in small, checkable files. The claim and its proof are never written by the same hand.
@@ -1460,6 +1463,8 @@ A spec is a folder under specs/. Its state is in one file, status.yaml: no file 
   spex commit --message "…"                    commit specs/ on the base branch, only with commit: true (and push it when close.cmd merges through a remote); without it, name the files
                                                both take .spex/config.yaml and .spex/.gitignore along with the notes when they are new or changed, and no other file
   spex status                                  where the work stopped: the open spec, its phase, the one command to go on
+  spex seed-decisions <file> [--message "…"]   once, for a project with decisions from before spex: a list a person checked, one line each
+                                               (DEC-002-1  <text>  (002[, you])  # <paths>), to specs/decisions-seed.yaml, committed as spex commit does
   spex roadmap [name] | <name> --init --source <file>… | <name> --coverage
   spex outline <file>…                         a design's sections, with the anchor a source or a coverage row names
 
@@ -1488,7 +1493,9 @@ A spec is a folder under specs/. Its state is in one file, status.yaml: no file 
   spex show <dir> --verify                     after spex verify: each failure with its claim, its file and the task behind it, for the decider
   spex show <dir> --review [--task T] [--base <ref>]
   spex show <dir> <REQ-id> | --design | --decisions
-  spex show <dir> --inherited                  what the specs in depends_on settled: goals, interfaces, decisions, entities, produced signatures
+  spex show <dir> --decisions --project        every accepted decision of the project, one line each: what later specs follow until one supersedes it
+  spex show <dir> <DEC-id>                     one decision of the project in full: why, who, paths, status, what it replaced
+  spex show <dir> --inherited                  what the specs in depends_on settled: goals, interfaces, entities, produced signatures
   spex show <dir> --lessons                    what a finished spec recorded for the specs after it
   spex gate <tests|develop|verify> <dir> [id…] tests: the batch of script tests without a file · develop: one task (its tests exist, its needs are met, the red check runs) · verify: every task done, every need met
   spex run <dir> <task> [--expect fail]        run the task's tests, write the record (the developer's loop)
@@ -1582,6 +1589,13 @@ Requirements:
 | `REQ-SCOPE` | warning | `scope` is in `config.yaml` `scopes[]` when that list is not empty |
 | `REQ-FROZEN` | error | with `--base`: a record that exists at the ref as `approved` or `built` has the same `text` and `acceptance` |
 | `REQ-SUPERSEDE-DUP` | error | two specs do not both supersede the same record |
+| `DEC-NO-WHY` | warning | a lasting decision has a `why`: a later spec that wants to change it must know why it was made |
+| `DEC-SUPERSEDE-WHY` | error | a decision with `supersedes` has a `why` that says what no longer holds |
+| `DEC-UNKNOWN` | error | `supersedes` names an accepted decision of the project: one that exists, whose spec is closed, and that no other spec replaced; `spex show <DEC-id>` with no such id (exit 2) |
+| `DEC-LIST-SIZE` | warning | the project's decision list is at most `limits.decisions_bytes` (8000): every plan reads all of it |
+| `SEED-LINE` | error | each line of a seed list is `DEC-002-1  <text>  (002[, you])  # <paths>`, once; nothing is written while one is wrong (exit 4) |
+| `SEED-EXISTS` | error | `spex seed-decisions` runs once: `specs/decisions-seed.yaml` exists (exit 6) |
+| `SEED-SCHEMA` | error | `specs/decisions-seed.yaml` matches its schema; only the script writes it |
 | `REQ-DEP-SUPERSEDED` | warning | a `depends-on` target is superseded by another spec: the behavior this record builds on is being replaced |
 | `REQ-QUESTION-OPEN` | info | a question has no answer; `spex end plan` refuses it as `PLAN-QUESTION` |
 | `REQ-AGENT-EVIDENCE` | warning | a question answered `by: agent` has no `evidence`: a verdict without the section, file and line, or finding it rests on is a guess |
@@ -1607,7 +1621,7 @@ Tasks:
 | `TASK-LIMITS` | error | `paths`, `instructions` and `approach` stay inside `limits` |
 | `TASK-POINTER` | warning | every file or id that `instructions` names is in `context`, `paths`, `design`, `requirements`, or is a known record id |
 | `TASK-CONSUMES` | warning | every `consumes` signature is a `produces` of a task it depends on |
-| `TASK-DESIGN` | error | `design` ids exist in the `design` block |
+| `TASK-DESIGN` | error | `design` ids exist in the `design` block; a `DEC-…` id is an accepted decision of the project |
 | `TASK-REVIEW` | error / warning | a task's `review` field names a finding that was accepted as `fix` (a warning when the findings file is gone, as on a fresh clone) |
 
 The proof plan:
@@ -1776,6 +1790,42 @@ spex avoids the merge altogether:
   it.** `spex show <dir> --tests` lists the tests to retire; `TEST-STALE`
   warns while one is left. The close flips the superseded record to `retired`.
 
+## Decisions that last
+
+A decision that binds later specs (a library, where files are kept, an
+interface, a rule such as "do not do Z, it broke Y") is marked when it is made,
+and every later plan reads it. Without that, a later spec reads the code, does
+not know a choice was on purpose, and undoes it. Dex had that case: spec 001
+kept the learnings in `.claude/rules/learnings.md` because the SDK loads that
+file by itself; spec 004 moved them to `.dex/` and never named the reason.
+
+- **A decision stays in the spec that made it.** The analyst writes each lasting
+  one to `decisions[]` of `requirements.yaml` (`DEC-007-S2`), the planner marks
+  one in `design.decisions[]` with `lasting: true` (`DEC-007-T1`). Nothing is
+  copied: as for records, the current truth is computed.
+- **Accepted once its spec is closed.** `spex show <dir> --decisions --project`
+  prints every accepted decision, one line each, and `spex show <dir> <DEC-id>`
+  one in full. The analyst reads the list in `fit`, the draft and the records,
+  the planner in the tasks. The list is not filtered: a spec has no paths before
+  its tasks exist.
+- **Replaced, never edited.** A spec that must change one writes its own
+  decision with `supersedes: DEC-003-S2` and a `why` (`DEC-SUPERSEDE-WHY`,
+  `DEC-UNKNOWN`). The rule of big and small decides who answers: a decision
+  `by: you` is big and is a question; one `by: agent` is small, and the digest
+  lists it under `Replaced:`. The close of that spec writes `status:
+  superseded` where the old one lives, as it retires a superseded record.
+- **Review and the developer get the slice.** `spex show --review` lists the
+  accepted decisions whose `paths` match the diff; a change against one that no
+  decision of the spec supersedes is a P1 finding. A task names the ones its
+  work follows in `design`, and `spex show <task>` prints them.
+- **A project with decisions from before spex** starts empty, or is seeded once:
+  `spex seed-decisions <file>` reads a list a person checked, in the format the
+  list prints, and writes `specs/decisions-seed.yaml`.
+
+The design, its measurement on Dex (174 decisions in 16 specs, 81 lasting, 58
+still valid after spec 016: 5.2 KB as one line each) and the answers of the
+person are in `docs/spex/decision-log.md` of the marketplace repo.
+
 ## Roadmaps: a big design, one spec at a time
 
 A design document for a whole product is not one spec. Dex 020 measures the
@@ -1819,8 +1869,9 @@ construction.
   while a spec with a lower number is not closed (`GATE-TURN`). The order is a
   gate, not a convention.
 - **What a spec needs from the specs before it is read, not remembered.**
-  `spex show <dir> --inherited` prints the goals, interfaces, decisions,
-  entities and produced signatures of the `depends_on` folders. The analyst
+  `spex show <dir> --inherited` prints the goals, interfaces, entities and
+  produced signatures of the `depends_on` folders, and `spex show <dir>
+  --decisions --project` the decisions every later spec follows. The analyst
   and the planner read that; they never open the other folders. A record that
   builds on an earlier record says so with `depends-on`, and
   `REQ-DEP-SUPERSEDED` warns when that target is being replaced.

@@ -4,6 +4,7 @@ import { findingsPath } from '../review.js';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { SHELL, driverOf, loadConfig, testDirs } from '../config.js';
+import { acceptedOnly, decisionLine, decisionListSize, decisionsFor, projectDecisions, type LoggedDecision } from '../decisions.js';
 import { currentBranch, diffAgainst, isGitRepo, mergeBase, refExists } from '../git.js';
 import { bytes, fileExists, isDir, readText, writeText } from '../io.js';
 import { isBuilt, resolveDependency, specMetaOf } from '../rules/spec.js';
@@ -169,6 +170,15 @@ export function showTask(root: string, dir: string, taskId: string): ShowResult 
   }
   lines.push('', '## approach', feature.tasks.approach.trim());
   const decisions = decisionLines(feature);
+  // The project decisions the planner named for this task: what earlier specs settled, which this code must follow.
+  const logIds = (task.design ?? []).filter((d) => d.startsWith('DEC-'));
+  if (logIds.length) {
+    const all = projectDecisions(root).decisions;
+    for (const id of logIds) {
+      const d = all.find((x) => x.id === id);
+      decisions.push(d ? `${d.id}  ${d.text}${d.why ? ` — because ${d.why}` : ''}  (${d.feature}, ${d.by}; a decision of the project: follow it)` : `${id}  (no such decision of the project)`);
+    }
+  }
   if (decisions.length) lines.push('', '## decisions', ...decisions);
   const design = designSlice(feature.tasks, task);
   if (design.length) lines.push('', '## design (the slice this task touches)', ...design);
@@ -377,6 +387,11 @@ function pathChanges(root: string, featureId: string): { task: string; added: st
     });
 }
 
+/** The files a unified diff changes, from its `diff --git a/… b/…` lines. */
+function diffFiles(diff: string): string[] {
+  return [...new Set([...diff.matchAll(/^diff --git a\/(.+?) b\/(.+)$/gm)].flatMap((m) => [m[1], m[2]]))];
+}
+
 export function showReview(root: string, dir: string, opts: { task?: string; base?: string }): ShowResult {
   const { feature, config, findings } = load(root, dir);
   if (findings.some((f) => f.severity === 'error')) return fail(findings);
@@ -426,6 +441,9 @@ export function showReview(root: string, dir: string, opts: { task?: string; bas
   const b = feature.tasks.boundaries;
   if (b?.always?.length || b?.never?.length) lines.push('', '## boundaries', ...(b.always ?? []).map((a) => `- always: ${a}`), ...(b.never ?? []).map((n) => `- never: ${n}`));
   if (feature.tasks.deferred?.length) lines.push('', '## deferred', ...feature.tasks.deferred.map((d) => `- ${d.finding} — ${d.why} (${d.by})`));
+  // The accepted decisions of the project that bind a file of this diff. The reviewer explores nothing, so they are here.
+  const binding = decisionsFor(acceptedOnly(projectDecisions(root).decisions), diffFiles(diff));
+  if (binding.length) lines.push('', '## decisions of the project that bind this diff (a change against one, with no decision of this spec that supersedes it, is a P1 finding)', ...binding.map((d) => `- ${decisionLine(d)}`));
   // spex paths keeps a person's approval of the plan, so the person reads each widening here, with the decider's why.
   const widened = pathChanges(root, feature.requirements.feature).filter((c) => !task || c.task === task.id);
   if (widened.length) lines.push('', '## paths widened in develop (a decider\'s verdict; name each in the reply)', ...widened.map((c) => `- ${c.task} + ${c.added.join(', ')} — ${c.reason}`));
@@ -440,7 +458,7 @@ export function showReview(root: string, dir: string, opts: { task?: string; bas
   if (last && round <= config.review_rounds) lines.push('', `last round (${round} of ${config.review_rounds}): a P2 or P3 is picked defer; only a P1 is picked fix`);
   if (round > config.review_rounds) findings.push({ severity: 'warning', code: 'REVIEW-ROUNDS', message: `round ${round} is past review_rounds ${config.review_rounds}`, fix: 'Every finding is picked defer or skip, unless it is P1; the person answers, and spex review accept writes the clean report ship needs.' });
   lines.push('', `findings go to ${findingsPath(feature.requirements.feature, round)}; the person answers with /spex:review ${feature.dir} ok`);
-  const result: ShowResult = { ok: !over || !!task, text: lines.join('\n'), findings, exit: over && !task ? 6 : 0, data: { diff: diffPath, bytes: size, round, check, last, findings_file: findingsPath(feature.requirements.feature, round), base: from, repos: parts, requirements: reqs, tasks: feature.tasks.tasks, verify: v } };
+  const result: ShowResult = { ok: !over || !!task, text: lines.join('\n'), findings, exit: over && !task ? 6 : 0, data: { diff: diffPath, bytes: size, round, check, last, findings_file: findingsPath(feature.requirements.feature, round), base: from, repos: parts, requirements: reqs, tasks: feature.tasks.tasks, verify: v, decisions: binding.map((d) => d.id) } };
   if (over && !task) result.findings.push({ severity: 'error', code: 'REVIEW-DIFF-BIG', message: `diff is ${Math.round(size / 1024)} KB, above limits.diff_kb ${config.limits.diff_kb}`, fix: `Review per task: spex show ${feature.dir} --review --task <id>.` });
   return result;
 }
@@ -473,10 +491,45 @@ export function showDecisions(root: string, dir: string): ShowResult {
   return { ok: true, text: lines.length ? lines.join('\n') : '(no decisions recorded)', findings, exit: 0, data: { decisions: lines } };
 }
 
+const decisionData = (d: LoggedDecision) => ({ id: d.id, spec: d.feature, text: d.text, why: d.why ?? null, by: d.by, paths: d.paths, status: d.status, supersedes: d.supersedes ?? null, superseded_by: d.superseded_by ?? null, file: d.file });
+
+/**
+ * `spex show <dir> --decisions --project`: every accepted decision of the project, one line each. This is the readable
+ * view of the decision list: the closed specs and the seed, never a superseded entry, never one of a spec that is not
+ * closed. Every plan reads all of it: the spec has no paths yet when the analyst drafts.
+ */
+export function showProjectDecisions(root: string, dir: string): ShowResult {
+  const { config, findings } = loadConfig(root);
+  const project = projectDecisions(root);
+  findings.push(...project.findings);
+  const accepted = acceptedOnly(project.decisions);
+  findings.push(...decisionListSize(accepted, config.limits.decisions_bytes));
+  const target = resolveFeatureDir(root, dir);
+  const text = accepted.length
+    ? [...accepted.map(decisionLine), '', `${accepted.length} accepted decision(s). One in full: spex show ${target} <DEC-id>. A spec that changes one writes its own decision with supersedes: <DEC-id> and a why.`].join('\n')
+    : '(no accepted decision in this project yet)';
+  return { ok: true, text, findings, exit: 0, data: { decisions: accepted.map(decisionData) } };
+}
+
+/** `spex show <dir> <DEC-id>`: one decision of the project in full, also a superseded one. */
+export function showDecision(root: string, dir: string, id: string): ShowResult {
+  const project = projectDecisions(root);
+  const d = project.decisions.find((x) => x.id === id);
+  if (!d) return fail([...project.findings, { severity: 'error', code: 'DEC-UNKNOWN', message: `${id} is no decision of the project`, fix: `\`spex show ${dir} --decisions --project\` lists the accepted ones.` }], 2);
+  const lines = [`${d.id}  ${d.text}`];
+  if (d.why) lines.push(`  why: ${d.why}`);
+  lines.push(`  by: ${d.by} · ${d.status === 'open' ? 'open: its spec is not closed yet' : d.status} · spec ${d.feature}${d.dir ? ` (${d.dir})` : ' (seeded)'}`, `  paths: ${d.paths.join(', ')}`);
+  if (d.supersedes) lines.push(`  supersedes: ${d.supersedes}`);
+  if (d.superseded_by) lines.push(`  superseded by: ${d.superseded_by}`);
+  lines.push(`  in: ${d.file}`);
+  return { ok: true, text: lines.join('\n'), findings: project.findings, exit: 0, data: { decision: decisionData(d) } };
+}
+
 /**
  * `spex show <dir> --inherited`: what the steps in `depends_on` (spec.md front matter) settled — their goal,
- * interfaces, decisions, entities and the signatures their tasks produce. The step that builds on them reads
- * this instead of their folders, so a name is never guessed from memory.
+ * interfaces, entities and the signatures their tasks produce. The step that builds on them reads this instead of
+ * their folders, so a name is never guessed from memory. A decision that binds later specs is in the project's
+ * list (`--decisions --project`), which every plan reads; the other decisions of a spec bind only that spec.
  */
 export function showInherited(root: string, dir: string): ShowResult {
   const { feature, findings } = load(root, dir);
@@ -495,19 +548,17 @@ export function showInherited(root: string, dir: string): ShowResult {
     const r = f.requirements;
     const built = isBuilt(root, target);
     const interfaces = (r?.interfaces ?? []).map((i) => `${i.id} (${i.kind}${i.contract ? `, ${i.contract}` : ''})`);
-    const decisions = decisionLines(f);
     const produces = [...new Set((f.tasks?.tasks ?? []).flatMap((t) => (t.interfaces?.produces ?? []).map((p) => `${p}  (${t.id})`)))];
     const entities = (f.tasks?.design?.entities ?? []).map((e) => `${e.id}  ${e.name}${e.fields ? `: ${e.fields.join(', ')}` : ''}${e.schema ? ` (schema ${e.schema})` : ''}`);
     lines.push('', `## ${target.split('/').pop()} — ${r?.title ?? '(no records yet)'}${built ? ' · built' : ''}`);
     if (r) lines.push(`goal: ${r.goal}`);
     if (interfaces.length) lines.push(`interfaces: ${interfaces.join(', ')}`);
-    if (decisions.length) lines.push('decisions:', ...decisions.map((d) => `  ${d}`));
     if (entities.length) lines.push('entities:', ...entities.map((e) => `  ${e}`));
     if (produces.length) lines.push('produces:', ...produces.map((p) => `  - ${p}`));
-    if (!r && !decisions.length) lines.push('(nothing settled yet)');
-    inherited.push({ dir: target, title: r?.title ?? null, goal: r?.goal ?? null, built, interfaces, decisions, entities, produces });
+    if (!r) lines.push('(nothing settled yet)');
+    inherited.push({ dir: target, title: r?.title ?? null, goal: r?.goal ?? null, built, interfaces, entities, produces });
   }
-  lines.push('', 'Use these names and signatures exactly. A different name breaks what is built.');
+  lines.push('', 'Use these names and signatures exactly. A different name breaks what is built.', `The decisions that bind this spec: spex show ${feature.dir} --decisions --project.`);
   return { ok: true, text: lines.join('\n'), findings, exit: 0, data: { depends_on: deps, inherited } };
 }
 

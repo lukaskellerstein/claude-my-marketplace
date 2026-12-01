@@ -1,7 +1,9 @@
 // `spex check`: every rule, for one folder or all of them.
 
 import { loadConfig } from './config.js';
+import { acceptedOnly, decisionListSize, projectDecisions } from './decisions.js';
 import { checkReviewRefs } from './review.js';
+import { checkDecisions } from './rules/decisions.js';
 import { checkLinks } from './rules/links.js';
 import { checkRequirements } from './rules/requirements.js';
 import { checkSpec, specDocPath } from './rules/spec.js';
@@ -21,6 +23,9 @@ export function runCheck(root: string, dirs: string[], opts: { base?: string; br
   const { config, findings } = loadConfig(root);
   const index = buildIndex(root, { branches: opts.branches ?? true });
   findings.push(...index.findings);
+  // The decision list of the project, computed once: every rule that names a decision reads this.
+  const project = projectDecisions(root);
+  findings.push(...project.findings, ...decisionListSize(acceptedOnly(project.decisions), config.limits.decisions_bytes));
   // `spex check specs/` means every folder, as `spex check` does: specs/ itself is no feature.
   const named = dirs.filter((d) => !/^(\.\/)?specs\/*$/.test(d));
   const targets = named.length ? named.map((d) => resolveFeatureDir(root, d)) : featureDirs(root);
@@ -29,7 +34,7 @@ export function runCheck(root: string, dirs: string[], opts: { base?: string; br
     const feature = loadFeature(root, dir);
     features.push(feature);
     findings.push(...feature.errors);
-    const ctx = { root, config, feature, index, base: opts.base };
+    const ctx = { root, config, feature, index, base: opts.base, decisions: project.decisions };
     const spec = checkSpec(ctx);
     findings.push(...spec, ...checkLinks(ctx));
     if (!feature.requirements && !feature.tasks && !feature.tests && feature.errors.length === 0) {
@@ -43,6 +48,7 @@ export function runCheck(root: string, dirs: string[], opts: { base?: string; br
     }
     findings.push(...checkRequirements(ctx));
     findings.push(...checkTasks(ctx));
+    findings.push(...checkDecisions(ctx));
     findings.push(...checkReviewRefs(root, feature));
     findings.push(...checkTests(ctx));
   }
