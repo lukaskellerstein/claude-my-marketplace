@@ -22,6 +22,7 @@ import { join } from 'node:path';
 import { hasErrors, runCheck } from '../check.js';
 import { loadConfig } from '../config.js';
 import { closeCorrections, readCorrections } from '../corrections.js';
+import { decisionLine, featureDecisions, projectDecisions } from '../decisions.js';
 import { codeId, commitPaths, currentBranch, git, gitTry, refExists, showAtRef } from '../git.js';
 import { fileExists, openDocument, saveDocument, writeText } from '../io.js';
 import { nextFor, renderNext } from '../next.js';
@@ -74,6 +75,33 @@ function closeFeature(root: string, feature: Feature): { built: number; retired:
     saveDocument(join(root, f.requirementsPath), d);
   }
   return { built, retired, defaults };
+}
+
+/**
+ * The decisions this spec replaces → superseded, in the file that holds each one (a spec's requirements.yaml or
+ * tasks.yaml, or the seed), as closeFeature retires a superseded record. Returns those lines, and this spec's own
+ * lasting decisions: from now on every later plan reads them.
+ */
+function closeDecisions(root: string, feature: Feature): { superseded: string[]; lasting: string[] } {
+  const own = featureDecisions(feature, true);
+  const all = projectDecisions(root).decisions;
+  const superseded: string[] = [];
+  const byFile = new Map<string, { at: (string | number)[]; by: string }[]>();
+  for (const d of own) {
+    const target = d.supersedes ? all.find((x) => x.id === d.supersedes) : undefined;
+    if (!target || target.dir === feature.dir) continue;
+    byFile.set(target.file, [...(byFile.get(target.file) ?? []), { at: target.at, by: d.id }]);
+    superseded.push(`${target.id} by ${d.id} (${target.file})`);
+  }
+  for (const [file, marks] of byFile) {
+    const doc = openDocument(join(root, file));
+    for (const m of marks) {
+      doc.setIn([...m.at, 'status'], 'superseded');
+      doc.setIn([...m.at, 'superseded_by'], m.by);
+    }
+    saveDocument(join(root, file), doc);
+  }
+  return { superseded, lasting: own.map(decisionLine) };
 }
 
 /** The refs the base branch has: the local one, and the one of the remote when there is one. A fetch that fails (no network) is no error. */
@@ -151,6 +179,8 @@ function later(home: string, spec: ListedSpec, root: string): CmdResult {
   }
   lines.push(`${notes.length} later note(s) wait: ${notes.join(', ')}`);
   lines.push(`read: SPEX show ${spec.dir} --lessons · ${spec.dir}/corrections.md (${entries.length} entr${entries.length === 1 ? 'y' : 'ies'}) · the Decisions of ${spec.dir}/spec.md`);
+  const lasting = featureDecisions(feature, true).map((d) => d.id);
+  if (lasting.length) lines.push(`lasting, so no later line for them (every plan reads the project's decisions): ${lasting.join(', ')}`);
   if (deferred.length) lines.push('deferred findings (a later note that fits gets it, else the last reply lists it):', ...deferred.map((d) => `- ${d.severity ? `${d.severity} ` : ''}${d.finding} (${d.by}): ${d.why}`));
   if (passed.length) lines.push(`passed on already, not again: ${passed.map((c) => `${c.id} → ${c.fields.Reaches}`).join('; ')}`);
   return { ok: true, findings: [], exit: 0, text: lines.join('\n'), data: { step: 'later', notes, deferred: deferred.map((d) => d.finding), passed: passed.map((c) => c.id) } };
@@ -174,6 +204,7 @@ function prove(home: string, config: Config, feature: Feature): CmdResult {
 
 function built(home: string, config: Config, spec: ListedSpec, feature: Feature): CmdResult {
   const reqs = feature.requirements;
+  let decided: { superseded: string[]; lasting: string[] } = { superseded: [], lasting: [] };
   if (!reqs) return refuse([err('SPEC-MISSING', `${feature.dir} has no requirements.yaml`, `Type /spex:plan ${feature.dir}.`)], 4);
   const lines: string[] = [];
   const findings: Finding[] = [];
@@ -187,6 +218,10 @@ function built(home: string, config: Config, spec: ListedSpec, feature: Feature)
     const c = closeFeature(home, feature);
     lines.push(`${c.built} record(s) built in ${feature.requirementsPath}`);
     if (c.retired.length) lines.push(`retired: ${c.retired.join(', ')}`);
+    const d = closeDecisions(home, feature);
+    decided = d;
+    if (d.superseded.length) lines.push(`superseded: ${d.superseded.join(', ')}`);
+    if (d.lasting.length) lines.push('lasting decisions, now read by every later plan (for the last reply, with who made each):', ...d.lasting.map((l) => `- ${l}`));
     if (c.defaults.length) lines.push('answered by an agent or by the pick, for the last reply:', ...c.defaults.map((d) => `- ${d}`));
     // Every task is done and every test is green, so each fix that was still open is finished.
     const closed = closeCorrections(home, spec.dir, [], 'the close: every task is done and every test is green');
@@ -196,7 +231,7 @@ function built(home: string, config: Config, spec: ListedSpec, feature: Feature)
   const commit = commitPaths(home, `${spec.name}: closed`);
   if (!commit.ok) return refuse([err('PHASE-COMMIT', `git commit failed on ${branchOf(spec.name)}`, `Fix git, then run this step again. Tail: ${commit.tail.trim().slice(-300)}`)], 7, lines.join('\n'));
   lines.push(commit.committed ? `committed on ${branchOf(spec.name)}: ${spec.name}: closed (state: review, done)` : 'nothing new to commit');
-  return { ok: true, findings: [], exit: 0, text: lines.join('\n'), data: { step: 'built', committed: commit.committed } };
+  return { ok: true, findings: [], exit: 0, text: lines.join('\n'), data: { step: 'built', committed: commit.committed, superseded: decided.superseded, lasting: decided.lasting } };
 }
 
 function merge(home: string, config: Config, spec: ListedSpec, feature: Feature, base: string): CmdResult {

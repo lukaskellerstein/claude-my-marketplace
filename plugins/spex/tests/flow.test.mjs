@@ -3,40 +3,15 @@
 // them, and after a squash the base branch here and on the remote hold the same change in two commits. So with
 // commit: true the script pushes the notes, and a start and the close refuse a base branch that is ahead.
 import assert from 'node:assert/strict';
-import { chmodSync, existsSync, writeFileSync } from 'node:fs';
+import { existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
-import { DIR, NAME, codes, commitAll, configure, edit, enter, gitIn, implementing, makeRepo, ok, read, reviewing, spex, tempDir, worktreeOf } from './helpers.mjs';
+import { DIR, NAME, codes, commitAll, configure, edit, enter, forge, gitIn, implementing, makeRepo, ok, read, reviewing, spex, tempDir, worktreeOf } from './helpers.mjs';
 
 const RULE = '─'.repeat(40);
 const finding = (r, code) => r.json.findings.find((f) => f.code === code);
 const lastCommit = (root, ref = 'HEAD') => gitIn(root, ['log', '-1', '--format=%s', ref]).trim();
 const rev = (root, ref) => gitIn(root, ['rev-parse', ref]).trim();
-
-/** A stand-in for `gh pr create --fill && gh pr merge --squash --delete-branch`: push the branch, squash it into the base on the remote. */
-function forge() {
-  const path = join(tempDir('spex-forge-'), 'forge.sh');
-  writeFileSync(
-    path,
-    [
-      '#!/bin/sh',
-      'set -e',
-      'git push -q origin "$SPEX_BRANCH"',
-      'tmp=$(mktemp -d "${TMPDIR:-/tmp}/spex-forge-clone-XXXXXX")',
-      'git clone -q "$(git remote get-url origin)" "$tmp/c"',
-      'cd "$tmp/c"',
-      'git config user.name forge; git config user.email forge@test; git config commit.gpgsign false',
-      'git checkout -q "$SPEX_BASE"',
-      'git merge --squash "origin/$SPEX_BRANCH" >/dev/null',
-      'git commit -q -m "squash: $SPEX_BRANCH"',
-      'git push -q origin "$SPEX_BASE"',
-      'git push -q origin --delete "$SPEX_BRANCH"',
-      '',
-    ].join('\n'),
-  );
-  chmodSync(path, 0o755);
-  return path;
-}
 
 test('a remote and a squash merge: commit pushes the notes, a base branch that is ahead refuses a start and the close, and finish pulls clean', () => {
   const remote = tempDir('spex-remote-');

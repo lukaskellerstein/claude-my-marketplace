@@ -1,26 +1,21 @@
 # The close
 
-The run gets here when a review round has no fix pick left, or when `SPEX start review`
-said that the close is not finished. Six steps, in this order, each one command: `SPEX
-close <dir> <step>`. A step that ran before finds its work done, so a run that stopped
-goes on at any step. `SPEX` = `${CLAUDE_PLUGIN_ROOT}/scripts/spex.mjs`.
-
-Steps 1 to 5 run in the worktree. Step 6 writes the main folder, so it runs in a session
-there.
+The run gets here when a review round has no fix pick left, or when the close is not
+finished. Six steps, in this order, each one command: `SPEX close <dir> <step>`. A step
+that ran before finds its work done, so a run that stopped goes on at any step. `SPEX` = `${CLAUDE_PLUGIN_ROOT}/scripts/spex.mjs`.
 
 1. `SPEX close <dir> sync`: the base branch comes in. `CLOSE-CONFLICT` names the files:
    one `spex:developer` with `<dir>. Conflict: <files>` joins both changes, so both stay.
-   Then the step again: it commits the merge. `GATE-PUSH` (here or at step 5): the base
-   branch has commits the remote lacks. It is the person's: `⏸ WAITING FOR YOU`, its fix
-   text under `You:`.
+   Then the step again: it commits the merge. `GATE-PUSH` (here or at step 5) is the
+   person's: `⏸ WAITING FOR YOU`, its fix text under `You:`.
 2. `SPEX close <dir> later`. `no later spec waits`: no agent runs, go to step 3. Else it
-   names the later notes, what to read, the deferred findings, and what a close passed on
-   already: that is not passed on again.
+   names the later notes, what to read, the deferred findings, the lasting decisions
+   (every plan reads them: no line), and what was passed on (not again).
    - One `spex:decider`: `<dir>. Later notes: <dirs>. Q1 — what did <dir> learn that a
      later note must know? Size each thing: nothing, small or big. Read SPEX show <dir>
-     --lessons, <dir>/corrections.md, the Decisions of <dir>/spec.md, the deferred
-     findings, and each note.` Big: the list of specs changes (a spec is added, dropped
-     or replaced).
+     --lessons, <dir>/corrections.md, the Decisions of <dir>/spec.md but the lasting, the
+     deferred findings, and each note.` Big: the list of specs changes (a spec is added,
+     dropped or replaced).
    - Small: one `spex:analyst` with `<dir>. Later notes: <dirs>. <each thing, with its
      size>`. A note gets one line with the pointer (`Files are in S3 now ← 003`), and
      the names it uses are corrected. A closed spec is never written again.
@@ -43,7 +38,8 @@ there.
    again. A fix that changed the plan set the state to `implement, started`: the run
    ends with `SPEX end implement <dir>`; the person types the command again.
 4. `SPEX close <dir> built`: the records are built, each entry that is still open is
-   closed, the state is `review, done`, one commit. Keep its list `answered by an agent or by the pick` for the last reply.
+   closed, the state is `review, done`, one commit. Keep its lists (answered by an agent or by the pick,
+   superseded, lasting) for the last reply.
 5. `SPEX close <dir> merge`.
    - `CLOSE-WAIT`: no `close.cmd`. Reply `⏸ WAITING FOR YOU`. Under `You:` the branch, who
      merges it (the person, or the forge after their approval), and that
@@ -85,6 +81,8 @@ In the frame of reply.md, at most 16 lines.
   the list of step 4. The ones that changed a line of the person are on top. `0` with none.
 - `Later specs:` one line for each line a note got (`004: Files are in S3 now`), each
   note that was dropped or added, or `none`.
+- `Decisions for later specs:` each lasting one with who made it, and what it superseded.
+  Leave it out with none.
 - `Deferred, and no later spec took it:` one line each, from step 2. Leave it out with
   none.
 - The NEXT block that `SPEX close <dir> finish` printed (after step 7: `SPEX status`).

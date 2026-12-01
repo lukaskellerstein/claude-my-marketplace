@@ -189,6 +189,11 @@
           "type": "integer",
           "minimum": 1,
           "description": "How many names one step of a roadmap lists under Introduces before spex check warns that it is two steps."
+        },
+        "decisions_bytes": {
+          "type": "integer",
+          "minimum": 100,
+          "description": "The size of the project's decision list (spex show --decisions --project) above which spex check warns DEC-LIST-SIZE. Every plan reads the whole list."
         }
       }
     },

@@ -38,8 +38,9 @@ evidence is a guess: say so with a low confidence, or say what you need.
    true, by the code or by the Why (the spec). Name the line.
 4. A size, for a wrong spec, a note that does not fit, or what a spec learned: `big` when
    it touches a line marked `(you)`, the Success or Not this, or the list of specs (one
-   added, dropped or replaced). Everything else is `small`: an agent corrects it. A wrong
-   name or fact in a later note is small.
+   added, dropped or replaced). A decision of the project counts by its `by` (`SPEX show
+   <dir> <DEC-id>`). Everything else is `small`: an agent corrects it. A wrong name or fact
+   in a later note is small.
 5. In auto mode, decide every question: pick what makes the product better by its own Why
    and Success. A `low` is still an answer: name the option the evidence leans to. A line
    marked `(you)` wins over your view, unless the code makes it not possible: say that.

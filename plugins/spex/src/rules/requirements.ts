@@ -6,6 +6,7 @@ import { parse } from 'yaml';
 import { BANNED_BUILTIN, CONDITION, EARS, EARS_SHAPE, HAS_NUMBER, PLACEHOLDER_WORDS, bannedRegex, hasAnglePlaceholder, hasSecondDuty, shallCount } from '../ears.js';
 import { showAtRef } from '../git.js';
 import { YAML_OPTS, bytes, fileExists, readText } from '../io.js';
+import type { LoggedDecision } from '../decisions.js';
 import type { RecordIndex } from '../specs.js';
 import type { Config, Feature, Finding, Requirement, RequirementsFile } from '../types.js';
 
@@ -15,6 +16,8 @@ export interface RuleContext {
   feature: Feature;
   index: RecordIndex;
   base?: string;
+  /** Every decision of the project (spex show --decisions --project), computed once per check. */
+  decisions?: LoggedDecision[];
 }
 
 export function checkRequirements(ctx: RuleContext): Finding[] {

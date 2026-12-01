@@ -26,10 +26,11 @@ writes `tasks.yaml`. Then another agent than the writers of the claims plans the
 ## The file (the planner reads this)
 
 Read `requirements.yaml` once. Then `SPEX show <dir> --inherited`: use those names
-exactly, and `consumes` them instead of reading their folders. Then only the code the
-records touch: the module behind each interface, the test harness conventions, the
-contract files. `.spex/config.yaml` for `limits`, `live`, `people` and `repos`. `spec.md`
-only for its Decisions and Alternatives, when a `rationale` points there.
+exactly, and `consumes` them instead of reading their folders. `SPEX show <dir>
+--decisions --project`: the plan follows each one. Then only the code the records
+touch: the module behind each interface, the test harness conventions, the contract
+files. `.spex/config.yaml` for `limits`, `live`, `people` and `repos`. `spec.md` only for
+its Decisions and Alternatives, when a `rationale` points there.
 
 Write `<dir>/tasks.yaml` top to bottom, in block style:
 
@@ -38,7 +39,8 @@ Write `<dir>/tasks.yaml` top to bottom, in block style:
 - `design`: `modules[]` (`M1`, `path`, `role`) for every module a task creates or
   reshapes. `entities[]` (`E1`, `name`, `fields[]` or `schema`) for every shared data
   shape. `decisions[]` (`D1`, `text`, `why`) for every decision more than one task
-  relies on.
+  relies on. One that binds later specs: `lasting: true` and `paths` (globs, `**` for
+  all). One that replaces an accepted decision: `supersedes: DEC-003-S2` and its `why`.
 - `tasks[]`: one task is one agent run. Order: setup, foundational (schema, models,
   contracts), then the records, the most important first, so a run that stops leaves a
   part that works. Polish is last.
@@ -46,10 +48,11 @@ Write `<dir>/tasks.yaml` top to bottom, in block style:
   true; a setup task may have none), `depends_on`, `parallel_group` (only with disjoint
   `paths`), `paths` (the write allowlist, unit tests included; never `protected`, never
   a test folder), `context` (the files to read, `path:from-to` for a range, under
-  `limits.context_kb` in total), `design` (the `E` and `D` ids it needs; modules match
-  by path), `interfaces.produces` (exact signatures later tasks rely on),
-  `interfaces.consumes` (copied from the producer), `instructions`, `done_when` (one
-  observable sentence a script can check), `status: todo`.
+  `limits.context_kb` in total), `design` (the `E` and `D` ids it needs, and each
+  accepted `DEC-…` its work must follow; modules match by path), `interfaces.produces`
+  (exact signatures later tasks rely on), `interfaces.consumes` (copied from the
+  producer), `instructions`, `done_when` (one observable sentence a script can check),
+  `status: todo`.
 - `repo`: a key of `repos` when the task writes another git repo. Its `paths` and
   `context` are inside it. One task, one repo: a change in two is two tasks with
   `depends_on`.

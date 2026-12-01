@@ -24,21 +24,22 @@ import { report } from './commands/report.js';
 import { reviewAccept } from './commands/review.js';
 import { roadmap } from './commands/roadmap.js';
 import { run } from './commands/run.js';
-import { showDecisions, showDesign, showInherited, showLessons, showPlan, showReady, showRecord, showReview, showSession, showTask, showTests, showVerify } from './commands/show.js';
+import { seedDecisions } from './commands/seed.js';
+import { showDecision, showDecisions, showDesign, showInherited, showLessons, showPlan, showProjectDecisions, showReady, showRecord, showReview, showSession, showTask, showTests, showVerify } from './commands/show.js';
 import { commitNotes, list, status } from './commands/status.js';
 import { session, verify } from './commands/verify.js';
 import { FIELDS, type Field } from './corrections.js';
 import { homeOf } from './state.js';
 import type { Finding } from './types.js';
 
-export const VERSION = '3.1.0';
+export const VERSION = '3.2.0';
 
 const FIELD_FLAGS = FIELDS.map((f) => f.toLowerCase().replace(' ', '-'));
 const VALUE_FLAGS = new Set(['number', 'base', 'expect', 'task', 'scope', 'words', 'text', 'message', 'title', 'done', 'root', 'status', 'summary', 'reason', 'ask', 'roadmap', 'step', 'depends-on', 'test', 'session', 'result', 'observed', 'by', ...FIELD_FLAGS]);
 const LIST_FLAGS = new Set(['concern', 'question', 'file', 'pulled', 'source', 'artifact', 'add', 'close']);
 /** List flags whose values are paths or ids, never prose: each takes every value up to the next flag. */
 const MANY_FLAGS = new Set(['file', 'pulled', 'add', 'close']);
-const BOOL_FLAGS = new Set(['json', 'force', 'branches', 'no-branches', 'all', 'tests', 'plan', 'verify', 'review', 'design', 'decisions', 'inherited', 'lessons', 'ready', 'help', 'version', 'coverage', 'init', 'closed', 'preview', 'approved']);
+const BOOL_FLAGS = new Set(['json', 'force', 'branches', 'no-branches', 'all', 'tests', 'plan', 'verify', 'review', 'design', 'decisions', 'project', 'inherited', 'lessons', 'ready', 'help', 'version', 'coverage', 'init', 'closed', 'preview', 'approved']);
 
 interface Args {
   positional: string[];
@@ -94,6 +95,8 @@ A spec is a folder under specs/. Its state is in one file, status.yaml: no file 
   spex commit --message "…"                    commit specs/ on the base branch, only with commit: true (and push it when close.cmd merges through a remote); without it, name the files
                                                both take .spex/config.yaml and .spex/.gitignore along with the notes when they are new or changed, and no other file
   spex status                                  where the work stopped: the open spec, its phase, the one command to go on
+  spex seed-decisions <file> [--message "…"]   once, for a project with decisions from before spex: a list a person checked, one line each
+                                               (DEC-002-1  <text>  (002[, you])  # <paths>), to specs/decisions-seed.yaml, committed as spex commit does
   spex roadmap [name] | <name> --init --source <file>… | <name> --coverage
   spex outline <file>…                         a design's sections, with the anchor a source or a coverage row names
 
@@ -123,7 +126,9 @@ A spec is a folder under specs/. Its state is in one file, status.yaml: no file 
   spex show <dir> --verify                     after spex verify: each failure with its claim, its file and the task behind it, for the decider
   spex show <dir> --review [--task T] [--base <ref>]
   spex show <dir> <REQ-id> | --design | --decisions
-  spex show <dir> --inherited                  what the specs in depends_on settled: goals, interfaces, decisions, entities, produced signatures
+  spex show <dir> --decisions --project        every accepted decision of the project, one line each: what later specs follow until one supersedes it
+  spex show <dir> <DEC-id>                     one decision of the project in full: why, who, paths, status, what it replaced
+  spex show <dir> --inherited                  what the specs in depends_on settled: goals, interfaces, entities, produced signatures
   spex show <dir> --lessons                    what a finished spec recorded for the specs after it
   spex gate <tests|develop|verify> <dir> [id…] tests: the batch of script tests without a file · develop: one task (its tests exist, its needs are met, the red check runs) · verify: every task done, every need met
   spex run <dir> <task> [--expect fail]        run the task's tests, write the record (the developer's loop)
@@ -223,6 +228,9 @@ function main(argv: string[]): void {
       return emit(command, cover(root, rest[0], rest.slice(1)), json);
     case 'delete':
       return emit(command, deleteSpecs(root, rest, str('reason') ?? ''), json);
+    case 'seed-decisions':
+      if (!rest[0]) throw new Usage('seed-decisions needs the list a person checked: spex seed-decisions decisions.txt');
+      return emit(command, seedDecisions(root, rest[0], str('message')), json);
     case 'roadmap':
       return emit(command, roadmap(root, rest[0], { coverage: flags.coverage === true, init: flags.init === true, source: flags.source as string[] | undefined, force: flags.force === true }), json);
     case 'outline':
@@ -275,11 +283,12 @@ function main(argv: string[]): void {
       if (flags.verify) return emit(command, showVerify(home, dir), json);
       if (flags.review) return emit(command, showReview(home, dir, { task: flags.task as string | undefined, base: flags.base as string | undefined }), json);
       if (flags.design) return emit(command, showDesign(home, dir), json);
-      if (flags.decisions) return emit(command, showDecisions(home, dir), json);
+      if (flags.decisions) return emit(command, flags.project ? showProjectDecisions(home, dir) : showDecisions(home, dir), json);
       if (flags.inherited) return emit(command, showInherited(home, dir), json);
       if (flags.lessons) return emit(command, showLessons(home, dir), json);
       const what = needTask();
       if (what.startsWith('REQ-')) return emit(command, showRecord(home, dir, what), json);
+      if (what.startsWith('DEC-')) return emit(command, showDecision(home, dir, what), json);
       return emit(command, showTask(home, dir, what), json);
     }
     case 'run': {

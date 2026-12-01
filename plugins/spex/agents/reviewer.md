@@ -26,7 +26,8 @@ a caller the diff broke.
 ## Steps
 
 1. `SPEX show <dir> --review --task <task>`. It writes the slice to `.spex/review/…diff` and
-   prints the evidence line, the task's records, the boundaries and the deferred list. Read
+   prints the evidence line, the task's records, the boundaries, the deferred list and the
+   decisions of the project that bind the diff. Read
    the diff file; another repo's files are named from this root. Do not explore the codebase and do not run the tests: the script proved
    them at `spex verify`, and the evidence is in `.spex/evidence/`.
 2. Spec verdict, one line per requirement of the task. Its tests are green, so it is `met`
@@ -35,8 +36,9 @@ a caller the diff broke.
    developer's report is a claim; only the diff and the evidence count.
 3. Unrequested: code no requirement asked for.
 4. Findings, each with a severity: `P1` likely in normal use, or data loss, a security
-   hole, a broken boundary, a signature other than `produces`; `P2` wrong in a rare but
-   real case; `P3` rare and harmless; `nit` style. You found it, so you plan the fix: what
+   hole, a broken boundary, a change against a listed decision of the project that no
+   decision of this spec supersedes, a signature other than `produces`; `P2` wrong in a
+   rare but real case; `P3` rare and harmless; `nit` style. You found it, so you plan the fix: what
    and where, never code. A brief that says `Check the fix of <ref>` asks one thing: is
    that finding fixed at the task's paths? Then report a new finding only at P1.
 

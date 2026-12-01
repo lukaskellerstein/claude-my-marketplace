@@ -20,6 +20,7 @@ export const DEFAULT_LIMITS = {
   tests_scenarios: 12,
   verify_minutes: 20,
   step_introduces: 10,
+  decisions_bytes: 8000,
 };
 
 /**

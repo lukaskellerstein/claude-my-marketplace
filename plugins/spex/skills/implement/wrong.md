@@ -48,8 +48,9 @@ its `paths`. One `spex:planner` with `<dir>. Add: split T03` or `<dir>. Add: T03
 
 ## D · the spec
 
-The claim cannot be true. Small: one `spex:analyst` with `<dir>. Correct: <the verdict>`.
-Big (it touches a line marked `(you)`, the Success, Not this, or the list of specs): one
+The claim cannot be true. Small: one `spex:analyst` with `<dir>. Correct: <the verdict>`; a
+decision of the project it changes gets `supersedes`. Big (it touches a line or a decision
+of the project marked `(you)`, the Success, Not this, or the list of specs): one
 question to the person, as a block of reply.md. Its context says what is red and why the
 claim cannot hold. It has options and a pick. When the list of specs changes, the new list
 is on the same screen, each spec by its name, not its number. Reply `❓ QUESTIONS`, and

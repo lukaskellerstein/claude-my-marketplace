@@ -89,6 +89,8 @@ export interface RequirementsFile {
   glossary?: Record<string, string>;
   questions?: Question[];
   unknowns?: Unknown[];
+  /** The lasting decisions of this spec only. */
+  decisions?: SpecDecision[];
   requirements: Requirement[];
 }
 
@@ -158,7 +160,37 @@ export interface FindingsFile {
 export interface Design {
   modules?: { id: string; path: string; role: string }[];
   entities?: { id: string; name: string; fields?: string[]; schema?: string }[];
-  decisions?: { id: string; text: string; why?: string }[];
+  decisions?: DesignDecision[];
+}
+
+/** A decision of the planner. `lasting: true` puts it in the project's decision list (DEC-<feature>-T<n>) once the spec is closed. */
+export interface DesignDecision {
+  id: string;
+  text: string;
+  why?: string;
+  lasting?: boolean;
+  paths?: string[];
+  supersedes?: string;
+  /** Written by the close, never by an agent. */
+  status?: 'superseded';
+  superseded_by?: string;
+}
+
+/**
+ * A lasting decision of the analyst, in requirements.yaml: it binds beyond its spec, so every later plan reads it.
+ * Its text stays under Decisions in spec.md, with the same D number. Log id: DEC-<feature>-S<n>.
+ */
+export interface SpecDecision {
+  id: string;
+  text: string;
+  why?: string;
+  by: 'you' | 'agent';
+  /** Path globs it binds; `**` binds the whole project. */
+  paths: string[];
+  supersedes?: string;
+  /** Written by the close, never by an agent. Absent: accepted once the spec is closed. */
+  status?: 'superseded';
+  superseded_by?: string;
 }
 
 export interface TasksFile {
@@ -220,6 +252,8 @@ export interface Limits {
   verify_minutes: number;
   /** How many names one step of a roadmap may introduce before spex check says to split it. */
   step_introduces: number;
+  /** The size of `spex show --decisions --project` above which spex check warns: every plan reads the whole list. */
+  decisions_bytes: number;
 }
 
 /** One more way to run script tests: the command (with {ids}) and the folder its files live in. */
