@@ -1,0 +1,48 @@
+- generic [active] [ref=f5e1]:
+  - banner [ref=f5e2]:
+    - generic [ref=f5e3]:
+      - link "Kettlebird správa" [ref=f5e4] [cursor=pointer]:
+        - /url: /admin
+        - text: Kettlebird
+        - generic [ref=f5e5]: správa
+      - navigation [ref=f5e6]:
+        - link "Objednávky" [ref=f5e7] [cursor=pointer]:
+          - /url: /admin/orders
+        - link "Zboží" [ref=f5e8] [cursor=pointer]:
+          - /url: /admin/products
+        - link "Údaje obchodu" [ref=f5e9] [cursor=pointer]:
+          - /url: /admin/settings
+        - link "Účet a záloha" [ref=f5e10] [cursor=pointer]:
+          - /url: /admin/account
+        - link "Obchod ↗" [ref=f5e11] [cursor=pointer]:
+          - /url: /
+      - generic [ref=f5e12]:
+        - generic [ref=f5e13]: Petr Majitel
+        - button "Odhlásit" [ref=f5e14] [cursor=pointer]
+  - main [ref=f5e15]:
+    - alert [ref=f5e16]:
+      - strong [ref=f5e17]: Obchod ještě nesmí prodávat naostro.
+      - text: Chybí jméno nebo název prodávajícího, IČO, sídlo. Zákon je chce na webu, v obchodních podmínkách i v e-mailech.
+      - link "Doplnit údaje" [ref=f5e18] [cursor=pointer]:
+        - /url: /admin/settings
+    - heading "Objednávky" [level=1] [ref=f5e19]
+    - navigation [ref=f5e20]:
+      - link "K odeslání 0" [ref=f5e21] [cursor=pointer]:
+        - /url: /admin/orders?stav=paid
+        - text: K odeslání
+        - generic [ref=f5e22]: "0"
+      - link "Čeká na platbu 0" [ref=f5e23] [cursor=pointer]:
+        - /url: /admin/orders?stav=pending_payment
+        - text: Čeká na platbu
+        - generic [ref=f5e24]: "0"
+      - link "Odesláno 0" [ref=f5e25] [cursor=pointer]:
+        - /url: /admin/orders?stav=shipped
+        - text: Odesláno
+        - generic [ref=f5e26]: "0"
+      - link "Zrušeno 0" [ref=f5e27] [cursor=pointer]:
+        - /url: /admin/orders?stav=cancelled
+        - text: Zrušeno
+        - generic [ref=f5e28]: "0"
+      - link "Všechny" [ref=f5e29] [cursor=pointer]:
+        - /url: /admin/orders?stav=vse
+    - paragraph [ref=f5e30]: Nic k odeslání. Všechno je venku.

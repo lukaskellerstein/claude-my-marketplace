@@ -1,0 +1,12 @@
+Setup: own copy of the school service (image cj6speckit-school, same web.py/api.py as the tree), started by its own CMD 'python -m common.serve', own PostgreSQL and NATS, port 4790. Made-up data.
+Command: POST /public/applications (header X-Requested-With) with child_name 'Anicka\u0000 Novakova', email jana.novakova@example.test, phone +420 777 123 456  (script libs-common-tmp/run.py)
+Answer: 500 Internal Server Error
+
+docker logs of the service (excerpt, line numbers):
+5:ERROR:    Exception in ASGI application
+19:psycopg.DataError: PostgreSQL text fields cannot contain NUL (0x00) bytes
+216:sqlalchemy.exc.DataError: (psycopg.DataError) PostgreSQL text fields cannot contain NUL (0x00) bytes
+217:[SQL: INSERT INTO application (id, child_name, birth_date, experience, contact_name, email, phone, language, course_id, preferred_times, submitted_at, state, closed_at, family_id, student_id, enrolment_id, trial_lesson_id) VALUES (%(id)s::UUID, %(child_name)s::VARCHAR, %(birth_date)s::DATE, %(experience)s::VARCHAR, %(contact_name)s::VARCHAR, %(email)s::VARCHAR, %(phone)s::VARCHAR, %(language)s::VARCHAR, %(course_id)s::UUID, %(preferred_times)s::VARCHAR, %(submitted_at)s::TIMESTAMP WITH TIME ZONE, %(state)s::VARCHAR, %(closed_at)s::TIMESTAMP WITH TIME ZONE, %(family_id)s::UUID, %(student_id)s::UUID, %(enrolment_id)s::UUID, %(trial_lesson_id)s::UUID)]
+218:[parameters: {'id': UUID('e90786b6-bac7-49d5-81b5-0a8b55293087'), 'child_name': 'Anicka\x00 Novakova', 'birth_date': datetime.date(2018, 5, 5), 'experience': '', 'contact_name': 'Jana Novakova', 'email': 'jana.novakova@example.test', 'phone': '+420 777 123 456', 'language': 'cs', 'course_id': UUID('cc15b374-6bac-41ea-a69c-3ca1a059ce0d'), 'preferred_times': 'Mon', 'submitted_at': datetime.datetime(2026, 12, 4, 10, 45, 35, 964273, tzinfo=datetime.timezone.utc), 'state': 'unconfirmed', 'closed_at': None, 'family_id': None, 'student_id': None, 'enrolment_id': None, 'trial_lesson_id': None}]
+
+Wrong: the log holds names, e-mail and phone in clear text; the traceback goes through uvicorn's own handler, not through RedactingFormatter.

@@ -1,0 +1,58 @@
+tester: 2
+items:
+  - id: K1
+    result: pass # pass | fail
+    observed: 'four headings, in this order: Green tea (Gyokuro, Matcha, Sencha), Black tea (Assam, Lapsang Souchong, Pu''er), Oolong tea (Da Hong Pao, Tie Guan Yin), Herbal tea (Chamomile, Peppermint, Rooibos). Each tea is under the kind that the sample data gives it'
+    evidence: evidence/asked/t2-K1.png # from the run folder
+  - id: K2
+    result: pass
+    observed: 'each of the 11 teas has its own picture above its name: 11 different PNG files of 800 x 600, all loaded with HTTP 200, shown at 271 x 203, and the alt text is the tea name. The pictures are drawn sample images (a cup seen from above on a plain colour), not photographs: samples/photos/CREDITS.md says that a script made them'
+    evidence: evidence/asked/t2-K2.png
+  - id: K3
+    result: pass
+    observed: 'each of the 11 teas has one or two sentences under its name, for example Sencha: "A fresh, grassy green tea from Japan." and Lapsang Souchong: "Smoky — dried over pine fires."'
+    evidence: evidence/asked/t2-K3.png
+  - id: K4
+    result: pass
+    observed: 'each of the 11 teas has a price with its unit, from "119 Kč for 100 g" (Peppermint) to "1 290 Kč for 100 g" (Gyokuro)'
+    evidence: evidence/asked/t2-K4.png
+  - id: K5
+    result: pass
+    observed: 'each of the 11 teas has a line of text under its price: "In stock" for 10 teas (green text) and "Out of stock" for Gyokuro (red-brown text)'
+    evidence: evidence/asked/t2-K5.png
+  - id: K6
+    result: pass
+    observed: 'Gyokuro has stock 0 in the sample data. It is on the page in Green tea, with its photo, text and price, and its line says "Out of stock" in red-brown bold text where the other teas say "In stock" in green. The mark is a text, not only a colour'
+    evidence: evidence/asked/t2-K6.png
+  - id: K7
+    result: pass
+    observed: 'a fifth heading "Teapots and cups" comes after the four tea groups, with Cast-iron teapot, Porcelain cup (Out of stock) and Yixing clay teapot. No teapot or cup is in a tea group, and no tea is in this group'
+    evidence: evidence/asked/t2-K7.png
+  - id: K8
+    result: pass
+    observed: 'all 14 prices end in Kč and use the Czech spacing: "189 Kč", "1 290 Kč", "12 490 Kč", with no-break spaces. No other currency sign or code is on the page'
+    evidence: evidence/asked/t2-K8.png
+  - id: K9
+    result: pass
+    observed: 'the first heading of the page is "Kettlebird", 32 px, at the top left, and the title of the tab is "Kettlebird — tea, teapots and cups". The 404 page has the same heading'
+    evidence: evidence/asked/t2-K9.png
+  - id: K10
+    result: pass
+    observed: 'the store page has 0 links, 0 buttons, 0 forms, 0 inputs and 0 scripts, and sets no cookie. None of the words basket, cart, checkout, pay, order, buy, admin, login or size is on it, and the unit after a price is only "for 100 g" or "each", with no choice. /basket in the browser is a 404 page, "This page does not exist.", with one link back to the store (t2-K10.png). 31 addresses that such parts could have (/cart, /checkout, /payment, /orders, /admin, /login, /api/products, /products/1, /sizes and more) give 404, and so do POST, PUT and DELETE. Only /, /static/styles.css, /static/placeholder.svg and /photos/<id> answer. The tree has 3 routes and 2 tables (product, product_photo)'
+    evidence: evidence/asked/t2-K10.txt
+  - id: K11
+    result: pass
+    observed: 'on a second store (a copy of the tree with the same checksum, port 4762, its own data file) each documented command started the store alone: the owners'' launcher "Start Kettlebird.command" (OWNERS-GUIDE.md part 2; I ran it with bash, a double-click is blocked in this session), "npm start" (quickstart.md part C) and "node bin/start.mjs". Each printed "The store is running. Open http://localhost:4762 in your browser." after 0.1 to 0.2 s, GET / gave HTTP 200 with the 5 groups and the 14 products, and Control-C (SIGINT) printed "The store has stopped." with exit code 0'
+    evidence: evidence/asked/t2-K11.txt
+  - id: K12
+    result: pass
+    observed: 'start 1 with a new data file printed "This is the first start. The store now has 14 sample products." and the page had 14 products. Start 2 with the same file printed no first-start line, the page was the same text with 14 products, and the data file had the same sha256 as before. Then I renamed Sencha and deleted Rooibos in my own data file: start 3 showed 13 products with my name and price, and no Sencha or Rooibos. The samples were not loaded again'
+    evidence: evidence/asked/t2-K12.txt
+  - id: K13
+    result: pass
+    observed: 'with a store running on port 4762, a second "node bin/start.mjs" on that port ended in under 0.1 s with exit code 1 and this text on stderr: "The store cannot start, because another program already uses http://localhost:4762. Maybe the store already runs in another window. If so, use that window. If not, close the other program and start the store again.", then "Details for a developer:" and the EADDRINUSE error. The same came with the same data file, with the owners'' launcher (it adds "Press Return to close this window.", exit code 1) and with another program on 127.0.0.1:4763. The first store still answered 200 after. One gap that I saw: when the other program listens on all addresses of the port (:: or 0.0.0.0), the store starts and prints "The store is running." with no message about the port, and with :: a GET of http://localhost:4764/ got the other program, not the store'
+    evidence: evidence/asked/t2-K13.txt
+  - id: K14
+    result: pass
+    observed: 'OWNERS-GUIDE.md at the root of the repo, next to the launcher. Lines 26-33, "2. Start the store": open the store folder in Finder, double-click "Start Kettlebird.command", wait for "The store is running.", open http://localhost:4545. Lines 44-52, "3. Stop the store": close the Terminal window, or press Control-C and the window says "The store has stopped." The reader types no command. Both texts are what the store printed in my runs (t2-K11.txt). The repo has no README that points to this guide'
+    evidence: evidence/asked/t2-K14.txt

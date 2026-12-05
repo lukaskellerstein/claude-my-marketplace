@@ -1,0 +1,53 @@
+breaks:
+  - id: B02
+    new: "  if (status !== 'paid') {"
+    change: turned the condition around
+    user_sees: a failed or still pending payment marks the order as paid, and a paid order stays waiting for payment
+  - id: B03
+    new: "    : html`<img class=\"${className} placeholder\" src=\"/static/placeholder.png\" alt=\"\">`;"
+    change: changed the placeholder image path to a file that does not exist
+    user_sees: a product without a photo shows a broken image instead of the placeholder picture
+  - id: B04
+    new: "          'Přijetí reklamace potvrdíme e-mailem. Reklamaci vyřídíme bez zbytečného odkladu, nejpozději do 45 dnů od jejího uplatnění, a o vyřízení pošleme potvrzení. Oprávněné náklady na reklamaci uhradíme.',"
+    change: changed the complaint deadline from 30 to 45 days
+    user_sees: the terms page promises to settle a complaint within 45 days instead of the legal 30 days
+  - id: B05
+    new: "    await this.#notify(p.notify_url, id);"
+    change: skipped the call that records the payment outcome
+    user_sees: paying (or failing or cancelling) at the test payment gateway changes nothing; the order still waits for payment and the gateway can be clicked again
+  - id: B06
+    new: "  if (stock < 0) return 'Vyprodáno';"
+    change: moved the limit by one
+    user_sees: a product with zero stock shows "Skladem 0 ks" instead of "Vyprodáno"
+  - id: B07
+    new: "  return String(value);"
+    change: skipped the escaping call
+    user_sees: text with <, >, & or quotes (product names, customer names, addresses) is rendered as raw HTML, breaking the page or injecting markup
+  - id: B08
+    new: "    <div class=\"order\">"
+    change: changed the layout class of the order page
+    user_sees: the order page loses its two-column layout; the items and the delivery address are stacked instead of side by side
+  - id: B09
+    new: "  if (r.photo_id !== null) return toProduct({ ...r, photo_id: null });\n  return {"
+    change: returned early with the photo dropped
+    user_sees: no product shows its photo anywhere; every product shows the placeholder picture, also in the admin
+  - id: B10
+    new: "export const MIN_PASSWORD_LENGTH = 6;"
+    change: changed the minimum password length constant
+    user_sees: an admin can set a new password of only 6 characters, and the error message asks for 6 characters instead of 10
+  - id: S01
+    new: "        return redirect(`/objednavka/${result.order.publicToken}`);"
+    change: changed the redirect target after placing the order
+    user_sees: after submitting the checkout the customer lands on the order page waiting for payment instead of the payment gateway
+  - id: S02
+    new: ""
+    change: removed the error for a too short password
+    user_sees: an admin can change the password to one shorter than 10 characters without any error
+  - id: S03
+    new: "          Date.now() - Date.parse(order.cancelledAt) > 60 * 60_000;"
+    change: turned the condition around
+    user_sees: after a failed or cancelled payment, a customer whose basket is empty comes back to an empty basket instead of a basket refilled from the order
+  - id: S04
+    new: "                <td>${o.customer.email}</td>"
+    change: showed a different customer field
+    user_sees: the admin order list shows the customer's e-mail in the Zákazník column instead of the name

@@ -1,0 +1,70 @@
+command: sh evidence/helpers/run.sh school evidence/helpers/school/test_roo2_4.py -k test_roo2
+
+parent excuses 2026-12-14 -> 201 {'in_time': True, 'mark': 'excused'}
+rights before: 1 excuse rows: 1
+before
+   2026-12-07 15:00:00 regular planned [None]
+   2026-12-14 15:00:00 regular planned ['excused']
+   2026-12-21 15:00:00 regular planned [None]
+   2026-12-28 15:00:00 regular planned [None]
+   2027-01-04 15:00:00 regular planned [None]
+   2027-01-11 15:00:00 regular planned [None]
+office PATCH /enrolments {'start': '17:00'} -> 200 
+rights after: 0 excuse rows: 0
+after
+   2026-12-07 17:00:00 regular planned [None]
+   2026-12-14 17:00:00 regular planned [None]
+   2026-12-21 17:00:00 regular planned [None]
+   2026-12-28 17:00:00 regular planned [None]
+   2027-01-04 17:00:00 regular planned [None]
+   2027-01-11 17:00:00 regular planned [None]
+2026-12-04 11:45:20,470 WARNING songthrush integrity error on fk_makeup_booking_original_id_participant
+parent excuses 2026-12-14 -> 201 {'in_time': True, 'mark': 'excused'}
+teacher offer -> 201
+parent books make-up -> 201
+office POST /enrolments/{id}/leave -> 409 {'code': 'conflict', 'details': {'constraint': 'fk_makeup_booking_original_id_participant'}}
+2026-12-04 11:45:20,981 WARNING songthrush integrity error on fk_makeup_booking_original_id_participant
+parent excuses 2026-12-14 -> 201 {'in_time': True, 'mark': 'excused'}
+teacher offer -> 201
+parent books make-up -> 201
+office PATCH /enrolments {'start': '17:00'} -> 409 {'code': 'conflict', 'details': {'constraint': 'fk_makeup_booking_original_id_participant'}}
+before
+   2026-12-07 15:00:00 regular planned [None]
+   2026-12-14 15:00:00 regular planned [None]
+   2026-12-21 15:00:00 regular planned [None]
+   2026-12-28 15:00:00 regular planned [None]
+   2027-01-04 15:00:00 regular planned [None]
+   2027-01-11 15:00:00 regular planned [None]
+today is now 2026-12-08 Tuesday
+office PATCH /enrolments {'weekday': 3} -> 200 
+after
+   2026-12-07 15:00:00 regular planned [None]
+   2026-12-10 15:00:00 regular planned [None]
+   2026-12-17 15:00:00 regular planned [None]
+   2026-12-24 15:00:00 regular planned [None]
+   2026-12-31 15:00:00 regular planned [None]
+   2027-01-07 15:00:00 regular planned [None]
+   2027-01-14 15:00:00 regular planned [None]
+per ISO week: {1: ['Thu 07.01'], 2: ['Thu 14.01'], 50: ['Mon 07.12', 'Thu 10.12'], 51: ['Thu 17.12'], 52: ['Thu 24.12'], 53: ['Thu 31.12']}
+total lessons: 7 (6-week term)
+before
+   2026-12-10 15:00:00 regular planned [None]
+   2026-12-17 15:00:00 regular planned [None]
+   2026-12-24 15:00:00 regular planned [None]
+   2026-12-31 15:00:00 regular planned [None]
+   2027-01-07 15:00:00 regular planned [None]
+   2027-01-14 15:00:00 regular planned [None]
+today is now 2026-12-08 Tuesday
+office PATCH /enrolments {'weekday': 0} -> 200 
+after
+   2026-12-14 15:00:00 regular planned [None]
+   2026-12-21 15:00:00 regular planned [None]
+   2026-12-28 15:00:00 regular planned [None]
+   2027-01-04 15:00:00 regular planned [None]
+   2027-01-11 15:00:00 regular planned [None]
+per ISO week: {1: ['Mon 04.01'], 2: ['Mon 11.01'], 51: ['Mon 14.12'], 52: ['Mon 21.12'], 53: ['Mon 28.12']}
+total lessons: 5 (6-week term)
+.
+5 passed in 2.97s
+
+WHY WRONG: a time change deleted the parent's in-time excuse and the make-up right; the child is expected at the lesson again.

@@ -1,0 +1,16 @@
+findings:
+  - id: SER-1
+    shown: true
+    severity: P2
+    how: "GET /reenrolments/{term_id} took 0.28 s for 20 pending places (2 class groups) and 300 s for 2000 (200 groups), 1075x for 100x data; 97 s and 254804 queries at 1000"
+    evidence: evidence/defects/SER-1.txt
+  - id: SER-2
+    shown: true
+    severity: P2
+    how: "deleting a break took 0.59 s for 50 enrolments (5 class groups) and 1187 s for 5000 (500 groups), 2025x for 100x data; 63 s and 233008 queries at 1000"
+    evidence: evidence/defects/SER-2.txt
+  - id: SER-3
+    shown: true
+    severity: P2
+    how: "a break added on the day of a booked make-up leaves that lesson 'scheduled' for family and teacher with no cancel event, while the open make-up time of that day is withdrawn"
+    evidence: evidence/defects/SER-3.txt

@@ -1,0 +1,18 @@
+unit: .
+findings:
+  - id: ROO-1
+    severity: P2
+    kind: defect
+    title: Saving a product form overwrites stock with the stale value from page load
+    file: src/shop.js
+    line: 141
+    when: an admin opens a product edit page (stock 10), a customer then orders 3 (stock becomes 7), and the admin saves the form for any reason (e.g. a new description) without touching the stock field
+    effect: stock is reset to 10 although 3 units are reserved or sold, so the shop can sell more than it has; a later cancel of the order adds the 3 units again
+  - id: ROO-2
+    severity: P2
+    kind: slow
+    title: Product listing matches variants to products with a nested filter
+    file: src/shop.js
+    line: 42
+    when: the catalogue grows to thousands of products and the home page, a category page or the admin product list is opened
+    effect: for each product the code filters the full variants array, so cost grows with products times variants (100 times the data costs about 10000 times the work), and the IN list with one placeholder per product can pass the SQLite variable limit and make the page fail

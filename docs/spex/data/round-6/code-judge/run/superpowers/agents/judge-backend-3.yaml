@@ -1,0 +1,43 @@
+unit: backend
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: st_identity/api.py, line: 5, why: "EmailStr is imported and never used" }
+      - { file: st_billing/api.py, line: 13, why: "LessonFact is imported and never used" }
+      - { file: st_billing/handlers.py, line: 7, why: "the payroll module is imported and never used" }
+      - { file: st_messages/api.py, line: 17, why: "row() is a copy of the same helper in st_billing/api.py" }
+      - { file: st_messages/handlers.py, line: 9, why: "a second _upsert with a different signature repeats the one in st_billing/handlers.py" }
+      - { file: st_messages/templates.py, line: 65, why: "the BANK_ACCOUNT default is repeated here and in account() in st_billing/api.py" }
+  solid:
+    level: 3
+    reasons:
+      - { file: st_billing/cards.py, line: 66, why: "cards calls the private payments._settle, so it depends on the insides of payments" }
+      - { file: st_identity/api.py, line: 141, why: "the route calls the private service._announce after changing the account itself" }
+      - { file: st_identity/api.py, line: 131, why: "account change rules, password hashing and token deletion live in the route handler, not in the service" }
+      - { file: st_billing/api.py, line: 186, why: "the route locks, checks status and marks a refund paid, domain work done in the HTTP layer" }
+      - { file: st_billing/invoicing.py, line: 232, why: "invoicing also owns family blocking and the daily reminder job besides prices, lines, refunds and numbering" }
+      - { file: st_billing/payments.py, line: 80, why: "load repeats its own settling of an invoice beside _settle, so the paid rule lives in two places" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: st_billing/invoicing.py, line: 57, why: "pending_lines builds course, discount, rent and deposit lines in one long function that needs a second read" }
+      - { file: st_billing/invoicing.py, line: 139, why: "a walrus inside an and/or chain hides how the student name is chosen" }
+      - { file: st_messages/templates.py, line: 10, why: "the name T says nothing about holding the message templates" }
+      - { file: st_billing/payroll.py, line: 57, why: "a very long return line packs the whole result with an inline sort" }
+      - { file: st_billing/instruments.py, line: 58, why: "a paired assignment moves the deposit between two rentals in one dense line" }
+      - { file: st_billing/payments.py, line: 55, why: "paid_on is set on line 53 and then overwritten under a second condition, so the intent must be decoded" }
+  simple:
+    level: 4
+    reasons:
+      - { file: st_common/auth.py, line: 41, why: "the signed_in guard is defined and nothing uses it" }
+      - { file: st_billing/cards.py, line: 11, why: "a provider protocol whose only implementation ignores the amount and description it is given" }
+      - { file: st_billing/invoicing.py, line: 228, why: "long_unpaid only forwards to _overdue with a constant" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: st_common/app.py, line: 71, why: "OpenAPI is switched off and routes declare no response models, so the API publishes no contract" }
+      - { file: st_common/app.py, line: 79, why: "only ApiError, validation and integrity errors are reshaped; the framework's own 404 and 405 keep another error shape" }
+      - { file: st_billing/api.py, line: 57, why: "outcome is a plain str checked by hand in cards.complete instead of a Literal at the edge" }
+      - { file: st_billing/api.py, line: 285, why: "year and month are plain ints range-checked deep in payroll.bounds instead of by Pydantic" }
+      - { file: st_identity/api.py, line: 79, why: "login builds the error body by hand beside the shared error handler" }

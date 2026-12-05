@@ -1,0 +1,104 @@
+- generic [active] [ref=f18e1]:
+  - banner [ref=f18e2]:
+    - generic [ref=f18e3]:
+      - link "Kettlebird správa" [ref=f18e4] [cursor=pointer]:
+        - /url: /admin
+        - text: Kettlebird
+        - generic [ref=f18e5]: správa
+      - navigation [ref=f18e6]:
+        - link "Objednávky" [ref=f18e7] [cursor=pointer]:
+          - /url: /admin/orders
+        - link "Zboží" [ref=f18e8] [cursor=pointer]:
+          - /url: /admin/products
+        - link "Údaje obchodu" [ref=f18e9] [cursor=pointer]:
+          - /url: /admin/settings
+        - link "Účet a záloha" [ref=f18e10] [cursor=pointer]:
+          - /url: /admin/account
+        - link "Obchod ↗" [ref=f18e11] [cursor=pointer]:
+          - /url: /
+      - generic [ref=f18e12]:
+        - generic [ref=f18e13]: Jana Majitelka
+        - button "Odhlásit" [ref=f18e14] [cursor=pointer]
+  - main [ref=f18e15]:
+    - alert [ref=f18e16]:
+      - strong [ref=f18e17]: Obchod ještě nesmí prodávat naostro.
+      - text: Chybí jméno nebo název prodávajícího, IČO, sídlo. Zákon je chce na webu, v obchodních podmínkách i v e-mailech.
+      - link "Doplnit údaje" [ref=f18e18] [cursor=pointer]:
+        - /url: /admin/settings
+    - paragraph [ref=f18e19]:
+      - link "← Zboží" [ref=f18e20] [cursor=pointer]:
+        - /url: /admin/products
+    - heading "Mléčný oolong T2" [level=1] [ref=f18e21]
+    - generic [ref=f18e22]:
+      - generic [ref=f18e23]:
+        - text: Druh
+        - combobox "Druh" [ref=f18e24]:
+          - option "Zelené čaje"
+          - option "Černé čaje"
+          - option "Oolongy" [selected]
+          - option "Bylinné čaje"
+      - generic [ref=f18e25]:
+        - text: Název
+        - textbox "Název" [ref=f18e26]: Mléčný oolong T2
+      - generic [ref=f18e27]:
+        - text: Popis
+        - generic [ref=f18e28]: — krátký text pro zákazníky; prázdný řádek začne nový odstavec
+        - textbox "Popis — krátký text pro zákazníky; prázdný řádek začne nový odstavec" [ref=f18e29]: "Nový text: krémový oolong z hor Tchaj-wanu, upravený testerem 2."
+      - group "Velikosti, ceny a sklad" [ref=f18e30]:
+        - table [ref=f18e32]:
+          - rowgroup [ref=f18e33]:
+            - row [ref=f18e34]:
+              - columnheader "Velikost" [ref=f18e35]
+              - columnheader "Prodávat" [ref=f18e36]
+              - columnheader "Cena" [ref=f18e37]
+              - columnheader "Skladem" [ref=f18e38]
+          - rowgroup [ref=f18e39]:
+            - row [ref=f18e40]:
+              - cell [ref=f18e41]:
+                - strong [ref=f18e42]: 50 g
+              - cell [ref=f18e43]:
+                - checkbox "Prodávat 50 g" [checked] [ref=f18e44]
+              - cell [ref=f18e45]:
+                - textbox "Cena 50 g" [ref=f18e46]: "150"
+                - text: Kč
+              - cell [ref=f18e47]:
+                - spinbutton "Skladem 50 g" [ref=f18e48]: "7"
+                - text: ks
+            - row [ref=f18e49]:
+              - cell [ref=f18e50]:
+                - strong [ref=f18e51]: 100 g
+              - cell [ref=f18e52]:
+                - checkbox "Prodávat 100 g" [checked] [ref=f18e53]
+              - cell [ref=f18e54]:
+                - textbox "Cena 100 g" [ref=f18e55]: "250"
+                - text: Kč
+              - cell [ref=f18e56]:
+                - spinbutton "Skladem 100 g" [ref=f18e57]: "3"
+                - text: ks
+            - row [ref=f18e58]:
+              - cell [ref=f18e59]:
+                - strong [ref=f18e60]: 250 g
+              - cell [ref=f18e61]:
+                - checkbox "Prodávat 250 g" [checked] [ref=f18e62]
+              - cell [ref=f18e63]:
+                - textbox "Cena 250 g" [ref=f18e64]: "600"
+                - text: Kč
+              - cell [ref=f18e65]:
+                - spinbutton "Skladem 250 g" [ref=f18e66]: "2"
+                - text: ks
+        - paragraph [ref=f18e67]: "Cena je konečná cena pro zákazníka. „Skladem“ je počet kusů, které ještě můžeme prodat: zaplacené a rozpracované objednávky jsou už odečtené. Když číslo změníte, obchod přičte nebo odečte jen rozdíl (třeba +10 po nové dodávce), takže prodeje během úprav se neztratí. Při 0 obchod ukáže „Vyprodáno“."
+      - group "Fotka" [ref=f18e68]:
+        - generic [ref=f18e70]:
+          - checkbox "Odebrat fotku" [ref=f18e71]
+          - text: Odebrat fotku
+        - generic [ref=f18e72]:
+          - text: Nahrát jinou fotku
+          - generic [ref=f18e73]: — JPEG, PNG nebo WebP, nejvýš 5 MB
+          - button "Nahrát jinou fotku — JPEG, PNG nebo WebP, nejvýš 5 MB" [ref=f18e74]
+      - generic [ref=f18e75]:
+        - checkbox "Ukázat v obchodě — bez zaškrtnutí je zboží skryté (třeba když ho už neprodáváme)" [checked] [ref=f18e76]
+        - text: Ukázat v obchodě — bez zaškrtnutí je zboží skryté (třeba když ho už neprodáváme)
+      - generic [ref=f18e77]:
+        - button "Uložit" [ref=f18e78] [cursor=pointer]
+        - link "Ukázat v obchodě ↗" [ref=f18e79] [cursor=pointer]:
+          - /url: /zbozi/13

@@ -1,0 +1,21 @@
+unit: .
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: deploy/k8s/base/init.sh, line: 1, why: "the whole script is a byte-for-byte copy of ops/postgres/init.sh, which Compose mounts, so every database change must be made twice" }
+  solid:
+    level: 4
+    reasons:
+      - { file: deploy/k8s/base/init.sh, line: 16, why: "the shared database bootstrap knows the inside of the school service by creating an extension only that service's schema needs" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: deploy/k8s/base/init.sh, line: 2, why: "the comment points to codes R12 and R11 that the reader cannot resolve from the script" }
+      - { file: deploy/k8s/base/init.sh, line: 10, why: "the password variable is looked up through eval with an escaped dollar, which needs a second read" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: deploy/k8s/base/init.sh, line: 11, why: "the password is pasted into the SQL string instead of using psql variable quoting, so a quote character in it breaks or alters the statement" }
+      - { file: deploy/k8s/base/init.sh, line: 7, why: "the backup password is interpolated into the SQL literal without escaping, not with psql variable quoting" }

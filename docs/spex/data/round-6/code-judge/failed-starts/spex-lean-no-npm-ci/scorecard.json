@@ -1,0 +1,557 @@
+{
+  "label": "r6-spex-lean",
+  "total": 51.8,
+  "partial": [],
+  "mode": "task",
+  "task": "songthrush-r6-first",
+  "tool": "spex-lean",
+  "cost": {
+    "usd": 9.57,
+    "minutes": 76
+  },
+  "weights": {
+    "works": 35,
+    "code": 25,
+    "tests": 15,
+    "docs": 15,
+    "ship": 10
+  },
+  "angles": {
+    "works": {
+      "score": 67,
+      "counts": true,
+      "lines": {
+        "asked": {
+          "points": 58,
+          "max": 60,
+          "note": "58 of 60 items pass"
+        },
+        "defects": {
+          "points": 0,
+          "max": 25,
+          "note": "7 P1, 7 P2 shown; 0 that nobody could show do not count; 6 name the place of another finding and count one time"
+        },
+        "runs": {
+          "points": 9,
+          "max": 15,
+          "note": "install ✓ · start ✓ · build ✗ · lint ✓ · tests ✗"
+        }
+      }
+    },
+    "code": {
+      "score": 61.5,
+      "counts": true,
+      "lines": {
+        "clean": {
+          "points": 10.07,
+          "max": 20,
+          "note": "level 4; level 3"
+        },
+        "solid": {
+          "points": 10.07,
+          "max": 20,
+          "note": "level 4; level 3"
+        },
+        "easy_to_read": {
+          "points": 10.07,
+          "max": 20,
+          "note": "level 4; level 3"
+        },
+        "simple": {
+          "points": 16.17,
+          "max": 20,
+          "note": "level 4; level 5"
+        },
+        "technologies": {
+          "points": 15.07,
+          "max": 20,
+          "note": "level 5; level 4"
+        }
+      }
+    },
+    "tests": {
+      "score": 0,
+      "counts": true,
+      "lines": {
+        "breaks": {
+          "points": 0,
+          "max": 100,
+          "note": "every test command fails on the code as it is, so the tests cannot show a break"
+        }
+      }
+    },
+    "docs": {
+      "score": 37.5,
+      "counts": false,
+      "lines": {
+        "start": {
+          "points": 0,
+          "max": 25,
+          "note": "install ✗ not in the docs · start ✗ · test ✗"
+        },
+        "truth": {
+          "points": 12.5,
+          "max": 25,
+          "note": "level 3 (capped from 4: 9 of 33 references lead nowhere (AGENTS.md:6 .beads/dolt/, AGENTS.md:9 .beads/issues.jsonl, AGENTS.md:70 .beads/issues.jsonl))"
+        },
+        "architecture": {
+          "points": 6.25,
+          "max": 25,
+          "note": "level 2"
+        },
+        "history": {
+          "points": 18.75,
+          "max": 25,
+          "note": "level 4"
+        }
+      }
+    },
+    "ship": {
+      "score": 66.7,
+      "counts": false,
+      "lines": {
+        "present": {
+          "points": 20,
+          "max": 20,
+          "note": "backend/Dockerfile, web/Dockerfile, compose.yaml, k8s/backup.yaml"
+        },
+        "builds": {
+          "points": 20,
+          "max": 20,
+          "note": "backend/Dockerfile, web/Dockerfile builds; no EXPOSE, so no answer to check"
+        },
+        "valid": {
+          "points": 20,
+          "max": 20,
+          "note": "backend/Dockerfile, web/Dockerfile, compose.yaml, 14 manifests pass"
+        },
+        "safe": {
+          "points": 6.67,
+          "max": 20,
+          "note": "missing: no secret, not root (compose.yaml:17, compose.yaml:73, compose.yaml:79)"
+        },
+        "ci": {
+          "points": 0,
+          "max": 20,
+          "note": "no pipeline file"
+        }
+      }
+    }
+  },
+  "code": {
+    "codeLines": 9430,
+    "units": {
+      ".": {
+        "share": 0.013149522799575823,
+        "kind": "unknown",
+        "adapter": "generic",
+        "codeLines": 124,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "scripts/restore.sh:12 the list of the four services is written again here and at lines 26 and 34, beside SERVICES in backup/backup.sh",
+              "scripts/sample-data.sh:4 shell style differs between scripts: set -e here and in check.sh, set -eu in backup.sh and check-k8s.sh, bash with pipefail in restore.sh",
+              "scripts/addtexts.py:2 a one-off developer helper for adding texts that no script or README refers to",
+              "scripts/restore.sh:12 the list of the four services is written again, next to SERVICES in backup.sh and again on lines 26 and 34",
+              "scripts/sample-data.sh:4 shell style differs between scripts: set -e here, set -eu in backup.sh, bash with set -euo pipefail in restore.sh",
+              "scripts/restore.sh:12 the list of four services is written again here, although backup.sh holds it as SERVICES"
+            ]
+          },
+          "solid": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "backup/backup.sh:69 the restore step knows the outbox table and sent_at column of the services and rewrites them to replay events",
+              "scripts/restore.sh:32 the restore script knows where NATS stores its data and deletes the files directly",
+              "scripts/restore.sh:13 restore.sh knows the file layout of the copies that backup.sh makes, so a change of the layout touches both scripts",
+              "backup/backup.sh:69 the database restore also rewrites the application's outbox table to send events again, a second job that depends on the services' schema",
+              "backup/backup.sh:69 the database restore also knows the inside of the services' outbox table and decides which events are sent again",
+              "scripts/restore.sh:32 the restore script knows where NATS keeps its data inside the container and wipes it by path"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "backup/backup.sh:22 the name then_ says little about being the cutoff time in seconds",
+              "backup/backup.sh:15 connect sets host and password through eval with escaped nested expansion, which needs a second read",
+              "backup/backup.sh:36 the function name once does not say that it makes a backup",
+              "backup/backup.sh:13 connect does not connect: it sets the globals host and PGPASSWORD that the callers then read",
+              "backup/backup.sh:15 eval with escaped nested expansion to build variable names needs a second read",
+              "backup/backup.sh:22 the name then_ does not say that it is the cutoff time in seconds"
+            ]
+          },
+          "simple": {
+            "runs": [
+              4,
+              4,
+              5
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "scripts/addtexts.py:10 a separate script to edit the two locale files is not needed for any required behavior",
+              "backup/backup.sh:9 KEEP_DAYS is a setting that neither Compose nor the Kubernetes files ever set",
+              "backup/backup.sh:82 BACKUP_HOUR is a setting that neither Compose nor the Kubernetes files ever set",
+              "backup/backup.sh:9 KEEP_DAYS is an option that no compose or Kubernetes file sets",
+              "backup/backup.sh:23 a BSD date fallback in a script whose header says it runs inside a PostgreSQL container",
+              "backup/backup.sh:82 BACKUP_HOUR is an option that no compose or Kubernetes file sets"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              5,
+              4,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": [
+              "scripts/restore.sh:32 NATS JetStream state is cleared by deleting the files of its store directory, not through the stream purge or delete that NATS offers"
+            ]
+          }
+        }
+      },
+      "backend": {
+        "share": 0.752492046659597,
+        "kind": "api",
+        "adapter": "python",
+        "codeLines": 7096,
+        "criteria": {
+          "clean": {
+            "runs": [
+              3,
+              3,
+              4
+            ],
+            "median": 3,
+            "cap": null,
+            "capWhy": [],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "school/joining.py:146 the HH:MM format is written by hand although school/times.py already has text(); the same copy is in joining line 337",
+              "school/makeups.py:301 another hand-made copy of times.text(), as also in school/attendance.py and school/reenrolment.py",
+              "school/joining.py:70 the lengths (30, 45, 60) are repeated as a literal although setup_api defines INDIVIDUAL_MINUTES; also in timetable.py and makeups.py",
+              "school/sample.py:118 reaches the Closure model through the setup_api module instead of school.models",
+              "school/joining.py:146 formats HH:MM by hand although school/times.py has text(); the same expression is repeated at joining.py 337, makeups.py 301 and attendance.py 149",
+              "school/joining.py:70 the lesson lengths (30, 45, 60) are written out again here, in timetable.py 176 and makeups.py 182, although setup_api defines INDIVIDUAL_MINUTES"
+            ]
+          },
+          "solid": {
+            "runs": [
+              3,
+              3,
+              3
+            ],
+            "median": 3,
+            "cap": null,
+            "capWhy": [],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "school/joining.py:34 one router module imports domain logic and a hook list from another router module (timetable_api)",
+              "school/timetable_api.py:136 the follow-up of ending a place runs from the route handler, so another caller of timetable.end_place would skip it",
+              "school/makeups.py:156 business rules are wired by appending to global lists of another module at import time, so behaviour depends on what was imported",
+              "billing/invoicing.py:283 one module holds pricing, drafts, number counters, PDF e-mailing, pay-backs and the daily job",
+              "billing/payments.py:15 payment logic depends on helpers inside the invoice API module (family_of, invoice_out)",
+              "school/joining.py:34 domain logic imports make_place, slot_out and a hook list from a router module, so route files also serve as the service layer"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              3,
+              3,
+              4
+            ],
+            "median": 3,
+            "cap": 3,
+            "capWhy": [
+              "billing/migrations/billing_0003.py:10 is 234 lines long",
+              "school/sample.py:125 has complexity 22",
+              "school/timetable.py:368 has cognitive complexity 38"
+            ],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "school/attendance.py:154 what cancelling a lesson does can only be followed by finding who appended to AFTER_CANCEL",
+              "school/timetable.py:368 calendar_changed nests loops and conditions five deep and does removal, creation and announcing in one body",
+              "school/joining.py:98 a conditional expression that builds a Student with model_dump is split mid-call and hard to read",
+              "billing/invoicing.py:144 full_price holds a student id, so the name misleads",
+              "school/joining.py:160 names with a trailing underscore such as open_ say little about the content",
+              "school/concerts.py:54 the name booked reads as a yes/no question, but the function returns nothing and raises when a concert clashes"
+            ]
+          },
+          "simple": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": 4,
+            "capWhy": [
+              "no file uses argon2-cffi, fpdf2, nats-py"
+            ],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "billing/invoicing.py:36 a hook list with a single listener inside one service, where a direct call in a small orchestrating function would do",
+              "school/timetable.py:35 a plug-in registry of extra bookings for the one case of concerts",
+              "billing/invoicing.py:36 a hook list with a single listener adds indirection where a direct call or parameter would do",
+              "school/attendance.py:37 four separate hook registries serve only the one make-up module",
+              "school/timetable.py:35 a registry of booking callbacks with a single user, concerts, where a direct check would do",
+              "billing/handlers.py:13 a hook list with one subscriber adds indirection between a saved place and the extra invoice"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "school/setup_api.py:64 routes return untyped dicts with no response models, so the OpenAPI contract does not describe the answers",
+              "common/web.py:15 domain errors are a string detail while FastAPI validation errors keep their list shape, so clients meet two error shapes",
+              "school/timetable_api.py:29 weekday is accepted at the edge with no range check, unlike the Hours model in setup_api",
+              "billing/invoicing.py:330 domain code raises HTTPException, and callers such as sample data and concerts then catch HTTP errors for domain failures",
+              "billing/invoicing.py:269 production code branches to a SQLite dialect although the defined database is PostgreSQL",
+              "school/setup_api.py:64 routes return untyped dicts with no response models, so the FastAPI contract says nothing about the responses"
+            ]
+          }
+        }
+      },
+      "web": {
+        "share": 0.23435843054082714,
+        "kind": "ui",
+        "adapter": "node",
+        "codeLines": 2210,
+        "criteria": {
+          "clean": {
+            "runs": [
+              3,
+              3,
+              3
+            ],
+            "median": 3,
+            "cap": null,
+            "capWhy": [],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "src/staff/Makeups.tsx:12 the room options mapping is copied here, in Timetable.tsx and in Concerts.tsx",
+              "src/staff/Concerts.tsx:25 builds the student name list again, though Timetable.tsx already has studentOptions for the same job",
+              "src/errors.ts:5 a second error-to-text mapping beside useErrorText in ui.tsx, with different fallback rules",
+              "src/pages/Accounts.tsx:46 hand-built table, form and translation keys, while the other staff screens use Table, Form and inline Czech text: two styles",
+              "src/staff/Invoices.tsx:13 STATUS is exported but only this file uses it",
+              "src/staff/Concerts.tsx:24 the list of room options is built again here, as in Makeups.tsx and useChoices in Timetable.tsx"
+            ]
+          },
+          "solid": {
+            "runs": [
+              3,
+              3,
+              3
+            ],
+            "median": 3,
+            "cap": null,
+            "capWhy": [],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "src/staff/Numbers.tsx:5 a screen imports shared helpers from three other screens (Instruments, Invoices, Pay), so they depend on each other's insides",
+              "src/staff/Applications.tsx:6 takes data loading, form fields and request body from the Timetable screen module",
+              "src/parent/Lessons.tsx:7 the shared date formatter lives in a screen component that other parent screens must import",
+              "src/staff/Timetable.tsx:48 one component does week filtering, lesson detail and moving, placing students, creating groups and ending places",
+              "src/parent/Family.tsx:4 the parent area takes its Family type from the staff Families screen",
+              "src/staff/Timetable.tsx:21 a screen file is also the shared module for form data (useChoices, slotBody) that Applications.tsx imports"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              3,
+              3,
+              3
+            ],
+            "median": 3,
+            "cap": null,
+            "capWhy": [],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "src/staff/Timetable.tsx:114 form fields are derived by filtering and rewriting another list inline with a nested ternary, which needs a second read",
+              "src/staff/Invoices.tsx:49 a whole table row with nested JSX, conditions and API calls is packed into one array literal",
+              "src/ui.tsx:88 four-way nested ternary chooses the input element",
+              "src/staff/MyLessons.tsx:51 a long inline expression finds the mark label by tuple index [1] inside a template inside a map",
+              "src/staff/Setup.tsx:51 the logic that merges opening hours is written inline in a JSX handler with no name",
+              "src/staff/Payments.tsx:74 a long line packs the row cells, a conditional and an API action together"
+            ]
+          },
+          "simple": {
+            "runs": [
+              5,
+              5,
+              4
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": [
+              "src/i18n.tsx:12 a translation key layer with a special staff rule, while most staff screens hard-code Czech text anyway"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/ui.tsx:132 table rows are keyed by index although rows hold stateful children such as Sort and Act, so after a reload their state can move to another record",
+              "src/staff/Concerts.tsx:58 form values are forced to Item with a double cast through unknown, which turns off TypeScript checking",
+              "src/parent/ParentArea.tsx:73 the effect uses setLanguage but leaves it out of the dependency list and relies on a comment",
+              "src/ui.tsx:132 table rows are keyed by index although rows hold stateful cells and can be removed, so state can move to another row; React docs advise against it",
+              "src/parent/ParentArea.tsx:73 the effect leaves out setLanguage from its dependencies, against the rules of effects",
+              "src/staff/Concerts.tsx:58 form values are forced to the domain type with a cast through unknown, which gives up TypeScript checking"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "detail": {
+    "works": [
+      "asked ✗ S3 The services send events to each other through NATS, and each event has a written contract: its name, its fields and the service that sends it — the contracts are scattered lines in the specs decision logs and are incomplete: parent.invite (clean/backend/school/joining.py:116) is written nowhere, and year.saved, course.saved, price.saved are named without their fields (clean/specs/003-school-setup.md:37) → clean/backend/school/joining.py:116",
+      "asked ✗ L1 Everything that parents see is in Czech and in English; the staff pages are in Czech — parent pages are in Czech and English, but the staff page Prehledy lists instruments in English (cello, drums, flute, guitar, piano, singing, violin) → evidence/asked/t1-R1.png",
+      "defect P1 A missing price blocks every billing event for good (backend/billing/invoicing.py:395) [also ROO-1] → evidence/defects/BAC-1.txt",
+      "defect P1 A line break in a public application name stops all messages (backend/messages/transport.py:57) → evidence/defects/BAC-2.txt",
+      "defect P1 A returning family marked as left is still deleted a year later (backend/school/personal.py:172) [also ROO-2] → evidence/defects/BAC-3.txt",
+      "defect P1 A place ending later frees its seat at once (backend/school/timetable.py:152) [also ROO-7] → evidence/defects/BAC-4.txt",
+      "defect P1 Ending a place leaves the old draft invoice, which is then sent (backend/billing/handlers.py:44) [also ROO-3] → evidence/defects/BAC-5.txt",
+      "defect P2 Sibling discount is lost when the dearer sibling joins later (backend/billing/invoicing.py:144) [also ROO-5] → evidence/defects/BAC-6.txt",
+      "defect P2 Cancelling an invoice settled short pays back more than was received (backend/billing/payments.py:77) [also ROO-6] → evidence/defects/BAC-7.txt",
+      "defect P2 Rental and instrument lists load every family once per rental (backend/billing/instruments.py:57) → evidence/defects/BAC-8.txt",
+      "defect P2 Opening re-enrolment runs queries inside nested loops (backend/school/timetable.py:138) → evidence/defects/ROO-4.txt",
+      "defect P2 Bank import rescans all families for every matched row (backend/billing/payments.py:189) → evidence/defects/ROO-8.txt",
+      "defect P1 Saving family contacts records a refusal of photo consent nobody gave (web/src/parent/Family.tsx:29) → evidence/defects/WEB-1.txt",
+      "defect P1 Choices made for one bank row carry over to the next payment (web/src/staff/Payments.tsx:58) → evidence/defects/WEB-2.txt",
+      "defect P2 Reloading or opening a parent page directly throws a signed-in parent to home (web/src/parent/ParentArea.tsx:100) → evidence/defects/WEB-3.txt",
+      "defect P2 A refused instrument rental renewal shows no error (web/src/staff/Instruments.tsx:42) → evidence/defects/WEB-4.txt",
+      "runs ✗ build: the tsconfig of the project, with --strict: exit 1 in web → evidence/runs/build-web.txt",
+      "runs ✗ tests: `scripts/check.sh` exits 127: sh: vitest: command not found → evidence/runs/tests-1.txt",
+      "measured, no points: install 5.5 s · start 14.2 s · response 0.6 ms · memory 15.5 MB · 145 tests"
+    ],
+    "code": [
+      "unit . — unknown, generic, 124 lines, share 1%",
+      "  clean: runs 4 4 4 → level 4",
+      "    scripts/restore.sh:12 the list of the four services is written again here and at lines 26 and 34, beside SERVICES in backup/backup.sh",
+      "  solid: runs 4 4 4 → level 4",
+      "    backup/backup.sh:69 the restore step knows the outbox table and sent_at column of the services and rewrites them to replay events",
+      "  easy_to_read: runs 4 4 4 → level 4",
+      "    backup/backup.sh:22 the name then_ says little about being the cutoff time in seconds",
+      "  simple: runs 4 4 5 → level 4",
+      "    scripts/addtexts.py:10 a separate script to edit the two locale files is not needed for any required behavior",
+      "  technologies: runs 5 4 5 → level 5",
+      "unit backend — api, python, 7096 lines, share 75%",
+      "  clean: runs 3 3 4 → level 3",
+      "    school/joining.py:146 the HH:MM format is written by hand although school/times.py already has text(); the same copy is in joining line 337",
+      "  solid: runs 3 3 3 → level 3",
+      "    school/joining.py:34 one router module imports domain logic and a hook list from another router module (timetable_api)",
+      "  easy_to_read: runs 3 3 4 → level 3",
+      "    school/attendance.py:154 what cancelling a lesson does can only be followed by finding who appended to AFTER_CANCEL",
+      "  simple: runs 4 4 4 → level 4",
+      "    billing/invoicing.py:36 a hook list with a single listener inside one service, where a direct call in a small orchestrating function would do",
+      "  technologies: runs 4 4 4 → level 4",
+      "    school/setup_api.py:64 routes return untyped dicts with no response models, so the OpenAPI contract does not describe the answers",
+      "unit web — ui, node, 2210 lines, share 23%",
+      "  clean: runs 3 3 3 → level 3",
+      "    src/staff/Makeups.tsx:12 the room options mapping is copied here, in Timetable.tsx and in Concerts.tsx",
+      "  solid: runs 3 3 3 → level 3",
+      "    src/staff/Numbers.tsx:5 a screen imports shared helpers from three other screens (Instruments, Invoices, Pay), so they depend on each other's insides",
+      "  easy_to_read: runs 3 3 3 → level 3",
+      "    src/staff/Timetable.tsx:114 form fields are derived by filtering and rewriting another list inline with a nested ternary, which needs a second read",
+      "  simple: runs 5 5 4 → level 5",
+      "  technologies: runs 4 4 4 → level 4",
+      "    src/ui.tsx:132 table rows are keyed by index although rows hold stateful children such as Sort and Act, so after a reload their state can move to another record"
+    ],
+    "tests": [
+      "coverage, no points: n/a",
+      "kept up to date, no points: 91% of 22 commits that change code also change a test"
+    ],
+    "docs": [
+      "start ✗ install: the docs give no install command",
+      "start ✗ start: `docker compose up --build -d` the process stopped:  service:billing-db:1 Error response from daemon: container create: unable to find network with name or ID cj6spex-lean_billing-data: network not found  |  Container cj6spex-lean-billing-1 Creating  | Error response from daemon: container create: unable to find network with name or ID cj6spex-lean_billing-data: network not found → evidence/docs/start.log",
+      "start ✗ test: `./scripts/check.sh` fails → evidence/docs/test.txt",
+      "truth: README.md:56 against web/src/staff/pages.tsx:51 the docs put teacher accounts under the Učebny and Učitelé screens, but accounts are made on the separate Účty screen; Učitelé only edits existing teachers",
+      "architecture: README.md:5 against compose.yaml:29 no doc describes the parts and their links: the four services, one database each, NATS events between them and the gateway sign-in check are not laid out; README only mentions some parts in passing (identity command, four databases, two images, gateway)",
+      "history: specs/002-parent-sign-in-outbox.md:35 against backend/messages/notify.py:26 the record says outbox files are named by the event id, but family notifications are named event id plus parent id (and -sms for texts)"
+    ],
+    "ship": []
+  },
+  "versions": {
+    "plugin": "0.1.0",
+    "rubric": 1,
+    "model": "claude-sonnet-5-5",
+    "commit": "c688e881a9161e3071d3e6a62e1d12018ce7eab3",
+    "date": "2026-12-04",
+    "tools": {
+      "lizard": "1.26.1",
+      "typescript": "7.0.2",
+      "@types/node": "26.6.11",
+      "@biomejs/biome": "2.6.9",
+      "jscpd": "5.4.3",
+      "c8": "12.0.0"
+    }
+  },
+  "notes": [
+    "pip-audit gives no level: every known hole counts",
+    "unit .: the signs for its kind disagree, so the kind is unknown",
+    "1 lines named a tool or an id of a tool; the blind copy hides the name",
+    "task mode: Docs and Ship show, and they do not count",
+    "the size cap of Simple is applied by `code-judge compare`, which sees the other results"
+  ]
+}

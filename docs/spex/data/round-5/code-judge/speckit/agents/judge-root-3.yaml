@@ -1,0 +1,16 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: shop/views.py, line: 184, why: "_raise_404 helper used only to raise inside a conditional expression" }
+  solid:
+    level: 4
+    reasons:
+      - { file: shop/views.py, line: 131, why: "checkout view mixes session handling, quote check, customer mapping and error mapping" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: shop/views.py, line: 211, why: "webhook handler nests event branches that could be split" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

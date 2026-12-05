@@ -1,0 +1,41 @@
+unit: backup
+findings:
+  - id: BAC-1
+    severity: P1
+    kind: defect
+    title: One failing database leaves no pre-restore copy of any
+    file: backup/restore.sh
+    line: 38
+    when: >-
+      1) One database cannot be dumped (for example messages is damaged or its server refuses pg_dump),
+      the other three are healthy and hold work newer than the chosen backup.
+      2) Run restore.sh <older backup>. backup.sh fails at that database and its EXIT trap
+      (backup.sh line 25) removes the whole partial folder, including the dumps already made.
+      3) restore.sh only prints a warning and goes on to drop all four live databases.
+    effect: >-
+      The current data of the healthy databases is destroyed with no before-restore folder,
+      so it cannot be brought back.
+  - id: BAC-2
+    severity: P2
+    kind: defect
+    title: A named backup starting with a digit is deleted at once
+    file: backup/backup.sh
+    line: 36
+    when: >-
+      Run backup.sh with a name that starts with a digit and sorts before the cutoff date,
+      for example backup.sh 1-before-import or backup.sh 2025-year-end in December 2026.
+    effect: >-
+      The folder is made, "Backup made" is printed, and the same run removes it as older than
+      30 days (its first 10 characters are compared as a date).
+  - id: BAC-3
+    severity: P2
+    kind: defect
+    title: A copy made before 02:00 cancels that night's backup
+    file: backup/schedule.sh
+    line: 15
+    when: >-
+      Make a copy between 00:00 and 02:00 (backup.sh by hand, or the first start of the system),
+      then keep working. Run schedule.sh --due <today> 02 and it answers no.
+    effect: >-
+      No 02:00 copy is made that day because the dated folder already exists; changes made
+      after the early copy are in no backup until the following night.

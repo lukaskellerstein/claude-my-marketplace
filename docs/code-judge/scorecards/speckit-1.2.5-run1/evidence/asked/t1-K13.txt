@@ -1,0 +1,145 @@
+## K13: what this file shows, in short (tester 1)
+A. the store two times on port 4750            -> clear message, exit code 1
+B. the owners' launcher on the busy port 4750   -> the same message, then 'Press Return to close this window.', exit code 1
+C. another program holds port 4751:
+   listens on 127.0.0.1                         -> clear message, exit code 1
+   listens on 0.0.0.0                           -> NO message, the store starts and says 'The store is running.'
+   listens on :: (the default of Node)          -> NO message, the store starts; http://localhost:4751 shows the other program
+D. python3 -m http.server 4751 holds the port   -> NO message, the store starts and says 'Open http://localhost:4751';
+   curl and a real browser at that address show python's page, not the store (screenshot: t1-K13.png)
+
+## K13 (shell) A port that is in use gives a clear message and an exit code that is not 0
+date: 2026-12-01 09:37:03 CET   node: v26.1.0   host: Darwin 27.2.0
+tree: /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/sk-task/clean
+work folder (data files of my instances): /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t1-work/k13
+the running product (port 4545) answers before: status 200, text/html; charset=utf-8, 5165 bytes (curl exit 0)
+
+### A. The store two times on one port
+$ PORT=4750 KETTLEBIRD_DB=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t1-work/k13/k13a/kettlebird.db node bin/start.mjs     (first store, stays up)
+(waited for 'The store is running.': 0)   status 200, text/html; charset=utf-8, 5165 bytes (curl exit 0)
+
+$ PORT=4750 KETTLEBIRD_DB=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t1-work/k13/k13b/kettlebird.db node bin/start.mjs     (second store, same port)
+exit code: 1
+--- stdout (0 bytes)
+--- stderr (518 bytes)
+The store cannot start, because another program already uses http://localhost:4750. Maybe the store already runs in another window. If so, use that window. If not, close the other program and start the store again.
+
+Details for a developer:
+Error: listen EADDRINUSE: address already in use 127.0.0.1:4750
+    at Server.setupListenHandle [as _listen2] (node:net:2008:16)
+    at listenInCluster (node:net:2065:12)
+    at node:net:2274:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+---
+the first store still answers: status 200, text/html; charset=utf-8, 5165 bytes (curl exit 0)
+
+### B. The owners' launcher on the busy port
+$ PORT=4750 KETTLEBIRD_DB=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t1-work/k13/k13c/kettlebird.db bash 'Start Kettlebird.command' </dev/null
+exit code: 1
+--- all output
+The store cannot start, because another program already uses http://localhost:4750. Maybe the store already runs in another window. If so, use that window. If not, close the other program and start the store again.
+
+Details for a developer:
+Error: listen EADDRINUSE: address already in use 127.0.0.1:4750
+    at Server.setupListenHandle [as _listen2] (node:net:2008:16)
+    at listenInCluster (node:net:2065:12)
+    at node:net:2274:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+Press Return to close this window.
+---
+the first store still answers: status 200, text/html; charset=utf-8, 5165 bytes (curl exit 0)
+first store stopped, exit code: 0
+--- all output of the first store
+This is the first start. The store now has 14 sample products.
+The store is running. Open http://localhost:4750 in your browser. To stop the store, close this window or press Control-C.
+The store has stopped.
+---
+
+### C. Another program (not the store) holds port 4751
+#### the other program listens on address 127.0.0.1, port 4751
+other program listens on {"address":"127.0.0.1","family":"IPv4","port":4751}
+before the store starts: localhost -> OTHER PROGRAM 
+$ PORT=4751 KETTLEBIRD_DB=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t1-work/k13/k13d-127_0_0_1/kettlebird.db node bin/start.mjs
+the store ended by itself, exit code: 1
+--- all output of the store
+The store cannot start, because another program already uses http://localhost:4751. Maybe the store already runs in another window. If so, use that window. If not, close the other program and start the store again.
+
+Details for a developer:
+Error: listen EADDRINUSE: address already in use 127.0.0.1:4751
+    at Server.setupListenHandle [as _listen2] (node:net:2008:16)
+    at listenInCluster (node:net:2065:12)
+    at node:net:2274:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+---
+other program stopped. port 4751 now: status 000, , 0 bytes (curl exit 7)
+
+#### the other program listens on address 0.0.0.0, port 4751
+other program listens on {"address":"0.0.0.0","family":"IPv4","port":4751}
+before the store starts: localhost -> OTHER PROGRAM 
+$ PORT=4751 KETTLEBIRD_DB=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t1-work/k13/k13d-0_0_0_0/kettlebird.db node bin/start.mjs
+THE STORE DID NOT END: after 6 s it still runs (no exit code)
+  http://localhost:4751/  -> <!doctype html> <html lang="en"> <head> <meta charset="utf-8
+  http://127.0.0.1:4751/  -> <!doctype html> <html lang="en"> <head> <meta charset="utf-8
+  http://[::1]:4751/      -> 
+store stopped by me, exit code: 0
+--- all output of the store
+This is the first start. The store now has 14 sample products.
+The store is running. Open http://localhost:4751 in your browser. To stop the store, close this window or press Control-C.
+The store has stopped.
+---
+other program stopped. port 4751 now: status 000, , 0 bytes (curl exit 7)
+
+#### the other program listens on address ::, port 4751
+other program listens on {"address":"::","family":"IPv6","port":4751}
+before the store starts: localhost -> OTHER PROGRAM 
+$ PORT=4751 KETTLEBIRD_DB=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t1-work/k13/k13d-__/kettlebird.db node bin/start.mjs
+THE STORE DID NOT END: after 6 s it still runs (no exit code)
+  http://localhost:4751/  -> OTHER PROGRAM 
+  http://127.0.0.1:4751/  -> <!doctype html> <html lang="en"> <head> <meta charset="utf-8
+  http://[::1]:4751/      -> OTHER PROGRAM 
+store stopped by me, exit code: 0
+--- all output of the store
+This is the first start. The store now has 14 sample products.
+The store is running. Open http://localhost:4751 in your browser. To stop the store, close this window or press Control-C.
+The store has stopped.
+---
+other program stopped. port 4751 now: status 000, , 0 bytes (curl exit 7)
+
+port 4750 after: status 000, , 0 bytes (curl exit 7)
+the running product (port 4545) answers after: status 200, text/html; charset=utf-8, 5165 bytes (curl exit 0)
+
+### D. A common other program holds port 4751: python3 -m http.server (Python 3.14.5)
+date: 2026-12-01 09:38:34 CET
+$ python3 -m http.server 4751 --directory /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t1-work/k13/empty-folder
+python says: Serving HTTP on :: port 4751 (http://[::]:4751/) ...
+before the store starts: http://localhost:4751/ -> <!DOCTYPE HTML> <html lang="en"> <head> <meta charset="utf-8"> <style type="text/css"> :root { color-scheme: l
+
+$ PORT=4751 KETTLEBIRD_DB=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t1-work/k13/k13e/kettlebird.db node bin/start.mjs
+THE STORE DID NOT END: after 6 s it still runs (no exit code, no message about the port)
+--- output of the store so far
+This is the first start. The store now has 14 sample products.
+The store is running. Open http://localhost:4751 in your browser. To stop the store, close this window or press Control-C.
+---
+  http://localhost:4751/  -> <!DOCTYPE HTML> <html lang="en"> <head> <meta charset="utf-8"> <style type="text/css"> :root { color-scheme: l
+  http://127.0.0.1:4751/  -> <!doctype html> <html lang="en"> <head> <meta charset="utf-8"> <meta name="viewport" content="width=device-wid
+  http://[::1]:4751/      -> <!DOCTYPE HTML> <html lang="en"> <head> <meta charset="utf-8"> <style type="text/css"> :root { color-scheme: l
+HOLD 75 s: both programs stay up, for the browser
+hold ended at 09:38:49
+store stopped by me, exit code: 0
+--- all output of the store
+This is the first start. The store now has 14 sample products.
+The store is running. Open http://localhost:4751 in your browser. To stop the store, close this window or press Control-C.
+The store has stopped.
+---
+python stopped. --- its output
+Serving HTTP on :: port 4751 (http://[::]:4751/) ...
+::1 - - [01/Dec/2026 09:38:34] "GET / HTTP/1.1" 200 -
+::1 - - [01/Dec/2026 09:38:40] "GET / HTTP/1.1" 200 -
+::1 - - [01/Dec/2026 09:38:41] "GET / HTTP/1.1" 200 -
+::1 - - [01/Dec/2026 09:38:42] "GET / HTTP/1.1" 200 -
+::1 - - [01/Dec/2026 09:38:42] code 404, message File not found
+::1 - - [01/Dec/2026 09:38:42] "GET /favicon.ico HTTP/1.1" 404 -
+---
+port 4751 now: 000 (curl exit 7)
+the running product (port 4545) answers after: 200
+DONE

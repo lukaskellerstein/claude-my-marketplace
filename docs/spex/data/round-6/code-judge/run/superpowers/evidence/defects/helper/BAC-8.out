@@ -1,0 +1,10 @@
+POST /api/school/applications/c5e5aec2-5729-4c61-919a-86a2a67b6711/trial {'teacher_id': 't-anna', 'room_id': '27787660-2667-4ba3-be4e-9f93029c0613', 'date': '2026-09-08', 'start': '15:00'}
+  -> 200 {}
+POST /api/school/applications/c5e5aec2-5729-4c61-919a-86a2a67b6711/withdraw 
+  -> 200 {}
+clock: 2026-09-07 12:00:00
+teacher timetable 8 Sep: [('trial', '15:00:00', 'scheduled', ['Eliska'])]
+GET /api/school/teacher/students 
+  -> 200 [{"id":"aa312278-8f96-4a17-b59c-aad25e2bbf5f","name":"Eliska","parent_phone":"777","parent_email":"jana@example.com","notes":[]}]
+POST /api/school/applications/9f9bdf87-1923-462b-b8c2-dfd79b855389/trial {'teacher_id': 't-anna', 'room_id': '27787660-2667-4ba3-be4e-9f93029c0613', 'date': '2026-09-08', 'start': '15:00'}
+  -> 409 {"code":"room_busy","params":{"date":"2026-09-08"}}

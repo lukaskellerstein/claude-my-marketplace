@@ -1,0 +1,37 @@
+unit: flywheel
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: flywheel_loop/report.py, line: 85, why: "the test for a failed task is written a second time here - a copy of line 78" }
+      - { file: flywheel_loop/__main__.py, line: 45, why: "the defaults 3 and 2 and 15 and 5400 stand here and again in Plan in controller.py line 41" }
+      - { file: flywheel_loop/adjust.py, line: 104, why: "failures.md and history.md are literals again although REPORT_FILES on line 30 names them" }
+      - { file: flywheel_loop/report.py, line: 89, why: "the default label task is written a third time - also on line 63 and in adjust.py line 53" }
+      - { file: flywheel_loop/adjust.py, line: 188, why: "the only print without flush=True while every other print has it" }
+      - { file: flywheel_loop/http.py, line: 27, why: "the attribute detail is stored and nothing reads it" }
+  solid:
+    level: 4
+    reasons:
+      - { file: flywheel_loop/controller.py, line: 122, why: "_score has many jobs - it creates the run and uploads the brain and starts and waits for the evaluations and fills the record and logs the parent's params and ends the run" }
+      - { file: flywheel_loop/controller.py, line: 159, why: "the controller knows that the adjuster keeps its files in a folder named logs and builds the adjust-N path in three places (lines 83 and 110 and 124)" }
+      - { file: flywheel_loop/controller.py, line: 145, why: "the child run starts in _record and ends here with no finally so a failed or stopped evaluation leaves it open while the parent is FAILED" }
+      - { file: flywheel_loop/report.py, line: 17, why: "Iteration is the loop's record with its MLflow run and its job but it lives in the module that writes the reports" }
+      - { file: flywheel_loop/adjust.py, line: 197, why: "transcript writes the file and counts the metrics and returns the last message - three jobs in one function" }
+      - { file: flywheel_loop/adjust.py, line: 108, why: "the model comes from env but its context and output limits are fixed here so another model needs a change of the code" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: flywheel_loop/report.py, line: 62, why: "words is here the task block of usecase.yaml while Words in adjust.py is another thing - one name with two meanings" }
+      - { file: flywheel_loop/report.py, line: 58, why: "the parameter brain is the number of a brain while brain everywhere else is the dict of its files" }
+      - { file: flywheel_loop/mlflow.py, line: 22, why: "TAG_LIMIT is 5000 and clips params too while the comment above it names 8000 and 6000" }
+      - { file: flywheel_loop/adjust.py, line: 88, why: "the retry moves the first session's logs by listing the folder and leaving some names out - it needs a second read" }
+      - { file: flywheel_loop/adjust.py, line: 103, why: "mkdir is chained on the return value of write for the case of an empty brain and no word says why" }
+      - { file: flywheel_loop/controller.py, line: 60, why: "version and words and experiment and parent become attributes only inside run so a reader of _tags or _record must search where they come from" }
+  simple:
+    level: 4
+    reasons:
+      - { file: flywheel_loop/adjust.py, line: 92, why: "the count of sessions is read back from a listing of the folder while the branch above already knows it" }
+      - { file: flywheel_loop/brain.py, line: 71, why: "a second regex parses again the block that the regex on line 66 already matched" }
+      - { file: flywheel_loop/controller.py, line: 106, why: "Adjusted travels beside the Iteration through _decide and _score and _record for its metrics alone - the rest is already in the Iteration" }
+      - { file: flywheel_loop/api.py, line: 53, why: "completed is put into FINAL_STATES and taken out again in the same test" }
+  technologies: { level: 5, reasons: [] }

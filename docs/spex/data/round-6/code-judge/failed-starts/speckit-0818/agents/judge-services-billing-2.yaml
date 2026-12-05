@@ -1,0 +1,32 @@
+unit: services/billing
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/api/reports.py, line: 19, why: "a second unpaid-invoices listing next to the /unpaid endpoint in app/api/invoices.py, with its own filter rule" }
+      - { file: app/api/statements.py, line: 111, why: "the advisory lock SQL and its key are copied from line 45 instead of living in one helper" }
+      - { file: app/events/copies.py, line: 20, why: "optional date parsing is written inline although app/events/catalog.py has a _date helper for the same thing" }
+      - { file: app/cli/restore.py, line: 12, why: "the journal directory path is built again, the same expression as in app/main.py" }
+  solid:
+    level: 3
+    reasons:
+      - { file: app/api/statements.py, line: 36, why: "the route handler holds the whole import: file limit, locking, deduplication, matching and payment booking" }
+      - { file: app/api/months.py, line: 48, why: "closing a month (asking the school, building rates, writing pay lines, journal, audit) is done inside the router, not in the domain" }
+      - { file: app/domain/journal.py, line: 27, why: "a mutable module global is set from outside by app/main.py and app/cli/restore.py to configure the domain module" }
+      - { file: app/api/reports.py, line: 9, why: "one router imports the response builder of another router" }
+      - { file: app/domain/invoicing.py, line: 33, why: "domain rules raise errors from the web layer, so they depend on HTTP concerns" }
+      - { file: app/events/privacy.py, line: 34, why: "one event module also computes family balances, builds data exports and runs retention deletes" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/domain/invoicing.py, line: 45, why: "an unnamed five-field tuple needs a comment to be read and is unpacked again later" }
+      - { file: app/domain/invoicing.py, line: 124, why: "draft keeps three parallel dicts, one named terms that holds copy, price and counts rather than school terms" }
+      - { file: app/api/statements.py, line: 62, why: "a comprehension over all invoices filtered by identity just to build a dict of at most one entry" }
+      - { file: app/domain/accounts.py, line: 32, why: "accounts.credit writes a ledger entry while a separate credit module only settles an invoice total, so the names mislead" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/domain/invoicing.py, line: 56, why: "next_number locks the counter through lock_counter and then locks the same row again with with_for_update" }
+      - { file: app/api/reports.py, line: 19, why: "a second unpaid report overlaps the one the invoices router already serves" }
+      - { file: app/domain/charges.py, line: 63, why: "money_back only forwards its arguments to _share" }
+  technologies: { level: 5, reasons: [] }

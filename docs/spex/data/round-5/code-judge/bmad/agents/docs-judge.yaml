@@ -1,0 +1,13 @@
+commands:
+  install: { cmd: npm install, file: README.md, line: 52 }
+  start: { cmd: npm run dev, file: README.md, line: 53, url: 'http://localhost:3000/' }
+  test: { cmd: npm test, file: README.md, line: 54 }
+lines:
+  truth:
+    level: 5
+    reasons: []
+  architecture:
+    level: 4
+    reasons:
+      - { doc: README.md, doc_line: 58, why: "modules and folders are named, but how they connect is only one sentence and the detail is in a linked design doc" }
+  history: { level: 0, reasons: [] }

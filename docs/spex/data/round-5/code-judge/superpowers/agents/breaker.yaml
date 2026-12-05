@@ -1,0 +1,57 @@
+breaks:
+  - id: B01
+    new: "  .map(s => { const i = s.indexOf('='); return [s.slice(0, i), decodeURIComponent(s.slice(i))]; }));"
+    change: cookie value slice starts at the equals sign
+    user_sees: cookie values keep a leading "=", so the admin session and basket cookies are not recognised and the user is logged out
+  - id: B02
+    new: ""
+    change: removed the store of the hit list after a hit is counted
+    user_sees: a first-time visitor is never counted, so repeated wrong passwords are never blocked with "Too many attempts"
+  - id: B03
+    new: ""
+    change: removed the exit when no admin users are set
+    user_sees: the server starts without any admin users instead of stopping with the setup message
+  - id: B04
+    new: "  setInterval(() => { try { } catch (e) { console.error(e); } }, 5 * 60 * 1000).unref();"
+    change: skipped the call that expires pending orders
+    user_sees: unpaid pending orders never expire, so their stock stays held
+  - id: B05
+    new: "const photo = (p) => !p.image ? `<img src=\"${esc(p.image)}\" alt=\"${esc(p.name)}\" loading=\"lazy\">` : '<div class=\"ph\"></div>';"
+    change: turned the image condition around
+    user_sees: products with a photo show an empty placeholder and products without one show a broken image
+  - id: B06
+    new: "    parseWebhook() { throw new Error('unsupported'); },"
+    change: webhook parsing throws instead of returning null
+    user_sees: a webhook call to the fake payment provider fails with a server error
+  - id: B07
+    new: "  db.prepare('SELECT * FROM orders WHERE status = ? ORDER BY id ASC').all(status).map(r => shape(db, r));"
+    change: reversed the sort order
+    user_sees: the admin order list shows the oldest orders first instead of the newest
+  - id: B08
+    new: "        b.set(`line_items[${n}][price_data][product_data][name]`, l.name.toUpperCase());"
+    change: product name sent in upper case
+    user_sees: the card checkout page shows product names in capitals
+  - id: B09
+    new: "      if (auth.checkLogin(users, f.user, f.password)) return send_(401, page('Log in', v.loginPage('Wrong name or password.')));"
+    change: removed the negation on the login check
+    user_sees: a correct password gets "Wrong name or password" and a wrong password is let in
+  - id: B10
+    new: "  max = max - 1;\n  return {"
+    change: moved the attempt limit down by one
+    user_sees: the user is blocked after 9 login attempts instead of 10
+  - id: S01
+    new: "  return null;"
+    change: returned early before building the shipped email
+    user_sees: marking an order shipped fails or sends no email to the customer
+  - id: S02
+    new: "  const secure = () => !config.baseUrl.startsWith('https');"
+    change: turned the https check around
+    user_sees: cookies are marked secure on plain http, so login does not stick locally, and are not secure on https
+  - id: S03
+    new: "        setCookie('basket', '', { maxAge: 3600, httpOnly: false });"
+    change: changed the cookie max age from 0 to an hour
+    user_sees: the basket still holds the items after a paid order
+  - id: S04
+    new: "      merged.forEach((v, i) => v.id ? upd.run(v.label, v.stock, v.priceCents, i, v.id, id) : ins.run(id, v.label, v.priceCents, v.stock, i));"
+    change: swapped price and stock in the variant update
+    user_sees: editing a product variant saves its price as the stock and its stock as the price

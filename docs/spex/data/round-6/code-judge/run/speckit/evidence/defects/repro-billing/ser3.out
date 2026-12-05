@@ -1,0 +1,20 @@
+2026-12-04 11:45:03,475 INFO httpx HTTP Request: PUT http://testserver/school-details "HTTP/1.1 200 OK"
+2026-12-04 11:45:03,493 INFO httpx HTTP Request: PUT http://testserver/prices "HTTP/1.1 200 OK"
+2026-12-04 11:45:03,508 INFO httpx HTTP Request: PUT http://testserver/prices "HTTP/1.1 200 OK"
+2026-12-04 11:45:03,533 INFO httpx HTTP Request: POST http://testserver/instruments "HTTP/1.1 201 Created"
+2026-12-04 11:45:03,544 INFO httpx HTTP Request: POST http://testserver/rentals "HTTP/1.1 201 Created"
+2026-12-04 11:45:03,598 INFO httpx HTTP Request: POST http://testserver/invoice-runs "HTTP/1.1 200 OK"
+2026-12-04 11:45:03,614 INFO httpx HTTP Request: GET http://testserver/invoices "HTTP/1.1 200 OK"
+2026-12-04 11:45:03,626 INFO httpx HTTP Request: GET http://testserver/invoices "HTTP/1.1 200 OK"
+2026-12-04 11:45:03,638 INFO httpx HTTP Request: POST http://testserver/rentals/ff8288a3-6078-4660-bc7d-a1c8bdbabc92/return "HTTP/1.1 200 OK"
+2026-12-04 11:45:03,657 INFO httpx HTTP Request: POST http://testserver/rentals/ff8288a3-6078-4660-bc7d-a1c8bdbabc92/deposit-repaid "HTTP/1.1 200 OK"
+2026-12-04 11:45:03,669 INFO httpx HTTP Request: GET http://testserver/invoices "HTTP/1.1 200 OK"
+2026-12-04 11:45:03,681 INFO httpx HTTP Request: GET http://testserver/invoices "HTTP/1.1 200 OK"
+POST /instruments {'number': 'H-1', 'type': 'housle'} -> 201 {"id":"848e8b12-2606-4562-bd86-090ef893cec4","number":"H-1","type":"housle","size":"","condition":"","state":"available"}
+POST /rentals {'instrument_id': '848e8b12-2606-4562-bd86-090ef893cec4', 'student_id': 'b89a318f-3fda-40f4-b8ce-7bab8634b95c', 'from_day': '2026-12-04'} -> 201 {"id":"ff8288a3-6078-4660-bc7d-a1c8bdbabc92","instrument_id":"848e8b12-2606-4562-bd86-090ef893cec4","student_id":"b89a318f-3fda-40f4-b8ce-7bab8634b95c","family_id":"ce400ec1-87d7-44e2-959c-f0070851a0d0","from_day":"2026-12-04","returned_on":null,"return_condition":null,"deposit_repaid_on":null,"number":"H-1","type":"housle","student":"Dítě 0","deposit_to_repay":0}
+run: ['2026-0001']
+  invoice 2026-0001 total=2900 owed=2900 state=issued lines=[('rent', 900), ('deposit', 2000)] notes=[]
+POST /rentals/ff8288a3-6078-4660-bc7d-a1c8bdbabc92/return {'returned_on': '2026-12-04', 'condition': 'good'} -> 200 {"id":"ff8288a3-6078-4660-bc7d-a1c8bdbabc92","instrument_id":"848e8b12-2606-4562-bd86-090ef893cec4","student_id":"b89a318f-3fda-40f4-b8ce-7bab8634b95c","family_id":"ce400ec1-87d7-44e2-959c-f0070851a0d0","from_day":"2026-12-04","returned_on":"2026-12-04","return_condition":"good","deposit_repaid_on":null,"number":"H-1","type":"housle","student":"Dítě 0","deposit_to_repay":2000}
+family_balance (nothing was ever paid): {'owed': '2900', 'credit': 2000}
+POST /rentals/ff8288a3-6078-4660-bc7d-a1c8bdbabc92/deposit-repaid  -> 200 {"id":"ff8288a3-6078-4660-bc7d-a1c8bdbabc92","instrument_id":"848e8b12-2606-4562-bd86-090ef893cec4","student_id":"b89a318f-3fda-40f4-b8ce-7bab8634b95c","family_id":"ce400ec1-87d7-44e2-959c-f0070851a0d0","from_day":"2026-12-04","returned_on":"2026-12-04","return_condition":"good","deposit_repaid_on":"2026-12-04","number":"H-1","type":"housle","student":"Dítě 0","deposit_to_repay":0}
+  invoice 2026-0001 total=2900 owed=2900 state=issued lines=[('rent', 900), ('deposit', 2000)] notes=[]

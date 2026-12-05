@@ -1,0 +1,11 @@
+$ cd evidence/defects/helpers && ../../../clean/backend/.venv/bin/python -W ignore bac4.py
+individual violin time
+ end Anna: {'id': 'c011cc03-7d7d-456a-8f81-bc39d71a32ed', 'student_id': '50575bd9-cf7f-4a64-a33d-3b729999f099', 'student': 'Anna X', 'slot_id': '97b4cc5a-b8db-4f9e-b70b-706428d0da9e', 'start_date': '2026-09-01', 'end_date': '2026-10-15', 'status': 'ended'}
+ add Ben to the same slot from 2026-09-07 -> active
+ individual lessons: {'2026-09-07': ['Anna', 'Ben'], '2026-09-14': ['Anna', 'Ben'], '2026-09-21': ['Anna', 'Ben'], '2026-10-05': ['Anna', 'Ben'], '2026-10-12': ['Anna', 'Ben']}
+group theory, size limit 2
+ Cyril while group is full: {'detail': 'group_full'}
+ after ending Anna from 2026-10-15, Cyril from 2026-09-01 -> active
+ group lessons: {'2026-09-02': ['Anna', 'Ben', 'Cyril'], '2026-09-09': ['Anna', 'Ben', 'Cyril'], '2026-09-16': ['Anna', 'Ben', 'Cyril'], '2026-09-23': ['Anna', 'Ben', 'Cyril'], '2026-09-30': ['Anna', 'Ben', 'Cyril'], '2026-10-07': ['Anna', 'Ben', 'Cyril'], '2026-10-14': ['Anna', 'Ben', 'Cyril']}
+
+WHY WRONG: the leaving student still attends until the end date, yet the seat is given away: two in an individual lesson, three in a group of two.

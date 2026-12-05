@@ -1,0 +1,33 @@
+unit: libs/common
+findings:
+  - id: LIB-1
+    severity: P2
+    kind: security
+    title: Unhandled errors are logged unredacted, with the SQL parameters (personal data)
+    file: libs/common/common/web.py
+    line: 60
+    when: >-
+      Run a service the normal way (python -m common.serve). Send a request that ends in an
+      unhandled database error, for example POST /api/school/public/applications with valid
+      fields and a NUL character (JSON "\u0000") inside child_name (Name does not reject it,
+      PostgreSQL does). Then read the service log.
+    effect: >-
+      configure_logging only replaces the root logger's handler. Uvicorn's "uvicorn" logger keeps
+      its own handler and does not propagate, so the traceback skips RedactingFormatter. The
+      SQLAlchemy message carries the bound parameters (Database does not set hide_parameters),
+      so names, email and phone appear in the log in clear text.
+  - id: LIB-2
+    severity: P2
+    kind: defect
+    title: Changing a set-up record only re-checks its new values, so the old day keeps its lessons
+    file: libs/common/common/api.py
+    line: 97
+    when: >-
+      With a timetable that has future Monday lessons in a building, edit that building's Monday
+      opening-hours row (PUT /api/school/opening-hours/{id}) and set weekday to a day that has no
+      row yet (or move it to another building).
+    effect: >-
+      change() overwrites the item before any hook and the changed hook gets only the new values,
+      so only the new building and weekday are re-evaluated. The future Monday lessons stay
+      "planned" although the building now has no Monday opening hours (deleting the same row
+      would have removed or cancelled them).

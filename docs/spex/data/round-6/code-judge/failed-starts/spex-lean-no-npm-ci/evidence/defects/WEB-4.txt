@@ -1,0 +1,4 @@
+Command: browser (Playwright), office on /instruments, in "prodloužit na…" of rental CE-01 chose "2026/27, 1. pololetí" (the term it already has).
+POST /api/billing/rentals/<id>/renew {"term_id":"321c5561-..."} -> 422 {"detail":"terms_out_of_order"}
+After 2 s: elements with role=alert/status: [] ; select value: "" (back to placeholder); uncaught page error: "terms_out_of_order"
+Why wrong: the refusal is never shown to staff, who can believe the rental was renewed. Screenshot: WEB-4.png

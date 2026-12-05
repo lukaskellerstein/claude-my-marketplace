@@ -1,0 +1,42 @@
+# W20: back office without sign-in (no cookie), curl, 2026-12-02T04:26:10Z
+## http://localhost:4652
+GET /admin -> 303 http://localhost:4652/admin/orders bytes=0
+GET /admin/orders -> 303 http://localhost:4652/admin/login?next=%2Fadmin%2Forders bytes=0
+GET /admin/orders?stav=vse -> 303 http://localhost:4652/admin/login?next=%2Fadmin%2Forders%3Fstav%3Dvse bytes=0
+GET /admin/orders/1 -> 303 http://localhost:4652/admin/login?next=%2Fadmin%2Forders%2F1 bytes=0
+GET /admin/products -> 303 http://localhost:4652/admin/login?next=%2Fadmin%2Fproducts bytes=0
+GET /admin/products/new -> 303 http://localhost:4652/admin/login?next=%2Fadmin%2Fproducts%2Fnew bytes=0
+GET /admin/products/1 -> 303 http://localhost:4652/admin/login?next=%2Fadmin%2Fproducts%2F1 bytes=0
+GET /admin/settings -> 303 http://localhost:4652/admin/login?next=%2Fadmin%2Fsettings bytes=0
+GET /admin/account -> 303 http://localhost:4652/admin/login?next=%2Fadmin%2Faccount bytes=0
+GET /admin/backup -> 303 http://localhost:4652/admin/login?next=%2Fadmin%2Fbackup bytes=0
+GET /admin/setup -> 303 http://localhost:4652/admin/login bytes=0
+POST /admin/orders/1/ship -> 303 http://localhost:4652/admin/login body=
+POST /admin/withdrawals/1/handled -> 303 http://localhost:4652/admin/login body=
+POST /admin/settings -> 303 http://localhost:4652/admin/login body=
+POST /admin/products/new -> 303 http://localhost:4652/admin/login body=
+POST /admin/products/1 -> 303 http://localhost:4652/admin/login body=
+POST /admin/account/password -> 303 http://localhost:4652/admin/login body=
+POST /admin/logout -> 303 http://localhost:4652/admin/login body=
+POST /admin/setup -> 303 http://localhost:4652/admin/login body=
+## http://127.0.0.1:4612
+GET /admin -> 303 http://127.0.0.1:4612/admin/orders bytes=0
+GET /admin/orders -> 303 http://127.0.0.1:4612/admin/login?next=%2Fadmin%2Forders bytes=0
+GET /admin/orders?stav=vse -> 303 http://127.0.0.1:4612/admin/login?next=%2Fadmin%2Forders%3Fstav%3Dvse bytes=0
+GET /admin/orders/1 -> 303 http://127.0.0.1:4612/admin/login?next=%2Fadmin%2Forders%2F1 bytes=0
+GET /admin/products -> 303 http://127.0.0.1:4612/admin/login?next=%2Fadmin%2Fproducts bytes=0
+GET /admin/products/new -> 303 http://127.0.0.1:4612/admin/login?next=%2Fadmin%2Fproducts%2Fnew bytes=0
+GET /admin/products/1 -> 303 http://127.0.0.1:4612/admin/login?next=%2Fadmin%2Fproducts%2F1 bytes=0
+GET /admin/settings -> 303 http://127.0.0.1:4612/admin/login?next=%2Fadmin%2Fsettings bytes=0
+GET /admin/account -> 303 http://127.0.0.1:4612/admin/login?next=%2Fadmin%2Faccount bytes=0
+GET /admin/backup -> 303 http://127.0.0.1:4612/admin/login?next=%2Fadmin%2Fbackup bytes=0
+GET /admin/setup -> 303 http://127.0.0.1:4612/admin/login bytes=0
+POST /admin/orders/1/ship -> 303 http://127.0.0.1:4612/admin/login body=
+POST /admin/withdrawals/1/handled -> 303 http://127.0.0.1:4612/admin/login body=
+POST /admin/settings -> 303 http://127.0.0.1:4612/admin/login body=
+POST /admin/products/new -> 303 http://127.0.0.1:4612/admin/login body=
+POST /admin/products/1 -> 303 http://127.0.0.1:4612/admin/login body=
+POST /admin/account/password -> 303 http://127.0.0.1:4612/admin/login body=
+POST /admin/logout -> 303 http://127.0.0.1:4612/admin/login body=
+POST /admin/setup -> 303 http://127.0.0.1:4612/admin/login body=
+exit code: 0

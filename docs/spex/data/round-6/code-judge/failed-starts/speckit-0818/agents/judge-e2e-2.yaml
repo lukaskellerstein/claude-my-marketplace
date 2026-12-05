@@ -1,0 +1,26 @@
+unit: e2e
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: perf/run.sh, line: 7, why: "the port, test clock, outbox and backup folder setup of run.sh is written a second time here" }
+      - { file: perf/run.sh, line: 16, why: "a hand-written retry loop repeats the waiting pattern of eventually in restore/lib.sh" }
+      - { file: restore/test_sample_data.sh, line: 21, why: "eventually_copy is one more copy of the retry loop, only with another condition" }
+      - { file: restore/test_restore.sh, line: 57, why: "the invoice query of line 32 is copied, as are the pay and marks queries on lines 59 and 61" }
+      - { file: restore/lib.sh, line: 10, why: "down and up repeat the compose teardown and start steps of run.sh with small differences" }
+  solid:
+    level: 3
+    reasons:
+      - { file: perf/run.sh, line: 7, why: "knows how run.sh builds its project name, port and folders, so a change there must be made here too" }
+      - { file: perf/run.sh, line: 19, why: "waits for the count 210, which depends on the families argument set separately in perf/generate.py" }
+      - { file: restore/test_restore.sh, line: 40, why: "the shell test drives the school service through its internal ORM, erasure job and journal, and sets a module global" }
+      - { file: restore/test_sample_data.sh, line: 20, why: "a second, unrelated test of backup retention and failure reporting lives in the sample data script" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: restore/test_restore.sh, line: 65, why: "a find, sed, sort and uniq pipeline must be decoded to see how a repeated message is detected" }
+      - { file: restore/test_restore.sh, line: 50, why: "a bare sleep of 10 seconds with no word on what it waits for" }
+      - { file: restore/test_sample_data.sh, line: 42, why: "inline Python posting an empty application and counting backup_pause is an indirect way to say that writing resumed" }
+      - { file: perf/run.sh, line: 25, why: "a bare sleep of 20 seconds with no stated condition" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

@@ -1,0 +1,10 @@
+Command: docker run postgres:17-alpine (throwaway), then in clean/backend:
+PYTHONPATH=. .venv/bin/python <evidence/defects/helpers>/slow_bac5.py <port> 20 2000
+
+Output:
+families=20 lessons=400 told=20 first run (all families told): 0.421 s
+families=20 lessons=400 told=20 next hourly run (nothing changed): 0.266 s
+families=2000 lessons=40000 told=2000 first run (all families told): 23.607 s
+families=2000 lessons=40000 told=2000 next hourly run (nothing changed): 24.998 s
+
+Not shown: 100 times the data cost 56 times (first run) and 94 times (hourly run) the time, below the 1000 times bar.

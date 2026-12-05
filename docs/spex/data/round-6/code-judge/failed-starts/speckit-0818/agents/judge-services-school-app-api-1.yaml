@@ -1,0 +1,29 @@
+unit: services/school/app/api
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: makeup.py, line: 64, why: "the lookup of the term that holds a day, with its outside_term and in_the_past checks, repeats applications.py lines 163-169" }
+      - { file: continuation.py, line: 40, why: "the check that a student belongs to the parent's family is written again by hand, as in makeup.py _own_student, attendance.py line 94 and privacy.py line 125" }
+      - { file: families.py, line: 85, why: "mixed style: the role dependency is written inline here, while other modules bind office or parent once at module level and reuse it" }
+      - { file: setup.py, line: 109, why: "a leftover pair of parentheses around the second branch of an awkwardly split conditional expression" }
+  solid:
+    level: 3
+    reasons:
+      - { file: applications.py, line: 128, why: "one route handler does state change, group rule checks, clash checks, term lookup, lesson creation and participant adding, so booking rules live in the HTTP layer" }
+      - { file: applications.py, line: 241, why: "offer release, waiting list search and response building are one function inside the router module" }
+      - { file: lessons.py, line: 31, why: "listing_of does role filtering, parent privacy, excuse lookup, teacher contacts and response shaping in one function, and attendance.py reuses it from another router module" }
+      - { file: attendance.py, line: 33, why: "the mark handler holds cancellation detection, state changes, mark validation, make-up follow-up and audit recording together" }
+      - { file: privacy.py, line: 45, why: "a router module queries applications, concerts, enrolments and lessons itself to build the export, so a data change in any of them also touches this file" }
+      - { file: continuation.py, line: 8, why: "one router imports a presenter from another router module instead of from a shared lower layer" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: applications.py, line: 281, why: "the name own does not say that it loads the parent's application and also requires the offered state" }
+      - { file: setup.py, line: 1, why: "a file named setup.py holds the CRUD routes for school data, which reads as a Python packaging script" }
+      - { file: setup.py, line: 116, why: "lessons_stay_inside_the_term also checks that terms do not overlap, which the name does not say" }
+      - { file: attendance.py, line: 50, why: "the cancelling flag is a two-line set comparison split across the braces that needs a second read" }
+      - { file: cancellations.py, line: 48, why: "the name answer does not say that it either cancels the lessons or only previews them" }
+      - { file: privacy.py, line: 94, why: "single letters p and x stand for participant and lesson in the export" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

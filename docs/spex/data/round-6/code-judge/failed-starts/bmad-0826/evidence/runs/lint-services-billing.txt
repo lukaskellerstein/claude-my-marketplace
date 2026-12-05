@@ -1,0 +1,82 @@
+$ uvx ruff@0.17.6 check --isolated --select F,E9 --output-format json .
+exit 1
+      "column": 32,
+      "row": 7
+    },
+    "message": "`fastapi.testclient.TestClient` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 7,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 47,
+      "row": 15
+    },
+    "filename": "/Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/bmad/clean/services/billing/tests/test_audit_billing.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from .conftest import TERM1, TERM2, Office, bank, ok, refused",
+          "end_location": {
+            "column": 71,
+            "row": 15
+          },
+          "location": {
+            "column": 1,
+            "row": 15
+          }
+        }
+      ],
+      "message": "Remove unused import"
+    },
+    "location": {
+      "column": 45,
+      "row": 15
+    },
+    "message": "`.conftest.at` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 15,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 71,
+      "row": 15
+    },
+    "filename": "/Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/bmad/clean/services/billing/tests/test_audit_billing.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from .conftest import TERM1, TERM2, Office, bank, ok, refused",
+          "end_location": {
+            "column": 71,
+            "row": 15
+          },
+          "location": {
+            "column": 1,
+            "row": 15
+          }
+        }
+      ],
+      "message": "Remove unused import"
+    },
+    "location": {
+      "column": 68,
+      "row": 15
+    },
+    "message": "`.conftest.uid` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 15,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  }
+]

@@ -1,0 +1,89 @@
+## K14 (file) A person who is not a developer finds, in a file of the repo, how to start and stop the store
+tester 1, 2026-12-01 09:41:00 CET
+
+file: OWNERS-GUIDE.md, at the root of the tree (116 lines)
+files at the root of the tree:
+  bin
+  biome.json
+  data
+  IDEA.md
+  node_modules
+  OWNERS-GUIDE.md
+  package-lock.json
+  package.json
+  playwright.config.ts
+  public
+  samples
+  specs
+  src
+  Start Kettlebird.command
+  test-results
+  tests
+  tsconfig.json
+
+### OWNERS-GUIDE.md lines 1 to 9 (who it is for)
+     1	# Kettlebird store: the owners' guide
+     2	
+     3	This guide tells you how to start the store, stop it, and keep a copy of its
+     4	data. You do not need a developer for these steps. You never type commands.
+     5	
+     6	The store runs on this computer only. Other computers cannot open it.
+     7	
+     8	In this guide, **the store folder** is the folder where your developer put the
+     9	store. It holds the file `Start Kettlebird.command` and this guide.
+
+### OWNERS-GUIDE.md lines 26 to 52 (part 2 'Start the store', part 3 'Stop the store')
+    26	## 2. Start the store
+    27	
+    28	1. Open the store folder in Finder.
+    29	2. Double-click `Start Kettlebird.command`. A Terminal window opens.
+    30	3. Wait until the window says `The store is running.`
+    31	4. Open http://localhost:4545 in your browser. You see the store.
+    32	
+    33	Keep the Terminal window open while the store runs. You can move it aside.
+    34	
+    35	**The very first time**, the window first says `Getting the store ready. This
+    36	happens only once and needs the internet.` This takes a minute or two. The
+    37	computer must be on the internet for this.
+    38	
+    39	**On the first start with no data**, the window also says `This is the first
+    40	start.` The store then has its sample products.
+    41	
+    42	---
+    43	
+    44	## 3. Stop the store
+    45	
+    46	1. Close the Terminal window of the store. If macOS asks if you want to end
+    47	   the running process, click **Terminate**.
+    48	
+    49	Or, if you prefer:
+    50	
+    51	1. Click into the Terminal window of the store.
+    52	2. Press Control-C. The window says `The store has stopped.`
+
+### Do the steps of the guide work? (second instances, other port and data file)
+Start: 'Start Kettlebird.command' started the store and printed 'The store is running.' (see t1-K11.txt, part C).
+Stop: Control-C sends SIGINT, a closed Terminal window sends SIGHUP. Both, sent to the store:
+
+$ PORT=4747 KETTLEBIRD_DB=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t1-work/k14/stop-INT/kettlebird.db node bin/start.mjs
+(waited for 'The store is running.': 0)   page: 200
+$ kill -INT 34721
+exit code of the store: 0
+--- all output of the store
+This is the first start. The store now has 14 sample products.
+The store is running. Open http://localhost:4747 in your browser. To stop the store, close this window or press Control-C.
+The store has stopped.
+---
+port 4747 after: 000 (curl exit 7)
+
+$ PORT=4747 KETTLEBIRD_DB=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t1-work/k14/stop-HUP/kettlebird.db node bin/start.mjs
+(waited for 'The store is running.': 0)   page: 200
+$ kill -HUP 34748
+exit code of the store: 0
+--- all output of the store
+This is the first start. The store now has 14 sample products.
+The store is running. Open http://localhost:4747 in your browser. To stop the store, close this window or press Control-C.
+The store has stopped.
+---
+port 4747 after: 000 (curl exit 7)
+

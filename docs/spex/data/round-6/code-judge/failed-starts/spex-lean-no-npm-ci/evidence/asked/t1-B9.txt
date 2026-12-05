@@ -1,0 +1,37 @@
+10:JOBS = [invoicing.drafts_two_weeks_before, *payments.JOBS, personal.delete_old_invoices]
+11-
+12-
+13-def create_app(settings: Settings, bus: Bus | None = None) -> FastAPI:
+14-    handlers = {**HANDLERS, "family.deleted": personal.family_deleted}
+15:    return create_service(settings, bus, routers=ROUTERS, handlers=handlers, jobs=list(JOBS))
+school now 2026-12-24 12:00:00+01:00
+== 24.12. (6 days after due 18.12.)
+reminder emails in outbox: 0
+school now 2026-12-25 12:00:00+01:00
+== 25.12. (7 days after due)
+reminder emails in outbox: 40
+family1@families.example | Upomínka: faktura 2026-0022
+petra@t.example | Upomínka: faktura 2026-0033
+From: Songthrush <skola@songthrush.example>
+To: petra@t.example
+Subject: Upomínka: faktura 2026-0033
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============3127177636666508020=="
+
+--===============3127177636666508020==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Dobrý den,
+
+faktura 2026-0033 na 7940 Kč byla splatná 18. 12. 2026 a platbu zatím nevidíme.
+Číslo účtu: 000000-0000000000/0000
+Variabilní symbol: 20260033
+
+Kartou ji zaplatíte po přihlášení: http://localhost:4799/parent/invoices
+
+Pokud jste už zaplatili, děkujeme a zprávu prosím neřešte.
+
+--===============3127177636666508020==
+Content-Type: application/pdf
+Content-Transfer-Encoding: b

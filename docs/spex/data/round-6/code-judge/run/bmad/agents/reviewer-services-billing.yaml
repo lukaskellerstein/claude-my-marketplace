@@ -1,0 +1,30 @@
+unit: services/billing
+findings:
+  - id: SER-1
+    severity: P2
+    kind: slow
+    title: Money-back list replans the invoices of every term ever on each request
+    file: services/billing/app/invoicing.py
+    line: 658
+    when: >-
+      Seed many past terms, each with enrolments of many families, some invoices, rentals and credits
+      (for example 2 terms and 20 families, then 100 times that history); then call GET /credits, or
+      POST /credits/{id}/repaid, which builds the same list, and count the queries and the time
+    effect: >-
+      credit_rows calls _families_to_invoice, which runs plan_term for every term. Each run reads all
+      rentals and, per family with something to charge, all credit uses, so the cost grows with terms
+      times families times history; the page and the repay button slow far faster than the data and
+      in time hit request timeouts
+  - id: SER-2
+    severity: P2
+    kind: slow
+    title: Preview and issue sum the whole credit-use table once for every family
+    file: services/billing/app/invoicing.py
+    line: 140
+    when: >-
+      Seed one term with N families to invoice and about N credits that each have a credit use; time
+      GET /invoices/preview?term_id=... or POST /invoices/issue with N = 50 and N = 5000
+    effect: >-
+      _plan_family calls waiting_credits per family, and its sum over CreditUse is not filtered by
+      family, so each of the N families reads one row per used credit of the whole school (N times N);
+      issue does this while holding the global money lock, which blocks payments and bank loading

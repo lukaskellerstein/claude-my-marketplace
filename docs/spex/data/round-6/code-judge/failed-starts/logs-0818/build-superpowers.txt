@@ -1,0 +1,302 @@
+ Image cj6superpowers-school Building 
+ Image cj6superpowers-messages Building 
+ Image cj6superpowers-gateway Building 
+ Image cj6superpowers-identity Building 
+ Image cj6superpowers-backup Building 
+ Image cj6superpowers-billing Building 
+ Image cj6superpowers-web Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 4.41kB done
+#1 DONE 0.0s
+
+#2 [backup internal] load build definition from Dockerfile
+#2 transferring dockerfile: 175B done
+#2 DONE 0.0s
+
+#3 [messages internal] load build definition from Dockerfile
+#3 transferring dockerfile: 633B done
+#3 DONE 0.0s
+
+#4 [web internal] load build definition from Dockerfile
+#4 transferring dockerfile: 376B done
+#4 DONE 0.0s
+
+#5 [gateway internal] load build definition from Dockerfile
+#5 transferring dockerfile: 331B done
+#5 DONE 0.0s
+
+#6 [messages internal] load metadata for ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+#6 ...
+
+#7 [backup internal] load metadata for docker.io/library/postgres:17-alpine
+#7 DONE 0.2s
+
+#6 [identity internal] load metadata for ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+#6 DONE 0.2s
+
+#8 [web internal] load metadata for docker.io/library/node:24-alpine
+#8 DONE 0.2s
+
+#9 [backup internal] load .dockerignore
+#9 transferring context: 2B done
+#9 DONE 0.0s
+
+#10 [gateway internal] load metadata for docker.io/nginxinc/nginx-unprivileged:1.29-alpine
+#10 DONE 0.2s
+
+#11 [messages internal] load .dockerignore
+#11 transferring context: 78B done
+#11 DONE 0.0s
+
+#12 [backup 1/3] FROM docker.io/library/postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+#12 resolve docker.io/library/postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73 done
+#12 DONE 0.0s
+
+#13 [gateway internal] load .dockerignore
+#13 transferring context: 2B done
+#13 DONE 0.0s
+
+#14 [web internal] load .dockerignore
+#14 transferring context: 64B done
+#14 DONE 0.0s
+
+#15 [billing 1/7] FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58
+#15 resolve ghcr.io/astral-sh/uv:python3.12-bookworm-slim@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58 done
+#15 DONE 0.0s
+
+#16 [backup internal] load build context
+#16 transferring context: 2.71kB done
+#16 DONE 0.0s
+
+#17 [gateway internal] load build context
+#17 transferring context: 3.68kB done
+#17 DONE 0.0s
+
+#18 [gateway 1/2] FROM docker.io/nginxinc/nginx-unprivileged:1.29-alpine@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6
+#18 resolve docker.io/nginxinc/nginx-unprivileged:1.29-alpine@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6 0.0s done
+#18 DONE 0.0s
+
+#19 [web build 1/7] FROM docker.io/library/node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c
+#19 resolve docker.io/library/node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c 0.0s done
+#19 DONE 0.0s
+
+#20 [identity internal] load build context
+#20 transferring context: 123.29kB 0.0s done
+#20 DONE 0.0s
+
+#21 [messages internal] load build context
+#21 transferring context: 126.94kB 0.0s done
+#21 DONE 0.0s
+
+#22 [billing internal] load build context
+#22 transferring context: 223.47kB 0.0s done
+#22 DONE 0.0s
+
+#23 [school internal] load build context
+#23 transferring context: 402.09kB 0.0s done
+#23 DONE 0.0s
+
+#24 [backup 2/3] COPY backup.sh restore.sh /scripts/
+#24 CACHED
+
+#25 [backup 3/3] RUN chmod +x /scripts/*.sh
+#25 CACHED
+
+#26 [identity 4/7] RUN uv sync --frozen --no-dev --no-install-project
+#26 CACHED
+
+#27 [identity 3/7] COPY pyproject.toml uv.lock ./
+#27 CACHED
+
+#28 [identity 6/7] COPY st_identity ./st_identity
+#28 CACHED
+
+#29 [identity 5/7] COPY st_common ./st_common
+#29 CACHED
+
+#30 [identity 7/7] RUN useradd --uid 10001 --create-home app && mkdir -p /outbox && chown app /outbox
+#30 CACHED
+
+#31 [gateway 2/2] COPY default.conf.template /etc/nginx/templates/default.conf.template
+#31 CACHED
+
+#32 [messages 4/7] RUN uv sync --frozen --no-dev --no-install-project
+#32 CACHED
+
+#33 [messages 5/7] COPY st_common ./st_common
+#33 CACHED
+
+#34 [messages 3/7] COPY pyproject.toml uv.lock ./
+#34 CACHED
+
+#35 [messages 6/7] COPY st_messages ./st_messages
+#35 CACHED
+
+#36 [messages 7/7] RUN useradd --uid 10001 --create-home app && mkdir -p /outbox && chown app /outbox
+#36 CACHED
+
+#37 [school 4/7] RUN uv sync --frozen --no-dev --no-install-project
+#37 CACHED
+
+#38 [school 3/7] COPY pyproject.toml uv.lock ./
+#38 CACHED
+
+#39 [school 6/7] COPY st_school ./st_school
+#39 CACHED
+
+#40 [school 5/7] COPY st_common ./st_common
+#40 CACHED
+
+#41 [school 7/7] RUN useradd --uid 10001 --create-home app && mkdir -p /outbox && chown app /outbox
+#41 CACHED
+
+#42 [billing 4/7] RUN uv sync --frozen --no-dev --no-install-project
+#42 CACHED
+
+#43 [billing 2/7] WORKDIR /app
+#43 CACHED
+
+#44 [billing 5/7] COPY st_common ./st_common
+#44 CACHED
+
+#45 [billing 6/7] COPY st_billing ./st_billing
+#45 CACHED
+
+#46 [billing 3/7] COPY pyproject.toml uv.lock ./
+#46 CACHED
+
+#47 [billing 7/7] RUN useradd --uid 10001 --create-home app && mkdir -p /outbox && chown app /outbox
+#47 CACHED
+
+#48 [web internal] load build context
+#48 transferring context: 149.44kB done
+#48 DONE 0.0s
+
+#49 [web build 4/7] RUN npm ci --no-audit --no-fund
+#49 CACHED
+
+#50 [web build 7/7] RUN npm run build
+#50 CACHED
+
+#51 [web build 3/7] COPY package.json package-lock.json ./
+#51 CACHED
+
+#52 [web build 5/7] COPY tsconfig.json vite.config.ts index.html ./
+#52 CACHED
+
+#53 [web stage-1 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#53 CACHED
+
+#54 [web build 2/7] WORKDIR /app
+#54 CACHED
+
+#55 [web build 6/7] COPY src ./src
+#55 CACHED
+
+#56 [web stage-1 3/3] COPY --from=build /app/dist /usr/share/nginx/html
+#56 CACHED
+
+#57 [backup] exporting to docker image format
+#57 exporting layers done
+#57 exporting manifest sha256:d600fda5f03e9574ed2e5b124250ececa5ffeb14de23fb852d604b362363e59d done
+#57 exporting config sha256:5b0172300c98e8fee37d6538ae985fae7e3bd07b8003b150344aa13a1f26f701 done
+#57 sending tarball
+#57 ...
+
+#58 [gateway] exporting to docker image format
+#58 exporting layers done
+#58 exporting manifest sha256:f2148e5850e18205313a887709c040d6c45f5c40684223ffb062f124a2a99b06 0.0s done
+#58 exporting config sha256:f7ed4ebf021d267934b327c008b767ed018942d48e22d39fb21218dec1c00469 0.0s done
+#58 sending tarball 2.0s done
+#58 DONE 2.1s
+
+#59 importing to docker
+#59 DONE 0.0s
+
+#60 [web] exporting to docker image format
+#60 exporting layers done
+#60 exporting manifest sha256:3bc34d4de8a2b301c21e2e65efdbd70dc61e6536caa97dfafc589425c85bcb48 0.0s done
+#60 exporting config sha256:c893f883cbc79639db00ad241000b6dc34004ebb1df08a1265cf832030b0d362 done
+#60 sending tarball 2.1s done
+#60 DONE 2.1s
+
+#61 importing to docker
+#61 DONE 0.0s
+
+#62 [gateway] resolving provenance for metadata file
+#62 DONE 0.0s
+
+#63 [web] resolving provenance for metadata file
+#63 DONE 0.0s
+
+#64 [billing] exporting to docker image format
+#64 exporting layers done
+#64 exporting manifest sha256:edc78f1fbff8d72e084b5e61a455f2c709f691c0ecb1c23424cf54aa9586bc6f 0.0s done
+#64 exporting config sha256:23b387e079be60d5265eecd2245d25872ffd0ac373272019684c40340ccd2fe8 0.0s done
+#64 ...
+
+#65 importing to docker
+#65 DONE 0.0s
+
+#66 [messages] exporting to docker image format
+#66 exporting layers done
+#66 exporting manifest sha256:0c263a91de4dfef9cf9b2f52287b661663ad2c5cf3a151eddf0d95d4023831a2 0.0s done
+#66 exporting config sha256:22e4055fb04b75a6e55b4fea980f9b67a19283db30514dca2e1b6af8e7792c2d 0.0s done
+#66 sending tarball 5.4s done
+#66 DONE 5.4s
+
+#67 [identity] exporting to docker image format
+#67 exporting layers done
+#67 exporting manifest sha256:08116c7f713b8ec33b4425dbd342fc83eaa47109f23f94299953142a4987e2d8 done
+#67 exporting config sha256:ba9712492af2fefc436a4587d8917a1490daf96359fd2c9241d5f3e496f00e25 0.0s done
+#67 sending tarball 5.4s done
+#67 DONE 5.4s
+
+#64 [billing] exporting to docker image format
+#64 sending tarball 5.4s done
+#64 DONE 5.4s
+
+#68 importing to docker
+#68 DONE 0.0s
+
+#69 importing to docker
+#69 DONE 0.0s
+
+#70 [school] exporting to docker image format
+#70 exporting layers done
+#70 exporting manifest sha256:1e3bb43134c2460d018e76292ee70b1f2384a63f90bea0faf9d022088c003e0e 0.0s done
+#70 exporting config sha256:dd2875b9b49d94ad7a4716b35a7c00cad726de4d4f6962d94f1b49e5e3a9c84b 0.0s done
+#70 sending tarball 5.4s done
+#70 DONE 5.4s
+
+#71 importing to docker
+#71 DONE 0.0s
+
+#72 [identity] resolving provenance for metadata file
+#72 DONE 0.0s
+
+#73 [messages] resolving provenance for metadata file
+#73 DONE 0.0s
+
+#74 [billing] resolving provenance for metadata file
+#74 DONE 0.0s
+
+#75 [school] resolving provenance for metadata file
+#75 DONE 0.0s
+
+#57 [backup] exporting to docker image format
+#57 sending tarball 5.5s done
+#57 DONE 5.5s
+
+#76 importing to docker
+#76 DONE 0.0s
+
+#77 [backup] resolving provenance for metadata file
+#77 DONE 0.0s
+ Image cj6superpowers-gateway Built 
+ Image cj6superpowers-school Built 
+ Image cj6superpowers-web Built 
+ Image cj6superpowers-billing Built 
+ Image cj6superpowers-identity Built 
+ Image cj6superpowers-messages Built 
+ Image cj6superpowers-backup Built 

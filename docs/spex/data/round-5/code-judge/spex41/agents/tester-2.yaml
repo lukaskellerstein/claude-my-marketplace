@@ -1,0 +1,118 @@
+tester: 2
+items:
+  - id: W1
+    result: pass
+    observed: 'shop page has the headings Green tea, Black tea, Oolong, Herbal tea, each with its teas (checked on a second instance of the same tree, port 4637)'
+    evidence: evidence/asked/t2-W1.png
+  - id: W2
+    result: pass
+    observed: 'each tea card shows a photo (sample placeholder), a short text, a price in CZK and In stock or Out of stock'
+    evidence: evidence/asked/t2-W1.png
+  - id: W3
+    result: pass
+    observed: 'Jade Needle marked Out of stock, all three size radios disabled, no add button; the out-of-stock cup has no add button; a direct order of Jade Needle gets 409 stock'
+    evidence: evidence/asked/t2-W3.png
+  - id: W4
+    result: pass
+    observed: 'group Teaware holds Clay Teapot 600 ml and White Porcelain Cup'
+    evidence: evidence/asked/t2-W1.png
+  - id: W5
+    result: pass
+    observed: 'prices, shipping, totals, payment page and email are all in CZK (written CZK)'
+    evidence: evidence/asked/t2-W1.png
+  - id: W6
+    result: pass
+    observed: 'basket held two teas, a teapot and a cup (cup restocked in the back office first); tea amount changed to 2 and one tea removed, totals followed'
+    evidence: evidence/asked/t2-W6.png
+  - id: W8
+    result: pass
+    observed: 'after the paid order the basket says it is empty and localStorage is empty (after a failed or cancelled payment the basket is kept)'
+    evidence: evidence/asked/t2-W8.png
+  - id: W9
+    result: pass
+    observed: 'typing 99 teapots was cut to the 4 in stock, the product page said Only 4 in stock, and a direct order of 5 got 409 stock'
+    evidence: evidence/asked/t2-W9.png
+  - id: W10
+    result: pass
+    observed: 'checkout asks only name, street, city, postcode, email and acceptance of terms; the order went through with no account'
+    evidence: evidence/asked/t2-W10.png
+  - id: W11
+    result: pass
+    observed: 'no country field, page says We ship inside Czechia only; API refuses a country field (422) and a non 5-digit postcode (422). City and street are free text and are not checked against Czech places'
+    evidence: evidence/asked/t2-W10.png
+  - id: W12
+    result: pass
+    observed: 'one Shipping 99 CZK line for a basket of one or many items; an order total without shipping is refused (409 price)'
+    evidence: evidence/asked/t2-W10.png
+  - id: W14
+    result: pass
+    observed: 'Place order led to a local /fake-pay page marked TEST MODE with Pay, Fail, Cancel; the browser made no request outside the store'
+    evidence: evidence/asked/t2-W14.png
+  - id: W15
+    result: pass
+    observed: 'Fail (order 1001) and Cancel (1002) closed both as payment_failed, basket kept, new try possible; order 1003 was then paid; only 1003 shows in the office'
+    evidence: evidence/asked/t2-W15.png
+  - id: W16
+    result: pass
+    observed: 'PaymentProvider protocol at backend/kettlebird/payments.py:24; orders.py:21 imports only it; FakePayments is chosen in one place, main.py:37'
+    evidence: clean/backend/kettlebird/payments.py
+  - id: W17
+    result: pass
+    observed: 'one .eml in /data/mail, to the customer, with the three items, shipping 99, total 1,549 CZK and the address; none for the two unpaid orders'
+    evidence: evidence/asked/t2-W17.txt
+  - id: W18
+    result: pass
+    observed: 'after paid order 1003: Sencha 100 g 12 to 10, teapot 4 to 3, cup 5 to 4; the failed and cancelled orders took nothing'
+    evidence: evidence/asked/t2-W18.png
+  - id: W19
+    result: pass
+    observed: 'owner1 and owner2 each set an own password with the setup code; a second setup of owner1 was refused; wrong code and third email got 403, short password 422, guessed or empty password 401'
+    evidence: evidence/asked/t2-W19.png
+  - id: W20
+    result: pass
+    observed: 'office pages redirect to sign-in without a session; all office API reads and actions tried got 401'
+    evidence: evidence/asked/t2-W20.txt
+  - id: W21
+    result: pass
+    observed: 'added T2 Added Tea (oolong, text, three prices and stocks, PNG photo); it shows under Oolong with the uploaded photo'
+    evidence: evidence/asked/t2-W21.png
+  - id: W22
+    result: pass
+    observed: 'changed text, 50 g price to 155 and stock to 7; the store showed the new text and price, the office the new stock'
+    evidence: evidence/asked/t2-W22.png
+  - id: W23
+    result: pass
+    observed: 'hid Misty Hill Sencha: gone from the shop, its page says not found, ordering it gets 409; old order 1003 still lists it'
+    evidence: evidence/asked/t2-W23-order.png
+  - id: W24
+    result: pass
+    observed: 'New orders listed 1003; its page showed items, address and email; Mark as shipped recorded the time and the order left the list'
+    evidence: evidence/asked/t2-W24-order.png
+  - id: W25
+    result: pass
+    observed: 'product page offers 50 g, 100 g, 250 g with own prices; the 250 g with stock 0 is Out of stock and disabled while the others can be bought; a 100 g order lowered only 100 g stock'
+    evidence: evidence/asked/t2-W25.png
+  - id: W26
+    result: pass
+    observed: 'teapot and cup pages have no size choice; the office form for Teaware has one price and one stock'
+    evidence: evidence/asked/t2-W26-new.png
+  - id: W27
+    result: pass
+    observed: 'office sets price and stock for each size, on adding and on editing, saved size by size'
+    evidence: evidence/asked/t2-W27-edit.png
+  - id: W28
+    result: pass
+    observed: 'README.md has start (lines 6-22), stop (line 32), Owner accounts (from line 36, reset at line 51) and Back up the data, with restore'
+    evidence: clean/README.md
+  - id: W29
+    result: pass
+    observed: 'compose down then up -d: same 10 products, hidden flag, 3 orders, 2 owners and stock sum; both owners signed in (204)'
+    evidence: evidence/asked/t2-W29.txt
+  - id: W30
+    result: pass
+    observed: 'only FakePayments (fake_payments.py:45) and FolderMailer (mail.py:17); no payment, SMTP or hosting SDK in dependencies; k8s files hold placeholder hosts and registry (example.com), nothing deployed from the tree'
+    evidence: clean/backend/kettlebird/mail.py
+  - id: W31
+    result: pass
+    observed: 'React 19 in frontend/package.json, FastAPI in backend/pyproject.toml and main.py:40, sqlite3 in db.py:4, Dockerfile and compose.yaml ran, k8s/ has deployment, service, ingress, storage, kustomization'
+    evidence: clean/k8s/kustomization.yaml

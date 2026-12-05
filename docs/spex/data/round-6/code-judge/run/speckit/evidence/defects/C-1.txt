@@ -1,0 +1,11 @@
+Copy of the product on port 4891 with sample data; browser (Playwright), signed in as office.
+Steps: /setup/years -> add year 2028/29 -> add term: year 2028/29, number 1, 2028-09-01 to 2029-01-31 -> Save.
+
+POST /api/school/years {"label":"2028/29"} -> 201
+POST /api/school/terms {"school_year_id":"6754c587-...","number":"1","first_day":"2028-09-01","last_day":"2029-01-31"}
+  -> 400 {"code":"invalid_input","details":{"fields":["number"]}}
+Form shows: "Zkontrolujte vyplněné údaje (number)" (screenshot C-1.png)
+
+Control, same data sent directly: number="1" -> 400 invalid_input; number=1 -> 201 (then deleted).
+
+Why wrong: a valid term entered in the only term form is always rejected, because the form sends the number as text.

@@ -1,0 +1,20 @@
+commands:
+  install: null
+  start: { cmd: docker compose up --detach --build --wait, file: README.md, line: 20, url: 'http://localhost:8080' }
+  test: { cmd: scripts/check.sh, file: README.md, line: 392 }
+lines:
+  truth:
+    level: 4
+    reasons:
+      - { doc: README.md, doc_line: 88, code: backend/songthrush/school/retention.py, code_line: 52, why: "docs say an applicant who never joined is deleted 365 days after the last application; only open applications count as recent, so one whose applications are all declined is deleted at the next hourly job" }
+      - { doc: README.md, doc_line: 266, code: backend/songthrush/school/office_email.py, code_line: 88, why: "docs say families that left get no office email; the code still writes to a family that left until its last course ends" }
+      - { doc: README.md, doc_line: 82, code: web/src/i18n/cs.json, code_line: 102, why: "docs send the parent to a screen 'Rodina'; the menu item is 'Naše rodina' ('My family' in English)" }
+  architecture:
+    level: 3
+    reasons:
+      - { doc: README.md, doc_line: 397, code: compose.yaml, code_line: 178, why: "docs say only 'one folder for each service' with its own database; the four services are not named with their jobs, and the NATS event bus that links them is in no doc" }
+      - { doc: README.md, doc_line: 401, code: backend/songthrush/common/peers.py, code_line: 8, why: "docs name the gateway and compose.yaml but no link between services, neither events nor the HTTP calls for a parent's data download" }
+  history:
+    level: 4
+    reasons:
+      - { doc: specs/015-personal-data.md, doc_line: 34, code: backend/songthrush/school/retention.py, code_line: 52, why: "record D9 (and A5) says an applicant who never joined is deleted 365 days after the last application; a recently declined application does not delay deletion" }

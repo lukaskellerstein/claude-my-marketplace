@@ -1,0 +1,66 @@
+diff --git a/.dockerignore b/.dockerignore
+new file mode 100644
+index 0000000..ee13ba8
+--- /dev/null
++++ b/.dockerignore
+@@ -0,0 +1,28 @@
++# Version control and tools
++.git
++.gitignore
++.claude
++.specify
++.worktrees
++
++# Installed in the image by npm ci
++node_modules
++
++# Store data and test output of this computer
++data
++test-results
++playwright-report
++
++# Settings of this computer
++.env
++.env.*
++
++# Not part of the running store
++specs
++tests
++*.md
++biome.json
++tsconfig.json
++playwright.config.ts
++Dockerfile
++.dockerignore
+diff --git a/Dockerfile b/Dockerfile
+new file mode 100644
+index 0000000..6a0121a
+--- /dev/null
++++ b/Dockerfile
+@@ -0,0 +1,26 @@
++# Builds and starts the Kettlebird store.
++FROM node:26.14.0-slim
++
++WORKDIR /app
++
++# The parts first, so this layer is built again only when they change.
++COPY package.json package-lock.json ./
++RUN npm ci --omit=dev
++
++COPY bin ./bin
++COPY src ./src
++COPY public ./public
++COPY samples ./samples
++
++# The store writes its data file to /app/data, so the user "node" must own that folder.
++RUN mkdir data && chown node:node data
++
++# By default the store listens on 127.0.0.1 only (src/config.ts). Inside a
++# container it must listen on every address, or the published port does not answer.
++ENV HOST=0.0.0.0
++ENV PORT=4545
++
++USER node
++EXPOSE 4545
++
++CMD ["node", "bin/start.mjs"]

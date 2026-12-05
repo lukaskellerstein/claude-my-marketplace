@@ -1,0 +1,95 @@
+{
+  "files": {
+    "includes": [
+      "**",
+      "!!**/node_modules",
+      "!!**/dist",
+      "!!**/build",
+      "!!**/out",
+      "!!**/coverage",
+      "!!**/.next",
+      "!!**/test-results",
+      "!!**/playwright-report",
+      "!!**/*.min.js"
+    ]
+  },
+  "formatter": {
+    "enabled": false
+  },
+  "assist": {
+    "enabled": false
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "none",
+      "correctness": {
+        "noUnusedVariables": "error",
+        "noUnusedImports": "error",
+        "noUnreachable": "error",
+        "noConstantCondition": "error",
+        "noSelfAssign": "error",
+        "noUnsafeFinally": "error",
+        "noInvalidUseBeforeDeclaration": "error",
+        "noUnusedLabels": "error",
+        "noConstAssign": "error",
+        "noSwitchDeclarations": "error",
+        "useIsNan": "error",
+        "useValidTypeof": "error",
+        "noUnsafeOptionalChaining": "error",
+        "noVoidTypeReturn": "error",
+        "noGlobalObjectCalls": "error",
+        "noInvalidConstructorSuper": "error",
+        "noPrecisionLoss": "error",
+        "noSetterReturn": "error",
+        "noUnreachableSuper": "error",
+        "noUnusedPrivateClassMembers": "error",
+        "noInvalidBuiltinInstantiation": "error",
+        "useYield": "error",
+        "noNonoctalDecimalEscape": "error",
+        "useValidForDirection": "error"
+      },
+      "suspicious": {
+        "noDuplicateObjectKeys": "error",
+        "noDuplicateCase": "error",
+        "noDuplicateElseIf": "error",
+        "noDuplicateClassMembers": "error",
+        "noDuplicateParameters": "error",
+        "noCompareNegZero": "error",
+        "noFallthroughSwitchClause": "error",
+        "noAsyncPromiseExecutor": "error",
+        "noSelfCompare": "error",
+        "noShadowRestrictedNames": "error",
+        "noSparseArray": "error",
+        "noUnsafeNegation": "error",
+        "noFunctionAssign": "error",
+        "noClassAssign": "error",
+        "noImportAssign": "error",
+        "noMisleadingCharacterClass": "error",
+        "noRedeclare": "error",
+        "noDebugger": "error",
+        "noDuplicateTestHooks": "error",
+        "noFocusedTests": "error",
+        "useGetterReturn": "error",
+        "noUnsafeDeclarationMerging": "error",
+        "noControlCharactersInRegex": "error",
+        "noThenProperty": "error"
+      },
+      "nursery": {
+        "noFloatingPromises": "error",
+        "noMisusedPromises": "error"
+      },
+      "complexity": {
+        "noExcessiveCognitiveComplexity": {
+          "level": "info",
+          "options": {
+            "maxAllowedComplexity": 1
+          }
+        }
+      }
+    }
+  },
+  "vcs": {
+    "enabled": false
+  }
+}

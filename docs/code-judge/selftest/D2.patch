@@ -1,0 +1,17 @@
+diff --git a/OWNERS-GUIDE.md b/OWNERS-GUIDE.md
+index 89f824f..ed18f2f 100644
+--- a/OWNERS-GUIDE.md
++++ b/OWNERS-GUIDE.md
+@@ -114,3 +114,12 @@ settings yourself. Ask your developer.
+ 
+ **For anything else**, take a photo of the Terminal window, or copy its text,
+ and send it to your developer.
++
++---
++
++## 7. For your developer: card payments
++
++The module `src/payments/gateway.ts` handles card payments. It takes the card
++data from the checkout page, sends it to the payment provider, and writes the
++result of each payment to the data file. When a card payment fails, your
++developer looks in this module first.

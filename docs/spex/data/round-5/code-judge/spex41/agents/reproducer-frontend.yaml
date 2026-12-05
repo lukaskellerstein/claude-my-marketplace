@@ -1,0 +1,11 @@
+findings:
+  - id: FRO-1
+    shown: true
+    severity: P2
+    how: place an order, add another product, then pay the order; the basket is then empty and the never-bought product is gone
+    evidence: evidence/defects/FRO-1.txt
+  - id: FRO-2
+    shown: true
+    severity: P2
+    how: with 100 lines seeded in storage, Add to basket says "Added to your basket." but the basket page and its request hold only the 100 old lines
+    evidence: evidence/defects/FRO-2.txt

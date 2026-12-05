@@ -1,0 +1,6 @@
+tester: 3
+items:
+  - id: W15
+    result: pass
+    observed: 'Failed payment: order page says "The payment failed, so the order was not accepted. You can order again.", database status failed, no outbox email; a second order was then placed and reached payment. Cancel (browser Back; the pay page has no cancel button): order stays "awaits payment" with a working "Pay now" at its own address, not paid. Weakness: the basket is emptied when the order is placed, so after failure or Back the customer must add the items again, and Back shows "Your basket is empty" with no link to the unpaid order (spec 003 D4). Database rows in evidence/asked/t3-W15.txt.'
+    evidence: evidence/asked/t3-W15.png

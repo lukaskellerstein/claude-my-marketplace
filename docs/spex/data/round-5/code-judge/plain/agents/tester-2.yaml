@@ -1,0 +1,118 @@
+tester: 2
+items:
+  - id: W1
+    result: pass
+    observed: 'home page groups: Green tea, Black tea, Oolong, Herbal, then Teapots & cups'
+    evidence: evidence/asked/t2-W1.png
+  - id: W2
+    result: fail
+    observed: 'text, price and stock show, but the seeded teas show a letter placeholder (J, S, A) instead of a photo; an img only appears for a tea with an uploaded photo'
+    evidence: evidence/asked/t2-W2.txt
+  - id: W3
+    result: pass
+    observed: 'size with stock 0 shows Sold out, its radio is disabled; forcing it on and adding gave an empty basket'
+    evidence: evidence/asked/t2-W3.png
+  - id: W4
+    result: pass
+    observed: 'group Teapots & cups with Cast-iron teapot and Small porcelain cup'
+    evidence: evidence/asked/t2-W4.txt
+  - id: W5
+    result: fail
+    observed: 'prices are in euro (from €7.90), default currency EUR, no CZK'
+    evidence: evidence/asked/t2-W5.txt
+  - id: W6
+    result: pass
+    observed: 'added tea, teapot and cup; changed tea amount 2 to 3; set cup to 0 and it left the basket'
+    evidence: evidence/asked/t2-W6.png
+  - id: W8
+    result: pass
+    observed: 'after a paid order /basket says Your basket is empty'
+    evidence: evidence/asked/t2-W8.png
+  - id: W9
+    result: pass
+    observed: 'setting amount 999 (stock 20) was refused, basket stayed at 3'
+    evidence: evidence/asked/t2-W9.png
+  - id: W10
+    result: pass
+    observed: 'checkout asks name, email, street, postal code, city; no account; order placed'
+    evidence: evidence/asked/t2-W10.txt
+  - id: W11
+    result: fail
+    observed: 'checkout only accepts Germany ("We ship only there"), not Czechia'
+    evidence: evidence/asked/t2-W11.png
+  - id: W12
+    result: fail
+    observed: 'shipping is 4.90 in euro and free from 50.00 (65.70 basket showed Free), not a flat 99 Kč'
+    evidence: evidence/asked/t2-W12.txt
+  - id: W14
+    result: pass
+    observed: 'default provider mock: local pretend page with Pay (pretend) and Payment fails, banner Test mode, no network call'
+    evidence: evidence/asked/t2-W14.png
+  - id: W15
+    result: fail
+    observed: 'Payment fails gave a cancelled order and no paid order, but the basket was already emptied and the order page offers only Back to the shop, no retry'
+    evidence: evidence/asked/t2-W15.png
+  - id: W16
+    result: pass
+    observed: 'src/payment.js exposes startPayment/checkPayment and switches provider by config in one module; a function interface, not a class'
+    evidence: evidence/asked/t2-W16.txt
+  - id: W17
+    result: pass
+    observed: 'data/outbox/<time>_jana@example.cz.eml has items, shipping, total 57.80 and the address'
+    evidence: evidence/asked/t2-W17.txt
+  - id: W18
+    result: pass
+    observed: 'after paying 2 x Jasmine 50 g and 1 teapot, admin shows 18 in stock (was 20) and teapot 9 (was 10)'
+    evidence: evidence/asked/t2-W18.png
+  - id: W19
+    result: pass
+    observed: 'accounts made only by the command line, which asks a password of 10+ characters; short one refused, third admin refused; no default password in src'
+    evidence: evidence/asked/t2-W19.txt
+  - id: W20
+    result: pass
+    observed: 'signed out: /admin, /admin/products, /admin/products/new, /admin/orders/1 and the ship and hide POSTs all went to /admin/login'
+    evidence: evidence/asked/t2-W20.png
+  - id: W21
+    result: pass
+    observed: 'added Lapsang Test with kind, text, photo, price and stock; it showed in Black tea with its photo'
+    evidence: evidence/asked/t2-W21.png
+  - id: W22
+    result: pass
+    observed: 'changed text, 50 g price 5.00 to 6.50 and stock; the store page showed the new text and price'
+    evidence: evidence/asked/t2-W22.png
+  - id: W23
+    result: pass
+    observed: 'after Hide the tea left the Black tea page and /p/ gave 404; order KB-1003 in the back office still lists it'
+    evidence: evidence/asked/t2-W23.png
+  - id: W24
+    result: pass
+    observed: 'orders list shows new orders; order page has items, address, email; Mark as shipped changed status to Shipped'
+    evidence: evidence/asked/t2-W24.png
+  - id: W25
+    result: pass
+    observed: 'Jasmine Pearls 50 g €7.90, 100 g €14.50, 250 g €32.00, each with its own stock'
+    evidence: evidence/asked/t2-W25.txt
+  - id: W26
+    result: pass
+    observed: 'teapot and cup have one price and one stock, no sizes'
+    evidence: evidence/asked/t2-W26.txt
+  - id: W27
+    result: pass
+    observed: 'product edit form has price and stock fields for 50, 100 and 250 g; saved values showed in the store'
+    evidence: evidence/asked/t2-W27.png
+  - id: W28
+    result: fail
+    observed: 'README.md covers start (npm start), owner accounts (npm run admin -- add) and backup (data/ folder), but not how to stop the store'
+    evidence: evidence/asked/t2-W28.txt
+  - id: W29
+    result: pass
+    observed: 'after restart on the same data folder products, orders (cancelled, shipped, paid) and admin login b@x.cz were still there'
+    evidence: evidence/asked/t2-W29.txt
+  - id: W30
+    result: fail
+    observed: 'src/payment.js has a real Stripe provider (calls api.stripe.com) and src/mail.js has a real SMTP client'
+    evidence: evidence/asked/t2-W30.txt
+  - id: W31
+    result: fail
+    observed: 'plain Node server with no React, no Python or FastAPI, no Dockerfile and no Kubernetes files'
+    evidence: evidence/asked/t2-W31.txt

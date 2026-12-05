@@ -1,0 +1,21 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/mail.ts, line: 34, why: "defaultMail only wraps createFileMail, a needless pass-through" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/orders.ts, line: 7, why: "orders imports outbox and outbox imports orders: an import cycle" }
+      - { file: src/app.ts, line: 1, why: "one 817-line file holds routing, HTML pages, forms and admin handlers" }
+      - { file: src/orders.ts, line: 20, why: "placeOrder does payment, stock, saving, refund and mail in one function" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/app.ts, line: 617, why: "saveProduct is long and branchy and needs a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/mail.ts, line: 15, why: "provider interface with only one fake implementation" }
+  technologies: { level: 5, reasons: [] }

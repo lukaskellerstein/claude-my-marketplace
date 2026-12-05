@@ -1,0 +1,494 @@
+{
+  "judges": {
+    ".": [
+      {
+        "run": 1,
+        "file": "agents/judge-root-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/products.ts",
+                "line": 261,
+                "why": "updateProduct repeats the kind, price, stock, sizes and photo checks of addProduct line for line instead of sharing one check"
+              },
+              {
+                "file": "src/products.ts",
+                "line": 220,
+                "why": "adminRow copies the row-to-product mapping that storeProducts writes inline at line 195; the sort comparator is copied too (lines 207 and 241)"
+              },
+              {
+                "file": "src/seed-data.ts",
+                "line": 52,
+                "why": "seedProducts hand-writes BEGIN IMMEDIATE / COMMIT / ROLLBACK, a copy of the transaction() helper the other modules use"
+              },
+              {
+                "file": "src/fake-payment.ts",
+                "line": 18,
+                "why": "a public started counter that only tests read sits in the production payment class"
+              },
+              {
+                "file": "src/confirmation-mail.ts",
+                "line": 15,
+                "why": "MAIL_FROM exists only as a default parameter; the server always passes the sender from settings, so only tests use it"
+              },
+              {
+                "file": "src/admin.ts",
+                "line": 64,
+                "why": "the 43-character token pattern is a copy of TOKEN in sessions.ts instead of a shared check"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/orders.ts",
+                "line": 4,
+                "why": "the order data module takes its address type from the checkout form reader, so data depends on a form detail"
+              },
+              {
+                "file": "src/server.ts",
+                "line": 77,
+                "why": "server.ts routes every store request and also holds the checkout, payment-return, basket-change and photo handlers"
+              },
+              {
+                "file": "src/product-form.ts",
+                "line": 22,
+                "why": "PRODUCT_INPUTS spells out price50 to stock250 by hand, a second list of SIZES; a new size has to change both"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/products.ts",
+                "line": 133,
+                "why": "price falls back to NaN for teaware only so the next line throws; the intent needs a second read"
+              },
+              {
+                "file": "src/basket.ts",
+                "line": 122,
+                "why": "no size is 0 in basket_items but NULL in order_items and in the code, so grams ?? 0 is repeated in every basket query"
+              },
+              {
+                "file": "src/admin-pages.ts",
+                "line": 151,
+                "why": "the admin product form shows t.checkoutFormHasErrors, a text named for the store checkout (also in settings-page.ts)"
+              },
+              {
+                "file": "src/admin.ts",
+                "line": 44,
+                "why": "passwordFits returns an account id, not a yes or no as the name says"
+              },
+              {
+                "file": "src/admin.ts",
+                "line": 155,
+                "why": "handleAdmin is one if-chain for every back-office route with POST and GET mixed in, so finding a route means reading all of it"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/settings.ts",
+                "line": 34,
+                "why": "shippingCharge reads the same column shippingRule already returns; storeSettings at line 90 calls both and runs four queries for one settings row"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-root-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/products.ts",
+                "line": 261,
+                "why": "updateProduct repeats the kind, price, stock, sizes and photo checks of addProduct line for line (131-141), and the row mapping of storeProducts is copied in adminRow (195 vs 221)"
+              },
+              {
+                "file": "src/seed-data.ts",
+                "line": 52,
+                "why": "seedProducts writes its own BEGIN/COMMIT/ROLLBACK although transaction.ts exists for exactly this; two styles for one thing"
+              },
+              {
+                "file": "src/admin.ts",
+                "line": 64,
+                "why": "the 43-char token regex is a copy of TOKEN in sessions.ts:9, and checkout.ts:26 copies the EMAIL regex of accounts.ts:9"
+              },
+              {
+                "file": "src/fake-payment.ts",
+                "line": 18,
+                "why": "a public counter kept in the production class only because tests read it"
+              },
+              {
+                "file": "src/orders.ts",
+                "line": 92,
+                "why": "OrderStatus is the same union as PaymentStatus in payment.ts, written a second time"
+              },
+              {
+                "file": "src/html.ts",
+                "line": 45,
+                "why": "a second header rule far from the first one (29-30), and line 71 repeats the input rule of line 64 for more types; the stylesheet grew by appending"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/orders.ts",
+                "line": 200,
+                "why": "takeStock writes the products and product_sizes tables directly, and markPaid deletes basket_items (190): the order module knows the insides of products and basket"
+              },
+              {
+                "file": "src/orders.ts",
+                "line": 214,
+                "why": "the teaware/sizes rule is hard-coded as kind === 'teaware' instead of hasSizes, so a new kind without sizes touches several places (also basket.ts:57, products.ts:81)"
+              },
+              {
+                "file": "src/basket.ts",
+                "line": 101,
+                "why": "the basket reads product columns itself and restates the for-sale rule that products.ts also holds for the store page"
+              },
+              {
+                "file": "src/admin.ts",
+                "line": 155,
+                "why": "handleAdmin both routes every back-office path and does work inline (mark shipped, hide, order page, settings page)"
+              },
+              {
+                "file": "src/products.ts",
+                "line": 132,
+                "why": "the data module throws Czech UI texts from texts.ts, so the rule depends on presentation text"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/admin.ts",
+                "line": 155,
+                "why": "a 93-line chain of path ifs split by method; finding one admin route takes a scan of the whole function"
+              },
+              {
+                "file": "src/server.ts",
+                "line": 171,
+                "why": "when the Set-Cookie header is sent is coded in one dense condition with a comment pointing elsewhere; needs a second read"
+              },
+              {
+                "file": "src/products.ts",
+                "line": 133,
+                "why": "price ?? (hasSizes ? 0 : NaN) uses NaN as a signal to make the next check fail; the intent is hidden"
+              },
+              {
+                "file": "src/basket.ts",
+                "line": 205,
+                "why": "no size is null in code but 0 in the table, converted back and forth in many places"
+              },
+              {
+                "file": "src/admin.ts",
+                "line": 205,
+                "why": "the match named hide also matches show"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/products.ts",
+                "line": 138,
+                "why": "a tea can still be given a single price and stock that silently becomes its 100 g size, an extra path kept for the seed; teas also keep unused price/stock columns on products"
+              },
+              {
+                "file": "src/settings.ts",
+                "line": 89,
+                "why": "storeSettings reads the one settings row four times through shippingCharge, shippingRule, legalTexts and mailAddress; shippingCharge is just shippingRule().charge"
+              },
+              {
+                "file": "src/products.ts",
+                "line": 204,
+                "why": "one extra query for each product to load its sizes, where one join would do"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-root-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/products.ts",
+                "line": 261,
+                "why": "updateProduct repeats the kind, price, stock, size and photo checks of addProduct (line 131) line for line"
+              },
+              {
+                "file": "src/products.ts",
+                "line": 220,
+                "why": "adminRow copies the row mapping that storeProducts already does at line 195"
+              },
+              {
+                "file": "src/checkout.ts",
+                "line": 26,
+                "why": "the EMAIL regex is a copy of the one in accounts.ts"
+              },
+              {
+                "file": "src/seed-data.ts",
+                "line": 52,
+                "why": "hand-written BEGIN IMMEDIATE/COMMIT/ROLLBACK although transaction.ts does exactly this"
+              },
+              {
+                "file": "src/fake-payment.ts",
+                "line": 18,
+                "why": "a counter in production code that only the tests read"
+              },
+              {
+                "file": "src/confirmation-mail.ts",
+                "line": 15,
+                "why": "MAIL_FROM default is used only by tests; the server always passes the sender from settings"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/orders.ts",
+                "line": 190,
+                "why": "markPaid empties the basket with its own DELETE on basket_items: orders knows the insides of the basket"
+              },
+              {
+                "file": "src/orders.ts",
+                "line": 214,
+                "why": "takeStock writes the stock columns of products and product_sizes and decides tea or teaware by the string 'teaware' instead of hasSizes"
+              },
+              {
+                "file": "src/server.ts",
+                "line": 77,
+                "why": "the HTTP module also holds the checkout use case: stock check, order creation, payment start and its failure handling"
+              },
+              {
+                "file": "src/admin.ts",
+                "line": 155,
+                "why": "handleAdmin does session check, body parsing, CSRF check and the whole back office route table in one function"
+              },
+              {
+                "file": "src/payment.ts",
+                "line": 26,
+                "why": "the payment port carries raw HTTP req and res, so a provider also routes and renders HTML pages"
+              },
+              {
+                "file": "src/basket.ts",
+                "line": 101,
+                "why": "the product rule (no size: price from products, else from product_sizes) is written again inside basket SQL"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/products.ts",
+                "line": 133,
+                "why": "NaN as a default price is a trick that makes the check below fail for a teapot with no price"
+              },
+              {
+                "file": "src/server.ts",
+                "line": 171,
+                "why": "when the Set-Cookie header is sent depends on a comment in another function; the condition needs a second read"
+              },
+              {
+                "file": "src/server.ts",
+                "line": 147,
+                "why": "a paid status with no order number silently falls through to the unpaid redirect"
+              },
+              {
+                "file": "src/admin-pages.ts",
+                "line": 151,
+                "why": "the back office product form shows t.checkoutFormHasErrors, a name that points to the checkout"
+              },
+              {
+                "file": "src/admin-order-pages.ts",
+                "line": 17,
+                "why": "the order list table uses class basket, which says the wrong thing"
+              },
+              {
+                "file": "src/products.ts",
+                "line": 49,
+                "why": "StoreProduct.price and stock hold a meaningless value for a tea, whose prices are in sizes"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/products.ts",
+                "line": 138,
+                "why": "a second way to give a tea its price (price and stock as the 100 g size) beside sizes, carried through add and update"
+              },
+              {
+                "file": "src/products.ts",
+                "line": 152,
+                "why": "a tea still gets a price and stock written into products, columns no tea reads any more"
+              },
+              {
+                "file": "src/settings.ts",
+                "line": 90,
+                "why": "storeSettings reads the one settings row with four queries, and shippingCharge repeats shippingRule"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "ROO-1",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "A pending order is paid for goods that are sold out or hidden by then",
+      "file": "src/orders.ts",
+      "line": 180,
+      "when": "1) npm run seed, then in the back office set the stock of \"Da Hong Pao\" 100 g to 1. 2) Browser A (own cookies): add Da Hong Pao 100 g, go to /checkout, fill the form, tick the terms, submit; the fake payment page opens; do not click yet. 3) Browser B (another private window): add Da Hong Pao 100 g, check out and click \"Zaplatit\"; the order is paid and the 100 g stock becomes 0. 4) Back in browser A click \"Zaplatit\". (Same result if, instead of step 3, an owner clicks \"Skrýt\" on the product before step 4.)",
+      "effect": "Browser A also gets the thank-you page and a second paid order with a number appears in /admin/orders for a tin that is no longer in stock (or for a hidden product, which the README says nobody can pay for). markPaid checks only that the order is pending; it never re-checks stock or the hidden flag, pending orders never expire, and takeStock clamps the stock at 0 (max(stock - ?, 0)) so the oversell is silent. The owners hold two paid orders for one item.",
+      "unit": ".",
+      "source": "root"
+    },
+    {
+      "id": "ROO-2",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "Saving the product form undoes stock taken by orders paid while the form was open",
+      "file": "src/products.ts",
+      "line": 126,
+      "when": "1) npm run seed. In the back office open /admin/products/<id of Assam Mokalbari>; the form shows 100 g stock 30. Keep the form open. 2) In another browser buy 2 x Assam 100 g and click \"Zaplatit\"; the 100 g stock is 28 now (see /admin list in a new tab). 3) In the first tab change only the short text and click \"Uložit\". 4) Open /admin again.",
+      "effect": "The 100 g stock of Assam is back at 30. The form always posts every stock field with the values loaded when it was opened, and updateProduct / writeSizes write them as absolute values (ON CONFLICT ... SET stock = excluded.stock; for a teapot or cup UPDATE products SET stock = ?). The decrement of the paid order is lost, so the store later sells tea it does not have. Same for teapots and cups.",
+      "unit": ".",
+      "source": "root"
+    },
+    {
+      "id": "ROO-3",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "Paying an order also deletes basket lines added after checkout",
+      "file": "src/orders.ts",
+      "line": 190,
+      "when": "1) npm run seed. Add \"Sencha Kagoshima\" 100 g to the basket, go to /checkout, fill the form, submit; the fake payment page opens; do not click yet. 2) In a second tab of the same browser open /, add \"Earl Grey\" 100 g; /basket now shows Sencha and Earl Grey. 3) In the first tab click \"Zaplatit\"; the paid order holds only Sencha. 4) Open /basket.",
+      "effect": "The basket is empty: Earl Grey, which was not in the paid order, is gone too. markPaid runs DELETE FROM basket_items WHERE basket_id = ?, removing every line of the basket instead of only the lines that the order copied, so the customer silently loses goods they had put in the basket.",
+      "unit": ".",
+      "source": "root"
+    },
+    {
+      "id": "ROO-4",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "Stock is taken from the wrong place when a product's kind changed before payment",
+      "file": "src/orders.ts",
+      "line": 214,
+      "when": "1) npm run seed. Add the teapot \"Skleněná konvice 1 l\" to the basket, check out, submit; stay on the fake payment page. 2) In the back office edit that product: set kind to \"Zelené čaje\", give 100 g a price and stock 10, save. 3) Click \"Zaplatit\" on the payment page. 4) Open /admin.",
+      "effect": "The order line was a teapot with no size (grams NULL), but takeStock decides by the product's current kind (JOIN products p ... l.kind === 'teaware'), so it takes the ordered amount from the new 100 g size of the tea (stock 10 -> 9), a size nobody ordered. The reverse change (tea to teapot) takes a sized tea line from the teapot stock instead of its size.",
+      "unit": ".",
+      "source": "root"
+    }
+  ],
+  "shown": [
+    {
+      "id": "ROO-1",
+      "severity": "P2",
+      "title": "A pending order is paid for goods that are sold out or hidden by then",
+      "file": "src/orders.ts",
+      "line": 180,
+      "how": "with Da Hong Pao 100 g stock 1, browser B pays first (stock 0), then browser A pays its pending order and also gets the thank-you page; /admin/orders lists two paid orders 2026-0001 and 2026-0002 for the one tin; a pending Tie Guan Yin order is still paid as 2026-0001 after the owner hid the product",
+      "evidence": "evidence/defects/ROO-1.txt"
+    },
+    {
+      "id": "ROO-2",
+      "severity": "P2",
+      "title": "Saving the product form undoes stock taken by orders paid while the form was open",
+      "file": "src/products.ts",
+      "line": 126,
+      "how": "owner opens the Assam form (100 g stock 30), a shopper pays 2 x Assam 100 g (stock 28), owner saves a text-only change and the 100 g stock is back at 30; same for the cast-iron teapot (3 back to 4)",
+      "evidence": "evidence/defects/ROO-2.txt"
+    },
+    {
+      "id": "ROO-3",
+      "severity": "P2",
+      "title": "Paying an order also deletes basket lines added after checkout",
+      "file": "src/orders.ts",
+      "line": 190,
+      "how": "Sencha is checked out, Earl Grey is added in a second tab, paying order 2026-0001 (Sencha only) leaves the basket empty, Earl Grey is gone",
+      "evidence": "evidence/defects/ROO-3.txt"
+    },
+    {
+      "id": "ROO-4",
+      "severity": "P2",
+      "title": "Stock is taken from the wrong place when a product's kind changed before payment",
+      "file": "src/orders.ts",
+      "line": 214,
+      "how": "a pending teapot order (grams NULL) is paid after the owner turned the teapot into a green tea with 100 g stock 10; the 100 g stock drops to 9; in reverse a 100 g Rooibos line takes the teaware stock 5 to 4 and leaves the 100 g stock at 20",
+      "evidence": "evidence/defects/ROO-4.txt"
+    }
+  ],
+  "notShown": [],
+  "rerun": [],
+  "notes": [],
+  "docsJudge": {
+    "ok": true,
+    "dropped": 0,
+    "lines": {
+      "truth": {
+        "level": 5,
+        "reasons": []
+      },
+      "architecture": {
+        "level": 4,
+        "reasons": [
+          {
+            "doc": "README.md",
+            "doc_line": 182,
+            "code": "src/server.ts",
+            "code_line": 33,
+            "why": "the README names the parts for the owners (store, back office, data file, outbox, test payment), but no doc maps them to the code: the entry points, the payment and mail interfaces that a real provider must implement (src/payment.ts:18, src/mail.ts:13), and the schema steps in src/db.ts:16 appear only in specs and code comments"
+          }
+        ]
+      },
+      "history": {
+        "level": 5,
+        "reasons": []
+      }
+    }
+  }
+}

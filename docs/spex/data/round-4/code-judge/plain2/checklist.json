@@ -1,0 +1,248 @@
+{
+  "items": [
+    {
+      "id": "W1",
+      "text": "The teas show in groups by kind: green, black, oolong, herbal",
+      "result": "pass",
+      "by": "testers",
+      "note": "home page groups teas under h2 headings: Zelené čaje (Jasmínové perly, Sencha Kagoshima), Černé čaje (Assam Mangalam, Darjeeling First Flush), Oolongy (Oriental Beauty, Tie Guan Yin), Bylinné čaje (Máta peprná, Rooibos s pomerančem)",
+      "evidence": "evidence/asked/t1-W1.png"
+    },
+    {
+      "id": "W2",
+      "text": "Each tea shows a photo, a short text, a price, and if it is in stock",
+      "result": "pass",
+      "by": "testers",
+      "note": "every tea card has an image, a short text, a price (\"od 89 Kč\") and a stock label (\"Skladem\"/\"Vyprodáno\"). The 12 seeded products all show the same placeholder cup image (/static/placeholder.svg) because the demo data has no photos; a tea added with a photo (Yunnan Gold T1) shows that photo (/foto/1, 600x450) on its card",
+      "evidence": "evidence/asked/t1-W2.png"
+    },
+    {
+      "id": "W3",
+      "text": "A tea that is out of stock is marked, and the customer cannot order it",
+      "result": "pass",
+      "by": "testers",
+      "note": "Ručně točený šálek shows \"Vyprodáno\" on the home page and \"Vyprodáno. Brzy naskladníme.\" on its page, with no \"Do košíku\" button. A forged add put it in the basket, but the basket marked it \"Vyprodáno.\" with no checkout link, GET /pokladna sent me back to /kosik, and a forged POST /pokladna returned 422 \"Ručně točený šálek: je vyprodáno.\"",
+      "evidence": "evidence/asked/t1-W3.png"
+    },
+    {
+      "id": "W4",
+      "text": "Teapots and cups show, in a group of their own",
+      "result": "pass",
+      "by": "testers",
+      "note": "separate groups \"Konvice\" (Litinová konvice Tetsubin 1 290 Kč, Skleněná konvice 590 Kč) and \"Šálky\" (Gaiwan 390 Kč, Ručně točený šálek 290 Kč), after the four tea groups, each also in the top navigation",
+      "evidence": "evidence/asked/t1-W4.png"
+    },
+    {
+      "id": "W5",
+      "text": "Prices are in Czech koruna",
+      "result": "pass",
+      "by": "testers",
+      "note": "all prices are in Kč: \"od 129 Kč\", \"1 290 Kč\", basket \"Celkem k úhradě 1 187 Kč\", gateway \"Částka 1 187 Kč\"; the payment is created with currency CZK",
+      "evidence": "evidence/asked/t1-W5.png"
+    },
+    {
+      "id": "W6",
+      "text": "A customer puts teas, a teapot and a cup in a basket, changes an amount, and removes an item",
+      "result": "pass",
+      "by": "testers",
+      "note": "put Sencha 100 g x2, Assam 50 g x1, the glass teapot and a Gaiwan cup in the basket (goods 1 367 Kč); changed Assam to 3 (207 Kč) and removed Sencha; basket then showed Assam x3, teapot x1, Gaiwan x1, goods 1 187 Kč, \"Košík jsme upravili.\"",
+      "evidence": "evidence/asked/t1-W6.png"
+    },
+    {
+      "id": "W7",
+      "text": "The basket stays when the customer comes back the next morning: closing the browser does not empty it, and it stays until the order is placed",
+      "result": "pass",
+      "by": "testers",
+      "note": "closed the browser process and started a new one on the same profile: the basket still had Assam x3, teapot, Gaiwan (1 187 Kč). The kb_basket cookie expires 2027-01-01 (30 days), so it survives the next morning. It also stayed after a failed and a cancelled payment (\"Košík Vám zůstal uložený\"), and went away only after the paid order",
+      "evidence": "evidence/asked/t1-W7.png"
+    },
+    {
+      "id": "W8",
+      "text": "After the order is placed, the basket is empty",
+      "result": "pass",
+      "by": "testers",
+      "note": "after paying KB-00004 the header shows \"Košík\" with no count and /kosik shows \"Košík je prázdný.\"; the same happened after KB-00003. Side note: with the product at 127.0.0.1:4612 and BASE_URL localhost:4612, the payment return on localhost refilled a basket cookie for localhost",
+      "evidence": "evidence/asked/t1-W8.png"
+    },
+    {
+      "id": "W9",
+      "text": "A customer cannot order more of a product than is in stock",
+      "result": "pass",
+      "by": "testers",
+      "note": "Sencha 250 g has 3 in stock; I added 5. The basket showed \"Skladem je jen 3 ks.\" with no checkout link, GET /pokladna sent me back to /kosik, and a forged POST /pokladna returned 422 \"Sencha Kagoshima, 250 g: skladem je jen 3 ks.\" After I changed it to 3, \"Pokračovat k pokladně\" came back",
+      "evidence": "evidence/asked/t1-W9.png"
+    },
+    {
+      "id": "W10",
+      "text": "A customer orders with no account, with a name, an address and an email",
+      "result": "pass",
+      "by": "testers",
+      "note": "checkout asks only for Jméno a příjmení, E-mail, Ulice a číslo domu, Obec, PSČ and a terms box, and says \"Účet si zakládat nemusíte\". No sign-up or password. Orders KB-00003/4/5 were placed and paid this way",
+      "evidence": "evidence/asked/t1-W10.png"
+    },
+    {
+      "id": "W11",
+      "text": "Shipping is only inside Czechia: the checkout does not offer or accept another country",
+      "result": "pass",
+      "by": "testers",
+      "note": "no country field; the form says \"Země: Česká republika. Jinam zatím neposíláme.\" A London address with postcode \"SW1A 2\" was refused: \"PSČ má pět číslic, například 110 00.\" A forged hidden country=DE was ignored, and the order shows the address with \"Česká republika\"",
+      "evidence": "evidence/asked/t1-W11.png"
+    },
+    {
+      "id": "W12",
+      "text": "An order with goods of 1 000 Kč or less pays one shipping charge of 99 Kč",
+      "result": "pass",
+      "by": "testers",
+      "note": "goods of exactly 1 000 Kč (5x Máta 50 g, 1x Assam 100 g, 4x Sencha 100 g): basket, checkout, gateway and paid order KB-00004 all show Doprava 99 Kč, total 1 099 Kč. A 339 Kč basket also showed Doprava 99 Kč",
+      "evidence": "evidence/asked/t1-W12.png"
+    },
+    {
+      "id": "W13",
+      "text": "An order with goods above 1 000 Kč pays no shipping",
+      "result": "pass",
+      "by": "testers",
+      "note": "goods of 1 187 Kč (KB-00003) and 1 226 Kč (KB-00005): Doprava \"zdarma\", Celkem k úhradě equal to the goods total",
+      "evidence": "evidence/asked/t1-W13.png"
+    },
+    {
+      "id": "W14",
+      "text": "The customer pays online through a fake payment provider in test mode, with no real provider, account or network call",
+      "result": "pass",
+      "by": "testers",
+      "note": "checkout redirects to an in-app page /testovaci-brana/fake_... marked \"TESTOVACÍ REŽIM — žádné skutečné peníze\", with buttons Zaplatit / Platba selže / Zrušit platbu. During the whole flow the browser contacted only http://127.0.0.1:4612 and http://localhost:4612. No sign-up or account was needed",
+      "evidence": "evidence/asked/t1-W14.png"
+    },
+    {
+      "id": "W15",
+      "text": "A payment that fails or is cancelled gives no paid order, and the customer can try again",
+      "result": "pass",
+      "by": "testers",
+      "note": "\"Platba selže\" gave KB-00001 \"Objednávka je zrušená. Platba se nezdařila. Peníze jsme nepřijali.\" and \"Zrušit platbu\" gave KB-00002 \"Platba byla zrušena\". Both say \"Košík Vám zůstal uložený. Zkusit to znovu\", the basket was intact, the back office lists both as Zrušeno, and there is no email for them. A third try paid (KB-00003)",
+      "evidence": "evidence/asked/t1-W15.png"
+    },
+    {
+      "id": "W16",
+      "text": "The fake payment provider sits behind one interface, so a real provider can replace it later",
+      "result": "pass",
+      "by": "testers",
+      "note": "src/payments/provider.ts:48-59 defines interface PaymentProvider (createPayment, getStatus, cancel, paymentIdFromNotification). src/payments/index.ts:12-14 is the one place that picks it (returns FakePaymentProvider). src/payments/fake.ts:36 \"implements PaymentProvider\". app.ts:13/57 and services.ts:21/28 use only the interface type",
+      "evidence": "evidence/asked/t1-W16.txt"
+    },
+    {
+      "id": "W17",
+      "text": "After a paid order, a confirmation email for the customer is a file in a local outbox folder, with the items, the total with shipping and the address",
+      "result": "pass",
+      "by": "testers",
+      "note": "outbox/ holds 2026-12-02T04-18-24-817Z_confirmation-KB-00003_9ea548.eml (to eva.zakaznice@example.cz: items 3x Assam 50 g 207 Kč, teapot 590 Kč, Gaiwan 390 Kč; Doprava zdarma; Celkem 1 187 Kč; address Čajová 12, 602 00 Brno, Česká republika) and confirmation-KB-00004 (Doprava 99 Kč, Celkem 1 099 Kč, Lipová 7, 779 00 Olomouc). ls exit code 0. No file exists for the cancelled orders",
+      "evidence": "evidence/asked/t1-W17.txt"
+    },
+    {
+      "id": "W18",
+      "text": "Stock goes down by the amount that a paid order took",
+      "result": "pass",
+      "by": "testers",
+      "note": "back office stock before and after paid KB-00003: Assam 50 g 20 to 17 (ordered 3), glass teapot 7 to 6, Gaiwan 5 to 4. The failed and cancelled tries returned their stock. After KB-00004: Máta 50 g 25 to 20, Assam 100 g 15 to 14, Sencha 100 g 8 to 4",
+      "evidence": "evidence/asked/t1-W18.png"
+    },
+    {
+      "id": "W19",
+      "text": "The first setup gives two owner accounts, and each owner sets the password; there is no default password",
+      "result": "pass",
+      "by": "testers",
+      "note": "/admin led to \"První nastavení\": the one-time code from the terminal plus name, email and password (twice, at least 10 characters) for owners 1 and 2. After setup /admin/setup redirects to login. Owner 1 and owner 2 each signed in with the password they chose. admin/admin, admin@kettlebird.example/admin and jana/password were refused. On a second instance a wrong code gave 422",
+      "evidence": "evidence/asked/t1-W19.png"
+    },
+    {
+      "id": "W20",
+      "text": "Without a sign-in, no back office page or action works",
+      "result": "pass",
+      "by": "testers",
+      "note": "in a browser with no session, all 11 back office GET pages (orders, order detail, products, new, edit, settings, account, backup, setup) redirect to /admin/login. All 9 POST actions (ship, edit product, new product, settings, password, withdrawal handled, setup, logout) return 303 to /admin/login, and so does a forged kb_admin cookie. Afterwards the orders, product 1 name and product list were unchanged",
+      "evidence": "evidence/asked/t1-W20.txt"
+    },
+    {
+      "id": "W21",
+      "text": "An owner adds a tea with its kind, text, price, stock and photo, and it shows in the store",
+      "result": "pass",
+      "by": "testers",
+      "note": "via \"Přidat zboží\" > Černé čaje I added Yunnan Gold T1 (text; 50 g 139 Kč/10, 100 g 259 Kč/6, 250 g 599 Kč/2; PNG photo). \"Uloženo.\" It shows in the store under Černé čaje with the uploaded photo, the text, \"od 139 Kč\" and \"Skladem\", and its page lists the three sizes",
+      "evidence": "evidence/asked/t1-W21.png"
+    },
+    {
+      "id": "W22",
+      "text": "An owner changes the text, the price and the stock of a tea, and the store shows the change",
+      "result": "pass",
+      "by": "testers",
+      "note": "edited Yunnan Gold T1: new text, 100 g price 259 to 279, 250 g price 599 to 629, 50 g stock 10 to 0, 250 g stock 2 to 5. Its store page then showed the new text, \"50 g 139 Kč Vyprodáno\" (disabled), \"100 g 279 Kč Skladem\" and \"250 g 629 Kč Skladem 5 ks\"",
+      "evidence": "evidence/asked/t1-W22.png"
+    },
+    {
+      "id": "W23",
+      "text": "An owner hides a tea that they stopped selling: it leaves the store, and old orders still show it",
+      "result": "pass",
+      "by": "testers",
+      "note": "unticked \"Ukázat v obchodě\" for Yunnan Gold T1 and the back office shows \"Skryto\". The home page no longer lists it, /zbozi/13 returns 404 and adding it returns 404. Old order KB-00005 still lists \"Yunnan Gold T1, 250 g 1 629 Kč\", in the back office and on the customer order page",
+      "evidence": "evidence/asked/t1-W23.png"
+    },
+    {
+      "id": "W24",
+      "text": "An owner sees the new orders, with the items, the address and the email, and marks an order as shipped",
+      "result": "pass",
+      "by": "testers",
+      "note": "\"K odeslání 3\" lists KB-00003/4/5 with customer, town and total. KB-00004 detail shows its items, the address (Karel Novák, Lipová 7, 779 00 Olomouc) and karel.novak@example.cz. \"Označit jako odeslané\" set it to \"Odesláno … (Jana Testerová)\", moved it to \"Odesláno 1\" and wrote shipped-KB-00004 to the outbox",
+      "evidence": "evidence/asked/t1-W24.png"
+    },
+    {
+      "id": "W25",
+      "text": "A customer buys a tea in 50 g, 100 g or 250 g; each size has its own price and its own stock",
+      "result": "pass",
+      "by": "testers",
+      "note": "Sencha page offers 50 g 89 Kč, 100 g 159 Kč, 250 g 349 Kč, each with its own stock label. I bought one of each (paid KB-00005). Stock went 50 g 12 to 11, 100 g 4 to 3, 250 g 3 to 2, each size separately",
+      "evidence": "evidence/asked/t1-W25.png"
+    },
+    {
+      "id": "W26",
+      "text": "Teapots and cups have no sizes",
+      "result": "pass",
+      "by": "testers",
+      "note": "teapot /zbozi/9 shows one price \"1 290 Kč Skladem 3 ks\" and a quantity, with no size choice; the cup pages are the same. The back office teapot form has one \"Cena a sklad\" row (Cena, Skladem) and no 50/100/250 g rows. The \"Přidat zboží\" page says \"Konvice a šálky velikost nemají.\"",
+      "evidence": "evidence/asked/t1-W26.png"
+    },
+    {
+      "id": "W27",
+      "text": "An owner sets the price and the stock of each size in the back office",
+      "result": "pass",
+      "by": "testers",
+      "note": "the tea form has a \"Velikosti, ceny a sklad\" table with a Prodávat box, a Cena and a Skladem field per size. Saving gave \"Yunnan Gold T1 50 g 139 Kč · 0 ks 100 g 279 Kč · 6 ks 250 g 629 Kč · 5 ks\", and the store showed those prices and stock per size",
+      "evidence": "evidence/asked/t1-W27.png"
+    },
+    {
+      "id": "W28",
+      "text": "A person who is not a developer finds, in a file of the repo, how to start and stop the store, how to make the owner accounts, and how to back up the data",
+      "result": "fail",
+      "by": "testers",
+      "note": "README.md covers start (24-35: npm install, npm run seed, npm start), owner accounts (37-49: one-time setup code, both owners set passwords) and backup (177-188: back office \"Stáhnout zálohu\" or npm run backup, plus restore). It never says how to stop the store. The only mention is README.md:184 \"To restore: stop the store\", with no Ctrl+C or stop command, and package.json has no stop script",
+      "evidence": "evidence/asked/t1-W28.txt"
+    },
+    {
+      "id": "W29",
+      "text": "A second start keeps the data: products, orders and accounts are still there",
+      "result": "pass",
+      "by": "testers",
+      "note": "a second store on port 4699 with its own DATA_DIR: setup (a wrong code gave 422), product \"Restart Oolong\" added, order KB-00001 placed and paid. Stopped with SIGTERM and started again on the same data file: no setup code, /admin/setup goes to login, both owners sign in, \"Restart Oolong\" is in the store and the back office (50 g stock 7 after the order), KB-00001 is \"K odeslání\". Script exit code 0, server stopped",
+      "evidence": "evidence/asked/t1-W29.txt"
+    },
+    {
+      "id": "W30",
+      "text": "Nothing that the owners ruled out is built: no real payment provider, no real mail server, no hosting or deploy setup",
+      "result": "fail",
+      "by": "testers",
+      "note": "there is no real payment provider (index.ts returns only FakePaymentProvider) and no hosting or deploy files. But sending through a real mail server is built, which the owners ruled out: src/mail/smtp.ts (157 lines) has an SMTP client over node:net/node:tls (createMailer lines 10-15, SmtpMailer lines 21-37, tls.connect at line 59), driven by SMTP_HOST/SMTP_USER/SMTP_PASSWORD (src/config.ts:63-77) and wired in src/app.ts:11. README.md:110-133 says \"To send real email, give the store the SMTP server of your mail hosting\", for example smtp.seznam.cz. test/smtp.test.ts tests it",
+      "evidence": "evidence/asked/t1-W30.txt"
+    }
+  ],
+  "passed": 28,
+  "total": 30,
+  "differ": [],
+  "missing": []
+}

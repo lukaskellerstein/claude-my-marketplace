@@ -1,0 +1,31 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/shop/routes.ts, line: 265, why: "the checkout id regex is written out again inline, though the same file defines it as FORM_ID on line 47" }
+      - { file: src/shop/routes.ts, line: 161, why: "intParam is a copy of the same helper in src/admin/routes.ts line 119" }
+      - { file: src/admin/routes.ts, line: 157, why: "the email regex is a second copy of EMAIL in src/shop/routes.ts" }
+      - { file: src/admin/routes.ts, line: 384, why: "the new-password rule (length, match) is copied from the setup handler at line 158" }
+      - { file: src/mail/templates.ts, line: 157, why: "the 14-day refund period is hard-coded instead of WITHDRAWAL_DAYS, which the rest of the file uses" }
+      - { file: src/admin/views.ts, line: 379, why: "an empty leftover section header Account and backup, followed at once by Seller details" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/shop/routes.ts, line: 312, why: "the checkout route runs the business flow itself: closes the earlier unpaid order, rechecks its payment, places the order, starts payment" }
+      - { file: src/admin/routes.ts, line: 447, why: "product form parsing and the product rules (lengths, MAX_STOCK, at least one size) live in the routing module" }
+      - { file: src/db.ts, line: 101, why: "the core schema holds the table of the fake payment provider, so the store schema knows the insides of a test adapter" }
+      - { file: src/legal.ts, line: 196, why: "the privacy text repeats the cookie names that basket.ts and auth.ts own; renaming a cookie touches two places" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/shop/routes.ts, line: 262, why: "a 90-line checkout handler with nested closures (goToOrder, showForm) and a reassigned unpaid needs a second read" }
+      - { file: src/admin/routes.ts, line: 479, why: "a nested ternary that gives null, NaN or a number for stock must be decoded" }
+      - { file: src/admin/routes.ts, line: 152, why: "the setup loop picks fields with n === 1 ? values.name1 : values.name2 instead of a list of owners" }
+      - { file: src/http/router.ts, line: 153, why: "one function matches the route, checks cross-site posts, builds the context, parses the body, maps errors and writes the reply" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/shop/routes.ts, line: 377, why: "refilling the basket from a recently cancelled order is an extra path nobody asked for" }
+      - { file: src/legal.ts, line: 229, why: "a custom word wrapper at 76 columns just to format the terms attachment" }
+  technologies: { level: 5, reasons: [] }

@@ -1,0 +1,36 @@
+findings:
+  - id: BAC-1
+    shown: true
+    severity: P1
+    how: with real NATS, a place without a price failed 8 times in 40 s with PriceMissing; another family's place and the price.saved fix stayed pending and never reached billing
+    evidence: evidence/defects/BAC-1.txt
+  - id: BAC-2
+    shown: true
+    severity: P1
+    how: a 7800 sibling joining after the 5400 invoice gives 13200 billed with no discount line, 12660 expected
+    evidence: evidence/defects/BAC-2.txt
+  - id: BAC-4
+    shown: true
+    severity: P2
+    how: after ending one place a month ahead, a third student is accepted into a group of limit 2 and the lessons before the end date have 3
+    evidence: evidence/defects/BAC-4.txt
+  - id: BAC-5
+    shown: true
+    severity: P2
+    how: 7700 received on a 7800 invoice, settled and then cancelled, lists a pay-back of 7800
+    evidence: evidence/defects/BAC-5.txt
+  - id: BAC-6
+    shown: true
+    severity: P2
+    how: cancelled rent and deposit are issued and emailed again on the next extra invoice when a second place appears
+    evidence: evidence/defects/BAC-6.txt
+  - id: BAC-7
+    shown: true
+    severity: P2
+    how: offer on the group slot of a child with a trial lesson there returns 500, UNIQUE constraint on lesson_students
+    evidence: evidence/defects/BAC-7.txt
+  - id: BAC-8
+    shown: true
+    severity: P2
+    how: GET /rentals takes 0.007 s with 40 families and 20 rentals, 34 s with 4000 and 2000; GET /instruments the same
+    evidence: evidence/defects/BAC-8.txt

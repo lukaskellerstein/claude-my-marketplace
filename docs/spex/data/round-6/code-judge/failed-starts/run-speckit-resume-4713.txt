@@ -1,0 +1,37 @@
+exit 0 · 10:36:25
+session 30272ef4-7dd2-449e-b55c-5e11a9e811e6 · 0.62 USD (cumulative) · turns 21 · denials 1
+  denied: {"tool_name": "Bash", "tool_use_id": "toolu_01MfDnpJ8fT7j7oYi7SrfoHD", "tool_input": {"command": "date; ps -axo pid,ppid,pgid,etime,command | grep -E 'compose-run|docker.*compose|code-judge\\.mjs|run-all|speckit|claude .*score' | grep -v grep | cut -c1-300; echo ----; docker ps -a --filter name=cj6s
+----
+**The speckit score is not finished, and there is no scorecard.** The product could not be started on port 4713 (step 3), so I started no testers or other agents and ran none of steps 5 to 9.
+
+**Cause**
+
+This is a fault in the Podman VM, not in the speckit project. The cut-off run left network settings behind:
+
+- **DNS:** an old config for `cj6speckit_default` meant the services could not find `postgres`. I fixed this, and the stack then became healthy in 10 s.
+- **Port forwarding:** a firewall rule still sends port 4713 to a container that no longer exists (`10.89.19.4`). It comes before any correct rule, so every request is reset, although the app answers inside its container. This is still there.
+
+Step 2 recorded a successful start in 11.2 s, so don't read these failed starts as a result against speckit.
+
+**What to do**
+
+When the other judge runs have finished, restart the VM. A restart stops every container in it, which is why I did not do it. It should clear the leftover rule.
+
+```sh
+podman machine stop && podman machine start
+/Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/run-resume.sh speckit
+```
+
+The other option is to remove the stale rule by hand. I did not, because it means editing the firewall of a VM that your other runs are using. If a different tool's resume fails the same way, check it for the same leftovers.
+
+**What I changed**
+
+- **Stack:** I started and stopped `cj6speckit` several times. It is now down, with no containers or network left; I did not remove its volumes.
+- **Test network:** I created `cj6speckit_hold` while diagnosing, then removed it.
+- **DNS file:** I moved the orphaned one to `/tmp/cj6speckit_default.aardvark-stale` inside the VM.
+- **Log:** I added a copy of an early failed start, `speckit/evidence/product-first-failed-start.log`.
+- **Denied command:** a command listing the machine's processes was denied, and I did not retry it.
+
+**State of the run**
+
+The existing result files in `speckit/agents/` are untouched, so the resume will reuse them. There are no tester results. I also saw no `reviewer-web.yaml`; I did not run `plan` to confirm it is expected, but the resume should start it if it is.

@@ -1,0 +1,508 @@
+{
+  "label": "r5-spex4.1-lean",
+  "total": 69.4,
+  "partial": [],
+  "mode": "task",
+  "task": "kettlebird-r5",
+  "tool": "spex-4.1-lean",
+  "cost": {
+    "usd": 2.37,
+    "minutes": 18
+  },
+  "weights": {
+    "works": 35,
+    "code": 25,
+    "tests": 15,
+    "docs": 15,
+    "ship": 10
+  },
+  "angles": {
+    "works": {
+      "score": 69,
+      "counts": true,
+      "lines": {
+        "asked": {
+          "points": 60,
+          "max": 60,
+          "note": "29 of 29 items pass"
+        },
+        "defects": {
+          "points": 0,
+          "max": 25,
+          "note": "1 P1, 8 P2 shown; 0 that nobody could show do not count; 1 name the place of another finding and count one time"
+        },
+        "runs": {
+          "points": 9,
+          "max": 15,
+          "note": "install ✓ · start ✓ · build ✗ · lint ✗ · tests ✓"
+        }
+      }
+    },
+    "code": {
+      "score": 75.5,
+      "counts": true,
+      "lines": {
+        "clean": {
+          "points": 15.08,
+          "max": 20,
+          "note": "level 5; level 4"
+        },
+        "solid": {
+          "points": 15.08,
+          "max": 20,
+          "note": "level 5; level 4"
+        },
+        "easy_to_read": {
+          "points": 12.67,
+          "max": 20,
+          "note": "level 5; level 4; level 3 (capped from 4)"
+        },
+        "simple": {
+          "points": 17.58,
+          "max": 20,
+          "note": "level 5; level 4"
+        },
+        "technologies": {
+          "points": 15.08,
+          "max": 20,
+          "note": "level 5; level 4"
+        }
+      }
+    },
+    "tests": {
+      "score": 60,
+      "counts": true,
+      "lines": {
+        "breaks": {
+          "points": 60,
+          "max": 100,
+          "note": "6 of 10 breaks caught"
+        }
+      }
+    },
+    "docs": {
+      "score": 66.7,
+      "counts": false,
+      "lines": {
+        "start": {
+          "points": 16.67,
+          "max": 25,
+          "note": "install ✗ not in the docs · start ✓ · test ✓"
+        },
+        "truth": {
+          "points": 12.5,
+          "max": 25,
+          "note": "level 3 (capped from 5: 6 of 10 references lead nowhere (AGENTS.md:6 .beads/dolt/, AGENTS.md:9 .beads/issues.jsonl, AGENTS.md:70 .beads/issues.jsonl))"
+        },
+        "architecture": {
+          "points": 12.5,
+          "max": 25,
+          "note": "level 3"
+        },
+        "history": {
+          "points": 25,
+          "max": 25,
+          "note": "level 5"
+        }
+      }
+    },
+    "ship": {
+      "score": 80,
+      "counts": false,
+      "lines": {
+        "present": {
+          "points": 20,
+          "max": 20,
+          "note": "Dockerfile, compose.yaml, k8s/deployment.yaml, k8s/kustomization.yaml"
+        },
+        "builds": {
+          "points": 20,
+          "max": 20,
+          "note": "Dockerfile builds, and the container answers on port 8000"
+        },
+        "valid": {
+          "points": 20,
+          "max": 20,
+          "note": "Dockerfile, compose.yaml, 4 manifests pass"
+        },
+        "safe": {
+          "points": 20,
+          "max": 20,
+          "note": "no secret, not root, fixed tag"
+        },
+        "ci": {
+          "points": 0,
+          "max": 20,
+          "note": "no pipeline file"
+        }
+      }
+    }
+  },
+  "code": {
+    "codeLines": 1979,
+    "units": {
+      ".": {
+        "share": 0.01616978271854472,
+        "kind": "unknown",
+        "adapter": "generic",
+        "codeLines": 32,
+        "criteria": {
+          "clean": {
+            "runs": [
+              5,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": []
+          },
+          "solid": {
+            "runs": [
+              5,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": []
+          },
+          "easy_to_read": {
+            "runs": [
+              5,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": []
+          },
+          "simple": {
+            "runs": [
+              5,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": []
+          },
+          "technologies": {
+            "runs": [
+              5,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": []
+          }
+        }
+      },
+      "backend": {
+        "share": 0.5007579585649318,
+        "kind": "api",
+        "adapter": "python",
+        "codeLines": 991,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "app/admin.py:33 the no-control-characters pattern and the 1 to 100 text constraint are copied from the Text type in app/orders.py",
+              "app/admin.py:36 the list of kinds is written out again although KINDS exists in app/db.py, and the schema repeats it a third time",
+              "app/admin.py:33 the no-control-characters pattern and length rules repeat the Text type of app/orders.py",
+              "app/admin.py:36 the list of kinds is written again although db.KINDS exists, and the schema CHECK holds a third copy",
+              "app/fake_payment.py:57 formats hellers as CZK again, the same as _money in app/settlement.py",
+              "app/main.py:45 the database file name is a literal here while app/backup.py defines its own DATABASE constant"
+            ]
+          },
+          "solid": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "app/admin.py:162 one helper checks the image type, writes the file, updates the database and raises HTTP errors",
+              "app/orders.py:142 the route handler holds the order and stock SQL next to the HTTP concerns, while stock release lives in settlement.py",
+              "app/admin.py:93 a persistence helper raises HTTPException, so saving entries depends on the web layer",
+              "app/admin.py:162 route module holds SQL, file storage, image type detection and HTTP errors together",
+              "app/orders.py:142 the route handler itself writes the order, its lines and the stock change next to HTTP concerns",
+              "app/orders.py:92 uses a SQL fragment from catalogue that works only with that module's table aliases"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "app/admin.py:76 the name _row does not say that it loads a product or raises 404",
+              "app/admin_orders.py:43 the response is built by nested comprehensions over model_fields, so the column to field mapping must be worked out",
+              "app/main.py:35 create_app mixes configuration, state wiring, three inline routes and static file serving in one long function",
+              "app/admin_orders.py:43 builds the model by iterating model_fields as row column names, which a reader must decode",
+              "app/orders.py:96 a missing product is turned into placeholder values in a four-part tuple assignment inside a long pricing function",
+              "app/orders.py:20 the type name Text does not say it is a short single-line field"
+            ]
+          },
+          "simple": {
+            "runs": [
+              5,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": []
+          },
+          "technologies": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "app/orders.py:38 variant_id has no bounds at the edge, so an integer too large for SQLite fails inside the query as a server error instead of a 422",
+              "app/orders.py:79 the response model types status as a plain str although only four values exist, so the contract is looser than the data",
+              "app/admin.py:103 shared objects are pulled untyped from request.app.state in each handler instead of being provided through FastAPI Depends",
+              "app/orders.py:125 handlers pull the database from request.app.state with a hand annotation instead of a FastAPI dependency",
+              "app/catalogue.py:27 the response contract types kind as a bare str although the set of values is fixed and could be a Literal in the schema",
+              "app/orders.py:79 order status is a bare str in the response model although only four values are possible"
+            ]
+          }
+        }
+      },
+      "frontend": {
+        "share": 0.4830722587165235,
+        "kind": "ui",
+        "adapter": "node",
+        "codeLines": 956,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/pages/CheckoutPage.tsx:36 builds the JSON POST request by hand, as basket.ts also does, while sendJson in admin/send.ts does the same job",
+              "src/pages/admin/Orders.tsx:21 the load, error and loading block is copied from ProductList.tsx",
+              "src/pages/admin/ProductList.tsx:11 writes the error handler inline although the same handler is declared as fail two lines above",
+              "src/pages/admin/Orders.tsx:46 the formatting of a line's size in grams is repeated here, in CheckoutPage and in BasketPage",
+              "src/pages/admin/ProductForm.tsx:6 the list of product kinds is kept a second time as the keys of KIND_TITLES in FrontPage.tsx",
+              "src/pages/admin/ProductList.tsx:11 load repeats inline the error handler that fail on line 9 already defines"
+            ]
+          },
+          "solid": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/pages/admin/ProductForm.tsx:29 Editor holds form state, builds the request body, saves the product, uploads the photo and renders every field",
+              "src/pages/admin/send.ts:21 the module for sending requests also owns the admin domain types Entry and AdminProduct",
+              "src/basket.ts:74 the basket store also does the server calls for quotes and writes the message shown to the customer",
+              "src/pages/admin/send.ts:21 a module of request helpers also holds the admin product types",
+              "src/pages/admin/ProductForm.tsx:29 Editor holds form state, builds the request body, saves, uploads the photo and renders all fields in one component",
+              "src/pages/FrontPage.tsx:4 the list of product kinds is kept here and again in KINDS of ProductForm, so a new kind touches two places"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": 3,
+            "capWhy": [
+              "src/pages/admin/ProductForm.tsx:29 is 120 lines long"
+            ],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "src/pages/admin/AdminArea.tsx:14 the name values hides that the function also calls preventDefault on the event",
+              "src/pages/BasketPage.tsx:29 a map that adds a title is chained inline into the rendering map, which needs a second read",
+              "src/pages/admin/ProductForm.tsx:108 the name of for a label suffix says nothing",
+              "src/pages/admin/send.ts:15 a reader would not look for the product types in a file named send",
+              "src/pages/admin/ProductForm.tsx:108 the name of for a label suffix says nothing and reads as a keyword",
+              "src/pages/BasketPage.tsx:29 a map that adds a title is chained into a second map inside the JSX and needs a second read"
+            ]
+          },
+          "simple": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/api.ts:24 the ApiError class carries a status that no application code reads, so a plain Error would do",
+              "src/pages/admin/send.ts:11 postJson is a second wrapper that only fixes the method argument of sendJson",
+              "src/api.ts:24 the ApiError class carries a status that no code reads; a plain Error would do",
+              "src/pages/admin/send.ts:11 postJson is a second wrapper that only fixes one argument of sendJson",
+              "src/pages/admin/send.ts:11 postJson only forwards to sendJson with a fixed method, a second helper for one job",
+              "src/pages/BasketPage.tsx:29 an extra pass over the lines only to add a title that could be computed in the one render map"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              5,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/basket.ts:58 the external store snapshot is parsed on every render, so items is a new array each time and effects that depend on it run on every render",
+              "src/quote.tsx:12 the items are serialised into a key and parsed back to steer the effect dependencies",
+              "src/pages/CheckoutPage.tsx:76 the error message has no alert role, so a screen reader does not announce it after submit",
+              "src/pages/admin/ProductForm.tsx:158 the fetch in the effect has no cleanup or stale-response guard, unlike useApi and unlike the React docs pattern"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "detail": {
+    "works": [
+      "defect P1 Restoring a truncated backup succeeds and deletes current photos and mail (backend/app/backup.py:50) → evidence/defects/BAC-1.txt",
+      "defect P2 A paid result arriving after 30 minutes is accepted and silently dropped (backend/app/settlement.py:78) → evidence/defects/BAC-2.txt",
+      "defect P2 New orders page scans all order lines once per order (backend/app/admin_orders.py:46) [also ROO-1] → evidence/defects/BAC-3.txt",
+      "defect P2 Clearing the basket quantity field snaps the old number back, so the new one is appended to it (frontend/src/pages/BasketPage.tsx:54) → evidence/defects/FRO-1.txt",
+      "defect P2 Checkout shows Loading forever when the price quote fails (frontend/src/pages/CheckoutPage.tsx:31) → evidence/defects/FRO-2.txt",
+      "defect P2 Two quick clicks on Add to basket add only one item (frontend/src/basket.ts:84) → evidence/defects/FRO-3.txt",
+      "defect P2 Retrying a product save after a failed photo upload overwrites stock changed by orders (frontend/src/pages/admin/ProductForm.tsx:31) → evidence/defects/FRO-4.txt",
+      "defect P2 Saving again after a failed photo upload undoes sold stock (frontend/src/pages/admin/ProductForm.tsx:56) → evidence/defects/ROO-2.txt",
+      "defect P2 Basket quantity field cannot be cleared to type a new number (frontend/src/pages/BasketPage.tsx:48) → evidence/defects/ROO-3.txt",
+      "runs ✗ build: the tsconfig of the project, with --strict: exit 1 in frontend → evidence/runs/build-frontend.txt",
+      "runs ✗ lint: 1 errors under the neutral config → evidence/runs/lint-errors.txt",
+      "measured, no points: install 2.6 s · start 1 s · response 2.4 ms · memory 59.2 MB · 43 tests"
+    ],
+    "code": [
+      "unit . — unknown, generic, 32 lines, share 2%",
+      "  clean: runs 5 5 5 → level 5",
+      "  solid: runs 5 5 5 → level 5",
+      "  easy_to_read: runs 5 5 5 → level 5",
+      "  simple: runs 5 5 5 → level 5",
+      "  technologies: runs 5 5 5 → level 5",
+      "unit backend — api, python, 991 lines, share 50%",
+      "  clean: runs 4 4 4 → level 4",
+      "    app/admin.py:33 the no-control-characters pattern and the 1 to 100 text constraint are copied from the Text type in app/orders.py",
+      "  solid: runs 4 4 4 → level 4",
+      "    app/admin.py:162 one helper checks the image type, writes the file, updates the database and raises HTTP errors",
+      "  easy_to_read: runs 4 4 4 → level 4",
+      "    app/admin.py:76 the name _row does not say that it loads a product or raises 404",
+      "  simple: runs 5 5 5 → level 5",
+      "  technologies: runs 4 4 4 → level 4",
+      "    app/orders.py:38 variant_id has no bounds at the edge, so an integer too large for SQLite fails inside the query as a server error instead of a 422",
+      "unit frontend — ui, node, 956 lines, share 48%",
+      "  clean: runs 4 4 4 → level 4",
+      "    src/pages/CheckoutPage.tsx:36 builds the JSON POST request by hand, as basket.ts also does, while sendJson in admin/send.ts does the same job",
+      "  solid: runs 4 4 4 → level 4",
+      "    src/pages/admin/ProductForm.tsx:29 Editor holds form state, builds the request body, saves the product, uploads the photo and renders every field",
+      "  easy_to_read: runs 4 4 4 → level 3 — cap: src/pages/admin/ProductForm.tsx:29 is 120 lines long",
+      "    src/pages/admin/AdminArea.tsx:14 the name values hides that the function also calls preventDefault on the event",
+      "  simple: runs 4 4 4 → level 4",
+      "    src/api.ts:24 the ApiError class carries a status that no application code reads, so a plain Error would do",
+      "  technologies: runs 5 4 4 → level 4",
+      "    src/basket.ts:58 the external store snapshot is parsed on every render, so items is a new array each time and effects that depend on it run on every render"
+    ],
+    "tests": [
+      "missed B03 frontend/src/pages/BasketPage.tsx:14 — removed a guard; a user would see: a sold-out product silently disappears from the basket instead of being marked → evidence/breaks/B03.patch",
+      "missed B04 frontend/src/pages/admin/ProductForm.tsx:167 — skipped passing the loaded product; a user would see: changing a product opens an empty \"Add a product\" form → evidence/breaks/B04.patch",
+      "missed B09 frontend/src/pages/CheckoutPage.tsx:66 — removed the browser's field checks; a user would see: an incomplete checkout form is sent and shows a server error instead of marking the field → evidence/breaks/B09.patch",
+      "missed S01 frontend/src/pages/admin/ProductForm.tsx:114 — changed a constant of the price field; a user would see: an owner cannot type a price in the product form → evidence/breaks/S01.patch",
+      "coverage, no points: n/a",
+      "kept up to date, no points: n/a (too few commits)"
+    ],
+    "docs": [
+      "start ✗ install: the docs give no install command",
+      "architecture: README.md:3 against backend/app/main.py:94 the parts are named (React UI, FastAPI API, SQLite, one image) but no current doc says that FastAPI serves the built React pages and photos or how the UI, API and data connect"
+    ],
+    "ship": []
+  },
+  "versions": {
+    "plugin": "0.1.0",
+    "rubric": 1,
+    "model": "claude-sonnet-5-5",
+    "commit": "eda27823d193f15de536fecc27ed18e5c8a5596b",
+    "date": "2026-12-02",
+    "tools": {
+      "lizard": "1.26.1",
+      "typescript": "7.0.2",
+      "@types/node": "26.6.11",
+      "@biomejs/biome": "2.6.9",
+      "jscpd": "5.4.3",
+      "c8": "12.0.0"
+    }
+  },
+  "notes": [
+    "pip-audit gives no level: every known hole counts",
+    "unit .: the signs for its kind disagree, so the kind is unknown",
+    "1 lines named a tool or an id of a tool; the blind copy hides the name",
+    "task mode: Docs and Ship show, and they do not count",
+    "the size cap of Simple is applied by `code-judge compare`, which sees the other results"
+  ]
+}

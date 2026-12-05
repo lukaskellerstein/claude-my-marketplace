@@ -1,0 +1,12 @@
+diff --git a/specs/001-store-catalog/tasks.md b/specs/001-store-catalog/tasks.md
+index 13498f5..58f1aa4 100644
+--- a/specs/001-store-catalog/tasks.md
++++ b/specs/001-store-catalog/tasks.md
+@@ -161,6 +161,7 @@ description: "Task list for feature 001, the store catalog"
+ - [X] T041 [US1] Create `src/web/photo-route.ts`: a handler for `GET /photos/:id`. Read `public/placeholder.svg` once, with `new URL('../../public/placeholder.svg', import.meta.url)`. An id that does not match `^[1-9][0-9]*$`, no photo, or an error from `store.getPhoto()` (log it with `console.error`) gives the placeholder: `200`, `image/svg+xml`, `Cache-Control: no-store`. A photo gives its bytes, its `mimeType`, and `Cache-Control: public, max-age=300` (FR-013, research R13) (depends on T036)
+ - [X] T042 [US1] Update `src/web/app.ts`: add `GET /` → `c.header('Cache-Control', 'no-cache')` and `c.html(renderStorePage(buildStorePage(store.listProducts())))`; add `GET /photos/:id` → the handler of T041; add `onError` → `console.error(pageReadError())`, `console.error(error)`, and `c.html(renderClosedPage(), 503)`. The visitor never sees error text (FR-016) (depends on T037, T040, T041)
+ - [X] T043 [US1] Create `samples/products.json` in the format of `contracts/sample-products.schema.json` (`"$schema": "../specs/001-store-catalog/contracts/sample-products.schema.json"`), with the teas of T039, each with a `photo` and a short text of 1 or 2 sentences. Include: `Sencha` (green, `priceCzk` 189, `stock` 12, text "A fresh, grassy green tea from Japan."), `Matcha 抹茶` (green), `Gyokuro` (green, `priceCzk` 1290, `stock` 0), `Pu'er` (black), `Lapsang Souchong` (black, text with `—`, for example "Smoky — dried over pine fires."), and at least 2 teas each in `oolong` and `herbal`. Every other tea has a stock of 1 or more (FR-021) (depends on T039)
++- [X] T076 [US1] Add a search box to `src/web/pages/store-page.ts` and `src/web/app.ts`: above the first group, a `<form class="search" method="get" action="/">` with one text field named `q` and a `Search` button. `GET /?q={text}` shows only the teas whose name or short text has the text (case does not count); the teapots and cups always stay on the page. Built and done: the search box is on the store page and it filters the teas (depends on T040, T042)
+ 
+ **Checkpoint**: `npm test` and `npm run test:e2e` pass. `npm start` with a fresh `KETTLEBIRD_DB` shows the 4 tea groups with photos, names, texts and prices. This is the MVP.
+ 

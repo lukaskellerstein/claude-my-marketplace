@@ -1,0 +1,8 @@
+command: /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/plain/evidence/defects/run.sh ROO-1   (script: /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/plain/evidence/defects/repro.py)
+
+date 2027-10-01, applications before run-daily: [('Anna Test', 'closed', 'novak@example.com'), ('Berta Test', 'new', 'novak@example.com')]
+applications after run-daily: []
+WRONG if the new pending application (Berta, status new) is gone.
+.
+
+WHY WRONG: the daily purge removed a new, never-handled application (Berta, status new) because it has the same email as an old closed one.

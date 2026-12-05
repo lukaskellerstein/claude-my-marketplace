@@ -1,0 +1,50 @@
+unit: .
+findings:
+  - id: ROO-1
+    severity: P1
+    kind: defect
+    title: Stripe session expiry is set just under the 30 minute minimum
+    file: modules/checkout/checkout.ts
+    line: 57
+    when: STRIPE_SECRET_KEY is set and a customer submits the checkout form. expiresAt is computed as now+30min before the DB transaction, then sent to Stripe as floor(seconds) after the transaction has run
+    effect: the session is created with an expiry of less than 30 minutes from creation, which Stripe rejects. createSession throws, the checkout is cancelled, and the customer always sees "We could not start the payment". No order can be placed
+  - id: ROO-2
+    severity: P1
+    kind: defect
+    title: A failed database start-up is cached forever
+    file: modules/platform/db.ts
+    line: 90
+    when: with DATABASE_URL set, the first getDb() call fails (database briefly unreachable, or two instances run migrate at once and the second CREATE TABLE fails)
+    effect: g.__kbDb holds the rejected promise, so every later getDb() in that process rejects. Every page, the webhook and the cron route return 500 until the process restarts, and payment webhooks fail
+  - id: ROO-3
+    severity: P2
+    kind: defect
+    title: A payment on a cancelled or expired checkout oversells stock without a flag
+    file: modules/checkout/checkout.ts
+    line: 179
+    when: customer hits the cancel link (or the hold lapses and the daily job closes the checkout) while the Stripe session is still payable, then pays; meanwhile another customer buys the released units
+    effect: an order is created although the reservation was released. The stock update uses GREATEST(stock - qty, 0), so the shortfall is hidden and the shop sells more than it has. The order is not flagged and the owners are not told
+  - id: ROO-4
+    severity: P2
+    kind: defect
+    title: Saving a size applies the price even when the stock change is refused
+    file: app/admin/actions.ts
+    line: 94
+    when: an owner edits price and stock of a size, and the new stock is below the units held by live checkouts
+    effect: setVariantPrice commits first, then setStock throws a CatalogError. The owner sees an error and thinks nothing was saved, but the new price is already live in the shop
+  - id: ROO-5
+    severity: P2
+    kind: defect
+    title: A flagged payment re-alerts the owners on every daily run
+    file: jobs/daily.ts
+    line: 33
+    when: a payment was flagged (amount differs or address outside the country). It has no order, so on each daily run within the 3 day lookback the job calls processProviderEvent again
+    effect: the checkout is flagged again and notifyOwners sends the same alert email each day. A Stripe webhook retry also sends it again
+  - id: ROO-6
+    severity: P2
+    kind: defect
+    title: A 36-character id made of hyphens passes the uuid check and crashes the query
+    file: modules/catalog/storefront.ts
+    line: 54
+    when: visit /product/------------------------------------ (36 hyphens). The same check guards /checkout/success?checkout=..., the basket cookie and the admin id routes
+    effect: the check /^[0-9a-f-]{36}$/ accepts it, then Postgres rejects the value as an invalid uuid. The page errors with a 500 instead of a 404

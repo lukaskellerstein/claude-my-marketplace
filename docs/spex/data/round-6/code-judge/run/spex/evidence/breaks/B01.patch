@@ -1,0 +1,5 @@
+--- a/backend/songthrush/school/download.py
++++ b/backend/songthrush/school/download.py
+@@ -132 +132 @@
+-        select(Rental, RentalInstrument)
++        select(Rental, RentalInstrument).limit(1)

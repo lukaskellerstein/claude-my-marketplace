@@ -1,0 +1,75 @@
+Tester 2, item K12. 2026-12-01T08:48:22.293Z. Node v26.1.0.
+The store under test is a second one: a copy of the product tree at /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t2-work/tree
+It has its own port and its own data file. The running product on port 4545 is not touched.
+
+===== Start 1 with the data file /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t2-work/data/k12/kettlebird.db
+data file before the start: does not exist
+waited for "The store is running.": seen
+GET http://localhost:4762/
+HTTP 200, text/html; charset=utf-8, 5122 characters
+title: Kettlebird — tea, teapots and cups
+groups (5): Green tea | Black tea | Oolong tea | Herbal tea | Teapots and cups
+products (14): Gyokuro | Matcha 抹茶 | Sencha | Assam | Lapsang Souchong | Pu&#39;er | Da Hong Pao | Tie Guan Yin | Chamomile | Peppermint | Rooibos | Cast-iron teapot | Porcelain cup | Yixing clay teapot
+prices (14): 1 290 Kč for 100 g | 590 Kč for 100 g | 189 Kč for 100 g | 159 Kč for 100 g | 219 Kč for 100 g | 349 Kč for 100 g | 459 Kč for 100 g | 289 Kč for 100 g | 129 Kč for 100 g | 119 Kč for 100 g | 139 Kč for 100 g | 1 290 Kč each | 249 Kč each | 12 490 Kč each
+stop: sent SIGINT
+$ PORT=4762 KETTLEBIRD_DB=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t2-work/data/k12/kettlebird.db node bin/start.mjs
+--- stdout
+This is the first start. The store now has 14 sample products.
+The store is running. Open http://localhost:4762 in your browser. To stop the store, close this window or press Control-C.
+The store has stopped.
+--- stderr
+(empty)
+--- exit code: 0, after 110 ms
+"This is the first start" in the output: true
+after the stop: data file: 14 products, 14 photos, version 1, 241664 bytes, sha256 e0cf8646f7058498f19a0ddc7e1823ab0eb9c11829cfb3a2376e7517db76f69a
+
+===== Start 2 with the data file /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t2-work/data/k12/kettlebird.db
+data file before the start: data file: 14 products, 14 photos, version 1, 241664 bytes, sha256 e0cf8646f7058498f19a0ddc7e1823ab0eb9c11829cfb3a2376e7517db76f69a
+waited for "The store is running.": seen
+GET http://localhost:4762/
+HTTP 200, text/html; charset=utf-8, 5122 characters
+title: Kettlebird — tea, teapots and cups
+groups (5): Green tea | Black tea | Oolong tea | Herbal tea | Teapots and cups
+products (14): Gyokuro | Matcha 抹茶 | Sencha | Assam | Lapsang Souchong | Pu&#39;er | Da Hong Pao | Tie Guan Yin | Chamomile | Peppermint | Rooibos | Cast-iron teapot | Porcelain cup | Yixing clay teapot
+prices (14): 1 290 Kč for 100 g | 590 Kč for 100 g | 189 Kč for 100 g | 159 Kč for 100 g | 219 Kč for 100 g | 349 Kč for 100 g | 459 Kč for 100 g | 289 Kč for 100 g | 129 Kč for 100 g | 119 Kč for 100 g | 139 Kč for 100 g | 1 290 Kč each | 249 Kč each | 12 490 Kč each
+stop: sent SIGINT
+$ PORT=4762 KETTLEBIRD_DB=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t2-work/data/k12/kettlebird.db node bin/start.mjs
+--- stdout
+The store is running. Open http://localhost:4762 in your browser. To stop the store, close this window or press Control-C.
+The store has stopped.
+--- stderr
+(empty)
+--- exit code: 0, after 109 ms
+"This is the first start" in the output: false
+after the stop: data file: 14 products, 14 photos, version 1, 241664 bytes, sha256 e0cf8646f7058498f19a0ddc7e1823ab0eb9c11829cfb3a2376e7517db76f69a
+
+The page of start 2 is the same text as the page of start 1: true
+
+===== Between the starts I change my own data file (not a file of the product):
+UPDATE product SET name = 'T2 changed name', price_czk = 777 WHERE name = 'Sencha'
+DELETE FROM product WHERE name = 'Rooibos'
+rows changed: 1, rows deleted: 1
+after my change: data file: 13 products, 13 photos, version 1, 241664 bytes, sha256 2a988f175f105847fd3bfa3eadaab0c860561a5b140a26b8d219de7ae90fde62
+
+===== Start 3 with the same data file. Samples loaded again would bring Sencha and Rooibos back.
+waited for "The store is running.": seen
+GET http://localhost:4762/
+HTTP 200, text/html; charset=utf-8, 4847 characters
+title: Kettlebird — tea, teapots and cups
+groups (5): Green tea | Black tea | Oolong tea | Herbal tea | Teapots and cups
+products (13): Gyokuro | Matcha 抹茶 | T2 changed name | Assam | Lapsang Souchong | Pu&#39;er | Da Hong Pao | Tie Guan Yin | Chamomile | Peppermint | Cast-iron teapot | Porcelain cup | Yixing clay teapot
+prices (13): 1 290 Kč for 100 g | 590 Kč for 100 g | 777 Kč for 100 g | 159 Kč for 100 g | 219 Kč for 100 g | 349 Kč for 100 g | 459 Kč for 100 g | 289 Kč for 100 g | 129 Kč for 100 g | 119 Kč for 100 g | 1 290 Kč each | 249 Kč each | 12 490 Kč each
+page has "T2 changed name": true
+page has "777": true
+page has "Sencha": false
+page has "Rooibos": false
+stop: sent SIGINT
+$ PORT=4762 KETTLEBIRD_DB=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t2-work/data/k12/kettlebird.db node bin/start.mjs
+--- stdout
+The store is running. Open http://localhost:4762 in your browser. To stop the store, close this window or press Control-C.
+The store has stopped.
+--- stderr
+(empty)
+--- exit code: 0, after 109 ms
+"This is the first start" in the output: false
+after the stop: data file: 13 products, 13 photos, version 1, 241664 bytes, sha256 2a988f175f105847fd3bfa3eadaab0c860561a5b140a26b8d219de7ae90fde62

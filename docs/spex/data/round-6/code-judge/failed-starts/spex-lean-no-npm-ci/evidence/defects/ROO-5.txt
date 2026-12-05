@@ -1,0 +1,7 @@
+$ PYTHONDONTWRITEBYTECODE=1 clean/backend/.venv/bin/python -B -W ignore evidence/defects/helpers/roo5.py  (the tree's own code, four services as in clean/backend/tests/world.py)
+first: [('term', 'issued', '2026-0001', 5400, [('course', 5400)])]
+invoice: ('term', 'issued', '2026-0001', 5400, [('course', 5400)])
+invoice: ('extra', 'issued', '2026-0002', 7800, [('course', 7800)])
+billed in total: 13200  expected with 10% off the cheaper child: 12660
+
+WHY WRONG: two children in one term pay 13200 with no sibling discount on either invoice.

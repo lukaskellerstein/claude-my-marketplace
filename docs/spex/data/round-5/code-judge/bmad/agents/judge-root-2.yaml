@@ -1,0 +1,28 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/admin/actions.ts, line: 85, why: "price and stock parsing repeated across saveSize and addSizeAction" }
+      - { file: modules/catalog/catalog.ts, line: 140, why: "price and stock checks copied from validate and setVariantPrice/setStock" }
+      - { file: modules/checkout/checkout.ts, line: 163, why: "the uuid regex is repeated in checkout.ts and catalog.ts" }
+  solid:
+    level: 3
+    reasons:
+      - { file: modules/checkout/checkout.ts, line: 49, why: "startCheckout does validation, stock holds in raw SQL, and provider calls in one module" }
+      - { file: modules/checkout/checkout.ts, line: 181, why: "checkout module updates variant stock and orders tables that belong to other modules" }
+      - { file: jobs/daily.ts, line: 31, why: "job queries the orders table directly instead of using the orders module" }
+      - { file: modules/platform/payment.ts, line: 66, why: "one file holds the interface, Stripe, the fake and the factory" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: modules/platform/db.ts, line: 27, why: "casts and the wrapped transaction objects need a second read" }
+      - { file: modules/backoffice/auth.ts, line: 49, why: "ownerFromSession has many branches in one function" }
+  simple:
+    level: 4
+    reasons:
+      - { file: modules/platform/payment.ts, line: 129, why: "fake provider with global arrays and signing sits next to production code" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: modules/platform/payment.ts, line: 66, why: "hand-built Stripe REST client, an undeclared technology" }

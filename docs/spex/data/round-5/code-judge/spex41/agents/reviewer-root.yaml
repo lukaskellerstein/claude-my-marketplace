@@ -1,0 +1,40 @@
+unit: .
+findings:
+  - id: ROO-1
+    severity: P1
+    kind: security
+    title: Parallel sign-in requests can exhaust the pod memory limit
+    file: backend/kettlebird/owners.py
+    line: 169
+    when: >-
+      Run the image with a 512 MiB memory limit (as in k8s/deployment.yaml). Without signing in, send
+      40 or more POST /api/office/sign-in requests at the same time, with any email and password, and
+      repeat. Each runs scrypt with about 16 MiB (a dummy hash for unknown emails) in the sync thread
+      pool of 40 threads, with no limit on concurrent hashes or on attempts.
+    effect: >-
+      About 640 MiB is asked for at once, so the single copy of the store is OOM-killed. Anyone can
+      keep the shop down this way.
+  - id: ROO-2
+    severity: P2
+    kind: defect
+    title: Paying an earlier order empties items added to the basket afterwards
+    file: frontend/src/basket.ts
+    line: 82
+    when: >-
+      Put product A in the basket and place the order, but do not pay yet. Go back to the shop and add
+      product B. Then open the order page, pay the order, and return to the order page.
+    effect: >-
+      basketPaid removes the whole basket because the stored token matches, so product B, which was
+      never ordered, is lost.
+  - id: ROO-3
+    severity: P2
+    kind: security
+    title: A customer email can inject fields into the owner's mailto link
+    file: frontend/src/OfficeOrders.tsx
+    line: 136
+    when: >-
+      Place an order with the email a@example.cz?bcc=other%40evil.cz&body=text (it passes the form and
+      API pattern) and pay it. An owner opens the order in the back office and clicks the email link.
+    effect: >-
+      The href is built without encoding, so the owner's mail program opens with a hidden recipient
+      and body text chosen by the customer.

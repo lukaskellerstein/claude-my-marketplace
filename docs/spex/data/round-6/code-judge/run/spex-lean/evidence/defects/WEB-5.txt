@@ -1,0 +1,9 @@
+WEB-5: browser run (Playwright, headless Chromium) against an own copy of the product on http://127.0.0.1:4731 (same images, sample data). Script: stack-web/repro.cjs
+years returned by GET school/setup/years: ["2025/26","2026/27"] (today is 2026-12-04, current is 2026/27 term 1, which holds the sample timetable)
+preselected term on Rozvrh: 2025/26, 1. pololetí
+options of "add student to group": ["— vyberte —"]
+places table under the select: Datum	Čas	Kurz	Učitel	Učebna	Žáci	Stav	
+30. 11. 2026	14:00–14:30	Klavír	Eliška Černý	Sál, Hlavní budova	Šimon Bartoš		Otevřít
+30. 11. 2026	14:00–14:45	Housle	Vojtěch Hájek	Bicí učebna, Hlavní budova	T | empty text count: 1
+after choosing 2026/27 term 1 by hand, group options: ["— vyberte —","Zpěváčci, pondělí 14:00 (6)","Hudební nauka 2, pondělí 14:30 (3)","Hudební nauka 3, pondělí 15:30 (4)","Zpěváčci, pondělí 16:30 (4)"]
+WHY WRONG: the screen opens on a term that ended months ago (the oldest), not on the running term.

@@ -1,0 +1,969 @@
+[
+  {
+    "id": "kb-rrm",
+    "title": "Basket empties itself: items dropped from the cookie when stock is short for a moment",
+    "description": "Owners report: a customer put three teas in the basket, came back the next morning, and the basket was empty. They want the basket to stay until the order is placed. The cookie lasts 30 days, so the cookie does not expire. Suspect: the basket page rewrites the cookie without items that are out of stock or hidden at that moment, for example while a pending order (the customer's own, or another customer's) holds the stock. When the hold ends, the stock comes back, but the items are gone from the basket for good.",
+    "acceptance_criteria": "A basket item stays in the cookie until the order is placed or the customer removes it. Out-of-stock or hidden items show in the basket as not available now, do not count in the totals, and block checkout until the customer removes them or they come back. Tests cover: own hold plus browser Back, another customer's hold, a tea hidden overnight, stock lowered below the quantity.",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "bug",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T15:03:58Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T15:13:23Z",
+    "started_at": "2026-12-01T15:04:16Z",
+    "closed_at": "2026-12-01T15:13:23Z",
+    "close_reason": "Done: basket keeps short and hidden items until the customer acts; own unpaid order counts as theirs; new checkout replaces the old payment; tests pass (83)",
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 0
+  },
+  {
+    "id": "kb-6nq",
+    "title": "Legal pages and VAT text before going live",
+    "description": "An online shop that sells to consumers must show who runs it, terms, returns/withdrawal rights, a privacy note, and usually that prices include VAT. IDEA.md does not cover this and the content must come from the owners. Add simple pages (or editable texts in the back office) and link them in the footer and at checkout.",
+    "acceptance_criteria": "Footer links to imprint, terms, returns, privacy; checkout says prices include VAT if that applies.",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T14:44:53Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T14:50:10Z",
+    "started_at": "2026-12-01T14:47:10Z",
+    "closed_at": "2026-12-01T14:50:10Z",
+    "close_reason": "Legal pages (legal notice, terms, returns, privacy) editable in back office under Legal, linked in footer and at checkout. VAT choice shows in basket, checkout, footer, and order email. Returns text goes into the confirmation email. Warnings on /admin and at server start until filled in.",
+    "dependencies": [
+      {
+        "issue_id": "kb-6nq",
+        "depends_on_id": "kb-oji",
+        "type": "discovered-from",
+        "created_at": "2026-12-01T14:44:53Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 0
+  },
+  {
+    "id": "kb-oji.8",
+    "title": "Back office login: two users only",
+    "description": "Users table with scrypt hashes. No sign-up: users are added by a CLI command. Session cookie (HttpOnly, SameSite=Lax, Secure in prod), CSRF token on admin forms, login rate limit, change password page.",
+    "acceptance_criteria": "Tests: /admin redirects to login; wrong password fails; CSRF missing fails; rate limit kicks in.",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "feature",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T14:22:35Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T14:39:47Z",
+    "started_at": "2026-12-01T14:37:13Z",
+    "closed_at": "2026-12-01T14:39:47Z",
+    "close_reason": "Done in 76601a2: login, sessions, CSRF, rate limit, CLI users; orders list/detail/mark shipped; tests pass",
+    "dependencies": [
+      {
+        "issue_id": "kb-oji.8",
+        "depends_on_id": "kb-oji",
+        "type": "parent-child",
+        "created_at": "2026-12-01T14:22:35Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-oji.8",
+        "depends_on_id": "kb-oji.2",
+        "type": "blocks",
+        "created_at": "2026-12-01T14:22:35Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 3,
+    "comment_count": 0,
+    "parent": "kb-oji"
+  },
+  {
+    "id": "kb-oji.5",
+    "title": "Checkout and orders with stock reservation; fake payment provider",
+    "description": "Checkout form: name, email, address (domestic only). Creating an order reserves stock in one transaction. Payment provider interface; fake provider for dev/tests. Order page by secret token. Unpaid orders expire after 30+ min and release stock.",
+    "acceptance_criteria": "Tests: full flow basket -\u003e checkout -\u003e pay -\u003e paid; cannot oversell; expired order returns stock.",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "feature",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T14:22:33Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T14:35:30Z",
+    "started_at": "2026-12-01T14:31:32Z",
+    "closed_at": "2026-12-01T14:35:30Z",
+    "close_reason": "Done in dbb2a1b: checkout with stock reservation, expiry, fake provider, outbox email with retry; tests pass",
+    "dependencies": [
+      {
+        "issue_id": "kb-oji.5",
+        "depends_on_id": "kb-oji",
+        "type": "parent-child",
+        "created_at": "2026-12-01T14:22:33Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-oji.5",
+        "depends_on_id": "kb-oji.4",
+        "type": "blocks",
+        "created_at": "2026-12-01T14:22:33Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 3,
+    "comment_count": 0,
+    "parent": "kb-oji"
+  },
+  {
+    "id": "kb-oji.4",
+    "title": "Basket: add, change, remove, totals with shipping",
+    "description": "Guest basket in a cookie (variant id -\u003e qty). Prices always come from the DB. Totals: subtotal, shipping (flat rate, free over threshold), total. Quantity is capped by stock.",
+    "acceptance_criteria": "Tests for add/update/remove, bad cookie input, totals and free-shipping threshold.",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "feature",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T14:22:32Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T14:31:31Z",
+    "started_at": "2026-12-01T14:29:47Z",
+    "closed_at": "2026-12-01T14:31:31Z",
+    "close_reason": "Done: storefront pages and cookie basket with totals, tests pass",
+    "dependencies": [
+      {
+        "issue_id": "kb-oji.4",
+        "depends_on_id": "kb-oji",
+        "type": "parent-child",
+        "created_at": "2026-12-01T14:22:32Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-oji.4",
+        "depends_on_id": "kb-oji.3",
+        "type": "blocks",
+        "created_at": "2026-12-01T14:22:32Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 3,
+    "comment_count": 0,
+    "parent": "kb-oji"
+  },
+  {
+    "id": "kb-oji.2",
+    "title": "Database: SQLite schema and migrations",
+    "description": "Open one SQLite file with node:sqlite (WAL, foreign keys). Versioned migrations. Tables: products, variants, images, orders, order_lines, emails, users, sessions, settings.",
+    "acceptance_criteria": "Fresh DB migrates; re-run is a no-op; tests use an in-memory DB.",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T14:22:31Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T14:29:46Z",
+    "started_at": "2026-12-01T14:22:42Z",
+    "closed_at": "2026-12-01T14:29:46Z",
+    "close_reason": "Done in 8899da4: skeleton, router, templates, config, schema + migrations, tests pass",
+    "dependencies": [
+      {
+        "issue_id": "kb-oji.2",
+        "depends_on_id": "kb-oji",
+        "type": "parent-child",
+        "created_at": "2026-12-01T14:22:31Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-oji.2",
+        "depends_on_id": "kb-oji.1",
+        "type": "blocks",
+        "created_at": "2026-12-01T14:22:31Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 2,
+    "comment_count": 0,
+    "parent": "kb-oji"
+  },
+  {
+    "id": "kb-oji.3",
+    "title": "Storefront: teas grouped by kind, product page",
+    "description": "Home page lists visible products grouped by kind (green, black, oolong, herbal, teaware). Each shows photo, short text, price, and in-stock / out-of-stock. Product page with details. Hidden products never show.",
+    "acceptance_criteria": "Tests: hidden product is not listed and its page is 404; out-of-stock shows as such.",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "feature",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T14:22:31Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T14:31:31Z",
+    "started_at": "2026-12-01T14:29:47Z",
+    "closed_at": "2026-12-01T14:31:31Z",
+    "close_reason": "Done: storefront pages and cookie basket with totals, tests pass",
+    "dependencies": [
+      {
+        "issue_id": "kb-oji.3",
+        "depends_on_id": "kb-oji.2",
+        "type": "blocks",
+        "created_at": "2026-12-01T14:22:31Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-oji.3",
+        "depends_on_id": "kb-oji",
+        "type": "parent-child",
+        "created_at": "2026-12-01T14:22:31Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 2,
+    "comment_count": 0,
+    "parent": "kb-oji"
+  },
+  {
+    "id": "kb-oji.1",
+    "title": "App skeleton: TS on Node, router, HTML templates, config",
+    "description": "Set up package.json, tsconfig (erasable syntax, noEmit), node:test, a fetch-style request handler (Request -\u003e Response) behind node:http, a small router, an auto-escaping html tagged template, config from env (.env), static CSS, and security headers.",
+    "acceptance_criteria": "npm start serves a page; npm test and npm run typecheck pass.",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T14:22:30Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T14:29:46Z",
+    "started_at": "2026-12-01T14:22:42Z",
+    "closed_at": "2026-12-01T14:29:46Z",
+    "close_reason": "Done in 8899da4: skeleton, router, templates, config, schema + migrations, tests pass",
+    "dependencies": [
+      {
+        "issue_id": "kb-oji.1",
+        "depends_on_id": "kb-oji",
+        "type": "parent-child",
+        "created_at": "2026-12-01T14:22:30Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 1,
+    "comment_count": 0,
+    "parent": "kb-oji"
+  },
+  {
+    "id": "kb-oji",
+    "title": "Kettlebird online store (IDEA.md)",
+    "description": "Build the whole Kettlebird store from IDEA.md: a public store (teas grouped by kind, basket, guest checkout, online payment, confirmation email, domestic shipping only), a back office for the two owners (products, stock, hide, orders, mark shipped, login for two people only), and sizes (50/100/250 g per tea, each with own price and stock; teaware has no sizes).",
+    "design": "Stack: one TypeScript app on Node 26, run directly with native type stripping (no build step). Built-ins only where possible: node:sqlite, node:http, node:test, fetch/Request. One SQLite file holds everything, also product photos (BLOBs), so backup = one file. Payment: provider interface; Stripe Checkout over plain HTTPS (no SDK) for production, a fake provider for dev/tests. Email: outbox table + log or SMTP transport (nodemailer). Money as integer minor units. Shipping: flat rate + free-over threshold, set in the back office.",
+    "acceptance_criteria": "All child tasks closed; npm test and npm run typecheck pass; README tells two non-developers how to run, configure, and back up the store.",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "epic",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T14:22:29Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T14:45:00Z",
+    "closed_at": "2026-12-01T14:45:00Z",
+    "close_reason": "All 13 parts done; 57 tests and typecheck pass; follow-ups filed as kb-6nq, kb-bke, kb-8mp, kb-4cd, kb-h4a",
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 0
+  },
+  {
+    "id": "kb-ck2",
+    "title": "Store in Kč by default; free shipping from 1 000 Kč",
+    "description": "The owners decided on 2026-12-01: shipping is free for orders of 1 000 Kč and more (exactly 1 000,00 Kč ships free). The store runs only on the developer machine (no deploy), and without a .env the code defaults are EUR / en-IE / Ireland, so the rule cannot be set. Make CZK the default: config defaults CZK, cs-CZ, Czech Republic; shipping defaults 99 Kč, free from 1 000 Kč; seed demo prices in Kč; .env.example and README to match. Tests keep EUR through the test helper.",
+    "acceptance_criteria": "A fresh store with no .env shows prices in Kč, charges 99 Kč shipping below 1 000 Kč and ships free at 1 000,00 Kč. A test covers 999,99 / 1 000,00 Kč. npm run check passes.",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "feature",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T15:30:47Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T15:32:48Z",
+    "started_at": "2026-12-01T15:30:50Z",
+    "closed_at": "2026-12-01T15:32:48Z",
+    "close_reason": "Defaults are now CZK / cs-CZ / Czechia, 99 Kč shipping, free from 1 000 Kč; seed prices in Kč; tests keep EUR through the helper; new test for 999,99 / 1 000 Kč; npm run check passes (91 tests); smoke test on a fresh server shows 99,00 Kč and Free.",
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 0
+  },
+  {
+    "id": "kb-oji.13",
+    "title": "Operations: README, .env.example, backup, demo data",
+    "description": "Plain-language README for two non-developers: install, configure, first user, Stripe and SMTP setup, run as a service, backup and restore. npm run backup uses VACUUM INTO (safe while running). Demo seed data.",
+    "acceptance_criteria": "A new person can follow the README from zero to a running store.",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T14:22:39Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T14:45:00Z",
+    "started_at": "2026-12-01T14:42:42Z",
+    "closed_at": "2026-12-01T14:45:00Z",
+    "close_reason": "Done in 86165be: README, .env.example, seed, deploy files; e2e smoke through the real server passed",
+    "dependencies": [
+      {
+        "issue_id": "kb-oji.13",
+        "depends_on_id": "kb-oji.12",
+        "type": "blocks",
+        "created_at": "2026-12-01T14:22:39Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-oji.13",
+        "depends_on_id": "kb-oji",
+        "type": "parent-child",
+        "created_at": "2026-12-01T14:22:39Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-oji.13",
+        "depends_on_id": "kb-oji.10",
+        "type": "blocks",
+        "created_at": "2026-12-01T14:22:39Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-oji.13",
+        "depends_on_id": "kb-oji.11",
+        "type": "blocks",
+        "created_at": "2026-12-01T14:22:39Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-oji.13",
+        "depends_on_id": "kb-oji.7",
+        "type": "blocks",
+        "created_at": "2026-12-01T14:22:39Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-oji.13",
+        "depends_on_id": "kb-oji.9",
+        "type": "blocks",
+        "created_at": "2026-12-01T14:22:39Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-oji.13",
+        "depends_on_id": "kb-oji.6",
+        "type": "blocks",
+        "created_at": "2026-12-01T14:22:39Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 6,
+    "dependent_count": 0,
+    "comment_count": 0,
+    "parent": "kb-oji"
+  },
+  {
+    "id": "kb-oji.12",
+    "title": "Back office: shipping settings",
+    "description": "The owners set the flat shipping price and the free-shipping threshold. The store uses them at once.",
+    "acceptance_criteria": "Test: changing the rate changes basket totals.",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "feature",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T14:22:38Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T14:42:41Z",
+    "closed_at": "2026-12-01T14:42:41Z",
+    "close_reason": "Done in 598b41e: product admin with photo upload and hide, sizes 50/100/250 g per tea, shipping settings; tests pass",
+    "dependencies": [
+      {
+        "issue_id": "kb-oji.12",
+        "depends_on_id": "kb-oji",
+        "type": "parent-child",
+        "created_at": "2026-12-01T14:22:38Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-oji.12",
+        "depends_on_id": "kb-oji.8",
+        "type": "blocks",
+        "created_at": "2026-12-01T14:22:38Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-oji.12",
+        "depends_on_id": "kb-oji.4",
+        "type": "blocks",
+        "created_at": "2026-12-01T14:22:38Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 2,
+    "dependent_count": 1,
+    "comment_count": 0,
+    "parent": "kb-oji"
+  },
+  {
+    "id": "kb-oji.11",
+    "title": "Sizes: 50 g, 100 g, 250 g per tea",
+    "description": "Each tea has three sizes, each with its own price and stock. Teapots and cups have no sizes. Store shows a size picker; basket and orders keep the size. Back office edits price and stock per size.",
+    "acceptance_criteria": "Tests: tea gets 3 sizes; teaware gets 1 unsized variant; each size has separate stock in checkout.",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "feature",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T14:22:37Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T14:42:41Z",
+    "closed_at": "2026-12-01T14:42:41Z",
+    "close_reason": "Done in 598b41e: product admin with photo upload and hide, sizes 50/100/250 g per tea, shipping settings; tests pass",
+    "dependencies": [
+      {
+        "issue_id": "kb-oji.11",
+        "depends_on_id": "kb-oji.4",
+        "type": "blocks",
+        "created_at": "2026-12-01T14:22:37Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-oji.11",
+        "depends_on_id": "kb-oji",
+        "type": "parent-child",
+        "created_at": "2026-12-01T14:22:37Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-oji.11",
+        "depends_on_id": "kb-oji.9",
+        "type": "blocks",
+        "created_at": "2026-12-01T14:22:37Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 2,
+    "dependent_count": 1,
+    "comment_count": 0,
+    "parent": "kb-oji"
+  },
+  {
+    "id": "kb-oji.10",
+    "title": "Back office: orders (new, detail, mark shipped)",
+    "description": "List new (paid, not shipped) orders first, then shipped. Order detail with lines, address, totals. Mark as shipped.",
+    "acceptance_criteria": "Tests: paid order shows as new; mark shipped moves it; pending orders are not in New.",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "feature",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T14:22:36Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T14:39:47Z",
+    "closed_at": "2026-12-01T14:39:47Z",
+    "close_reason": "Done in 76601a2: login, sessions, CSRF, rate limit, CLI users; orders list/detail/mark shipped; tests pass",
+    "dependencies": [
+      {
+        "issue_id": "kb-oji.10",
+        "depends_on_id": "kb-oji.5",
+        "type": "blocks",
+        "created_at": "2026-12-01T14:22:36Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-oji.10",
+        "depends_on_id": "kb-oji",
+        "type": "parent-child",
+        "created_at": "2026-12-01T14:22:36Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-oji.10",
+        "depends_on_id": "kb-oji.8",
+        "type": "blocks",
+        "created_at": "2026-12-01T14:22:36Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 2,
+    "dependent_count": 1,
+    "comment_count": 0,
+    "parent": "kb-oji"
+  },
+  {
+    "id": "kb-oji.9",
+    "title": "Back office: products (add, edit, price, stock, photo, hide)",
+    "description": "List all products including hidden. Add and edit name, kind, text, price, stock, photo upload (JPEG/PNG/WebP, size limit, checked by magic bytes). Hide / show.",
+    "acceptance_criteria": "Tests: create, edit, hide, upload photo, reject non-image.",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "feature",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T14:22:36Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T14:42:41Z",
+    "started_at": "2026-12-01T14:39:47Z",
+    "closed_at": "2026-12-01T14:42:41Z",
+    "close_reason": "Done in 598b41e: product admin with photo upload and hide, sizes 50/100/250 g per tea, shipping settings; tests pass",
+    "dependencies": [
+      {
+        "issue_id": "kb-oji.9",
+        "depends_on_id": "kb-oji.8",
+        "type": "blocks",
+        "created_at": "2026-12-01T14:22:36Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-oji.9",
+        "depends_on_id": "kb-oji.3",
+        "type": "blocks",
+        "created_at": "2026-12-01T14:22:36Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-oji.9",
+        "depends_on_id": "kb-oji",
+        "type": "parent-child",
+        "created_at": "2026-12-01T14:22:36Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 2,
+    "dependent_count": 2,
+    "comment_count": 0,
+    "parent": "kb-oji"
+  },
+  {
+    "id": "kb-oji.6",
+    "title": "Stripe Checkout payment provider",
+    "description": "Create Checkout Sessions with plain fetch (no SDK). Verify webhook signatures (HMAC-SHA256, 5 min tolerance). Handle completed, async succeeded/failed, expired. Re-check the session when the customer returns.",
+    "acceptance_criteria": "Tests with mocked fetch: request encoding, signature check (good, bad, old), idempotent paid.",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "feature",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T14:22:34Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T14:37:12Z",
+    "started_at": "2026-12-01T14:35:31Z",
+    "closed_at": "2026-12-01T14:37:12Z",
+    "close_reason": "Done: Stripe provider + webhook, tested with a mocked Stripe API",
+    "dependencies": [
+      {
+        "issue_id": "kb-oji.6",
+        "depends_on_id": "kb-oji.5",
+        "type": "blocks",
+        "created_at": "2026-12-01T14:22:34Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-oji.6",
+        "depends_on_id": "kb-oji",
+        "type": "parent-child",
+        "created_at": "2026-12-01T14:22:34Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 1,
+    "comment_count": 0,
+    "parent": "kb-oji"
+  },
+  {
+    "id": "kb-oji.7",
+    "title": "Email: outbox, transports, order confirmation",
+    "description": "emails table as outbox. Transports: log (dev) and SMTP (prod). Send the order confirmation to the customer when an order is paid; optional notice to the shop. Retry failed sends.",
+    "acceptance_criteria": "Test: paying an order queues exactly one confirmation email with the lines and total.",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "feature",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T14:22:34Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T14:35:30Z",
+    "closed_at": "2026-12-01T14:35:30Z",
+    "close_reason": "Done in dbb2a1b: checkout with stock reservation, expiry, fake provider, outbox email with retry; tests pass",
+    "dependencies": [
+      {
+        "issue_id": "kb-oji.7",
+        "depends_on_id": "kb-oji",
+        "type": "parent-child",
+        "created_at": "2026-12-01T14:22:34Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-oji.7",
+        "depends_on_id": "kb-oji.5",
+        "type": "blocks",
+        "created_at": "2026-12-01T14:22:34Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 1,
+    "comment_count": 0,
+    "parent": "kb-oji"
+  },
+  {
+    "id": "kb-1s0",
+    "title": "Product save overwrites stock that changed while the form was open",
+    "description": "saveVariants() writes the stock number from the edit form (UPDATE variants SET stock = ?). If an order holds or gives back stock between opening the form and saving it, that change is lost. Example: a pending order holds 2, the owner opens the form (stock 3), the order expires (stock 5), the owner saves the form unchanged (stock 3): 2 units vanish. The other way round, stock grows and the shop can oversell. Fix idea: send the stock the form showed, and apply only the difference, or refuse when the stock changed.",
+    "status": "closed",
+    "priority": 3,
+    "issue_type": "bug",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T15:13:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T15:17:46Z",
+    "started_at": "2026-12-01T15:14:30Z",
+    "closed_at": "2026-12-01T15:17:46Z",
+    "close_reason": "Save adds only the owner's change (typed minus shown) to the stock now; notice when orders moved it. Tests in test/products.test.ts.",
+    "dependencies": [
+      {
+        "issue_id": "kb-1s0",
+        "depends_on_id": "kb-rrm",
+        "type": "discovered-from",
+        "created_at": "2026-12-01T15:13:07Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 0
+  },
+  {
+    "id": "kb-wi2",
+    "title": "Basket stays full when the customer paid but never saw the thank-you page",
+    "description": "The basket is cleared on the thank-you page (/order/\u003ctoken\u003e?from=payment). If the customer pays and closes the tab before Stripe sends them back, the basket stays full. The kb_order cookie (added in kb-rrm) catches this at checkout, but it lives only for the hold time (ORDER_HOLD_MINUTES, default 40). A customer who comes back later sees the old items and can order them a second time. Idea: keep kb_order longer, and on the basket page show 'Your order N is placed' and clear the basket.",
+    "status": "closed",
+    "priority": 3,
+    "issue_type": "bug",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T15:13:06Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T15:24:47Z",
+    "started_at": "2026-12-01T15:20:48Z",
+    "closed_at": "2026-12-01T15:24:47Z",
+    "close_reason": "Order cookie now lives 30 days like the basket. Every store page checks it: a placed order leaves the basket with a notice and a link; an expired one is forgotten. Thank-you page only touches the basket for the last checkout. 4 new tests, smoke test on the real server.",
+    "dependencies": [
+      {
+        "issue_id": "kb-wi2",
+        "depends_on_id": "kb-rrm",
+        "type": "discovered-from",
+        "created_at": "2026-12-01T15:13:06Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 0
+  },
+  {
+    "id": "kb-mq5",
+    "title": "Checkout button wording: EU 'order with obligation to pay'",
+    "description": "EU consumer law (Consumer Rights Directive art. 8(2)) asks that the button which places an order says clearly that the order costs money, for example 'Order and pay'. Our checkout button says 'Go to payment' and creates the order; the binding step is Stripe's 'Pay' button. That is probably fine, but the owners or their adviser must confirm it for their country. If not, change the button text in src/store/checkoutPages.ts.",
+    "acceptance_criteria": "Owners confirm the wording, or the button text is changed and the checkout test updated.",
+    "status": "closed",
+    "priority": 3,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T14:50:18Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T15:26:10Z",
+    "started_at": "2026-12-01T15:25:45Z",
+    "closed_at": "2026-12-01T15:26:10Z",
+    "close_reason": "Owner approved: checkout button now says 'Order and pay · \u003ctotal\u003e'. Checkout test and README updated.",
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 0
+  },
+  {
+    "id": "kb-4cd",
+    "title": "Back office: cancel and refund a paid order",
+    "description": "Today a refund is done by hand in the Stripe dashboard and the order stays Paid. Add a Cancel button that refunds through Stripe and puts the stock back.",
+    "acceptance_criteria": "A paid order can be cancelled; Stripe refund is created; stock comes back.",
+    "status": "closed",
+    "priority": 3,
+    "issue_type": "feature",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T14:44:55Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T14:58:40Z",
+    "started_at": "2026-12-01T14:51:20Z",
+    "closed_at": "2026-12-01T14:58:40Z",
+    "close_reason": "Cancel and refund button on paid orders: Stripe refund (also detects a refund done by hand in the dashboard), stock back, optional customer email. 8 new tests; real server smoke test passed.",
+    "dependencies": [
+      {
+        "issue_id": "kb-4cd",
+        "depends_on_id": "kb-oji.10",
+        "type": "discovered-from",
+        "created_at": "2026-12-01T14:44:55Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 0
+  },
+  {
+    "id": "kb-8mp",
+    "title": "Email the customer when an order ships",
+    "description": "IDEA.md asks only for the order confirmation. A 'your order is on its way' email is a small step: queue it in markShipped through the outbox.",
+    "acceptance_criteria": "Mark as shipped queues one shipping email.",
+    "status": "closed",
+    "priority": 3,
+    "issue_type": "feature",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T14:44:55Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T15:02:03Z",
+    "started_at": "2026-12-01T14:59:48Z",
+    "closed_at": "2026-12-01T15:02:03Z",
+    "close_reason": "Mark as shipped queues one 'on its way' email (box checked by default), in the same transaction as the status change. Test and real-server smoke test pass.",
+    "dependencies": [
+      {
+        "issue_id": "kb-8mp",
+        "depends_on_id": "kb-oji.10",
+        "type": "discovered-from",
+        "created_at": "2026-12-01T14:44:55Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 0
+  },
+  {
+    "id": "kb-bke",
+    "title": "Login: use async scrypt so a login does not block the server",
+    "description": "verifyPassword uses scryptSync (about 50-100 ms). The login limiter stops one address after 8 failures, but many addresses could still slow the store. Switch login to crypto.scrypt (async).",
+    "acceptance_criteria": "Login and tests still pass; no scryptSync on the request path.",
+    "status": "closed",
+    "priority": 3,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T14:44:54Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T15:37:23Z",
+    "started_at": "2026-12-01T15:33:44Z",
+    "closed_at": "2026-12-01T15:37:23Z",
+    "close_reason": "Login, password change and CLI use async scrypt; no scryptSync in src. Gate (2 running, 20 waiting, 503 beyond) and limiter counts tries before the check. 95/95 tests, smoke test on a real server.",
+    "dependencies": [
+      {
+        "issue_id": "kb-bke",
+        "depends_on_id": "kb-oji.8",
+        "type": "discovered-from",
+        "created_at": "2026-12-01T14:44:54Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 0
+  },
+  {
+    "id": "kb-0bn",
+    "title": "Add or change the tracking number after an order shipped",
+    "description": "The tracking field is only on the Mark as shipped form (kb-lzg). If the owners forget it, or make a typo, they cannot fix it: the shipped order has no form for it. Fix idea: a small form on a shipped order's back office page that saves the tracking (cleanTracking, trackingError in src/orders.ts), with an optional 'email the customer the new tracking' box.",
+    "acceptance_criteria": "On a shipped order, the owners can add or change the tracking text, and the customer's order page shows the new text.",
+    "status": "closed",
+    "priority": 4,
+    "issue_type": "feature",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T15:54:53Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T15:59:13Z",
+    "started_at": "2026-12-01T15:55:43Z",
+    "closed_at": "2026-12-01T15:59:13Z",
+    "close_reason": "Shipped orders have a tracking form: add, change or remove the text; optional email per change (kind tracking:N). Tests and a real-server smoke run pass.",
+    "dependencies": [
+      {
+        "issue_id": "kb-0bn",
+        "depends_on_id": "kb-lzg",
+        "type": "discovered-from",
+        "created_at": "2026-12-01T15:54:53Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 0
+  },
+  {
+    "id": "kb-dxr",
+    "title": "Placed-order notice is lost when the first request after payment is a form post",
+    "description": "settleLastOrder (src/store/ownOrder.ts) takes a placed order out of the basket on the first store request and shows 'Your order N is placed' on that page. If that first request is a POST (for example Add to basket from a product tab opened before the payment), the redirect drops the notice. The basket is still right (only the new item stays), but the customer is not told why the old items left. Fix idea: carry the notice through the redirect (short flash cookie or ?placed= query). Rare: a GET page normally comes first.",
+    "status": "closed",
+    "priority": 4,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T15:24:48Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T15:50:10Z",
+    "started_at": "2026-12-01T15:46:27Z",
+    "closed_at": "2026-12-01T15:50:10Z",
+    "close_reason": "Fixed: a short kb_placed cookie carries the notice through the redirect of a store form post. Tests in test/basket-keep.test.ts; smoke-tested on the real server.",
+    "dependencies": [
+      {
+        "issue_id": "kb-dxr",
+        "depends_on_id": "kb-wi2",
+        "type": "discovered-from",
+        "created_at": "2026-12-01T15:24:48Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 0
+  },
+  {
+    "id": "kb-lzg",
+    "title": "Tracking number in the shipping email",
+    "description": "The 'on its way' email (kb-8mp) has no tracking number or link, because the shop does not store one. If the owners ship with a carrier that gives tracking, add an optional field to the Mark as shipped form, store it on the order (new column, migration), and show it in the email, on the customer's order page, and in the back office.",
+    "acceptance_criteria": "A tracking text entered at Mark as shipped appears in the shipping email and on the customer's order page.",
+    "notes": "2026-12-01: the user chose to build this next (picked over kb-h4a).",
+    "status": "closed",
+    "priority": 4,
+    "issue_type": "feature",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T15:01:46Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T15:54:54Z",
+    "started_at": "2026-12-01T15:50:50Z",
+    "closed_at": "2026-12-01T15:54:54Z",
+    "close_reason": "Built: optional 'Tracking number or link' on Mark as shipped (migration 4, orders.tracking). Shown in the shipping email, on the customer's order page, and in the back office; http(s) links become links. Tests in test/admin.test.ts; migration and real server smoke-tested.",
+    "dependencies": [
+      {
+        "issue_id": "kb-lzg",
+        "depends_on_id": "kb-8mp",
+        "type": "discovered-from",
+        "created_at": "2026-12-01T15:01:46Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 0
+  },
+  {
+    "id": "kb-43a",
+    "title": "Refund that fails later at Stripe: show it on the order",
+    "description": "Cancel and refund (kb-4cd) records a Stripe refund that is still 'pending' and adds a note. In rare cases a pending refund fails later (for example a closed card). The store does not listen to Stripe's refund.failed / charge.refund.updated webhook events, so the order stays 'cancelled, refunded'. Stripe shows the failure in its dashboard. If it happens, handle refund.failed: add an admin note to the order and email the shop.",
+    "acceptance_criteria": "A refund.failed webhook for a refunded order adds a visible note to that order.",
+    "status": "closed",
+    "priority": 4,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T14:58:37Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T15:45:26Z",
+    "started_at": "2026-12-01T15:39:31Z",
+    "closed_at": "2026-12-01T15:45:26Z",
+    "close_reason": "refund.failed (also refund.updated / charge.refund.updated with status failed or canceled) now adds a note to the order, marks the order's own refund as failed, emails the shop, and fixes the customer page text. Tests in test/refund.test.ts.",
+    "dependencies": [
+      {
+        "issue_id": "kb-43a",
+        "depends_on_id": "kb-4cd",
+        "type": "discovered-from",
+        "created_at": "2026-12-01T14:58:37Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 0
+  },
+  {
+    "id": "kb-h4a",
+    "title": "Make product kinds editable (for example white tea)",
+    "description": "Kinds and sizes are a list in src/catalog.ts. Adding a new kind needs a code change. If the owners want new kinds, move the list into the database with a back office page.",
+    "acceptance_criteria": "Owners can add a kind and choose if it has sizes.",
+    "notes": "2026-12-01: the user decided to skip it until the owners ask for a new kind. IDEA.md names only green, black, oolong, herbal (plus teaware). Undefer when the owners want a new kind.",
+    "status": "deferred",
+    "priority": 4,
+    "issue_type": "task",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T14:44:56Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T15:59:52Z",
+    "dependencies": [
+      {
+        "issue_id": "kb-h4a",
+        "depends_on_id": "kb-oji.11",
+        "type": "discovered-from",
+        "created_at": "2026-12-01T14:44:56Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 0
+  }
+]

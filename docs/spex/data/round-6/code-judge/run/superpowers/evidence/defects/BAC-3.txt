@@ -1,0 +1,15 @@
+$ PYTHONDONTWRITEBYTECODE=1 /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/superpowers/clean/backend/.venv/bin/python -W ignore /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/superpowers/evidence/defects/bac3.py   (own postgres:17 on 127.0.0.1:55491; API called in process)
+invoices sent: 1
+before break: school billable/total: 20 20 | lesson 2026-10-06 state: scheduled cancelled_by: None | lesson states: {'scheduled': 20}
+before break: make-up entitlement: [None]
+before break: billing invoice 2026-0001 total 7800 | billing billable/total: 20 20 | refunds: [] | pending lines: []
+POST /api/school/years/f0ad0b9e-aebd-4e47-a0a0-86ee410f9596/daysoff {'name': "director's day", 'starts': '2026-10-06', 'ends': '2026-10-06'} -> 200
+after break: school billable/total: 19 19 | lesson 2026-10-06 state: removed cancelled_by: None | lesson states: {'scheduled': 19, 'removed': 1}
+after break: make-up entitlement: []
+after break: billing invoice 2026-0001 total 7800 | billing billable/total: 19 19 | refunds: [] | pending lines: []
+refund.due events after term end: 0
+after term end: school billable/total: 19 19 | lesson 2026-10-06 state: removed cancelled_by: None | lesson states: {'scheduled': 19, 'removed': 1}
+after term end: make-up entitlement: []
+after term end: billing invoice 2026-0001 total 7800 | billing billable/total: 19 19 | refunds: [] | pending lines: []
+
+WRONG: The family paid 7800 for 20 lessons; after the break it gets 19, the lesson is 'removed' (not cancelled), with no make-up right, no refund after term end and no change of the invoice.

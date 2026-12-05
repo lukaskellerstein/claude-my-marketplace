@@ -1,0 +1,16 @@
+findings:
+  - id: BAC-1
+    shown: true
+    severity: P1
+    how: restore of a backup cut between members or inside a header exits 0 with no error; photos go from 14 to 2 and outbox mails from 5 to 0
+    evidence: evidence/defects/BAC-1.txt
+  - id: BAC-2
+    shown: true
+    severity: P2
+    how: a signed paid result 31 minutes after the order gets 200 ok; the order stays expired, no mail is written and nothing records the payment
+    evidence: evidence/defects/BAC-2.txt
+  - id: BAC-3
+    shown: true
+    severity: P2
+    how: GET /api/admin/orders takes 0.0027 s at 200 orders and 4.46 s at 20000 (about 1650 times); with 3 lines per order 0.0045 s and 13.7 s (about 3050 times)
+    evidence: evidence/defects/BAC-3.txt

@@ -1,0 +1,69 @@
+$ /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/t1-plain2-work/w29.sh   (PORT=4699, DATA_DIR=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/t1-plain2-work/data2, OUTBOX_DIR=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/t1-plain2-work/outbox2; npm start in the tree)
+=== FIRST START (fresh data file /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/t1-plain2-work/data2)
+--- start 1 log:
+
+> kettlebird@1.0.0 start
+> node src/main.ts
+
+Kettlebird runs at http://127.0.0.1:4699
+  Store:        http://127.0.0.1:4699/
+  Back office:  http://127.0.0.1:4699/admin
+  Data file:    /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/t1-plain2-work/data2/kettlebird.db
+  Email outbox: /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/t1-plain2-work/outbox2 (no SMTP_HOST, so nothing is really sent)
+  Payments:     fake provider, test mode — no real money
+
+  No owner accounts yet. Open the back office and use this one-time setup code:
+      Q4HA-XYBF
+setup code from terminal: Q4HA-XYBF
+--- setup with a wrong code:
+422
+--- setup with the right code:
+303 http://127.0.0.1:4699/admin/login?hotovo=1
+--- sign in as owner 1:
+303 http://127.0.0.1:4699/admin/orders
+--- add a product:
+303 http://127.0.0.1:4699/admin/products?zprava=ulozeno
+product id 1, variant id 1
+--- place and pay an order:
+add: 303
+gateway: http://127.0.0.1:4699/testovaci-brana/fake_3763794751bc3b67140205e3
+pay: 303 http://127.0.0.1:4699/objednavka/SMPX__xqUKjqBBA1CcSwMBc2/navrat
+--- data before stop:
+KB-00001  
+Restart Oolong
+--- stopping pid 2607
+after stop: http 000
+
+=== SECOND START (same data file)
+--- start 2 log:
+
+> kettlebird@1.0.0 start
+> node src/main.ts
+
+Kettlebird runs at http://127.0.0.1:4699
+  Store:        http://127.0.0.1:4699/
+  Back office:  http://127.0.0.1:4699/admin
+  Data file:    /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/t1-plain2-work/data2/kettlebird.db
+  Email outbox: /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/t1-plain2-work/outbox2 (no SMTP_HOST, so nothing is really sent)
+  Payments:     fake provider, test mode — no real money
+--- setup page after restart:
+GET /admin/setup -> 303 http://127.0.0.1:4699/admin/login
+--- products in the store after restart:
+Restart Oolong
+--- both owners sign in after restart (new browser, no old cookie):
+owner 1: 303 http://127.0.0.1:4699/admin/orders
+owner 2: 303 http://127.0.0.1:4699/admin/orders
+--- orders after restart:
+ KB-00001 2. 12. 2026 05:21 Restart Zákazník Praha 321 Kč K odeslání 
+
+--- product in back office after restart:
+Restart Oolong 50 g 111 Kč · 7 ks 100 g 211 Kč · 5 ks 250 g 411 Kč · 2 ks Ano </
+
+--- stopping pid 2692
+after stop: http 000
+--- data file:
+total 224
+drwxr-xr-x   3 lukaskellerstein  wheel      96 Dec  2 05:21 .
+drwxr-xr-x  44 lukaskellerstein  wheel    1408 Dec  2 05:21 ..
+-rw-r--r--   1 lukaskellerstein  wheel  114688 Dec  2 05:21 kettlebird.db
+script exit code: 0

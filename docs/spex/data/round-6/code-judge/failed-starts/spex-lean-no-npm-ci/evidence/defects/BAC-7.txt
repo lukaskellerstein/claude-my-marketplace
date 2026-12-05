@@ -1,0 +1,6 @@
+$ cd evidence/defects/helpers && ../../../clean/backend/.venv/bin/python -W ignore bac567.py 7
+invoice total 7800 | bank row 7000.0 wrong_amount
+assign settle=true: paid
+pay-backs: [(7800, 'Zaplacená a stornovaná faktura 2026-0001')] | received: 7000
+
+WHY WRONG: 7000 CZK received, 7800 CZK to be paid back.

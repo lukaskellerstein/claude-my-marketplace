@@ -1,0 +1,28 @@
+$ npm test
+exit 1
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   'Sample product 1 has no name.',
+      'Sample product 1: the group "" is unknown. Use green, black, oolong, herbal, or teaware.',
+      'Sample product 1 has no short text.',
+      'Sample product 1 has no price.',
+      'Sample product 1 has no stock.'
+    ]
+  
+      at TestContext.<anonymous> (file:///private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/sk-task/clean/tests/unit/check-samples.test.ts:178:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'Sample product 1: the group "" is unknown. Use green, black, oolong, herbal, or teaware.', 'Sample product 1 has no short text.', 'Sample product 1 has no price.', 'Sample product 1 has no stock.' ],
+    expected: [ 'Sample product 1 has no name.', 'Sample product 1: the group "" is unknown. Use green, black, oolong, herbal, or teaware.', 'Sample product 1 has no short text.', 'Sample product 1 has no price.', 'Sample product 1 has no stock.' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+

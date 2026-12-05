@@ -1,0 +1,49 @@
+breaks:
+  - id: B01
+    new: "    Promise.resolve({ families: 0, skipped: 0 }),"
+    change: skipped the preview call
+    user_sees: the announcement preview shows zero recipient families whatever the audience is
+  - id: B02
+    new: "  const lang = i18n.language === \"en\" ? \"cs\" : \"en\";"
+    change: turned the condition around
+    user_sees: invoice documents open in Czech for an English user and in English for a Czech user
+  - id: B03
+    new: "    size_limit: int = Field(ge=1, le=5)"
+    change: changed a constant
+    user_sees: a group with a size limit above 5 can no longer be created
+  - id: B04
+    new: "    return f\"teacher{number + 2}@sample.example.test\""
+    change: moved the number by one
+    user_sees: sample teacher accounts have shifted e-mail addresses, so teacher1 cannot sign in
+  - id: B06
+    new: "    query = _future(session).join(Room, Room.id != Lesson.room_id)"
+    change: turned the condition around
+    user_sees: changing opening hours picks lessons held in other buildings as affected
+  - id: B07
+    new: "        select(Message).where(Message.state == state).order_by(Message.created_at.desc()).limit(1)"
+    change: changed a constant
+    user_sees: the office sees only one failed message even when there are several
+  - id: B08
+    new: ""
+    change: skipped a call
+    user_sees: loading the sample data fails or leaves the courses missing
+  - id: B10
+    new: "        .order_by(EnrolmentCopy.id)"
+    change: removed the ordering by student
+    user_sees: invoice lines of a family with several children are no longer grouped by child
+  - id: S01
+    new: ""
+    change: skipped a call
+    user_sees: a given-up trial lesson stays on the timetable
+  - id: S02
+    new: "        session.execute(delete(FailedAttempt).where(FailedAttempt.at < now - timedelta(days=0)))"
+    change: changed a constant
+    user_sees: the lock after repeated failed sign-ins is lifted at the next purge instead of lasting
+  - id: S03
+    new: "  return addDays(iso(today), -((today.getDay() + 5) % 7));"
+    change: changed a constant
+    user_sees: the week view starts on a Tuesday instead of a Monday
+  - id: S04
+    new: "    fields.map((f) => [f.name, f.type === \"checkbox\" ? !f.value : String(f.value ?? \"\")]),"
+    change: turned the condition around
+    user_sees: checkboxes in forms start with the opposite state of the stored value

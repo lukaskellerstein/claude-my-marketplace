@@ -1,0 +1,66 @@
+unit: backend/st_school
+findings:
+  - id: BAC-1
+    severity: P1
+    kind: security
+    title: A teacher keeps seeing former students and parent contacts after the term ends
+    file: backend/st_school/people.py
+    line: 57
+    when: a student has an accepted (active) place with teacher A in term 1; the term ends (move the clock past its end) and the student is not re-enrolled or goes to another teacher; teacher A calls GET /api/school/teacher/students
+    effect: the student is still listed with parent phone, email and notes, for good, because active enrolments never change status at term end and the query does not check the term's end date
+  - id: BAC-2
+    severity: P1
+    kind: defect
+    title: A departed family that applies again is erased together with the new application
+    file: backend/st_school/people.py
+    line: 108
+    when: the office marks a family as left; eleven months later the parent sends the public application form with the same email (left_on is not cleared); the office has not yet acted on it when one year after left_on passes and the hourly erase_departed job runs
+    effect: departed_since returns left_on without looking at open applications, so the family, the children and the new pending application are deleted
+  - id: BAC-3
+    severity: P2
+    kind: defect
+    title: Teacher sick days skip a lesson where one child excused late
+    file: backend/st_school/lessons.py
+    line: 177
+    when: a parent of one child in a group lesson excuses less than 24 hours ahead (mark not_excused); then the office enters the teacher as ill for that day (POST /teachers/{id}/cancel-days)
+    effect: the whole group lesson stays scheduled, no family is told it is cancelled, and it counts as taught for the teacher's pay; for an individual lesson the family gets no make-up
+  - id: BAC-4
+    severity: P2
+    kind: defect
+    title: Moving the only student out of a group removes that group's lessons
+    file: backend/st_school/joining.py
+    line: 439
+    when: group slot A has one student and slot B exists for the same course; the office moves the student to B (change place); later it offers another applicant a place in A, which is still listed as active
+    effect: A's future lessons were set to "removed", so the new student's enrolment counts and bills those lessons but the student gets none and the group has no lessons on the timetable
+  - id: BAC-5
+    severity: P2
+    kind: defect
+    title: Removing a day off brings back lessons that a place change had removed
+    file: backend/st_school/lessons.py
+    line: 399
+    when: the office changes an individual student's room (same weekday and time) from some date; later it adds a day off covering one of the following lesson dates and then deletes that day off (or deletes any added break whose range covers such a date)
+    effect: restore_removed treats the old slot's moved-away lessons as day-off removals; it either fails with teacher_busy so the day off cannot be deleted, or (different time) recreates empty scheduled lessons that block the teacher and old room
+  - id: BAC-6
+    severity: P2
+    kind: defect
+    title: A lesson that already started today is added and billed
+    file: backend/st_school/joining.py
+    line: 129
+    when: on a teaching weekday at 18:00 the office offers an individual place (or creates a group and offers it) on that weekday at 14:00 and the family accepts that evening
+    effect: today's already past time is created as a scheduled lesson with the student and counted in billable_lessons, so the family pays for a lesson that could not take place
+  - id: BAC-7
+    severity: P2
+    kind: defect
+    title: Ending an individual place mid-term leaves its weekly slot active
+    file: backend/st_school/joining.py
+    line: 288
+    when: an individual student has had at least one lesson; the office ends the enrolment with a last day in mid-term; then open GET /slots for the term and GET /stats
+    effect: past participants keep participants_of non-empty, so the slot is never deactivated; the timetable shows a weekly slot with no student and room usage percent still counts it
+  - id: BAC-8
+    severity: P2
+    kind: defect
+    title: Withdrawing an application leaves its trial lesson on the timetable
+    file: backend/st_school/joining.py
+    line: 77
+    when: the office books a trial lesson for an application and then withdraws the application before the trial date
+    effect: the trial lesson stays scheduled; the teacher still sees the child, and the room and teacher stay blocked for that time

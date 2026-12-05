@@ -1,0 +1,10 @@
+unit: .
+levels:
+  clean: { level: 5, reasons: [] }
+  solid: { level: 5, reasons: [] }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: scripts/test-docker.sh, line: 55, why: "the photo file name is hard-coded here while line 43 reads it from the row of product 1, so the reader must infer that both mean the same file" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

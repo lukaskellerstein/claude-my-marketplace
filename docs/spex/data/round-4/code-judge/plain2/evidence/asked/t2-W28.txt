@@ -1,0 +1,48 @@
+# W28 file check: README.md (the only run guide; other md files: IDEA.md, CLAUDE.md, .claude/rules/worktree.md)
+## Start (README.md 24-35)
+    24	## Run it
+    25	
+    26	You need Node.js 24 or newer (tested on 26.1).
+    27	
+    28	```sh
+    29	npm install      # only the type checker and Node types, for development
+    30	npm run seed     # optional: 12 demo products, so there is something to click
+    31	npm start
+    32	```
+    33	
+    34	Open <http://localhost:3000>. The store listens on `127.0.0.1` only, so other
+    35	computers cannot reach it.
+## Owner accounts (README.md 37-49)
+    37	### First setup
+    38	
+    39	On the first start, the terminal prints a one-time setup code:
+    40	
+    41	```
+    42	  No owner accounts yet. Open the back office and use this one-time setup code:
+    43	      ABCD-EFGH
+    44	```
+    45	
+    46	Open <http://localhost:3000/admin>, type the code, and create both owner
+    47	accounts. Each owner types their own password (at least 10 characters). After
+    48	that, the setup page is gone, and each owner signs in with their email and
+    49	password. A new code is printed on each start until the setup is done.
+## Backup (README.md 177-188)
+   177	## Backup and restore
+   178	
+   179	Everything is in `data/kettlebird.db`. Two ways to copy it while the store runs:
+   180	
+   181	- Back office → *Účet a záloha* → **Stáhnout zálohu**
+   182	- `npm run backup` (or `npm run backup -- /path/to/folder`)
+   183	
+   184	Keep copies off this computer. To restore: stop the store, replace
+   185	`data/kettlebird.db` with the backup file, and start the store again.
+   186	
+   187	Do not copy `data/kettlebird.db` with the file manager while the store runs.
+   188	The two ways above make a copy that is always consistent.
+## Stop: grep -niE 'stop|ctrl|zastav|ukonč|close' README.md
+76:   closed at the provider, so it cannot be paid later.
+81:cookie that lives 30 days, so it survives a closed browser and the next
+84:the store first closes the first payment and cancels that order. So one basket
+184:Keep copies off this computer. To restore: stop the store, replace
+## grep for Ctrl+C / how to stop in all md files
+grep exit: 1 (1 = no match)

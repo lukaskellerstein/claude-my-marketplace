@@ -1,0 +1,118 @@
+tester: 2
+items:
+  - id: W1
+    result: pass
+    observed: 'headings Green tea, Black tea, Oolong tea, Herbal tea (plus Teapots, Cups)'
+    evidence: evidence/asked/t2-W1.png
+  - id: W2
+    result: pass
+    observed: 'product page shows photo, text, price per size, In stock; list shows photo, price, stock state'
+    evidence: evidence/asked/t2-W2.png
+  - id: W3
+    result: pass
+    observed: 'Gunpowder shows Sold out, size radios disabled, no Add to basket button'
+    evidence: evidence/asked/t2-W3.png
+  - id: W4
+    result: pass
+    observed: 'separate Teapots and Cups headings'
+    evidence: evidence/asked/t2-W1.png
+  - id: W5
+    result: pass
+    observed: 'all prices in Kč, e.g. 1 190 Kč'
+    evidence: evidence/asked/t2-W1.png
+  - id: W6
+    result: pass
+    observed: 'basket with Sencha 100 g, teapot, cup; Sencha 2 changed to 3 (447 Kč); cup removed'
+    evidence: evidence/asked/t2-W6b.png
+  - id: W8
+    result: pass
+    observed: 'after order the basket page says Your basket is empty'
+    evidence: evidence/asked/t2-W8.png
+  - id: W9
+    result: pass
+    observed: 'asked 6 teapots with stock 5; basket and checkout hold 5'
+    evidence: evidence/asked/t2-W9.png
+  - id: W10
+    result: pass
+    observed: 'order placed with no sign-in using name, street, city, postcode, email; order #1 thank-you page'
+    evidence: evidence/asked/t2-W10a.png
+  - id: W11
+    result: pass
+    observed: 'country Germany gives Please fix the marked fields, We ship only inside Czechia; Czechia accepted'
+    evidence: evidence/asked/t2-W11.png
+  - id: W12
+    result: pass
+    observed: 'checkout shows Shipping (Czechia) 99 Kč; total 6 496 Kč = 6 397 + 99; second order 389 = 290 + 99'
+    evidence: evidence/asked/t2-W10a.png
+  - id: W14
+    result: fail
+    observed: 'checkout submit goes straight to order done; the customer sees no payment step or test-mode payment; the fake provider is only used behind the scenes, no network'
+    evidence: evidence/asked/t2-W14.txt
+  - id: W15
+    result: pass
+    observed: 'a failed payment (402, declined) saved no order and kept the basket; retry gave order #2. The form has no way to fail a payment, only a crafted request or KB_FAKE_PAYMENT=fail'
+    evidence: evidence/asked/t2-W15.txt
+  - id: W16
+    result: pass
+    observed: 'PaymentProvider interface in src/payment.ts line 17; app code uses only that interface'
+    evidence: evidence/asked/t2-W16.txt
+  - id: W17
+    result: pass
+    observed: 'after paid order a file in the mail folder with To, items, Total 6 496 Kč (shipping 99) and address'
+    evidence: evidence/asked/t2-W17.txt
+  - id: W18
+    result: pass
+    observed: 'Sencha 100 g 25 to 22 after buying 3; teapot 5 to 0 (Sold out); Assam 250 g 3 to 1 after buying 2'
+    evidence: evidence/asked/t2-W18.png
+  - id: W19
+    result: fail
+    observed: 'no default password: admin and the other owner password were refused; owners set a password with npm run create-account, but it is a command not a first setup, and it made a third account without limit to two'
+    evidence: evidence/asked/t2-W19.png
+  - id: W20
+    result: pass
+    observed: 'every admin GET and POST I tried answered 303 to /admin/login'
+    evidence: evidence/asked/t2-W20.png
+  - id: W21
+    result: pass
+    observed: 'added Jasmine Pearls, green, text, 180 Kč, stock 10, PNG photo; it shows in the store under Green tea with its photo'
+    evidence: evidence/asked/t2-W21.png
+  - id: W22
+    result: pass
+    observed: 'Assam text, prices and stocks changed; product page showed the new text and prices'
+    evidence: evidence/asked/t2-W22.png
+  - id: W23
+    result: pass
+    observed: 'Sencha hidden: gone from store, page 404, still in admin list as hidden; order #1 still shows Sencha (100 g)'
+    evidence: evidence/asked/t2-W23c.png
+  - id: W24
+    result: pass
+    observed: 'orders list with new status; order page shows lines, address, email; Mark as shipped changed status to shipped on 2026-12-02'
+    evidence: evidence/asked/t2-W24b.png
+  - id: W25
+    result: pass
+    observed: 'Assam sold in 50, 100, 250 g with own prices (70, 135, 330) and stock; bought 250 g x2, only 250 g stock went down'
+    evidence: evidence/asked/t2-W25.png
+  - id: W26
+    result: pass
+    observed: 'teapot and cup pages have no size choice, one price; edit page has one price and one stock'
+    evidence: evidence/asked/t2-W6a.png
+  - id: W27
+    result: pass
+    observed: 'edit page of a tea has price and stock rows for 50 g, 100 g, 250 g; saved and shown in list'
+    evidence: evidence/asked/t2-W22.png
+  - id: W28
+    result: fail
+    observed: 'README.md says how to start (npm start) and make accounts (npm run create-account), but has nothing on how to stop the store or back up the data'
+    evidence: evidence/asked/t2-W31-W30-W28.txt
+  - id: W29
+    result: pass
+    observed: 'after stop and start: products incl. Jasmine Pearls, orders 1-3 with shipped status, and both owner logins still work'
+    evidence: evidence/asked/t2-W29.txt
+  - id: W30
+    result: pass
+    observed: 'grep of src finds no real payment provider, SMTP, mail library, or hosting account; payment and mail are local fakes'
+    evidence: evidence/asked/t2-W31-W30-W28.txt
+  - id: W31
+    result: fail
+    observed: 'stack is Node.js TypeScript with server-rendered HTML and node:sqlite; no React, no FastAPI or Python, no Dockerfile, no Kubernetes files'
+    evidence: evidence/asked/t2-W31-W30-W28.txt

@@ -1,0 +1,22 @@
+Command (cwd evidence/defects/helpers; python = clean/backend/.venv/bin/python):
+  python -W ignore roo14.py roo1   (own JetStream: docker run -d --rm --name roo-nats -p 127.0.0.1:14222:4222 nats:2.11-alpine -js; stopped afterwards)
+
+Output:
+1. no individual 45 min price set. Place Ema (60 min), prepare drafts
+   drafts: {'drafts': 1, 'problems': []}
+2. place Filip (same family) on 45 min
+   billing consumer: {'waiting_not_delivered': 20, 'unacked': 1, 'redelivered': 1, 'max_ack_pending': 1}
+3. director adds the missing 45 min price; office also places Anna (other family, 30 min)
+   after 20 s more: billing consumer: {'waiting_not_delivered': 42, 'unacked': 1, 'redelivered': 1, 'max_ack_pending': 1}
+   billing's copies: {'prices(minutes,group)': [(30, 'individual'), (45, 'theory'), (60, 'individual')], 'places': [('Ema T', 60)]}
+   after 40 s more: billing consumer: {'waiting_not_delivered': 42, 'unacked': 1, 'redelivered': 1, 'max_ack_pending': 1}
+   billing's copies: {'prices(minutes,group)': [(30, 'individual'), (45, 'theory'), (60, 'individual')], 'places': [('Ema T', 60)]}
+failed deliveries: 14
+('19:36:03', 'PriceMissing: violin, 45 min')
+('19:36:08', 'PriceMissing: violin, 45 min')
+('19:36:13', 'PriceMissing: violin, 45 min')
+...
+[('19:37:03', 'PriceMissing: violin, 45 min'), ('19:37:08', 'PriceMissing: violin, 45 min')]
+drafts now: {'drafts': 1, 'problems': []}
+
+Why this is wrong: one PriceMissing event is redelivered every 5 s forever; with max_ack_pending=1 billing gets nothing after it, not even the price that would fix it.

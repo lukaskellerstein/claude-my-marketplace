@@ -1,0 +1,10 @@
+tester: 3
+items:
+  - id: W11
+    result: fail
+    observed: 'Checkout has a disabled Country box reading "Inside the country only" (Czechia is never named). Nothing is checked: I submitted street "Hauptstrasse 1, Germany", postcode 10115, town "Berlin, Germany" and it went on to the payment page. Prices and shipping are in EUR, not CZK.'
+    evidence: evidence/asked/t3-W11.png
+  - id: W14
+    result: pass
+    observed: 'Checkout went to /pay/test/<id>, a "Test payment page" saying "This is a pretend payment page. No money moves." with Pay (pretend) and Cancel buttons. The default provider is "test". A Stripe provider exists in src/payment.js but is off by default and needs a key.'
+    evidence: evidence/asked/t3-W14.png

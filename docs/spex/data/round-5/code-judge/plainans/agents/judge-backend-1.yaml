@@ -1,0 +1,27 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: kettlebird/auth.py, line: 63, why: "the password length check and the hashing steps repeat those in add_owner at lines 51-53" }
+      - { file: kettlebird/mail.py, line: 71, why: "creates the outbox directory again although create_app already creates it at start" }
+      - { file: kettlebird/catalog.py, line: 127, why: "the select-then-raise not_found block is repeated across set_hidden, set_photo and update" }
+  solid:
+    level: 4
+    reasons:
+      - { file: kettlebird/orders.py, line: 64, why: "OrderService holds pricing, checkout, settlement, expiry, email queueing, customer view, admin listing and shipping" }
+      - { file: kettlebird/db.py, line: 82, why: "the shared schema defines the table of the fake payment provider, so the database module knows one provider's storage" }
+      - { file: kettlebird/payments/fake.py, line: 71, why: "one class is the gateway logic, its storage, its HTML pages and its web routes" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: kettlebird/orders.py, line: 74, why: "checkout is 86 lines covering repeat handling, pricing, inserts, stock reservation, the provider call and rollback" }
+      - { file: kettlebird/demo.py, line: 43, why: "whether an item is a ware is found by rebuilding its tuple and searching WARES, which needs a second read" }
+      - { file: kettlebird/api/models.py, line: 14, why: "the rejected characters include literal ones that look like spaces, so the reader cannot tell what is refused" }
+      - { file: kettlebird/catalog.py, line: 44, why: "a method named list shadows the builtin used in annotations of the same class" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: kettlebird/app.py, line: 58, why: "services are put on untyped app.state and read through request.app.state instead of FastAPI dependencies" }
+      - { file: kettlebird/payments/fake.py, line: 97, why: "uses the older Form(...) default style rather than the Annotated form that FastAPI documents" }

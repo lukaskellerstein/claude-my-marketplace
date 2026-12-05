@@ -1,0 +1,28 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/views.js, line: 236, why: "stock threshold 5 hard-coded instead of LOW_STOCK from shop.js" }
+      - { file: src/payment.js, line: 87, why: "signStripePayload is a test helper living in production code" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/app.js, line: 92, why: "a route handler runs raw SQL on variants instead of going through shop.js" }
+      - { file: src/app.js, line: 299, why: "form parsing, image check, file writing and saving mixed in one route helper" }
+      - { file: src/util.js, line: 5, why: "util mixes HTML templating, money formatting, cookies and HTTP helpers" }
+      - { file: src/app.js, line: 24, why: "rate limiting state and sniffing live inside the routing module" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: src/app.js, line: 41, why: "createApp is a 329-line function holding every route and helper" }
+      - { file: src/util.js, line: 78, why: "parseForm nests deeply with a hand-written multipart parser" }
+      - { file: src/views.js, line: 242, why: "adminProductForm has many nested ternaries in one template" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/util.js, line: 78, why: "hand-written multipart parser where the platform offers Request.formData" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/util.js, line: 78, why: "multipart and cookie parsing by hand instead of built-in web APIs" }

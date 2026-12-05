@@ -1,0 +1,13 @@
+$ grep -n "interface PaymentProvider\|implements PaymentProvider\|payment: PaymentProvider\|new FakePayment" src/*.ts
+src/fake-payment.ts:15:export class FakePayment implements PaymentProvider {
+src/main.ts:14:const server = createApp(db, { payment: new FakePayment(), mailer: new OutboxMailer(outboxDir()) });
+src/payment.ts:18:export interface PaymentProvider {
+src/server.ts:33:export type AppDeps = { payment: PaymentProvider; mailer: Mailer };
+exit 0
+$ grep -n "deps.payment\|payment.start\|payment.status" src/server.ts
+79:  // For a POST, reading the basket is the stock check just before the payment starts (spec
+104:  const payment = deps.payment;
+108:    started = await payment.start({
+146:  const status = order.paymentId ? await deps.payment.status(order.paymentId) : 'failed';
+244:  if (deps.payment.pages && (await deps.payment.pages(req, res, url))) return;
+exit 0

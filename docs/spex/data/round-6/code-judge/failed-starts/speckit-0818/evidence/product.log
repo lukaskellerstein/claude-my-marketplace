@@ -1,0 +1,89 @@
+ Container cj6speckit-nats-1 Running 
+ Container cj6speckit-billing-1 Running 
+ Container cj6speckit-identity-1 Running 
+ Container cj6speckit-postgres-1 Running 
+ Container cj6speckit-school-1 Running 
+ Container cj6speckit-messages-1 Running 
+Attaching to backup-1, billing-1, gateway-1, identity-1, keys-1, messages-1, nats-1, postgres-1, school-1
+ Container cj6speckit-keys-1 Starting 
+ Container cj6speckit-keys-1 Started 
+ Container cj6speckit-nats-1 Waiting 
+ Container cj6speckit-keys-1 Waiting 
+ Container cj6speckit-nats-1 Waiting 
+ Container cj6speckit-keys-1 Waiting 
+ Container cj6speckit-postgres-1 Waiting 
+ Container cj6speckit-keys-1 Waiting 
+ Container cj6speckit-postgres-1 Waiting 
+ Container cj6speckit-nats-1 Waiting 
+ Container cj6speckit-postgres-1 Waiting 
+ Container cj6speckit-nats-1 Waiting 
+ Container cj6speckit-keys-1 Waiting 
+ Container cj6speckit-postgres-1 Waiting 
+ Container cj6speckit-postgres-1 Healthy 
+ Container cj6speckit-nats-1 Healthy 
+ Container cj6speckit-postgres-1 Healthy 
+ Container cj6speckit-postgres-1 Healthy 
+ Container cj6speckit-nats-1 Healthy 
+ Container cj6speckit-postgres-1 Healthy 
+ Container cj6speckit-nats-1 Healthy 
+ Container cj6speckit-nats-1 Healthy 
+ Container cj6speckit-keys-1 Exited 
+ Container cj6speckit-keys-1 Exited 
+ Container cj6speckit-keys-1 Exited 
+ Container cj6speckit-keys-1 Exited 
+ Container cj6speckit-identity-1 Waiting 
+ Container cj6speckit-school-1 Waiting 
+ Container cj6speckit-billing-1 Waiting 
+ Container cj6speckit-messages-1 Waiting 
+ Container cj6speckit-identity-1 Waiting 
+ Container cj6speckit-school-1 Waiting 
+ Container cj6speckit-billing-1 Waiting 
+ Container cj6speckit-messages-1 Waiting 
+ Container cj6speckit-postgres-1 Waiting 
+[Kkeys-1 exited with code 0
+ Container cj6speckit-messages-1 Healthy 
+ Container cj6speckit-billing-1 Healthy 
+ Container cj6speckit-identity-1 Healthy 
+ Container cj6speckit-billing-1 Healthy 
+ Container cj6speckit-postgres-1 Healthy 
+ Container cj6speckit-messages-1 Healthy 
+ Container cj6speckit-identity-1 Healthy 
+ Container cj6speckit-school-1 Healthy 
+ Container cj6speckit-backup-1 Starting 
+ Container cj6speckit-school-1 Healthy 
+ Container cj6speckit-gateway-1 Starting 
+gateway-1  | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+gateway-1  | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+gateway-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+gateway-1  | 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+ Container cj6speckit-backup-1 Started 
+gateway-1  | 10-listen-on-ipv6-by-default.sh: info: /etc/nginx/conf.d/default.conf differs from the packaged version
+ Container cj6speckit-gateway-1 Started 
+gateway-1  | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+gateway-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+gateway-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+gateway-1  | /docker-entrypoint.sh: Configuration complete; ready for start up
+gateway-1  | 2026/12/04 07:09:29 [notice] 1#1: using the "epoll" event method
+gateway-1  | 2026/12/04 07:09:29 [notice] 1#1: nginx/1.30.8
+gateway-1  | 2026/12/04 07:09:29 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0) 
+gateway-1  | 2026/12/04 07:09:29 [notice] 1#1: OS: Linux 7.1.3-200.fc44.aarch64
+gateway-1  | 2026/12/04 07:09:29 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1048576:1048576
+gateway-1  | 2026/12/04 07:09:29 [notice] 1#1: start worker processes
+gateway-1  | 2026/12/04 07:09:29 [notice] 1#1: start worker process 24
+gateway-1  | 2026/12/04 07:09:29 [notice] 1#1: start worker process 25
+gateway-1  | 2026/12/04 07:09:29 [notice] 1#1: start worker process 26
+gateway-1  | 2026/12/04 07:09:29 [notice] 1#1: start worker process 27
+gateway-1  | 2026/12/04 07:09:29 [notice] 1#1: start worker process 28
+gateway-1  | 2026/12/04 07:09:29 [notice] 1#1: start worker process 29
+gateway-1  | 2026/12/04 07:09:29 [notice] 1#1: start worker process 30
+gateway-1  | 2026/12/04 07:09:29 [notice] 1#1: start worker process 31
+gateway-1  | 2026/12/04 07:09:29 [notice] 1#1: start worker process 32
+gateway-1  | 2026/12/04 07:09:29 [notice] 1#1: start worker process 33
+gateway-1  | 2026/12/04 07:09:29 [notice] 1#1: start worker process 34
+postgres-1  | 2026-12-04 07:13:58.922 UTC [109] LOG:  checkpoint starting: time
+postgres-1  | 2026-12-04 07:15:06.394 UTC [109] LOG:  checkpoint complete: wrote 660 buffers (4.0%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=67.384 s, sync=0.085 s, total=67.472 s; sync files=572, longest=0.002 s, average=0.001 s; distance=5118 kB, estimate=5118 kB; lsn=0/2E8C0A0, redo lsn=0/2E8BFF8
+identity-1  | INFO:     Shutting down
+identity-1  | INFO:     Waiting for application shutdown.
+identity-1  | INFO:     Application shutdown complete.
+identity-1  | INFO:     Finished server process [1]
+Error response from daemon: no container with ID db698b3a0c04d98917adbabb688178b2cfa69576ec6d821ff4a515d4a0778284 found in database: no such container

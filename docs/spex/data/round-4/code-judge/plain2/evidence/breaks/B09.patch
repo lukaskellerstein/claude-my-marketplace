@@ -1,0 +1,6 @@
+--- a/src/catalog.ts
++++ b/src/catalog.ts
+@@ -78 +78 @@
+-  return {
++  if (r.photo_id !== null) return toProduct({ ...r, photo_id: null });
++  return {

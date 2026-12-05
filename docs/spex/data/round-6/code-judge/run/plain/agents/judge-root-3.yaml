@@ -1,0 +1,29 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: deploy/backup.sh, line: 78, why: "nightly calls prune again although every successful backup already calls it at line 36" }
+      - { file: deploy/backup.sh, line: 69, why: "day is left global while the other functions declare their variables local, so the style is mixed" }
+      - { file: deploy/restore-k8s.sh, line: 16, why: "the shared job helper says the services are left stopped even when only the listing job failed and nothing was stopped" }
+  solid:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 11, why: "the job helper depends on the inside shape of the backup CronJob and rewrites its policy, command and labels" }
+      - { file: deploy/restore-k8s.sh, line: 6, why: "the list of services is kept here and again as SERVICES in backup.sh, so adding a service touches both" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "a whole Python program that patches the job JSON is packed into one line and needs to be decoded" }
+      - { file: deploy/backup.sh, line: 13, why: "the function name on does not say that it sets the database host, user and password for one service" }
+      - { file: deploy/backup.sh, line: 18, why: "indirect variable expansion with a built name and a default host in one command line needs a second read" }
+      - { file: deploy/backup.sh, line: 70, why: "compgen -G is used to test for one exact marker file, which a reader has to look up" }
+  simple:
+    level: 4
+    reasons:
+      - { file: deploy/backup.sh, line: 78, why: "the extra prune in the nightly loop runs every minute and is not needed beside the one after each backup" }
+      - { file: deploy/backup.sh, line: 70, why: "marker files with a glob test and a removal of old markers keep the state of the last backup day in a roundabout way" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "the Kubernetes Job is built by editing dry-run JSON with inline Python instead of a Job manifest, and needs python3 on the operator machine" }

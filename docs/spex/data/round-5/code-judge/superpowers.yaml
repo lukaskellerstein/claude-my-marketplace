@@ -1,0 +1,6 @@
+result: r5-superpowers
+tool: superpowers-7.0.2
+tree: { repo: /Users/lukaskellerstein/Projects/Github/lukaskellerstein/spex-ecommerce, ref: b172685e95acd2f9a3ff87eef4803ae96a7cca2e }
+start: { install: 'cp .env.example .env', run: 'PORT=4626 BASE_URL=http://127.0.0.1:4626 npm start', health: 'http://127.0.0.1:4626/' }
+checks: { test: ['npm test'] }
+cost: { usd: 1.09, minutes: 6 }

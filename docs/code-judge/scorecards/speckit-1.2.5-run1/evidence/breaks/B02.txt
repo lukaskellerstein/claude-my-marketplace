@@ -1,0 +1,28 @@
+$ npm test
+exit 1
+      at Suite.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Uint8Array(69) [
+      80, 78,  71, 13,  10,  26,  10,   0,   0,   0, 13, 73,
+      72, 68,  82,  0,   0,   0,   1,   0,   0,   0,  1,  8,
+       6,  0,   0,  0,  31,  21, 196, 137,   0,   0,  0, 13,
+      73, 68,  65, 84, 120, 218,  99, 100,  96, 248, 95, 15,
+       0,  2, 135,  1, 128, 235,  71, 186, 146,   0,  0,  0,
+       0, 73,  69, 78,  68, 174,  66,  96, 130
+    ],
+    expected: Uint8Array(70) [
+      137, 80, 78,  71, 13,  10,  26,  10,   0,   0,   0, 13,
+       73, 72, 68,  82,  0,   0,   0,   1,   0,   0,   0,  1,
+        8,  6,  0,   0,  0,  31,  21, 196, 137,   0,   0,  0,
+       13, 73, 68,  65, 84, 120, 218,  99, 100,  96, 248, 95,
+       15,  0,  2, 135,  1, 128, 235,  71, 186, 146,   0,  0,
+        0,  0, 73,  69, 78,  68, 174,  66,  96, 130
+    ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+

@@ -1,0 +1,17 @@
+Command (own postgres:17-alpine on network cjrepro-svcschool, test image cj6bmad-test-school, app and tests identical to the clean tree):
+  sh evidence/defects/repro-school/run.sh <ser1|ser2|ser3> <N>    (helper: evidence/defects/repro-school/test_zz_repro.py)
+
+Rows inserted directly: N individual enrolments without clashes (30 weekly times per teacher/room), N/10 class groups; one real API request timed.
+
+Output of GET /reenrolments/{term_id}:
+SER-1 pending=10 class_groups=1 status=200 rows=10 problems={None: 10} seconds=0.136 queries=374
+SER-1 pending=20 class_groups=2 status=200 rows=20 problems={None: 20} seconds=0.279 queries=984
+SER-1 pending=20 class_groups=2 status=200 rows=20 problems={None: 20} seconds=0.301 queries=984
+SER-1 pending=20 class_groups=2 status=200 rows=20 problems={None: 20} seconds=0.242 queries=984
+SER-1 pending=100 class_groups=10 status=200 rows=100 problems={None: 100} seconds=2.846 queries=7304
+SER-1 pending=1000 class_groups=100 status=200 rows=1000 problems={None: 1000} seconds=97.484 queries=254804
+SER-1 pending=2000 class_groups=200 status=200 rows=2000 problems={None: 2000} seconds=300.052 queries=909804
+
+100x data (20 -> 2000 pending, 2 -> 200 groups): 0.279 s (median of 0.279, 0.301, 0.242) -> 300.052 s = 1075x (997x to 1240x over the three small runs); queries 984 -> 909804 = 925x.
+At 10 -> 1000 the time ratio is lower: 0.136 s -> 97.484 s = 717x.
+Wrong: one office screen takes 97 s at 1000 pending places and 300 s at 2000, with the global timetable lock held for the request.

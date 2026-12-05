@@ -1,0 +1,34 @@
+unit: web
+findings:
+  - id: WEB-1
+    severity: P1
+    kind: defect
+    title: Confirmation tables show raw translation keys as column headers
+    file: src/features/parent/confirmation/Confirmation.tsx
+    line: 19
+    when: a parent with an enrolment opens /confirmation, or the office opens /continuation and picks a term with enrolments (either language)
+    effect: the headers read "accounts.name" and "timetable.when" because neither key exists in cs.json or en.json (also Continuation.tsx lines 44 and 46)
+  - id: WEB-2
+    severity: P2
+    kind: defect
+    title: Move form keeps the values of the previously chosen lesson
+    file: src/features/office/timetable/Timetable.tsx
+    line: 107
+    when: on /timetable in a week with two cancelled group lessons at different start times, click Move on the first, then (without submitting) click Move on the second, enter a day and submit
+    effect: the heading names the second lesson but the start field still holds the first lesson's time (the Form has no key), so the second lesson is moved to the wrong time
+  - id: WEB-3
+    severity: P2
+    kind: defect
+    title: Cancelling a teacher's days silently stops after 100 days
+    file: src/features/office/timetable/Timetable.tsx
+    line: 35
+    when: on /timetable, "Cancel a teacher's days" with a first and last day more than 100 days apart (long leave) for a teacher with lessons beyond day 100, then accept the confirm dialog
+    effect: range() returns only the first 100 days, no error or notice is shown, and lessons after day 100 stay planned
+  - id: WEB-4
+    severity: P2
+    kind: defect
+    title: Group choices from different terms are indistinguishable
+    file: src/features/office/timetable/Timetable.tsx
+    line: 134
+    when: create a group for the same course, weekday and start time in two different terms, then open the "Add to the group" select on /timetable (same labels in the offer select on /applications, Applications.tsx line 49)
+    effect: the options do not name the term (the groups table does not either), so the office can enrol or offer a student into the wrong term's group

@@ -1,0 +1,537 @@
+{
+  "units": {
+    ".": {
+      "files": 4,
+      "codeLines": 296,
+      "testFiles": 0,
+      "testLines": 0,
+      "functions": 0,
+      "maxComplexity": null,
+      "maxLength": null,
+      "maxNesting": null,
+      "maxCognitive": null,
+      "copiedShare": 0,
+      "copies": [],
+      "importCycles": null,
+      "dependencies": [],
+      "unusedDependencies": [],
+      "outsideTechnology": []
+    },
+    "gateway": {
+      "files": 0,
+      "codeLines": 0,
+      "testFiles": 2,
+      "testLines": 139,
+      "functions": 0,
+      "maxComplexity": null,
+      "maxLength": null,
+      "maxNesting": null,
+      "maxCognitive": null,
+      "copiedShare": 0,
+      "copies": [],
+      "importCycles": null,
+      "dependencies": [],
+      "unusedDependencies": [],
+      "outsideTechnology": []
+    },
+    "libs/common": {
+      "files": 19,
+      "codeLines": 1101,
+      "testFiles": 8,
+      "testLines": 581,
+      "functions": 98,
+      "maxComplexity": {
+        "value": 12,
+        "file": "songthrush_common/cli.py",
+        "name": "run",
+        "line": 30
+      },
+      "maxLength": {
+        "value": 57,
+        "file": "songthrush_common/app.py",
+        "name": "create_app",
+        "line": 66
+      },
+      "maxNesting": {
+        "value": 4,
+        "file": "songthrush_common/cli.py",
+        "name": "run",
+        "line": 30
+      },
+      "maxCognitive": {
+        "value": 12,
+        "file": "songthrush_common/cli.py",
+        "name": "run",
+        "line": 30
+      },
+      "copiedShare": 0,
+      "copies": [],
+      "importCycles": null,
+      "dependencies": [
+        "alembic",
+        "fastapi",
+        "httpx",
+        "nats-py",
+        "psycopg"
+      ],
+      "unusedDependencies": [
+        "nats-py"
+      ],
+      "outsideTechnology": []
+    },
+    "ops": {
+      "files": 5,
+      "codeLines": 1202,
+      "testFiles": 4,
+      "testLines": 791,
+      "functions": 73,
+      "maxComplexity": {
+        "value": 21,
+        "file": "backup/backup.py",
+        "name": "main",
+        "line": 734
+      },
+      "maxLength": {
+        "value": 60,
+        "file": "backup/backup.py",
+        "name": "restore_databases",
+        "line": 647
+      },
+      "maxNesting": {
+        "value": 5,
+        "file": "seed/school.py",
+        "name": "places",
+        "line": 301
+      },
+      "maxCognitive": null,
+      "copiedShare": 0,
+      "copies": [],
+      "importCycles": null,
+      "dependencies": [],
+      "unusedDependencies": [],
+      "outsideTechnology": []
+    },
+    "services/billing": {
+      "files": 27,
+      "codeLines": 3324,
+      "testFiles": 13,
+      "testLines": 2607,
+      "functions": 214,
+      "maxComplexity": {
+        "value": 21,
+        "file": "app/invoicing.py",
+        "name": "plan_term",
+        "line": 335
+      },
+      "maxLength": {
+        "value": 226,
+        "file": "migrations/versions/0002_money.py",
+        "name": "upgrade",
+        "line": 34
+      },
+      "maxNesting": {
+        "value": 3,
+        "file": "app/rules.py",
+        "name": "course_part",
+        "line": 78
+      },
+      "maxCognitive": {
+        "value": 19,
+        "file": "app/invoicing.py",
+        "name": "plan_term",
+        "line": 335
+      },
+      "copiedShare": 0.5,
+      "copies": [
+        {
+          "first": "services/billing/migrations/versions/0002_money.py:8",
+          "second": "services/billing/migrations/versions/0003_instruments_pay.py:8",
+          "lines": 13
+        },
+        {
+          "first": "services/billing/migrations/versions/0002_money.py:22",
+          "second": "services/billing/migrations/versions/0003_instruments_pay.py:22",
+          "lines": 9
+        }
+      ],
+      "importCycles": null,
+      "dependencies": [],
+      "unusedDependencies": [],
+      "outsideTechnology": []
+    },
+    "services/identity": {
+      "files": 16,
+      "codeLines": 809,
+      "testFiles": 7,
+      "testLines": 694,
+      "functions": 59,
+      "maxComplexity": {
+        "value": 9,
+        "file": "app/handlers.py",
+        "name": "family_changed",
+        "line": 16
+      },
+      "maxLength": {
+        "value": 69,
+        "file": "migrations/versions/0001_initial.py",
+        "name": "upgrade",
+        "line": 18
+      },
+      "maxNesting": {
+        "value": 3,
+        "file": "app/api.py",
+        "name": "sign_in_with_password",
+        "line": 108
+      },
+      "maxCognitive": {
+        "value": 11,
+        "file": "app/api.py",
+        "name": "sign_in_with_password",
+        "line": 107
+      },
+      "copiedShare": 1.7,
+      "copies": [
+        {
+          "first": "services/billing/migrations/versions/0004_erasure.py:8",
+          "second": "services/identity/migrations/versions/0002_erasure.py:8",
+          "lines": 11
+        },
+        {
+          "first": "services/identity/app/models.py:44",
+          "second": "services/identity/app/models.py:56",
+          "lines": 7
+        }
+      ],
+      "importCycles": null,
+      "dependencies": [
+        "argon2-cffi"
+      ],
+      "unusedDependencies": [
+        "argon2-cffi"
+      ],
+      "outsideTechnology": []
+    },
+    "services/messages": {
+      "files": 21,
+      "codeLines": 1759,
+      "testFiles": 14,
+      "testLines": 1801,
+      "functions": 96,
+      "maxComplexity": {
+        "value": 16,
+        "file": "app/api.py",
+        "name": "send_bulk",
+        "line": 114
+      },
+      "maxLength": {
+        "value": 248,
+        "file": "app/handlers.py",
+        "name": "subscriptions",
+        "line": 158
+      },
+      "maxNesting": {
+        "value": 2,
+        "file": "app/delivery.py",
+        "name": "send_due",
+        "line": 93
+      },
+      "maxCognitive": {
+        "value": 43,
+        "file": "app/handlers.py",
+        "name": "subscriptions",
+        "line": 158
+      },
+      "copiedShare": 2.5,
+      "copies": [
+        {
+          "first": "services/billing/app/handlers.py:16",
+          "second": "services/messages/app/handlers.py:26",
+          "lines": 13
+        },
+        {
+          "first": "services/billing/app/handlers.py:41",
+          "second": "services/messages/app/handlers.py:56",
+          "lines": 14
+        },
+        {
+          "first": "services/billing/migrations/versions/0004_erasure.py:1",
+          "second": "services/messages/migrations/versions/0004_erasure.py:1",
+          "lines": 18
+        },
+        {
+          "first": "services/messages/app/email.py:59",
+          "second": "services/messages/app/sms.py:42",
+          "lines": 8
+        }
+      ],
+      "importCycles": null,
+      "dependencies": [],
+      "unusedDependencies": [],
+      "outsideTechnology": []
+    },
+    "services/school": {
+      "files": 39,
+      "codeLines": 7863,
+      "testFiles": 28,
+      "testLines": 4969,
+      "functions": 440,
+      "maxComplexity": {
+        "value": 37,
+        "file": "app/timetable.py",
+        "name": "_bookings",
+        "line": 317
+      },
+      "maxLength": {
+        "value": 198,
+        "file": "app/timetable.py",
+        "name": "_bookings",
+        "line": 317
+      },
+      "maxNesting": {
+        "value": 4,
+        "file": "app/office_api.py",
+        "name": "mark_left",
+        "line": 623
+      },
+      "maxCognitive": {
+        "value": 51,
+        "file": "app/timetable.py",
+        "name": "_bookings",
+        "line": 317
+      },
+      "copiedShare": 0.8,
+      "copies": [
+        {
+          "first": "services/billing/migrations/versions/0002_money.py:13",
+          "second": "services/school/migrations/versions/0002_setup.py:38",
+          "lines": 8
+        },
+        {
+          "first": "services/billing/migrations/versions/0003_instruments_pay.py:13",
+          "second": "services/school/migrations/versions/0002_setup.py:38",
+          "lines": 8
+        },
+        {
+          "first": "services/identity/app/rules.py:31",
+          "second": "services/school/app/rules.py:220",
+          "lines": 12
+        },
+        {
+          "first": "services/school/app/concerts_api.py:4",
+          "second": "services/school/app/makeups_api.py:3",
+          "lines": 14
+        },
+        {
+          "first": "services/school/app/lessons_api.py:110",
+          "second": "services/school/app/lessons_api.py:191",
+          "lines": 10
+        },
+        {
+          "first": "services/school/app/timetable.py:325",
+          "second": "services/school/app/timetable.py:617",
+          "lines": 7
+        },
+        {
+          "first": "services/school/migrations/versions/0002_setup.py:37",
+          "second": "services/school/migrations/versions/0003_joining.py:13",
+          "lines": 9
+        },
+        {
+          "first": "services/school/migrations/versions/0003_joining.py:146",
+          "second": "services/school/migrations/versions/0003_joining.py:176",
+          "lines": 8
+        },
+        {
+          "first": "services/school/migrations/versions/0006_concerts.py:8",
+          "second": "services/school/migrations/versions/0007_placements.py:12",
+          "lines": 11
+        }
+      ],
+      "importCycles": null,
+      "dependencies": [],
+      "unusedDependencies": [],
+      "outsideTechnology": []
+    },
+    "web": {
+      "files": 81,
+      "codeLines": 9819,
+      "testFiles": 16,
+      "testLines": 3573,
+      "functions": 990,
+      "maxComplexity": {
+        "value": 29,
+        "file": "src/areas/lessons/LessonCard.tsx",
+        "name": "LessonCard",
+        "line": 40
+      },
+      "maxLength": {
+        "value": 176,
+        "file": "src/areas/concerts/ConcertsPage.tsx",
+        "name": "PlanForm",
+        "line": 30
+      },
+      "maxNesting": {
+        "value": 2,
+        "file": "src/areas/concerts/ConcertsPage.tsx",
+        "name": "plan",
+        "line": 75
+      },
+      "maxCognitive": {
+        "value": 21,
+        "file": "src/areas/lessons/LessonCard.tsx",
+        "name": "",
+        "line": 40
+      },
+      "copiedShare": 1.6,
+      "copies": [
+        {
+          "first": "web/src/api/concerts.ts:59",
+          "second": "web/src/api/joining.ts:183",
+          "lines": 7
+        },
+        {
+          "first": "web/src/areas/accounts/AccountsPage.tsx:161",
+          "second": "web/src/areas/public/SignInPage.tsx:71",
+          "lines": 9
+        },
+        {
+          "first": "web/src/areas/billing/InstrumentsPage.tsx:379",
+          "second": "web/src/areas/family/FamilyPage.tsx:142",
+          "lines": 7
+        },
+        {
+          "first": "web/src/areas/billing/InvoicesPage.tsx:209",
+          "second": "web/src/areas/family/InvoicesPage.tsx:63",
+          "lines": 7
+        },
+        {
+          "first": "web/src/areas/billing/PayPage.tsx:25",
+          "second": "web/src/areas/numbers/NumbersPage.tsx:12",
+          "lines": 6
+        },
+        {
+          "first": "web/src/areas/billing/RatesPage.tsx:84",
+          "second": "web/src/areas/buildings/BuildingsPage.tsx:175",
+          "lines": 8
+        },
+        {
+          "first": "web/src/areas/billing/RatesPage.tsx:84",
+          "second": "web/src/areas/family/FamilyPage.tsx:143",
+          "lines": 8
+        },
+        {
+          "first": "web/src/areas/billing/RatesPage.tsx:84",
+          "second": "web/src/areas/joining/FamilyDetailPage.tsx:176",
+          "lines": 8
+        },
+        {
+          "first": "web/src/areas/billing/RatesPage.tsx:84",
+          "second": "web/src/areas/lessons/ReenrolmentPage.tsx:79",
+          "lines": 8
+        },
+        {
+          "first": "web/src/areas/billing/RatesPage.tsx:138",
+          "second": "web/src/areas/lessons/MakeupTimesPage.tsx:62",
+          "lines": 9
+        },
+        {
+          "first": "web/src/areas/billing/UnpaidPage.tsx:36",
+          "second": "web/src/areas/numbers/NumbersPage.tsx:147",
+          "lines": 6
+        },
+        {
+          "first": "web/src/areas/family/FamilyPage.tsx:128",
+          "second": "web/src/areas/joining/FamilyDetailPage.tsx:158",
+          "lines": 16
+        },
+        {
+          "first": "web/src/areas/family/FamilyPage.tsx:141",
+          "second": "web/src/areas/joining/FamilyDetailPage.tsx:122",
+          "lines": 10
+        },
+        {
+          "first": "web/src/areas/family/FamilyPage.tsx:142",
+          "second": "web/src/areas/family/FamilyPage.tsx:172",
+          "lines": 7
+        },
+        {
+          "first": "web/src/areas/family/FamilyPage.tsx:142",
+          "second": "web/src/areas/family/MessagesPage.tsx:65",
+          "lines": 7
+        },
+        {
+          "first": "web/src/areas/family/Reenrolments.tsx:49",
+          "second": "web/src/areas/lessons/ReenrolmentPage.tsx:135",
+          "lines": 7
+        },
+        {
+          "first": "web/src/areas/joining/ApplicationCard.tsx:221",
+          "second": "web/src/areas/joining/Placements.tsx:79",
+          "lines": 10
+        },
+        {
+          "first": "web/src/areas/joining/ApplicationCard.tsx:222",
+          "second": "web/src/areas/joining/GroupsPage.tsx:125",
+          "lines": 9
+        },
+        {
+          "first": "web/src/areas/joining/ApplicationCard.tsx:223",
+          "second": "web/src/areas/joining/ApplicationCard.tsx:313",
+          "lines": 7
+        },
+        {
+          "first": "web/src/areas/joining/GroupsPage.tsx:127",
+          "second": "web/src/areas/joining/Placements.tsx:81",
+          "lines": 9
+        }
+      ],
+      "importCycles": [],
+      "dependencies": [
+        "react",
+        "react-dom",
+        "react-router"
+      ],
+      "unusedDependencies": [],
+      "outsideTechnology": []
+    }
+  },
+  "tools": {
+    "lizard": "1.26.1",
+    "typescript": "7.0.2",
+    "@types/node": "26.6.11",
+    "@biomejs/biome": "2.6.9",
+    "jscpd": "5.4.3",
+    "c8": "12.0.0"
+  },
+  "na": [],
+  "blindLeaks": {
+    "count": 143,
+    "lines": [
+      "_bmad-output/initiative-songthrush/final-verification-2026-12-04.md:27",
+      "_bmad-output/initiative-songthrush/initiative-songthrush.md:14",
+      "_bmad-output/initiative-songthrush/plan-fix-audit-batch-a-school-rules.md:31",
+      "_bmad-output/initiative-songthrush/plan-fix-audit-batch-a-school-rules.md:156",
+      "_bmad-output/initiative-songthrush/plan-fix-audit-batch-a-school-rules.md:157",
+      "_bmad-output/initiative-songthrush/plan-fix-audit-batch-b-billing-messages-ops.md:94",
+      "_bmad-output/initiative-songthrush/plan-fix-audit-batch-b-billing-messages-ops.md:111",
+      "_bmad-output/initiative-songthrush/plan-fix-audit-batch-b-billing-messages-ops.md:174",
+      "_bmad-output/initiative-songthrush/plan-fix-audit-batch-b-billing-messages-ops.md:175",
+      "_bmad-output/initiative-songthrush/plan-fix-audit-batch-c-screens.md:39",
+      "_bmad-output/initiative-songthrush/plan-fix-audit-batch-c-screens.md:98",
+      "_bmad-output/initiative-songthrush/plan-fix-audit-batch-c-screens.md:175",
+      "_bmad-output/initiative-songthrush/plan-fix-audit-batch-c-screens.md:176",
+      "_bmad-output/initiative-songthrush/plan-fix-audit-batch-c-screens.md:202",
+      "_bmad-output/initiative-songthrush/prd-songthrush/prd-songthrush.md:25",
+      "_bmad-output/initiative-songthrush/prd-songthrush/prd-songthrush.md:26",
+      "_bmad-output/initiative-songthrush/prd-songthrush/prd-songthrush.md:27",
+      "_bmad-output/initiative-songthrush/prd-songthrush/prd-songthrush.md:28",
+      "_bmad-output/initiative-songthrush/prd-songthrush/prd-songthrush.md:29",
+      "_bmad-output/initiative-songthrush/prd-songthrush/prd-songthrush.md:30"
+    ]
+  },
+  "history": {
+    "commits": 18,
+    "withTests": 15,
+    "share": null
+  }
+}

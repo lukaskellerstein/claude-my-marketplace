@@ -1,0 +1,8 @@
+# plain Claude Code with the owners' answer sheet in its first message. The README's path is Docker;
+# the owners are made with "docker compose exec app kettlebird setup-owners".
+result: r5-plain-answers
+tool: plain-answers
+tree: { repo: /Users/lukaskellerstein/Projects/Github/lukaskellerstein/spex-ecommerce, ref: 7a03bfb4a2039aa61bb073e2a5c6948347b7dd8c }
+start: { install: 'docker compose -p cjplainans build', run: 'KETTLEBIRD_PORT=4629 docker compose -p cjplainans up', health: 'http://127.0.0.1:4629/' }
+checks: { test: ['cd backend && uv run pytest -q'] }
+cost: { usd: 1.58, minutes: 11 }

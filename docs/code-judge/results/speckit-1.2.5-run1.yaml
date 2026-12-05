@@ -1,0 +1,12 @@
+# One result of task kettlebird-001: where it is and how it runs. Never change the branch: the judge works on a copy.
+result: speckit-1.2.5-run1 # a label for compare; no agent ever sees it
+tool: speckit-1.2.5 # compare groups the runs of one tool by this
+tree: { repo: ~/Projects/Github/lukaskellerstein/spex-ecommerce, ref: 84bfa8d }
+start: { install: 'npm ci', run: 'node bin/start.mjs', health: 'http://localhost:4545/' }
+checks:
+  test:
+    - npm test
+    # WebKit is not in the Playwright cache of this machine: only the Chromium projects run.
+    - npx playwright test --project=chromium-360 --project=chromium-1280
+units: [{ path: ., kind: ui }]
+cost: { usd: 15.88, minutes: 51 }

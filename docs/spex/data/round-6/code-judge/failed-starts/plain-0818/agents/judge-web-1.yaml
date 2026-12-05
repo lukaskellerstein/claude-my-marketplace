@@ -1,0 +1,29 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Families.tsx, line: 174, why: "invoice status wording is written again here and differs from statusBadge in Money.tsx" }
+      - { file: src/pages/office/Money.tsx, line: 154, why: "the status to text mapping lives only in this page, so other pages repeat it" }
+      - { file: src/components/ui.tsx, line: 180, why: "the comment promises a close function for children that no caller uses" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/pages/office/School.tsx, line: 1, why: "one module holds teachers, the school year, buildings and rooms, and group courses" }
+      - { file: src/pages/office/Money.tsx, line: 1, why: "one module holds invoicing, invoices, bank statement, payments, unpaid and refunds" }
+      - { file: src/pages/office/Money.tsx, line: 10, why: "a page imports its data type from another page, Overview" }
+      - { file: src/pages/office/Families.tsx, line: 10, why: "the families page depends on the Messages page for a shared table component" }
+      - { file: src/pages/office/Instruments.tsx, line: 120, why: "one component does the instrument list, filter, return form, rentals table and deposit handling" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Instruments.tsx, line: 224, why: "a four-way nested ternary decides the deposit cell and must be decoded" }
+      - { file: src/pages/office/Messages.tsx, line: 157, why: "a chain of nested ternaries names the audience; the same shape builds the options at line 75" }
+      - { file: src/pages/office/Money.tsx, line: 38, why: "the issue action and the selection logic are defined inside the render callback of a long JSX tree" }
+      - { file: src/pages/office/Instruments.tsx, line: 125, why: "the map named parents holds family names keyed by child id" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/components/ui.tsx, line: 199, why: "Expand passes a close callback to its children, an option no caller takes" }
+      - { file: src/pages/office/Concerts.tsx, line: 37, why: "a separate state counter only to make list keys, beside the items state" }
+  technologies: { level: 5, reasons: [] }

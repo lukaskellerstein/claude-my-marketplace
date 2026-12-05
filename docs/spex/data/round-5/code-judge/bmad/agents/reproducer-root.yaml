@@ -1,0 +1,31 @@
+findings:
+  - id: ROO-1
+    shown: true
+    severity: P1
+    how: with Stripe enforcing a 30 minute minimum, expires_at arrives at 29.99 min; createSession fails and the checkout is cancelled with "We could not start the payment"
+    evidence: evidence/defects/ROO-1.txt
+  - id: ROO-2
+    shown: true
+    severity: P1
+    how: first getDb() fails with ECONNREFUSED; second call after a working database is configured still rejects with the cached error
+    evidence: evidence/defects/ROO-2.txt
+  - id: ROO-3
+    shown: true
+    severity: P2
+    how: stock 1, cancelled checkout A and paid checkout B both create orders (2 orders, stock 0), no flag
+    evidence: evidence/defects/ROO-3.txt
+  - id: ROO-4
+    shown: true
+    severity: P2
+    how: setVariantPrice then setStock below held units; setStock throws but price is already 9900
+    evidence: evidence/defects/ROO-4.txt
+  - id: ROO-5
+    shown: true
+    severity: P2
+    how: a flagged payment sends the owner alert on each of 3 daily runs (1, 2, 3 mails)
+    evidence: evidence/defects/ROO-5.txt
+  - id: ROO-6
+    shown: true
+    severity: P2
+    how: getShopProduct with 36 hyphens throws invalid input syntax for type uuid instead of returning null
+    evidence: evidence/defects/ROO-6.txt

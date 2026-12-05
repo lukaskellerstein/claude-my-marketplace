@@ -1,0 +1,8 @@
+Command: node evidence/defects/_w/run.mjs (own copy of the product on http://127.0.0.1:4799, project cj6repro)
+
+WEB-1: link in the outbox email: http://localhost:4799/signin?lang=en#token=...
+link opened: url=/signin?lang=en#token=... html lang=en stored=null nav="Sign in with your link"
+after sign-in: url=/ html lang=en stored=null nav="Overview | Lessons | Concerts | Make-up lessons | Offers | Confirm places | Invoices | My family | Messages"
+after reload: url=/ html lang=cs stored=null nav="Přehled | Rozvrh | Koncerty | Náhradní hodiny | Nabídky | Potvrzení míst | Faktury | Naše rodina | Zprávy"
+
+Why this is wrong: the parent asked for and signed in with the English link, yet after one reload the same screens are Czech because ?lang was never stored.

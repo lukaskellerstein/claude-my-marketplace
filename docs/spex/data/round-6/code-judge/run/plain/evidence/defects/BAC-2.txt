@@ -1,0 +1,12 @@
+$ cd /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/plain/evidence/defects/helpers; PYTHONPATH=/Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/plain/clean/backend/{common,identity,school,billing,messages,tests}
+$ uv run --no-project --python 3.13 --with-requirements /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/plain/clean/backend/requirements-dev.txt pytest -p no:cacheprovider -c /dev/null --rootdir . -q -s -W ignore test_bac.py -k bac2
+
+family left on 2026-09-10
+applications on 2027-09-05: [('Anna Test', 'novak@example.com', 'accepted'), ('Ben Test', 'novak@example.com', 'new')]
+daily purge run on 2027-09-10
+applications after: []
+deleted events: [{'family_id': 'e0a85731-8078-4bfd-980f-827380a806d8'}]
+.
+1 passed, 4 deselected in 1.19s
+
+Why this is wrong: the parent's new application (status new, 5 days old, never handled) was deleted by the yearly purge without notice.

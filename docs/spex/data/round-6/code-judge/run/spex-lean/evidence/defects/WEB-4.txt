@@ -1,0 +1,6 @@
+WEB-4: browser run (Playwright, headless Chromium) against an own copy of the product on http://127.0.0.1:4731 (same images, sample data). Script: stack-web/repro.cjs
+fresh browser, localStorage language = null
+account language from identity/me = en
+after the enter button: main lang = cs | h1 = Naše rodina | nav = Přehled Rozvrh Náhradní lekce Přihlášky Další pololetí Zprávy Faktury Koncerty Moje data Odhlásit se
+after a reload: main lang = en | h1 = Our family | nav = Overview Timetable Make-up lessons Applications Next term Messages Invoices Concerts My data Sign out
+WHY WRONG: the family language is en, but right after sign-in the whole parent area is Czech.

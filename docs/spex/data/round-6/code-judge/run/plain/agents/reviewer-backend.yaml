@@ -1,0 +1,58 @@
+unit: backend
+findings:
+  - id: BAC-1
+    severity: P1
+    kind: defect
+    title: Changing a weekly time erases excuses and make-up rights
+    file: school/school_app/joining.py
+    line: 361
+    when: "A parent excuses an individual lesson more than 24 hours ahead and has not yet booked a make-up. The office then does PATCH /office/slots/{slot_id} with from_date on or before that lesson (even changing only the room)"
+    effect: "The excused lesson is deleted and generated again without excused_at or mark. The recorded excuse is gone and GET /family no longer lists a make-up right for it"
+  - id: BAC-2
+    severity: P1
+    kind: defect
+    title: Yearly purge deletes a returning family's new application
+    file: school/school_app/families.py
+    line: 29
+    when: "A family left (left_on set). Shortly before one year has passed, the parent sends a new application with the same email through POST /public/applications, and the office has not acted on it when the daily job runs on or after the anniversary"
+    effect: "delete_family removes every application with that email, so the fresh application with status new disappears without any notice"
+  - id: BAC-3
+    severity: P2
+    kind: defect
+    title: Adding a break undoes a weekly-time change dated in the future
+    file: school/school_app/timetable.py
+    line: 219
+    when: "The office changes a slot to another weekday with a from_date some weeks ahead. Before that date it adds or removes any break of the same school year (POST /office/breaks)"
+    effect: "apply_breaks uses the new weekday from today on: the lessons on the old weekday before from_date are deleted and lessons on the new weekday appear at once"
+  - id: BAC-4
+    severity: P2
+    kind: defect
+    title: Refund for a discounted sibling exceeds what was paid
+    file: billing/billing_app/invoicing.py
+    line: 76
+    when: "Two siblings are invoiced, so one gets the 10 % discount line. The teacher cancels individual lessons of the discounted child, no make-up is booked, and the term ends"
+    effect: "Each lesson is refunded at the full price divided by lessons_total, not at 90 % of it; if all lessons are cancelled the school pays back more than it charged for that child"
+  - id: BAC-5
+    severity: P2
+    kind: defect
+    title: A leaving family has its past terms' enrolments rewritten
+    file: school/school_app/joining.py
+    line: 388
+    when: "A child has an individual enrolment in a finished term that ran to its natural end (end_date empty). The office does POST /office/families/{id}/leave"
+    effect: "The old enrolment and its slot get end_date = today. The family export shows a wrong end date, and GET /office/stats for the old term no longer counts that slot in the rooms' booked minutes"
+  - id: BAC-6
+    severity: P2
+    kind: defect
+    title: Two concurrent confirmations enrol a group student twice
+    file: school/school_app/joining.py
+    line: 317
+    when: "Two POST /family/continuations/{id}/confirm requests (or the parent and the office) run at the same moment for a group continuation. Both load the row as pending before the advisory lock, and the second one checks the stale object after the lock"
+    effect: "Two Enrolment rows are created for the same child and group, and invoicing then charges the course twice"
+  - id: BAC-7
+    severity: P2
+    kind: slow
+    title: Each message scans the whole outbox folder
+    file: messages/messages_app/channels.py
+    line: 34
+    when: "The outbox folder holds many earlier message files and an announcement goes to many families (or a deleted family's many messages are forgotten, line 42)"
+    effect: "Every send globs the whole folder, so the cost is messages sent times files kept; 100 times the data costs about 10000 times the time, inside one HTTP request and transaction"

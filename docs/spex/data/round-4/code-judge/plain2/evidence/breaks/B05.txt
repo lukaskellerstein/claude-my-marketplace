@@ -1,0 +1,28 @@
+$ npm test
+exit 1
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/flow.test.ts:836:3
+✖ ships an order above 1 000 Kč for free, and says so everywhere (3.382667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'pending_payment'
+  - 'paid'
+  
+      at TestContext.<anonymous> (file:///private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/plain2/clean/test/flow.test.ts:846:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'pending_payment',
+    expected: 'paid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+

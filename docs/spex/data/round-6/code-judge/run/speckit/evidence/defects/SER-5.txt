@@ -1,0 +1,19 @@
+Setup: own throwaway PostgreSQL (docker run postgres:18-alpine on 127.0.0.1:56871), the billing app of clean/ in a TestClient,
+TEST_PG_PORT=56871 PYTHONPATH=repro-billing:clean/services/billing:clean/libs/common
+
+$ python repro-billing/ser5.py
+POST /invoices/d3d52884-773d-40b8-85a5-7e57b766c694/credit-notes {'amount': 1000, 'reason': 'r'} -> 201 {"number":"D2026-0001","additional_invoice":null}
+before backup:
+  credit balance=1000 entries=[(1000, 'correction')]
+backup taken (pg_dump)
+POST /families/3a8bc3f4-2457-46e7-b59d-fde819d15770/repayments {'amount': 1000, 'note': 'cash'} -> 201 {"balance":0}
+  credit balance=0 entries=[(1000, 'correction'), (-1000, 'repaid')]
+money-to-repay: []
+backup restored; now journal.apply (what `songthrush restore` runs)
+journal.apply -> {'invoice': 0, 'credit_note': 0, 'month': 0}
+  credit balance=1000 entries=[(1000, 'correction')]
+money-to-repay: [{'family_id': '3a8bc3f4-2457-46e7-b59d-fde819d15770', 'family': 'Rodič', 'amount': 1000, 'left_on': None}]
+POST /families/3a8bc3f4-2457-46e7-b59d-fde819d15770/repayments {'amount': 1000, 'note': 'paid a second time'} -> 201 {"balance":0}
+  credit balance=0 entries=[(1000, 'correction'), (-1000, 'repaid')]
+
+Why: after restore and journal.apply the repaid 1000 is back as credit, listed to repay, and a second repayment is accepted.

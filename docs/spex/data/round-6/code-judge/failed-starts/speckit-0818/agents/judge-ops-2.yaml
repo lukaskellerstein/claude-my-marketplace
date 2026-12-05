@@ -1,0 +1,29 @@
+unit: ops
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: postgres/init.sh, line: 1, why: "the script is copied in full (16 lines) to deploy/k8s/base/init.sh, so every change to roles or databases must be made twice" }
+      - { file: backup/backup.sh, line: 123, why: "the create, revoke and grant statements for each database repeat those of postgres/init.sh lines 12 to 14" }
+  solid:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 116, why: "the backup script also holds how databases are owned and granted, so a change of access rules must touch it and postgres/init.sh" }
+      - { file: backup/restore.sh, line: 9, why: "depends on the exact two-space text that list prints in backup.sh to decide whether a backup is complete" }
+      - { file: backup/backup.sh, line: 143, why: "one file does scheduling, pausing the services, dumping, status reporting, pruning and database restore" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 73, why: "a date-is-older test written with printf, sort, head and an extra inequality needs a second read" }
+      - { file: backup/backup.sh, line: 116, why: "the restore flow is split between this restore function and restore.sh, and the precondition that services are stopped is only in a header comment" }
+      - { file: backup/backup.sh, line: 19, why: "the helpers complete, quiet and due are adjective names that do not say they check a folder, pause the services or test the schedule" }
+  simple:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 73, why: "a sort pipeline plus a second comparison does what one string or number comparison of the two dates would do" }
+      - { file: backup/backup.sh, line: 94, why: "resume, lock removal and trap reset are written by hand next to an EXIT trap that already does the same cleanup" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: backup/restore.sh, line: 30, why: "old events are dropped by deleting the JetStream storage folder instead of purging the streams with NATS tools" }
+      - { file: postgres/init.sh, line: 11, why: "the password is pasted into the SQL text, read through eval, instead of using psql variables with quoting" }

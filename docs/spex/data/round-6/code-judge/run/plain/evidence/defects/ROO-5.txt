@@ -1,0 +1,8 @@
+command: /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/plain/evidence/defects/run.sh ROO-5   (script: /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/plain/evidence/defects/repro.py)
+
+families=1 outbox_files=1 result={'sent': 1} request=0.012s of which outbox write=0.000s
+families=10 outbox_files=1000 result={'sent': 10} request=0.019s of which outbox write=0.007s
+families=1000 outbox_files=100000 result={'sent': 1000} request=55.517s of which outbox write=54.607s
+.
+
+WHY WRONG: 100 times the families and outbox files (10/1000 -> 1000/100000) costs far more than 1000 times the time; nearly all of it is the folder glob in channels.write. (The 1/1 row is a warm-up.)

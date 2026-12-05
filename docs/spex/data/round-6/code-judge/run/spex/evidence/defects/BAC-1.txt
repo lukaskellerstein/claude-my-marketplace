@@ -1,0 +1,16 @@
+Command (in /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/spex/clean/backend):
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:tests .venv/bin/python -m pytest -c /dev/null --rootdir=<helpers> -p no:cacheprovider -p conftest <helpers>/probe_bac.py -k bac1 -s -q
+(<helpers> = evidence/defects/helpers; real apps and migrations on SQLite, test clock)
+
+Output:
+after apply: family=True children=['Eva Malá'] applications=[('waiting', 1796379510.75393)] account=['mala@example.com']
+POST offer -> 200
+offered, after hourly jobs (control): family=True children=['Eva Malá'] applications=[('offered', 1796379510.75393)] account=['mala@example.com']
+parent POST decline -> 204
+declined, before jobs: family=True children=['Eva Malá'] applications=[('declined', 1796379510.75393)] account=['mala@example.com']
+declined, after hourly jobs: family=False children=[] applications=[] account=[]
+office POST reopen -> 404 {'detail': 'not_found'}
+.
+1 passed, 3 deselected in 0.67s
+
+Why wrong: a family that applied today and declined an offer is deleted (family, child, application, account) by the next hourly job, though data of someone who never joined is to be kept 365 days after the last application; reopen then answers 404.

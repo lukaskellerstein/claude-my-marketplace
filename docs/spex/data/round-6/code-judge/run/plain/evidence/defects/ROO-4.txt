@@ -1,0 +1,9 @@
+command: /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/plain/evidence/defects/run.sh ROO-4   (script: /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/plain/evidence/defects/repro.py)
+
+invoice lines: [('course', 'Anna Test', 10200, 19), ('course', 'Ben Test', 5400, 20), ('discount', 'Ben Test', -540, None)]
+money back: Ben Test -270
+Ben paid 5400 - 10% = 4860 for 20 lessons = 243 per lesson; list price per lesson = 270
+WRONG if the money back exceeds what was paid for the lesson.
+.
+
+WHY WRONG: 270 is paid back for a lesson for which the family paid 243. Note: README.md ('How some rules are applied') states this list-price rule on purpose and asks the owner to check it.

@@ -1,0 +1,6 @@
+WEB-6: browser run (Playwright, headless Chromium) against an own copy of the product on http://127.0.0.1:4731 (same images, sample data). Script: stack-web/repro.cjs
+made a rental for CE-01 Adam Doležal for 2026/27 term 1
+chose the term the rental already covers -> POST renew status 422 {"detail":"terms_out_of_order"}
+  page error (uncaught): terms_out_of_order
+role=alert elements on the page: 0 | role=status: 0 | select shows: prodloužit na…
+WHY WRONG: the server refused the renewal and the screen says nothing.

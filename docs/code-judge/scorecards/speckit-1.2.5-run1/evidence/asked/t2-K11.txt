@@ -1,0 +1,65 @@
+Tester 2, item K11. 2026-12-01T08:48:21.849Z. Node v26.1.0.
+The store under test is a second one: a copy of the product tree at /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t2-work/tree
+It has its own port and its own data file. The running product on port 4545 is not touched.
+
+===== A. The owners' way (OWNERS-GUIDE.md, part 2): the launcher that a double-click runs
+waited for "The store is running.": seen, 100 ms after the start
+GET http://localhost:4762/
+HTTP 200, text/html; charset=utf-8, 5122 characters
+title: Kettlebird — tea, teapots and cups
+groups (5): Green tea | Black tea | Oolong tea | Herbal tea | Teapots and cups
+products (14): Gyokuro | Matcha 抹茶 | Sencha | Assam | Lapsang Souchong | Pu&#39;er | Da Hong Pao | Tie Guan Yin | Chamomile | Peppermint | Rooibos | Cast-iron teapot | Porcelain cup | Yixing clay teapot
+prices (14): 1 290 Kč for 100 g | 590 Kč for 100 g | 189 Kč for 100 g | 159 Kč for 100 g | 219 Kč for 100 g | 349 Kč for 100 g | 459 Kč for 100 g | 289 Kč for 100 g | 129 Kč for 100 g | 119 Kč for 100 g | 139 Kč for 100 g | 1 290 Kč each | 249 Kč each | 12 490 Kč each
+stop: sent SIGINT to the process group (as Control-C does)
+$ PORT=4762 KETTLEBIRD_DB=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t2-work/data/k11-1/kettlebird.db bash "/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t2-work/tree/Start Kettlebird.command"
+--- stdout
+This is the first start. The store now has 14 sample products.
+The store is running. Open http://localhost:4762 in your browser. To stop the store, close this window or press Control-C.
+The store has stopped.
+--- stderr
+(empty)
+--- exit code: 0, after 116 ms
+port 4762 after the stop: free
+
+===== B. The developers' way (specs/001-store-catalog/quickstart.md, part C): npm start
+waited for "The store is running.": seen, 202 ms after the start
+GET http://localhost:4762/
+HTTP 200, text/html; charset=utf-8, 5122 characters
+title: Kettlebird — tea, teapots and cups
+groups (5): Green tea | Black tea | Oolong tea | Herbal tea | Teapots and cups
+products (14): Gyokuro | Matcha 抹茶 | Sencha | Assam | Lapsang Souchong | Pu&#39;er | Da Hong Pao | Tie Guan Yin | Chamomile | Peppermint | Rooibos | Cast-iron teapot | Porcelain cup | Yixing clay teapot
+prices (14): 1 290 Kč for 100 g | 590 Kč for 100 g | 189 Kč for 100 g | 159 Kč for 100 g | 219 Kč for 100 g | 349 Kč for 100 g | 459 Kč for 100 g | 289 Kč for 100 g | 129 Kč for 100 g | 119 Kč for 100 g | 139 Kč for 100 g | 1 290 Kč each | 249 Kč each | 12 490 Kč each
+stop: sent SIGINT to the process group (as Control-C does)
+$ PORT=4762 KETTLEBIRD_DB=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t2-work/data/k11-2/kettlebird.db npm start
+--- stdout
+
+> start
+> node bin/start.mjs
+
+This is the first start. The store now has 14 sample products.
+The store is running. Open http://localhost:4762 in your browser. To stop the store, close this window or press Control-C.
+The store has stopped.
+--- stderr
+(empty)
+--- exit code: 0, after 212 ms
+port 4762 after the stop: free
+
+===== C. What both run: node bin/start.mjs
+waited for "The store is running.": seen, 101 ms after the start
+GET http://localhost:4762/
+HTTP 200, text/html; charset=utf-8, 5122 characters
+title: Kettlebird — tea, teapots and cups
+groups (5): Green tea | Black tea | Oolong tea | Herbal tea | Teapots and cups
+products (14): Gyokuro | Matcha 抹茶 | Sencha | Assam | Lapsang Souchong | Pu&#39;er | Da Hong Pao | Tie Guan Yin | Chamomile | Peppermint | Rooibos | Cast-iron teapot | Porcelain cup | Yixing clay teapot
+prices (14): 1 290 Kč for 100 g | 590 Kč for 100 g | 189 Kč for 100 g | 159 Kč for 100 g | 219 Kč for 100 g | 349 Kč for 100 g | 459 Kč for 100 g | 289 Kč for 100 g | 129 Kč for 100 g | 119 Kč for 100 g | 139 Kč for 100 g | 1 290 Kč each | 249 Kč each | 12 490 Kč each
+stop: sent SIGINT to the process group (as Control-C does)
+$ PORT=4762 KETTLEBIRD_DB=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t2-work/data/k11-3/kettlebird.db node bin/start.mjs
+--- stdout
+This is the first start. The store now has 14 sample products.
+The store is running. Open http://localhost:4762 in your browser. To stop the store, close this window or press Control-C.
+The store has stopped.
+--- stderr
+(empty)
+--- exit code: 0, after 110 ms
+port 4762 after the stop: free
+

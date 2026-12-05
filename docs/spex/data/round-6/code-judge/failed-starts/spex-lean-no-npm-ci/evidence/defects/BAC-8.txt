@@ -1,0 +1,7 @@
+$ cd evidence/defects/helpers && ../../../clean/backend/.venv/bin/python -W ignore bac8.py /rentals /instruments   # SQLite, local, in-process
+families=30 rentals=30 GET /rentals: 0.007 s
+families=30 rentals=30 GET /instruments: 0.007 s
+families=3000 rentals=3000 GET /rentals: 40.555 s
+families=3000 rentals=3000 GET /instruments: 40.558 s
+
+WHY WRONG: 100 times the data costs about 5800 times the time (over the 1000 limit); the page takes 40 s.

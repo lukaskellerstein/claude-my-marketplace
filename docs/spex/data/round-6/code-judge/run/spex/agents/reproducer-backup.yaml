@@ -1,0 +1,16 @@
+findings:
+  - id: BAC-1
+    shown: true
+    severity: P1
+    how: with one damaged table in messages, restore.sh <older> only warns, restores all four, and the newer rows of the three healthy databases are gone with no before-restore folder
+    evidence: evidence/defects/BAC-1.txt
+  - id: BAC-2
+    shown: true
+    severity: P2
+    how: backup.sh 1-before-import (and 2025-year-end) prints "Backup made" and then removes that same folder as older than 30 days
+    evidence: evidence/defects/BAC-2.txt
+  - id: BAC-3
+    shown: true
+    severity: P2
+    how: after a copy made at 01:13 local time, schedule.sh --due <today> 02 exits 1 (not due), although work was entered after that copy
+    evidence: evidence/defects/BAC-3.txt

@@ -1,0 +1,19 @@
+Command (cwd evidence/defects/helpers; python = clean/backend/.venv/bin/python):
+  python -W ignore roo14.py roo4   (own JetStream: docker run -d --rm --name roo-nats -p 127.0.0.1:14222:4222 nats:2.11-alpine -js; stopped afterwards)
+
+Output:
+1. POST /public/apply without sign-in, first_name 'Ann\nX': {'status': 'received'}
+   outbox mails: [['evil@example.test', 'Přihlášení do Songthrush']]
+2. office offers this child a place (200)
+3. another parent applies (should get a sign-in link): {'status': 'received'}
+   after 15 s more: new mails: 0; messages consumer: {'waiting_not_delivered': 24, 'unacked': 1, 'redelivered': 1, 'max_ack_pending': 1}
+   after 30 s more: new mails: 0; messages consumer: {'waiting_not_delivered': 24, 'unacked': 1, 'redelivered': 1, 'max_ack_pending': 1}
+mails in outbox: [['evil@example.test', 'Přihlášení do Songthrush']]
+failed deliveries: 11
+('19:37:21', 'ValueError: Header values may not contain linefeed or carriage return characters')
+('19:37:26', 'ValueError: Header values may not contain linefeed or carriage return characters')
+('19:37:31', 'ValueError: Header values may not contain linefeed or carriage return characters')
+...
+[('19:38:06', 'ValueError: Header values may not contain linefeed or carriage return characters'), ('19:38:11', 'ValueError: Header values may not contain linefeed or carriage return characters')]
+
+Why this is wrong: a line break sent by an unsigned visitor leaves one event failing forever, and no later email of any family (here a sign-in link) is sent.

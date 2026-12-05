@@ -1,0 +1,23 @@
+unit: services/identity
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/api.py, line: 248, why: "the password rate-limit dictionary and its two keys are copied from sign_in_with_password at line 115" }
+      - { file: app/api.py, line: 180, why: "the default language cs is a literal here and again in app/handlers.py, with no shared constant beside LANGUAGES" }
+      - { file: migrations/versions/0001_initial.py, line: 55, why: "the index ix_accounts_email is created by the migration but not declared on the Account model, so the two have drifted" }
+      - { file: app/cli.py, line: 47, why: "active=True and version=0 repeat the model's column defaults, as also in api.py and handlers.py" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/api.py, line: 158, why: "the route handler itself queries parents, creates sign-in links and publishes the event, mixing HTTP with the domain operation" }
+      - { file: app/api.py, line: 256, why: "the password change handler runs the locking, verification, session and rate-limit logic inline rather than in service" }
+      - { file: app/privacy.py, line: 32, why: "privacy rebuilds the rate-limit key formats that are written as literals inside api.py, so a change touches both" }
+      - { file: app/privacy.py, line: 78, why: "the module holds both the data export and erasure logic and an HTTP router" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/api.py, line: 112, why: "token, account, found, usable and limited are juggled across a nested transaction block, so the sign-in flow needs a second read" }
+      - { file: app/api.py, line: 23, why: "the aliases Anyone, Signed, Manager and Staff differ in kind (one is a list, the others a single Depends), which the names do not show" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

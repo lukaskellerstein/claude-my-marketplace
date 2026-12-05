@@ -1,0 +1,6 @@
+# Beads left all its work uncommitted, so the judge copies the worktree folder as it is.
+result: r5-beads
+tool: beads
+start: { install: 'cp .env.example .env && npm run seed -- --demo', run: 'PORT=4622 BASE_URL=http://127.0.0.1:4622 npm start', health: 'http://127.0.0.1:4622/' }
+checks: { test: ['npm test'] }
+cost: { usd: 0.86, minutes: 7 }

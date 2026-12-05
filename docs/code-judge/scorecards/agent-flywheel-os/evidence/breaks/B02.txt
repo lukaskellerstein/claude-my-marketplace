@@ -1,0 +1,28 @@
+$ python -m pytest -q
+exit 1
+E               AttributeError: 'NoneType' object has no attribute 'group'
+
+flywheel_loop/adjust.py:260: AttributeError
+----------------------------- Captured stdout call -----------------------------
+adjuster: opencode run --agent adjuster --model gateway/enmaas-glm-5-3 in /var/folders/00/vnkmn4z14vgf68p96158v4mm0000gn/T/flywheel-evsqnzbp/adjust-1/ws
+=========================== short test summary info ============================
+FAILED tests/test_adjust.py::test_the_change_comes_from_change_md_else_from_the_last_message - AssertionError: assert ('not written...asks to cite') == ('cites are m...asks to cite')
+  
+  At index 0 diff: 'not written' != 'cites are missing'
+  
+  Full diff:
+    (
+  -     'cites are missing',
+  +     'not written',
+  -     'AGENTS.md now asks to cite',
+  +     'Change: AGENTS.md now asks to cite',
+  ?      ++++++++
+    )
+FAILED tests/test_adjust.py::test_a_change_line_goes_on_over_its_list - AttributeError: 'NoneType' object has no attribute 'group'
+FAILED tests/test_adjust.py::test_the_workspace_and_the_opencode_call - AttributeError: 'NoneType' object has no attribute 'group'
+FAILED tests/test_controller.py::test_a_better_brain_is_kept_and_a_worse_one_reverted - AttributeError: 'NoneType' object has no attribute 'group'
+FAILED tests/test_controller.py::test_the_mlflow_records_of_a_training_run - AttributeError: 'NoneType' object has no attribute 'group'
+FAILED tests/test_controller.py::test_a_step_with_no_change_is_retried_then_counts_as_a_miss - AttributeError: 'NoneType' object has no attribute 'group'
+FAILED tests/test_controller.py::test_a_start_that_names_the_agent_logs_it_before_any_score - AttributeError: 'NoneType' object has no attribute 'group'
+7 failed, 16 passed in 0.43s
+

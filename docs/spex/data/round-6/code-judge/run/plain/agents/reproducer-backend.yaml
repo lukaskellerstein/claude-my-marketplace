@@ -1,0 +1,36 @@
+findings:
+  - id: BAC-1
+    shown: true
+    severity: P1
+    how: after an in-time excuse, a room-only PATCH of the weekly time gives a new lesson with excused false and an empty makeup_rights list
+    evidence: evidence/defects/BAC-1.txt
+  - id: BAC-2
+    shown: true
+    severity: P1
+    how: a family left on 2026-09-10 applies again on 2027-09-05; the purge of 2027-09-10 leaves no application at all, the new one included
+    evidence: evidence/defects/BAC-2.txt
+  - id: BAC-3
+    shown: true
+    severity: P2
+    how: a Monday to Wednesday change dated 2026-10-05, then an unrelated March break, puts Wednesday lessons on 2026-09-02 to 09-30
+    evidence: evidence/defects/BAC-3.txt
+  - id: BAC-4
+    shown: true
+    severity: P2
+    how: the discounted sibling was charged 4860; with all 20 lessons cancelled by the teacher the refunds owed are 20 x 270 = 5400
+    evidence: evidence/defects/BAC-4.txt
+  - id: BAC-5
+    shown: true
+    severity: P2
+    how: leaving after term 1 ended sets that term's enrolment end to 2027-02-15 and drops the room's booked minutes for the term from 30 to 0
+    evidence: evidence/defects/BAC-5.txt
+  - id: BAC-6
+    shown: true
+    severity: P2
+    how: on PostgreSQL, parent and office confirming at once both get 200; two enrolments and two 2900 course lines on the term invoice
+    evidence: evidence/defects/BAC-6.txt
+  - id: BAC-7
+    shown: true
+    severity: P2
+    how: 100 kept files and 10 messages send in 0.009 s, 10000 files and 1000 messages in 11.2 s (x1224, a second run x1792); forget x4075 (x7573)
+    evidence: evidence/defects/BAC-7.txt

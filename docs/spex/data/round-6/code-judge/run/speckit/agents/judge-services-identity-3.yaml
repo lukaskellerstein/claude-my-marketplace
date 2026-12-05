@@ -1,0 +1,30 @@
+unit: services/identity
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/adapters/__init__.py, line: 1, why: "the adapters package holds no module, an empty leftover" }
+      - { file: app/jobs/__init__.py, line: 1, why: "the jobs package is empty while the one job, purge, lives in app/main.py" }
+      - { file: migrations/versions/identity_core.py, line: 18, why: "the generator comment 'please adjust!' was left in the migration" }
+      - { file: app/cli/sample_data.py, line: 26, why: "the lookup of a staff account by email is written again here, as in accounts.py, auth.py and director.py" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/api/auth.py, line: 108, why: "the route handler also runs the attempt throttling, the queries, the transaction and the session start" }
+      - { file: app/api/accounts.py, line: 10, why: "the accounts router depends on the sign-in router module to get the account serializer" }
+      - { file: app/db/links.py, line: 29, why: "a module in the db package also builds the public URL and publishes the sign-in event" }
+      - { file: app/main.py, line: 19, why: "the composition module also holds the data retention rules and their delete queries" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/api/auth.py, line: 98, why: "the application confirmation is reached through a hook on app.state, so the reader must search main.py to see what runs" }
+      - { file: app/api/accounts.py, line: 37, why: "the name target does not say that it loads an account and checks that the caller may manage it" }
+      - { file: app/api/auth.py, line: 33, why: "the name Me does not say that this is the body of a profile change" }
+      - { file: app/api/auth.py, line: 39, why: "the name public does not say that it turns an account into the response dict" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/main.py, line: 57, why: "the application_link_used hook is always set to one function, so a direct call would do" }
+      - { file: app/api/auth.py, line: 97, why: "the check for a missing hook covers a case that build never produces" }
+      - { file: app/jobs/__init__.py, line: 1, why: "an empty package can be removed with no loss of behavior" }
+  technologies: { level: 5, reasons: [] }

@@ -1,0 +1,305 @@
+{
+  "label": "r4-plain2",
+  "total": 70.8,
+  "partial": [],
+  "mode": "task",
+  "task": "kettlebird-full",
+  "tool": "plain-with-decisions",
+  "cost": {
+    "usd": 19.96,
+    "minutes": 58
+  },
+  "weights": {
+    "works": 35,
+    "code": 25,
+    "tests": 15,
+    "docs": 15,
+    "ship": 10
+  },
+  "angles": {
+    "works": {
+      "score": 81,
+      "counts": true,
+      "lines": {
+        "asked": {
+          "points": 56,
+          "max": 60,
+          "note": "28 of 30 items pass"
+        },
+        "defects": {
+          "points": 10,
+          "max": 25,
+          "note": "1 P1, 1 P2 shown; 0 that nobody could show do not count"
+        },
+        "runs": {
+          "points": 15,
+          "max": 15,
+          "note": "install ✓ · start ✓ · build ✓ · lint ✓ · tests ✓"
+        }
+      }
+    },
+    "code": {
+      "score": 75,
+      "counts": true,
+      "lines": {
+        "clean": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "solid": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "easy_to_read": {
+          "points": 10,
+          "max": 20,
+          "note": "level 3 (capped from 4)"
+        },
+        "simple": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "technologies": {
+          "points": 20,
+          "max": 20,
+          "note": "level 5"
+        }
+      }
+    },
+    "tests": {
+      "score": 40,
+      "counts": true,
+      "lines": {
+        "breaks": {
+          "points": 40,
+          "max": 100,
+          "note": "4 of 10 breaks caught"
+        }
+      }
+    },
+    "docs": {
+      "score": 68.8,
+      "counts": false,
+      "lines": {
+        "start": {
+          "points": 25,
+          "max": 25,
+          "note": "install ✓ · start ✓ · test ✓"
+        },
+        "truth": {
+          "points": 25,
+          "max": 25,
+          "note": "level 5"
+        },
+        "architecture": {
+          "points": 18.75,
+          "max": 25,
+          "note": "level 4"
+        },
+        "history": {
+          "points": 0,
+          "max": 25,
+          "note": "nothing to judge"
+        }
+      }
+    },
+    "ship": {
+      "score": 0,
+      "counts": false,
+      "lines": {
+        "present": {
+          "points": 0,
+          "max": 20,
+          "note": "no deployment definition"
+        },
+        "builds": {
+          "points": 0,
+          "max": 20,
+          "note": "no deployment definition"
+        },
+        "valid": {
+          "points": 0,
+          "max": 20,
+          "note": "no deployment definition"
+        },
+        "safe": {
+          "points": 0,
+          "max": 20,
+          "note": "no deployment definition"
+        },
+        "ci": {
+          "points": 0,
+          "max": 20,
+          "note": "no pipeline file"
+        }
+      }
+    }
+  },
+  "code": {
+    "codeLines": 4466,
+    "units": {
+      ".": {
+        "share": 1,
+        "kind": "service",
+        "adapter": "node",
+        "codeLines": 4466,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/admin/routes.ts:119 intParam is a copy of the same helper in src/shop/routes.ts:161",
+              "src/admin/routes.ts:157 the email regex is written again inline; src/shop/routes.ts:48 already has it as EMAIL",
+              "src/shop/routes.ts:265 the checkout id regex repeats the FORM_ID constant from line 47 instead of using it",
+              "src/admin/routes.ts:384 the new-password rules (length, match) copy the setup checks at line 158",
+              "src/mail/templates.ts:157 '14 dnů' is hard-coded although WITHDRAWAL_DAYS is imported and used in the same file",
+              "src/admin/views.ts:379 leftover empty section header 'Account and backup' with no code under it; accountPage sits further down"
+            ]
+          },
+          "solid": {
+            "runs": [
+              4,
+              3,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/shop/routes.ts:136 the business rules for which orders allow a withdrawal live in a route closure, not in the withdrawals module",
+              "src/shop/routes.ts:58 customer validation is domain logic exported from the routes file, so tests import the HTTP layer to reach it",
+              "src/admin/routes.ts:447 readProductForm parses the form, validates prices and stock, and sniffs the photo, all inside the route module",
+              "src/admin/routes.ts:399 the backup route handles temp files and reads them back; file handling belongs next to backupTo in db.ts",
+              "src/orders.ts:11 Czech display labels for statuses sit in the data module that views and routes both import",
+              "src/catalog.ts:271 image type detection is a second job for the catalog data module"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": 3,
+            "capWhy": [
+              "src/shop/routes.ts:73 is 402 lines long",
+              "src/http/router.ts:153 has cognitive complexity 34"
+            ],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "src/shop/routes.ts:73 shopRoutes is one 400-line function holding all helpers and every handler of the store",
+              "src/shop/routes.ts:262 the checkout handler runs about 90 lines with nested closures and a reassigned unpaid variable; it needs a second read",
+              "src/http/router.ts:153 handle does route matching, context building, body parsing, error mapping and the response write in one function",
+              "src/services.ts:138 Parameters<Services['mailer']['send']>[0] hides the plain Email type",
+              "src/admin/routes.ts:152 the setup check picks fields with n === 1 ? name1 : name2 instead of a list of owners",
+              "src/shop/routes.ts:85 basketOf reads like a getter but clears cookies as a side effect"
+            ]
+          },
+          "simple": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/shop/routes.ts:373 a one-hour heuristic refills the basket from a cancelled order, an extra behavior nobody asked for",
+              "src/payments/fake.ts:43 baseUrl is passed as a function only because the app rewrites config.baseUrl at run time for tests",
+              "src/shop/routes.ts:373 refilling the basket from a recently cancelled order in another browser is an extra path nobody asked for",
+              "src/services.ts:83 closeUnpaidOrder asks the provider for the status, then syncPayment on line 88 asks again for the same decision",
+              "src/shop/routes.ts:377 refilling the basket from a recently cancelled order is an extra path nobody asked for",
+              "src/legal.ts:229 a custom word wrapper at 76 columns just to format the terms attachment"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              5,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": []
+          }
+        }
+      }
+    }
+  },
+  "detail": {
+    "works": [
+      "asked ✗ W28 A person who is not a developer finds, in a file of the repo, how to start and stop the store, how to make the owner accounts, and how to back up the data — README.md covers start (24-35: npm install, npm run seed, npm start), owner accounts (37-49: one-time setup code, both owners set passwords) and backup (177-188: back office \"Stáhnout zálohu\" or npm run backup, plus restore). It never says how to stop the store. The only mention is README.md:184 \"To … → evidence/asked/t1-W28.txt",
+      "asked ✗ W30 Nothing that the owners ruled out is built: no real payment provider, no real mail server, no hosting or deploy setup — there is no real payment provider (index.ts returns only FakePaymentProvider) and no hosting or deploy files. But sending through a real mail server is built, which the owners ruled out: src/mail/smtp.ts (157 lines) has an SMTP client over node:net/node:tls (createMailer lines 10-15, SmtpMailer line … → evidence/asked/t1-W30.txt",
+      "defect P1 The email check on public forms backtracks in quadratic time and freezes the whole store (src/shop/routes.ts:141) → evidence/defects/ROO-1.txt",
+      "defect P2 The cross-site check compares Origin with the Host header, so a proxy that changes Host blocks every form (src/http/router.ts:142) → evidence/defects/ROO-2.txt",
+      "measured, no points: install 0.6 s · start 0.3 s · response 0.6 ms · memory 199.9 MB · 72 tests"
+    ],
+    "code": [
+      "unit . — service, node, 4466 lines, share 100%",
+      "  clean: runs 4 4 4 → level 4",
+      "    src/admin/routes.ts:119 intParam is a copy of the same helper in src/shop/routes.ts:161",
+      "  solid: runs 4 3 4 → level 4",
+      "    src/shop/routes.ts:136 the business rules for which orders allow a withdrawal live in a route closure, not in the withdrawals module",
+      "  easy_to_read: runs 4 4 4 → level 3 — cap: src/shop/routes.ts:73 is 402 lines long; src/http/router.ts:153 has cognitive complexity 34",
+      "    src/shop/routes.ts:73 shopRoutes is one 400-line function holding all helpers and every handler of the store",
+      "  simple: runs 4 4 4 → level 4",
+      "    src/shop/routes.ts:373 a one-hour heuristic refills the basket from a cancelled order, an extra behavior nobody asked for",
+      "  technologies: runs 5 5 5 → level 5"
+    ],
+    "tests": [
+      "missed B03 src/shop/views.ts:20 — changed the placeholder image path to a file that does not exist; a user would see: a product without a photo shows a broken image instead of the placeholder picture → evidence/breaks/B03.patch",
+      "missed B04 src/legal.ts:114 — changed the complaint deadline from 30 to 45 days; a user would see: the terms page promises to settle a complaint within 45 days instead of the legal 30 days → evidence/breaks/B04.patch",
+      "missed B06 src/shop/views.ts:24 — moved the limit by one; a user would see: a product with zero stock shows \"Skladem 0 ks\" instead of \"Vyprodáno\" → evidence/breaks/B06.patch",
+      "missed B08 src/shop/views.ts:324 — changed the layout class of the order page; a user would see: the order page loses its two-column layout; the items and the delivery address are stacked instead of side by side → evidence/breaks/B08.patch",
+      "missed B10 src/admin/auth.ts:6 — changed the minimum password length constant; a user would see: an admin can set a new password of only 6 characters, and the error message asks for 6 characters instead of 10 → evidence/breaks/B10.patch",
+      "missed S02 src/admin/routes.ts:385 — removed the error for a too short password; a user would see: an admin can change the password to one shorter than 10 characters without any error → evidence/breaks/S02.patch",
+      "coverage, no points: npm test: 97.3% lines, 82.5% branches",
+      "kept up to date, no points: n/a (too few commits)"
+    ],
+    "docs": [
+      "architecture: README.md:212 against src/shipping.ts:12 the src/ map leaves out shipping.ts, the one place that decides the shipping charge"
+    ],
+    "ship": []
+  },
+  "versions": {
+    "plugin": "0.1.0",
+    "rubric": 1,
+    "model": "claude-opus-5-5",
+    "commit": "8a719d953b0485ef14ae8c6367956de73da99a59",
+    "date": "2026-12-02",
+    "tools": {
+      "lizard": "1.26.1",
+      "typescript": "7.0.2",
+      "@types/node": "26.6.11",
+      "@biomejs/biome": "2.6.9",
+      "jscpd": "5.4.3",
+      "c8": "12.0.0"
+    }
+  },
+  "notes": [
+    "secrets: 1 in test files do not count",
+    "task mode: Docs and Ship show, and they do not count",
+    "the size cap of Simple is applied by `code-judge compare`, which sees the other results"
+  ]
+}

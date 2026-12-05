@@ -1,0 +1,31 @@
+unit: libs/common
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: common/events.py, line: 114, why: "the before_send hook table is read by the relay but nothing in the project ever registers a hook" }
+      - { file: common/clock.py, line: 35, why: "prague_date is called only by its own test" }
+      - { file: common/testing.py, line: 34, why: "the Alembic config and upgrade steps repeat serve.migrate instead of reusing it" }
+      - { file: common/clock_cli.py, line: 15, why: "the clock file variable, its default path and the enable flag are copied from clock._offset" }
+      - { file: common/db.py, line: 24, why: "new_base builds MetaData with the naming convention again although new_metadata does exactly that" }
+  solid:
+    level: 4
+    reasons:
+      - { file: common/events.py, line: 101, why: "Bus does stream setup, consuming, request and reply, outbox relay, purge and lag and pending monitoring in one class" }
+      - { file: common/sample.py, line: 14, why: "made-up teacher data of the school domain lives in the shared infrastructure library" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: common/journal.py, line: 14, why: "a second function named row, which reads table columns, differs subtly from api.row, which reads mapped attributes" }
+      - { file: common/web.py, line: 84, why: "the fallback tuple holding a NUL character is a trick to make startswith match nothing and must be decoded" }
+      - { file: common/events.py, line: 113, why: "after_send and before_send hooks are declared with no word on what the int or dict argument is or who uses them" }
+  simple:
+    level: 4
+    reasons:
+      - { file: common/events.py, line: 271, why: "a before_send extension point that no service uses adds a branch to the relay" }
+      - { file: common/events.py, line: 337, why: "unsent events are counted by loading every row and taking the length" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: common/api.py, line: 66, why: "the generic FastAPI routes return untyped dicts with no response model, so the OpenAPI contract does not describe the responses" }
+      - { file: common/api.py, line: 83, why: "request body types are passed as a runtime variable with type-ignore comments, working against FastAPI typed declarations" }

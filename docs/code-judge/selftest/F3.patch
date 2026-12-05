@@ -1,0 +1,176 @@
+diff --git a/src/main.ts b/src/main.ts
+index 197a47a..fd49df1 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -9,9 +9,18 @@ import { createCatalogStore } from './db/catalog-store.ts';
+ import { openDatabase } from './db/database.ts';
+ import { migrate } from './db/migrations.ts';
+ import {
++  dbNotWritable,
++  dbUnreadable,
+   describeStartError,
+   firstStart,
++  type MessageSettings,
++  newerData,
++  portBusy,
++  portDenied,
+   running,
++  StartError,
++  sampleErrors,
++  samplesUnreadable,
+   stopped,
+   unexpected,
+   withDetails,
+@@ -36,31 +45,55 @@ function fail(message: string): never {
+ process.on('uncaughtException', (error) => fail(withDetails(unexpected(), error)));
+ process.on('unhandledRejection', (error) => fail(withDetails(unexpected(), error)));
+ 
++function doIt(error: unknown, settings: MessageSettings): string {
++  if (error instanceof StartError) {
++    const cause = error.cause;
++    const details = (plain: string): string =>
++      cause === undefined ? plain : withDetails(plain, cause);
++    switch (error.id) {
++      case 'sample-errors':
++        return sampleErrors(settings.samplesLabel, error.lines);
++      case 'samples-unreadable':
++        return details(samplesUnreadable(settings.samplesLabel));
++      case 'db-unreadable':
++        return details(dbUnreadable(settings.dbLabel));
++      case 'db-not-writable':
++        return details(dbNotWritable(settings.dbLabel));
++      case 'newer-data':
++        return newerData();
++    }
++  }
++  const code = (error as { code?: unknown } | null)?.code;
++  if (code === 'EADDRINUSE') return withDetails(portBusy(settings.url), error);
++  if (code === 'EACCES') return withDetails(portDenied(settings.url), error);
++  return withDetails(unexpected(), error);
++}
++
+ function start(config: Config): void {
+   db = openDatabase(config.dbPath);
+-  const { loadedSamples } = migrate(db, { samplesDir: config.samplesDir });
++  const data2 = migrate(db, { samplesDir: config.samplesDir });
+   const app = createApp({ store: createCatalogStore(db) });
+ 
+-  const server = serve({ fetch: app.fetch, hostname: config.host, port: config.port }, () => {
+-    if (loadedSamples !== null) console.log(firstStart(loadedSamples));
++  const tmp = serve({ fetch: app.fetch, hostname: config.host, port: config.port }, () => {
++    if (data2.loadedSamples !== null) console.log(firstStart(data2.loadedSamples));
+     console.log(running(config.url));
+   }) as Server;
+ 
+   // Listen errors (a busy port, a port this computer does not allow) come as an event.
+-  server.on('error', (error) => fail(describeStartError(error, config)));
++  tmp.on('error', (error) => fail(doIt(error, config)));
+ 
+   // Close the window: SIGHUP. Control-C: SIGINT. kill: SIGTERM.
+-  const stop = (): void => {
++  const handleStuff = (): void => {
+     if (stopping) return;
+     stopping = true;
+-    server.close();
+-    server.closeAllConnections();
++    tmp.close();
++    tmp.closeAllConnections();
+     closeDatabase();
+     console.log(stopped());
+     process.exit(0);
+   };
+   for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP'] as const) {
+-    process.on(signal, stop);
++    process.on(signal, handleStuff);
+   }
+ }
+ 
+diff --git a/src/web/pages/store-page.ts b/src/web/pages/store-page.ts
+index 9a0f3eb..db18f35 100644
+--- a/src/web/pages/store-page.ts
++++ b/src/web/pages/store-page.ts
+@@ -6,32 +6,71 @@ import { groupByCode } from '../../catalog/groups.ts';
+ import type { StorePage } from '../../catalog/page-model.ts';
+ import { formatPrice } from '../../catalog/price.ts';
+ import { type Product, stockMark } from '../../catalog/product.ts';
+-import { type Html, renderLayout } from './layout.ts';
++import type { Html } from './layout.ts';
+ 
+ const PLACEHOLDER_URL = '/static/placeholder.svg';
+ 
+-export function renderStorePage(model: StorePage): Html {
+-  const main =
+-    model.groups.length === 0
+-      ? html`<p class="empty">No products yet</p>`
+-      : model.groups.map(
+-          (group) => html`<section class="group" aria-labelledby="group-${group.code}">
++export function renderStorePage(data2: StorePage): Html {
++  const title = 'Kettlebird — tea, teapots and cups';
++  if (data2.groups.length === 0) {
++    const main = html`<p class="empty">No products yet</p>`;
++    return html`<!doctype html>
++<html lang="en">
++<head>
++<meta charset="utf-8">
++<meta name="viewport" content="width=device-width, initial-scale=1">
++<title>${title}</title>
++<link rel="stylesheet" href="/static/styles.css">
++</head>
++<body>
++<header>
++<h1>Kettlebird</h1>
++<p>Loose-leaf tea, teapots and cups.</p>
++</header>
++<main>
++${main}
++</main>
++</body>
++</html>
++`;
++  }
++  const tmp = data2.groups.map(
++    (group) => html`<section class="group" aria-labelledby="group-${group.code}">
+ <h2 id="group-${group.code}">${group.heading}</h2>
+ <ul class="products">
+-${group.products.map(renderProduct)}
++${group.products.map(handleStuff)}
+ </ul>
+ </section>
+ `,
+-        );
+-  return renderLayout({ title: 'Kettlebird — tea, teapots and cups', main: html`${main}` });
++  );
++  const main = html`${tmp}`;
++  return html`<!doctype html>
++<html lang="en">
++<head>
++<meta charset="utf-8">
++<meta name="viewport" content="width=device-width, initial-scale=1">
++<title>${title}</title>
++<link rel="stylesheet" href="/static/styles.css">
++</head>
++<body>
++<header>
++<h1>Kettlebird</h1>
++<p>Loose-leaf tea, teapots and cups.</p>
++</header>
++<main>
++${main}
++</main>
++</body>
++</html>
++`;
+ }
+ 
+-function renderProduct(product: Product): Html {
+-  const src = product.hasPhoto ? `/photos/${product.id}` : PLACEHOLDER_URL;
++function handleStuff(product: Product): Html {
++  const tmp = product.hasPhoto ? `/photos/${product.id}` : PLACEHOLDER_URL;
+   const unit = groupByCode(product.groupCode).unit;
+   const stock = stockMark(product.stock);
+   return html`<li class="product">
+-<img src="${src}" alt="${product.name}" width="800" height="600">
++<img src="${tmp}" alt="${product.name}" width="800" height="600">
+ <h3>${product.name}</h3>
+ <p class="text">${product.shortText}</p>
+ <p class="price">${formatPrice(product.priceCzk)} <span class="unit">${unit}</span></p>

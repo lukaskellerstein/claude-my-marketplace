@@ -1,0 +1,28 @@
+unit: e2e
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: perf/run.sh, line: 7, why: "the project name, port, clock, outbox and backups setup of run.sh is written out a second time" }
+      - { file: restore/test_restore.sh, line: 57, why: "the long invoice query of line 32 is copied here, and the pay and marks queries are repeated the same way" }
+      - { file: restore/test_sample_data.sh, line: 21, why: "eventually_copy repeats the retry loop of eventually in lib.sh with its own limit" }
+      - { file: perf/run.sh, line: 16, why: "counts rows through inline Python and SQLAlchemy while the restore scripts do the same through a psql helper" }
+  solid:
+    level: 4
+    reasons:
+      - { file: restore/test_restore.sh, line: 40, why: "the script reaches into school internals, setting journal.DIRECTORY and calling the erasure job, so a change inside the service breaks it" }
+      - { file: restore/test_sample_data.sh, line: 20, why: "a file named for sample data also tests backup retention, failed backups and the end of the write pause" }
+      - { file: perf/run.sh, line: 7, why: "has to know how run.sh names the project, port and folders, so a change there must be made twice" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: restore/test_restore.sh, line: 50, why: "a bare sleep 10, and later sleep 15, do not say which condition is awaited" }
+      - { file: restore/test_sample_data.sh, line: 42, why: "an inline Python POST piped to grep -c backup_pause must be decoded to see that it checks writing resumed" }
+      - { file: restore/test_restore.sh, line: 65, why: "a find, sed, sort and uniq pipeline inside an expect argument needs a second read" }
+      - { file: perf/run.sh, line: 16, why: "a multi-line Python program inside the until condition hides what the loop waits for" }
+  simple:
+    level: 5
+    reasons: []
+  technologies:
+    level: 5
+    reasons: []

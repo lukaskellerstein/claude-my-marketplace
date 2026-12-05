@@ -1,0 +1,15 @@
+$ docker run -d --rm --name cj-bac6-pg -e POSTGRES_PASSWORD=x -p 127.0.0.1:55477:5432 postgres:17
+$ cd /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/plain/evidence/defects/helpers; PYTHONPATH=/Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/plain/clean/backend/{common,identity,school,billing,messages,tests}
+$ uv run --no-project --python 3.13 --with-requirements /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/plain/clean/backend/requirements-dev.txt pytest -p no:cacheprovider -c /dev/null --rootdir . -q -s -W ignore test_bac6.py
+
+asked: {'asked': 1}
+requests waiting at the lock: 2
+answers: [('office', 'office', 200, '{}'), ('parent', 'family', 200, '{}')]
+term 2 enrolments of the one child in the one group: 2
+   ('b998e6bd-adf2-4445-9b86-cabe799981bc', '091d5a07-bcc4-4f8e-b9dc-602343a25cd3', '90293106-8f28-4021-826e-929334967d9f', '2027-02-01', 'None')
+   ('b998e6bd-adf2-4445-9b86-cabe799981bc', '091d5a07-bcc4-4f8e-b9dc-602343a25cd3', '90293106-8f28-4021-826e-929334967d9f', '2027-02-01', 'None')
+term 2 invoice lines: [('course', 2900), ('course', 2900)] total 5800
+.
+1 passed in 2.02s
+
+Why this is wrong: one child confirmed once for one group has two enrolments and is charged 2 x 2900 CZK.

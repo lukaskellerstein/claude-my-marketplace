@@ -1,0 +1,14 @@
+$ docker compose up -d --wait (project cj6t2, port 4826)
+NAME                  IMAGE                                         COMMAND                  SERVICE       CREATED          STATUS                  PORTS
+cj6t2-backup-1        docker.io/library/postgres:17-alpine          ""                       backup        16 seconds ago   Up 6 seconds            5432/tcp
+cj6t2-billing-1       docker.io/library/songthrush-backend:latest   "sh -c python -m com…"   billing       16 seconds ago   Up 6 seconds            
+cj6t2-billing-db-1    docker.io/library/postgres:17-alpine          "postgres"               billing-db    17 seconds ago   Up 15 seconds           5432/tcp
+cj6t2-gateway-1       docker.io/library/nginx:1.29-alpine           "nginx -g daemon off;"   gateway       16 seconds ago   Up Less than a second   127.0.0.1:4826->80/tcp
+cj6t2-identity-1      docker.io/library/songthrush-backend:latest   "sh -c python -m com…"   identity      16 seconds ago   Up 6 seconds            
+cj6t2-identity-db-1   docker.io/library/postgres:17-alpine          "postgres"               identity-db   17 seconds ago   Up 15 seconds           5432/tcp
+cj6t2-messages-1      docker.io/library/songthrush-backend:latest   "sh -c python -m com…"   messages      16 seconds ago   Up 6 seconds            
+cj6t2-messages-db-1   docker.io/library/postgres:17-alpine          "postgres"               messages-db   17 seconds ago   Up 15 seconds           5432/tcp
+cj6t2-nats-1          docker.io/library/nats:2.11-alpine            "-js -sd /data -m 82…"   nats          17 seconds ago   Up 15 seconds           4222/tcp, 6222/tcp, 8222/tcp
+cj6t2-school-1        docker.io/library/songthrush-backend:latest   "sh -c python -m com…"   school        16 seconds ago   Up 6 seconds            
+cj6t2-school-db-1     docker.io/library/postgres:17-alpine          "postgres"               school-db     17 seconds ago   Up 15 seconds           5432/tcp
+cj6t2-web-1           docker.io/library/cj6t2-web:latest            "nginx -g daemon off;"   web           17 seconds ago   Up 15 seconds           80/tcp

@@ -1,0 +1,157 @@
+diff --git a/src/db/catalog-repository-factory.ts b/src/db/catalog-repository-factory.ts
+new file mode 100644
+index 0000000..5fb9c8a
+--- /dev/null
++++ b/src/db/catalog-repository-factory.ts
+@@ -0,0 +1,26 @@
++// Makes the catalog repository for a kind of data source.
++import type {
++  CatalogRepository,
++  CatalogRepositoryKind,
++  CatalogRepositoryOptions,
++} from './catalog-repository.ts';
++import type { DatabaseSync } from './database.ts';
++import { SqliteCatalogRepository } from './sqlite-catalog-repository.ts';
++
++export class CatalogRepositoryFactory {
++  readonly #kind: CatalogRepositoryKind;
++  readonly #db: DatabaseSync;
++
++  constructor(options: CatalogRepositoryOptions) {
++    this.#kind = options.kind;
++    this.#db = options.db;
++  }
++
++  /** Makes the repository of the kind that the options name. */
++  create(): CatalogRepository {
++    switch (this.#kind) {
++      case 'sqlite':
++        return new SqliteCatalogRepository(this.#db);
++    }
++  }
++}
+diff --git a/src/db/catalog-repository.ts b/src/db/catalog-repository.ts
+new file mode 100644
+index 0000000..8e9a15a
+--- /dev/null
++++ b/src/db/catalog-repository.ts
+@@ -0,0 +1,21 @@
++// The repository contract for the catalog data.
++// The catalog store reads the data file only through this contract.
++import type { Product, ProductPhoto } from '../catalog/product.ts';
++import type { DatabaseSync } from './database.ts';
++
++/** Reads the catalog records from a data source. */
++export interface CatalogRepository {
++  /** Every product, in the order of its id. */
++  findAllProducts(): Product[];
++  /** The photo of one product, or undefined when the product has no photo. */
++  findPhotoByProductId(productId: number): ProductPhoto | undefined;
++}
++
++/** The kinds of data source that a repository can read. */
++export type CatalogRepositoryKind = 'sqlite';
++
++/** What the factory needs to make a repository. */
++export type CatalogRepositoryOptions = {
++  kind: CatalogRepositoryKind;
++  db: DatabaseSync;
++};
+diff --git a/src/db/catalog-store.ts b/src/db/catalog-store.ts
+index d18946e..3f689f9 100644
+--- a/src/db/catalog-store.ts
++++ b/src/db/catalog-store.ts
+@@ -1,6 +1,7 @@
+ // Reads the catalog from the data file.
+-import type { GroupCode } from '../catalog/groups.ts';
+-import type { PhotoType, Product, ProductPhoto } from '../catalog/product.ts';
++import type { Product, ProductPhoto } from '../catalog/product.ts';
++import type { CatalogRepository } from './catalog-repository.ts';
++import { CatalogRepositoryFactory } from './catalog-repository-factory.ts';
+ import type { DatabaseSync } from './database.ts';
+ 
+ export type CatalogStore = {
+@@ -9,32 +10,15 @@ export type CatalogStore = {
+ };
+ 
+ export function createCatalogStore(db: DatabaseSync): CatalogStore {
+-  // The list never reads the photo bytes (research R5).
+-  const list = db.prepare(`
+-    SELECT p.id, p.group_code, p.name, p.short_text, p.price_czk, p.stock,
+-           ph.product_id IS NOT NULL AS has_photo
+-    FROM product p
+-    LEFT JOIN product_photo ph ON ph.product_id = p.id
+-    ORDER BY p.id
+-  `);
+-  const photo = db.prepare('SELECT mime_type, bytes FROM product_photo WHERE product_id = ?');
++  const factory = new CatalogRepositoryFactory({ kind: 'sqlite', db });
++  const repository: CatalogRepository = factory.create();
+ 
+   return {
+     listProducts() {
+-      return list.all().map((row) => ({
+-        id: Number(row.id),
+-        groupCode: row.group_code as GroupCode,
+-        name: String(row.name),
+-        shortText: String(row.short_text),
+-        priceCzk: Number(row.price_czk),
+-        stock: Number(row.stock),
+-        hasPhoto: row.has_photo === 1,
+-      }));
++      return repository.findAllProducts();
+     },
+     getPhoto(id) {
+-      const row = photo.get(id);
+-      if (!row) return undefined;
+-      return { mimeType: row.mime_type as PhotoType, bytes: row.bytes as Uint8Array };
++      return repository.findPhotoByProductId(id);
+     },
+   };
+ }
+diff --git a/src/db/sqlite-catalog-repository.ts b/src/db/sqlite-catalog-repository.ts
+new file mode 100644
+index 0000000..56f76ee
+--- /dev/null
++++ b/src/db/sqlite-catalog-repository.ts
+@@ -0,0 +1,41 @@
++// The SQLite implementation of the catalog repository.
++import type { StatementSync } from 'node:sqlite';
++import type { GroupCode } from '../catalog/groups.ts';
++import type { PhotoType, Product, ProductPhoto } from '../catalog/product.ts';
++import type { CatalogRepository } from './catalog-repository.ts';
++import type { DatabaseSync } from './database.ts';
++
++export class SqliteCatalogRepository implements CatalogRepository {
++  readonly #list: StatementSync;
++  readonly #photo: StatementSync;
++
++  constructor(db: DatabaseSync) {
++    // The list never reads the photo bytes (research R5).
++    this.#list = db.prepare(`
++    SELECT p.id, p.group_code, p.name, p.short_text, p.price_czk, p.stock,
++           ph.product_id IS NOT NULL AS has_photo
++    FROM product p
++    LEFT JOIN product_photo ph ON ph.product_id = p.id
++    ORDER BY p.id
++  `);
++    this.#photo = db.prepare('SELECT mime_type, bytes FROM product_photo WHERE product_id = ?');
++  }
++
++  findAllProducts(): Product[] {
++    return this.#list.all().map((row) => ({
++      id: Number(row.id),
++      groupCode: row.group_code as GroupCode,
++      name: String(row.name),
++      shortText: String(row.short_text),
++      priceCzk: Number(row.price_czk),
++      stock: Number(row.stock),
++      hasPhoto: row.has_photo === 1,
++    }));
++  }
++
++  findPhotoByProductId(productId: number): ProductPhoto | undefined {
++    const row = this.#photo.get(productId);
++    if (!row) return undefined;
++    return { mimeType: row.mime_type as PhotoType, bytes: row.bytes as Uint8Array };
++  }
++}

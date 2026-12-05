@@ -1,0 +1,20 @@
+$ counts before the stop
+login kancelar@example.com 200
+/api/school/families 200 count: 40
+/api/school/lessons?from=2026-09-07&to=2026-09-13 200 count: 45
+/api/billing/invoices 200 count: 35
+/api/identity/accounts 200 count: 22
+/api/school/teachers 200 count: 22
+$ docker compose down
+ Network t2songb_default Removing 
+ Network t2songb_default Removed 
+$ docker compose up -d --wait  (second start)
+ Container t2songb-billing-db-1 Healthy 
+exit=0
+$ counts after the second start
+login kancelar@example.com 200
+/api/school/families 200 count: 40
+/api/school/lessons?from=2026-09-07&to=2026-09-13 200 count: 45
+/api/billing/invoices 200 count: 35
+/api/identity/accounts 200 count: 22
+/api/school/teachers 200 count: 22

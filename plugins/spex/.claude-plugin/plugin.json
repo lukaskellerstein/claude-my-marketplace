@@ -1,43 +1,24 @@
 {
   "name": "spex",
-  "version": "3.2.0",
-  "description": "Spec-driven development in small, checkable files, where the one who writes a claim never writes its proof. Four commands carry a spec: new splits an idea into specs and writes one note for each, with every detail the person gave; plan turns a note into the full spec, EARS requirement records, tasks sized for one agent run and a proof plan (tests.yaml), in the spec's own branch and worktree; implement writes the tests red, builds each task with a fresh developer subagent, proves the whole spec, and has a decider name the cause of each red test (the test, the code, the tasks or the spec); review reads the diff for what no test sees and, when clean, closes the spec: it takes in the base branch, corrects the later notes, merges, and removes the worktree. There is no approve: the next command the person types is the approval. Four more commands work at any time: comment (the person's words about the open spec: a question is answered from the files, a change goes through the spec, the tasks and the test plan), new-bug, delete and status. A bundled script, not the model, gates every phase, keeps the state of a spec in status.yaml, decides when a task is done, and commits on the branch of the spec at the end of each phase. What changed after the plan, and why, is in corrections.md. Every skill is user-invoked only.",
+  "version": "4.1.0",
+  "description": "Spec-driven development on top of Beads (bd). You say what you want in plain words; spex splits it into short spec files in git and makes one Beads epic per spec with its tasks, priorities and order, linked back to the spec by spec_id. Then one session builds an epic in one pass: the tests and the code of all its tickets, then one commit. A change to a rule edits the spec file first, then the tickets; a bug becomes a bug ticket. Three commands: init, new, build. No agents, no script: Beads keeps the work, git keeps the specs, and b9s shows the board. Every skill is user-invoked only.",
   "author": {
     "name": "Lukas Kellerstein"
   },
   "keywords": [
     "spec",
-    "specification",
     "spec-driven",
-    "ears",
-    "requirements",
-    "acceptance-tests",
-    "test-plan",
-    "playwright",
-    "tasks",
-    "tdd",
-    "spec-kit",
-    "agent-workflow",
-    "worktree",
-    "dex"
+    "beads",
+    "bd",
+    "tickets",
+    "epics",
+    "kanban",
+    "b9s",
+    "agent-workflow"
   ],
   "skills": [
     "./skills/init",
-    "./skills/update",
     "./skills/new",
-    "./skills/plan",
-    "./skills/implement",
-    "./skills/review",
-    "./skills/comment",
-    "./skills/new-bug",
-    "./skills/delete",
-    "./skills/status"
-  ],
-  "mcpServers": {
-    "playwright": {
-      "command": "npx",
-      "args": ["-y", "@playwright/mcp@latest", "--headless", "--output-dir", ".spex/artifacts"],
-      "description": "A browser for the tester subagent: the session tests of a proof plan that no script can run. Screenshots land in .spex/artifacts/, which .spex/.gitignore keeps out of git."
-    }
-  }
+    "./skills/build"
+  ]
 }

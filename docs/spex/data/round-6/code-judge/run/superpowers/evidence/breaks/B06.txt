@@ -1,0 +1,28 @@
+$ ./songthrush test
+exit 1
+        if a and a.locked_until and a.locked_until > clock.now():
+            raise ApiError("too_many_attempts", 429)
+        if not check_password(password, a.password_hash if a else None) or not a.active:
+            if a:
+                a.failed_logins += 1
+                if a.failed_logins >= 5:
+                    a.failed_logins, a.locked_until = 0, clock.now() + timedelta(minutes=15)
+>       a.failed_logins, a.locked_until = 0, None
+        ^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'failed_logins'
+
+st_identity/service.py:107: AttributeError
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/superpowers/clean/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_identity.py::test_five_wrong_passwords_lock_the_account_for_a_while - AssertionError: assert 200 == 401
+ +  where 200 = <Response [200 OK]>.status_code
+ +    where <Response [200 OK]> = post('/api/identity/login', json={'email': 'boss@example.com', 'password': 'nope'})
+ +      where post = <starlette.testclient.TestClient object at 0x10a894230>.post
+FAILED tests/test_identity.py::test_parent_cannot_use_a_password - AttributeError: 'NoneType' object has no attribute 'failed_logins'
+2 failed, 86 passed, 1 warning in 68.47s (0:01:08)
+

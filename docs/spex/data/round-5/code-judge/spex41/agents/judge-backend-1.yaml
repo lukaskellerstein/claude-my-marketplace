@@ -1,0 +1,31 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: kettlebird/office.py, line: 51, why: "the order_lines query and its mapping to OrderLine repeat orders.py line 251; confirmation.py line 15 has the same query again" }
+      - { file: kettlebird/orders.py, line: 46, why: "the tea sizes are written again as a literal, also in office_products.py line 34, although db.py defines TEA_SIZES_G" }
+      - { file: kettlebird/office_products.py, line: 50, why: "the product kinds are listed again instead of having one source with KINDS in db.py" }
+      - { file: kettlebird/orders.py, line: 288, why: "the cutoff expression is a copy of the one in _expire at line 282" }
+      - { file: kettlebird/catalogue.py, line: 88, why: "the largest id bound 2**63 - 1 is repeated here and in orders.py, office.py and office_products.py" }
+  solid:
+    level: 3
+    reasons:
+      - { file: kettlebird/orders.py, line: 38, why: "the orders module also holds the shared input base class, text and email rules and clock that other features need" }
+      - { file: kettlebird/owners.py, line: 19, why: "owner sign-in depends on the orders module only to get generic validation and time helpers" }
+      - { file: kettlebird/orders.py, line: 298, why: "one module does input models, pricing, SQL, stock, expiry, payment settlement, email sending and HTTP routes" }
+      - { file: kettlebird/office_products.py, line: 219, why: "the route handler holds the stock conflict rules, the transaction and the SQL together" }
+      - { file: kettlebird/confirmation.py, line: 10, why: "the email text reads the order tables itself, so a schema change touches orders, office and this file" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: kettlebird/office.py, line: 16, why: "NewOrder means a paid order waiting to ship, while NewProduct in the same back office means input for creating one" }
+      - { file: kettlebird/orders.py, line: 161, why: "_price returns the quote with a parallel list of variant ids that the reader must match by position" }
+      - { file: kettlebird/orders.py, line: 38, why: "the name Strict does not say that it is the base model for request bodies" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: kettlebird/orders.py, line: 213, why: "error detail is an object with a reason here but a plain string at line 352, so the API has no single error shape" }
+      - { file: kettlebird/orders.py, line: 140, why: "status is typed as str although the values are a fixed set, so the published contract does not state them" }
+      - { file: kettlebird/orders.py, line: 334, why: "the route declares no 409 or 502 responses, so the generated contract does not match what it returns" }

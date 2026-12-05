@@ -1,0 +1,12 @@
+Copy of the product on port 4891 with sample data.
+Office: POST /api/school/terms/<term 2>/confirmation {"confirm_by":"2026-12-20"} -> 200.
+Parent family1: signed in with the emailed link, opened /confirmation (browser).
+
+GET /api/school/terms      -> 403 {"code":"forbidden","details":{}}
+GET /api/school/enrolments -> 200
+
+Page text (screenshot C-2.png):
+  Lukáš Bartoš 1  Violin 45 min  <Term empty>  Monday 16:30, Hana Horák  awaiting confirmation  "confirm by " [Confirm]
+  (same for the other held places); no error message is shown.
+
+Why wrong: the parent is told to confirm "by" a date, but the date (2026-12-20) and the term are missing.

@@ -1,0 +1,6 @@
+WEB-7: browser run (Playwright, headless Chromium) against an own copy of the product on http://127.0.0.1:4731 (same images, sample data). Script: stack-web/repro.cjs
+server answer delayed by 2 s (slow connection); double-click on "Přidat vratku"
+button disabled while the first request runs: false
+requests sent: ["POST /api/billing/credits {\"family_id\":\"b8abd630-4f3f-515b-b704-ad13ba7feec1\",\"amount\":500,\"reason\":\"dvojklik test\"}","POST /api/billing/credits {\"family_id\":\"b8abd630-4f3f-515b-b704-ad13ba7feec1\",\"amount\":500,\"reason\":\"dvojklik test\"}"]
+response statuses: [201,201]
+WHY WRONG: one intended credit of 500 CZK was posted twice and both were accepted (201).

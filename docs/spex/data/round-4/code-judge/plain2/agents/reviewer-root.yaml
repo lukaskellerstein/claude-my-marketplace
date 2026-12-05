@@ -1,0 +1,40 @@
+unit: .
+findings:
+  - id: ROO-1
+    severity: P1
+    kind: security
+    title: The email check on public forms backtracks in quadratic time and freezes the whole store
+    file: src/shop/routes.ts
+    line: 141
+    when: >-
+      1. Start the store (npm start). 2. Send one anonymous POST to the withdrawal form, no cookie and no
+      Origin header needed, with an email of about 60 000 dots between two @ signs, for example
+      curl -s -o /dev/null -w '%{time_total}\n' -X POST http://127.0.0.1:3000/odstoupeni
+      -H 'Content-Type: application/x-www-form-urlencoded'
+      --data "order_number=1&name=xx&email=a%40$(printf '.%.0s' $(seq 1 60000))%40"
+      (the body stays under the 64 KB limit). 3. While it runs, request http://127.0.0.1:3000/ from a second
+      terminal. findWithdrawalOrder runs EMAIL.test(v.email) (/^[^\s@]+@[^\s@]+\.[^\s@]+$/) before the
+      254-character length check. The same happens in validateCustomer (line 62) for POST /pokladna with any
+      basket cookie such as kb_basket=1x1.
+    effect: >-
+      The regex backtracks about n²/2 steps (about 2·10⁹ for 60 000 dots), so one request blocks the single
+      Node event loop for seconds. Every other customer, the payment notifications and the back office hang
+      until it finishes. A small loop of such requests from any visitor keeps the store offline.
+  - id: ROO-2
+    severity: P2
+    kind: defect
+    title: The cross-site check compares Origin with the Host header, so a proxy that changes Host blocks every form
+    file: src/http/router.ts
+    line: 142
+    when: >-
+      The store runs behind a reverse proxy, which it needs because it listens on 127.0.0.1 only. The proxy
+      forwards to 127.0.0.1:3000 without keeping the public Host (the nginx default for proxy_pass). To
+      reproduce without a proxy: start with BASE_URL=https://shop.example npm start, then
+      curl -i -X POST http://127.0.0.1:3000/kosik/pridat -H 'Origin: https://shop.example'
+      -H 'Content-Type: application/x-www-form-urlencoded' -d 'variant=1&quantity=1'
+      (curl sends Host: 127.0.0.1:3000, the same as the proxy would).
+    effect: >-
+      isCrossSite treats new URL(origin).host !== req.headers.host as cross-site and ignores the configured
+      BASE_URL. Browsers send Origin on every form POST, so every POST gets a 403 "Formulář přišel z cizí
+      stránky": add to basket, checkout, the withdrawal form, the admin login and all back office forms. Nobody
+      can buy and the owners cannot sign in.

@@ -1,0 +1,27 @@
+2026-12-04 11:45:01,510 INFO httpx HTTP Request: PUT http://testserver/school-details "HTTP/1.1 200 OK"
+2026-12-04 11:45:01,525 INFO httpx HTTP Request: PUT http://testserver/prices "HTTP/1.1 200 OK"
+2026-12-04 11:45:01,537 INFO httpx HTTP Request: PUT http://testserver/prices "HTTP/1.1 200 OK"
+2026-12-04 11:45:01,597 INFO httpx HTTP Request: POST http://testserver/invoice-runs "HTTP/1.1 200 OK"
+2026-12-04 11:45:01,614 INFO httpx HTTP Request: GET http://testserver/invoices "HTTP/1.1 200 OK"
+2026-12-04 11:45:01,622 INFO httpx HTTP Request: GET http://testserver/invoices "HTTP/1.1 200 OK"
+2026-12-04 11:45:01,648 INFO httpx HTTP Request: POST http://testserver/invoices/a5e60089-1657-4d71-b103-30d3bab72bd1/credit-notes "HTTP/1.1 201 Created"
+2026-12-04 11:45:01,656 INFO httpx HTTP Request: GET http://testserver/invoices "HTTP/1.1 200 OK"
+2026-12-04 11:45:01,663 INFO httpx HTTP Request: GET http://testserver/invoices "HTTP/1.1 200 OK"
+2026-12-04 11:45:01,671 INFO httpx HTTP Request: GET http://testserver/families/1ad79cf1-8718-47c7-b0d3-42a223229012/credit "HTTP/1.1 200 OK"
+2026-12-04 11:45:01,705 INFO httpx HTTP Request: POST http://testserver/invoices/a5e60089-1657-4d71-b103-30d3bab72bd1/credit-notes "HTTP/1.1 201 Created"
+2026-12-04 11:45:01,712 INFO httpx HTTP Request: GET http://testserver/invoices "HTTP/1.1 200 OK"
+2026-12-04 11:45:01,720 INFO httpx HTTP Request: GET http://testserver/invoices "HTTP/1.1 200 OK"
+2026-12-04 11:45:01,726 INFO httpx HTTP Request: GET http://testserver/families/1ad79cf1-8718-47c7-b0d3-42a223229012/credit "HTTP/1.1 200 OK"
+2026-12-04 11:45:01,736 INFO httpx HTTP Request: POST http://testserver/families/1ad79cf1-8718-47c7-b0d3-42a223229012/repayments "HTTP/1.1 201 Created"
+2026-12-04 11:45:01,742 INFO httpx HTTP Request: GET http://testserver/families/1ad79cf1-8718-47c7-b0d3-42a223229012/credit "HTTP/1.1 200 OK"
+run: ['2026-0001']
+enrolment_changed: state=ended, any_lesson_taken=False (left before first lesson); invoice unpaid
+  invoice 2026-0001 total=7800 owed=7800 state=issued lines=[('course', 7800)] notes=[]
+POST /invoices/a5e60089-1657-4d71-b103-30d3bab72bd1/credit-notes {'amount': 7800, 'reason': 'left'} -> 201 {"number":"D2026-0001","additional_invoice":null}
+  invoice 2026-0001 total=7800 owed=0 state=paid lines=[('course', 7800)] notes=[('D2026-0001', 7800)]
+  credit balance=0 entries=[]
+POST /invoices/a5e60089-1657-4d71-b103-30d3bab72bd1/credit-notes {'enrolment_id': '37c78ae7-a4f3-4ce5-b80c-9a37a6cc5e8d', 'reason': 'left'} -> 201 {"number":"D2026-0002","additional_invoice":null}
+  invoice 2026-0001 total=7800 owed=0 state=paid lines=[('course', 7800)] notes=[('D2026-0001', 7800), ('D2026-0002', 7800)]
+  credit balance=7800 entries=[(7800, 'correction')]
+POST /families/1ad79cf1-8718-47c7-b0d3-42a223229012/repayments {'amount': 7800, 'note': 'cash'} -> 201 {"balance":0}
+  credit balance=0 entries=[(7800, 'correction'), (-7800, 'repaid')]

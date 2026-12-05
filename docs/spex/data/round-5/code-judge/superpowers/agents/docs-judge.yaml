@@ -1,0 +1,13 @@
+commands:
+  install: null
+  start: { cmd: npm start, file: README.md, line: 12, url: 'http://localhost:3000' }
+  test: { cmd: npm test, file: README.md, line: 56 }
+lines:
+  truth:
+    level: 5
+    reasons: []
+  architecture:
+    level: 4
+    reasons:
+      - { doc: README.md, doc_line: 57, code: src/server.js, code_line: 1, why: "lists the src modules but omits server.js (entry point) and db.js, and does not say how the modules connect" }
+  history: { level: 0, reasons: [] }

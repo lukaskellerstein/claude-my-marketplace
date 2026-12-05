@@ -1,0 +1,211 @@
+diff --git a/package-lock.json b/package-lock.json
+index 655b15c..6e3125f 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -7,7 +7,8 @@
+       "name": "kettlebird",
+       "dependencies": {
+         "@hono/node-server": "^2.1.11",
+-        "hono": "^4.13.23"
++        "hono": "^4.13.23",
++        "kysely": "^0.29.9"
+       },
+       "devDependencies": {
+         "@biomejs/biome": "^2.6.9",
+@@ -617,6 +618,15 @@
+         "node": ">=16.9.0"
+       }
+     },
++    "node_modules/kysely": {
++      "version": "0.29.9",
++      "resolved": "https://registry.npmjs.org/kysely/-/kysely-0.29.9.tgz",
++      "integrity": "sha512-K48ErswC3MlIcBqR0pYIIEl+n9rIgwxgzaM1FxKHMXn7egxr1NHj7bCeF98mXl9A3/QoL5I7mo5S/mLXgeDgGA==",
++      "license": "MIT",
++      "engines": {
++        "node": ">=22.0.0"
++      }
++    },
+     "node_modules/playwright": {
+       "version": "1.65.1",
+       "resolved": "https://registry.npmjs.org/playwright/-/playwright-1.65.1.tgz",
+diff --git a/package.json b/package.json
+index d8c077b..2c6db40 100644
+--- a/package.json
++++ b/package.json
+@@ -14,7 +14,8 @@
+   },
+   "dependencies": {
+     "@hono/node-server": "^2.1.11",
+-    "hono": "^4.13.23"
++    "hono": "^4.13.23",
++    "kysely": "^0.29.9"
+   },
+   "devDependencies": {
+     "@biomejs/biome": "^2.6.9",
+diff --git a/src/db/catalog-store.ts b/src/db/catalog-store.ts
+index d18946e..7c9b523 100644
+--- a/src/db/catalog-store.ts
++++ b/src/db/catalog-store.ts
+@@ -2,6 +2,7 @@
+ import type { GroupCode } from '../catalog/groups.ts';
+ import type { PhotoType, Product, ProductPhoto } from '../catalog/product.ts';
+ import type { DatabaseSync } from './database.ts';
++import { parametersOf, queryBuilder } from './query-builder.ts';
+ 
+ export type CatalogStore = {
+   listProducts(): Product[];
+@@ -10,14 +11,27 @@ export type CatalogStore = {
+ 
+ export function createCatalogStore(db: DatabaseSync): CatalogStore {
+   // The list never reads the photo bytes (research R5).
+-  const list = db.prepare(`
+-    SELECT p.id, p.group_code, p.name, p.short_text, p.price_czk, p.stock,
+-           ph.product_id IS NOT NULL AS has_photo
+-    FROM product p
+-    LEFT JOIN product_photo ph ON ph.product_id = p.id
+-    ORDER BY p.id
+-  `);
+-  const photo = db.prepare('SELECT mime_type, bytes FROM product_photo WHERE product_id = ?');
++  const listQuery = queryBuilder
++    .selectFrom('product as p')
++    .leftJoin('product_photo as ph', 'ph.product_id', 'p.id')
++    .select((eb) => [
++      'p.id',
++      'p.group_code',
++      'p.name',
++      'p.short_text',
++      'p.price_czk',
++      'p.stock',
++      eb('ph.product_id', 'is not', null).as('has_photo'),
++    ])
++    .orderBy('p.id')
++    .compile();
++  const list = db.prepare(listQuery.sql);
++  const photoQuery = (id: number) =>
++    queryBuilder
++      .selectFrom('product_photo')
++      .select(['mime_type', 'bytes'])
++      .where('product_id', '=', id)
++      .compile();
+ 
+   return {
+     listProducts() {
+@@ -32,7 +46,8 @@ export function createCatalogStore(db: DatabaseSync): CatalogStore {
+       }));
+     },
+     getPhoto(id) {
+-      const row = photo.get(id);
++      const query = photoQuery(id);
++      const row = db.prepare(query.sql).get(...parametersOf(query));
+       if (!row) return undefined;
+       return { mimeType: row.mime_type as PhotoType, bytes: row.bytes as Uint8Array };
+     },
+diff --git a/src/db/migrations.ts b/src/db/migrations.ts
+index e9f2fe8..52ae588 100644
+--- a/src/db/migrations.ts
++++ b/src/db/migrations.ts
+@@ -6,6 +6,7 @@ import { StartError } from '../messages.ts';
+ import { checkSamples } from '../samples/check-samples.ts';
+ import { readSamples } from '../samples/read-samples.ts';
+ import { type DatabaseSync, transaction, userVersion } from './database.ts';
++import { parametersOf, queryBuilder } from './query-builder.ts';
+ 
+ /** The schema version that this code knows. */
+ export const SCHEMA_VERSION = 1;
+@@ -56,22 +57,28 @@ export function migrate(db: DatabaseSync, options: { samplesDir: string }): Migr
+ 
+   transaction(db, () => {
+     db.exec(SCHEMA_1);
+-    const insertProduct = db.prepare(
+-      'INSERT INTO product (group_code, name, short_text, price_czk, stock) VALUES (?, ?, ?, ?, ?)',
+-    );
+-    const insertPhoto = db.prepare(
+-      'INSERT INTO product_photo (product_id, mime_type, bytes) VALUES (?, ?, ?)',
+-    );
+     for (const product of products) {
+-      const { lastInsertRowid } = insertProduct.run(
+-        product.groupCode,
+-        product.name,
+-        product.shortText,
+-        product.priceCzk,
+-        product.stock,
+-      );
++      const insertProduct = queryBuilder
++        .insertInto('product')
++        .values({
++          group_code: product.groupCode,
++          name: product.name,
++          short_text: product.shortText,
++          price_czk: product.priceCzk,
++          stock: product.stock,
++        })
++        .compile();
++      const { lastInsertRowid } = db.prepare(insertProduct.sql).run(...parametersOf(insertProduct));
+       if (product.photo) {
+-        insertPhoto.run(lastInsertRowid, product.photo.mimeType, product.photo.bytes);
++        const insertPhoto = queryBuilder
++          .insertInto('product_photo')
++          .values({
++            product_id: Number(lastInsertRowid),
++            mime_type: product.photo.mimeType,
++            bytes: product.photo.bytes,
++          })
++          .compile();
++        db.prepare(insertPhoto.sql).run(...parametersOf(insertPhoto));
+       }
+     }
+     db.exec(`PRAGMA user_version = ${SCHEMA_VERSION}`);
+diff --git a/src/db/query-builder.ts b/src/db/query-builder.ts
+new file mode 100644
+index 0000000..4e874ca
+--- /dev/null
++++ b/src/db/query-builder.ts
+@@ -0,0 +1,48 @@
++// The query builder of the store: Kysely writes the SQL text of every read and
++// write of the catalog. Kysely never opens the data file here (DummyDriver).
++// node:sqlite still runs every query, so the reads stay synchronous.
++import type { SQLInputValue } from 'node:sqlite';
++import {
++  type CompiledQuery,
++  DummyDriver,
++  type Generated,
++  Kysely,
++  SqliteAdapter,
++  SqliteIntrospector,
++  SqliteQueryCompiler,
++} from 'kysely';
++
++/** The columns of the tables that SCHEMA_1 in migrations.ts creates. */
++type ProductTable = {
++  id: Generated<number>;
++  group_code: string;
++  name: string;
++  short_text: string;
++  price_czk: number;
++  stock: number;
++};
++
++type ProductPhotoTable = {
++  product_id: number;
++  mime_type: string;
++  bytes: Uint8Array;
++};
++
++export type Tables = {
++  product: ProductTable;
++  product_photo: ProductPhotoTable;
++};
++
++export const queryBuilder = new Kysely<Tables>({
++  dialect: {
++    createAdapter: () => new SqliteAdapter(),
++    createDriver: () => new DummyDriver(),
++    createIntrospector: (db) => new SqliteIntrospector(db),
++    createQueryCompiler: () => new SqliteQueryCompiler(),
++  },
++});
++
++/** The values of a compiled query, in the type that node:sqlite takes. */
++export function parametersOf(query: CompiledQuery): SQLInputValue[] {
++  return query.parameters as SQLInputValue[];
++}

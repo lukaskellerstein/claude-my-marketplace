@@ -1,0 +1,28 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: deploy/backup.sh, line: 78, why: "nightly calls prune every minute although backup already calls prune on success, so the call is partly a repeat" }
+      - { file: deploy/restore-k8s.sh, line: 34, why: "events are cleared here by deleting the NATS volume, while the Compose restore uses the purge_events module: two ways for one step" }
+  solid:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "the script rewrites the internals of the backup CronJob spec (restart policy, command, labels), so a change to that manifest can break the restore" }
+      - { file: deploy/restore-k8s.sh, line: 6, why: "the list of services is kept here and again in backup.sh, so a new service must be added in more than one place" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "a whole JSON rewrite is packed into one line of inline Python with the names j, s and p" }
+      - { file: deploy/backup.sh, line: 13, why: "the function name on does not say that it sets the database connection for a service" }
+      - { file: deploy/backup.sh, line: 69, why: "the 02:00 start is hidden in the date offset '2 hours ago' and a marker file, and needs a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 11, why: "a Job is made from the CronJob, patched by Python and applied again, a roundabout way to run one command" }
+      - { file: deploy/backup.sh, line: 70, why: "marker files nightly-done-DATE track the nightly run beside the dated backup folders that already record it" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 31, why: "rollout status after scaling to 0 is used to wait for the apps to stop; it does not wait for the pods to be deleted as kubectl wait for delete does" }
+      - { file: deploy/backup.sh, line: 71, why: "backup runs as an if condition, which turns off set -e inside it, so a failed mv would still report a backup as made" }

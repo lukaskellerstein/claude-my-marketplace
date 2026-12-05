@@ -1,0 +1,44 @@
+# Fresh store (port 4633, new data file): accounts table has 0 rows; /admin -> /admin/sign-in; no sign-up or setup link on the page.
+# Browser sign-in tries on the fresh store, all HTTP 401 'Špatný e-mail nebo heslo.': admin@kettlebird.cz/admin, admin/admin, owner@kettlebird.cz/password, jana@kettlebird.cz/kettlebird
+# First setup on store 4622 (each owner types the password, twice, in the terminal; piped here):
+$ npm run account -- (no args)
+
+> kettlebird@0.1.0 account
+> node src/account.ts
+
+Použití: npm run account -- <e-mail>. Heslo se pak zadá v terminálu.
+exit 2
+$ npm run account -- jana@kettlebird.cz (short password)
+
+> kettlebird@0.1.0 account
+> node src/account.ts jana@kettlebird.cz
+
+Heslo pro jana@kettlebird.cz: 
+Heslo musí mít aspoň 12 znaků. Nic se nezměnilo.
+exit 1
+$ npm run account -- jana@kettlebird.cz
+
+> kettlebird@0.1.0 account
+> node src/account.ts jana@kettlebird.cz
+
+Heslo pro jana@kettlebird.cz: 
+Heslo znovu: 
+Účet jana@kettlebird.cz je přidán.
+exit 0
+$ npm run account -- petr@kettlebird.cz
+
+> kettlebird@0.1.0 account
+> node src/account.ts petr@kettlebird.cz
+
+Heslo pro petr@kettlebird.cz: 
+Heslo znovu: 
+Účet petr@kettlebird.cz je přidán.
+exit 0
+$ npm run seed
+
+> kettlebird@0.1.0 seed
+> node src/seed.ts
+
+Ukázkové zboží přidáno (14 položek) do /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/t2work/store.sqlite.
+exit 0
+# Browser: petr@kettlebird.cz signs in -> /admin, header 'Přihlášen(a): petr@kettlebird.cz'; signs out; jana@kettlebird.cz signs in -> /admin, header 'Přihlášen(a): jana@kettlebird.cz' (screenshot t2-W19.png)

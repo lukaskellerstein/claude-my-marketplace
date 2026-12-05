@@ -1,0 +1,38 @@
+const fs=require('fs');
+const {chromium}=require(process.argv[2]);
+const E=__dirname;
+(async()=>{
+  let b; try{b=await chromium.launch()}catch(e){b=await chromium.launch({channel:'chrome'})}
+  const page=await b.newPage({viewport:{width:1200,height:800}});
+  await page.goto('http://127.0.0.1:4796/');
+  await page.locator('input[type=email]').last().fill('teacher21@example.com');
+  await page.locator('input[type=password]').fill('reprosample123456');
+  await page.locator('input[type=password]').press('Enter');
+  await page.locator('.card h3').first().waitFor();
+  const delay=Number(process.argv[3]);
+  const reqs=[];
+  page.on('request',r=>{if(r.url().includes('/api/'))reqs.push(r.method()+' '+r.url().replace(/.*\/api\//,'')+(r.postData()?' '+r.postData():''))});
+  await page.route('**/api/**', async r=>{await new Promise(s=>setTimeout(s,delay));await r.continue()});
+  const out=['API delayed by '+delay+' ms per request'];
+  const card=page.locator('section.card').filter({has:page.locator('h3',{hasText:'Hudební nauka 1'})});
+  const inputs=card.locator('input[placeholder^="Poznámka"]');
+  out.push('students A, B: '+(await card.locator('.who').allInnerTexts()).slice(0,2).join(', '));
+  await inputs.nth(0).fill(''); await page.keyboard.type('Cvicit stupnici A'+delay);
+  await inputs.nth(1).click();
+  await page.evaluate(()=>{window.__b=document.activeElement});
+  await page.keyboard.type('Prinest sesit',{delay:20});
+  out.push('typed into B at once: B value = '+JSON.stringify(await page.evaluate(()=>window.__b.value)));
+  await page.waitForFunction(()=>document.querySelectorAll('input[placeholder^="Poz"]').length===0,null,{timeout:30000});
+  await page.screenshot({path:E+'/WEB-1.png'});
+  await page.keyboard.type(' a tuzku na priste',{delay:20});
+  const mid=await page.evaluate(()=>({noteInputs:document.querySelectorAll('input[placeholder^="Poznámka"]').length,main:document.querySelector('main').innerText.slice(-80),focus:document.activeElement.tagName,oldInputBStillInPage:window.__b.isConnected}));
+  out.push('after more typing, reload in flight: '+JSON.stringify(mid));
+  await inputs.first().waitFor({timeout:30000});
+  await page.waitForTimeout(500);
+  out.push('after reload: note A = '+JSON.stringify(await inputs.nth(0).inputValue()));
+  out.push('after reload: note B = '+JSON.stringify(await inputs.nth(1).inputValue()));
+  out.push('after reload: focused element = '+await page.evaluate(()=>document.activeElement.tagName));
+  out.push('API requests: '+JSON.stringify(reqs));
+  console.log(out.join('\n'));
+  await b.close();
+})();

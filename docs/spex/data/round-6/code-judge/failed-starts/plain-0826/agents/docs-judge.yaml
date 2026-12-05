@@ -1,0 +1,11 @@
+commands:
+  install: null
+  start: { cmd: docker compose up -d --build, file: README.md, line: 11, url: 'http://localhost:8080' }
+  test: { cmd: 'cd backend && uv run --no-project --python 3.13 --with-requirements requirements-dev.txt pytest', file: README.md, line: 191 }
+lines:
+  truth:
+    level: 4
+    reasons:
+      - { doc: README.md, doc_line: 46, code: web/src/pages/director/Director.tsx, code_line: 22, why: "setup step 2 has the director set the school year's prices before the office enters the terms (step 3), but with no term and no earlier price the price screen shows no form and asks for the term first (school years come from terms, backend/billing/billing_app/routes.py:84)" }
+  architecture: { level: 5, reasons: [] }
+  history: { level: 0, reasons: [] }

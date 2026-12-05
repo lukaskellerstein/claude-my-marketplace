@@ -1,0 +1,38 @@
+FINDING SER-4
+
+COMMAND
+cd <run folder>/evidence/defects && UNIT=<run folder>/clean/services/flywheel-api PYTHONDONTWRITEBYTECODE=1 $UNIT/.venv/bin/python -B SER-4.py
+(the helper script is SER-4.py, beside this file; the tree was not changed)
+
+OUTPUT
+
+eval.yaml of the sample, unchanged (the control)
+  POST /api/usecases/sample/imports -> 201  status='created'
+  GET /api/usecases/sample/versions/1  -> 200  {"number":1,"hash":"1a82f78f2ec5f0419cdf51eecb89091488cd51ea2da67cf75c27383f605dd71f","source":{"type":"upload
+  GET /api/usecases/sample/versions/1  -> 200  {"number":1,"hash":"1a82f78f2ec5f0419cdf51eecb89091488cd51ea2da67cf75c27383f605dd71f","source":{"type":"upload
+  POST /api/usecases/sample/evaluations {'agent': 'codex'} -> 201  {"id":"job-1","name":"sample-v1-all-codex-enmaas-glm-5-3","created":"2026-11-05T10:00:00Z","owner":"lukas","ve
+  POST /api/usecases/sample/evaluations  -> 422  {"detail":"eval.yaml names no runner.type: pick an agent"}
+  POST /api/usecases/sample/trainings {'agent': 'codex'} -> 501  {"detail":"starting a training run needs the Job template (FLYWHEEL_TRAINING_JOB)"}
+
+eval.yaml of the sample + 'runner: codex'
+  POST /api/usecases/sample/imports -> 201  status='created'
+  GET /api/usecases/sample/versions/1  -> 500  Internal Server Error
+  GET /api/usecases/sample/versions/1  -> 500  Internal Server Error
+  POST /api/usecases/sample/evaluations {'agent': 'codex'} -> 500  Internal Server Error
+  POST /api/usecases/sample/evaluations  -> 500  Internal Server Error
+  POST /api/usecases/sample/trainings {'agent': 'codex'} -> 501  {"detail":"starting a training run needs the Job template (FLYWHEEL_TRAINING_JOB)"}
+  registry.version('sample', 1): AttributeError: 'str' object has no attribute 'get'
+
+eval.yaml of the sample + 'models: gpt'
+  POST /api/usecases/sample/imports -> 201  status='created'
+  GET /api/usecases/sample/versions/1  -> 500  Internal Server Error
+  GET /api/usecases/sample/versions/1  -> 500  Internal Server Error
+  POST /api/usecases/sample/evaluations {'agent': 'codex'} -> 500  Internal Server Error
+  POST /api/usecases/sample/evaluations  -> 422  {"detail":"eval.yaml names no runner.type: pick an agent"}
+  POST /api/usecases/sample/trainings {'agent': 'codex'} -> 501  {"detail":"starting a training run needs the Job template (FLYWHEEL_TRAINING_JOB)"}
+  registry.version('sample', 1): AttributeError: 'str' object has no attribute 'get'
+
+Not seen: a training start that fails the same way. Without a Job template the route answers 501 before it reads the version, also in the control.
+
+WHY THIS IS WRONG
+The import answers 201 for an eval.yaml whose runner or models is a string, and from then on the version page answers 500 (AttributeError: 'str' object has no attribute 'get') and so does an evaluation start; the unchanged sample answers 200 and 201.

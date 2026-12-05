@@ -1,0 +1,21 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: shop/views.py, line: 16, why: "logger is created but never used in this module" }
+      - { file: shop/views.py, line: 184, why: "_raise_404 helper exists only to raise inside a conditional expression" }
+  solid:
+    level: 4
+    reasons:
+      - { file: shop/views.py, line: 211, why: "the webhook view decides which event leads to which email, work that belongs in the service layer" }
+      - { file: shop/views.py, line: 153, why: "checkout view reads session and builds the customer dict itself besides handling the form" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: shop/views.py, line: 131, why: "checkout and checkout_pay both route to one function that branches on method" }
+  simple:
+    level: 4
+    reasons:
+      - { file: shop/services/payments.py, line: 48, why: "the total is checked twice, once from the items and once from the lines" }
+  technologies: { level: 5, reasons: [] }

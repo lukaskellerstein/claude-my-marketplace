@@ -1,0 +1,28 @@
+$ npm test
+exit 1
+    expected: [ [ 'Sencha', '250 g', 1 ], [ 'Sencha', '50 g', 2 ], [ 'Konvice', '', 1 ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/sizes-store.test.ts:87:1
+✖ a tea needs a priced size, and a teapot or cup takes no size (4.7715ms)
+  AssertionError [ERR_ASSERTION]: {"product":"1","size":"50"}
+  + actual - expected
+  
+  + '/basket'
+  - '/basket?notice=unavailable'
+            ^
+  
+      at TestContext.<anonymous> (file:///private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/spex4/clean/test/sizes-store.test.ts:102:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '/basket',
+    expected: '/basket?notice=unavailable',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+

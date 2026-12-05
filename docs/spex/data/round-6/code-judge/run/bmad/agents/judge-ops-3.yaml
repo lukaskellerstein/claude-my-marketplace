@@ -1,0 +1,29 @@
+unit: ops
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: backup/backup.py, line: 758, why: "the loop that records erased families and logs each problem is a copy of the one in make_backup at line 448" }
+      - { file: seed/billing.py, line: 48, why: "the poll loop with a 120 second deadline is written again in seed/identity.py wait_parents and seed/school.py wait_for_teachers" }
+      - { file: backup/backup.py, line: 542, why: "SQL literal escaping is written inline here and again in _exists, while identifiers have the helper _quoted" }
+      - { file: seed/billing.py, line: 21, why: "the teacher count 22 is repeated here and in seed/school.py, apart from the name list in seed/identity.py that defines it" }
+  solid:
+    level: 3
+    reasons:
+      - { file: backup/backup.py, line: 647, why: "one module holds configuration, postgres tools, file writing, the erased-family ledger, backup making, retention, scheduling, health, restore and the command line" }
+      - { file: backup/backup.py, line: 578, why: "the backup tool knows the services' tables such as outbox, sessions and signin_links and an event type name, so a service schema change must be repeated here" }
+      - { file: seed/school.py, line: 184, why: "the seed script calls the service's HTTP route functions and request bodies directly, so it depends on the insides of the api modules" }
+      - { file: seed/school.py, line: 350, why: "attend parses the encoded wish string, creates the application, queues it, searches for a time, offers a place and accepts it as the parent" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: seed/school.py, line: 334, why: "a made-up teacher_busy ApiError is raised only to make Planner.take skip a slot, which reads as a real clash" }
+      - { file: seed/school.py, line: 353, why: "the meaning of a wish is packed into string prefixes and split into state and wanted, with branches that need a second read" }
+      - { file: backup/backup.py, line: 412, why: "retention loops over a tuple of two lambdas with a nested loop and break to pick the backups to keep" }
+      - { file: backup/backup.py, line: 679, why: "restore_databases holds loading, swapping, rollback and cleanup in one long body with nested try blocks" }
+  simple:
+    level: 4
+    reasons:
+      - { file: seed/school.py, line: 301, why: "places takes a minutes parameter although it receives the course and the only caller passes course.minutes" }
+      - { file: seed/school.py, line: 299, why: "the Counter is filled with zeros for every teacher although a Counter already returns zero for a missing key" }
+  technologies: { level: 5, reasons: [] }

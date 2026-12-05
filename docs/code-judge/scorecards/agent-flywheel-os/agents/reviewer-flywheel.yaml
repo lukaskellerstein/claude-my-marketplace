@@ -1,0 +1,66 @@
+unit: flywheel
+findings:
+  - id: FLY-1
+    severity: P2
+    kind: defect
+    title: A colon in a skill's description replaces it with a generic one
+    file: flywheel_loop/brain.py
+    line: 74
+    when: "the adjuster writes a new skill brain/.agents/skills/billing/SKILL.md whose frontmatter has the lines `name: billing` and `description: Use when the ticket is about billing: refunds or invoices.` (a colon and a space inside the unquoted description, which YAML refuses); then take_adjusted runs on the brain folder, or repair_skill on that text with the label ticket"
+    effect: "the description that the adjuster wrote is replaced, with no message, by the generic `Use for tickets that need the billing procedure.` and every other frontmatter field is dropped; the agent picks a skill by its description only, so the scored brain is not the one the adjuster wrote"
+  - id: FLY-2
+    severity: P2
+    kind: defect
+    title: One failed poll of an evaluation ends the whole training run
+    file: flywheel_loop/api.py
+    line: 51
+    when: "an evaluation runs and FlywheelAPI.wait polls it; the flywheel API answers one GET /api/usecases/<usecase>/evaluations/<job> with 503 (or refuses one connection, as when its pod restarts) and answers every later poll normally, with the state completed"
+    effect: "the one failed poll raises HttpError out of wait, so the training run ends FAILED and the later iterations never run, although the evaluation itself completes"
+  - id: FLY-3
+    severity: P2
+    kind: defect
+    title: A failed evaluation leaves the brain's MLflow run RUNNING
+    file: flywheel_loop/controller.py
+    line: 133
+    when: "run a training in which an evaluation ends failed (in the tests: api.fail_split = 'validation', then training.run()), or send SIGTERM to the process while wait polls; then read the status of the child run `<training> v<n>` in MLflow"
+    effect: "only the parent run is ended as FAILED; the child run of the brain that was being scored is never ended and stays RUNNING in MLflow for ever"
+  - id: FLY-4
+    severity: P2
+    kind: defect
+    title: An empty line before a skill's frontmatter gives it a second, generic one
+    file: flywheel_loop/brain.py
+    line: 66
+    when: "the adjuster writes a skill file that starts with an empty line before its frontmatter: an empty first line, then the lines `---`, `name: sev1`, `description: Use when production is down.`, `---`, an empty line and the body `Page on-call.`; call repair_skill('.agents/skills/sev1/SKILL.md', text, 'ticket')"
+    effect: "the frontmatter is not seen, so the result starts with a new block that says `description: Use for tickets that need the sev1 procedure.` and the adjuster's own block follows as body text; the agent reads the generic description, not the one the adjuster wrote"
+  - id: FLY-5
+    severity: P2
+    kind: defect
+    title: An MLflow error in the last step leaves the training's run RUNNING
+    file: flywheel_loop/controller.py
+    line: 73
+    when: "every iteration ran and a better brain was kept; MLflow answers the upload of the best brain to the parent run in _finish (or its last log-batch) with an error such as 500"
+    effect: "the error leaves run() outside its try block, so the parent run is never ended and gets no error tag: the training stays RUNNING in MLflow for ever with no best_iteration, while the process exits 1"
+  - id: FLY-6
+    severity: P2
+    kind: defect
+    title: PATIENCE=0 stops the run after step 1, even when its brain was kept
+    file: flywheel_loop/controller.py
+    line: 86
+    when: "set PATIENCE=0 (which _int accepts) with ITERATIONS=3, or build Plan(patience=0, iterations=3), and let step 1 bring a better brain that is kept"
+    effect: "the run stops after step 1 with the stop reason `0 steps in a row brought no better brain`; steps 2 and 3 never run, although no step missed"
+  - id: FLY-7
+    severity: P2
+    kind: defect
+    title: A judge that abstained is reported as ERROR
+    file: flywheel_loop/report.py
+    line: 107
+    when: "a train task has one judge below its top and one judge that abstained (its verdict has value null, error null and a rationale); build report.failures for that evaluation"
+    effect: "failures.md prints the abstained judge as `ERROR`, so the adjuster is told of a judge error that did not happen"
+  - id: FLY-8
+    severity: P2
+    kind: defect
+    title: A judge named score overwrites the split's reward metric
+    file: flywheel_loop/controller.py
+    line: 216
+    when: "a use case has a judge named score: the train evaluation row has reward 0.8 and judges [{name: score, mean: 0.2}]; call _score_metrics({'train': row}), as _score does"
+    effect: "the judge's mean overwrites the reward under the same key train/score, so the brain's run in MLflow shows 0.2 as its train score, not 0.8"

@@ -1,0 +1,57 @@
+breaks:
+  - id: B01
+    new: "  const type = '';"
+    change: ignored the content-type header
+    user_sees: every form post is read as empty, so login, checkout and add to basket do nothing
+  - id: B02
+    new: "      sendHtml(res, v.layout({ title: 'Error', body: v.messagePage('Something went wrong', 'Please try again. If it keeps happening, tell us.') }), 200);"
+    change: changed the status of the error page from 500 to 200
+    user_sees: a server failure is served as a normal successful page
+  - id: B03
+    new: "  function page(ctx, title, body, status = 500, headers = {}) {"
+    change: changed the default status
+    user_sees: shop pages answer with an error status although they show fine
+  - id: B04
+    new: "  return html`<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
+    change: removed the viewport meta tag
+    user_sees: the login page is tiny and zoomed out on a phone
+  - id: B05
+    new: "      if (!url.username) {"
+    change: turned the condition around
+    user_sees: mail with a login is sent without it and is refused, so order emails never arrive
+  - id: B06
+    new: "  DEFAULT_CATEGORIES.forEach(([slug, name], i) => ins.run(slug, name, i + 1));"
+    change: moved the sort order by one
+    user_sees: the order of the categories changes
+  - id: B07
+    new: "  process.exit(0);"
+    change: changed the exit code
+    user_sees: a bad payment setup stops the server but reports success
+  - id: B08
+    new: ""
+    change: deleted the image line
+    user_sees: the product page shows no picture
+  - id: B09
+    new: "    if (price !== null || stock !== null) variants.push({ label, grams: sized ? Number(v.grams) : null, price, stock, active });"
+    change: and became or
+    user_sees: saving a product with a bad price or stock adds a broken variant
+  - id: B10
+    new: "  const parts = Object.fromEntries(String(signatureHeader).split(';').map((p) => p.split('=')));"
+    change: changed the separator
+    user_sees: paid orders are never confirmed because the payment notice is rejected
+  - id: S01
+    new: "    return true;"
+    change: returned success on failure
+    user_sees: a failed email is reported as sent
+  - id: S02
+    new: ""
+    change: removed the name check
+    user_sees: checkout accepts an order with no name
+  - id: S03
+    new: "    if (line.trim().startsWith('//')) continue;"
+    change: changed the comment marker
+    user_sees: commented lines in the settings file are read as settings
+  - id: S04
+    new: "    const qty = Math.max(1, Math.min(shop.MAX_QTY, parseInt(fields.qty, 10) || 1)) + 1;"
+    change: added one to the quantity
+    user_sees: adding to the basket puts one more item than asked

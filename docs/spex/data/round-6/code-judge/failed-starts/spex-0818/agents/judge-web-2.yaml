@@ -1,0 +1,35 @@
+unit: web
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: src/pages/Accounts.tsx, line: 35, why: "run with its own error and notice state repeats the run of useData instead of reusing it" }
+      - { file: src/pages/Payments.tsx, line: 46, why: "the czech date helper is copied in Invoices, Numbers, NextTerm and SchoolYears, with other variants named written and day elsewhere" }
+      - { file: src/pages/Cancellations.tsx, line: 35, why: "the same field form helper is written again in many pages such as Applications, Apply, Concerts and Families" }
+      - { file: src/pages/Concerts.tsx, line: 22, why: "the Rooms type built from Building is declared again here, in Cancellations and in other shapes in Timetable and Applications" }
+      - { file: package.json, line: 14, why: "the dependency @mantine/hooks is used by no file" }
+      - { file: src/pages/Invoices.tsx, line: 60, why: "the school year label formula is repeated here, at line 73, in NextTerm and in Rentals" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/pages/Timetable.tsx, line: 229, why: "LessonForm holds form state, student selection, request body mapping, save, delete and all markup in one component of 180 lines" }
+      - { file: src/pages/Concerts.tsx, line: 8, why: "the shared Building data type lives in the HoursForm component, so unrelated pages depend on a form to know the API shape" }
+      - { file: src/pages/Rentals.tsx, line: 7, why: "shared domain types such as Family are owned by sibling page components, so pages depend on other pages" }
+      - { file: src/pages/Accounts.tsx, line: 16, why: "the page does its own loading, error handling and layout instead of going through useData and Page" }
+      - { file: src/pages/Applications.tsx, line: 49, why: "one component loads six resources, derives the lookup lists and renders both the waiting lists and every application" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/pages/Applications.tsx, line: 79, why: "running an empty action is a hidden way to say reload, and the reader must open useData to see it" }
+      - { file: src/pages/Invoices.tsx, line: 77, why: "the reload button calls run with an empty function and a loaded notice instead of a named reload" }
+      - { file: src/pages/Timetable.tsx, line: 255, why: "the course kind and id are packed into a string and split again, with group as a boolean name that drives the selection rules" }
+      - { file: src/pages/Timetable.tsx, line: 382, why: "an always checked checkbox acts as the remove control for a chosen student" }
+  simple:
+    level: 5
+    reasons: []
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/pages/Concerts.tsx, line: 92, why: "the array index is the React key of a list whose rows can be removed" }
+      - { file: src/pages/SchoolYears.tsx, line: 105, why: "the array index is the React key of the removable break rows" }
+      - { file: src/pages/Applications.tsx, line: 120, why: "template strings are cast to Key, which turns off the TypeScript check for missing translation keys" }

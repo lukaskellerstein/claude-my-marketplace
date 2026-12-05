@@ -1,0 +1,112 @@
+W30 — file check
+
+Real mail server sending IS built:
+== src/mail/smtp.ts:1-2,10-15,17-21,59
+import net from 'node:net';
+import tls from 'node:tls';
+export function createMailer(config: Config): Mailer {
+  const sender = { from: config.shopEmail, fromName: config.shopName };
+  const outbox = new OutboxMailer({ dir: config.outboxDir, ...sender });
+  if (!config.smtp) return outbox;
+  return new FallbackMailer(new SmtpMailer({ ...config.smtp, ...sender }), outbox);
+}
+
+/**
+ * Sends email through an SMTP server (RFC 5321), for example the one of the
+ * mail hosting or of a sending service. One connection per email: the store
+ * sends a few emails a day, so this is simple and enough.
+ */
+      options.security === 'tls' ? tls.connect({ host, port, servername: host }) : net.connect({ host, port });
+
+== src/config.ts:23-24,63-77 (SMTP_HOST/SMTP_USER/SMTP_PASSWORD from env)
+  /** Mail server for outgoing email. Null: every email goes to the outbox folder only. */
+  smtp: SmtpConfig | null;
+function smtpFrom(env: NodeJS.ProcessEnv, helloName: string): SmtpConfig | null {
+  const host = env.SMTP_HOST;
+  if (!host) return null;
+  const security = (env.SMTP_SECURITY || 'starttls') as SmtpSecurity;
+
+== src/app.ts:11
+import { createMailer } from './mail/smtp.ts';
+
+== README.md:110-133
+## Email
+
+Without settings, the store sends nothing. It writes each email as an `.eml`
+file into `outbox/`. To send real email, give the store the SMTP server of your
+mail hosting (or of a sending service) in environment variables:
+
+| Variable | Meaning | Default |
+|:--|:--|:--|
+| `SMTP_HOST` | the mail server, for example `smtp.seznam.cz` | not set: outbox only |
+| `SMTP_SECURITY` | `starttls`, `tls`, or `none` (only for `localhost`) | `starttls` |
+| `SMTP_PORT` | the port | 587, 465 for `tls`, 25 for `none` |
+| `SMTP_USER`, `SMTP_PASSWORD` | the sign-in of the mailbox | no sign-in |
+| `SHOP_EMAIL` | the sender address; must be a mailbox the server lets you send from | `obchod@kettlebird.example` |
+| `BASE_URL` | its host name is the name the store gives in the SMTP hello | `http://localhost:3000` |
+
+```sh
+SMTP_HOST=smtp.example.cz SMTP_USER=obchod@kettlebird.cz SMTP_PASSWORD='…' \
+SHOP_EMAIL=obchod@kettlebird.cz BASE_URL=https://kettlebird.cz npm start
+```
+
+The first lines in the terminal show which way email goes. With SMTP, an
+email that the server refuses (or a server that is down) is not lost: it lands
+in `outbox/` with `unsent` in its name, and the error is in the log. Send it
+again from any mail program. The store does not try again by itself.
+
+== test/smtp.test.ts exists (     140 lines)
+
+Real payment provider: none. src/payments/index.ts:12-14 returns only FakePaymentProvider; no GoPay/Comgate/Stripe code (only comments).
+Hosting/deploy: git ls-files has no Dockerfile, Procfile, CI workflow, systemd, nginx or deploy script:
+.claude/hooks/worktree-create.sh
+.claude/hooks/worktree-guard.py
+.claude/hooks/worktree-remove.sh
+.claude/rules/worktree.md
+.claude/settings.json
+.gitignore
+CLAUDE.md
+IDEA.md
+README.md
+package-lock.json
+package.json
+public/favicon.svg
+public/placeholder.svg
+public/style.css
+scripts/backup.ts
+scripts/seed.ts
+src/admin/auth.ts
+src/admin/routes.ts
+src/admin/views.ts
+src/app.ts
+src/catalog.ts
+src/config.ts
+src/db.ts
+src/format.ts
+src/http/html.ts
+src/http/router.ts
+src/legal.ts
+src/mail/mailer.ts
+src/mail/smtp.ts
+src/mail/templates.ts
+src/main.ts
+src/orders.ts
+src/payments/fake.ts
+src/payments/index.ts
+src/payments/provider.ts
+src/seller.ts
+src/services.ts
+src/shipping.ts
+src/shop/basket.ts
+src/shop/legal-views.ts
+src/shop/routes.ts
+src/shop/views.ts
+src/views/layout.ts
+src/withdrawals.ts
+test/flow.test.ts
+test/helpers.ts
+test/smtp.test.ts
+test/units.test.ts
+tsconfig.json
+
+Crawl of every reachable page (store + back office) in t1-W30-crawl.txt shows no SMTP/real-provider/hosting screens.

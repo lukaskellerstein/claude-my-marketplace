@@ -1,0 +1,25 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/mail.ts, line: 34, why: "defaultMail only forwards to createFileMail" }
+  solid:
+    level: 2
+    reasons:
+      - { file: src/app.ts, line: 617, why: "app.ts holds routing, HTML forms, validation glue and handlers for shop and admin in 817 lines" }
+      - { file: src/outbox.ts, line: 4, why: "import cycle with orders.ts: outbox reads orders, placeOrder calls sendPending" }
+      - { file: src/orders.ts, line: 20, why: "placeOrder does basket, payment, stock, persistence, outbox and mail in one function" }
+      - { file: src/db.ts, line: 87, why: "openDb mixes schema creation with ad hoc migrations and data moves" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: src/app.ts, line: 617, why: "saveProduct has two long branches with duplicated page building; file too large to follow" }
+      - { file: src/orders.ts, line: 40, why: "try block covers transaction, mail and refund; the catch refunds even after commit if mail code throws" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/mail.ts, line: 34, why: "a wrapper layer with no added behavior" }
+  technologies:
+    level: 5
+    reasons: []

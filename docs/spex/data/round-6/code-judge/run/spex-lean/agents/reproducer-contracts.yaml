@@ -1,0 +1,11 @@
+findings:
+  - id: CON-1
+    shown: true
+    severity: P2
+    how: office opens an offered application, presses Pozvat, API answers 422 wrong_state and the staff screen reads the parent text "Na tuto nabídku už nelze odpovědět."
+    evidence: evidence/defects/CON-1.txt
+  - id: CON-2
+    shown: true
+    severity: P2
+    how: a parent who changes only the phone and saves sends photo_consent false; the office value goes from null to false and the Rodiny screen shows "ne"
+    evidence: evidence/defects/CON-2.txt

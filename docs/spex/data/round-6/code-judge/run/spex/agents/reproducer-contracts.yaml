@@ -1,0 +1,6 @@
+findings:
+  - id: CON-1
+    shown: true
+    severity: P2
+    how: signed-in page with no session cookie (first /me stubbed, later calls real) gets 401 not_signed_in on three screens and on Save, shows "Something went wrong. Try again." and stays signed in until a reload
+    evidence: evidence/defects/CON-1.txt

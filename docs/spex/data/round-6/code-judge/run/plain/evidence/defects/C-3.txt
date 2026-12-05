@@ -1,0 +1,7 @@
+C-3. Own copy at http://127.0.0.1:4731 (sample data), signed in as the office. Script: helper-contracts/c23.js (screenshot C-3.png).
+1. Tab 1 loads /office/instruments, opens "Půjčit" for instrument C01 and picks a pupil.
+2. Meanwhile C01 is lent (POST billing/office/rentals, the call the other tab makes) -> 200
+3. Tab 1, not reloaded, submits "Půjčit":
+   409 {"detail":{"code":"instrument_not_available","params":{"state":"rented"}}}
+   page shows: Nástroj nelze půjčit, je nedostupný.
+Wrong: the API says "rented" (půjčený), but the message says only "unavailable", because the web reads params.status and gets params.state.

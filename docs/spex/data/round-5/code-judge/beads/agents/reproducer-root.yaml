@@ -1,0 +1,16 @@
+findings:
+  - id: ROO-1
+    shown: true
+    severity: P1
+    how: with no .env, admin/admin logs in (303 to /admin) and a kb_admin cookie signed with dev-secret-change-me gets HTTP 200 on /admin
+    evidence: evidence/defects/ROO-1.txt
+  - id: ROO-2
+    shown: true
+    severity: P1
+    how: after creating an order at /checkout, an unauthenticated POST /pay/test/<id> result=pay turns it into "We have your payment" with a confirmation mail in the outbox
+    evidence: evidence/defects/ROO-2.txt
+  - id: ROO-3
+    shown: true
+    severity: P2
+    how: with SMTP_URL pointing at a socket that accepts but never replies, POST /pay/test/<id> result=pay gets no answer in 30s (curl timeout)
+    evidence: evidence/defects/ROO-3.txt

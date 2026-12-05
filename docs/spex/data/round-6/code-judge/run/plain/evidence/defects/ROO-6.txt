@@ -1,0 +1,15 @@
+command: /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/plain/evidence/defects/roo6/run.sh
+
+a: 10.89.28.5
+b: 10.89.28.6
+ing: 10.89.28.4
+client A: 100 sign-in requests (status counts)
+     31 200
+     69 429
+client B: first sign-in request, right after
+429
+gateway log, last 2 lines:
+10.89.28.4 - - [04/Dec/2026:10:20:30 +0000] "POST /api/identity/auth/login HTTP/1.0" 429 162 "-" "curl/8.17.0" "10.89.28.5"
+10.89.28.4 - - [04/Dec/2026:10:20:30 +0000] "POST /api/identity/auth/login HTTP/1.0" 429 162 "-" "curl/8.17.0" "10.89.28.6"
+
+WHY WRONG: client B, who sent nothing before, gets 429 because the limit is keyed on the proxy's address, so one client blocks everybody's sign-in.

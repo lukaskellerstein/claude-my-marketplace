@@ -1,0 +1,33 @@
+unit: frontend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/admin/Products.tsx, line: 11, why: "the clear error, call api, set error, reload sequence and its error line repeat what Orders.tsx does" }
+      - { file: src/shop/useQuote.ts, line: 11, why: "repeats the current-flag, turn counter and reload pattern of useLoad in hooks.ts" }
+      - { file: src/shop/ProductPage.tsx, line: 15, why: "load errors here have no role=alert while form errors in other files do, so error display is inconsistent" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/admin/ProductForm.tsx, line: 36, why: "save parses prices, builds the body, runs three API calls, handles sign-out, navigates and chooses the messages" }
+      - { file: src/shop/OrderPage.tsx, line: 8, why: "a page imports a storage key from the checkout page, so two pages share the insides of one" }
+      - { file: src/shop/CheckoutPage.tsx, line: 6, why: "the shared Totals component lives inside BasketPage and other pages import it from that page" }
+      - { file: src/shop/ProductPage.tsx, line: 7, why: "the shared Photo component lives inside the Catalogue page" }
+      - { file: src/shop/CheckoutPage.tsx, line: 32, why: "the page also holds UUID generation, idempotency key storage and the retry protocol beside the form view" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/admin/ProductForm.tsx, line: 29, why: "the name say hides that it replaces the history entry to store or clear a message" }
+      - { file: src/basket.tsx, line: 40, why: "a function named set reads like a generic setter; it sets a line quantity and removes the line at zero" }
+      - { file: src/shop/CheckoutPage.tsx, line: 59, why: "an open for loop with break, nested try and a non-null assertion on placed makes a single retry need a second read" }
+      - { file: src/admin/ProductForm.tsx, line: 70, why: "the catch branches on status, new or existing product, id and error code, and needs a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/admin/ProductForm.tsx, line: 17, why: "the form is remounted by a JSON string of the data, which then forces messages into router location state to survive" }
+      - { file: src/admin/Orders.tsx, line: 27, why: "the status keys are sorted at each render only to put paid first, which a fixed order would give" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/admin/ProductForm.tsx, line: 28, why: "router location state is cast and used as the store for form error and success messages" }
+      - { file: src/admin/Orders.tsx, line: 29, why: "the selected status tab is shown only by a class name, with no aria-pressed or tab role for a screen reader" }

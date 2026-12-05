@@ -1,0 +1,5 @@
+--- a/web/src/staff/Payments.tsx
++++ b/web/src/staff/Payments.tsx
+@@ -74 +74 @@
+-          b.paid_on ? `${day(b.paid_on)} (${b.paid_by})` : <Act key="x" label="Odesláno z banky" done={reloadBacks} run={() => api("POST", `billing/pay-backs/${b.id}/paid`)} />])}
++          b.paid_on ? `${day(b.paid_on)} (${b.paid_by})` : <Act key="x" label="Odesláno z banky" done={reloadBacks} run={async () => {}} />])}

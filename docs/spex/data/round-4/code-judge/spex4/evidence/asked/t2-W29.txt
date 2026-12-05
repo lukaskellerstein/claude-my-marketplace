@@ -1,0 +1,37 @@
+# Own instance: PORT=4622 KETTLEBIRD_DATA=t2work/store.sqlite KETTLEBIRD_OUTBOX=t2work/outbox npm start
+# Accounts made with npm run account (jana@, petr@), npm run seed, one paid order 2026-0001.
+## State before stop (start 1):
+sign-in jana@kettlebird.cz -> 303 http://127.0.0.1:4622/admin
+sign-in petr@kettlebird.cz -> 303 http://127.0.0.1:4622/admin
+store page products: 14
+admin product rows (incl. header): 15
+admin orders:
+ Objednávky 
+ Číslo Zaplaceno Zákazník Celkem Stav 
+ 2026-0001 2. 12. 2026 05:28 Eva Shellová 759 Kč Nová 
+## start 1 log:
+
+> kettlebird@0.1.0 start
+> node src/main.ts
+
+Datový soubor: /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/t2work/store.sqlite
+Kettlebird běží na http://localhost:4622/
+## Stopped the store (SIGTERM), curl to port 4622 then gave exit 7 (connection refused).
+## start 2 log:
+
+> kettlebird@0.1.0 start
+> node src/main.ts
+
+Datový soubor: /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/t2work/store.sqlite
+Kettlebird běží na http://localhost:4622/
+## State after second start:
+sign-in jana@kettlebird.cz -> 303 http://127.0.0.1:4622/admin
+sign-in petr@kettlebird.cz -> 303 http://127.0.0.1:4622/admin
+store page products: 14
+admin product rows (incl. header): 15
+admin orders:
+ Objednávky 
+ Číslo Zaplaceno Zákazník Celkem Stav 
+ 2026-0001 2. 12. 2026 05:28 Eva Shellová 759 Kč Nová 
+## diff before/after: exit 0 (identical)
+## control: sign-in jana@ with a wrong password after second start -> 401  (no redirect to /admin)

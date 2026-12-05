@@ -1,0 +1,35 @@
+ROO-3: paying an order also deletes basket lines added after checkout (src/orders.ts:190)
+Command: /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/spex4/evidence/defects/repro-root/roo3.sh   (helpers in /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/spex4/evidence/defects/repro-root/lib.sh; both tabs share one cookie jar, as two tabs of one browser do)
+
+Output:
+Ukázkové zboží přidáno (14 položek) do <evidence>/repro-root/a.sqlite.
+fresh store on http://127.0.0.1:4721 (data <evidence>/repro-root/a.sqlite, seeded)
+sign-in -> 303 http://127.0.0.1:4721/admin
+
+$ tab 1: add Sencha Kagoshima (id 1) 100 g, check out, stay on the fake payment page
+POST /basket/add product=1&size=100 -> 303 http://127.0.0.1:4721/basket
+checkout -> http://127.0.0.1:4721/fake-pay/k09gzMnnasey4gZVq-5Zmw
+
+$ tab 2 (same browser, same cookies): add Earl Grey (id 6) 100 g; /basket shows
+POST /basket/add product=6&size=100 -> 303 http://127.0.0.1:4721/basket
+  basket line: Sencha Kagoshima 100 g x 1
+  basket line: Earl Grey 100 g x 1
+
+$ tab 1: click Zaplatit
+POST http://127.0.0.1:4721/fake-pay/k09gzMnnasey4gZVq-5Zmw action=pay -> 303 http://127.0.0.1:4721/payment/return/_1wwHXWJGrXlwfvja4CJMg
+Děkujeme za objednávku
+Číslo objednávky: 2026-0001
+[HTTP 200]
+
+$ back office /admin/orders/2026-0001: the lines of the paid order
+ Sencha Kagoshima, 100 g | 1 | 320 Kč | 320 Kč 
+ Mezisoučet | 320 Kč 
+ Doprava | 99 Kč 
+ Celkem | 419 Kč 
+order line:|Sencha Kagoshima|100|1
+
+$ /basket now
+  basket: Košík je prázdný.
+basket_items rows left:|0
+
+Why this is wrong: the paid order 2026-0001 holds only Sencha, yet after paying the basket is empty: Earl Grey, never ordered nor paid, was removed from the customer's basket too.

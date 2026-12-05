@@ -1,0 +1,28 @@
+unit: web
+findings:
+  - id: WEB-1
+    severity: P2
+    kind: security
+    title: A failed sign-out looks signed out but the session stays
+    file: web/src/lib/auth.tsx
+    line: 34
+    when: >-
+      Sign in, make POST /api/identity/auth/logout fail (identity service down, network cut, or the
+      gateway's 429 limit on /api/identity/auth/), click the sign-out button, then reload the page
+      once the server answers again
+    effect: >-
+      The error is swallowed and the sign-in screen is shown, but the session cookie was never
+      deleted, so the reload (or the next person at the computer) is signed in as the same user
+  - id: WEB-2
+    severity: P2
+    kind: defect
+    title: Parent home can show a later answer-by date than the real one
+    file: web/src/pages/parent/Home.tsx
+    line: 25
+    when: >-
+      A family has two enrolments in the current term; the office asks about continuing with a late
+      deadline while only the first exists, then (after the second enrolment is added) asks again
+      with an earlier deadline; the parent opens the portal home page
+    effect: >-
+      The banner takes the deadline of the first unsorted continuation, so it says to confirm by the
+      later date and the place with the earlier deadline can expire unanswered

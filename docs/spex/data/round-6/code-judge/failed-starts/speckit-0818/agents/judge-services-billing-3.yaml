@@ -1,0 +1,37 @@
+unit: services/billing
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: migrations/versions/billing_pay.py, line: 39, why: "unadjusted autogenerate leftover drops the uq_rental_open index that the previous revision created on purpose for one open rental per instrument" }
+      - { file: app/api/invoices.py, line: 88, why: "preview discards the term returned by term_ready and loads it again with an assert; invoicing.run repeats the same pattern" }
+      - { file: app/api/statements.py, line: 111, why: "the same advisory lock SQL string is written twice, here and in load, instead of one helper" }
+      - { file: app/api/reports.py, line: 19, why: "a second unpaid listing under the same name as /unpaid in invoices.py, with its own query and rule, in a separate module" }
+  solid:
+    level: 3
+    reasons:
+      - { file: app/api/statements.py, line: 56, why: "the upload route itself does de-duplication, matching, row storage and payment booking; this rule is not in the domain layer" }
+      - { file: app/api/invoices.py, line: 156, why: "the route decides the business rule of issuing an additional invoice after a credit note and manages two transactions for it" }
+      - { file: app/events/privacy.py, line: 34, why: "an event module that also computes family balances, builds the data export and runs retention deletes over most tables" }
+      - { file: app/domain/invoicing.py, line: 33, why: "domain code raises web-layer conflict errors, so the rules depend on the HTTP detail" }
+      - { file: app/api/reports.py, line: 9, why: "one router imports the response builder from another router module" }
+      - { file: app/domain/journal.py, line: 27, why: "a mutable module global that main.py and the restore command must set from outside before the domain works" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/api/statements.py, line: 62, why: "a dict comprehension over all invoices filtered by identity, only to get a mapping with zero or one entry" }
+      - { file: app/domain/invoicing.py, line: 45, why: "priced is an unnamed five-field tuple explained by a comment and unpacked positionally, beside a similar four-field terms dict" }
+      - { file: app/domain/invoicing.py, line: 126, why: "the name terms holds per-enrolment price and lesson counts, while term in the same function means a school term" }
+      - { file: app/events/privacy.py, line: 34, why: "balance replies and data export live in a module named for privacy under events, so a reader would not look there for the balance" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/domain/documents.py, line: 52, why: "symbol and escape are passed in as callables although there is one caller and one implementation of each" }
+      - { file: app/domain/credit.py, line: 4, why: "a whole module for one five-line function used only by invoicing, beside accounts which already handles credit" }
+      - { file: app/domain/invoicing.py, line: 189, why: "lock_counter and next_number split counter handling so the year lookup, insert and row lock are done twice per number" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: migrations/versions/billing_pay.py, line: 39, why: "Alembic autogenerate output was not reviewed: the raw-SQL index is unknown to the models, so the revision silently removes it" }
+      - { file: app/db/models.py, line: 306, why: "the partial unique index on open rentals is not declared in the SQLAlchemy model, which fights Alembic autogenerate" }
+      - { file: app/api/invoices.py, line: 86, why: "FastAPI routes return untyped dicts rather than response models, so the API has no declared output schema" }

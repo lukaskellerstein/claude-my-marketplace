@@ -1,0 +1,118 @@
+tester: 1
+items:
+  - id: W1
+    result: pass
+    observed: 'groups Green tea, Black tea, Oolong tea, Herbal tea (then Teaware)'
+    evidence: evidence/asked/t1-W1.png
+  - id: W2
+    result: pass
+    observed: 'list shows photo and price; each product page shows short text, price per size and In stock or Out of stock; checked all seeded teas'
+    evidence: evidence/asked/t1-product-1.png
+  - id: W3
+    result: pass
+    observed: 'Meadow Mint at stock 0 is marked Out of stock in the list and on each size, Add to basket disabled; a single sold-out size is marked and disables the button; API order of a sold-out size gives 409'
+    evidence: evidence/asked/t1-W3.png
+  - id: W4
+    result: pass
+    observed: 'group Teaware with Clay Teapot and Porcelain Cup'
+    evidence: evidence/asked/t1-W1.png
+  - id: W5
+    result: pass
+    observed: 'prices, shipping and totals are shown in CZK'
+    evidence: evidence/asked/t1-W5.png
+  - id: W6
+    result: pass
+    observed: 'added two teas, teapot and cup; changed Sencha to 3; removed the cup; totals followed'
+    evidence: evidence/asked/t1-W6.png
+  - id: W8
+    result: pass
+    observed: 'after the order was placed and paid, the basket says Your basket is empty'
+    evidence: evidence/asked/t1-W8.png
+  - id: W9
+    result: pass
+    observed: 'stock 2: amount 5 in the basket was cut to 2, further adds said Only 2 available; API orders above stock gave 409'
+    evidence: evidence/asked/t1-W9.txt
+  - id: W10
+    result: pass
+    observed: 'ordered with no account using name, email, street, city, postcode'
+    evidence: evidence/asked/t1-W10.png
+  - id: W11
+    result: pass
+    observed: 'checkout has no country field and says We ship only within Czechia; UK and Austrian postcode formats give 422 (a foreign 5-digit postcode cannot be told apart)'
+    evidence: evidence/asked/t1-W11.png
+  - id: W12
+    result: pass
+    observed: 'basket, checkout, payment page, email and back office show 99 CZK shipping added once per order'
+    evidence: evidence/asked/t1-W12.png
+  - id: W14
+    result: pass
+    observed: 'payment page says TEST MODE: no real money; Pay marks the order paid; browser requests went only to 127.0.0.1:4628'
+    evidence: evidence/asked/t1-W14.png
+  - id: W15
+    result: fail
+    observed: 'failed payment gives no paid order and returns stock, but the basket is already empty and there is no retry link. Cancel (no cancel button; went back from the payment page): basket empty, no link to the waiting order, stock stays held (up to 30 min); after ordering both remaining Golden Assam 50 g and going back, the same customer saw Out of stock with Add to basket disabled, so could not try again'
+    evidence: evidence/asked/t1-W15-cancel-retry.png
+  - id: W16
+    result: pass
+    observed: 'PaymentProvider protocol at backend/app/payments.py:34; fake one chosen only at backend/app/main.py:48'
+    evidence: evidence/asked/t1-W16.txt
+  - id: W17
+    result: pass
+    observed: '/data/outbox/order-4.eml to jana@example.com with the three items, Shipping 99.00, Total 1677.00 CZK and the address'
+    evidence: evidence/asked/t1-W17.txt
+  - id: W18
+    result: pass
+    observed: 'after a paid order: Sencha 250 g 20 to 18, Clay Teapot 5 to 4, Porcelain Cup 12 to 11'
+    evidence: evidence/asked/t1-W18.png
+  - id: W19
+    result: pass
+    observed: 'first setup asked for the setup code and two user names with passwords; both accounts signed in; admin/admin refused before setup'
+    evidence: evidence/asked/t1-W19.png
+  - id: W20
+    result: pass
+    observed: 'signed out, back office pages show only setup or Sign in; eight admin API reads and actions gave 401'
+    evidence: evidence/asked/t1-W20.txt
+  - id: W21
+    result: pass
+    observed: 'added Judge Dragon Well (green, text, prices, stock, PNG photo); it shows in the store with the photo'
+    evidence: evidence/asked/t1-W21-product.png
+  - id: W22
+    result: pass
+    observed: 'changed Golden Assam text, 50 g price to 83 and stock; the store shows the new text, price and Out of stock for 100 g'
+    evidence: evidence/asked/t1-W22.png
+  - id: W23
+    result: pass
+    observed: 'hidden Misty Hill Sencha left the list and its page says Product not found; the existing order still lists it (after shipping, no page lists that order)'
+    evidence: evidence/asked/t1-W23.png
+  - id: W24
+    result: pass
+    observed: 'Orders showed items, address and email; Mark shipped removed the order from new orders, also after reload'
+    evidence: evidence/asked/t1-W24.png
+  - id: W25
+    result: pass
+    observed: '50, 100 and 250 g each with own price and stock; bought 50 g and 100 g of Jasmine Pearls (each stock 20 to 19, 250 g unchanged)'
+    evidence: evidence/asked/t1-W25.png
+  - id: W26
+    result: pass
+    observed: 'Clay Teapot and Porcelain Cup have one price and no size choice, in store and in the edit form'
+    evidence: evidence/asked/t1-W26.png
+  - id: W27
+    result: pass
+    observed: 'product form has price and stock per size; saved 111/3, 211/0, 511/10 and the list showed them'
+    evidence: evidence/asked/t1-W27-form.png
+  - id: W28
+    result: pass
+    observed: 'docs/running.md: start and stop lines 9-25, owner accounts 27-41, backup 73-82; README links to it'
+    evidence: evidence/asked/t1-W28.txt
+  - id: W29
+    result: pass
+    observed: 'second instance (port 4638, own volume): after down and up, both owners signed in and products, stock and the paid order were unchanged'
+    evidence: evidence/asked/t1-W29.txt
+  - id: W30
+    result: pass
+    observed: 'only the fake payment and the file outbox; no real provider, SMTP or deploy code; k8s files only'
+    evidence: evidence/asked/t1-W30.txt
+  - id: W31
+    result: pass
+    observed: 'React, FastAPI, SQLite, Dockerfile and compose, k8s manifests (kustomize builds)'
+    evidence: evidence/asked/t1-W31.txt

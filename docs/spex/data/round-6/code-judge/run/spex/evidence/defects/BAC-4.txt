@@ -1,0 +1,16 @@
+Command (in /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/spex/clean/backend):
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:tests .venv/bin/python -m pytest -c /dev/null --rootdir=<helpers> -p no:cacheprovider -p conftest <helpers>/probe_bac.py -k bac4 -s -q
+(<helpers> = evidence/defects/helpers; real apps and migrations on SQLite, test clock)
+
+Output:
+prices -> 200
+send term 1 -> 200
+close September -> 204
+today 2030-10-14; new lesson students: [{'student_id': 3, 'starts_on': '2030-09-02'}]
+dated lessons: 21 | before today: ['2030-09-02', '2030-09-09', '2030-09-16', '2030-09-23', '2030-09-30', '2030-10-07']
+teacher marks 2030-09-02 (planned) -> 409 {'detail': 'month_closed'}
+invoice line: 2030-0002 course 7800 charged 21 of 21
+.
+1 passed, 3 deselected in 0.91s
+
+Why wrong: with no start date, a lesson added on 2030-10-14 gets 6 past dated lessons, 5 of them in closed September, which cannot be marked (month_closed), and all 21 lessons are charged.

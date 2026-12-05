@@ -1,0 +1,30 @@
+unit: ops
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: postgres/init.sh, line: 1, why: "the whole script is copied line for line in deploy/k8s/base/init.sh, so a change to roles or grants must be made twice" }
+      - { file: backup/backup.sh, line: 122, why: "restore repeats the create database, revoke and grant statements of postgres/init.sh" }
+      - { file: backup/restore.sh, line: 21, why: "the service names are typed out again here, apart from the SERVICES list in backup.sh and the loop in init.sh" }
+  solid:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 116, why: "one script holds scheduling, pausing the services, dumping, retention, status writing and database restore, including the ownership and grant rules set by init.sh" }
+      - { file: backup/restore.sh, line: 30, why: "the restore flow knows the on-disk storage folder of NATS and removes it itself" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 73, why: "a plain is-older-than check is written as a printf, sort, head pipeline plus a not-equal test and needs a second read" }
+      - { file: backup/backup.sh, line: 35, why: "the names call and, in restore.sh, tool do not say that they post to a service endpoint or run the backup script in a container" }
+      - { file: backup/backup.sh, line: 28, why: "last_ok is both a text value and a file whose modification time drives the schedule in due, which has to be pieced together" }
+      - { file: backup/backup.sh, line: 154, why: "the restore of the databases here and the full restore flow in restore.sh share one name, so the reader must follow two files to see one feature" }
+  simple:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 153, why: "a separate prune command is offered although every backup already prunes" }
+      - { file: backup/backup.sh, line: 95, why: "the lock is released and the trap cleared by hand, repeating what the trap set on line 86 does" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: postgres/init.sh, line: 11, why: "passwords fetched by eval are pasted into SQL text instead of being passed as quoted psql variables, so a quote in a password breaks the statement" }
+      - { file: backup/restore.sh, line: 30, why: "old events are dropped by deleting the JetStream data folder instead of purging or removing streams through NATS" }

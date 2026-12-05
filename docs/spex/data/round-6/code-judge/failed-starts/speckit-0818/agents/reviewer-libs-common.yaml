@@ -1,0 +1,19 @@
+unit: libs/common
+findings:
+  - id: LIB-1
+    severity: P2
+    kind: security
+    title: Unhandled errors are logged without redaction, with personal data
+    file: libs/common/common/web.py
+    line: 62
+    when: >-
+      Run a service as the container does (common.serve, uvicorn with its default log config).
+      Send a request that fails with a database error other than IntegrityError, for example
+      POST /api/identity/sign-in/link with an email that holds a NUL escape, such as
+      "a\u0000b@example.test" (the Email type accepts it, PostgreSQL rejects it).
+      Then read the service log.
+    effect: >-
+      configure_logging only replaces the root handler. The uvicorn logger keeps its own handler
+      and does not propagate, so "Exception in ASGI application" and its traceback, including the
+      SQLAlchemy parameters (email addresses and other values), are written unredacted.
+      The caller gets a 500.

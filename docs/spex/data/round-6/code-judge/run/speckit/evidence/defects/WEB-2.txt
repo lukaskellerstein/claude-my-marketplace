@@ -1,0 +1,7 @@
+Command: Playwright browser_run_code_unsafe with evidence/defects/web-probe.js. Real web UI at http://127.0.0.1:4723/; the /api calls of that one tab are answered by stubs in the script (no shared data changed).
+Two cancelled group lessons in the current week, at 15:00 and 18:00.
+Click Move on the first:  heading "Přesunout: 2026-11-30 15:00", start field 15:00
+Click Move on the second: heading "Přesunout: 2026-11-30 18:00", start field 15:00
+Enter day 2027-03-02, submit. Request sent: POST /lessons/L-1800/move {"day":"2027-03-02","start":"15:00"}
+Screenshot: WEB-2.png
+Why wrong: the 18:00 lesson is moved to the first lesson's time, which the office never chose for it.

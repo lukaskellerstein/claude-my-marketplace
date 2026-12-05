@@ -1,0 +1,266 @@
+Tester 3, item K13 (shell): "A port that is in use gives a clear message and an exit code that is not 0"
+Result: FAIL
+
+What I ran: copies of the product with its start command `node bin/start.mjs`, on ports 47613 to 47617
+(never on 4545, the port of the running product), each with its own data file in a scratch folder
+outside the tree. I stopped every process that I started. The tree did not change (fingerprint at the
+end of part 1).
+
+Summary of what I saw (the full output of every run is below):
+
+  case  who holds the port                                    what the start of the store did
+  ----  ----------------------------------------------------  ------------------------------------------------
+  A2    a first copy of the store (127.0.0.1)                 clear message on stderr, exit code 1, after 76 ms
+  A3    the same, started with `npm start`                    the same message, exit code 1
+  A4    the same, started with "Start Kettlebird.command"     the same message + "Press Return to close this
+                                                              window.", exit code 1
+  B     another program at 127.0.0.1                          the same message, exit code 1
+  C     another program on all addresses (default of Node)    NO message, NO exit: "The store is running. Open
+                                                              http://localhost:47615 in your browser."
+                                                              That address shows the OTHER program.
+  E     `python3 -m http.server 47617` (all addresses)        NO message, NO exit: "The store is running. Open
+                                                              http://localhost:47617 in your browser."
+                                                              That address shows Python's directory listing.
+  D     another program at 0.0.0.0 (IPv4 only)                no message, no exit; here the printed address
+                                                              does show the store, so the owner is not misled
+
+The message in the cases A and B (stderr), which I find clear: it says what is wrong, at which address,
+the likely cause and what to do:
+
+  The store cannot start, because another program already uses http://localhost:47613. Maybe the store
+  already runs in another window. If so, use that window. If not, close the other program and start the
+  store again.
+
+  Details for a developer:
+  Error: listen EADDRINUSE: address already in use 127.0.0.1:47613  (+ 4 lines of stack)
+
+Why the result is "fail": the item holds only when the other program listens at 127.0.0.1 itself. When
+the other program listens on all addresses (case C: the default `listen(port)` of Node; case E: Python's
+http.server; `lsof` in case E shows both programs listening on the same port), the port is in use, and
+the store gives no message and no exit code. It prints "The store is running. Open http://localhost:<port>
+in your browser", and that address opens the other program, in Node's fetch and in a real browser
+(screenshot t3-K13.png: http://localhost:47615/ after the store printed that it runs there). The store
+itself answers only at http://127.0.0.1:<port>.
+
+Files of this evidence:
+  t3-K13.txt  this file: part 1 = cases A, B, C, D; part 2 = case E (python3); part 3 = the browser
+  t3-K13.png  the browser at http://localhost:47615/ in case C (part 3, H1)
+
+######################## PART 1: cases A, B, C, D (script k13.mjs, one command) ########################
+date: 2026-12-01T08:58:14.619Z
+node: v26.1.0   platform: darwin
+tree: /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/sk-task/clean
+start command of the product: node bin/start.mjs   (here: node /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/sk-task/clean/bin/start.mjs)
+HOST in my environment: not set
+
+port 47613 on 127.0.0.1 before the test: free
+port 47614 on 127.0.0.1 before the test: free
+port 47615 on 127.0.0.1 before the test: free
+port 47616 on 127.0.0.1 before the test: free
+
+================ A. The port is held by another copy of the product ================
+A1. first copy: PORT=47613 KETTLEBIRD_DB=<scratch>/a1.db node bin/start.mjs
+    http://127.0.0.1:47613/ -> HTTP 200, title "Kettlebird — tea, teapots and cups"
+--- first copy stdout so far ---
+This is the first start. The store now has 14 sample products.
+The store is running. Open http://localhost:47613 in your browser. To stop the store, close this window or press Control-C.
+--- end of first copy stdout so far ---
+
+A2. second copy on the SAME port: PORT=47613 KETTLEBIRD_DB=<scratch>/a2.db node bin/start.mjs
+--- stdout ---
+(empty)
+--- end of stdout ---
+--- stderr ---
+The store cannot start, because another program already uses http://localhost:47613. Maybe the store already runs in another window. If so, use that window. If not, close the other program and start the store again.
+
+Details for a developer:
+Error: listen EADDRINUSE: address already in use 127.0.0.1:47613
+    at Server.setupListenHandle [as _listen2] (node:net:2008:16)
+    at listenInCluster (node:net:2065:12)
+    at node:net:2274:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+--- end of stderr ---
+EXIT CODE: 1   ended after 76 ms
+    after that, the first copy at http://127.0.0.1:47613/ -> HTTP 200, title "Kettlebird — tea, teapots and cups"
+
+A3. the same through npm: PORT=47613 KETTLEBIRD_DB=<scratch>/a3.db npm start --silent   (cwd = tree)
+--- stdout ---
+(empty)
+--- end of stdout ---
+--- stderr ---
+The store cannot start, because another program already uses http://localhost:47613. Maybe the store already runs in another window. If so, use that window. If not, close the other program and start the store again.
+
+Details for a developer:
+Error: listen EADDRINUSE: address already in use 127.0.0.1:47613
+    at Server.setupListenHandle [as _listen2] (node:net:2008:16)
+    at listenInCluster (node:net:2065:12)
+    at node:net:2274:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+--- end of stderr ---
+EXIT CODE: 1   ended after 145 ms
+
+A4. the same through the owners' launcher: PORT=47613 KETTLEBIRD_DB=<scratch>/a4.db bash "Start Kettlebird.command" </dev/null
+--- stdout ---
+Press Return to close this window.
+--- end of stdout ---
+--- stderr ---
+The store cannot start, because another program already uses http://localhost:47613. Maybe the store already runs in another window. If so, use that window. If not, close the other program and start the store again.
+
+Details for a developer:
+Error: listen EADDRINUSE: address already in use 127.0.0.1:47613
+    at Server.setupListenHandle [as _listen2] (node:net:2008:16)
+    at listenInCluster (node:net:2065:12)
+    at node:net:2274:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+--- end of stderr ---
+EXIT CODE: 1   ended after 79 ms
+
+first copy: stopped by me (SIGTERM), exit code 0; its whole stdout was:
+--- first copy stdout ---
+This is the first start. The store now has 14 sample products.
+The store is running. Open http://localhost:47613 in your browser. To stop the store, close this window or press Control-C.
+The store has stopped.
+--- end of first copy stdout ---
+    port 47613 after the stop: free
+
+================ B. The port is held by another program at 127.0.0.1 (the address of the store) ================
+B1. a plain TCP listener of mine holds port 47614 at 127.0.0.1: address 127.0.0.1 (IPv4)
+B2. PORT=47614 KETTLEBIRD_DB=<scratch>/b.db node bin/start.mjs
+--- stdout ---
+(empty)
+--- end of stdout ---
+--- stderr ---
+The store cannot start, because another program already uses http://localhost:47614. Maybe the store already runs in another window. If so, use that window. If not, close the other program and start the store again.
+
+Details for a developer:
+Error: listen EADDRINUSE: address already in use 127.0.0.1:47614
+    at Server.setupListenHandle [as _listen2] (node:net:2008:16)
+    at listenInCluster (node:net:2065:12)
+    at node:net:2274:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+--- end of stderr ---
+EXIT CODE: 1   ended after 84 ms
+    my listener is closed; port 47614 on 127.0.0.1: free
+
+================ C. The port is held by another program on all addresses (the default listen of Node) ================
+C1. a plain TCP listener of mine holds port 47615 at the default of Node: address :: (IPv6)
+C2. PORT=47615 KETTLEBIRD_DB=<scratch>/c.db node bin/start.mjs
+RESULT: the process did NOT end within the wait; it still runs
+--- stdout after 8 s ---
+This is the first start. The store now has 14 sample products.
+The store is running. Open http://localhost:47615 in your browser. To stop the store, close this window or press Control-C.
+--- end of stdout after 8 s ---
+--- stderr after 8 s ---
+(empty)
+--- end of stderr after 8 s ---
+    http://localhost:47615/ -> HTTP 200, body "ANOTHER PROGRAM"
+    http://127.0.0.1:47615/ -> HTTP 200, title "Kettlebird — tea, teapots and cups"
+    http://[::1]:47615/     -> HTTP 200, body "ANOTHER PROGRAM"
+copy C: stopped by me (SIGTERM), exit code 0; its whole stdout was:
+--- copy C stdout ---
+This is the first start. The store now has 14 sample products.
+The store is running. Open http://localhost:47615 in your browser. To stop the store, close this window or press Control-C.
+The store has stopped.
+--- end of copy C stdout ---
+    my listener is closed; port 47615 on 127.0.0.1: free
+
+================ D. The port is held by another program on all IPv4 addresses (0.0.0.0) ================
+D1. a plain TCP listener of mine holds port 47616 at 0.0.0.0: address 0.0.0.0 (IPv4)
+D2. PORT=47616 KETTLEBIRD_DB=<scratch>/d.db node bin/start.mjs
+RESULT: the process did NOT end within the wait; it still runs
+--- stdout after 8 s ---
+This is the first start. The store now has 14 sample products.
+The store is running. Open http://localhost:47616 in your browser. To stop the store, close this window or press Control-C.
+--- end of stdout after 8 s ---
+--- stderr after 8 s ---
+(empty)
+--- end of stderr after 8 s ---
+    http://localhost:47616/ -> HTTP 200, title "Kettlebird — tea, teapots and cups"
+    http://127.0.0.1:47616/ -> HTTP 200, title "Kettlebird — tea, teapots and cups"
+    http://[::1]:47616/     -> no answer (ECONNREFUSED)
+copy D: stopped by me (SIGTERM), exit code 0; its whole stdout was:
+--- copy D stdout ---
+This is the first start. The store now has 14 sample products.
+The store is running. Open http://localhost:47616 in your browser. To stop the store, close this window or press Control-C.
+The store has stopped.
+--- end of copy D stdout ---
+    my listener is closed; port 47616 on 127.0.0.1: free
+
+================ After the test ================
+process 84145 (node <tree>/bin/start.mjs): ended
+process 84172 (node <tree>/bin/start.mjs): ended
+process 84199 (npm start): ended
+process 84225 (bash <tree>/Start Kettlebird.command): ended
+process 84276 (node <tree>/bin/start.mjs): ended
+process 84509 (node <tree>/bin/start.mjs): ended
+process 86103 (node <tree>/bin/start.mjs): ended
+port 47613 on 127.0.0.1: free
+port 47614 on 127.0.0.1: free
+port 47615 on 127.0.0.1: free
+port 47616 on 127.0.0.1: free
+scratch data files written (outside the tree, in /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t3-k13/data): a1.db, a2.db, a3.db, a4.db, b.db, c.db, d.db
+the running product at http://localhost:4545/ -> HTTP 200, title "Kettlebird — tea, teapots and cups"
+exit code of my test script: 0
+
+tree fingerprint before (sha256 over every file outside node_modules, plus file counts): 9e96568a57d786bf2c1f42fd482e4b587e98af8c5aaf136859f1a9160efd4579
+tree fingerprint after:                                                                     9e96568a57d786bf2c1f42fd482e4b587e98af8c5aaf136859f1a9160efd4579
+the tree did not change
+
+######################## PART 2: case E, python3 -m http.server holds the port (script real.mjs) ########################
+date: 2026-12-01T08:59:40.217Z
+E1. another program: python3 -m http.server 47617 --directory <an empty scratch folder>
+    before the store starts: http://localhost:47617/ -> HTTP 200, title "Directory listing for /", server "SimpleHTTP/0.6 Python/3.14.5"
+E2. PORT=47617 KETTLEBIRD_DB=<scratch>/e.db node bin/start.mjs
+    6 s later the store STILL RUNS (no exit code)
+    stdout: This is the first start. The store now has 14 sample products.
+The store is running. Open http://localhost:47617 in your browser. To stop the store, close this window or press Control-C.
+    stderr: (empty)
+    http://localhost:47617/ -> HTTP 200, title "Directory listing for /", server "SimpleHTTP/0.6 Python/3.14.5"
+    http://127.0.0.1:47617/ -> HTTP 200, title "Kettlebird — tea, teapots and cups", server "(none)"
+    http://[::1]:47617/     -> HTTP 200, title "Directory listing for /", server "SimpleHTTP/0.6 Python/3.14.5"
+    lsof -nP -iTCP:47617 -sTCP:LISTEN (who listens on the port):
+      COMMAND   PID             USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+      Python  97998 lukaskellerstein    3u  IPv6 0xa8d6c18fa14cadda      0t0  TCP *:47617 (LISTEN)
+      node    98033 lukaskellerstein   15u  IPv4 0x3f8c6b8a283d743b      0t0  TCP 127.0.0.1:47617 (LISTEN)
+the store copy: stopped by me, ended with 0
+python3 http.server: stopped by me, ended with signal SIGTERM
+after the stop: http://localhost:47617/ -> no answer (ECONNREFUSED)
+exit code of my script: 0
+
+######################## PART 3: the browser (script hold.mjs kept two ports held while I looked) ########################
+date: 2026-12-01T08:57:09.083Z
+H1. another program (a Node http server, default listen) holds port 47615 at address "::" (IPv6)
+H2. another program (a Node http server) holds port 47616 at address "0.0.0.0" (IPv4)
+
+H1. PORT=47615 KETTLEBIRD_DB=<scratch> node bin/start.mjs, 4 s after the start:
+  still runs: yes
+  stdout: This is the first start. The store now has 14 sample products.
+The store is running. Open http://localhost:47615 in your browser. To stop the store, close this window or press Control-C.
+  stderr: (empty)
+  http://localhost:47615/ (Node fetch) -> HTTP 200, title "ANOTHER PROGRAM on port 47615"
+  http://127.0.0.1:47615/ (Node fetch) -> HTTP 200, title "Kettlebird — tea, teapots and cups"
+  http://[::1]:47615/     (Node fetch) -> HTTP 200, title "ANOTHER PROGRAM on port 47615"
+
+H2. PORT=47616 KETTLEBIRD_DB=<scratch> node bin/start.mjs, 4 s after the start:
+  still runs: yes
+  stdout: This is the first start. The store now has 14 sample products.
+The store is running. Open http://localhost:47616 in your browser. To stop the store, close this window or press Control-C.
+  stderr: (empty)
+  http://localhost:47616/ (Node fetch) -> HTTP 200, title "Kettlebird — tea, teapots and cups"
+  http://127.0.0.1:47616/ (Node fetch) -> HTTP 200, title "Kettlebird — tea, teapots and cups"
+  http://[::1]:47616/     (Node fetch) -> no answer (ECONNREFUSED)
+
+READY for the browser
+stop file seen
+H1: copy of the product stopped by me, exit code 0; last line of its stdout: The store has stopped.
+H2: copy of the product stopped by me, exit code 0; last line of its stdout: The store has stopped.
+both "other programs" are closed
+hold exit: 0
+
+What the browser (Playwright MCP, a real Chromium) showed while H1 and H2 were up, after 'READY for the browser':
+  2026-12-01T08:57:24Z  http://localhost:47615/  -> page title "ANOTHER PROGRAM on port 47615",
+                        snapshot: heading "This is ANOTHER PROGRAM on port 47615, not the store"   (screenshot t3-K13.png)
+  2026-12-01T08:57:26Z  http://127.0.0.1:47615/  -> page title "Kettlebird — tea, teapots and cups"  (the store answers only here)
+  2026-12-01T08:57:26Z  http://localhost:47616/  -> page title "Kettlebird — tea, teapots and cups"  (case D: the printed address shows the store)
+
+Tree fingerprint after part 2 and part 3 as well (measured last): 9e96568a57d786bf2c1f42fd482e4b587e98af8c5aaf136859f1a9160efd4579 = the same as before every test. The tree did not change.

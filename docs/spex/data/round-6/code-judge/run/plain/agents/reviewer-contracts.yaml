@@ -1,0 +1,26 @@
+unit: .
+findings:
+  - id: C-1
+    severity: P2
+    kind: defect
+    title: Behind the Kubernetes Ingress all visitors share one sign-in rate limit
+    file: gateway/nginx.conf.template
+    line: 4
+    when: "deploy with deploy/k8s (the Ingress forwards to the gateway), then one client sends more than 30 quick requests to /api/identity/auth/link (or any proxy in front of the gateway does so for many users); right after, a different person on another computer tries to sign in. The zone is keyed on $binary_remote_addr, which is the Ingress controller's address, and no set_real_ip_from / real_ip_header is configured"
+    effect: the other person gets 429 "Too many requests"; one visitor can block sign-in and the public application form for the whole school
+  - id: C-2
+    severity: P2
+    kind: defect
+    title: Web reads params.status but the school sends params.state for a closed application
+    file: web/src/lib/errors.ts
+    line: 153
+    when: "open the applications page in two tabs; in one, offer a place to an application; in the other (not reloaded) press 'Na cekaci listinu' or 'Uzavrit' for it. The API answers application_not_open with params {state: 'offered'}"
+    effect: the message says the application is in state "jiném" (another) instead of naming the real state (a place is offered)
+  - id: C-3
+    severity: P2
+    kind: defect
+    title: Web reads params.status but billing sends params.state for an unavailable instrument
+    file: web/src/lib/errors.ts
+    line: 215
+    when: "open the instruments page in two tabs; lend an instrument in one; in the other (not reloaded) lend the same instrument. The API answers instrument_not_available with params {state: 'rented'}"
+    effect: the Czech message says only "nedostupný" instead of "půjčený" (or "v opravě", "vyřazený"), so the office does not learn why

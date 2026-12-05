@@ -1,0 +1,10 @@
+command (from evidence/defects/helpers): PYTHONPATH=<tree>/backend:<tree>/backend/tests:. <tree>/backend/.venv/bin/python -m pytest -p conftest -s test_bac.py::test_bac7
+
+
+trial invited on group lesson 2026-09-21 -> waiting
+POST /applications/{id}/offer slot_id -> 500 Internal Server Error
+exception: IntegrityError (sqlite3.IntegrityError) UNIQUE constraint failed: lesson_students.lesson_id, lesson_students.student_id
+.
+1 passed in 0.44s
+
+WHY WRONG: offering the group place to a child with a trial lesson in it ends in HTTP 500 (unique constraint), so the place cannot be offered.

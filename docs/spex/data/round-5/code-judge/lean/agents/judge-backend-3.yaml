@@ -1,0 +1,28 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/admin.py, line: 30, why: "the name constraint with its control-character pattern is a copy of the Text type in app/orders.py" }
+      - { file: app/admin.py, line: 36, why: "the list of product kinds is written again, though KINDS exists in app/db.py" }
+      - { file: app/db.py, line: 15, why: "the kinds and the sizes in the schema repeat the KINDS and TEA_SIZES constants by hand" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/orders.py, line: 92, why: "order pricing depends on a raw SQL fragment from the catalogue module and on its table aliases p and v" }
+      - { file: app/orders.py, line: 142, why: "the route handler validates the basket, writes the order and lines, changes stock and starts the payment" }
+      - { file: app/settlement.py, line: 45, why: "the module for order state changes also composes the wording and layout of the confirmation email" }
+      - { file: app/admin.py, line: 162, why: "one function checks the image type, writes the file, updates the database and builds the API answer, raising HTTP errors" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/admin.py, line: 21, why: "a product variant is called Entry here but Variant in the catalogue and in the table, so the reader has to map the two" }
+      - { file: app/admin_orders.py, line: 43, why: "the response models are filled by nested comprehensions over model_fields inside a list comprehension, which needs a second read" }
+      - { file: app/admin.py, line: 76, why: "the name _row does not say that it loads a product or raises 404" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: app/main.py, line: 57, why: "database, clock and payments are put on untyped app.state and re-annotated by hand in handlers, not provided through FastAPI dependencies" }
+      - { file: app/orders.py, line: 79, why: "the order status is declared as a plain str although it has a fixed set of values, so the contract is weaker than the code" }
+      - { file: app/auth.py, line: 88, why: "status answers are returned as loose dict[str, str] instead of a declared response model" }

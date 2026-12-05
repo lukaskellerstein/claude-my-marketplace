@@ -1,0 +1,17 @@
+services:
+  gateway:
+    image: cj6bmad-gateway:latest
+  web:
+    image: cj6bmad-web:latest
+  identity:
+    image: cj6bmad-identity:latest
+  school:
+    image: cj6bmad-school:latest
+  billing:
+    image: cj6bmad-billing:latest
+  messages:
+    image: cj6bmad-messages:latest
+    volumes:
+      - /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/bmad/evidence/defects/ROO-1-work/outbox:/outbox
+  nats:
+    image: cj6bmad-nats:latest

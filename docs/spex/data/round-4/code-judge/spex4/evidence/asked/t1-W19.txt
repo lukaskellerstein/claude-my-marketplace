@@ -1,0 +1,35 @@
+## accounts in a fresh seeded data file before setup:
+0
+## running product (4611) data file accounts:
+0
+## npm run account with no args
+Použití: npm run account -- <e-mail>. Heslo se pak zadá v terminálu.
+exit=2
+## password in args refused
+Heslo do příkazu nepište, zůstalo by v historii terminálu. Použití: npm run account -- <e-mail>. Heslo se pak zadá v terminálu.
+exit=2
+## too short
+Heslo pro jana@kettlebird.cz: 
+Heslo musí mít aspoň 12 znaků. Nic se nezměnilo.
+exit=1
+## owner 1
+Heslo pro jana@kettlebird.cz: 
+Heslo znovu: 
+Účet jana@kettlebird.cz je přidán.
+exit=0
+## owner 2
+Heslo pro petr@kettlebird.cz: 
+Heslo znovu: 
+Účet petr@kettlebird.cz je přidán.
+exit=0
+## accounts after setup (hash prefix only):
+1|jana@kettlebird.cz|scrypt$32768...
+2|petr@kettlebird.cz|scrypt$32768...
+
+## Browser sign-in on the second instance (http://localhost:4691, same tree, separate data file), each in a fresh browser context:
+default guess admin@kettlebird.cz / admin -> stays on /admin/sign-in, "Špatný e-mail nebo heslo."
+default guess admin / password -> stays on /admin/sign-in (not an email; form not accepted)
+jana@kettlebird.cz with petr's password -> stays on /admin/sign-in, "Špatný e-mail nebo heslo."
+jana@kettlebird.cz with her own password -> /admin "Zboží · Administrace"  (screenshot t1-W19.png)
+petr@kettlebird.cz with his own password -> /admin "Zboží · Administrace"
+## Running product (4611) data file: 0 accounts; /admin shows only the sign-in form, no setup page in the browser.

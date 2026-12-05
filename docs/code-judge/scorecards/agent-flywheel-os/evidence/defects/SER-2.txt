@@ -1,0 +1,40 @@
+FINDING SER-2
+
+COMMAND
+cd <run folder>/evidence/defects && UNIT=<run folder>/clean/services/flywheel-api PYTHONDONTWRITEBYTECODE=1 $UNIT/.venv/bin/python -B SER-2.py
+(the helper script is SER-2.py, beside this file; the tree was not changed)
+
+OUTPUT
+run run-1: MLflow answered 403: Permission denied
+run run-1: MLflow answered 403: Permission denied
+1. B alone, on a fresh API: nobody has read the job before
+  B GET /api/usecases/sample/evaluations/job-1 -> 200
+      tasks_detail: 'MLflow answered 403: Permission denied'
+      tasks: null
+  B GET /api/usecases/sample/evaluations/job-1/tasks/export-data -> 422
+      body: {"detail": "evaluation 'job-1' has no results yet: MLflow answered 403: Permission denied"}
+  MLflow calls with B's token: 2, each answered 403
+
+2. A first, then B, on a fresh API
+  A GET /api/usecases/sample/evaluations/job-1 -> 200
+      tasks_detail: None
+      tasks: [{"id": "export-data", "reward": 0.0, "judges": {"must_mention": {"value": false, "rationale": "missing: CSV", "error": null}, "style": {"value": true, "rationale": "follows the guide", "error": null}}}, {"id": "pricing", "reward": 1.0, "judges": {"must_mention": {"value": true, "rationale": "mentions every expected fact", "error": null}}}, {"id": "unscored", "reward": null, "judges": {}}]
+  A GET /api/usecases/sample/evaluations/job-1/tasks/export-data -> 200
+      task (verdicts, rationales): {"id": "export-data", "reward": 0.0, "judges": {"must_mention": {"value": false, "rationale": "missing: CSV", "error": null}, "style": {"value": true, "rationale": "follows the guide", "error": null}}}
+      answer: [{"path": "output/answer.md", "size": 43, "text": "Reports export at most 10,000 rows, as CSV.", "truncated": false}]
+      steps: 5, the first: {"kind": "tool", "tool": "Grep", "input": "export resources/kb", "error": false}
+      run (cost): {"exit_code": 0, "duration_s": 27.5, "num_turns": 4, "model": "enmaas-glm-5-3", "cost_usd": 0.0, "cost_source": "harness:estimate", "error_class": null, "tokens": {"input": 3107, "output": 769, "cache_read": 45568, "cache_create": null}}
+  MLflow calls with A's token: 7
+  B GET /api/usecases/sample/evaluations/job-1 -> 200
+      tasks_detail: None
+      tasks: [{"id": "export-data", "reward": 0.0, "judges": {"must_mention": {"value": false, "rationale": "missing: CSV", "error": null}, "style": {"value": true, "rationale": "follows the guide", "error": null}}}, {"id": "pricing", "reward": 1.0, "judges": {"must_mention": {"value": true, "rationale": "mentions every expected fact", "error": null}}}, {"id": "unscored", "reward": null, "judges": {}}]
+  B GET /api/usecases/sample/evaluations/job-1/tasks/export-data -> 200
+      task (verdicts, rationales): {"id": "export-data", "reward": 0.0, "judges": {"must_mention": {"value": false, "rationale": "missing: CSV", "error": null}, "style": {"value": true, "rationale": "follows the guide", "error": null}}}
+      answer: [{"path": "output/answer.md", "size": 43, "text": "Reports export at most 10,000 rows, as CSV.", "truncated": false}]
+      steps: 5, the first: {"kind": "tool", "tool": "Grep", "input": "export resources/kb", "error": false}
+      run (cost): {"exit_code": 0, "duration_s": 27.5, "num_turns": 4, "model": "enmaas-glm-5-3", "cost_usd": 0.0, "cost_source": "harness:estimate", "error_class": null, "tokens": {"input": 3107, "output": 769, "cache_read": 45568, "cache_create": null}}
+  MLflow calls with B's token after A's reads: []
+  MLflow calls at all during B's reads: 0
+
+WHY THIS IS WRONG
+MLflow answers B with 403, and alone B gets no tasks and a 422. After A's reads B gets every verdict and rationale, the answer file, the steps and the cost, and MLflow is not asked once with B's token: the cache skips B's MLflow rights.

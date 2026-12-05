@@ -1,0 +1,31 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: songthrush/school/joining.py, line: 189, why: "the lookup of a group course or instrument name is written again in timetable.where and in other modules" }
+      - { file: songthrush/school/makeups.py, line: 201, why: "the room and building name lookup repeats what joining._where and timetable.where already do" }
+      - { file: songthrush/school/makeups.py, line: 43, why: "the CANCELLED constant is defined here and again in attendance.py, with a third meaning of the name in billing_feed.py" }
+      - { file: songthrush/school/billing_feed.py, line: 230, why: "refresh only forwards to tell and adds nothing" }
+  solid:
+    level: 3
+    reasons:
+      - { file: songthrush/school/planning.py, line: 1, why: "one module holds time helpers, clash rules, confirmation holds, freed places, concert bookings and the creation of dated lessons" }
+      - { file: songthrush/school/timetable.py, line: 166, why: "import inside the function to get around a cycle between timetable, concerts and attendance" }
+      - { file: songthrush/school/timetable.py, line: 212, why: "second hidden cycle, between timetable, billing_feed and makeups" }
+      - { file: songthrush/school/joining.py, line: 399, why: "the route handler holds the trial rules, past-trial bookkeeping, row updates and the message to the parent" }
+      - { file: songthrush/school/makeups.py, line: 434, why: "the booking handler does debt blocking, locking, rule checks, lesson creation and the event in one body" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: songthrush/school/planning.py, line: 324, why: "_check is about 100 lines that validate input, count group places and gather many kinds of busy times in one pass" }
+      - { file: songthrush/school/planning.py, line: 640, why: "the name free reads as an adjective or a free time, but it records a freed place" }
+      - { file: songthrush/school/joining.py, line: 5, why: "datetime.date is imported twice, as date and as Day, and both names are used for field types" }
+      - { file: songthrush/school/planning.py, line: 461, why: "dated says nothing about turning a lesson into a Busy time span" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: songthrush/school/models.py, line: 127, why: "times of day are stored as 5-character strings instead of the PostgreSQL time type, so code parses them by hand" }
+      - { file: songthrush/school/models.py, line: 199, why: "nullable columns are typed as non-optional in Mapped, against how SQLAlchemy typing is meant to be used" }
+      - { file: songthrush/school/models.py, line: 195, why: "moments are stored as float seconds instead of a timestamp with time zone" }

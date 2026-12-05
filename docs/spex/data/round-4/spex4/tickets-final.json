@@ -1,0 +1,1430 @@
+[
+  {
+    "id": "kb-n11.3",
+    "title": "Free shipping for orders above the limit",
+    "description": "A new setting, the free-shipping limit, start 1 000 Kč, added by a schema step on a new and on a running store. The totals give shipping 0 Kč when the subtotal is more than the limit.",
+    "acceptance_criteria": "A subtotal of 1 000 Kč pays the shipping charge. A subtotal of 1 001 Kč ships free (0 Kč). An empty limit means no free shipping. Only the goods count, not the shipping. Basket, checkout, the saved order, the payment amount and the mail use the same shipping. A new store and a running store both get the limit 1 000 Kč. Paid orders, and pending orders saved before the upgrade, keep the shipping they saved.",
+    "spec_id": "specs/002-basket-and-checkout.md",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T22:36:41Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T22:39:37Z",
+    "started_at": "2026-12-01T22:38:19Z",
+    "closed_at": "2026-12-01T22:39:37Z",
+    "close_reason": "Schema step 12 adds settings.free_shipping_over (start 1000, NULL = off) on new and running stores. totalsOf gives shipping 0 when the subtotal is more than the limit; basket, checkout, saved order, payment amount and mail all read those totals. Tests: test/free-shipping.test.ts (6 tests: start value, 1000 pays / 1001 free, empty limit, only goods count, order+payment+mail, upgrade keeps saved shipping); checkout.test.ts flat-charge test now turns the limit off.",
+    "dependencies": [
+      {
+        "issue_id": "kb-n11.3",
+        "depends_on_id": "kb-n11",
+        "type": "parent-child",
+        "created_at": "2026-12-01T22:36:41Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 2,
+    "comment_count": 0,
+    "parent": "kb-n11"
+  },
+  {
+    "id": "kb-n11.2",
+    "title": "Every visit renews the basket cookie",
+    "description": "Each visit to a store page sets the basket cookie again for 400 days, so a basket ends only after 400 days with no visit (002 A16, D14).",
+    "acceptance_criteria": "Every store page (not /admin, not photos) that a visitor with a valid basket cookie opens sets the cookie again, with Max-Age=34560000 (400 days) and the same attributes.\nA new basket cookie also has Max-Age=34560000.\nA visitor with no basket cookie still gets no cookie.\nThe README tells the owners: the basket stays in the same browser until the order is paid, and ends after 400 days with no visit. Another phone or computer, a private window, or cleared cookies start with an empty basket.",
+    "spec_id": "specs/002-basket-and-checkout.md",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T22:13:39Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T22:18:11Z",
+    "started_at": "2026-12-01T22:16:39Z",
+    "closed_at": "2026-12-01T22:18:11Z",
+    "close_reason": "Each store page (not /admin, not /photos) now sends the basket cookie again for a valid basket id, with Max-Age=34560000 (400 days) and the same attributes; a new basket cookie lasts 400 days too; no basket cookie, or a cookie that is not a basket id, gets no cookie. README says the basket stays in one browser until paid and ends after 400 days with no visit. Spec D18 says what a store page is. Tests: test/basket-life.test.ts 'a new basket cookie lasts 400 days', 'every store page renews the basket cookie for 400 days, with the same id', 'the back office and the photos do not touch the basket cookie', 'a visitor with no basket cookie, or a cookie that is not a basket id, gets no cookie'; test/basket.test.ts 'the basket cookie is HttpOnly and holds only a random id'.",
+    "dependencies": [
+      {
+        "issue_id": "kb-n11.2",
+        "depends_on_id": "kb-n11",
+        "type": "parent-child",
+        "created_at": "2026-12-01T22:13:39Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 0,
+    "parent": "kb-n11"
+  },
+  {
+    "id": "kb-n11.1",
+    "title": "The basket lives through a night and a store restart",
+    "description": "The owners saw a basket empty the next morning. Tests prove that a basket stays until its order is paid (002 A15). If a test fails, fix the cause in this task.",
+    "acceptance_criteria": "The basket cookie has a Max-Age, so it does not end when the browser closes.\nA second app on the same data file, with the same cookie, shows the same lines in the same order.\nA cancelled payment, and a pending order that is left behind, leave the basket as it was.\nOnly a paid order, the visitor, or a product that sells out or is hidden takes a line out.\nIf a test fails, this task fixes the cause.",
+    "spec_id": "specs/002-basket-and-checkout.md",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T22:13:38Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T22:16:35Z",
+    "started_at": "2026-12-01T22:15:17Z",
+    "closed_at": "2026-12-01T22:16:35Z",
+    "close_reason": "No code change needed: the tests show the basket already lives. The cookie has Max-Age; a second app (npm start) on the same data file finds the same lines in the same order; a pending order left behind by a restart and a cancelled payment keep the basket; only a paid order, the visitor, or a sold-out or hidden product takes a line out. Tests: test/basket-life.test.ts (4 tests), and in test/orders.test.ts 'a cancelled payment pays no order, changes no stock, and keeps the basket'.",
+    "dependencies": [
+      {
+        "issue_id": "kb-n11.1",
+        "depends_on_id": "kb-n11",
+        "type": "parent-child",
+        "created_at": "2026-12-01T22:13:38Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 0,
+    "parent": "kb-n11"
+  },
+  {
+    "id": "kb-0gl",
+    "title": "Checkout form with shipping and total",
+    "description": "Checkout page: name, street and number, city, postal code, email; lines, subtotal, flat shipping charge from the settings, total.",
+    "acceptance_criteria": "Basket and checkout show each line, the subtotal, the shipping charge and the total.\nThe shipping charge is a setting with the start value 99 Kč, one charge for each order.\nCheckout asks for name, street and number, city, postal code (5 digits, a space allowed) and email.\nThere is no country field. The page says that Kettlebird ships only inside Czechia.\nA missing or wrong field shows a message next to it and keeps what the person typed.\nAn empty basket cannot go to checkout.",
+    "spec_id": "specs/002-basket-and-checkout.md",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T21:44:02Z",
+    "started_at": "2026-12-01T21:41:46Z",
+    "closed_at": "2026-12-01T21:44:02Z",
+    "close_reason": "Settings table (schema step 3) with shipping 99 Kč; basket and checkout pages show lines, subtotal, one shipping charge and total; checkout form (name, street with number, city, postal code 5 digits with optional space, email), no country, ships-only-in-Czechia note; errors next to each field, typed values kept (422); empty basket goes back to /basket. Tests: test/checkout.test.ts.",
+    "dependencies": [
+      {
+        "issue_id": "kb-0gl",
+        "depends_on_id": "kb-add",
+        "type": "blocks",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-0gl",
+        "depends_on_id": "kb-n11",
+        "type": "parent-child",
+        "created_at": "2026-12-01T21:27:07Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 2,
+    "comment_count": 0,
+    "parent": "kb-n11"
+  },
+  {
+    "id": "kb-0o2",
+    "title": "Photo upload into the data file",
+    "description": "Upload or replace the photo of a product. The photo is kept in the data file.",
+    "acceptance_criteria": "An owner uploads a photo when adding a product, and replaces it later.\nThe photo is kept in the data file, and the store shows it at once.\nA file that is not JPEG, PNG or WebP, or is over 5 MB, shows a message and saves nothing.",
+    "spec_id": "specs/003-back-office-teas.md",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T22:07:09Z",
+    "started_at": "2026-12-01T22:04:22Z",
+    "closed_at": "2026-12-01T22:07:09Z",
+    "close_reason": "The product form is multipart with a photo input (JPEG, PNG, WebP). The server reads it with Response.formData() (src/http.ts readAnyForm, 20 MB body limit), checks the type from the first bytes and the size (5 MB) in src/product-form.ts, and keeps the photo in the products table. No file keeps the old photo. Schema step 8 adds photo_version, so the store photo URL changes with each new photo. Tests: test/admin-photo.test.ts (6 tests); store-page test updated for the ?v= URL.",
+    "dependencies": [
+      {
+        "issue_id": "kb-0o2",
+        "depends_on_id": "kb-63h",
+        "type": "blocks",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-0o2",
+        "depends_on_id": "kb-h3n",
+        "type": "parent-child",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 0,
+    "comment_count": 0,
+    "parent": "kb-h3n"
+  },
+  {
+    "id": "kb-12c",
+    "title": "004 Back office orders",
+    "acceptance_criteria": "A1 The order list shows only paid orders, with order number, date, name, total and state. New orders come first, newest first. Shipped orders follow.\nA2 The order page shows each item with amount and price, the shipping charge, the total, and the name, address and email of the customer.\nA3 \"Odesláno\" (mark as shipped) moves an order from new to shipped and keeps the date. It works once. A shipped order stays in the list.\nA4 The settings page changes the shipping charge (whole koruny, 0 or more), the free-shipping limit (whole koruny, or empty for no free shipping), the terms text, the privacy text, and the sender address of the mails. Basket, checkout, the terms page, the privacy page and the next mail use a change at once.\nA5 \"Záloha\" (backup) downloads a full copy of the data file while the store runs. The file name has the date. The copy opens as a working data file.\nA6 A test puts a backup copy in place of the data file, starts the store, and finds the same products and orders.\nA7 The README tells the two owners, in plain words, how to start the store, add an account, set a new password, make a backup, and restore one. It also tells how the shipping charge and the free-shipping limit work.\nA8 Every page of this spec needs sign-in (003).",
+    "spec_id": "specs/004-back-office-orders.md",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "epic",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T22:44:37Z",
+    "closed_at": "2026-12-01T22:44:37Z",
+    "close_reason": "acceptance met",
+    "dependencies": [
+      {
+        "issue_id": "kb-12c",
+        "depends_on_id": "kb-h3n",
+        "type": "blocks",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-12c",
+        "depends_on_id": "kb-n11",
+        "type": "blocks",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 2,
+    "dependent_count": 1,
+    "comment_count": 0
+  },
+  {
+    "id": "kb-2gy",
+    "title": "Order page: items, customer, address, totals",
+    "description": "A back office page for one order, from the copies kept in the order.",
+    "acceptance_criteria": "The page shows each item with amount and price, the shipping charge and the total.\nIt shows the name, address and email of the customer.\nA change to a product later does not change what the page shows.\nThe page needs sign-in.",
+    "spec_id": "specs/004-back-office-orders.md",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T22:23:46Z",
+    "started_at": "2026-12-01T22:22:32Z",
+    "closed_at": "2026-12-01T22:23:46Z",
+    "close_reason": "Order page /admin/orders/\u003cnumber\u003e for paid orders only: items with amount, price and line total, subtotal, shipping, total, customer name, address and email, paid date and state. Built from the copies in the order. List links to it. Tests: test/admin-orders.test.ts (list links; page shows items, totals, customer; later product change; unpaid/unknown 404; escape; needs sign-in).",
+    "dependencies": [
+      {
+        "issue_id": "kb-2gy",
+        "depends_on_id": "kb-iq4",
+        "type": "blocks",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-2gy",
+        "depends_on_id": "kb-12c",
+        "type": "parent-child",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 1,
+    "comment_count": 0,
+    "parent": "kb-12c"
+  },
+  {
+    "id": "kb-2to",
+    "title": "Sign-in and sign-out: every /admin page needs sign-in",
+    "description": "Sign-in page, sessions in the data file, sign-out, a guard on every /admin route, CSRF tokens on forms.",
+    "acceptance_criteria": "There is no sign-up page.\nThe sign-in page takes email and password. A wrong email or a wrong password shows the same message.\nEvery /admin page and action, except sign-in, sends a visitor who is not signed in to the sign-in page.\nSign-out ends the session.\nThe session cookie is HttpOnly and SameSite=Strict. A session ends 7 days after its last use.\nEvery back office form that changes data checks a CSRF token. A request with no token or a wrong one changes nothing.",
+    "spec_id": "specs/003-back-office-teas.md",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T22:00:21Z",
+    "started_at": "2026-12-01T21:57:30Z",
+    "closed_at": "2026-12-01T22:00:21Z",
+    "close_reason": "Back office router src/admin.ts: /admin/sign-in (email + password, one message for a wrong email or password, own CSRF token), sessions in the data file (src/sessions.ts, schema step 7: hashed token, CSRF token, 7 days after last use), sign-out, every other /admin path sends a visitor with no session to sign-in, every POST checks the session CSRF token. Cookie kb_admin: HttpOnly, SameSite=Strict, Path=/admin. Tests: test/admin-auth.test.ts (9 tests).",
+    "dependencies": [
+      {
+        "issue_id": "kb-2to",
+        "depends_on_id": "kb-h3n",
+        "type": "parent-child",
+        "created_at": "2026-12-01T21:27:07Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-2to",
+        "depends_on_id": "kb-c6w",
+        "type": "blocks",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 2,
+    "comment_count": 0,
+    "parent": "kb-h3n"
+  },
+  {
+    "id": "kb-4cx",
+    "title": "Payment interface with an offline fake provider",
+    "description": "One payment interface (start a payment, get its result). The only provider is a fake in test mode that runs offline: a local page with pay and cancel.",
+    "acceptance_criteria": "The store talks to payment only through one interface.\nThe fake provider runs offline in test mode and makes no network call.\nThe fake page shows the amount and lets the person pay or cancel.\nJust before the payment starts, the store checks stock again. If an item is sold out or hidden now, the payment does not start, and the person sees which item.\nThe app needs no payment key and no account to run.",
+    "spec_id": "specs/002-basket-and-checkout.md",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T21:47:35Z",
+    "started_at": "2026-12-01T21:45:24Z",
+    "closed_at": "2026-12-01T21:47:35Z",
+    "close_reason": "PaymentProvider interface (src/payment.ts: start, status, optional pages); FakePayment (src/fake-payment.ts) offline in memory, page /fake-pay/\u003cid\u003e with amount, pay and cancel; main.ts is the only file that picks it. Good checkout re-checks stock (409 with item names, no payment) then saves a pending order with line copies (orders + order_items, schema step 4) and redirects to the provider page. Tests: test/payment.test.ts (start, pay/cancel once, stock re-check, offline/no key/no network, one interface, npm start end to end).",
+    "dependencies": [
+      {
+        "issue_id": "kb-4cx",
+        "depends_on_id": "kb-n11",
+        "type": "parent-child",
+        "created_at": "2026-12-01T21:27:07Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-4cx",
+        "depends_on_id": "kb-0gl",
+        "type": "blocks",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 1,
+    "comment_count": 0,
+    "parent": "kb-n11"
+  },
+  {
+    "id": "kb-4i1",
+    "title": "Mark an order as shipped",
+    "description": "The action \"Odesláno\" on the order page moves an order from new to shipped.",
+    "acceptance_criteria": "\"Odesláno\" moves an order from new to shipped and keeps the date.\nA second try changes nothing.\nA shipped order stays in the list, after the new ones.\nThe action needs sign-in and a CSRF token.",
+    "spec_id": "specs/004-back-office-orders.md",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T22:24:52Z",
+    "started_at": "2026-12-01T22:23:55Z",
+    "closed_at": "2026-12-01T22:24:52Z",
+    "close_reason": "Order page has the button Odesláno (POST /admin/orders/\u003cnumber\u003e/shipped, CSRF). It sets shipped_at once; a second try keeps the first date. Shipped order shows its date, and stays in the list after the new ones. Tests: test/admin-orders.test.ts (moves to shipped and keeps date; works once; stays in list after new; needs sign-in and CSRF, unknown 404).",
+    "dependencies": [
+      {
+        "issue_id": "kb-4i1",
+        "depends_on_id": "kb-12c",
+        "type": "parent-child",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-4i1",
+        "depends_on_id": "kb-2gy",
+        "type": "blocks",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 0,
+    "comment_count": 0,
+    "parent": "kb-12c"
+  },
+  {
+    "id": "kb-615",
+    "title": "Hide and show a product",
+    "description": "A back office action that hides a product and one that shows it again.",
+    "acceptance_criteria": "Hide takes the product off the store page at once.\nA hidden product cannot go into a basket, and a basket that holds it cannot start payment.\nShow puts the product back on the store page.\nA hidden product still shows in the back office list.",
+    "spec_id": "specs/003-back-office-teas.md",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T22:02:08Z",
+    "started_at": "2026-12-01T22:01:30Z",
+    "closed_at": "2026-12-01T22:02:08Z",
+    "close_reason": "POST /admin/products/:id/hide and /show (CSRF checked, 404 for an unknown product), a hide or show button on each row of the list. The store page, the photo URL, the basket and the checkout already leave hidden products out. Tests: test/admin-hide.test.ts (5 tests: off the store at once, no basket, no payment start, show puts it back, no CSRF changes nothing).",
+    "dependencies": [
+      {
+        "issue_id": "kb-615",
+        "depends_on_id": "kb-h3n",
+        "type": "parent-child",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-615",
+        "depends_on_id": "kb-tt6",
+        "type": "blocks",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 0,
+    "comment_count": 0,
+    "parent": "kb-h3n"
+  },
+  {
+    "id": "kb-63h",
+    "title": "Add and change a product: name, kind, text, price, stock",
+    "description": "Forms to add a product and to change its name, kind, short text, price and stock, with checks.",
+    "acceptance_criteria": "An owner adds a product with name, kind, short text, price and stock.\nAn owner changes each of these later.\nA missing name, an unknown kind, or a negative price or stock shows a message and saves nothing.\nA new or changed product shows on the store page at once.",
+    "spec_id": "specs/003-back-office-teas.md",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T22:03:41Z",
+    "started_at": "2026-12-01T22:02:23Z",
+    "closed_at": "2026-12-01T22:03:41Z",
+    "close_reason": "GET /admin/products/new and /admin/products/:id show the form; POST /admin/products adds, POST /admin/products/:id changes name, kind, short text, price, stock. A missing name, unknown kind, negative or not-whole price or stock, or a too long text gives 422 with a message and saves nothing (src/product-form.ts). Store page reads the data file on each request, so changes show at once. Tests: test/admin-edit.test.ts (5 tests).",
+    "dependencies": [
+      {
+        "issue_id": "kb-63h",
+        "depends_on_id": "kb-tt6",
+        "type": "blocks",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-63h",
+        "depends_on_id": "kb-h3n",
+        "type": "parent-child",
+        "created_at": "2026-12-01T21:27:07Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 1,
+    "comment_count": 0,
+    "parent": "kb-h3n"
+  },
+  {
+    "id": "kb-65f",
+    "title": "Sizes in the data, with a safe upgrade of a running store",
+    "description": "Each tea gets 50 g, 100 g and 250 g with its own price and stock. Teapots and cups keep one. An upgrade step moves an existing data file.",
+    "acceptance_criteria": "Each tea has the sizes 50 g, 100 g and 250 g, each with its own price and stock.\nTeapots and cups have no sizes and keep one price and one stock.\nOn upgrade, the old price and stock of each tea become its 100 g size. The 50 g and 250 g sizes get no price and stock 0.\nA test upgrades a data file with products, photos and orders, and finds all of them after.\nThe upgrade runs once. A second start changes nothing.",
+    "spec_id": "specs/005-tea-sizes.md",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T22:49:30Z",
+    "started_at": "2026-12-01T22:47:29Z",
+    "closed_at": "2026-12-01T22:49:30Z",
+    "close_reason": "Schema step 13 adds product_sizes (50/100/250 g, own price or none, own stock); the upgrade copies each tea's price and stock to 100 g, 50 g and 250 g get no price and stock 0; teaware keeps one price and stock. addProduct/sizesOf in src/products.ts. Tests: test/sizes.test.ts (upgrade of an old file with products, photos, orders; second start changes nothing; seed teas 100 g only).",
+    "dependencies": [
+      {
+        "issue_id": "kb-65f",
+        "depends_on_id": "kb-654",
+        "type": "parent-child",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 2,
+    "comment_count": 0,
+    "parent": "kb-654"
+  },
+  {
+    "id": "kb-896",
+    "title": "Checkout, order and mail carry the size, stock for each size",
+    "description": "The size goes through checkout, the paid order, the confirmation mail and the back office order page.",
+    "acceptance_criteria": "Checkout, the order, the confirmation mail and the back office order page show the size of each line.\nThe check before payment and the stock change work for each size on its own.\nOrders made before the upgrade still show the same lines and totals.",
+    "spec_id": "specs/005-tea-sizes.md",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T22:57:07Z",
+    "started_at": "2026-12-01T22:55:24Z",
+    "closed_at": "2026-12-01T22:57:07Z",
+    "close_reason": "Order lines keep the size (schema step 15); markPaid takes stock per size (teaware from its one stock, pre-upgrade tea lines from 100 g); mail and back office order page show 'Sencha, 50 g'; checkout shows the size column; old orders keep lines and totals. Tests: test/sizes-order.test.ts; orders/mail/free-shipping tests moved to sizes.",
+    "dependencies": [
+      {
+        "issue_id": "kb-896",
+        "depends_on_id": "kb-654",
+        "type": "parent-child",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-896",
+        "depends_on_id": "kb-eli",
+        "type": "blocks",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 0,
+    "comment_count": 0,
+    "parent": "kb-654"
+  },
+  {
+    "id": "kb-8nm",
+    "title": "Paid order: save it, take the stock, empty the basket",
+    "description": "On a successful payment result, save the order as paid in one transaction with copies of names and prices, take the stock, empty the basket, show a thank-you page.",
+    "acceptance_criteria": "A successful payment saves the order as paid with an order number.\nStock goes down by the ordered amounts and never below 0.\nThe basket empties. The thank-you page shows the order number.\nThe order keeps a copy of each product name and price. A later change to a product does not change the order.\nA cancelled or failed payment pays no order, changes no stock, and keeps the basket.\nThe same payment result twice gives one paid order.",
+    "spec_id": "specs/002-basket-and-checkout.md",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T21:49:07Z",
+    "started_at": "2026-12-01T21:48:01Z",
+    "closed_at": "2026-12-01T21:49:07Z",
+    "close_reason": "GET /payment/return/\u003ctoken\u003e asks the provider: paid -\u003e markPaid in one transaction (number YYYY-NNNN, paid_at, stock down never below 0, basket emptied, idempotent), thank-you page with the number; cancelled/failed -\u003e order cancelled/failed, stock unchanged, back to the kept basket with a message; pending -\u003e waiting page. Order lines keep name and price copies. Tests: test/orders.test.ts.",
+    "dependencies": [
+      {
+        "issue_id": "kb-8nm",
+        "depends_on_id": "kb-4cx",
+        "type": "blocks",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-8nm",
+        "depends_on_id": "kb-n11",
+        "type": "parent-child",
+        "created_at": "2026-12-01T21:27:07Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 1,
+    "comment_count": 0,
+    "parent": "kb-n11"
+  },
+  {
+    "id": "kb-9b9",
+    "title": "Products in the data file, with photos",
+    "description": "Products table: name, kind, short text, price in whole koruny, stock, photo bytes and type, hidden flag. Read functions for the store.",
+    "acceptance_criteria": "Kind is one of green, black, oolong, herbal, teaware. Any other kind is refused.\nPrice and stock are integers, 0 or more. A negative value is refused.\nThe store read leaves out hidden products and orders them by kind (green, black, oolong, herbal, teaware), then by name.\nA photo is kept as bytes with its content type in the same data file.",
+    "spec_id": "specs/001-tea-catalog.md",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T21:32:12Z",
+    "started_at": "2026-12-01T21:31:26Z",
+    "closed_at": "2026-12-01T21:32:12Z",
+    "close_reason": "products table (schema step 1, STRICT, CHECKs on kind/price/stock), photo bytes + content type in the data file, storeProducts (no hidden, kind order then Czech name order), storePhoto, setHidden. Tests: test/products.test.ts",
+    "dependencies": [
+      {
+        "issue_id": "kb-9b9",
+        "depends_on_id": "kb-dwx",
+        "type": "parent-child",
+        "created_at": "2026-12-01T21:27:07Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-9b9",
+        "depends_on_id": "kb-e6t",
+        "type": "blocks",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 2,
+    "comment_count": 0,
+    "parent": "kb-dwx"
+  },
+  {
+    "id": "kb-add",
+    "title": "Basket: add, change the amount, remove, within stock",
+    "description": "A basket for each visitor with no account: kept in the data file under a random id in a cookie. Add from the store page, a basket page to change or remove.",
+    "acceptance_criteria": "A visitor adds a product from the store page, changes the amount and removes it. The basket stays from page to page.\nTwo visitors have two separate baskets.\nThe basket never holds more of a product than its stock.\nA sold-out or hidden product cannot go into the basket.\nThe basket cookie is HttpOnly and holds only a random id.",
+    "spec_id": "specs/002-basket-and-checkout.md",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T21:41:05Z",
+    "started_at": "2026-12-01T21:37:41Z",
+    "closed_at": "2026-12-01T21:41:05Z",
+    "close_reason": "Basket in the data file (basket_items, schema step 2) under a random 128-bit id in an HttpOnly SameSite=Lax cookie. Do košíku on the store page, basket page to change the amount or remove, capped at stock; sold-out/hidden refused; lines fixed when stock drops. Tests: test/basket.test.ts (add/change/remove, two baskets, stock cap, sold-out/hidden, cookie, from page to page).",
+    "dependencies": [
+      {
+        "issue_id": "kb-add",
+        "depends_on_id": "kb-n11",
+        "type": "parent-child",
+        "created_at": "2026-12-01T21:27:07Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 1,
+    "comment_count": 0,
+    "parent": "kb-n11"
+  },
+  {
+    "id": "kb-av5",
+    "title": "Back office: price and stock for each size",
+    "description": "The product form shows a price and a stock field for each size of a tea, and one of each for a teapot or cup.",
+    "acceptance_criteria": "An owner sets the price and stock of each size of a tea.\nAn owner can leave a size with no price. It then does not show in the store.\nA teapot or cup keeps one price and one stock field.\nThe product list shows the stock of each size.",
+    "spec_id": "specs/005-tea-sizes.md",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T22:59:29Z",
+    "started_at": "2026-12-01T22:57:11Z",
+    "closed_at": "2026-12-01T22:59:29Z",
+    "close_reason": "Product form has price and stock for each tea size (empty price = not for sale) and one price/stock for teapots and cups; the kind picks the group; product list shows price and stock of each size. Tests: test/sizes-admin.test.ts; old admin tests moved to teaware or price100.",
+    "dependencies": [
+      {
+        "issue_id": "kb-av5",
+        "depends_on_id": "kb-654",
+        "type": "parent-child",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-av5",
+        "depends_on_id": "kb-65f",
+        "type": "blocks",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 0,
+    "comment_count": 0,
+    "parent": "kb-654"
+  },
+  {
+    "id": "kb-c6n",
+    "title": "Store page: products by kind, with photo, text, price and stock",
+    "description": "The page at / shows the products for sale grouped by kind, in Czech, with photos served from the data file.",
+    "acceptance_criteria": "Groups show in the order green, black, oolong, herbal, teapots and cups, with Czech names. An empty group does not show.\nEach product shows photo, name, short text and price in whole koruny (for example \"1 290 Kč\").\nStock 0 shows \"Vyprodáno\". Stock above 0 shows \"Skladem\".\nA hidden product does not show, and its photo URL answers 404.\nA photo URL answers with the stored content type.\nAll page texts come from one texts file.",
+    "spec_id": "specs/001-tea-catalog.md",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T21:33:31Z",
+    "started_at": "2026-12-01T21:32:16Z",
+    "closed_at": "2026-12-01T21:33:31Z",
+    "close_reason": "store page at / groups visible products by kind in store order with Czech names, empty groups left out; card shows photo, name, text, price (1 290 Kč, non-breaking spaces), Skladem/Vyprodáno; /photos/\u003cid\u003e serves stored bytes + type, 404 for hidden/missing; all texts in src/texts.ts. Tests: test/store-page.test.ts",
+    "dependencies": [
+      {
+        "issue_id": "kb-c6n",
+        "depends_on_id": "kb-9b9",
+        "type": "blocks",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-c6n",
+        "depends_on_id": "kb-dwx",
+        "type": "parent-child",
+        "created_at": "2026-12-01T21:27:07Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 0,
+    "comment_count": 0,
+    "parent": "kb-dwx"
+  },
+  {
+    "id": "kb-c6w",
+    "title": "Account command: add an account or set a new password",
+    "description": "npm run account -- \u003cemail\u003e adds an owner account or sets a new password. Passwords hashed with scrypt from node:crypto.",
+    "acceptance_criteria": "The command adds an account for a new email.\nFor an email that exists, it sets a new password.\nIt reads the password from the terminal input, not from its arguments.\nThe data file keeps only a salted scrypt hash. A test finds no plain password in the data file.",
+    "spec_id": "specs/003-back-office-teas.md",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T21:57:27Z",
+    "started_at": "2026-12-01T21:55:51Z",
+    "closed_at": "2026-12-01T21:57:27Z",
+    "close_reason": "npm run account -- \u003cemail\u003e (src/account.ts, src/account-command.ts, src/accounts.ts): adds an account or sets a new password; password read from the terminal twice (hidden in a real terminal), a password in the arguments is refused; only a salted scrypt hash in table accounts (schema step 6). Tests: test/accounts.test.ts (7 tests, incl. a spawn of the command and a byte search of the data file for the plain password).",
+    "dependencies": [
+      {
+        "issue_id": "kb-c6w",
+        "depends_on_id": "kb-h3n",
+        "type": "parent-child",
+        "created_at": "2026-12-01T21:27:07Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 1,
+    "comment_count": 0,
+    "parent": "kb-h3n"
+  },
+  {
+    "id": "kb-dwx",
+    "title": "001 Tea catalog",
+    "acceptance_criteria": "A1 `npm start` starts the store from the repo with no build step, and `/` answers 200.\nA2 All data lives in one SQLite file. Its path is one setting. A new file gets its tables on the first start.\nA3 The store page groups products under green, black, oolong, herbal, and teapots and cups, in this order. A kind with no product to show does not show.\nA4 Each product shows its photo, name, short text, and price in whole koruny, for example \"1 290 Kč\".\nA5 A product with stock 0 shows \"Vyprodáno\". A product with stock shows \"Skladem\".\nA6 A hidden product does not show on the store page, and its photo URL answers 404.\nA7 Photos are kept in the data file and served from it with the right content type.\nA8 The seed command fills an empty data file with sample products in every kind, with photos. It refuses to run on a data file that already has products.\nA9 `npm test` runs every test offline.",
+    "spec_id": "specs/001-tea-catalog.md",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "epic",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T21:35:43Z",
+    "closed_at": "2026-12-01T21:35:43Z",
+    "close_reason": "acceptance met",
+    "dependency_count": 0,
+    "dependent_count": 2,
+    "comment_count": 0
+  },
+  {
+    "id": "kb-e6t",
+    "title": "App skeleton: start command, test command, one data file",
+    "description": "One Node process in TypeScript (run directly by Node 26, no build) that serves HTTP and opens one SQLite file through node:sqlite. npm start and npm test.",
+    "acceptance_criteria": "npm start serves / with status 200.\nThe data file path is one setting (env var), with a default under data/.\nA new data file gets its tables on the first start. A second start keeps the data.\nnpm test runs offline with node --test and passes.\nThe data folder is in .gitignore.",
+    "spec_id": "specs/001-tea-catalog.md",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T21:31:01Z",
+    "started_at": "2026-12-01T21:29:23Z",
+    "closed_at": "2026-12-01T21:31:01Z",
+    "close_reason": "npm start runs node src/main.ts (no build), serves / with 200; data file path from KETTLEBIRD_DATA, default data/kettlebird.sqlite; numbered schema steps in user_version; data/ in .gitignore; tsc type check. Tests: test/start.test.ts, test/db.test.ts",
+    "dependencies": [
+      {
+        "issue_id": "kb-e6t",
+        "depends_on_id": "kb-dwx",
+        "type": "parent-child",
+        "created_at": "2026-12-01T21:27:07Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 1,
+    "comment_count": 0,
+    "parent": "kb-dwx"
+  },
+  {
+    "id": "kb-eli",
+    "title": "Store and basket: pick a size, price and stock for each size",
+    "description": "The store shows the priced sizes of each tea. The visitor picks a size to put in the basket.",
+    "acceptance_criteria": "The store shows each size of a tea that has a price, with \"Skladem\" or \"Vyprodáno\".\nA size with no price does not show. A tea with no priced size does not show.\nThe visitor picks a size to put in the basket. The basket shows the size of each line.\nThe basket never holds more of a size than its stock.",
+    "spec_id": "specs/005-tea-sizes.md",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T22:55:21Z",
+    "started_at": "2026-12-01T22:49:36Z",
+    "closed_at": "2026-12-01T22:55:21Z",
+    "close_reason": "Store card lists each priced size of a tea with Skladem/Vyprodáno and its own button; unpriced sizes and teas with no priced size stay out. Basket lines carry a size (schema step 14; old tea lines become 100 g), stock is checked per size, basket shows a Velikost column. Tests: test/sizes-store.test.ts, old basket/checkout/payment tests moved to the 100 g size.",
+    "dependencies": [
+      {
+        "issue_id": "kb-eli",
+        "depends_on_id": "kb-654",
+        "type": "parent-child",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-eli",
+        "depends_on_id": "kb-65f",
+        "type": "blocks",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 1,
+    "comment_count": 0,
+    "parent": "kb-654"
+  },
+  {
+    "id": "kb-gmx",
+    "title": "Mail interface with an outbox folder, and the confirmation mail",
+    "description": "One mail interface. The only mailer writes each mail as one .eml file into a local outbox folder (data/outbox/ by default). Send the confirmation mail after a paid payment.",
+    "acceptance_criteria": "The store sends mail only through one interface.\nThe local mailer writes each mail as one .eml file into the outbox folder. The folder path is a setting.\nAfter a paid payment, exactly one confirmation mail goes to the customer's email, in Czech.\nThe mail has the order number, the items, the shipping charge, the total and the address.\nThe same payment result twice gives one mail.\nNo test or run uses a mail server or the network.",
+    "spec_id": "specs/002-basket-and-checkout.md",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T21:51:46Z",
+    "started_at": "2026-12-01T21:49:22Z",
+    "closed_at": "2026-12-01T21:51:46Z",
+    "close_reason": "Mailer interface (src/mail.ts); OutboxMailer writes one .eml (UTF-8, CRLF, RFC 2047 subject) per mail into KETTLEBIRD_OUTBOX (default data/outbox); main.ts is the only file that picks it. Confirmation mail in Czech (number, items, subtotal, shipping, total, address) sent once, only when markPaid says justPaid; a write error is logged and the order stays paid. Tests: test/mail.test.ts (eml file, header line break refused, folder setting, one mail after pay, twice gives one, cancel gives none, broken mailer, one interface/no network, npm start end to end).",
+    "dependencies": [
+      {
+        "issue_id": "kb-gmx",
+        "depends_on_id": "kb-8nm",
+        "type": "blocks",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-gmx",
+        "depends_on_id": "kb-n11",
+        "type": "parent-child",
+        "created_at": "2026-12-01T21:27:07Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 0,
+    "comment_count": 0,
+    "parent": "kb-n11"
+  },
+  {
+    "id": "kb-h3n",
+    "title": "003 Back office teas",
+    "acceptance_criteria": "A1 `npm run account -- \u003cemail\u003e` adds an account, or sets a new password for an account that exists. It reads the password from the terminal, not from its arguments. The data file keeps only a salted scrypt hash of each password.\nA2 There is no sign-up page. The sign-in page takes email and password. A wrong email or a wrong password shows the same message.\nA3 Every /admin page and action, except sign-in, sends a visitor who is not signed in to the sign-in page. Sign-out ends the session.\nA4 The session cookie is HttpOnly and SameSite=Strict. Every back office form that changes data checks a CSRF token.\nA5 The product list shows every product, the hidden ones too, with kind, price, stock, and hidden or shown.\nA6 An owner adds a product with name, kind, short text, price, stock and photo, and changes each of them later. A missing name, a negative price or stock, or a photo that is not JPEG, PNG or WebP, or is over 5 MB, shows a message and saves nothing.\nA7 A new or changed product shows on the store page at once.\nA8 Hide takes a product off the store page, and it cannot go into a basket or be paid for. Show puts it back.\nA9 After 5 wrong passwords for one email in 15 minutes, sign-in for that email stops for 15 minutes.",
+    "spec_id": "specs/003-back-office-teas.md",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "epic",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T22:09:21Z",
+    "closed_at": "2026-12-01T22:09:21Z",
+    "close_reason": "acceptance met",
+    "dependencies": [
+      {
+        "issue_id": "kb-h3n",
+        "depends_on_id": "kb-dwx",
+        "type": "blocks",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 1,
+    "comment_count": 0
+  },
+  {
+    "id": "kb-iq4",
+    "title": "Order list: paid orders, new ones first",
+    "description": "A back office page that lists the paid orders with their state.",
+    "acceptance_criteria": "The list shows only paid orders.\nEach row shows order number, date, name, total and state.\nNew orders come first, newest first. Shipped orders follow.\nThe page needs sign-in.",
+    "spec_id": "specs/004-back-office-orders.md",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T22:22:20Z",
+    "started_at": "2026-12-01T22:20:26Z",
+    "closed_at": "2026-12-01T22:22:20Z",
+    "close_reason": "Back office page /admin/orders lists paid orders only (number, paid date in Prague time, name, total, state). New first, newest first; shipped follow. Schema step 10 adds orders.shipped_at. Header links to products and orders. Tests: test/admin-orders.test.ts (only paid; order; escape and empty; header link; needs sign-in).",
+    "dependencies": [
+      {
+        "issue_id": "kb-iq4",
+        "depends_on_id": "kb-12c",
+        "type": "parent-child",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 1,
+    "comment_count": 0,
+    "parent": "kb-12c"
+  },
+  {
+    "id": "kb-n11",
+    "title": "002 Basket and checkout",
+    "acceptance_criteria": "A1 A visitor adds a product from the store page to the basket, changes the amount, and removes it. The basket stays for that visitor from page to page, with no account.\nA2 The basket never holds more of a product than its stock. A sold-out or hidden product cannot go into the basket.\nA3 Basket and checkout show each line, the subtotal, the shipping charge, and the total. Shipping is one flat charge for each order. It is a setting with the start value 99 Kč. Shipping is free (0 Kč) when the subtotal is more than the free-shipping limit. The limit is a setting with the start value 1 000 Kč: a subtotal of 1 000 Kč pays the charge, and one of 1 001 Kč ships free. An empty limit means no free shipping. The saved order, the payment amount and the mail use the same shipping as the checkout.\nA4 Checkout asks for name, street and number, city, postal code (5 digits) and email. It has no country field and says that Kettlebird ships only inside Czechia. A missing or wrong field shows a message next to it and keeps what the person typed.\nA5 Checkout needs the tick \"Souhlasím s obchodními podmínkami\", with links to the terms page and the privacy page. With no tick, the payment does not start.\nA6 Payment goes through one interface. The fake provider runs offline in test mode and makes no network call. Its page lets the person pay or cancel.\nA7 Just before the payment starts, the store checks the stock again. If an item is sold out or hidden now, the payment does not start, and the person sees which item.\nA8 When the payment succeeds, the order is saved as paid with an order number. Stock goes down by the ordered amounts and never below 0. The basket empties. The person sees a thank-you page with the order number.\nA9 An order keeps a copy of each product name and price, so a later change to a product does not change the order.\nA10 When the payment is cancelled or fails, no order is paid, stock does not change, and the basket stays.\nA11 After a paid payment, one confirmation mail goes through one mail interface. The local mailer writes it as one `.eml` file into the outbox folder. The mail has the order number, the items, the shipping charge, the total, and the address.\nA12 If the same payment result comes twice, there is still one paid order and one mail.\nA13 The terms page and the privacy page show the text from the settings. Until the owners write it, each page says that the text is still missing.\nA14 Tests and runs use no real payment account, no real mail server, and no network.\nA15 A basket stays until its order is paid. Only a paid order, the visitor, or a product that sells out or is hidden takes a line out. The same browser finds the same basket the next day, after the browser closes, and after a restart of the store.\nA16 Each visit to a store page renews the basket cookie for 400 days. A basket ends only after 400 days with no visit.\nA17 Basket and checkout show the rule \"Doprava zdarma pro objednávky nad 1 000 Kč\", with the limit from the settings. With an empty limit, they show no rule.\nA18 The upgrade gives a running store the limit 1 000 Kč at once. Paid orders, and pending orders saved before the upgrade, keep the shipping charge they saved.",
+    "spec_id": "specs/002-basket-and-checkout.md",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "epic",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T22:41:20Z",
+    "closed_at": "2026-12-01T22:41:20Z",
+    "close_reason": "acceptance met",
+    "dependencies": [
+      {
+        "issue_id": "kb-n11",
+        "depends_on_id": "kb-dwx",
+        "type": "blocks",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 1,
+    "comment_count": 0
+  },
+  {
+    "id": "kb-tt6",
+    "title": "Product list with the hidden products",
+    "description": "A back office page that lists every product with its kind, price, stock, and hidden or shown.",
+    "acceptance_criteria": "The list shows every product, the hidden ones too.\nEach row shows name, kind, price, stock, and hidden or shown.\nThe page needs sign-in.",
+    "spec_id": "specs/003-back-office-teas.md",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T22:01:12Z",
+    "started_at": "2026-12-01T22:00:47Z",
+    "closed_at": "2026-12-01T22:01:12Z",
+    "close_reason": "GET /admin shows every product, hidden ones too: name, kind, price, stock, hidden or shown (allProducts in src/products.ts, productListPage in src/admin-pages.ts). Needs sign-in like every /admin page. Tests: test/admin-products.test.ts (4 tests).",
+    "dependencies": [
+      {
+        "issue_id": "kb-tt6",
+        "depends_on_id": "kb-h3n",
+        "type": "parent-child",
+        "created_at": "2026-12-01T21:27:07Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-tt6",
+        "depends_on_id": "kb-2to",
+        "type": "blocks",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 2,
+    "comment_count": 0,
+    "parent": "kb-h3n"
+  },
+  {
+    "id": "kb-12c.1",
+    "title": "Settings page: the free-shipping limit, and the README",
+    "description": "The settings page gets a field for the free-shipping limit. The README tells the owners how the shipping charge and the limit work.",
+    "acceptance_criteria": "The settings page shows and saves the free-shipping limit: whole koruny with at most 6 digits, or empty for no free shipping. A wrong value shows a message and saves nothing. Basket and checkout use a change at once. The README tells the owners how the shipping charge and the free-shipping limit work.",
+    "spec_id": "specs/004-back-office-orders.md",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T22:36:48Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T22:43:36Z",
+    "started_at": "2026-12-01T22:42:15Z",
+    "closed_at": "2026-12-01T22:43:36Z",
+    "close_reason": "Settings page shows and saves the free-shipping limit (field free_shipping_over, whole koruny with at most 6 digits, empty = no free shipping). A wrong value shows a message and saves nothing. README Nastavení part explains the shipping charge and the limit. Tests: test/admin-settings.test.ts (shows/saves, wrong values, 'an empty free-shipping limit turns free shipping off, and basket and checkout use a new limit at once'), test/readme.test.ts ('the README tells the owners how the shipping charge and the free-shipping limit work').",
+    "dependencies": [
+      {
+        "issue_id": "kb-12c.1",
+        "depends_on_id": "kb-n11.3",
+        "type": "blocks",
+        "created_at": "2026-12-01T22:36:48Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-12c.1",
+        "depends_on_id": "kb-12c",
+        "type": "parent-child",
+        "created_at": "2026-12-01T22:36:48Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 0,
+    "comment_count": 0,
+    "parent": "kb-12c"
+  },
+  {
+    "id": "kb-n11.4",
+    "title": "Basket and checkout name the free-shipping rule",
+    "description": "Basket and checkout show one line that names the free-shipping rule, with the limit from the settings.",
+    "acceptance_criteria": "Basket and checkout show \"Doprava zdarma pro objednávky nad 1 000 Kč\", with the limit from the settings in the store's price format. With an empty limit, no rule shows.",
+    "spec_id": "specs/002-basket-and-checkout.md",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T22:36:47Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T22:40:35Z",
+    "started_at": "2026-12-01T22:39:40Z",
+    "closed_at": "2026-12-01T22:40:35Z",
+    "close_reason": "basketTable shows \u003cp class=\"shipping-rule\"\u003eDoprava zdarma pro objednávky nad \u003climit\u003e\u003c/p\u003e under the totals on basket and checkout, with t.price of the limit from the settings; no line when the limit is empty. Spec D24 records where it shows. Test: test/free-shipping.test.ts 'basket and checkout name the free-shipping rule, with the limit from the settings'.",
+    "dependencies": [
+      {
+        "issue_id": "kb-n11.4",
+        "depends_on_id": "kb-n11.3",
+        "type": "blocks",
+        "created_at": "2026-12-01T22:36:47Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-n11.4",
+        "depends_on_id": "kb-n11",
+        "type": "parent-child",
+        "created_at": "2026-12-01T22:36:47Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 0,
+    "comment_count": 0,
+    "parent": "kb-n11"
+  },
+  {
+    "id": "kb-4zq",
+    "title": "Terms and privacy pages, and the tick at checkout",
+    "description": "Two pages that show the terms text and the privacy text from the settings. Checkout needs the tick that accepts the terms.",
+    "acceptance_criteria": "The terms page and the privacy page show the text from the settings.\nUntil the owners write it, each page says that the text is still missing.\nCheckout has the tick \"Souhlasím s obchodními podmínkami\" with links to both pages.\nWith no tick, the payment does not start and the form shows a message.",
+    "spec_id": "specs/002-basket-and-checkout.md",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T21:53:16Z",
+    "started_at": "2026-12-01T21:52:06Z",
+    "closed_at": "2026-12-01T21:53:16Z",
+    "close_reason": "Settings gain terms_text and privacy_text (schema step 5, empty at start). /terms and /privacy show the text (escaped, paragraphs) or say it is still missing. Checkout has the tick 'Souhlasím s obchodními podmínkami' with links to both pages; with no tick: 422, message next to the tick, no order, no payment start. Tests: test/legal.test.ts; test/checkout.test.ts updated for the tick.",
+    "dependencies": [
+      {
+        "issue_id": "kb-4zq",
+        "depends_on_id": "kb-n11",
+        "type": "parent-child",
+        "created_at": "2026-12-01T21:27:07Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-4zq",
+        "depends_on_id": "kb-0gl",
+        "type": "blocks",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 0,
+    "comment_count": 0,
+    "parent": "kb-n11"
+  },
+  {
+    "id": "kb-654",
+    "title": "005 Tea sizes",
+    "acceptance_criteria": "A1 Each tea has the sizes 50 g, 100 g and 250 g, each with its own price and stock. Teapots and cups have no sizes and keep one price and one stock.\nA2 On upgrade, the old price and stock of each tea become its 100 g size. The 50 g and 250 g sizes get no price and stock 0. No product, photo or order is lost.\nA3 The store shows each size of a tea that has a price, with \"Skladem\" or \"Vyprodáno\". A size with no price does not show. A tea with no priced size does not show.\nA4 The visitor picks a size to put in the basket. Basket, checkout, the order, the mail and the back office order page show the size of each line.\nA5 Stock is checked, and goes down, for each size on its own. The basket never holds more of a size than its stock.\nA6 In the back office, an owner sets the price and stock of each size of a tea. A teapot or cup keeps one price and one stock field.\nA7 Orders made before the upgrade still show the same lines and totals.",
+    "spec_id": "specs/005-tea-sizes.md",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "epic",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T22:59:56Z",
+    "closed_at": "2026-12-01T22:59:56Z",
+    "close_reason": "acceptance met",
+    "dependencies": [
+      {
+        "issue_id": "kb-654",
+        "depends_on_id": "kb-12c",
+        "type": "blocks",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 0,
+    "comment_count": 0
+  },
+  {
+    "id": "kb-6xa",
+    "title": "Settings page: shipping charge, terms, privacy, sender address",
+    "description": "A back office page to change the shop settings that 002 reads.",
+    "acceptance_criteria": "The page changes the shipping charge (whole koruny, 0 or more), the terms text, the privacy text and the sender address of the mails.\nA negative charge or a wrong email address shows a message and saves nothing.\nCheckout, the terms page, the privacy page and the next mail use a change at once.\nThe page needs sign-in and a CSRF token.",
+    "spec_id": "specs/004-back-office-orders.md",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T22:27:21Z",
+    "started_at": "2026-12-01T22:25:11Z",
+    "closed_at": "2026-12-01T22:27:21Z",
+    "close_reason": "Settings page /admin/settings (multipart form, CSRF): shipping charge (whole koruny, 0+), terms text, privacy text, sender address (schema step 11 adds settings.mail_from, start obchod@kettlebird.invalid). Wrong value: 422 with message, nothing saved. Checkout, /terms, /privacy and the next confirmation mail read the settings anew. Tests: test/admin-settings.test.ts (shows; saves; long text; wrong values save nothing; used at once incl. mail From; sign-in and CSRF).",
+    "dependencies": [
+      {
+        "issue_id": "kb-6xa",
+        "depends_on_id": "kb-12c",
+        "type": "parent-child",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 0,
+    "parent": "kb-12c"
+  },
+  {
+    "id": "kb-abh",
+    "title": "Backup: download a copy of the data file",
+    "description": "The action \"Záloha\" downloads a full copy of the data file, made with SQLite's own backup while the store runs.",
+    "acceptance_criteria": "\"Záloha\" downloads a full copy of the data file while the store runs.\nThe file name has the date.\nThe copy opens as a working data file.\nA test puts a backup copy in place of the data file, starts the store, and finds the same products and orders.\nThe action needs sign-in.",
+    "spec_id": "specs/004-back-office-orders.md",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T22:30:29Z",
+    "started_at": "2026-12-01T22:27:47Z",
+    "closed_at": "2026-12-01T22:30:29Z",
+    "close_reason": "Link Záloha (GET /admin/backup, sign-in) sends a full copy made with node:sqlite backup() while the store runs, as kettlebird-YYYY-MM-DD-HHMM.sqlite (Prague time). Temp copy beside the data file, removed before sending. Tests: test/backup.test.ts (download with date name, copy opens with same products and orders; no temp left, parallel downloads; needs sign-in; restore: backup in place of data file, npm start, same products and orders, later change gone).",
+    "dependencies": [
+      {
+        "issue_id": "kb-abh",
+        "depends_on_id": "kb-12c",
+        "type": "parent-child",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 1,
+    "comment_count": 0,
+    "parent": "kb-12c"
+  },
+  {
+    "id": "kb-dwm",
+    "title": "Seed command with sample products and photos",
+    "description": "A command that fills an empty data file with sample teas, teapots and cups, and small photos kept in the repo.",
+    "acceptance_criteria": "On an empty data file, the seed command adds products in all five kinds, each with a photo.\nOn a data file that has products, it stops with a message and changes nothing.\nAfter the seed, the store page shows all five groups.",
+    "spec_id": "specs/001-tea-catalog.md",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T21:35:06Z",
+    "started_at": "2026-12-01T21:34:01Z",
+    "closed_at": "2026-12-01T21:35:06Z",
+    "close_reason": "npm run seed (node src/seed.ts) adds 14 sample products in all five kinds with SVG photos from seed/photos/, in one transaction; refuses (exit 1, no change) when any product exists. Tests: test/seed.test.ts",
+    "dependencies": [
+      {
+        "issue_id": "kb-dwm",
+        "depends_on_id": "kb-dwx",
+        "type": "parent-child",
+        "created_at": "2026-12-01T21:27:07Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-dwm",
+        "depends_on_id": "kb-9b9",
+        "type": "blocks",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 0,
+    "comment_count": 0,
+    "parent": "kb-dwx"
+  },
+  {
+    "id": "kb-ltp",
+    "title": "Stop sign-in after 5 wrong passwords",
+    "description": "Count wrong passwords for each email and stop sign-in for a time.",
+    "acceptance_criteria": "After 5 wrong passwords for one email in 15 minutes, sign-in for that email stops for 15 minutes, also with the right password.\nAfter the 15 minutes, the right password works again.\nThe message does not say if the email exists.",
+    "spec_id": "specs/003-back-office-teas.md",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T22:08:27Z",
+    "started_at": "2026-12-01T22:07:44Z",
+    "closed_at": "2026-12-01T22:08:27Z",
+    "close_reason": "src/sign-in-limit.ts (schema step 9): wrong passwords counted for each typed email; the 5th in 15 minutes stops sign-in for that email for 15 minutes, also with the right password (429, one message that does not say if the email exists). A right password clears the count. Tries that run at the same time are checked again after the password check. Tests: test/sign-in-limit.test.ts (5 tests).",
+    "dependencies": [
+      {
+        "issue_id": "kb-ltp",
+        "depends_on_id": "kb-2to",
+        "type": "blocks",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-ltp",
+        "depends_on_id": "kb-h3n",
+        "type": "parent-child",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 0,
+    "comment_count": 0,
+    "parent": "kb-h3n"
+  },
+  {
+    "id": "kb-x72",
+    "title": "README for the two owners: start, account, backup, restore",
+    "description": "A README in plain words for two people with no developer.",
+    "acceptance_criteria": "The README tells how to install Node, start the store, add an account, set a new password, make a backup and restore one.\nEach step is one command or one click.\nThe README says that payment is a fake and mail goes to the outbox folder, so the store does not take real money yet.\nEvery command in the README exists in package.json.",
+    "spec_id": "specs/004-back-office-orders.md",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "assignee": "Lukas Kellerstein",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:27:07Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T22:31:38Z",
+    "started_at": "2026-12-01T22:30:49Z",
+    "closed_at": "2026-12-01T22:31:38Z",
+    "close_reason": "README rewritten for the two owners: no real money yet (test payment, mail in data/outbox), install Node, start, accounts and new password, the back office (products, orders, Odesláno, settings), make a backup (Záloha), restore (Ctrl+C, cp over data/kettlebird.sqlite, npm start). Tests: test/readme.test.ts (npm commands exist in package.json; install/start/account; backup/restore; fake payment and outbox).",
+    "dependencies": [
+      {
+        "issue_id": "kb-x72",
+        "depends_on_id": "kb-12c",
+        "type": "parent-child",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      },
+      {
+        "issue_id": "kb-x72",
+        "depends_on_id": "kb-abh",
+        "type": "blocks",
+        "created_at": "2026-12-01T21:27:08Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 1,
+    "dependent_count": 0,
+    "comment_count": 0,
+    "parent": "kb-12c"
+  },
+  {
+    "id": "kb-1ch",
+    "title": "Restore: guard against a stale journal file next to the data file",
+    "acceptance_criteria": "After a crash, a file data/kettlebird.sqlite-journal can stay beside the data file. A restored backup put next to it must not be changed by it: the README restore step or the store handles that file, and a test covers it.",
+    "notes": "found while building kb-x72; waits for the person",
+    "spec_id": "specs/004-back-office-orders.md",
+    "status": "deferred",
+    "priority": 3,
+    "issue_type": "task",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T22:32:49Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T22:32:51Z",
+    "labels": [
+      "later"
+    ],
+    "dependencies": [
+      {
+        "issue_id": "kb-1ch",
+        "depends_on_id": "kb-x72",
+        "type": "discovered-from",
+        "created_at": "2026-12-01T22:32:49Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 0
+  },
+  {
+    "id": "kb-54d",
+    "title": "Remove baskets that nobody visited for 400 days",
+    "acceptance_criteria": "A basket that nobody visited for 400 days (the cookie life, spec 002 D14) is removed from the data file. It counts from the last visit, not from the last change. A basket in use stays.",
+    "notes": "found while building kb-add; waits for the person. Changed on 2026-12-01: the cookie life is now 400 days from the last visit (002 D14).",
+    "spec_id": "specs/002-basket-and-checkout.md",
+    "status": "deferred",
+    "priority": 3,
+    "issue_type": "task",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:41:00Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T22:13:45Z",
+    "labels": [
+      "later"
+    ],
+    "dependencies": [
+      {
+        "issue_id": "kb-54d",
+        "depends_on_id": "kb-add",
+        "type": "discovered-from",
+        "created_at": "2026-12-01T21:41:00Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 0
+  },
+  {
+    "id": "kb-fzy",
+    "title": "Basket cookie: add Secure when the store runs on HTTPS",
+    "acceptance_criteria": "When the store is reached over HTTPS, the basket cookie has the Secure flag. On plain http on a home machine the basket still works.",
+    "notes": "found while building kb-add; waits for the person",
+    "spec_id": "specs/002-basket-and-checkout.md",
+    "status": "deferred",
+    "priority": 3,
+    "issue_type": "task",
+    "owner": "lukas.kellerstein@gmail.com",
+    "created_at": "2026-12-01T21:40:59Z",
+    "created_by": "Lukas Kellerstein",
+    "updated_at": "2026-12-01T21:41:04Z",
+    "labels": [
+      "later"
+    ],
+    "dependencies": [
+      {
+        "issue_id": "kb-fzy",
+        "depends_on_id": "kb-add",
+        "type": "discovered-from",
+        "created_at": "2026-12-01T21:40:59Z",
+        "created_by": "Lukas Kellerstein",
+        "metadata": "{}"
+      }
+    ],
+    "dependency_count": 0,
+    "dependent_count": 0,
+    "comment_count": 0
+  }
+]

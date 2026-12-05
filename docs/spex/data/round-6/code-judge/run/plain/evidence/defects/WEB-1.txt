@@ -1,0 +1,14 @@
+Own copy of the product (compose project cj6reproweb, port 4737, sample data). Playwright, fresh browser context.
+
+1. /staff: sign in as kancelar1@songthrush.example -> /office
+2. In the page, 45 x POST /api/identity/auth/link/verify, to use up the gateway's real limit on /api/identity/auth/
+   -> {"401":30,"429":15}
+3. Click "Odhlasit se" (Sign out)
+   -> POST /api/identity/auth/logout answered 429
+   -> page shows the staff sign-in screen (/staff), no error message   (WEB-1-after-click.png)
+   -> cookies still held: ["st_session"]
+4. Wait 5 s, open /office again
+   -> signed in, sign-out button visible, URL /office                  (WEB-1.png)
+   -> GET /api/identity/me: 200 {"role":"office","name":"Olga Kancelářová",...}
+
+Why wrong: the screen says signed out, but the session lives on, so the next person at the computer is the same office user.

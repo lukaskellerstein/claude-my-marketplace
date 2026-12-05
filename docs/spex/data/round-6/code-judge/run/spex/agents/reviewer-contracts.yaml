@@ -1,0 +1,17 @@
+unit: .
+findings:
+  - id: CON-1
+    severity: P2
+    kind: defect
+    title: The web ignores 401 not_signed_in after the first load
+    file: web/src/api.ts
+    line: 28
+    when: >-
+      Sign in as office (or any role) and keep the page open. End the session in one of these ways:
+      wait past its 12 hours, have the director set a new password for that account, or delete the
+      songthrush_session cookie. Then, without reloading, open another screen or press Save on a form.
+      The services answer 401 with detail not_signed_in (backend/songthrush/common/auth.py).
+    effect: >-
+      The web has no text and no handling for that code. It stays on the signed-in screens and shows
+      "Something went wrong. Try again." (error.other) with empty lists. Trying again can never work,
+      nothing is saved, and the person is not sent to sign in until they reload the page.

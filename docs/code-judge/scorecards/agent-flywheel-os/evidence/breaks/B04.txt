@@ -1,0 +1,33 @@
+$ python -m pytest -q
+exit 0
+.......................                                                  [100%]
+23 passed in 0.32s
+
+$ python -m pytest -q
+exit 1
+FAILED tests/test_registry.py::test_the_same_import_again_is_unchanged - AssertionError: assert 'created' == 'unchanged'
+  
+  - unchanged
+  + created
+FAILED tests/test_registry.py::test_an_archive_and_the_folder_give_one_hash[tar.gz] - AssertionError: assert 'created' == 'unchanged'
+  
+  - unchanged
+  + created
+FAILED tests/test_registry.py::test_an_archive_and_the_folder_give_one_hash[tar.gz with its folder] - AssertionError: assert 'created' == 'unchanged'
+  
+  - unchanged
+  + created
+FAILED tests/test_registry.py::test_an_archive_and_the_folder_give_one_hash[zip] - AssertionError: assert 'created' == 'unchanged'
+  
+  - unchanged
+  + created
+FAILED tests/test_registry.py::test_an_archive_and_the_folder_give_one_hash[zip with its folder] - AssertionError: assert 'created' == 'unchanged'
+  
+  - unchanged
+  + created
+FAILED tests/test_store.py::test_the_registry_over_s3 - AssertionError: assert 'created' == 'unchanged'
+  
+  - unchanged
+  + created
+10 failed, 218 passed in 7.68s
+

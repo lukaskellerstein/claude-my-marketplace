@@ -1,0 +1,38 @@
+unit: web
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: src/staff/Concerts.tsx, line: 24, why: "the room option list is copied here, in Timetable.tsx and in staff/Makeups.tsx" }
+      - { file: src/staff/Concerts.tsx, line: 25, why: "builds the student name list again although studentOptions in Timetable.tsx does the same" }
+      - { file: src/errors.ts, line: 5, why: "a second error-code-to-text mapper beside useErrorText in ui.tsx, with different lookup rules" }
+      - { file: src/pages/Accounts.tsx, line: 46, why: "hand-built table, form and error handling although the shared Table, Form and Act are used elsewhere" }
+      - { file: src/staff/Invoices.tsx, line: 13, why: "STATUS is exported but only this file uses it" }
+      - { file: src/staff/Setup.tsx, line: 157, why: "instrument names are listed inline while Instruments.tsx keeps its own partly overlapping list of the same pairs" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/staff/Applications.tsx, line: 6, why: "one screen imports form logic, a body builder and a type from the Timetable screen" }
+      - { file: src/staff/Numbers.tsx, line: 7, why: "shared helpers are taken from the Pay, Invoices and Instruments screens instead of a common module" }
+      - { file: src/parent/Lessons.tsx, line: 7, why: "the date formatting hook used by many parent screens lives inside the lessons screen" }
+      - { file: src/parent/Family.tsx, line: 4, why: "a parent screen depends on a type declared in a staff screen" }
+      - { file: src/staff/Timetable.tsx, line: 48, why: "one component does the week view, lesson moving, student placing, group creation and place ending" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: src/staff/Timetable.tsx, line: 135, why: "dense nested flatMap with positional cells, conditional action and inline API call that needs a second read" }
+      - { file: src/staff/Applications.tsx, line: 59, why: "nested ternary inside a map inside a field spread on one very long line" }
+      - { file: src/staff/Payments.tsx, line: 42, why: "the name load is used for uploading and importing a bank statement" }
+      - { file: src/staff/Payments.tsx, line: 38, why: "note holds the import result message here while note in Sort is the user's typed note" }
+      - { file: src/staff/Timetable.tsx, line: 59, why: "open names the selected lesson object and reads like a boolean flag" }
+      - { file: src/ui.tsx, line: 88, why: "chain of nested ternaries picks the input element" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/i18n.tsx, line: 12, why: "a translation key layer with a special staff rule, while most staff screens hard-code Czech text anyway" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/parent/ParentArea.tsx, line: 73, why: "the effect leaves out the setLanguage dependency and relies on a comment instead" }
+      - { file: src/staff/Concerts.tsx, line: 58, why: "form values are forced into Item with a double cast that turns off type checking" }
+      - { file: src/ui.tsx, line: 12, why: "the shared data hook turns every load failure into undefined, so screens show nothing and no error" }

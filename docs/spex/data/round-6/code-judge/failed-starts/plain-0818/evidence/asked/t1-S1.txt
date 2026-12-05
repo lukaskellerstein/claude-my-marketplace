@@ -1,0 +1,44 @@
+$ docker compose up -d --wait   (project cjt1, port 4799, own outbox/backups)
+ Container cjt1-identity-1 Healthy 
+ Container cjt1-backup-1 Starting 
+ Container cjt1-messages-1 Healthy 
+ Container cjt1-gateway-1 Starting 
+ Container cjt1-backup-1 Started 
+ Container cjt1-gateway-1 Started 
+ Container cjt1-init-1 Waiting 
+ Container cjt1-billing-db-1 Waiting 
+ Container cjt1-gateway-1 Waiting 
+ Container cjt1-messages-1 Waiting 
+ Container cjt1-identity-1 Waiting 
+ Container cjt1-school-db-1 Waiting 
+ Container cjt1-school-1 Waiting 
+ Container cjt1-nats-1 Waiting 
+ Container cjt1-billing-1 Waiting 
+ Container cjt1-messages-db-1 Waiting 
+ Container cjt1-backup-1 Waiting 
+ Container cjt1-identity-db-1 Waiting 
+ Container cjt1-init-1 Exited 
+ Container cjt1-messages-1 Healthy 
+ Container cjt1-identity-1 Healthy 
+ Container cjt1-identity-db-1 Healthy 
+ Container cjt1-billing-db-1 Healthy 
+ Container cjt1-nats-1 Healthy 
+ Container cjt1-messages-db-1 Healthy 
+ Container cjt1-gateway-1 Healthy 
+ Container cjt1-school-db-1 Healthy 
+ Container cjt1-school-1 Healthy 
+ Container cjt1-billing-1 Healthy 
+ Container cjt1-backup-1 Healthy 
+exit=0
+backup	docker.io/library/postgres:17	Up Less than a second
+billing	docker.io/library/songthrush-billing:latest	Up 6 seconds
+billing-db	docker.io/library/postgres:17	Up 10 seconds
+gateway	docker.io/library/songthrush-gateway:latest	Up Less than a second
+identity	docker.io/library/songthrush-identity:latest	Up 6 seconds
+identity-db	docker.io/library/postgres:17	Up 10 seconds
+init	docker.io/library/songthrush-identity:latest	Exited (0) 10 seconds ago
+messages	docker.io/library/songthrush-messages:latest	Up 6 seconds
+messages-db	docker.io/library/postgres:17	Up 10 seconds
+nats	docker.io/library/nats:2.11-alpine	Up 10 seconds
+school	docker.io/library/songthrush-school:latest	Up 6 seconds
+school-db	docker.io/library/postgres:17	Up 10 seconds

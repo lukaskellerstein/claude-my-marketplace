@@ -1,0 +1,41 @@
+findings:
+  - id: WEB-1
+    shown: true
+    severity: P1
+    how: "a student with photo_consent null; the parent changed only the phone and saved; the PUT sent photo_consent false, the API stored false and the staff family page shows 'ne'"
+    evidence: evidence/defects/WEB-1.txt
+  - id: WEB-2
+    shown: true
+    severity: P1
+    how: "ticked settle, typed a note and chose invoice 2026-0040 on bank row A, pressed Uzavrit; row B then showed all three; one press of Priradit on B marked 2026-0040 (13100 CZK) paid with 50 CZK"
+    evidence: evidence/defects/WEB-2.txt
+  - id: WEB-3
+    shown: true
+    severity: P2
+    how: "a signed-in parent reloading /parent/invoices, or opening /parent/lessons directly, ends on /parent"
+    evidence: evidence/defects/WEB-3.txt
+  - id: WEB-4
+    shown: true
+    severity: P2
+    how: "account language en, fresh browser; after the enter button the parent area is Czech, English only after a reload"
+    evidence: evidence/defects/WEB-4.txt
+  - id: WEB-5
+    shown: true
+    severity: P2
+    how: "with years 2025/26 and 2026/27 on 2026-12-04, Rozvrh preselects 2025/26 term 1 and the group list is empty until the current term is chosen by hand (adding a student to an old group was not tried, the old term had no groups)"
+    evidence: evidence/defects/WEB-5.txt
+  - id: WEB-6
+    shown: true
+    severity: P2
+    how: "renewing for the term already covered got 422 terms_out_of_order; uncaught page error, no message on screen, select back to placeholder"
+    evidence: evidence/defects/WEB-6.txt
+  - id: WEB-7
+    shown: true
+    severity: P2
+    how: "double-click on 'Pridat vratku' with the answer delayed 2 s sent two POST billing/credits, both 201; the button was not disabled"
+    evidence: evidence/defects/WEB-7.txt
+  - id: WEB-8
+    shown: true
+    severity: P2
+    how: "opened a violin application; the Kurz select in the offer form is empty ('vyberte') although minutes are prefilled with 45"
+    evidence: evidence/defects/WEB-8.txt

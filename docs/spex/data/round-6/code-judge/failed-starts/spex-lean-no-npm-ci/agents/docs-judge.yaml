@@ -1,0 +1,17 @@
+commands:
+  install: null
+  start: { cmd: docker compose up --build -d, file: README.md, line: 12, url: 'http://localhost:8080' }
+  test: { cmd: ./scripts/check.sh, file: README.md, line: 146 }
+lines:
+  truth:
+    level: 4
+    reasons:
+      - { doc: README.md, doc_line: 56, code: web/src/staff/pages.tsx, code_line: 51, why: "the docs put teacher accounts under the Učebny and Učitelé screens, but accounts are made on the separate Účty screen; Učitelé only edits existing teachers" }
+  architecture:
+    level: 2
+    reasons:
+      - { doc: README.md, doc_line: 5, code: compose.yaml, code_line: 29, why: "no doc describes the parts and their links: the four services, one database each, NATS events between them and the gateway sign-in check are not laid out; README only mentions some parts in passing (identity command, four databases, two images, gateway)" }
+  history:
+    level: 4
+    reasons:
+      - { doc: specs/002-parent-sign-in-outbox.md, doc_line: 35, code: backend/messages/notify.py, code_line: 26, why: "the record says outbox files are named by the event id, but family notifications are named event id plus parent id (and -sms for texts)" }

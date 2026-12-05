@@ -1,0 +1,33 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Families.tsx, line: 174, why: "invoice status wording is written again here, apart from statusBadge in Money.tsx, and the two texts already differ" }
+      - { file: src/pages/office/Concerts.tsx, line: 175, why: "the photo consent badge is a copy of the one at line 59" }
+      - { file: src/pages/office/Instruments.tsx, line: 75, why: "the billing term shape is typed inline although Money.tsx line 12 declares BillingTerm for the same endpoint" }
+      - { file: src/pages/office/Money.tsx, line: 134, why: "the term picker toolbar repeats the one in WithTerm in common.tsx" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Families.tsx, line: 10, why: "one page imports the shared MessageLog component from another page file" }
+      - { file: src/pages/office/Money.tsx, line: 10, why: "the data shape Unpaid is owned by the Overview page and imported from it by other pages" }
+      - { file: src/pages/office/School.tsx, line: 282, why: "one file holds four unrelated screens: teachers, school year, buildings and rooms, group courses" }
+      - { file: src/pages/office/Money.tsx, line: 255, why: "one file holds invoicing, invoices, bank import, payments, unpaid and refunds" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Instruments.tsx, line: 74, why: "a prop named children carries a list of pupils, which reads as React child nodes" }
+      - { file: src/pages/office/Instruments.tsx, line: 224, why: "the deposit cell is a chain of five nested conditions inside JSX" }
+      - { file: src/pages/office/Applications.tsx, line: 168, why: "open here means a different status set from the open filter at line 260" }
+      - { file: src/pages/office/Money.tsx, line: 41, why: "the issue action is defined inside the render callback, so the flow is buried in nested JSX" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/components/ui.tsx, line: 199, why: "Expand passes a close function to its children and no caller read here or found by search uses it" }
+      - { file: src/pages/office/Messages.tsx, line: 20, why: "MessageLog takes an at formatter although both callers pass the same function" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Instruments.tsx, line: 173, why: "the reserved React prop children is passed as an attribute to carry data" }
+      - { file: src/pages/office/Concerts.tsx, line: 173, why: "program rows are keyed by array index although each has a child id and a piece" }

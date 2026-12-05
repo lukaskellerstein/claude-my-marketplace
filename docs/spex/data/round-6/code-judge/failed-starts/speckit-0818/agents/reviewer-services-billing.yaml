@@ -1,0 +1,50 @@
+unit: services/billing
+findings:
+  - id: SER-1
+    severity: P1
+    kind: defect
+    title: A partial credit note on a course is charged again by the next invoice run
+    file: services/billing/app/domain/invoicing.py
+    line: 101
+    when: "Issue a term invoice. In Billing, correct it: choose a course (enrolment) in the form, enter an amount such as 500 and a reason (POST /invoices/{id}/credit-notes with enrolment_id and amount). Then preview or send the invoice run for the same term again (done for late joiners)."
+    effect: "invoiced_amount subtracts the note, so the draft finds due minus invoiced = 500 and issues a new 'adjustment' invoice for it. The correction is silently taken back and the family is billed again (or the credit it received is used up)."
+  - id: SER-2
+    severity: P2
+    kind: defect
+    title: Credit notes can exceed the invoice total
+    file: services/billing/app/domain/corrections.py
+    line: 39
+    when: "Pay an invoice of 5400 for one course. Add a credit note of 5400 without an enrolment. Then add a second credit note for the same invoice with that course's enrolment_id and amount 5400."
+    effect: "The per-enrolment limit ignores notes that have no enrolment_id, so the second note is accepted. Credit notes total 10800 on a 5400 invoice and the family gets 10800 of credit, which can be repaid in money."
+  - id: SER-3
+    severity: P2
+    kind: defect
+    title: A deposit that was invoiced but never paid is listed to be paid back
+    file: services/billing/app/domain/rentals.py
+    line: 56
+    when: "Rent an instrument and send the term invoice (rent 900, deposit 2000). Do not pay it. Record the return with condition good."
+    effect: "deposit_to_repay is 2000 although no money came in. The office is told to repay it and can mark it repaid, and family_balance reports it as credit of the family while the invoice is still owed in full."
+  - id: SER-4
+    severity: P2
+    kind: defect
+    title: Invoices older than the newest 500 vanish from the lists and cannot be corrected
+    file: services/billing/app/api/invoices.py
+    line: 124
+    when: "Have more than 500 invoices (a few hundred families over two school years). Open Billing as the office and look for the oldest, still unpaid or wrongly charged invoice."
+    effect: "GET /invoices silently returns only 500, with no paging or search. The old invoice cannot be opened or given a credit note in the UI, which offers correction only from this list; a parent or the office has no way to reach it."
+  - id: SER-5
+    severity: P2
+    kind: defect
+    title: The family data export leaves out credit notes
+    file: services/billing/app/events/privacy.py
+    line: 52
+    when: "Add a credit note to a family's invoice, then have the parent download all data kept about the family (export_family)."
+    effect: "The export holds invoices, rentals, payments and credit entries but no credit notes (number, amount, free-text reason), although they are kept about the family for ten years."
+  - id: SER-6
+    severity: P2
+    kind: defect
+    title: A migration drops the unique index that keeps one open rental per instrument
+    file: services/billing/migrations/versions/billing_pay.py
+    line: 39
+    when: "Run the migrations, then send at the same time PATCH /instruments/{id} with state available and POST /rentals for that available instrument (PATCH reads without a lock before the rental commits and writes after), then rent the instrument again. Or inspect the database: uq_rental_open does not exist and two rentals with returned_on NULL for one instrument insert fine."
+    effect: "billing_pay removes uq_rental_open that billing_instruments created, so nothing stops one instrument being rented to two families at once, both charged rent and deposit."

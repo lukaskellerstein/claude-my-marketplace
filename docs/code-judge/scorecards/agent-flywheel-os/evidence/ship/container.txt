@@ -1,0 +1,12 @@
+services/flywheel-api/Containerfile → port 8080 → host port 39275
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/opt/app-root/src/flywheel_api/__main__.py", line 40, in <module>
+    main()
+  File "/opt/app-root/src/flywheel_api/__main__.py", line 30, in main
+    store = store_from_env()
+            ^^^^^^^^^^^^^^^^
+  File "/opt/app-root/src/flywheel_api/store.py", line 117, in store_from_env
+    raise RuntimeError("set BUCKET_NAME (the bucket claim's ConfigMap) or FLYWHEEL_STORE_DIR")
+RuntimeError: set BUCKET_NAME (the bucket claim's ConfigMap) or FLYWHEEL_STORE_DIR

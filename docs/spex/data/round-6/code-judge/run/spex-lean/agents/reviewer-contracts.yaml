@@ -1,0 +1,18 @@
+unit: .
+findings:
+  - id: CON-1
+    severity: P2
+    kind: defect
+    title: Staff screens show parent-only text for shared error codes
+    file: web/src/ui.tsx
+    line: 25
+    when: "the office opens an application that already has status offered (Prihlasky, Otevrit), fills in the trial lesson form and presses Pozvat; the API answers 422 wrong_state. The same happens when a teacher deletes a make-up time that a parent has booked meanwhile"
+    effect: "useErrorText looks up parent.error.<code> before staff.error.<code>, so staff read 'Na tuto nabidku uz nelze odpovedet' (this offer can no longer be answered) instead of the staff text 'V tomto stavu to udelat nejde'"
+  - id: CON-2
+    severity: P2
+    kind: defect
+    title: Saving family contacts records "no" for unanswered photo consent
+    file: web/src/parent/Family.tsx
+    line: 36
+    when: "a child has photo_consent null (never answered); the parent opens the home page of the parent area, changes only a phone number and presses Save"
+    effect: "the web sends photo_consent false for every child (the API takes null as unanswered but is sent a boolean), so the office sees 'NE' in Families and in the concert program instead of 'neodpovezeno'"

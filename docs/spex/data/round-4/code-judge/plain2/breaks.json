@@ -1,0 +1,119 @@
+{
+  "status": "done",
+  "results": [
+    {
+      "id": "B01",
+      "file": "src/shop/routes.ts",
+      "line": 316,
+      "status": "no-break",
+      "note": "the breaker wrote no break for this place"
+    },
+    {
+      "id": "B02",
+      "file": "src/services.ts",
+      "line": 60,
+      "change": "turned the condition around",
+      "user_sees": "a failed or still pending payment marks the order as paid, and a paid order stays waiting for payment",
+      "status": "no-build",
+      "note": "the break does not build: the next place takes its turn"
+    },
+    {
+      "id": "B03",
+      "file": "src/shop/views.ts",
+      "line": 20,
+      "change": "changed the placeholder image path to a file that does not exist",
+      "user_sees": "a product without a photo shows a broken image instead of the placeholder picture",
+      "status": "missed",
+      "evidence": "evidence/breaks/B03.patch"
+    },
+    {
+      "id": "B04",
+      "file": "src/legal.ts",
+      "line": 114,
+      "change": "changed the complaint deadline from 30 to 45 days",
+      "user_sees": "the terms page promises to settle a complaint within 45 days instead of the legal 30 days",
+      "status": "missed",
+      "evidence": "evidence/breaks/B04.patch"
+    },
+    {
+      "id": "B05",
+      "file": "src/payments/fake.ts",
+      "line": 139,
+      "change": "skipped the call that records the payment outcome",
+      "user_sees": "paying (or failing or cancelling) at the test payment gateway changes nothing; the order still waits for payment and the gateway can be clicked again",
+      "status": "caught",
+      "by": ".: npm test",
+      "evidence": "evidence/breaks/B05.patch"
+    },
+    {
+      "id": "B06",
+      "file": "src/shop/views.ts",
+      "line": 24,
+      "change": "moved the limit by one",
+      "user_sees": "a product with zero stock shows \"Skladem 0 ks\" instead of \"Vyprodáno\"",
+      "status": "missed",
+      "evidence": "evidence/breaks/B06.patch"
+    },
+    {
+      "id": "B07",
+      "file": "src/http/html.ts",
+      "line": 31,
+      "change": "skipped the escaping call",
+      "user_sees": "text with <, >, & or quotes (product names, customer names, addresses) is rendered as raw HTML, breaking the page or injecting markup",
+      "status": "caught",
+      "by": ".: npm test",
+      "evidence": "evidence/breaks/B07.patch"
+    },
+    {
+      "id": "B08",
+      "file": "src/shop/views.ts",
+      "line": 324,
+      "change": "changed the layout class of the order page",
+      "user_sees": "the order page loses its two-column layout; the items and the delivery address are stacked instead of side by side",
+      "status": "missed",
+      "evidence": "evidence/breaks/B08.patch"
+    },
+    {
+      "id": "B09",
+      "file": "src/catalog.ts",
+      "line": 78,
+      "change": "returned early with the photo dropped",
+      "user_sees": "no product shows its photo anywhere; every product shows the placeholder picture, also in the admin",
+      "status": "caught",
+      "by": ".: npm test",
+      "evidence": "evidence/breaks/B09.patch"
+    },
+    {
+      "id": "B10",
+      "file": "src/admin/auth.ts",
+      "line": 6,
+      "change": "changed the minimum password length constant",
+      "user_sees": "an admin can set a new password of only 6 characters, and the error message asks for 6 characters instead of 10",
+      "status": "missed",
+      "evidence": "evidence/breaks/B10.patch"
+    },
+    {
+      "id": "S01",
+      "file": "src/shop/routes.ts",
+      "line": 349,
+      "change": "changed the redirect target after placing the order",
+      "user_sees": "after submitting the checkout the customer lands on the order page waiting for payment instead of the payment gateway",
+      "status": "caught",
+      "by": ".: npm test",
+      "evidence": "evidence/breaks/S01.patch"
+    },
+    {
+      "id": "S02",
+      "file": "src/admin/routes.ts",
+      "line": 385,
+      "change": "removed the error for a too short password",
+      "user_sees": "an admin can change the password to one shorter than 10 characters without any error",
+      "status": "missed",
+      "evidence": "evidence/breaks/S02.patch"
+    }
+  ],
+  "caught": 4,
+  "valid": 10,
+  "red": [],
+  "redCounted": []
+}

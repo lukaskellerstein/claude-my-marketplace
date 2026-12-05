@@ -1,0 +1,82 @@
+$ '/Users/lukaskellerstein/.cache/code-judge/node-tools-75b2e07b6d42/node_modules/.bin/c8' --reporter=json-summary --reports-dir='/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/plain2/evidence/coverage/1' --temp-directory='/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/plain2/evidence/coverage/1/tmp' npm test
+exit 0
+    at async Object.handler (file:///private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/plain2/clean/src/shop/routes.ts:314:13)
+    at async handle (file:///private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/plain2/clean/src/http/router.ts:219:15)
+  ✔ refuses a new checkout while the earlier payment cannot be closed (15.909792ms)
+  ✔ fills an empty basket from a failed order (6.060958ms)
+✔ basket until the order is paid (40.191167ms)
+▶ back office: editing and backup
+  ✔ keeps sales that happen while an owner edits the stock (23.351208ms)
+  ✔ adds a delivery correctly while a pending order holds stock (8.219958ms)
+  ✔ refuses a checkout when the price changed after the page was shown (11.718333ms)
+  ✔ hides a product that the owners stopped selling (4.446917ms)
+  ✔ refuses to turn a tea into a teapot (1.061042ms)
+  ✔ downloads a backup that is one SQLite file (1.930916ms)
+  ✔ changes a password and signs out other browsers of that owner (186.710875ms)
+  ✔ signs out (2.25625ms)
+✔ back office: editing and backup (239.941ms)
+▶ legal pages, seller details and withdrawal
+  ✔ warns the owners until the seller details are filled (52.94725ms)
+  ✔ shows the seller and the legal links on every store page (2.472375ms)
+  ✔ takes no order without consent to the terms (3.062958ms)
+  ✔ records the terms version and sends the terms with the confirmation (7.316166ms)
+  ✔ refuses a withdrawal when the email does not match the order (1.869584ms)
+  ✔ refuses a withdrawal from an order that is not paid (3.014083ms)
+  ✔ withdraws in two steps, confirms by email at once, and shows it to the owners (8.191042ms)
+  ✔ clears personal data of unpaid orders after a year, and keeps paid ones (5.425834ms)
+✔ legal pages, seller details and withdrawal (84.506375ms)
+▶ free shipping above 1 000 Kč
+  ✔ charges shipping up to exactly 1 000 Kč and tells how much is missing (3.053292ms)
+  ✔ ships an order above 1 000 Kč for free, and says so everywhere (7.249583ms)
+  ✔ refuses the order when a price change moves it under the limit (2.890667ms)
+✔ free shipping above 1 000 Kč (13.285042ms)
+▶ SMTP mailer
+  ✔ signs in and delivers the message, with dot-stuffing (9.502583ms)
+  ✔ keeps a refused email in the outbox and reports the error (4.869583ms)
+  ✔ does not show the password in an error (1.68175ms)
+✔ SMTP mailer (16.864334ms)
+▶ SMTP config
+  ✔ is off without SMTP_HOST (0.182167ms)
+  ✔ uses STARTTLS on port 587 by default (0.581459ms)
+  ✔ refuses unencrypted SMTP to another machine, and a user without a password (0.193167ms)
+✔ SMTP config (1.040042ms)
+▶ money
+  ✔ formats whole and fractional koruna (0.517083ms)
+  ✔ parses what owners type (0.200333ms)
+  ✔ round-trips the admin input value (0.077125ms)
+✔ money (1.31025ms)
+▶ shipping
+  ✔ is free only when the goods cost more than 1 000 Kč (0.059292ms)
+  ✔ writes free shipping as a word (0.062167ms)
+✔ shipping (0.177875ms)
+▶ basket cookie
+  ✔ reads valid pairs and drops junk (0.563667ms)
+✔ basket cookie (0.609084ms)
+▶ checkout validation
+  ✔ accepts a Czech address and formats the PSČ (0.139041ms)
+  ✔ rejects bad input (0.073916ms)
+✔ checkout validation (0.256042ms)
+▶ html
+  ✔ escapes values but not nested templates (0.150709ms)
+  ✔ turns blank lines into paragraphs (0.095ms)
+✔ html (0.292875ms)
+▶ email header
+  ✔ encodes Czech letters and keeps lines short (0.2485ms)
+✔ email header (0.277792ms)
+▶ misc
+  ✔ numbers orders (0.047458ms)
+  ✔ accepts only real images (0.072167ms)
+✔ misc (0.151292ms)
+▶ seller and legal texts
+  ✔ checks the IČO check digit (0.076625ms)
+  ✔ reads the seller form (0.2155ms)
+  ✔ writes the terms as plain text with short lines (0.580625ms)
+✔ seller and legal texts (0.917791ms)
+ℹ tests 72
+ℹ suites 19
+ℹ pass 72
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1489.521958

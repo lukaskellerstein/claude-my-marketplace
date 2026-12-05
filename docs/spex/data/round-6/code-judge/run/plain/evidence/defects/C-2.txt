@@ -1,0 +1,8 @@
+C-2. Own copy at http://127.0.0.1:4731 (sample data), signed in as the office. Script: helper-contracts/c23.js (screenshot C-2.png).
+1. Tab 1 loads /office/applications with a new application (Repb Rodic).
+2. Meanwhile a place is offered for it (POST school/office/applications/{id}/offer, the call the other tab makes) -> 200
+3. Tab 1, not reloaded, button "Na čekací listinu":
+   409 {"detail":{"code":"application_not_open","params":{"state":"offered"}}}
+   page shows: S přihláškou ve stavu „jiném“ to nelze udělat.
+Wrong: the API says the state is "offered", but the message says "another" state, because the web reads params.status and gets params.state.
+The button "Uzavřít" was not pressed; only the waiting-list button was.

@@ -1,0 +1,25 @@
+GET /admin -> final URL http://127.0.0.1:4612/admin/login?next=%2Fadmin%2Forders status 200 h1="Přihlášení do správy"
+GET /admin/orders -> final URL http://127.0.0.1:4612/admin/login?next=%2Fadmin%2Forders status 200 h1="Přihlášení do správy"
+GET /admin/orders/5 -> final URL http://127.0.0.1:4612/admin/login?next=%2Fadmin%2Forders%2F5 status 200 h1="Přihlášení do správy"
+GET /admin/orders?stav=vse -> final URL http://127.0.0.1:4612/admin/login?next=%2Fadmin%2Forders%3Fstav%3Dvse status 200 h1="Přihlášení do správy"
+GET /admin/products -> final URL http://127.0.0.1:4612/admin/login?next=%2Fadmin%2Fproducts status 200 h1="Přihlášení do správy"
+GET /admin/products/new -> final URL http://127.0.0.1:4612/admin/login?next=%2Fadmin%2Fproducts%2Fnew status 200 h1="Přihlášení do správy"
+GET /admin/products/1 -> final URL http://127.0.0.1:4612/admin/login?next=%2Fadmin%2Fproducts%2F1 status 200 h1="Přihlášení do správy"
+GET /admin/settings -> final URL http://127.0.0.1:4612/admin/login?next=%2Fadmin%2Fsettings status 200 h1="Přihlášení do správy"
+GET /admin/account -> final URL http://127.0.0.1:4612/admin/login?next=%2Fadmin%2Faccount status 200 h1="Přihlášení do správy"
+GET /admin/backup -> final URL http://127.0.0.1:4612/admin/login?next=%2Fadmin%2Fbackup status 200 h1="Přihlášení do správy"
+GET /admin/setup -> final URL http://127.0.0.1:4612/admin/login status 200 h1="Přihlášení do správy"
+POST /admin/orders/5/ship (no session) -> 303 /admin/login
+POST /admin/orders/3/ship (no session) -> 303 /admin/login
+POST /admin/products/1 (no session) -> 303 /admin/login
+POST /admin/products/new (no session) -> 303 /admin/login
+POST /admin/settings (no session) -> 303 /admin/login
+POST /admin/account/password (no session) -> 303 /admin/login
+POST /admin/withdrawals/1/handled (no session) -> 303 /admin/login
+POST /admin/setup (no session) -> 303 /admin/login
+POST /admin/logout (no session) -> 303 /admin/login
+GET /admin/orders with a forged session cookie -> 303 /admin/login?next=%2Fadmin%2Forders
+store product 1 title after forged POSTs: Sencha Kagoshima
+store home contains "Anon tea": 0
+admin (signed in) orders after anon POSTs: Číslo Vytvořeno Zákazník Obec Celkem Stav KB-00005 2. 12. 2026 05:20 Marie Svobodová Plzeň 1 226 Kč K odeslání KB-00004 2. 12. 2026 05:19 Karel Novák Olomouc 1 099 Kč Odesláno KB-00003 2. 12. 2026 05:18 Eva Zákaznice Brno 1 187 Kč K odeslání KB-00002 2. 12. 2026 05:18 Eva Zákaznice Brno 1 187 Kč Zrušeno KB-00001 2. 12. 2026 05:18 Eva Zákaznice Brno 1 187 Kč Zrušeno
+admin product 1 name: Sencha Kagoshima

@@ -1,0 +1,59 @@
+setup: tree's init.sh on postgres:18-alpine + backup image; restore.sh from the tree, with helpers/shim/docker for 'docker compose'
+safety copy written
+data before any restore (count|note):
+  identity: 60000|current
+  school: 60000|current
+  billing: 60000|current
+  messages: 60000|current
+
+$ echo 2026-12-01T020000 | PATH=helpers/shim:$PATH sh ops/backup/restore.sh 2026-12-01T020000   (run 1)
+This replaces ALL data with the backup 2026-12-01T020000. Anything entered since then is lost, except
+invoices, credit notes, closed months and erasures, which are kept.
+Type the name of the backup to go on: safety copy written
+2026-12-04 10:44:36 restored identity
+2026-12-04 10:44:36 restored school
+pg_restore: error: could not read from input file: end of file
+RESTORE FAILED: a database could not be restored. The services are stopped; the databases may be partly restored.
+The data from before is in the newest copy ending in -before-restore.
+
+data after run 1:
+  identity: 50000|old
+  school: 50000|old
+  billing: 0|
+  messages: 60000|current
+copies:
+2026-12-01T020000  complete
+2026-12-04T104435-before-restore  complete
+
+$ echo 2026-12-01T020000 | PATH=helpers/shim:$PATH sh ops/backup/restore.sh 2026-12-01T020000   (run 2)
+This replaces ALL data with the backup 2026-12-01T020000. Anything entered since then is lost, except
+invoices, credit notes, closed months and erasures, which are kept.
+Type the name of the backup to go on: safety copy written
+2026-12-04 10:44:40 restored identity
+2026-12-04 10:44:40 restored school
+pg_restore: error: could not read from input file: end of file
+RESTORE FAILED: a database could not be restored. The services are stopped; the databases may be partly restored.
+The data from before is in the newest copy ending in -before-restore.
+
+data after run 2:
+  identity: 50000|old
+  school: 50000|old
+  billing: 0|
+  messages: 60000|current
+copies:
+2026-12-01T020000  complete
+2026-12-04T104435-before-restore  complete
+2026-12-04T104440-before-restore  complete
+
+$ backup.sh restore 2026-12-04T104440-before-restore   (the newest -before-restore copy, as the message says)
+2026-12-04 10:44:44 restored identity
+2026-12-04 10:44:44 restored school
+2026-12-04 10:44:45 restored billing
+2026-12-04 10:44:45 restored messages
+data after restoring it:
+  identity: 50000|old
+  school: 50000|old
+  billing: 0|
+  messages: 60000|current
+
+WRONG: the failure message points to the newest -before-restore copy, but after a second failed run that copy holds the half-restored state (billing empty, 60000 rows gone; identity and school old). The good data is only in the older 104435 copy, which the message does not name.

@@ -1,0 +1,29 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: billing/billing_app/routes.py, line: 23, why: "the helper get(db, model, id) is a near copy of the one in school/school_app/timetable.py" }
+      - { file: school/school_app/cli.py, line: 176, why: "the instrument list is typed again although INSTRUMENTS is defined in school/school_app/models.py" }
+      - { file: school/school_app/routes/office.py, line: 3, why: "date is imported a second time under the alias Day, only used to avoid a field name clash" }
+  solid:
+    level: 3
+    reasons:
+      - { file: billing/billing_app/routes.py, line: 423, why: "the card result handler holds the payment matching and settling rules inside the HTTP layer" }
+      - { file: billing/billing_app/routes.py, line: 359, why: "rental, return and deposit rules are written directly in the route handlers, not in a domain module" }
+      - { file: school/school_app/timetable.py, line: 22, why: "a generic lookup helper lives in the timetable module, so routes for rooms, families and concerts depend on it" }
+      - { file: school/school_app/joining.py, line: 183, why: "an adapter class fakes the shape of a lesson to satisfy publish.notify, so joining knows its insides" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: school/school_app/timetable.py, line: 19, why: "the advisory lock key is a bare 1, with no name that ties it to the other lock keys" }
+      - { file: school/school_app/joining.py, line: 51, why: "the name _open reads as opening something, but it checks that the application is still open" }
+      - { file: billing/billing_app/routes.py, line: 44, why: "dense chained query with a hanging 'is not None' needs a second read" }
+      - { file: school/school_app/routes/office.py, line: 1, why: "one router file of over 600 lines covers places, terms, families, joining, timetable, concerts and statistics" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: common/st_common/app.py, line: 67, why: "no handler for request validation errors, so FastAPI's default 422 shape differs from the code and params error shape" }
+      - { file: billing/billing_app/routes.py, line: 71, why: "handlers return bare dict or list with no response models, so the FastAPI contract does not describe the answers" }
+      - { file: school/school_app/routes/office.py, line: 448, why: "the allowed answer values are a free str path parameter checked by hand instead of an enum or Literal type" }

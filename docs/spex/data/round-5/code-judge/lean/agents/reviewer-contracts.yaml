@@ -1,0 +1,16 @@
+unit: .
+findings:
+  - id: C-1
+    severity: P2
+    kind: defect
+    title: A basket with over 50 lines cannot be shown or edited
+    file: backend/app/orders.py
+    line: 48
+    when: >-
+      The store offers at least 51 sizes or products in stock. A customer presses "Add to basket"
+      on 51 different ones (each add quotes only that one item, so all are accepted), then opens
+      /basket.
+    effect: >-
+      POST /api/basket/quote with all 51 items answers 422 "Please check: items". BasketPage
+      (frontend/src/pages/BasketPage.tsx line 22) shows only that error, with no lines and no
+      Remove buttons, so the customer cannot order or reduce the basket in the page.

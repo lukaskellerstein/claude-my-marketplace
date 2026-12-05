@@ -1,0 +1,39 @@
+findings:
+  - id: ROO-1
+    shown: true
+    severity: P1
+    how: "over a real JetStream, one place.saved on an unpriced 45 min lesson fails with PriceMissing every 5 s; billing's consumer stays at 1 unacked with 42 events waiting, and never gets the 45 min price added afterwards"
+    evidence: evidence/defects/ROO-1.txt
+  - id: ROO-2
+    shown: true
+    severity: P1
+    how: "a place ended with end_date 2026-09-01 (term start, 0 lessons left) stays on the draft; Send issues and emails a 7800 CZK invoice"
+    evidence: evidence/defects/ROO-2.txt
+  - id: ROO-3
+    shown: true
+    severity: P1
+    how: "family marked left 2026-03-01, applies again and is placed in both terms; left_on stays and the daily job of 2027-03-02 deletes the family and its places' lessons"
+    evidence: evidence/defects/ROO-3.txt
+  - id: ROO-4
+    shown: true
+    severity: P2
+    how: "public apply with first_name 'Ann\\nX' then an offer: the messages consumer fails with ValueError every 5 s and a later parent's sign-in email is never written"
+    evidence: evidence/defects/ROO-4.txt
+  - id: ROO-5
+    shown: true
+    severity: P2
+    how: "7800 CZK invoice settled with 7000 CZK, then cancelled: the to-pay-back list shows 7800"
+    evidence: evidence/defects/ROO-5.txt
+  - id: ROO-6
+    shown: true
+    severity: P2
+    how: "first child invoiced 5400, a second child placed on a 10200 lesson gets an extra invoice of 10200; no discount line, total 15600 instead of 15060"
+    evidence: evidence/defects/ROO-6.txt
+  - id: ROO-7
+    shown: true
+    severity: P2
+    how: "GET /rentals takes 2.8 ms at 10 families and rentals and 3877 ms at 1000 (1402x); 4.3 ms and 16934 ms at 20 and 2000 (3961x); GET /instruments is alike"
+    evidence: evidence/defects/ROO-7.txt
+  - id: ROO-8
+    shown: false
+    how: "bank import: 13.2 to 979 ms at 5 and 500 (74x), 13.9 to 4183 ms at 10 and 1000 (301x), 16.7 to 16514 ms at 20 and 2000 (991x); never over the 1000x bar"

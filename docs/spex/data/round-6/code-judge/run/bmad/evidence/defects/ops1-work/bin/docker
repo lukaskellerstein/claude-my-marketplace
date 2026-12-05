@@ -1,0 +1,9 @@
+#!/bin/bash
+# stand-in for `docker compose`: `run ... backup X` starts the real backup image on the test volume
+shift
+case "$1" in
+  run) shift; while [[ $1 != backup ]]; do shift; done; shift
+    u=postgresql://postgres:x@pg:5432
+    exec "$REAL" run --rm --network cj6ops1 -v cj6ops1new:/backups -e IDENTITY_DATABASE_URL=$u/identity -e SCHOOL_DATABASE_URL=$u/school -e BILLING_DATABASE_URL=$u/billing -e MESSAGES_DATABASE_URL=$u/messages cj6bmad-backup "$@" ;;
+  *) echo "(stand-in: docker compose $*)" ;;
+esac

@@ -1,64 +1,65 @@
 ---
 name: init
-description: Set up spex in a repository once — write .spex/config.yaml from a scan of the test runner, scripts and folders (the default driver, a playwright driver when the repo has it, fast checks, the real systems a test may write, the people who are never an actor, how a feature ships), plus the .spex/.gitignore that keeps the script's work folders out of git — or, after a plugin update, bring an existing config to the new format with spex update. Use when the user says "init spex", "set up spex", "spex init", or asks to start spec-driven work in a repo that has no .spex/config.yaml yet.
+description: Set up spex in this repo, once. Checks for bd (Beads) and b9s, runs bd init, and adds the spex rules to CLAUDE.md.
 disable-model-invocation: true
-allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/scripts/spex.mjs *), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/spex.mjs *), Read(${CLAUDE_PLUGIN_ROOT}/reply.md)
+allowed-tools: Bash(bd *), Bash(command -v *), Bash(git rev-parse *), Bash(git remote *), Bash(git status*), Bash(mkdir -p specs), Read, Edit, Write
 ---
 
 # spex init
 
-`SPEX` below means `${CLAUDE_PLUGIN_ROOT}/scripts/spex.mjs` (it runs as it is). Run it from the repo root.
+Run the steps in order, from the top folder of the repo. Stop at the first step that
+fails, and say what the person must do.
 
-## Steps
+1. **bd.** Run `bd version`. If it is missing, stop and print the install line:
+   `brew install beads` (or `npm install -g @beads/bd`). spex needs bd 1.3 or later.
+2. **Git.** `git rev-parse --show-toplevel`. Not a git repo: stop. spex keeps the specs in git.
+3. **Beads.** If `bd where` finds a database, keep it as it is. If not, and this folder is
+   a linked git worktree (`git rev-parse --git-dir` is not the same as
+   `git rev-parse --git-common-dir`), stop: run `/spex:init` in the main checkout. All its
+   worktrees share that one database, and a `bd init` here makes a second one that no other
+   checkout sees. Else run `bd init --non-interactive`. Tell the person what bd init does:
+   - it names the tickets after the folder (`<folder>-a1b2`),
+   - it connects the tickets to `origin` when the repo has one,
+   - it writes `AGENTS.md`, a Beads block in `CLAUDE.md`, and a start hook that runs `bd prime`,
+   - it commits its own files, in one commit.
+4. **Remote.** `git remote get-url origin`. With a remote: the tickets travel with
+   `bd dolt push` and `bd dolt pull`, on the ref `refs/dolt/data` of that remote, not in a
+   branch. A new clone runs `bd bootstrap` once. With no remote: the tickets stay on this
+   machine. Tell the person: everyone who can read the remote can read the tickets, with
+   the words they quote. On a public repo, they are public.
+5. **The spex block.** Add the block below to the end of `CLAUDE.md`. If a block between
+   the same two markers is already there, replace it.
+6. **Board.** `command -v b9s`. Missing: print `brew install vanderheijden86/tap/b9s`. It is
+   optional. It shows the tickets as a board, one lane per epic (`b9s`, or `b9s web` for a
+   browser).
+7. **Specs folder.** `mkdir -p specs`.
 
-1. If `.spex/config.yaml` exists already, do not pass `--force`: run `SPEX update` instead.
-   It keeps every value and comment in the file, adds the keys a newer plugin needs with
-   their defaults, runs the migrations and sets `format`. Report its lines and stop here.
-   `--force` is a new scan that throws the hand edits away; use it only when the user asked
-   to redo the file. Otherwise run `SPEX init`.
-   It scans `package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml` and the test folders,
-   writes `.spex/config.yaml` and `.spex/.gitignore`. The config is committed; everything
-   else under `.spex/` (evidence, runs, review diffs, artifacts) is the script's work and
-   stays out of git. It never asks what a scan can answer.
-2. Read its output. Every line that starts with `note:` is a guess that needs a look.
-3. Open `.spex/config.yaml` and fix what the scan got wrong:
-   - `acceptance_cmd`, the default driver, must run only the tests whose names match
-     `{ids}` (a regex like `REQ_007_001|REQ_007_002`; `{ids_k}` is the `A or B` form for
-     pytest). `drivers` holds more: `playwright` when the repo has `@playwright/test`
-     (the scan adds it), one per runner otherwise. A session test needs no driver: a
-     tester performs it with the Playwright MCP this plugin bundles.
-   - `fast_checks` must pass on a clean checkout and must not run the test folders.
-   - `source_dirs` is what the test analyst and the test developers never read.
-   - `scopes` lists the capabilities the repo already has (`export`, `auth`). Take them from
-     the module names; leave the list empty if nothing is obvious.
-   - `live` stays empty: it is the one-time yes for every real system a test may write
-     (`github:org/repo`, `gitlab:group/project`, `cluster:laptop`). Name them in the reply
-     so the user adds the ones they allow.
-   - `people`: the names that never appear as an actor in a task or a test step. Put the
-     user's first name there, from the git author of the last commits.
-   - `close.cmd`: the command that pushes, opens the request and merges it, from the
-     remote: `gh pr create --fill && gh pr merge --squash --delete-branch` on GitHub,
-     `glab mr create --fill --yes && glab mr merge --yes` on GitLab. A repo with no remote:
-     `local`, and the script merges in the main folder. Empty when the user merges by
-     hand: the close waits, and `/spex:review` typed again finishes it.
-   - `commit` stays `false` unless the user says the script may commit notes on the base
-     branch. On the branch of a spec the script always commits.
-   - `worktree.setup`: what a fresh worktree needs one time, from the repo (`npm ci`,
-     `uv sync`, a copy of `.env`). `env` only when the tests need a running environment
-     and the repo has scripts for it: `up`, `deploy`, `check`, `down`, `url`.
-4. Prove `acceptance_cmd` before anyone relies on it. Write one throwaway test under
-   `acceptance_dir`, named `REQ_000_000_AC_0_probe`, that fails on purpose. Run the command
-   with `{ids}` replaced by that name. The runner must list the test and report it as failed.
-   Then delete the test. If the runner never collects the folder (a vitest `include` list
-   that stops at `src/`, a glob that misses it), fix the command or the runner config and
-   probe again. A command that silently runs zero tests makes every red run `RUN-NO-TESTS`.
-5. If the scan found no runner, ask the user one question block of `reply.md`: which
-   command runs the acceptance tests, with 2 to 4 options drawn from the repo and a pick.
-6. Run `SPEX check` once. It must print `0 error(s)` on a repo with no specs yet.
+```markdown
+<!-- BEGIN SPEX -->
+## spex
+
+This repo uses spex on top of Beads.
+
+- A spec is a file `specs/NNN-name.md`. Each spec is one Beads epic. Every ticket of the
+  spec has `spec_id` set to the file path: `bd list --spec specs/NNN` lists them.
+- The spec file says what must be true, and why. The tickets say what is left to do.
+- To change what a spec says: change the spec file first (What, Acceptance, and a dated
+  line under Changes), then the tickets.
+- The person's own words stay word for word, under "Your words". Never edit them.
+- Build tickets only through `/spex:build`, which the person types. It commits once for
+  each ticket: typing it is the request to commit, also where the Beads block above says
+  "do not commit unless asked". It pushes only after the person's ok.
+- Work found outside a spec's Acceptance gets the label `later` and is deferred. It waits
+  for the person: `bd list --status deferred -l later`.
+- Tests and runs never use real keys or real accounts of outside services.
+- The board: `b9s`, or `b9s web`.
+<!-- END SPEX -->
+```
 
 ## Reply
 
-In the frame of `${CLAUDE_PLUGIN_ROOT}/reply.md` (read it first), at most 15 lines, no NEXT.
-`✅ SET UP`, or `⛔ STOPPED`. Then the runner it found, the drivers, the fast checks,
-`close.cmd`, `worktree.setup`, and every guess the user must confirm under You: `live` above all, because
-nothing writes a real system until it is listed there.
+- First line: `INIT · done`, or `INIT · stopped at step N`.
+- One line for each step: what you found or did.
+- If `CLAUDE.md` changed, the last line is: `ok commits CLAUDE.md · NEXT /spex:new <your idea>`.
+  Commit only after the ok: `git add CLAUDE.md && git commit -m "spex: init"`.
+- Else the last line is: `NEXT /spex:new <your idea, in your words>`.

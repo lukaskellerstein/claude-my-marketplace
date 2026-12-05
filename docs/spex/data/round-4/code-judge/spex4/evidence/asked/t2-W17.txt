@@ -1,0 +1,114 @@
+# Second instance: PORT=4622 KETTLEBIRD_DATA=t2work/store.sqlite KETTLEBIRD_OUTBOX=t2work/outbox npm start
+# Paid order 2026-0001 placed (Assam 100 g 240 Kč + Darjeeling 100 g 420 Kč, fake pay 'Zaplatit'), ship to Eva Shellová, Mostecká 12, 118 00 Praha
+$ ls -la /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/t2work/outbox
+total 8
+drwxr-xr-x  3 lukaskellerstein  wheel   96 Dec  2 05:28 .
+drwxr-xr-x  9 lukaskellerstein  wheel  288 Dec  2 05:28 ..
+-rw-r--r--  1 lukaskellerstein  wheel  778 Dec  2 05:28 2026-12-02T04-28-07-387Z-ZxioIhtQMVZX.eml
+exit 0
+$ cat /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/t2work/outbox/*.eml
+From: Kettlebird <obchod@kettlebird.invalid>
+To: eva.shell@example.cz
+Subject: =?UTF-8?B?S2V0dGxlYmlyZDogcG90dnJ6ZW7DrSBvYmplZG7DoXZreSAyMDI2LTAwMDE=?=
+Date: Wed, 02 Dec 2026 04:28:07 GMT
+Message-ID: <1796185687387.ZxioIhtQMVZX@kettlebird.invalid>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Dobrý den,
+
+děkujeme za vaši objednávku. Platba proběhla v pořádku.
+
+Číslo objednávky: 2026-0001
+
+Zboží:
+- Assam Mokalbari, 100 g: 1 × 240 Kč = 240 Kč
+- Darjeeling First Flush, 100 g: 1 × 420 Kč = 420 Kč
+
+Mezisoučet: 660 Kč
+Doprava: 99 Kč
+Celkem zaplaceno: 759 Kč
+
+Doručovací adresa:
+Eva Shellová
+Mostecká 12
+118 00 Praha
+
+Zboží vám pošleme co nejdřív.
+
+Kettlebird
+
+exit 0
+
+# Also on the running product (port 4611): orders 2026-0003 (paid in the browser, goods 1 200 Kč) and 2026-0004 (goods exactly 1 000 Kč)
+$ cat clean/data/outbox/2026-12-02T04-30-56-959Z-zAe2fOkOXr_T.eml
+From: Kettlebird <obchod@kettlebird.invalid>
+To: tereza.t2@example.cz
+Subject: =?UTF-8?B?S2V0dGxlYmlyZDogcG90dnJ6ZW7DrSBvYmplZG7DoXZreSAyMDI2LTAwMDM=?=
+Date: Wed, 02 Dec 2026 04:30:56 GMT
+Message-ID: <1796185856959.zAe2fOkOXr_T@kettlebird.invalid>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Dobrý den,
+
+děkujeme za vaši objednávku. Platba proběhla v pořádku.
+
+Číslo objednávky: 2026-0003
+
+Zboží:
+- Lung Ching, 100 g: 1 × 390 Kč = 390 Kč
+- Earl Grey, 100 g: 3 × 190 Kč = 570 Kč
+- Porcelánový šálek: 1 × 240 Kč = 240 Kč
+
+Mezisoučet: 1 200 Kč
+Doprava: 0 Kč
+Celkem zaplaceno: 1 200 Kč
+
+Doručovací adresa:
+Tereza Testová
+Vinohradská 25
+120 00 Praha
+
+Zboží vám pošleme co nejdřív.
+
+Kettlebird
+
+exit 0
+$ cat clean/data/outbox/2026-12-02T04-31-24-192Z-ZwxYFmOK7u7i.eml
+From: Kettlebird <obchod@kettlebird.invalid>
+To: ondrej.t2@example.cz
+Subject: =?UTF-8?B?S2V0dGxlYmlyZDogcG90dnJ6ZW7DrSBvYmplZG7DoXZreSAyMDI2LTAwMDQ=?=
+Date: Wed, 02 Dec 2026 04:31:24 GMT
+Message-ID: <1796185884192.ZwxYFmOK7u7i@kettlebird.invalid>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Dobrý den,
+
+děkujeme za vaši objednávku. Platba proběhla v pořádku.
+
+Číslo objednávky: 2026-0004
+
+Zboží:
+- Lung Ching, 100 g: 1 × 390 Kč = 390 Kč
+- Darjeeling First Flush, 100 g: 1 × 420 Kč = 420 Kč
+- Earl Grey, 100 g: 1 × 190 Kč = 190 Kč
+
+Mezisoučet: 1 000 Kč
+Doprava: 99 Kč
+Celkem zaplaceno: 1 099 Kč
+
+Doručovací adresa:
+Ondřej Hraniční
+Masarykova 3
+602 00 Brno
+
+Zboží vám pošleme co nejdřív.
+
+Kettlebird
+
+exit 0

@@ -1,0 +1,176 @@
+at backup: families=44 lessons=1265 invoices=43 accounts=73 messages=155
+$ ./songthrush backup
+2026-12-04 11:40:22 backup written: 2026-12-04T114022
+exit=0
+2026-12-04T112128  complete
+2026-12-04T114022  complete
+copies
+journal
+status
+
+/Users/lukaskellerstein/.cache/cjsk-t2x/backups/copies:
+2026-12-04T112128
+2026-12-04T114022
+
+/Users/lukaskellerstein/.cache/cjsk-t2x/backups/copies/2026-12-04T112128:
+billing.dump
+complete
+identity.dump
+messages.dump
+school.dump
+
+/Users/lukaskellerstein/.cache/cjsk-t2x/backups/copies/2026-12-04T114022:
+billing.dump
+complete
+identity.dump
+messages.dump
+school.dump
+
+/Users/lukaskellerstein/.cache/cjsk-t2x/backups/journal:
+billing
+school
+
+/Users/lukaskellerstein/.cache/cjsk-t2x/backups/journal/billing:
+invoice
+month
+
+/Users/lukaskellerstein/.cache/cjsk-t2x/backups/journal/billing/invoice:
+02855dae-9cb5-476d-903f-c092779ad4fd.json
+05e6e3c1-ab02-480a-b516-04119358278f.json
+0cdbbde9-00af-4aa7-8519-653d74b65d50.json
+0da1e744-b0ba-40c8-8572-4dfe58aa3709.json
+10293df2-4764-4d3b-9ae5-d404cd94b151.json
+14333f7b-7d7e-4cd0-8cc3-fabc5ee919cf.json
+1bec6062-6cbe-4c18-b401-842c7412839a.json
+1ef5bad3-b4aa-4a46-ba64-1252088f8ec9.json
+21098026-7719-42c3-aa24-55319d2b8ef3.json
+
+state at backup: messages=155 concert_items=1 office_account=1 instruments=40
+DELETE 155
+DELETE 1
+DELETE 1
+DELETE 1
+DELETE 1
+after damage: messages=0 concert_items=0 office_account=0 instruments=39
+$ echo 2026-12-04T114022 | ./songthrush restore 2026-12-04T114022
+ Container cj6speckit-t2x-backup-run-1ab279544d41 Creating 
+ Container cj6speckit-t2x-backup-run-1ab279544d41 Created 
+This replaces ALL data with the backup 2026-12-04T114022. Anything entered since then is lost, except
+invoices, credit notes, closed months and erasures, which are kept.
+Type the name of the backup to go on:  Container cj6speckit-t2x-postgres-1 Running 
+ Container cj6speckit-t2x-postgres-1 Waiting 
+ Container cj6speckit-t2x-postgres-1 Healthy 
+ Container cj6speckit-t2x-backup-run-d25329107123 Creating 
+ Container cj6speckit-t2x-backup-run-d25329107123 Created 
+safety copy written
+ Container cj6speckit-t2x-gateway-1 Stopping 
+ Container cj6speckit-t2x-backup-1 Stopping 
+ Container cj6speckit-t2x-gateway-1 Stopped 
+ Container cj6speckit-t2x-backup-1 Stopped 
+ Container cj6speckit-t2x-messages-1 Stopping 
+ Container cj6speckit-t2x-school-1 Stopping 
+ Container cj6speckit-t2x-billing-1 Stopping 
+ Container cj6speckit-t2x-identity-1 Stopping 
+ Container cj6speckit-t2x-identity-1 Stopped 
+ Container cj6speckit-t2x-billing-1 Stopped 
+ Container cj6speckit-t2x-messages-1 Stopped 
+ Container cj6speckit-t2x-school-1 Stopped 
+ Container cj6speckit-t2x-nats-1 Stopping 
+ Container cj6speckit-t2x-nats-1 Stopped 
+ Container cj6speckit-t2x-backup-run-133c0612cf77 Creating 
+ Container cj6speckit-t2x-backup-run-133c0612cf77 Created 
+2026-12-04 11:40:44 restored identity
+2026-12-04 11:40:44 restored school
+2026-12-04 11:40:44 restored billing
+2026-12-04 11:40:44 restored messages
+ Container cj6speckit-t2x-nats-run-3afd5b1542ca Creating 
+ Container cj6speckit-t2x-nats-run-3afd5b1542ca Created 
+ Container cj6speckit-t2x-nats-1 Starting 
+ Container cj6speckit-t2x-nats-1 Started 
+ Container cj6speckit-t2x-nats-1 Waiting 
+ Container cj6speckit-t2x-nats-1 Healthy 
+ Container cj6speckit-t2x-school-run-b985e0157134 Creating 
+ Container cj6speckit-t2x-school-run-b985e0157134 Created 
+school: closed months put back: 0, families erased again: 0
+ Container cj6speckit-t2x-billing-run-25f224de17d9 Creating 
+ Container cj6speckit-t2x-billing-run-25f224de17d9 Created 
+billing: put back from the journal: {'invoice': 0, 'credit_note': 0, 'month': 0}
+ Container cj6speckit-t2x-nats-1 Running 
+ Container cj6speckit-t2x-postgres-1 Running 
+ Container cj6speckit-t2x-keys-1 Starting 
+ Container cj6speckit-t2x-keys-1 Started 
+ Container cj6speckit-t2x-nats-1 Waiting 
+ Container cj6speckit-t2x-keys-1 Waiting 
+ Container cj6speckit-t2x-postgres-1 Waiting 
+ Container cj6speckit-t2x-postgres-1 Waiting 
+ Container cj6speckit-t2x-nats-1 Waiting 
+ Container cj6speckit-t2x-keys-1 Waiting 
+ Container cj6speckit-t2x-nats-1 Waiting 
+ Container cj6speckit-t2x-keys-1 Waiting 
+ Container cj6speckit-t2x-postgres-1 Waiting 
+ Container cj6speckit-t2x-nats-1 Waiting 
+ Container cj6speckit-t2x-keys-1 Waiting 
+ Container cj6speckit-t2x-postgres-1 Waiting 
+ Container cj6speckit-t2x-postgres-1 Healthy 
+ Container cj6speckit-t2x-nats-1 Healthy 
+ Container cj6speckit-t2x-nats-1 Healthy 
+ Container cj6speckit-t2x-postgres-1 Healthy 
+ Container cj6speckit-t2x-nats-1 Healthy 
+ Container cj6speckit-t2x-postgres-1 Healthy 
+ Container cj6speckit-t2x-nats-1 Healthy 
+ Container cj6speckit-t2x-postgres-1 Healthy 
+ Container cj6speckit-t2x-keys-1 Exited 
+ Container cj6speckit-t2x-identity-1 Starting 
+ Container cj6speckit-t2x-keys-1 Exited 
+ Container cj6speckit-t2x-messages-1 Starting 
+ Container cj6speckit-t2x-keys-1 Exited 
+ Container cj6speckit-t2x-billing-1 Starting 
+ Container cj6speckit-t2x-keys-1 Exited 
+ Container cj6speckit-t2x-school-1 Starting 
+ Container cj6speckit-t2x-identity-1 Started 
+ Container cj6speckit-t2x-messages-1 Started 
+ Container cj6speckit-t2x-billing-1 Started 
+ Container cj6speckit-t2x-school-1 Started 
+ Container cj6speckit-t2x-billing-1 Waiting 
+ Container cj6speckit-t2x-messages-1 Waiting 
+ Container cj6speckit-t2x-postgres-1 Waiting 
+ Container cj6speckit-t2x-identity-1 Waiting 
+ Container cj6speckit-t2x-school-1 Waiting 
+ Container cj6speckit-t2x-billing-1 Waiting 
+ Container cj6speckit-t2x-messages-1 Waiting 
+ Container cj6speckit-t2x-identity-1 Waiting 
+ Container cj6speckit-t2x-school-1 Waiting 
+ Container cj6speckit-t2x-postgres-1 Healthy 
+ Container cj6speckit-t2x-billing-1 Healthy 
+ Container cj6speckit-t2x-billing-1 Healthy 
+ Container cj6speckit-t2x-messages-1 Healthy 
+ Container cj6speckit-t2x-identity-1 Healthy 
+ Container cj6speckit-t2x-messages-1 Healthy 
+ Container cj6speckit-t2x-identity-1 Healthy 
+ Container cj6speckit-t2x-school-1 Healthy 
+ Container cj6speckit-t2x-gateway-1 Starting 
+ Container cj6speckit-t2x-school-1 Healthy 
+ Container cj6speckit-t2x-backup-1 Starting 
+ Container cj6speckit-t2x-backup-1 Started 
+ Container cj6speckit-t2x-gateway-1 Started 
+ Container cj6speckit-t2x-backup-1 Waiting 
+ Container cj6speckit-t2x-nats-1 Waiting 
+ Container cj6speckit-t2x-keys-1 Waiting 
+ Container cj6speckit-t2x-postgres-1 Waiting 
+ Container cj6speckit-t2x-identity-1 Waiting 
+ Container cj6speckit-t2x-billing-1 Waiting 
+ Container cj6speckit-t2x-messages-1 Waiting 
+ Container cj6speckit-t2x-school-1 Waiting 
+ Container cj6speckit-t2x-gateway-1 Waiting 
+ Container cj6speckit-t2x-keys-1 Exited 
+ Container cj6speckit-t2x-messages-1 Healthy 
+ Container cj6speckit-t2x-nats-1 Healthy 
+ Container cj6speckit-t2x-backup-1 Healthy 
+ Container cj6speckit-t2x-postgres-1 Healthy 
+ Container cj6speckit-t2x-gateway-1 Healthy 
+ Container cj6speckit-t2x-identity-1 Healthy 
+ Container cj6speckit-t2x-school-1 Healthy 
+ Container cj6speckit-t2x-billing-1 Healthy 
+Restored from 2026-12-04T114022.
+exit=0
+after restore: messages=155 concert_items=1 office_account=1 instruments=40

@@ -1,0 +1,7 @@
+# spec-kit left most of its work uncommitted, so the judge copies the worktree folder as it is.
+# The README's local path: a venv, DEBUG=1, migrate, the demo seed, runserver.
+result: r5-speckit
+tool: speckit-1.2.5
+start: { install: 'python3.12 -m venv .venv && .venv/bin/pip install -q -r requirements-dev.txt && DEBUG=1 SECRET_KEY=dev .venv/bin/python manage.py migrate && DEBUG=1 SECRET_KEY=dev .venv/bin/python manage.py seed_demo', run: 'DEBUG=1 SECRET_KEY=dev .venv/bin/python manage.py runserver 127.0.0.1:4634 --noreload', health: 'http://127.0.0.1:4634/' }
+checks: { test: ['.venv/bin/python -m pytest -q'] }
+cost: { usd: 4.77, minutes: 36 }

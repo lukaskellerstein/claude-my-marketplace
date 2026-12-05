@@ -1,0 +1,50 @@
+unit: .
+findings:
+  - id: ROO-1
+    severity: P1
+    kind: defect
+    title: Yearly purge deletes a new application sent from the same email
+    file: backend/school/school_app/families.py
+    line: 29
+    when: "1) apply with email A and let the office invite the child to a trial or put it on the waiting list, then close the application. 2) More than a year later the same parent sends a new public application with email A (status new, no family_id). 3) Run the school daily job (python -m school_app.cli run-daily) before the office acts on it. The same happens when a family that left over a year ago applies again."
+    effect: "delete_family removes every application with that email, so the new, pending application disappears without any trace and the child is never contacted."
+  - id: ROO-2
+    severity: P1
+    kind: defect
+    title: Changing a weekly time deletes parents' excuses and lesson notes
+    file: backend/school/school_app/joining.py
+    line: 361
+    when: "1) A parent excuses a child from next week's individual lesson, in time. 2) The office changes that slot (PATCH /office/slots/{id}), even only the room, from today. Reschedule removes every future lesson that is not marked or cancelled and generates new ones. A lesson earlier today that the teacher has not marked yet is removed too."
+    effect: "The new lessons have no excuse and no note. The child's excused lesson and its right to a make-up lesson are gone, and the parent is not told."
+  - id: ROO-3
+    severity: P2
+    kind: defect
+    title: Adding a break moves lessons before a planned weekday change
+    file: backend/school/school_app/timetable.py
+    line: 219
+    when: "1) Change a slot from Monday to Wednesday with from_date a month ahead. 2) Before that date, add or remove any break of the same school year."
+    effect: "apply_breaks compares all lessons from today with the new weekday, deletes the Monday lessons that should still take place before from_date and creates Wednesday lessons instead."
+  - id: ROO-4
+    severity: P2
+    kind: defect
+    title: Money back for a lesson ignores the second-child discount
+    file: backend/billing/billing_app/invoicing.py
+    line: 76
+    when: "1) A family has two children and the second one got the 10 % discount on an individual course. 2) The teacher cancels one of that child's lessons and no make-up takes place by the end of the term. 3) Look at the money back (office refunds or the next invoice preview)."
+    effect: "The refund is the full list price divided by the lessons, not what was paid for the lesson (10 % less), so the school pays back more than it received."
+  - id: ROO-5
+    severity: P2
+    kind: slow
+    title: Each message scans the whole outbox folder
+    file: backend/messages/messages_app/channels.py
+    line: 34
+    when: "The outbox folder holds all earlier .eml files (nothing removes them) and the office sends an announcement to the whole school, or invoices are issued. Time one announcement with 100 times more families and files."
+    effect: "Every send globs the whole folder, so the cost is messages times files: 100 times the data costs about 10000 times the time, inside the announcement request (gateway timeout 120 s). Deleting a family scans the folder once per message too."
+  - id: ROO-6
+    severity: P2
+    kind: security
+    title: Behind the Ingress all users share one sign-in rate limit
+    file: gateway/nginx.conf.template
+    line: 4
+    when: "Deploy with deploy/k8s, where requests reach the gateway through the Ingress controller. One client sends more than 90 requests quickly to /api/identity/auth/login, then another person tries to sign in."
+    effect: "The limit is keyed on $binary_remote_addr, which is the ingress pod (no real_ip setting), so the second person gets 429. One stranger can lock every parent and staff member out of signing in."

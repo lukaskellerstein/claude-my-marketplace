@@ -1,0 +1,5 @@
+Command: browser (Playwright) against a private copy of the stack on http://localhost:4726 (seed: _web/seed.py). Office created student Nina without a photo answer. Parent signed in by email link, changed only the phone on the home page, pressed Save; the checkbox was not touched.
+GET /api/school/my/family before: [{"name":"Nina","photo_consent":null}]   checkbox checked: false
+PUT body sent: {"language":"en","parents":[{...,"name":"Pat Reprova","phone":"+420222222222"}],"students":[{"id":"3f236b34-...","photo_consent":false}]}
+GET after: [{"name":"Nina","photo_consent":false}]
+Why wrong: an unanswered consent (null) is now stored as an explicit refusal (false) the parent never gave. Screenshot: WEB-1.png

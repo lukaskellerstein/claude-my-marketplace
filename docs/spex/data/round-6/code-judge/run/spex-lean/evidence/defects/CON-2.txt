@@ -1,0 +1,10 @@
+command: node evidence/defects/stack/repro.mjs (own stack on http://localhost:4786, sample data)
+
+before, office reads: [{"name":"Anna","photo_consent":null}]
+POST /api/identity/parent/link {"email":"repro.fourth@example.org"} -> 202 {"status":"sent_if_known"}
+parent home: photo checkbox checked = false (never answered); only the phone is changed
+browser PUT /api/school/my/family body {"language":"cs","parents":[{"id":"0a7d7e53-16b8-4b38-b084-c422340eb62a","name":"Ctvrty Rodic","phone":"600999999"}],"students":[{"id":"22a75e29-1608-439c-98b5-5276e78d4fa4","photo_consent":false}]} -> 200
+after, office reads: [{"name":"Anna","photo_consent":false}]
+(node evidence/defects/stack/office.mjs) office screen Rodiny, student row: Anna Ctvrta ; 1. 5. 2019 ; ne   (last column: photo consent)
+
+Wrong: the parent never answered the photo question, yet changing a phone number stored photo_consent=false, shown to the office as a refusal.

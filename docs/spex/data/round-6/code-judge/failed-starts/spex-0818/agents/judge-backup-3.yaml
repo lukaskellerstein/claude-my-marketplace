@@ -1,0 +1,20 @@
+unit: backup
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: schedule.sh, line: 8, why: "the default of BACKUPS is written again here, a copy of the one in databases.sh" }
+      - { file: restore.sh, line: 38, why: "backup.sh is called through PATH while line 9 finds the sibling file through dirname, two styles for the same thing" }
+  solid:
+    level: 4
+    reasons:
+      - { file: backup.sh, line: 34, why: "the backup script also does retention and has to know the restore script's before-restore naming to skip it" }
+      - { file: schedule.sh, line: 13, why: "the due check depends on how backup.sh names its folders, so a change of the naming touches several scripts" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: schedule.sh, line: 13, why: "set -- overwrites the positional parameters with a glob to test whether any backup exists, which needs a second read" }
+      - { file: databases.sh, line: 9, why: "the function name on says little about running a PostgreSQL command against one database server" }
+      - { file: restore.sh, line: 34, why: "the variable night holds any backup name, including before-restore copies and custom names" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

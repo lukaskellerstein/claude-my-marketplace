@@ -1,0 +1,82 @@
+$ uvx ruff@0.17.6 check --isolated --select F,E9 --output-format json .
+exit 1
+      "column": 5,
+      "row": 216
+    },
+    "message": "Local variable `booking` is assigned to but never used",
+    "name": "unused-variable",
+    "noqa_row": 216,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 38,
+      "row": 4
+    },
+    "filename": "/Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/bmad/clean/services/school/tests/test_audit_rules.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from .conftest import MONDAY, at, created, hours_body, refused",
+          "end_location": {
+            "column": 72,
+            "row": 4
+          },
+          "location": {
+            "column": 1,
+            "row": 4
+          }
+        }
+      ],
+      "message": "Remove unused import: `.conftest.TUESDAY`"
+    },
+    "location": {
+      "column": 31,
+      "row": 4
+    },
+    "message": "`.conftest.TUESDAY` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 4,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 30,
+      "row": 14
+    },
+    "filename": "/Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/bmad/clean/services/school/tests/test_privacy.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from sqlalchemy import text",
+          "end_location": {
+            "column": 36,
+            "row": 14
+          },
+          "location": {
+            "column": 1,
+            "row": 14
+          }
+        }
+      ],
+      "message": "Remove unused import: `sqlalchemy.select`"
+    },
+    "location": {
+      "column": 24,
+      "row": 14
+    },
+    "message": "`sqlalchemy.select` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 14,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  }
+]

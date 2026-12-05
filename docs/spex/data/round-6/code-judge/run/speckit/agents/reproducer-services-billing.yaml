@@ -1,0 +1,37 @@
+findings:
+  - id: SER-1
+    shown: true
+    severity: P1
+    how: 'after a 500 credit note for an active enrolment, the next run of the same term issued invoice 2026-0002 with an adjustment of 500'
+    evidence: evidence/defects/SER-1.txt
+  - id: SER-2
+    shown: true
+    severity: P2
+    how: 'unpaid 7800 invoice accepted a whole-invoice note and then an enrolment note; family credit became 7800 and a repayment of 7800 was accepted'
+    evidence: evidence/defects/SER-2.txt
+  - id: SER-3
+    shown: true
+    severity: P2
+    how: 'rental invoice unpaid (owed 2900), instrument returned good: deposit_to_repay 2000, family_balance credit 2000, deposit-repaid answered 200'
+    evidence: evidence/defects/SER-3.txt
+  - id: SER-4
+    shown: false
+    how: 'a hand-delivered second event is dropped, but the school never sends one: its expiry job emitted a single makeup_expired per enrolment, after the term, with both lost lessons, and nothing on the next run'
+  - id: SER-5
+    shown: true
+    severity: P2
+    how: 'pg_dump, repayment of 1000, restore, journal.apply: the credit of 1000 was back, listed in money-to-repay, and a second repayment answered 201'
+    evidence: evidence/defects/SER-5.txt
+  - id: SER-6
+    shown: true
+    severity: P2
+    how: 'a repayment made while the invoice transaction was still uncommitted answered 201; the balance ended at -1000 (forced interleaving; 10 plain simultaneous tries did not hit it)'
+    evidence: evidence/defects/SER-6.txt
+  - id: SER-7
+    shown: false
+    how: 'POST /statements took 0.30 s at 200 rows and 200 invoices and 30.93 s at 20000 and 20000: 103 times for 100 times the data, under the 1000 times bar'
+  - id: SER-8
+    shown: true
+    severity: P2
+    how: 'pay() took 0.007 s for 4000 lessons and 80 rates and 67.474 s for 400000 lessons and 8000 rates, about 9600 times'
+    evidence: evidence/defects/SER-8.txt

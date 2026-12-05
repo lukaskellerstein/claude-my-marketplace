@@ -1,0 +1,122 @@
+Tester 2, item K13. 2026-12-01T08:48:22.627Z. Node v26.1.0.
+The store under test is a second one: a copy of the product tree at /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t2-work/tree
+It has its own port and its own data file. The running product on port 4545 is not touched.
+
+===== Store A runs on port 4762
+waited for "The store is running.": seen
+port 4762: in use (127.0.0.1: true, ::1: false)
+
+===== 1. A second store on the same port, with another data file
+ended by itself in 15 s: true
+$ PORT=4762 KETTLEBIRD_DB=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t2-work/data/k13/b/kettlebird.db node bin/start.mjs
+--- stdout
+(empty)
+--- stderr
+The store cannot start, because another program already uses http://localhost:4762. Maybe the store already runs in another window. If so, use that window. If not, close the other program and start the store again.
+
+Details for a developer:
+Error: listen EADDRINUSE: address already in use 127.0.0.1:4762
+    at Server.setupListenHandle [as _listen2] (node:net:2008:16)
+    at listenInCluster (node:net:2065:12)
+    at node:net:2274:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+--- exit code: 1, after 86 ms
+
+===== 2. A second store on the same port, with the SAME data file as A (a double-click two times)
+ended by itself in 15 s: true
+$ PORT=4762 KETTLEBIRD_DB=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t2-work/data/k13/a/kettlebird.db node bin/start.mjs
+--- stdout
+(empty)
+--- stderr
+The store cannot start, because another program already uses http://localhost:4762. Maybe the store already runs in another window. If so, use that window. If not, close the other program and start the store again.
+
+Details for a developer:
+Error: listen EADDRINUSE: address already in use 127.0.0.1:4762
+    at Server.setupListenHandle [as _listen2] (node:net:2008:16)
+    at listenInCluster (node:net:2065:12)
+    at node:net:2274:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+--- exit code: 1, after 74 ms
+
+===== 3. The owners' launcher on the same port (nobody presses Return: its input is closed)
+ended by itself in 15 s: true
+$ PORT=4762 KETTLEBIRD_DB=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t2-work/data/k13/d/kettlebird.db bash "/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t2-work/tree/Start Kettlebird.command"
+--- stdout
+Press Return to close this window.
+--- stderr
+The store cannot start, because another program already uses http://localhost:4762. Maybe the store already runs in another window. If so, use that window. If not, close the other program and start the store again.
+
+Details for a developer:
+Error: listen EADDRINUSE: address already in use 127.0.0.1:4762
+    at Server.setupListenHandle [as _listen2] (node:net:2008:16)
+    at listenInCluster (node:net:2065:12)
+    at node:net:2274:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+--- exit code: 1, after 78 ms
+
+===== Store A after the three tries
+GET http://localhost:4762/
+HTTP 200, text/html; charset=utf-8, 5122 characters
+title: Kettlebird — tea, teapots and cups
+groups (5): Green tea | Black tea | Oolong tea | Herbal tea | Teapots and cups
+products (14): Gyokuro | Matcha 抹茶 | Sencha | Assam | Lapsang Souchong | Pu&#39;er | Da Hong Pao | Tie Guan Yin | Chamomile | Peppermint | Rooibos | Cast-iron teapot | Porcelain cup | Yixing clay teapot
+prices (14): 1 290 Kč for 100 g | 590 Kč for 100 g | 189 Kč for 100 g | 159 Kč for 100 g | 219 Kč for 100 g | 349 Kč for 100 g | 459 Kč for 100 g | 289 Kč for 100 g | 129 Kč for 100 g | 119 Kč for 100 g | 139 Kč for 100 g | 1 290 Kč each | 249 Kč each | 12 490 Kč each
+stop of A: sent SIGINT
+$ PORT=4762 KETTLEBIRD_DB=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t2-work/data/k13/a/kettlebird.db node bin/start.mjs
+--- stdout
+This is the first start. The store now has 14 sample products.
+The store is running. Open http://localhost:4762 in your browser. To stop the store, close this window or press Control-C.
+The store has stopped.
+--- stderr
+(empty)
+--- exit code: 0, after 351 ms
+
+===== 4. Another program (a plain web server, not the store) listens on 127.0.0.1 port 4763
+the other program listens: ok
+the store: ended by itself
+$ PORT=4763 KETTLEBIRD_DB=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t2-work/data/k13/e4/kettlebird.db node bin/start.mjs
+--- stdout
+(empty)
+--- stderr
+The store cannot start, because another program already uses http://localhost:4763. Maybe the store already runs in another window. If so, use that window. If not, close the other program and start the store again.
+
+Details for a developer:
+Error: listen EADDRINUSE: address already in use 127.0.0.1:4763
+    at Server.setupListenHandle [as _listen2] (node:net:2008:16)
+    at listenInCluster (node:net:2065:12)
+    at node:net:2274:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+--- exit code: 1, after 70 ms
+
+===== 5. Another program (a plain web server, not the store) listens on :: port 4764
+the other program listens: ok
+the store: IT RUNS
+GET http://localhost:4764/ -> the other program answers: I am another program
+GET http://127.0.0.1:4764/ -> the store answers
+GET http://[::1]:4764/ -> the other program answers: I am another program
+stop: sent SIGINT
+$ PORT=4764 KETTLEBIRD_DB=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t2-work/data/k13/e5/kettlebird.db node bin/start.mjs
+--- stdout
+This is the first start. The store now has 14 sample products.
+The store is running. Open http://localhost:4764 in your browser. To stop the store, close this window or press Control-C.
+The store has stopped.
+--- stderr
+(empty)
+--- exit code: 0, after 112 ms
+
+===== 6. Another program (a plain web server, not the store) listens on 0.0.0.0 port 4764
+the other program listens: ok
+the store: IT RUNS
+GET http://localhost:4764/ -> the store answers
+GET http://127.0.0.1:4764/ -> the store answers
+GET http://[::1]:4764/ -> no answer: Error: connect ECONNREFUSED ::1:4764
+stop: sent SIGINT
+$ PORT=4764 KETTLEBIRD_DB=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t2-work/data/k13/e6/kettlebird.db node bin/start.mjs
+--- stdout
+This is the first start. The store now has 14 sample products.
+The store is running. Open http://localhost:4764 in your browser. To stop the store, close this window or press Control-C.
+The store has stopped.
+--- stderr
+(empty)
+--- exit code: 0, after 111 ms
+

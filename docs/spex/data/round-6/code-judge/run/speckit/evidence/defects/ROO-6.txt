@@ -1,0 +1,12 @@
+command: sh evidence/helpers/run.sh messages evidence/helpers/messages/test_roo6.py
+(FileEmailSender.send into an outbox that already holds files; two passes, local disk)
+
+small: 200 files in outbox, 20 messages:      0.0159 s
+large: 20000 files in outbox, 2000 messages:  28.74 s
+100x the data costs 1812x the time
+
+small: 200 files in outbox, 20 messages:      0.0118 s
+large: 20000 files in outbox, 2000 messages:  25.67 s
+100x the data costs 2172x the time
+
+WHY WRONG: each message globs the whole outbox, so 100 times the files and messages costs about 1800 to 2200 times the time (over the 1000 times bar).

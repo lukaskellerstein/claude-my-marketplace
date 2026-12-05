@@ -1,0 +1,66 @@
+unit: services/school/app/api
+findings:
+  - id: SER-1
+    severity: P1
+    kind: defect
+    title: Restoring a closed month fails when a make-up booking points into it
+    file: services/school/app/domain/journal.py
+    line: 70
+    when: "1. A teacher marks an individual lesson excused or cancelled and the parent books a make-up for it. 2. Take a backup. 3. Close that month (freeze_month writes the journal). 4. Restore the backup, so that app.cli.restore runs apply_months."
+    effect: "_put_back_lessons deletes the month's participants, but makeup_booking.original_id references one without ON DELETE, so the foreign key fails and no closed month is put back; excuses of those participants would also be cascade-deleted and are never re-added."
+  - id: SER-2
+    severity: P1
+    kind: defect
+    title: Changing a lesson time silently drops parents' excuses and trial visits
+    file: services/school/app/db/timetable.py
+    line: 503
+    when: "1. A parent excuses a future lesson (POST /participants/{id}/excuse), or a trial visit is booked into a future group lesson. 2. The office changes the teacher, room or time (PATCH /enrolments/{id} or PATCH /groups/{id})."
+    effect: "_remove deletes the future participants (excuses cascade) and the new lessons get only enrolled members with no mark; the excuse is gone, the lesson later needs a mark as if never excused and the excused make-up right is lost, and the trial child is no longer in any lesson."
+  - id: SER-3
+    severity: P1
+    kind: defect
+    title: Cancelling a teacher's day also cancels lessons already held
+    file: services/school/app/api/cancellations.py
+    line: 68
+    when: "1. A teacher teaches a morning lesson today and it is marked attended. 2. The teacher falls ill and the office posts /teachers/{id}/cancel-days with today and confirm=true."
+    effect: "The query has no starts_at > now filter, so the held lesson becomes cancelled_teacher and its attended mark is overwritten; the teacher is not paid for it and the family gets a make-up right."
+  - id: SER-4
+    severity: P1
+    kind: defect
+    title: A family that left and was enrolled again is still erased
+    file: services/school/app/api/timetable.py
+    line: 138
+    when: "1. Record that a family left (POST /families/{id}/leave). 2. Later the office enrols their child again with POST /enrolments (no new public application). 3. A year after left_on, with a zero balance, the erasure job runs."
+    effect: "Enrolling never clears family.left_on and erasure does not look at live enrolments, so an active student's name, birth date, contacts and notes are erased for good."
+  - id: SER-5
+    severity: P2
+    kind: defect
+    title: A booked make-up for a future excused lesson blocks leaving
+    file: services/school/app/db/continuation.py
+    line: 156
+    when: "1. A parent excuses a future individual lesson in time and books a make-up for it. 2. The office records that the child leaves (POST /enrolments/{id}/leave or /families/{id}/leave)."
+    effect: "The participant to delete is referenced by makeup_booking.original_id, so the request fails with 409 conflict and the child or family cannot leave; changing the enrolment time fails the same way."
+  - id: SER-6
+    severity: P2
+    kind: defect
+    title: Enrolling mid-term without a start date starts at the term's first day
+    file: services/school/app/api/timetable.py
+    line: 144
+    when: "1. During a running term, the office enrols a child into a group (or a free individual time) and leaves the optional start date empty."
+    effect: "starts_on becomes term.first_day, so the child is added to lessons already past (waiting for marks) and billing is told to charge every lesson of the term, not only the remaining ones."
+  - id: SER-7
+    severity: P2
+    kind: defect
+    title: Moving an application to the waiting list keeps its trial booked
+    file: services/school/app/api/applications.py
+    line: 123
+    when: "1. Book a trial for an application (individual, or a visit to a group lesson). 2. Before the trial date, POST /applications/{id}/wait."
+    effect: "end_trial is not called, so the trial lesson still occupies the teacher and room, or the child still takes a place in the group, though the application is only waiting."
+  - id: SER-8
+    severity: P2
+    kind: defect
+    title: A group with a moved future lesson can no longer be changed
+    file: services/school/app/db/timetable.py
+    line: 563
+    when: "1. Cancel a future group lesson. 2. Move it to another future date (POST /lessons/{id}/move). 3. Change the group's time or room (PATCH /groups/{id})."
+    effect: "The moved-to lesson is planned, so it is deleted as replaced while the original still references it through moved_to_id; the foreign key fails and the change is refused with 409 conflict."

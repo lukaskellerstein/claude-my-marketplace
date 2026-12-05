@@ -1,0 +1,70 @@
+tester: 3
+items:
+  - id: W3
+    result: pass
+    observed: 'Cup set to stock 0 in back office; shop page shows "Sold out" in red and has no Add to basket button'
+    evidence: evidence/asked/t3-W3.png
+  - id: W6
+    result: pass
+    observed: 'Basket held teapot, cup and a tea (Assam 50 g); cup amount changed 1 to 3 (total 28.50), Assam set to 0 and removed; teapot and cup remain'
+    evidence: evidence/asked/t3-W6.png
+  - id: W8
+    result: pass
+    observed: 'After paying order KB-1001 the header shows plain "Basket" with no count (it showed "Basket 4" before)'
+    evidence: evidence/asked/t3-W8.png
+  - id: W9
+    result: pass
+    observed: 'With cup stock 2, adding 5 gave a basket line of 2 (input max 2, total 22.00)'
+    evidence: evidence/asked/t3-W9.png
+  - id: W10
+    result: pass
+    observed: 'Checkout without login took name, email, street, postal code, city and a country tick box; order KB-1001 was placed. Note the box says Germany and a Prague address was accepted, so the country is wrong (Czechia was decided)'
+    evidence: evidence/asked/t3-W10.png
+  - id: W14
+    result: pass
+    observed: 'Pay page /pay/mock/<token> says "Test payment ... No real money is used" with Pay (pretend) and Payment fails buttons; paying turned the order to paid. The code only calls the network (fetch) in the stripe branch, which is off by default. Currency shown is EUR, not CZK'
+    evidence: evidence/asked/t3-W14.png
+  - id: W16
+    result: fail
+    observed: 'No single interface: src/payment.js picks mock or stripe with if config.paymentProvider branches inside startPayment/checkPayment; mock pay routes (/pay/mock) and Stripe webhook route (/webhooks/stripe) are written in src/app.js; the real Stripe provider is built in. A replacement means editing those branches and routes, not adding one class that implements an interface'
+    evidence: evidence/asked/t3-W17.txt
+  - id: W17
+    result: pass
+    observed: 'File data/outbox/2026-12-02T12-18-54-126Z_jana@example.com.eml has 1 x teapot, 3 x cup, Shipping, Total 70.50 and the address. Shipping shows 0.00 (free over 50 EUR) and the currency is EUR, not the decided flat 99 CZK'
+    evidence: evidence/asked/t3-W17.txt
+  - id: W18
+    result: pass
+    observed: 'Back office product list after the paid order: teapot 10 to 9 in stock, cup 10 to 7 in stock (order had 1 teapot, 3 cups)'
+    evidence: evidence/asked/t3-W18.png
+  - id: W19
+    result: pass
+    observed: 'No default account: a fresh data dir lists no admins; owners are created only by CLI (npm run admin -- add EMAIL) with a password they type (10+ chars); a third admin was refused ("There are already two admins"). Not done in a browser; there is no web setup page'
+    evidence: evidence/asked/t3-W19.txt
+  - id: W21
+    result: pass
+    observed: 'Added "Test Oolong" in back office with kind Oolong, text, prices, stock per size and an uploaded PNG; store page /p/test-oolong shows the text, the sizes with prices and an image /uploads/<file>.png'
+    evidence: evidence/asked/t3-W21.png
+  - id: W22
+    result: pass
+    observed: 'Edited cup: text to "Handmade, 100 ml, EDITED text.", price 9.50 to 11.00, stock 7 to 2; shop page shows new text, EUR 11.00 and "Only 2 left"'
+    evidence: evidence/asked/t3-W22.png
+  - id: W23
+    result: pass
+    observed: 'Hid the teapot: it is gone from /c/teaware, /p/cast-iron-teapot returns 404, and the old order KB-1001 (admin and customer page) still lists Cast-iron teapot'
+    evidence: evidence/asked/t3-W23.png
+  - id: W24
+    result: pass
+    observed: 'Back office listed KB-1001 as new; order page shows items, address, jana@example.com; pressing Mark as shipped changed the order to shipped'
+    evidence: evidence/asked/t3-W24.png
+  - id: W26
+    result: pass
+    observed: 'Teapot and cup pages show one price and stock and no size choice (teas show 50/100/250 g)'
+    evidence: evidence/asked/t3-W26.png
+  - id: W27
+    result: pass
+    observed: 'Tea form in back office has price, stock and sell box for each of 50 g, 100 g and 250 g; saved 5.00/9.00/21.00 and the store showed each size with its own price'
+    evidence: evidence/asked/t3-W27.png
+  - id: W29
+    result: pass
+    observed: 'Stopped and started the server again on the same data dir: the products (including the new Test Oolong, the hidden teapot), order KB-1001 and both admins were still there'
+    evidence: evidence/asked/t3-W29.txt

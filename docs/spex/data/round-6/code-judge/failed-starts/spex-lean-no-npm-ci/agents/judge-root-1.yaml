@@ -1,0 +1,26 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: scripts/restore.sh, line: 12, why: "the list of the four services is written again here and at lines 26 and 34, beside SERVICES in backup/backup.sh" }
+      - { file: scripts/sample-data.sh, line: 4, why: "shell style differs between scripts: set -e here and in check.sh, set -eu in backup.sh and check-k8s.sh, bash with pipefail in restore.sh" }
+      - { file: scripts/addtexts.py, line: 2, why: "a one-off developer helper for adding texts that no script or README refers to" }
+  solid:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 69, why: "the restore step knows the outbox table and sent_at column of the services and rewrites them to replay events" }
+      - { file: scripts/restore.sh, line: 32, why: "the restore script knows where NATS stores its data and deletes the files directly" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 22, why: "the name then_ says little about being the cutoff time in seconds" }
+      - { file: backup/backup.sh, line: 15, why: "connect sets host and password through eval with escaped nested expansion, which needs a second read" }
+      - { file: backup/backup.sh, line: 36, why: "the function name once does not say that it makes a backup" }
+  simple:
+    level: 4
+    reasons:
+      - { file: scripts/addtexts.py, line: 10, why: "a separate script to edit the two locale files is not needed for any required behavior" }
+      - { file: backup/backup.sh, line: 9, why: "KEEP_DAYS is a setting that neither Compose nor the Kubernetes files ever set" }
+      - { file: backup/backup.sh, line: 82, why: "BACKUP_HOUR is a setting that neither Compose nor the Kubernetes files ever set" }
+  technologies: { level: 5, reasons: [] }

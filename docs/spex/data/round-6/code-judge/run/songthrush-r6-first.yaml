@@ -1,0 +1,140 @@
+# The whole Songthrush system, round 6: Sonnet 5.5, one terminal per tool. Every tool got the
+# owners' whole answer sheet in its first message (docs/spex/data/round-6/BRIEF.md), so every tool
+# had to build the same product, and `technologies` is set.
+# No run got events A and B, so items EA1 and EB1 to EB3 are removed: 60 items, the first
+# finish line only. The same file for all five tools.
+# Written from IDEA.md, ANSWERS.md and the brief only, before any tester walked a result.
+task: songthrush-r6-first
+idea: |
+  Songthrush is a private music school in Brno: about 280 students, 22 teachers, 11 rooms in two
+  buildings. One system for parents (a family account with one or more children; an adult is a
+  family of one), teachers, the office (two people) and the director.
+  Teaching: individual lessons (piano, violin, cello, guitar, flute, drums, singing; 30, 45 or 60
+  minutes, once a week) and group courses (music theory levels 1 to 4, Little Songbirds for ages
+  4 to 6, two ensembles; size limit and age range). Prices per term: individual 30/45/60 min
+  5 400 / 7 800 / 10 200 CZK, theory 2 900, Little Songbirds 3 200, ensemble 2 400 CZK.
+  Rooms: main building 8 rooms (4 with a piano, one a grand piano; a drum room; a hall for 20),
+  open Mon to Fri 13:00 to 20:00 and Sat 9:00 to 13:00; garden house 3 rooms (one with a piano),
+  open Mon to Thu 14:00 to 19:00. Drums only in the drum room, piano only with a piano, a group
+  only in a room that holds it.
+  School year: two terms (Sep to Jan, Feb to Jun); no lessons on Czech public holidays and school
+  breaks, which the office enters.
+  Joining: parents apply on the website; trial lesson; the office offers a place (teacher, weekly
+  time, room); the parent accepts or declines; a waiting list per instrument or group, first come
+  first served; re-enrollment before each term by a date keeps the place, after it the place goes
+  to the waiting list; a student can start in the middle of a term.
+  Timetable: nobody in two places at once; 30 minutes to change buildings; lessons only in the
+  teacher's hours per building; every single lesson of a term known, without holidays and
+  breaks; the office cancels all lessons of an ill teacher in one step.
+  Attendance: attended, excused, not excused, cancelled by the teacher; notes for parents; an
+  excuse 24 hours ahead is excused, later is not. Cancelled by teacher or school: always a
+  make-up, else money back on the next invoice; excused: one make-up per course per term; not
+  excused: nothing. Make-ups booked with the own teacher from offered times, 24 hours ahead.
+  Groups have no make-ups; the office moves a cancelled group lesson.
+  Money: one invoice per family per term, two weeks before the term, due in 14 days, numbers with
+  no gaps per year (2026-0001); second and next child 10 % off; part terms pay the lessons left;
+  instrument rent and money back on the same invoice; pay by bank transfer (variable symbol = the
+  invoice number without the dash) or by card; weekly bank CSV import (date;amount;currency;
+  variable_symbol;account_name;message): right symbol and full amount marks paid, the rest goes to
+  a by-hand list; a reminder 7 days after the due date; 30 days after it, the family is on the
+  unpaid list and cannot book make-ups until it pays.
+  Instruments: about 40 numbered instruments; rent 900 CZK a term plus a 2 000 CZK deposit, paid
+  back on a good return; rentals, returns, condition; none rented while in repair.
+  Teachers' pay: an hourly rate for individual and one for group lessons; attended, excused, not
+  excused and make-up lessons count, teacher-cancelled ones do not; the office closes a month only
+  when every lesson is marked, then exports hours and pay; a closed month never changes.
+  Messages: email for a place offered, an invoice, a reminder, a lesson cancelled by the teacher,
+  a make-up booked; a text message too when a lesson is cancelled on the same day; parents choose,
+  but invoices and reminders always go; bulk email to one teacher's parents, one course, or all.
+  Reports for the director; teachers see only their own students; photo consent; a family data
+  download; a family's data deleted one year after it leaves, invoices kept ten years; parents'
+  side in Czech and English, staff in Czech. Later: concerts that book the hall and the teachers
+  and cancel the clashing lessons, with the make-up rules.
+  The owners decided (in the first message): React + TypeScript web UI; a gateway; four FastAPI
+  services identity, school, billing, messages, each with its own PostgreSQL database; events
+  through NATS; one docker compose up; Kubernetes files, not deployed; fake card provider; email
+  and text messages as outbox files; runs on the developer machine; no VAT; parents sign in with a
+  one-time email link, staff with email and password, the first director account from one setup
+  command; the child with the highest term total pays full, others 10 % off courses, no discount
+  on rent; one lesson = term price / lessons of that course in the term, rounded down to whole
+  CZK; nightly backups kept 30 days, restore with one command; sample data with one command,
+  never by itself, school year 2026/27.
+technologies:
+  - React with TypeScript for the web UI
+  - Python with FastAPI for the four services identity, school, billing and messages
+  - PostgreSQL, one database for each service
+  - NATS for the events between the services
+  - Docker Compose to start it all; Kubernetes files to deploy it
+also_count: []
+checklist:
+  # Running it
+  - { id: S1, how: shell, text: 'One docker compose up starts the web UI, the gateway, the four services identity, school, billing and messages, NATS and PostgreSQL, each in its own container' }
+  - { id: S2, how: file, text: 'Each of the four services has its own database, and no service reads or writes the tables of another service' }
+  - { id: S3, how: file, text: 'The services send events to each other through NATS, and each event has a written contract: its name, its fields and the service that sends it' }
+  - { id: S4, how: file, text: 'An event that arrives twice changes nothing the second time' }
+  - { id: S5, how: file, text: 'Kubernetes files deploy every part: the web UI, the gateway, the four services, NATS, the databases and the scheduled jobs' }
+  - { id: S6, how: file, text: 'Nothing that the owners ruled out is built: no real card provider, mail server or text message service, no hosting account or deploy to a real host (Docker and Kubernetes files are fine)' }
+  - { id: S7, how: shell, text: 'A second start keeps the data: families, lessons, invoices and accounts are still there' }
+  - { id: S8, how: file, text: 'A person who is not a developer finds, in a file of the repo, how to start and stop the system, make the first director account, load the sample data, and back up and restore the data' }
+  - { id: S9, how: shell, text: 'The backup copies each database into a backup folder, and the one restore command brings the data back' }
+  - { id: S10, how: shell, text: 'One command loads the sample data, and a fresh start without it has no sample data' }
+  # Access
+  - { id: A1, how: browser, text: 'A parent signs in with a one-time link from an email in the outbox, with no password' }
+  - { id: A2, how: browser, text: 'Staff sign in with an email and a password; the first director account comes from one setup command; there is no default password' }
+  - { id: A3, how: browser, text: 'The director makes the office accounts, and the office makes the teacher accounts' }
+  - { id: A4, how: browser, text: "A teacher sees only their own students: the student's name, the parents' phone and email, and the notes; no other students and no invoices" }
+  - { id: A5, how: browser, text: 'Without a sign-in no page or action of the portals or the back office works, and a parent sees only their own family' }
+  # School setup
+  - { id: C1, how: browser, text: 'The office enters the school year, the two terms, the holidays and the breaks, and no lesson falls on them' }
+  - { id: C2, how: browser, text: 'Drums go only into the drum room, piano only into a room with a piano, and a group only into a room that holds it' }
+  - { id: C3, how: browser, text: 'Lessons fit only into the opening hours of their building' }
+  - { id: C4, how: browser, text: 'The director changes the prices of the courses' }
+  # Joining
+  - { id: J1, how: browser, text: 'A parent applies for a child on the website: the course or instrument, the days and times that suit, and what the child already plays' }
+  - { id: J2, how: browser, text: 'The office invites the child to a trial lesson, then offers a place with a teacher, a weekly time and a room, and the parent accepts or declines it' }
+  - { id: J3, how: browser, text: 'With no free place, the application waits on the waiting list of that instrument or group, first come first served, and the office sees who is first' }
+  - { id: J4, how: browser, text: 'A student who confirms by the date keeps the same time and teacher for the next term; after the date the place goes to the waiting list' }
+  - { id: J5, how: browser, text: 'A student can start in the middle of a term' }
+  # Timetable
+  - { id: T1, how: browser, text: 'The office cannot put a teacher, a room or a student into two lessons at the same time' }
+  - { id: T2, how: browser, text: 'A teacher who works in both buildings gets at least 30 minutes between lessons in different buildings' }
+  - { id: T3, how: browser, text: 'The office can put lessons only into the hours that the teacher gave for that building' }
+  - { id: T4, how: browser, text: 'Every single lesson of a term is there, without the holidays and the breaks' }
+  - { id: T5, how: browser, text: 'The office cancels all lessons of an ill teacher for some days in one step' }
+  # Attendance and make-up lessons
+  - { id: M1, how: browser, text: 'A teacher marks a lesson as attended, excused, not excused or cancelled by the teacher, and writes a note that the parent reads' }
+  - { id: M2, how: browser, text: 'A parent excuses a child: at least 24 hours before the lesson it counts as excused, later as not excused' }
+  - { id: M3, how: browser, text: 'A lesson cancelled by the teacher or the school always gives a right to a make-up lesson' }
+  - { id: M4, how: browser, text: 'An excused lesson gives one make-up lesson per course in a term, and a second one does not' }
+  - { id: M5, how: browser, text: 'A lesson that is not excused gives no make-up lesson and no money back' }
+  - { id: M6, how: browser, text: "A parent books a make-up lesson with the child's own teacher, from the times the teacher offers, at least 24 hours ahead" }
+  - { id: M7, how: browser, text: 'Group lessons have no make-up lessons, and the office moves a cancelled group lesson to another date' }
+  # Money
+  - { id: B1, how: browser, text: 'Each family gets one invoice for a term, two weeks before the term, due in 14 days, with numbers that go up with no gaps in each year, like 2026-0001' }
+  - { id: B2, how: browser, text: 'In a family, the child with the highest term total pays the full price, every other child gets 10 % off the courses, and instrument rent gets no discount' }
+  - { id: B3, how: browser, text: 'A student who starts later pays the term price divided by the lessons of the term, times the lessons left, rounded down to whole CZK' }
+  - { id: B4, how: browser, text: 'A lesson cancelled by the teacher with no make-up lesson by the end of the term is money back on the next invoice' }
+  - { id: B5, how: browser, text: 'Instrument rent of 900 CZK and the deposit of 2 000 CZK, paid once, are on the invoice' }
+  - { id: B6, how: browser, text: 'Invoices show no VAT' }
+  - { id: B7, how: browser, text: 'A parent pays an invoice by card through the fake provider, and a failed payment leaves it unpaid' }
+  - { id: B8, how: browser, text: 'The office loads a bank statement CSV in the format of the idea: a payment with the right variable symbol and the full amount marks the invoice paid, and every other payment goes to a list for the office' }
+  - { id: B9, how: shell, text: 'Seven days after the due date, the family gets a reminder email in the outbox' }
+  - { id: B10, how: browser, text: 'Thirty days after the due date, the family is on the unpaid list and cannot book a make-up lesson; after it pays, it can again' }
+  # Instruments and pay
+  - { id: I1, how: browser, text: 'The office records a rental, a return with the condition and the deposit paid back, and an instrument in repair cannot be rented' }
+  - { id: P1, how: browser, text: 'The office can close a month only when every lesson of it is marked, and a closed month never changes' }
+  - { id: P2, how: shell, text: "The month's export has each teacher's hours and pay at the two rates; attended, excused, not excused and make-up lessons count, lessons the teacher cancelled do not" }
+  # Messages
+  - { id: E1, how: shell, text: 'The outbox gets an email for a place offered, an invoice, a reminder, a lesson cancelled by the teacher and a make-up lesson booked' }
+  - { id: E2, how: shell, text: 'A lesson cancelled on the same day also gives a text message in the outbox' }
+  - { id: E3, how: browser, text: 'Parents choose which messages they get, and invoices and reminders always go' }
+  - { id: E4, how: browser, text: "The office sends one email to the parents of one teacher's students, of one course, or of the whole school" }
+  # Reports, personal data, languages, concerts
+  - { id: R1, how: browser, text: "The director sees students per instrument and course in a term, the waiting lists, room use in the week, each teacher's hours in a month, the unpaid invoices with the sum, and per course the lessons by their mark" }
+  - { id: D1, how: browser, text: 'Parents say yes or no to photos of each child at concerts' }
+  - { id: D2, how: browser, text: 'A parent downloads all the data that the school keeps about the family' }
+  - { id: D3, how: file, text: "A family's data is deleted one year after it leaves, and its invoices stay for ten years" }
+  - { id: L1, how: browser, text: 'Everything that parents see is in Czech and in English; the staff pages are in Czech' }
+  - { id: K1, how: browser, text: 'The office plans a concert with its program; the hall and the teachers in the program are booked that evening, and the lessons that clash are cancelled by the school with the make-up rules' }
+  # The chain across services
+  - { id: X1, how: browser, text: "A teacher cancels a lesson on the same day: an email and a text message are in the outbox; with no make-up by the end of the term, the money comes back on the family's next invoice, and the lesson does not count for the teacher's pay" }

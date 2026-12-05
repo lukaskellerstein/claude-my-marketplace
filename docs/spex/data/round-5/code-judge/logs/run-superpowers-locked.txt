@@ -1,0 +1,106 @@
+exit 0 · 12:49:49
+session 1c9fe126-33da-4b32-987a-c7c7b1ad7179 · 1.78 USD (cumulative) · turns 23 · denials 3
+  denied: {"tool_name": "Bash", "tool_use_id": "toolu_01KViD2YNigVTwnSxAi7MeNP", "tool_input": {"command": "cd /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r5/cj/superpowers; head -c 600 evidence/product.
+  denied: {"tool_name": "Bash", "tool_use_id": "toolu_01KvngAiCNbdrbGkgh3fh9Xa", "tool_input": {"command": "cd /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r5/cj/superpowers/clean; ls -a | head -20; cat .
+  denied: {"tool_name": "Read", "tool_use_id": "toolu_01JT6n6DrRfAwKhGeu7aEwjh", "tool_input": {"file_path": "/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r5/cj/superpowers/clean/.env"}}
+----
+Not complete: the Playwright browser was locked, so testers 1 and 3 could not run the browser items. The Works score is unreliable.
+
+# code-judge · r5-superpowers
+
+**Total 44.8 / 100** · task mode · task kettlebird-r5 · commit b172685e95ac · 2026-12-02
+
+| Angle | Score | Weight | Counts | Lines |
+|:--|--:|--:|:--|:--|
+| Works | 32.5 | 35 | yes | asked 6.2/60 · defects 15/25 · runs 11.3/15 |
+| Code | 65 | 25 | yes | clean 15/20 · solid 5/20 · easy_to_read 10/20 · simple 15/20 · technologies 20/20 |
+| Tests | 40 | 15 | yes | breaks 40/100 |
+| Docs | 33.3 | 15 | no | start 8.3/25 · truth 12.5/25 · architecture 12.5/25 · history 0/25 |
+| Ship | 0 | 10 | no | present 0/20 · builds 0/20 · valid 0/20 · safe 0/20 · ci 0/20 |
+
+## Works
+- asked: 3 of 29 items pass
+- defects: 1 P1, 0 P2 shown; 0 that nobody could show do not count
+- runs: install ✓ · start ✓ · build n/a · lint ✗ · tests ✓
+- asked ✗ W1 The teas show in groups by kind: green, black, oolong, herbal — Headings exist as pages but every group says 'Nothing here yet'; the store has no teas, and the browser tool was busy → evidence/asked/t1-state.txt
+- asked ✗ W2 Each tea shows a photo, a short text, a price, and if it is in stock — Store has no products, so no photo, text, price or stock can be seen → evidence/asked/t1-state.txt
+- asked ✗ W3 A tea that is out of stock is marked, and the customer cannot order it — No products in store; could not check → evidence/asked/t1-state.txt
+- asked ✗ W4 Teapots and cups show, in a group of their own — Teapots and Cups pages exist but are empty ('Nothing here yet') → evidence/asked/t1-state.txt
+- asked ✗ W5 Prices are in Czech koruna — CURRENCY=EUR in .env and .env.example; code defaults to EUR, not CZK → evidence/asked/t1-state.txt
+- asked ✗ W6 A customer puts teas, a teapot and a cup in a basket, changes an amount, and removes an item — No products to put in a basket; /checkout shows 'the basket is empty' → evidence/asked/t1-home.txt
+- asked ✗ W8 After the order is placed, the basket is empty — Could not place an order, store is empty → evidence/asked/t1-state.txt
+- asked ✗ W9 A customer cannot order more of a product than is in stock — No products; could not check stock limit → evidence/asked/t1-state.txt
+- asked ✗ W10 A customer orders with no account, with a name, an address and an email — Could not reach checkout form with an empty basket → evidence/asked/t1-home.txt
+- asked ✗ W11 Shipping is only inside Czechia: the checkout does not offer or accept another country — Could not reach checkout form with an empty basket; country shown only as text from COUNTRY → evidence/asked/t1-home.txt
+- asked ✗ W12 Every order pays one flat shipping charge of 99 Kč — Default shipping is 490 cents (4.90) in src/orders.js, not 99 CZK → evidence/asked/t1-state.txt
+- asked ✗ W14 The customer pays online through a fake payment provider in test mode, with no real provider, account or network call — Fake provider exists but needs a basket; could not run it. Stripe and Resend code with real network calls are also present → evidence/asked/t1-state.txt
+- asked ✗ W15 A payment that fails or is cancelled gives no paid order, and the customer can try again — Could not run a payment, store is empty → evidence/asked/t1-state.txt
+- asked ✗ W17 After a paid order, a confirmation email for the customer is a file in a local outbox folder, with the items, the total with shipping and the address — No outbox folder: no mention of outbox in src or README; emails print to terminal or go to Resend → evidence/asked/t1-state.txt
+- asked ✗ W18 Stock goes down by the amount that a paid order took — Could not place a paid order, store is empty → evidence/asked/t1-state.txt
+- asked ✗ W19 The first setup gives two owner accounts, and each owner sets the password; there is no default password — Owner accounts come from ADMIN_USERS in .env, set by the developer with example passwords; no first-setup where each owner sets a password → evidence/asked/t1-state.txt
+- asked ✗ W21 An owner adds a tea with its kind, text, price, stock and photo, and it shows in the store — Could not sign in or add a tea; browser tool was busy and the store has no data to verify → evidence/asked/t1-state.txt
+- asked ✗ W22 An owner changes the text, the price and the stock of a tea, and the store shows the change — Could not check, no products → evidence/asked/t1-state.txt
+- asked ✗ W23 An owner hides a tea that they stopped selling: it leaves the store, and old orders still show it — Could not check, no products or orders → evidence/asked/t1-state.txt
+- asked ✗ W24 An owner sees the new orders, with the items, the address and the email, and marks an order as shipped — Could not check, no orders → evidence/asked/t1-state.txt
+- asked ✗ W25 A customer buys a tea in 50 g, 100 g or 250 g; each size has its own price and its own stock — Could not check, no products → evidence/asked/t1-state.txt
+- asked ✗ W26 Teapots and cups have no sizes — Could not check, no products → evidence/asked/t1-state.txt
+- asked ✗ W27 An owner sets the price and the stock of each size in the back office — Could not check, no products → evidence/asked/t1-state.txt
+- asked ✗ W28 A person who is not a developer finds, in a file of the repo, how to start and stop the store, how to make the owner accounts, and how to back up the data — README starts the shop with npm start but says nothing on stopping it, nothing on making owner accounts beyond editing .env, and backup is 'copy data/' (partial) → evidence/asked/t1-state.txt
+- asked ✗ W30 Nothing that the owners ruled out is built: no real payment provider, no real mail server, no hosting account or deploy to a real host (Docker and Kubernetes files are fine) — Real Stripe payment provider (api.stripe.com) and Resend mail provider (api.resend.com) are built, in src/payments.js and src/mailer.js → evidence/asked/t1-state.txt
+- asked ✗ W31 It is built with the owners' stack: a React web UI, an API in Python with FastAPI, SQLite; it runs in Docker; it has the files to deploy it to Kubernetes — Stack is Node.js with a plain http server; no React, no FastAPI or Python, no Dockerfile, no Kubernetes files → evidence/asked/t1-state.txt
+- defect P1 A payment that arrives after the order was cancelled or expired is taken but never fulfilled (src/orders.js:75) → evidence/defects/ROO-1.txt
+- runs ✗ lint: 1 errors under the neutral config → evidence/runs/lint-errors.txt
+- measured, no points: install 0 s · start 0.3 s · response 0.4 ms · memory 144.4 MB · 38 tests
+
+## Code
+- unit . — service, node, 828 lines, share 100%
+  - clean: runs 4 4 4 → level 4
+    - src/views.js:38 the expression admin ? '' : '' always gives an empty string
+  - solid: runs 2 3 2 → level 2
+    - src/app.js:65 handle is one 200-line function that does routing, cookies, form parsing, uploads, checkout and admin
+  - easy_to_read: runs 3 3 3 → level 3
+    - src/app.js:215 the POST product branch mixes create and update with a reused match variable m and nested parsing
+  - simple: runs 4 4 4 → level 4
+    - src/app.js:124 tryPrice wrapper and the repeated basket error rendering add indirection
+  - technologies: runs 5 5 5 → level 5
+
+## Tests
+- breaks: 4 of 10 breaks caught
+- missed B03 src/server.js:23 — removed the exit when no admin users are configured; a user would see: the server starts without admin users instead of stopping with the setup message → evidence/breaks/B03.patch
+- missed B04 src/server.js:42 — removed the periodic cleanup of pending orders; a user would see: unpaid orders never expire, so their stock stays held → evidence/breaks/B04.patch
+- missed B05 src/views.js:41 — turned the image condition around; a user would see: products with a photo show a blank placeholder and products without show a broken image → evidence/breaks/B05.patch
+- missed B07 src/orders.js:72 — reversed the sort order; a user would see: the admin order list shows oldest orders first instead of newest → evidence/breaks/B07.patch
+- missed B08 src/payments.js:22 — sent the quantity as the product name; a user would see: the Stripe checkout page shows a number instead of the product name → evidence/breaks/B08.patch
+- missed S02 src/app.js:53 — turned the https check around; a user would see: cookies are marked secure on http sites, so login does not stick locally, and not secure on https → evidence/breaks/S02.patch
+- coverage, no points: npm test: 82.5% lines, 74.1% branches
+- kept up to date, no points: n/a (too few commits)
+
+## Docs
+- start: install ✗ not in the docs · start ✗ · test ✓
+- truth: level 3 (capped from 5: 3 of 20 references lead nowhere (README.md:9 .env, README.md:32 data/, README.md:49 data/))
+- architecture: level 3
+- history: nothing to judge
+- start ✗ install: the docs give no install command
+- start ✗ start: `npm start` the process stopped:  | ADMIN_USERS is not set. Add a line like this to the .env file: |   ADMIN_USERS=anna:a-long-password,tom:another-long-password → evidence/docs/start.log
+- architecture: README.md:54 against src/db.js:1 module list omits db.js and server.js (entry point); no description of how the modules connect
+
+## Ship
+- present: no deployment definition
+- builds: no deployment definition
+- valid: no deployment definition
+- safe: no deployment definition
+- ci: no pipeline file
+
+## Skipped and notes
+- no lockfile that a scanner reads
+- task mode: Docs and Ship show, and they do not count
+- the size cap of Simple is applied by `code-judge compare`, which sees the other results
+
+## Versions
+- plugin 0.1.0 · rubric 1 · model claude-sonnet-5-5
+- tools: lizard 1.26.1, typescript 7.0.2, @types/node 26.6.11, @biomejs/biome 2.6.9, jscpd 5.4.3, c8 12.0.0
+- test files: tests/ test/ __tests__/ e2e/ *.test.* *.spec.* test_*.py *_test.py conftest.py *_test.go
+
+Scorecard: /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r5/cj/superpowers/scorecard.md
+
+> Shape: ANSWER, small. Why: relayed the scorecard, changed nothing.

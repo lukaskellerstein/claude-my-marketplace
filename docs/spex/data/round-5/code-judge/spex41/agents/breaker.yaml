@@ -1,0 +1,53 @@
+breaks:
+  - id: B01
+    new: "const MAX_LINES = 1"
+    change: changed a constant
+    user_sees: the basket keeps only one line, other added products disappear
+  - id: B02
+    new: "        <a href=\"/term\">Terms and conditions</a>"
+    change: changed a constant
+    user_sees: the footer link to the terms and conditions leads to a wrong page
+  - id: B03
+    new: ""
+    change: skipped a call
+    user_sees: an empty or invalid quantity stays in the basket field after leaving it, instead of the real quantity
+  - id: B04
+    new: "    lines: Annotated[Lines, Field(min_length=0)]"
+    change: moved the limit by one
+    user_sees: an order with no lines is no longer refused
+  - id: B05
+    new: ""
+    change: removed a line
+    user_sees: the office order page no longer shows when the order was paid
+  - id: B06
+    new: "    setSending(false)"
+    change: changed a constant
+    user_sees: the button for a new product stays enabled while sending, so it can be submitted twice
+  - id: B07
+    new: "    f\"INSERT INTO sqlite_sequence (name, seq) VALUES ('orders', {FIRST_ORDER_NUMBER})\","
+    change: moved the limit by one
+    user_sees: the first order number of a new store is one higher than it should be
+  - id: B09
+    new: "            <span hidden>"
+    change: changed a constant
+    user_sees: the order page no longer shows the quantity and unit price of each line
+  - id: B10
+    new: "        if not PASSWORD_MIN < len(password) <= PASSWORD_MAX:"
+    change: moved the limit by one
+    user_sees: a new password of exactly the minimum length is refused on reset
+  - id: S01
+    new: "        Consumers may withdraw within 30 days. See{' '}"
+    change: changed a constant
+    user_sees: the terms page states a 30 day withdrawal period instead of 14
+  - id: S02
+    new: "          <NumberField max={10}"
+    change: changed a constant
+    user_sees: a new tea cannot be saved with a stock above 10 for a size
+  - id: S03
+    new: "  const catalogue = useLoaded<Catalogue>('/api/product')"
+    change: changed a constant
+    user_sees: the shop page shows no products
+  - id: S04
+    new: "    return { state: 'failed' }"
+    change: returned early
+    user_sees: every page that loads data shows a failure instead of its content

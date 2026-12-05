@@ -1,0 +1,42 @@
+unit: services/flywheel-api
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: flywheel_api/agents.py, line: 128, why: "check_name can never fail here: the Agent model's dns_label validator at line 89 already checked the same NAME pattern" }
+      - { file: flywheel_api/app.py, line: 242, why: "the line that turns pydantic errors into one text is a copy of _problems in agents.py line 153" }
+      - { file: flywheel_api/agents.py, line: 129, why: "the UTC timestamp expression is a copy of registry.py line 108, and trainings.py line 251 formats the same shape a third way" }
+      - { file: flywheel_api/trainings.py, line: 27, why: "the training id pattern is written a second time in evaluations.py line 72" }
+      - { file: flywheel_api/app.py, line: 161, why: "a body that fails StartRequest gets FastAPI's default 422 with detail as a list, while the handlers at lines 258 and 263 answer detail as a text: not one error shape" }
+      - { file: flywheel_api/__init__.py, line: 1, why: "the package docstring still says the API is the registry of use cases; agents, models, evaluations and trainings came later" }
+  solid:
+    level: 3
+    reasons:
+      - { file: flywheel_api/trainings.py, line: 66, why: "Trainings reaches through evaluations.agents.gateway, and lines 48 and 49 take the registry and MLflow out of Evaluations: it knows the insides of another class" }
+      - { file: flywheel_api/trainings.py, line: 56, why: "a service raises FastAPI's HTTPException: the rule depends on the web framework, while every other service raises a problems.py error that app.py maps" }
+      - { file: flywheel_api/launcher.py, line: 81, why: "row_of builds the API's training row inside the Kubernetes module; trainings.py line 162 builds the same keys again, so a new field touches two files" }
+      - { file: flywheel_api/evaluations.py, line: 94, why: "one class composes the EvalHub job, hashes brain and recipe, picks agent and model, prices the runner, reads results and task files, and keeps five caches" }
+      - { file: flywheel_api/problems.py, line: 70, why: "read_yaml, a YAML reader, lives in the module of the error types: two jobs in one module" }
+      - { file: flywheel_api/registry.py, line: 72, why: "the registry reads eval.yaml's runner.type and models.skill, which evaluations.py lines 258, 314 and 325 read again: a change of eval.yaml's shape touches two modules" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: flywheel_api/evaluations.py, line: 252, why: "_read returns three things and lines 130 and 158 take index 0: neither the name nor the index says what comes back" }
+      - { file: flywheel_api/results.py, line: 20, why: "summary(job) is the EvalHub job's row, while summary elsewhere means the harness's summary.yaml (evaluations.py line 262)" }
+      - { file: flywheel_api/problems.py, line: 56, why: "Unavailable (503), Conflict (409) and Unauthorized (401) are subclasses of BadRequest: the base's name misleads" }
+      - { file: flywheel_api/taskformat.py, line: 78, why: "base, a path prefix, doubles as the flag for the YAML layout here and for the JSONL layout at line 178: it needs a second read" }
+      - { file: flywheel_api/trainings.py, line: 115, why: "name is the use case in the method's signature and a report file in this generator" }
+      - { file: flywheel_api/trainings.py, line: 184, why: "the docstring's sentence has to be read twice to find its verb" }
+  simple:
+    level: 4
+    reasons:
+      - { file: flywheel_api/app.py, line: 72, why: "the hf field is accepted only to answer 501 at line 225: an option for a phase that is not built" }
+      - { file: flywheel_api/app.py, line: 87, why: "allow_file_urls runs through four production functions (app.py lines 101 and 219, sources.py lines 92 and 112) and only the tests set it" }
+      - { file: flywheel_api/evaluations.py, line: 102, why: "five hand-made caches, three of them keyed by the same name and number for parts of one version" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: flywheel_api/app.py, line: 154, why: "the body is a bare dict though the pydantic model Agent exists: FastAPI's docs declare the model as the body; here the schema shows a free object and agents.py line 121 validates by hand" }
+      - { file: flywheel_api/app.py, line: 212, why: "the Bearer token is read by hand in each of eleven routes; FastAPI's docs use a security dependency (Depends with HTTPBearer), which also puts the auth into the OpenAPI contract" }
+      - { file: flywheel_api/app.py, line: 108, why: "the routes return bare dict and list of dict with no response model, so the generated OpenAPI contract says nothing about the answers" }
+      - { file: flywheel_api/app.py, line: 46, why: "starlette is imported directly though it is not a declared dependency; fastapi.concurrency offers run_in_threadpool" }

@@ -1,0 +1,12 @@
+Command (cwd evidence/defects/helpers; python = clean/backend/.venv/bin/python):
+  python -W ignore slow.py roo7
+
+Output:
+/rentals: n=5: 2.2 ms | n=500: 811.5 ms | 100x data -> 368x time
+/instruments: n=5: 2.2 ms | n=500: 927.8 ms | 100x data -> 431x time
+/rentals: n=10: 2.8 ms | n=1000: 3876.9 ms | 100x data -> 1402x time
+/instruments: n=10: 2.9 ms | n=1000: 3867.7 ms | 100x data -> 1343x time
+/rentals: n=20: 4.3 ms | n=2000: 16934.0 ms | 100x data -> 3961x time
+/instruments: n=20: 4.7 ms | n=2000: 17108.9 ms | 100x data -> 3624x time
+
+Why this is wrong: 100 times the data costs 1402x (10 to 1000) and 3961x (20 to 2000) the time, 17 s for one list at 2000; every rental scans all families.

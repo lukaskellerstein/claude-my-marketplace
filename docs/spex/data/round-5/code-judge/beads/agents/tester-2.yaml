@@ -1,0 +1,118 @@
+tester: 2
+items:
+  - id: W1
+    result: pass
+    observed: "Home page groups: Green tea, Black tea, Oolong, Herbal (then Teapots, Cups)"
+    evidence: evidence/asked/t2-W1.png
+  - id: W2
+    result: fail
+    observed: "Teas show text, price and stock label, but the seeded teas show a placeholder icon (No photo); only a tea added with an upload shows a photo"
+    evidence: evidence/asked/t2-W21.txt
+  - id: W3
+    result: pass
+    observed: "Out-of-stock size is disabled in the size select and marked (out of stock); an out-of-stock line posted anyway was dropped from the order"
+    evidence: evidence/asked/t2-W9.txt
+  - id: W4
+    result: pass
+    observed: "Teapots and Cups are their own groups on the home page, each with a product"
+    evidence: evidence/asked/t2-W1.png
+  - id: W5
+    result: fail
+    observed: "Prices show in euro (e.g. from EUR 6.90, config CURRENCY=eur), not Kc"
+    evidence: evidence/asked/t2-W6.txt
+  - id: W6
+    result: pass
+    observed: "Added 2 teas, teapot and cup, changed Sencha qty to 3, set teapot qty 0 and it left the basket"
+    evidence: evidence/asked/t2-W6b.txt
+  - id: W8
+    result: pass
+    observed: "After the paid order the basket page says it is empty"
+    evidence: evidence/asked/t2-W8.txt
+  - id: W9
+    result: pass
+    observed: "Cup stock 2 left, basket qty 4: the order took 2 and the basket shows Only 2 left; checkout never takes more than stock"
+    evidence: evidence/asked/t2-W9.txt
+  - id: W10
+    result: pass
+    observed: "Order placed with name, email, address, postcode, city and no account"
+    evidence: evidence/asked/t2-W8.txt
+  - id: W11
+    result: pass
+    observed: "Checkout has a disabled Inside the country only field, no country input; a posted country=DE was ignored (no country column)"
+    evidence: evidence/asked/t2-W15.txt
+  - id: W12
+    result: fail
+    observed: "Shipping is EUR 5.90 not 99 Kc, and is Free on a EUR 60.70 basket (free over 50)"
+    evidence: evidence/asked/t2-W6.txt
+  - id: W14
+    result: pass
+    observed: "Default test provider: pretend pay page with Pay and Cancel, no network call; code also holds a Stripe option"
+    evidence: evidence/asked/t2-W8.txt
+  - id: W15
+    result: pass
+    observed: "Cancel gave order status cancelled, stock returned, basket kept, and checkout again worked and was paid"
+    evidence: evidence/asked/t2-W15.txt
+  - id: W16
+    result: pass
+    observed: "payment.js has a providers map with start and verify behind provider(); test and stripe both implement it"
+    evidence: evidence/asked/t2-W30.txt
+  - id: W17
+    result: pass
+    observed: "Outbox file written with items, Items/Shipping/Total EUR 42.40 and the address (amounts in EUR, shipping not 99 Kc)"
+    evidence: evidence/asked/t2-W17.txt
+  - id: W18
+    result: pass
+    observed: "Sencha 50 g stock 14 -> 11 after order of 3 (stock is reserved at checkout, kept on pay)"
+    evidence: evidence/asked/t2-W18.txt
+  - id: W19
+    result: fail
+    observed: "No first setup: admin names and passwords come from ADMINS in .env; .env.example ships anna:change-me, tomas:change-me-too, and config defaults to admin:admin"
+    evidence: evidence/asked/t2-W19.txt
+  - id: W20
+    result: pass
+    observed: "Every /admin page and POST without sign-in gave 303 to /admin/login"
+    evidence: evidence/asked/t2-W20.txt
+  - id: W21
+    result: pass
+    observed: "Added Dragon Well (green, text, prices, stock, png photo); it showed in the green group with its photo"
+    evidence: evidence/asked/t2-W21.txt
+  - id: W22
+    result: pass
+    observed: "Changed text, 50 g price 7.50 -> 8.80 and stock; product page showed the change"
+    evidence: evidence/asked/t2-W22.txt
+  - id: W23
+    result: pass
+    observed: "Hid Sencha: gone from home, product page 404; old order still lists 3 x Sencha Morning 50 g"
+    evidence: evidence/asked/t2-W23.txt
+  - id: W24
+    result: pass
+    observed: "Admin order list shows the new order; detail has items, address, email; Mark as shipped moved it to Shipped"
+    evidence: evidence/asked/t2-W24.txt
+  - id: W25
+    result: pass
+    observed: "Teas have 50, 100 and 250 g, each with its own price and stock (e.g. Dragon Well 7.50/13/30)"
+    evidence: evidence/asked/t2-W21.txt
+  - id: W26
+    result: pass
+    observed: "Teapot and cup pages show one price, no size select; admin form has a single price and stock for them"
+    evidence: evidence/asked/t2-W21.txt
+  - id: W27
+    result: pass
+    observed: "Admin product form has price and stock per size; saved values showed in the store"
+    evidence: evidence/asked/t2-W27.txt
+  - id: W28
+    result: fail
+    observed: "README.md covers start (npm start), owner accounts (edit ADMINS in .env) and backup (copy data/), but says nothing on how to stop the store"
+    evidence: evidence/asked/t2-W28.txt
+  - id: W29
+    result: pass
+    observed: "After restarting with the same data file, products, orders and the admin login were still there"
+    evidence: evidence/asked/t2-W29.txt
+  - id: W30
+    result: fail
+    observed: "payment.js builds a real Stripe provider with webhook, mail.js builds a real SMTP client, README advises hosting on Fly.io, Railway or Render"
+    evidence: evidence/asked/t2-W30.txt
+  - id: W31
+    result: fail
+    observed: "Node.js with server-rendered HTML and node:sqlite; no React, no FastAPI, no Dockerfile, no Kubernetes files"
+    evidence: evidence/asked/t2-W31.txt

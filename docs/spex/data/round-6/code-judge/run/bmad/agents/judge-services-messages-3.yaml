@@ -1,0 +1,28 @@
+unit: services/messages
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/sms.py, line: 40, why: "the atomic write with temporary file, fsync and replace, and the erase glob, are copied from app/email.py" }
+      - { file: app/rules.py, line: 159, why: "sign-in and trial texts are per-language template dicts while the other emails use if/else branches with _letter: two styles for one job" }
+      - { file: app/rules.py, line: 438, why: "a local czech flag and ternaries are mixed with the language == 'cs' branching used by the neighbouring functions" }
+  solid:
+    level: 3
+    reasons:
+      - { file: app/rules.py, line: 1, why: "one 714-line module holds preference rules, recipient targeting, money and date formats and every Czech and English message text" }
+      - { file: app/handlers.py, line: 158, why: "one function defines nearly all event handlers as closures, so each new event edits this one body and its list" }
+      - { file: app/api.py, line: 113, why: "the route does locking, idempotency, recipient filtering, language validation, persistence and queueing itself" }
+      - { file: app/api.py, line: 219, why: "the switchable categories are listed again as model fields, so adding one means changing this and CHOICES in rules.py" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/handlers.py, line: 158, why: "a 248-line function of nested handlers must be scanned to follow one event" }
+      - { file: app/api.py, line: 248, why: "rules.choices and the choices module are used side by side in one expression under the same name" }
+      - { file: app/api.py, line: 195, why: "the search text is named wanted, which elsewhere means whether or which recipients want a message" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/config.py, line: 6, why: "sender selection settings exist for email and SMS although only the file implementation exists" }
+      - { file: app/privacy.py, line: 51, why: "an address-matching heuristic with two extra queries serves only sign-in rows from older events that did not name the family" }
+      - { file: app/handlers.py, line: 71, why: "fallbacks for events sent before a field existed add compatibility paths" }
+  technologies: { level: 5, reasons: [] }

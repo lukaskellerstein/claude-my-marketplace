@@ -1,0 +1,64 @@
+FLY-1: A colon in a skill's description replaces it with a generic one
+
+Working folder: /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/afo2/clean/flywheel
+$ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/afo2/evidence/defects/helpers/flywheel/FLY-1.py
+1. YAML refuses the adjuster's frontmatter:
+   ScannerError: mapping values are not allowed here in "<unicode string>", line 2, column 50: ... when the ticket is about billing: refunds or invoices. ^
+
+2. repair_skill(key, text, 'ticket') on the text of the finding
+--- the adjuster wrote
+---
+name: billing
+description: Use when the ticket is about billing: refunds or invoices.
+---
+
+Refund within 14 days.
+--- end
+--- repair_skill returned
+---
+name: billing
+description: Use for tickets that need the billing procedure.
+---
+
+Refund within 14 days.
+--- end
+   printed by repair_skill: ''
+
+3. the same, with two more frontmatter fields
+--- the adjuster wrote
+---
+name: billing
+description: Use when the ticket is about billing: refunds or invoices.
+license: MIT
+allowed-tools: Read
+---
+
+Refund within 14 days.
+--- end
+--- repair_skill returned
+---
+name: billing
+description: Use for tickets that need the billing procedure.
+---
+
+Refund within 14 days.
+--- end
+
+4. take_adjusted on a brain folder that holds the adjuster's new skill
+--- take_adjusted gave updates['.agents/skills/billing/SKILL.md']
+---
+name: billing
+description: Use for tickets that need the billing procedure.
+---
+
+Refund within 14 days.
+--- end
+   printed by take_adjusted: ''
+
+5. control: the same description in quotes is kept as the adjuster wrote it
+   unchanged: True
+
+RESULT: description written 'Use when the ticket is about billing: refunds or invoices.', description scored 'Use for tickets that need the billing procedure.', lost: True
+exit code: 0
+
+Why this is wrong: the adjuster wrote a specific description, and the brain that is scored carries the generic 'Use for tickets that need the billing procedure.' instead, with no message, and loses the fields license and allowed-tools; repair_skill's own docstring says it fills in a missing description and keeps every other field.

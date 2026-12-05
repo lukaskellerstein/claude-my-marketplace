@@ -1,0 +1,9 @@
+Command (cwd evidence/defects/helpers; python = clean/backend/.venv/bin/python):
+  python -W ignore slow.py roo8
+
+Output:
+/bank/import: n=5: 13.2 ms | n=500: 978.7 ms | 100x data -> 74x time
+/bank/import: n=10: 13.9 ms | n=1000: 4183.0 ms | 100x data -> 301x time
+/bank/import: n=20: 16.7 ms | n=2000: 16513.6 ms | 100x data -> 991x time
+
+Why this is wrong: NOT shown: 100 times the data costs 74x, 301x and 991x the time, all under the 1000x bar.

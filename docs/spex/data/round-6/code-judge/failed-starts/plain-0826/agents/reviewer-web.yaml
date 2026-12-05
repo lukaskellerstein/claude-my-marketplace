@@ -1,0 +1,18 @@
+unit: web
+findings:
+  - id: WEB-1
+    severity: P2
+    kind: security
+    title: Sign out looks done when the logout request failed
+    file: src/lib/auth.tsx
+    line: 34
+    when: sign in, make POST /api/identity/auth/logout fail (offline, or a 502 from the gateway), press the sign out button, then reload the page once the server is reachable again
+    effect: the error is swallowed and the sign-in screen is shown, but the session cookie is still valid, so the reload (or the next person on a shared computer) is signed in to the account again
+  - id: WEB-2
+    severity: P2
+    kind: defect
+    title: Password change stays blocked after the new password is corrected
+    file: src/pages/Password.tsx
+    line: 31
+    when: on the change password page fill the current password, type "abcdefghij1" as the new password and "abcdefghij2" as the repeat, then correct the first new-password field to "abcdefghij2" and press the submit button
+    effect: the two fields match but the browser still refuses to submit with "Hesla se neshodují." until the repeat field is edited again, because the validity is recomputed only when the repeat field changes

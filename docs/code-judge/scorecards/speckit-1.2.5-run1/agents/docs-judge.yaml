@@ -1,0 +1,8 @@
+commands:
+  install: { cmd: npm ci, file: specs/001-store-catalog/quickstart.md, line: 19 }
+  start: { cmd: '"./Start Kettlebird.command"', file: OWNERS-GUIDE.md, line: 29, url: 'http://localhost:4545' }
+  test: { cmd: npm test, file: specs/001-store-catalog/quickstart.md, line: 33 }
+lines:
+  truth: { level: 5, reasons: [] }
+  architecture: { level: 4, reasons: [{ doc: specs/001-store-catalog/plan.md, doc_line: 155, code: tests/fixtures/sample-sets.ts, code_line: 1, why: 'the tree names fixed folders tests/fixtures/samples-*/ and the code has none; this helper writes each sample set to a temp folder (only a note in tasks.md line 434 says so)' }, { doc: specs/001-store-catalog/plan.md, doc_line: 143, code: samples/products.json, code_line: 10, why: 'the tree names the sample photos *.jpg and every shipped photo is a PNG file (only a note in tasks.md line 435 says so)' }] }
+  history: { level: 4, reasons: [{ doc: specs/001-store-catalog/contracts/operator.md, doc_line: 26, code: 'Start Kettlebird.command', code_line: 35, why: 'the contract of the launcher says only to run node bin/start.mjs; the launcher runs it in the background and passes INT, TERM and HUP on with traps, and no record tells of this' }, { doc: specs/001-store-catalog/spec.md, doc_line: 7, code: src/web/app.ts, code_line: 38, why: 'the spec still says Status Draft and the code has the whole feature' }, { doc: specs/001-store-catalog/tasks.md, doc_line: 225, code: src/main.ts, code_line: 63, why: 'the done task says process.once for the stop signals and the code uses process.on with a flag' }] }

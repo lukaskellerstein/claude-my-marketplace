@@ -1,0 +1,18 @@
+unit: frontend
+findings:
+  - id: FRO-1
+    severity: P2
+    kind: defect
+    title: Paying an earlier order wipes a basket changed since
+    file: src/basket.ts
+    line: 80
+    when: place an order and do not pay yet; go to the shop and add another product to the basket (no new order); then pay the first order from its order link, or open that link once it is paid
+    effect: basketPaid removes the whole basket, including the products added after the order was placed, which were never bought
+  - id: FRO-2
+    severity: P2
+    kind: defect
+    title: Adding a 101st line says Added but drops it
+    file: src/basket.ts
+    line: 72
+    when: have 100 different product and size lines in the basket (for example seed localStorage key kettlebird.basket), then press Add to basket on another product that is in stock
+    effect: the page says "Added to your basket." but parse() cuts the stored list to its first 100 lines, so the new product is not in the basket or the order

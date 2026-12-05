@@ -1,0 +1,28 @@
+$ npm test
+exit 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1529.285875
+
+✖ failing tests:
+
+test at test/backup.test.ts:21:1
+✖ "Záloha" downloads a full copy of the data file, with the date in the file name (146.135083ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^kettlebird-2026-12-02-\d{4}\.sqlite$/. Input:
+  
+  'kettlebird-2026-12-02-0603.db'
+  
+      at TestContext.<anonymous> (file:///private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/spex4/clean/test/backup.test.ts:34:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'kettlebird-2026-12-02-0603.db',
+    expected: /^kettlebird-2026-12-02-\d{4}\.sqlite$/,
+    operator: 'match',
+    diff: 'simple'
+  }
+

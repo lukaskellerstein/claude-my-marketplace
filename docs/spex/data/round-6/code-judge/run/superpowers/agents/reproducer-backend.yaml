@@ -1,0 +1,26 @@
+findings:
+  - id: BAC-1
+    shown: true
+    severity: P2
+    how: after the only student moved out of a group, a new student offered that group is active with 20 billable lessons and has 0 lessons in the timetable (all 20 stay removed)
+    evidence: evidence/defects/BAC-1.txt
+  - id: BAC-2
+    shown: true
+    severity: P2
+    how: after ending an individual student mid-term the empty slot is still listed and counts 45 booked minutes; with the time given to another student the room counts 90
+    evidence: evidence/defects/BAC-2.txt
+  - id: BAC-3
+    shown: true
+    severity: P2
+    how: a break added after invoicing leaves the invoice at 7800 while the lesson is removed (20 to 19), with no make-up right and no refund after term end
+    evidence: evidence/defects/BAC-3.txt
+  - id: BAC-4
+    shown: true
+    severity: P2
+    how: bank import takes 0.104 s at 40 rows and families and 175 s at 4000 (x1679 for x100 data); the pair 20 to 2000 gave x873 (0.054 s to 46.8 s)
+    evidence: evidence/defects/BAC-4.txt
+  - id: BAC-5
+    shown: true
+    severity: P2
+    how: after a password change in one session, the other session still gets 200 from /api/identity/me and the office role from the gateway session check
+    evidence: evidence/defects/BAC-5.txt

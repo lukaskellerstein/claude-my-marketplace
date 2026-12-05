@@ -1,0 +1,27 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/views.js, line: 236, why: "stock threshold 5 repeated as a literal while LOW_STOCK exists in shop.js" }
+      - { file: src/mail.js, line: 67, why: "caps is reassigned after the second EHLO and never read" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/app.js, line: 299, why: "route module handles image sniffing, file writing and form-to-variant mapping, work that belongs in shop or a separate module" }
+      - { file: src/app.js, line: 92, why: "route handler runs its own SQL instead of going through shop.js" }
+      - { file: src/app.js, line: 41, why: "createApp is one 329-line function holding the router, all handlers and the dispatcher" }
+      - { file: src/shop.js, line: 102, why: "the 'teaware' category slug decides sizing here, in app.js and in views.js, so one rule lives in three places" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/app.js, line: 41, why: "a 329-line closure makes a feature hard to follow from route to data" }
+      - { file: src/views.js, line: 242, why: "adminProductForm is dense, with long inline template lines and nested fallbacks" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/util.js, line: 78, why: "a hand-written multipart parser at nesting depth 7 adds complexity" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/cli.js, line: 16, why: "overrides the private readline method _writeToOutput to hide the password" }

@@ -1,0 +1,26 @@
+unit: backup
+findings:
+  - id: BAC-1
+    severity: P2
+    kind: defect
+    title: One broken database leaves no safety copy of the other three before a restore
+    file: backup/restore.sh
+    line: 38
+    when: "enter new data, make one of the four databases impossible to dump (for example stop messages-db or damage one table), then run backup/restore.sh <older name> inside the backup container, with the server reachable again for the load or the table still damaged"
+    effect: "backup.sh stops at the first failing pg_dump and its EXIT trap removes the whole partial folder, with the good dumps too; restore.sh only warns and then drops all four live databases, so everything entered since the chosen backup is lost for good, also in the healthy databases"
+  - id: BAC-2
+    severity: P2
+    kind: defect
+    title: A named copy that starts with a digit is deleted right after it is made
+    file: backup/backup.sh
+    line: 36
+    when: "run `docker compose exec backup backup.sh 1-before-import` (any name that starts with a digit and sorts before the date 30 days ago)"
+    effect: "the script prints 'Backup made', then the age pruning reads the first 10 characters of the name as a date and removes the new folder as older than 30 days; the copy the user relies on does not exist"
+  - id: BAC-3
+    severity: P2
+    kind: defect
+    title: Events not yet consumed at backup time are lost for good after a restore
+    file: scripts/restore.sh
+    line: 49
+    when: "stop a consuming service (for example billing), do an action in another service that sends it an event, wait until the sender's outbox is empty, run backup.sh, then scripts/restore.sh with that copy and start everything"
+    effect: "the copy holds the sender's change but not the event (its outbox row was deleted on publish and the consumer never recorded it), and the restore wipes the NATS data, so the consumer never gets it and the databases stay out of step"

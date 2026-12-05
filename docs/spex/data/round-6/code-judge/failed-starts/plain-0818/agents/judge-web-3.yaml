@@ -1,0 +1,24 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Families.tsx, line: 174, why: "invoice status wording is written again as a nested ternary, with other words than statusBadge in Money.tsx" }
+      - { file: src/pages/office/Families.tsx, line: 172, why: "the term is shown raw here, while the invoice list formats the same field with termLabel" }
+      - { file: src/pages/office/School.tsx, line: 197, why: "a leftover type annotation on a value that TermsData should already type, unlike the other map callbacks" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Money.tsx, line: 1, why: "one module holds invoicing, invoices, bank statement, payments, unpaid invoices and refunds" }
+      - { file: src/pages/office/Money.tsx, line: 10, why: "a page takes its data type from another page, Overview, instead of from the shared types" }
+      - { file: src/pages/office/Families.tsx, line: 10, why: "a page imports the shared MessageLog component from another page module" }
+      - { file: src/pages/office/School.tsx, line: 1, why: "teachers, school year, buildings and rooms, and group courses are four features in one module" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Instruments.tsx, line: 224, why: "the deposit state is a chain of four nested ternaries inside the table markup" }
+      - { file: src/pages/office/Messages.tsx, line: 157, why: "the audience name and the option list are built by nested ternaries on a type string" }
+      - { file: src/pages/office/Money.tsx, line: 41, why: "the issue action is defined inside a render callback, so the invoicing flow is buried in markup" }
+      - { file: src/pages/office/Instruments.tsx, line: 125, why: "the map named parents holds family names keyed by child id and is built far from where its meaning shows" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

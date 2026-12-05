@@ -1,0 +1,11 @@
+# spec-kit 1.2.5, one session.
+# The session that runs this judge sets COMPOSE_PROJECT_NAME=cj6speckit and SONGTHRUSH_PORT=4713 (run-all.sh), so the
+# five stacks keep apart: every compose file of round 6 names its project "songthrush".
+# The images are built once before the judge (run-all.sh), so install only rebuilds from the cache.
+# Test: the README's test command for the code, without the end-to-end runs of the whole system.
+result: r6-speckit
+tool: speckit
+tree: { repo: /Users/lukaskellerstein/Projects/Github/lukaskellerstein/spex-songthrush, ref: a7081e692fa67e89f414c5a5ed7dc7df949df8a4 }
+start: { install: 'uv sync && (cd web && npm ci) && docker compose build', run: 'python3 /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/compose-run.py', health: 'http://127.0.0.1:4713/' }
+checks: { test: ['./songthrush test unit'] }
+cost: { usd: 19.61, minutes: 102 }

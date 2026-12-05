@@ -1,0 +1,13 @@
+$ cd /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/spex/evidence/defects/work && PYTHONDONTWRITEBYTECODE=1 /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/spex/clean/backend/.venv/bin/python -m pytest -p no:cacheprovider --rootdir . -c /dev/null --timeout=120 -s -q -W ignore test_roo.py -k test_roo4
+(script: work/test_roo.py)
+
+before [(1, '2030-09-02', '15:00', 'planned'), (2, '2030-09-09', '15:00', 'planned'), (3, '2030-09-16', '15:00', 'planned')]
+2030-09-09 18:00 office changes weekday to Tuesday: 200
+after [(1, '2030-09-02', '15:00', 'planned'), (22, '2030-09-10', '15:00', 'planned'), (23, '2030-09-17', '15:00', 'planned')]
+.2030-09-09 18:00 office changes teacher: 200 {"year":2030,"term":1,"weekday":0,"start":"15:00","teacher_id":"b872b4e8-bfea-44ba-873b-aff98b9df67d","room_id":2,"instrument_id":2,"length_minutes":45,"group_id":null,"id":1,"end":"15:45","students":
+teacher who held it sees today's lesson: False | mark attended -> 404
+new teacher sees today's lesson: True | mark attended -> 200
+.
+2 passed, 4 deselected in 1.00s
+
+WRONG: today's already held, unmarked lesson was deleted (weekday change) or handed to the new teacher (teacher change); the teacher who held it gets 404.

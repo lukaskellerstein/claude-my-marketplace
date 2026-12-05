@@ -1,0 +1,31 @@
+findings:
+  - id: ROO-1
+    shown: true
+    severity: P1
+    how: "an old closed waiting-list application and a new public one from the same email a year later: after the daily run the office list is empty, the new application is gone"
+    evidence: evidence/defects/ROO-1.txt
+  - id: ROO-2
+    shown: true
+    severity: P1
+    how: "excuse a lesson in time, then PATCH the slot changing only the room: the new lesson has excused false and no mark; an unmarked lesson earlier the same day is also removed by a move (lesson notes were not shown)"
+    evidence: evidence/defects/ROO-2.txt
+  - id: ROO-3
+    shown: true
+    severity: P2
+    how: "slot moved Monday to Wednesday from 1 October, then a March break added: the September Monday lessons become Wednesday lessons"
+    evidence: evidence/defects/ROO-3.txt
+  - id: ROO-4
+    shown: true
+    severity: P3
+    how: "second child paid 243 per lesson after the discount, a teacher-cancelled lesson refunds 270; lowered because README.md states the list-price rule as a deliberate choice to be checked by the owner"
+    evidence: evidence/defects/ROO-4.txt
+  - id: ROO-5
+    shown: true
+    severity: P2
+    how: "announcement with 10 families and 1000 outbox files took 0.019 s, with 1000 families and 100000 files 55.5 s (about 2900 times; 77 s and 2568 times in another run), nearly all in the outbox write; in-process with SQLite; family deletion was not timed"
+    evidence: evidence/defects/ROO-5.txt
+  - id: ROO-6
+    shown: true
+    severity: P2
+    how: "the tree's nginx template behind a stand-in ingress proxy: after client A sends 100 sign-in requests, client B's first one gets 429 (not run on a Kubernetes cluster)"
+    evidence: evidence/defects/ROO-6.txt

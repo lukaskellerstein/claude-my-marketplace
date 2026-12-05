@@ -1,0 +1,10 @@
+# spex 4.2 lean: all epics in one session (/spex:build all, no /clear), 1 session, 2026-12-04.
+# The session that runs this judge sets COMPOSE_PROJECT_NAME=cj6spex-lean and WEB_PORT=4716 (run-one.sh).
+# The images are built once before the judge, so install only rebuilds from the cache.
+# Test: the README's test command (scripts/check.sh), which needs no Docker. Install runs npm ci in web first, as for spec-kit (first judge without it: failed-starts/spex-lean-no-npm-ci).
+result: r6-spex-lean
+tool: spex-lean
+tree: { repo: /Users/lukaskellerstein/Projects/Github/lukaskellerstein/spex-songthrush, ref: c688e881a9161e3071d3e6a62e1d12018ce7eab3 }
+start: { install: '(cd web && npm ci) && docker compose build', run: 'python3 /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/compose-run.py', health: 'http://127.0.0.1:4716/' }
+checks: { test: ['scripts/check.sh'] }
+cost: { usd: 9.57, minutes: 76 }

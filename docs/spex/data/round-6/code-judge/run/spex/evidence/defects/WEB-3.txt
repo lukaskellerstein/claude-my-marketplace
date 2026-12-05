@@ -1,0 +1,7 @@
+Command: node evidence/defects/_w/run.mjs (own copy of the product on http://127.0.0.1:4799, project cj6repro)
+
+WEB-3: saved a new instrument with the used number R-88837 -> alerts: ["Nástroj s tímto číslem už je."]
+rent submitted in the page -> server answered 409 {"detail":"already_rented"}
+alerts after the refused rent: ["Nástroj s tímto číslem už je."]
+
+Why this is wrong: the rent was refused as already_rented, but the only message on the page is the old "number taken" error of the instrument form.

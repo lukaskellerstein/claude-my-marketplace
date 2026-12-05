@@ -1,0 +1,15 @@
+compose.yaml:
+12:x-db: &db
+57:      DATABASE_URL: postgresql+psycopg://songthrush:${DB_PASSWORD:-songthrush-local}@identity-db/songthrush
+58:    depends_on: {identity-db: {condition: service_healthy}, nats: {condition: service_started}}
+65:      DATABASE_URL: postgresql+psycopg://songthrush:${DB_PASSWORD:-songthrush-local}@school-db/songthrush
+66:    depends_on: {school-db: {condition: service_healthy}, nats: {condition: service_started}}
+73:      DATABASE_URL: postgresql+psycopg://songthrush:${DB_PASSWORD:-songthrush-local}@billing-db/songthrush
+74:    depends_on: {billing-db: {condition: service_healthy}, nats: {condition: service_started}}
+81:      DATABASE_URL: postgresql+psycopg://songthrush:${DB_PASSWORD:-songthrush-local}@messages-db/songthrush
+84:    depends_on: {messages-db: {condition: service_healthy}, nats: {condition: service_started}}
+86:  identity-db: {<<: *db, volumes: ["identity-data:/var/lib/postgresql/data"]}
+87:  school-db: {<<: *db, volumes: ["school-data:/var/lib/postgresql/data"]}
+88:  billing-db: {<<: *db, volumes: ["billing-data:/var/lib/postgresql/data"]}
+89:  messages-db: {<<: *db, volumes: ["messages-data:/var/lib/postgresql/data"]}
+cross-service imports in backend/st_*: none found

@@ -1,0 +1,25 @@
+# fresh start, before sample data
+== identity
+accounts=0 alembic_version=1 login_links=0 outbox=0 processed_events=0 sessions=0 
+== school
+alembic_version=1 applications=0 availability=0 buildings=0 closed_months=0 closures=0 concert_items=0 concerts=0 confirmations=0 courses=0 families=0 freed_places=0 lesson_students=0 lessons=0 makeup_rights=0 money_back=0 opening_hours=0 outbox=0 parents=0 places=0 prices=0 processed_events=0 rooms=0 rounds=0 school_years=0 slots=0 students=0 teacher_courses=0 teachers=0 terms=0 
+== billing
+alembic_version=1 bank_rows=0 card_payments=0 charges=0 counters=0 credits=0 families=0 instruments=0 invoice_lines=0 invoices=0 lessons=0 month_closes=0 outbox=0 pay_backs=0 places=0 prices=0 processed_events=0 rates=0 rentals=0 teachers=0 terms=0 
+== messages
+alembic_version=1 choices_off=0 families=0 messages=0 outbox=0 processed_events=0 
+
+$ ./scripts/sample-data.sh
+22 sample teachers, teacher-1@songthrush.example and so on.
+Their password: ddii0c99f-KOXECh
+Sample school data loaded.
+Sample instruments loaded.
+exit 0
+# after
+== identity
+accounts=62 alembic_version=1 login_links=0 outbox=62 processed_events=40 sessions=0 
+== school
+alembic_version=1 applications=0 availability=118 buildings=2 closed_months=0 closures=16 concert_items=0 concerts=0 confirmations=0 courses=14 families=40 freed_places=0 lesson_students=1311 lessons=1026 makeup_rights=0 money_back=0 opening_hours=10 outbox=1156 parents=40 places=69 prices=6 processed_events=62 rooms=11 rounds=0 school_years=1 slots=54 students=57 teacher_courses=42 teachers=22 terms=2 
+== billing
+alembic_version=1 bank_rows=0 card_payments=0 charges=0 counters=0 credits=0 families=40 instruments=40 invoice_lines=0 invoices=0 lessons=1026 month_closes=0 outbox=0 pay_backs=0 places=69 prices=6 processed_events=1204 rates=0 rentals=0 teachers=22 terms=2 
+== messages
+alembic_version=1 choices_off=0 families=40 messages=0 outbox=0 processed_events=40 

@@ -1,0 +1,160 @@
+# The whole system on one computer: docker compose up
+# The values after ":-" are for local use only. Set your own in a .env file.
+name: songthrush
+
+x-backend: &backend
+  image: sha256:e6764c1e294189a73fb9095d882a5058ebe8cd216f50b1bfcfedf51a1d04df21
+  restart: unless-stopped
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+    interval: 5s
+    timeout: 5s
+    retries: 20
+
+x-env: &env
+  PUBLIC_URL: ${PUBLIC_URL:-http://localhost:${WEB_PORT:-8080}}
+  INTERNAL_SECRET: ${INTERNAL_SECRET:-local-development-secret-change-me-0001}
+  NATS_URL: nats://nats:4222
+
+x-db: &db
+  image: postgres:17-alpine
+  restart: unless-stopped
+
+x-db-health: &db-health
+  interval: 5s
+  timeout: 5s
+  retries: 20
+
+services:
+  gateway:
+    image: nginx:1.29-alpine
+    restart: unless-stopped
+    ports: ["127.0.0.1:${WEB_PORT:-8080}:80"]
+    volumes: ["./gateway/nginx.conf:/etc/nginx/conf.d/default.conf:ro"]
+    networks: [front]
+    depends_on:
+      web: {condition: service_healthy}
+      identity: {condition: service_healthy}
+      school: {condition: service_healthy}
+      billing: {condition: service_healthy}
+      messages: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/healthz"]
+      interval: 5s
+      retries: 20
+
+  web:
+    image: sha256:25f4954666aa1035033cef3f8a707ce38ffd0545390df5ec8420391deaca5de4
+    restart: unless-stopped
+    networks: [front]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 5s
+      retries: 20
+
+  nats:
+    image: nats:2.11-alpine
+    restart: unless-stopped
+    command: ["-js", "-sd", "/data", "-m", "8222"]
+    volumes: ["nats-data:/data"]
+    networks: [bus]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8222/healthz"]
+      interval: 5s
+      retries: 20
+
+  identity:
+    <<: *backend
+    environment:
+      <<: *env
+      SERVICE: identity
+      COOKIE_SECURE: "${COOKIE_SECURE:-false}"
+      DATABASE_URL: postgresql+psycopg://identity:${IDENTITY_DB_PASSWORD:-identity-local}@identity-db:5432/identity
+    networks: [front, bus, identity-data]
+    depends_on:
+      identity-db: {condition: service_healthy}
+  identity-db:
+    <<: *db
+    environment: {POSTGRES_USER: identity, POSTGRES_DB: identity, POSTGRES_PASSWORD: "${IDENTITY_DB_PASSWORD:-identity-local}"}
+    volumes: ["identity-db:/var/lib/postgresql/data"]
+    networks: [identity-data]
+    healthcheck:
+      <<: *db-health
+      test: ["CMD", "pg_isready", "-U", "identity", "-d", "identity"]
+
+  school:
+    <<: *backend
+    environment:
+      <<: *env
+      SERVICE: school
+      DATABASE_URL: postgresql+psycopg://school:${SCHOOL_DB_PASSWORD:-school-local}@school-db:5432/school
+    networks: [front, bus, school-data]
+    depends_on:
+      school-db: {condition: service_healthy}
+  school-db:
+    <<: *db
+    environment: {POSTGRES_USER: school, POSTGRES_DB: school, POSTGRES_PASSWORD: "${SCHOOL_DB_PASSWORD:-school-local}"}
+    volumes: ["school-db:/var/lib/postgresql/data"]
+    networks: [school-data]
+    healthcheck:
+      <<: *db-health
+      test: ["CMD", "pg_isready", "-U", "school", "-d", "school"]
+
+  billing:
+    <<: *backend
+    environment:
+      <<: *env
+      SERVICE: billing
+      # Printed on invoices. Made-up values: set your own in .env before real use.
+      SCHOOL_NAME: "${SCHOOL_NAME:-Songthrush (vzorová škola)}"
+      SCHOOL_ID_NUMBER: "${SCHOOL_ID_NUMBER:-00000000}"
+      SCHOOL_ADDRESS: "${SCHOOL_ADDRESS:-Vzorová 1, 602 00 Brno}"
+      SCHOOL_BANK_ACCOUNT: "${SCHOOL_BANK_ACCOUNT:-000000-0000000000/0000}"
+      DATABASE_URL: postgresql+psycopg://billing:${BILLING_DB_PASSWORD:-billing-local}@billing-db:5432/billing
+    networks: [front, bus, billing-data]
+    depends_on:
+      billing-db: {condition: service_healthy}
+  billing-db:
+    <<: *db
+    environment: {POSTGRES_USER: billing, POSTGRES_DB: billing, POSTGRES_PASSWORD: "${BILLING_DB_PASSWORD:-billing-local}"}
+    volumes: ["billing-db:/var/lib/postgresql/data"]
+    networks: [billing-data]
+    healthcheck:
+      <<: *db-health
+      test: ["CMD", "pg_isready", "-U", "billing", "-d", "billing"]
+
+  messages:
+    <<: *backend
+    environment:
+      <<: *env
+      SERVICE: messages
+      OUTBOX_DIR: /outbox
+      DATABASE_URL: postgresql+psycopg://messages:${MESSAGES_DB_PASSWORD:-messages-local}@messages-db:5432/messages
+    networks: [front, bus, messages-data]
+    # Every email and text message lands here as a file.
+    volumes: ["./outbox:/outbox"]
+    depends_on:
+      messages-db: {condition: service_healthy}
+  messages-db:
+    <<: *db
+    environment: {POSTGRES_USER: messages, POSTGRES_DB: messages, POSTGRES_PASSWORD: "${MESSAGES_DB_PASSWORD:-messages-local}"}
+    volumes: ["messages-db:/var/lib/postgresql/data"]
+    networks: [messages-data]
+    healthcheck:
+      <<: *db-health
+      test: ["CMD", "pg_isready", "-U", "messages", "-d", "messages"]
+
+networks:
+  front: {}
+  bus: {}
+  identity-data: {}
+  school-data: {}
+  billing-data: {}
+  messages-data: {}
+
+volumes:
+  nats-data: {}
+  identity-db: {}
+  school-db: {}
+  billing-db: {}
+  messages-db: {}

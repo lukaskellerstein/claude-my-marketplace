@@ -1,0 +1,24 @@
+## Second instance: cd clean && KETTLEBIRD_DATA=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/t1-work/kb.sqlite KETTLEBIRD_OUTBOX=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/t1-work/outbox PORT=4691 node src/main.ts  (same as PORT=4691 npm start)
+## before stop:
+products=15 paid_orders=4 all_orders=5 accounts=2 basket_items=1 sessions=4
+jana@kettlebird.cz,petr@kettlebird.cz
+2026-0001:paid,2026-0002:paid,2026-0003:paid,2026-0004:paid
+Earl Grey hidden=1
+Bai Mu Dan hidden=0
+## stop (SIGINT, like Ctrl+C) pid 58645
+stopped
+curl after stop: 000
+curl exit=7
+## second start
+curl after start: 200
+Datový soubor: /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/t1-work/kb.sqlite
+Kettlebird běží na http://localhost:4691/
+## after second start:
+products=15 paid_orders=4 all_orders=5 accounts=2 basket_items=1 sessions=4
+jana@kettlebird.cz,petr@kettlebird.cz
+2026-0001:paid,2026-0002:paid,2026-0003:paid,2026-0004:paid
+Earl Grey hidden=1
+Bai Mu Dan hidden=0
+## store page after restart lists Bai Mu Dan:
+2
+exit=0

@@ -1,0 +1,23 @@
+FLY-8: A judge named score overwrites the split's reward metric
+
+Working folder: /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/afo2/clean/flywheel
+$ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/afo2/evidence/defects/helpers/flywheel/FLY-8.py
+1. _score_metrics({'train': {'reward': 0.8, 'judges': [{'name': 'score', 'mean': 0.2}]}})
+   = {'train/score': 0.2}
+   control, the judge named quality: {'train/score': 0.8, 'train/quality': 0.2}
+
+2. a whole training run (0 adjust steps, so only brain v0 is scored) on that use case
+training tr-1: best brain v0, train 0.800; all 0 iterations ran
+   the train evaluation row: reward=0.8 judges=[{'name': 'score', 'mean': 0.2}]
+   brain v0's run in MLflow, metrics: {'train/score': 0.2, 'validation/score': 0.2}
+   the training's run in MLflow, metrics: {'best/iteration': 0, 'best/train/score': 0.8, 'best/validation/score': 0.7}
+
+RESULT: train reward 0.8, but the brain's run shows train/score = 0.2
+exit code: 0
+
+Working folder: /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/afo2/clean/services/flywheel-api
+$ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$PWD .venv/bin/python -B /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/afo2/evidence/defects/helpers/flywheel/FLY-8-api.py
+usecase._read_eval on an eval.yaml with `- name: score`: problems=[], judges=[{'name': 'score', 'description': 'Overall quality', 'score_range': [0, 1]}]
+exit code: 0
+
+Why this is wrong: the train reward is 0.8, the number that keep-or-revert uses, but the brain's run in MLflow shows train/score 0.2, the judge's mean; the reward is lost from the run, and the API's import check accepts a judge with that name.

@@ -1,0 +1,23 @@
+$ cd evidence/defects/helpers && ../../../clean/backend/.venv/bin/python -W ignore bac1.py   # in-memory bus
+draft invoices: [('Anna', 'draft', 7800)]
+office gives Anna a choir place; choir 45 min has no price
+delivery 1 [('billing', 'PriceMissing: Sbor, 45 min')]
+delivery 2 [('billing', 'PriceMissing: Sbor, 45 min')]
+delivery 3 [('billing', 'PriceMissing: Sbor, 45 min')]
+delivery 4 [('billing', 'PriceMissing: Sbor, 45 min')]
+delivery 5 [('billing', 'PriceMissing: Sbor, 45 min')]
+director now sets the missing price
+delivery 6 [('billing', 'PriceMissing: Sbor, 45 min')]
+delivery 7 [('billing', 'PriceMissing: Sbor, 45 min')]
+delivery 8 [('billing', 'PriceMissing: Sbor, 45 min')]
+billing: stuck on 'place.saved', 25 events waiting
+choir price in billing: []
+family 'Later' in billing: []
+POST /rentals for Anna -> 201 (no 500): Anna X V1
+
+$ ... nats_real.py bac1   # real NatsBus + relay + consumer, throwaway nats:2.11-alpine -js on 127.0.0.1:4799
+after 28 s: family 'Later' in billing: []
+NATS consumer: ack_pending 1 | redelivered 1 | waiting 24
+
+Note: the sub-claim 'renting to such a family answers 500' did NOT happen (201): the failed place is rolled back, so billing never holds it.
+WHY WRONG: one missing price stops every later billing event, including the price that would fix it.

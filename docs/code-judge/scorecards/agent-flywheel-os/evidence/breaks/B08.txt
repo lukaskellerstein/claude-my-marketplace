@@ -1,0 +1,33 @@
+$ python -m pytest -q
+exit 0
+.......................                                                  [100%]
+23 passed in 0.50s
+
+$ python -m pytest -q
+exit 1
+  ?      ++++++++++++++++
+        b'ssword?\n  product: Console\nexpected:\n  must_mention: [Forgot passwor'
+        b'd, email]\n',
+  -     'tasks/export-data/screen.txt': b'[Reports] [Export: disabled, 12408 rows selected]\n',
+  +     'usecases/sample/tasks/export-data/screen.txt': b'[Reports] [Export: disabled, 12408 rows selected]\n',
+  ?      ++++++++++++++++
+  -     'hidden/style.md': b'# Style guide\n\nAnswer in at most three sentences. Name the article y'
+  +     'usecases/sample/hidden/style.md': b'# Style guide\n\nAnswer in at most three sentences. Name the article y'
+  ?      ++++++++++++++++
+        b'ou used. Never promise a\nrelease date.\n',
+  -     'resources/kb/001-passwords.md': b'# KB-001 Reset a password\n\nOpen the sign-in page, click **Forgot pas'
+  +     'usecases/sample/resources/kb/001-passwords.md': b'# KB-001 Reset a password\n\nOpen the sign-in page, click **Forgot pas'
+  ?      ++++++++++++++++
+        b'sword**, and follow the link in the\nemail. The link is valid for one hou'
+        b'r.\n',
+  -     'resources/kb/002-export.md': b'# KB-002 Export a report\n\nReports export as CSV, at most 10000 rows '
+  +     'usecases/sample/resources/kb/002-export.md': b'# KB-002 Export a report\n\nReports export as CSV, at most 10000 rows '
+  ?      ++++++++++++++++
+        b'at a time. With more rows selected,\nthe export button is disabled; narro'
+        b'w the filter first. The Console is free\nfor teams of up to five seat'
+        b's.\n',
+    }
+FAILED tests/test_sources.py::test_a_path_outside_or_missing[README.md] - Failed: DID NOT RAISE BadRequest
+FAILED tests/test_sources.py::test_a_path_outside_or_missing[usecases/none] - Failed: DID NOT RAISE BadRequest
+7 failed, 221 passed in 7.63s
+

@@ -1,0 +1,11 @@
+findings:
+  - id: ROO-1
+    shown: true
+    severity: P1
+    how: five wrong logins from one REMOTE_ADDR (proxy) for other emails, then the owner with the right password gets 429
+    evidence: evidence/defects/ROO-1.txt
+  - id: ROO-2
+    shown: true
+    severity: P2
+    how: parse_money("1e30") raises uncaught decimal.InvalidOperation (forms catch only ValueError), so a 500; 20-digit value is accepted
+    evidence: evidence/defects/ROO-2.txt

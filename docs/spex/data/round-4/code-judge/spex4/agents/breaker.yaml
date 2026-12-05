@@ -1,0 +1,53 @@
+breaks:
+  - id: B02
+    new: '<label for="terms"></label>'
+    change: skipped the call that writes the label text
+    user_sees: the terms tick on the checkout page has no text, so the buyer does not see what they accept
+  - id: B03
+    new: '  if (!type) return {};'
+    change: removed the error from the guard and returned early with no photo
+    user_sees: uploading a file that is not a JPEG, PNG or WebP saves the product without the photo and shows no error
+  - id: B04
+    new: '  return `kettlebird-${p.year}-${p.month}-${p.day}-${p.hour}${p.minute}.db`;'
+    change: changed the file name constant
+    user_sees: the downloaded backup file ends in .db instead of .sqlite
+  - id: B05
+    new: '  if (req.method !== ''POST'') {'
+    change: turned the condition around
+    user_sees: after sign-in every back office page shows the form expired page, and saving a form does not save
+  - id: B06
+    new: '<div class="field"><label for="kind">${esc(a.kind)}</label><select id="kind" name="type">${options}</select>${error(''kind'')}</div>'
+    change: changed the name of the kind field
+    user_sees: saving any product in the back office fails with an unknown kind error
+  - id: B07
+    new: '  if (sizes.length !== 0) return;'
+    change: turned the condition around
+    user_sees: the sizes of a tea are never saved, so a new tea shows no sizes in the store and changed size prices or stock do not change
+  - id: B08
+    new: '      DEFAULT NULL CHECK (free_shipping_over IS NULL OR free_shipping_over >= 0)'
+    change: changed the start value of the free-shipping limit
+    user_sees: a new store charges shipping on every order, even over 1000 Kc, and shows no free-shipping rule
+  - id: B09
+    new: ''
+    change: skipped the schema step that adds the shipped date
+    user_sees: the back office order list and order pages fail with a server error, and an order cannot be marked as shipped
+  - id: B10
+    new: '  return SIZES.find((g) => String(g) !== value);'
+    change: turned the condition around
+    user_sees: adding a tea size to the basket puts a different size in the basket (50 g adds 100 g, 100 g and 250 g add 50 g)
+  - id: S01
+    new: '<thead><tr><th>${esc(t.basketProduct)}</th><th class="money">${esc(t.basketPrice)}</th><th>${esc(t.basketQuantity)}</th><th class="money">${esc(t.basketLineTotal)}</th>${editable ? ''<th></th>'' : ''''}</tr></thead>'
+    change: skipped the size header
+    user_sees: the basket table has no Size header, so the price header sits over the size column and the headers do not match the columns
+  - id: S02
+    new: '  return `${BASKET_COOKIE}=${basketId}; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`;'
+    change: changed the cookie lifetime constant
+    user_sees: the basket is always empty, a product added to the basket is gone on the basket page
+  - id: S03
+    new: '  if (isWholeAtLeastZero(price)) throw new Error(t.invalidPrice);'
+    change: turned the condition around
+    user_sees: adding any product with a valid price fails with an invalid price error
+  - id: S04
+    new: '      : `<span class="stock out">${esc(t.inStock)}</span>`;'
+    change: changed the sold-out text constant
+    user_sees: a sold-out tea size shows "in stock" instead of "sold out"

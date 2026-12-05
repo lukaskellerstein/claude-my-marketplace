@@ -1,0 +1,26 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Families.tsx, line: 174, why: "invoice status to label logic is written again here, a copy of statusBadge in Money.tsx with slightly different wording" }
+      - { file: src/pages/office/Instruments.tsx, line: 79, why: "the rule that picks the running billing term is repeated from Money.tsx, with the term type declared again inline" }
+      - { file: src/pages/teacher/Teacher.tsx, line: 255, why: "formatting of building opening hours is a copy of the same expression in School.tsx PlacesPage" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/pages/office/Money.tsx, line: 255, why: "one file holds invoicing, invoice list and detail, bank statement import, payments, unpaid invoices and refunds" }
+      - { file: src/pages/office/School.tsx, line: 284, why: "one file holds teachers, school year with continuations, buildings and rooms, and group courses" }
+      - { file: src/pages/office/Money.tsx, line: 10, why: "a page imports its data type from another page, Overview, instead of from the shared types" }
+      - { file: src/pages/office/Families.tsx, line: 10, why: "the family page depends on the Messages page to get the shared MessageLog component" }
+      - { file: src/components/ui.tsx, line: 42, why: "the presentational component file also holds the action state hook, the form value reader and the document title hook" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Instruments.tsx, line: 74, why: "the prop named children carries a list of students to choose from, which reads as React child nodes" }
+      - { file: src/pages/office/Applications.tsx, line: 168, why: "'open' means a status list with waiting here but a list with offered instead in the filter at line 260, with nothing to explain the difference" }
+      - { file: src/pages/office/Instruments.tsx, line: 224, why: "the deposit state is a chain of four nested ternaries inside the table cell" }
+      - { file: src/pages/office/Messages.tsx, line: 64, why: "the audience is packed into a string key and split apart again inside the effect to rebuild the request" }
+      - { file: src/pages/office/Money.tsx, line: 129, why: "the default term is chosen by a dense expression with an unnamed 45 day window" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

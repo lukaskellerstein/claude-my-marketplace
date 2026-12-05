@@ -1,0 +1,16 @@
+commands:
+  install: null
+  start: { cmd: docker compose up --build, file: README.md, line: 10, url: 'http://localhost:8000' }
+  test: { cmd: ./check.sh, file: README.md, line: 47 }
+lines:
+  truth:
+    level: 5
+    reasons: []
+  architecture:
+    level: 3
+    reasons:
+      - { doc: README.md, doc_line: 3, code: backend/app/main.py, code_line: 94, why: "the parts are named (React UI, FastAPI API, SQLite, one image) but no current doc says that FastAPI serves the built React pages and photos or how the UI, API and data connect" }
+      - { doc: README.md, doc_line: 3, code: backend/app/payments.py, code_line: 34, why: "no current doc names the backend and frontend folders and their jobs, or the payment and mail interfaces that the API goes through" }
+  history:
+    level: 5
+    reasons: []

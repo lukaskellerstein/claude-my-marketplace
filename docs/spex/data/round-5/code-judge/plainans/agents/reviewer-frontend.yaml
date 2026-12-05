@@ -1,0 +1,50 @@
+unit: frontend
+findings:
+  - id: FRO-1
+    severity: P1
+    kind: defect
+    title: Retyping a basket quantity gives the wrong number of items
+    file: src/shop/BasketPage.tsx
+    line: 46
+    when: "on /kosik a line has quantity 2; click into the number field, delete the digit with Backspace, then type 3 (the empty value is ignored by onChange, so the controlled input puts 2 back before the new digit is typed)"
+    effect: "the field cannot be emptied; the typed digit is added to the old one (for example 23 or 32 instead of 3), and that quantity is saved to the basket and ordered"
+  - id: FRO-2
+    severity: P2
+    kind: defect
+    title: One failed poll ends waiting for payment and hides the order
+    file: src/hooks.ts
+    line: 12
+    when: "open /objednavka/<token> for an order in pending_payment; let one of the 4-second GET requests fail (go offline briefly or return 502), then restore the connection"
+    effect: "useLoad drops the loaded data, so status becomes undefined, the polling interval is cleared and the page shows only an error for good; a later payment is never shown and the basket is not emptied unless the page is reloaded by hand"
+  - id: FRO-3
+    severity: P2
+    kind: defect
+    title: Submitting the order while offline wipes the typed address
+    file: src/shop/CheckoutPage.tsx
+    line: 47
+    when: "fill in the checkout form, lose the connection, press the pay button; the checkout request fails, the catch calls reload(), and the quote request fails too"
+    effect: "quoteError replaces the whole page with an error paragraph; the form is unmounted, everything typed is lost and there is no way to retry without reloading"
+  - id: FRO-4
+    severity: P2
+    kind: defect
+    title: Back from the payment page can leave the pay button stuck
+    file: src/shop/CheckoutPage.tsx
+    line: 73
+    when: "submit the checkout, get redirected to the payment page, press the browser Back button in a browser that restores the page from its back/forward cache"
+    effect: "the restored page still has sending=true (it is never reset on success), so the button stays disabled with the sending label and the customer cannot order again until a manual reload"
+  - id: FRO-5
+    severity: P2
+    kind: defect
+    title: A failed product save while offline discards the admin's edits
+    file: src/admin/ProductForm.tsx
+    line: 75
+    when: "edit an existing product in /admin/zbozi/:id, lose the connection, press save; the PUT fails with ApiError offline, onReload() is called and that GET fails too"
+    effect: "Existing renders only the error paragraph in place of the form; all unsaved changes are lost"
+  - id: FRO-6
+    severity: P2
+    kind: security
+    title: Failed sign-out is shown as signed out while the session stays
+    file: src/admin/AdminLayout.tsx
+    line: 63
+    when: "signed in to /admin, the logout request fails (offline or server error), the sign-in form appears; restore the connection and reload /admin"
+    effect: "the error is swallowed and the admin is still signed in, so the next person at a shared computer gets access to orders and customer data"

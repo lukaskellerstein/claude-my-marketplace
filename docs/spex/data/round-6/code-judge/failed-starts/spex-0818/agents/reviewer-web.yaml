@@ -1,0 +1,40 @@
+unit: web
+findings:
+  - id: WEB-1
+    severity: P2
+    kind: defect
+    title: The language from a sign-in link is lost on the next page load
+    file: web/src/i18n/index.ts
+    line: 32
+    when: >-
+      In a browser with empty localStorage, open the web UI with ?lang=en (as a sign-in link does,
+      /signin?lang=en#token=...), sign in without touching the language switcher, then reload the page
+      or open the site again while the session is still valid
+    effect: >-
+      The ?lang value is only read, never stored, and the later address has no lang parameter, so the
+      English-speaking parent gets every screen in Czech
+  - id: WEB-2
+    severity: P2
+    kind: defect
+    title: The missing-price warning on Invoices is never loaded again, not even by Reload
+    file: web/src/pages/Invoices.tsx
+    line: 76
+    when: >-
+      A price needed for a term is not set. As the office open Invoices, press Send for the term, wait
+      for billing to process it, then press the Reload button
+    effect: >-
+      Reload fetches only the invoice list, not /api/billing/waiting-for-price, so the red warning that
+      families are waiting for a price does not appear and some families silently seem to be left out
+      (it shows only after leaving the screen or reloading the page)
+  - id: WEB-3
+    severity: P2
+    kind: defect
+    title: Deposits on Payments stay stale after a bank file or an assignment
+    file: web/src/pages/Payments.tsx
+    line: 67
+    when: >-
+      A deposit is shown with an invoice that is not paid. As the office, on Payments load a bank file
+      that pays that invoice (or assign an unmatched payment to it)
+    effect: >-
+      The other lists are loaded again but the deposits list is not, so the deposit still says the
+      invoice is not paid until the page is reloaded

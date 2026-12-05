@@ -1,0 +1,205 @@
+diff --git a/OWNERS-GUIDE.md b/OWNERS-GUIDE.md
+index 89f824f..532e728 100644
+--- a/OWNERS-GUIDE.md
++++ b/OWNERS-GUIDE.md
+@@ -3,11 +3,23 @@
+ This guide tells you how to start the store, stop it, and keep a copy of its
+ data. You do not need a developer for these steps. You never type commands.
+ 
++In other words, this guide is for you, the owners. It explains three things:
++how the store is started, how the store is stopped, and how a copy of the
++store data is kept. You can do every one of these steps on your own, with no
++developer next to you. And none of the steps asks you to type a command.
++
+ The store runs on this computer only. Other computers cannot open it.
+ 
++That means the store lives on this one computer and nowhere else. A different
++computer is not able to open the store.
++
+ In this guide, **the store folder** is the folder where your developer put the
+ store. It holds the file `Start Kettlebird.command` and this guide.
+ 
++So when this guide says "the store folder", it always means the folder that
++your developer chose for the store. Two things are in that folder: the file
++`Start Kettlebird.command`, and the guide that you read now.
++
+ ---
+ 
+ ## 1. Before the first start (once)
+@@ -21,6 +33,16 @@ The store needs a program called Node.js. You install it once.
+    complete.
+ 5. Ask your developer where the store folder is, if you do not know yet.
+ 
++To say the same again: the store cannot work without the program Node.js, so
++this program must be on the computer before the first start. You do this
++installation one time only, not before every start. You get Node.js from
++https://nodejs.org in your browser. There you take the version for macOS that
++is marked **LTS**, and you check that its number is 26 or a higher number.
++After the download, you open the file that you downloaded. Then you go
++through the installer step by step, until the installer tells you that the
++installation is complete. And if you do not know yet where the store folder
++is, your developer is the person who can tell you.
++
+ ---
+ 
+ ## 2. Start the store
+@@ -32,13 +54,32 @@ The store needs a program called Node.js. You install it once.
+ 
+ Keep the Terminal window open while the store runs. You can move it aside.
+ 
++In short, the start has four steps. First you go to the store folder in
++Finder. Then you double-click the file `Start Kettlebird.command`, and a
++Terminal window opens. Next you wait for the words `The store is running.` in
++that window. Last you open the address http://localhost:4545 in your browser,
++and there you see the store.
++
++The Terminal window must stay open for the whole time that the store runs.
++It does not have to stay in the middle of the screen: you are free to move it
++to the side.
++
+ **The very first time**, the window first says `Getting the store ready. This
+ happens only once and needs the internet.` This takes a minute or two. The
+ computer must be on the internet for this.
+ 
++So on the very first start you see one more message before the others:
++`Getting the store ready. This happens only once and needs the internet.` As
++the message says, you see it this one time only. It stays for a minute or
++two, and the computer needs its internet connection during that time.
++
+ **On the first start with no data**, the window also says `This is the first
+ start.` The store then has its sample products.
+ 
++That is, when the store starts for the first time and has no data yet, the
++window shows the words `This is the first start.` as well. From then on, the
++sample products are in the store.
++
+ ---
+ 
+ ## 3. Stop the store
+@@ -51,6 +92,13 @@ Or, if you prefer:
+ 1. Click into the Terminal window of the store.
+ 2. Press Control-C. The window says `The store has stopped.`
+ 
++So there are two ways to stop the store, and you can pick the one that you
++like more. The first way is to close the Terminal window of the store. macOS
++may then ask you if you want to end the running process. If it asks, you
++click **Terminate**. The second way is to click into the Terminal window of
++the store, and then to press Control-C. After that, you can read `The store
++has stopped.` in the window.
++
+ ---
+ 
+ ## 4. Make a copy of the store data
+@@ -58,9 +106,18 @@ Or, if you prefer:
+ All store data lives in one folder: the `data` folder in the store folder.
+ A copy of this folder is a full backup.
+ 
++Said again: the store keeps all of its data in a single folder. This is the
++folder with the name `data`, and it is inside the store folder. When you have
++a copy of the `data` folder, you have a full backup of the store data.
++
+ > **Warning:** Never copy the `data` folder while the store runs. A copy made
+ > while the store runs can be broken. Always stop the store first.
+ 
++> **The same warning in other words:** The store must be stopped before you
++> copy the `data` folder. If the store still runs during the copy, the copy
++> can come out broken. So you always stop the store first, and only then you
++> make the copy.
++
+ 1. Stop the store (part 3).
+ 2. Open the store folder in Finder.
+ 3. Click the `data` folder once to select it.
+@@ -71,12 +128,24 @@ A copy of this folder is a full backup.
+    `data 2026-12-01`.
+ 8. Start the store again (part 2).
+ 
++Here are the same eight steps once more, as one text. You stop the store, as
++part 3 describes. You open the store folder in Finder, and you select the
++`data` folder with one click. In the Finder menu, you choose **Edit → Copy
++"data"**. Then you open a safe place for the copy; a USB stick is one
++example. There you choose **Edit → Paste Item** in the Finder menu. You give
++the copy a new name that has the date of today in it, for example
++`data 2026-12-01`. When all of this is done, you start the store again, as
++part 2 describes.
++
+ ---
+ 
+ ## 5. Put a copy back
+ 
+ Do this only if the store data is lost or wrong.
+ 
++This part is not for every day. You need it in one case only: the data of the
++store is lost, or the data of the store is wrong.
++
+ 1. Stop the store (part 3).
+ 2. Open the store folder in Finder.
+ 3. Rename the `data` folder to `data-old`.
+@@ -92,6 +161,20 @@ Do this only if the store data is lost or wrong.
+ 
+ If the products are not there, do not delete `data-old`. Ask your developer.
+ 
++The same steps once more, in other words. You stop the store (part 3), and
++you open the store folder in Finder. You give the `data` folder the new name
++`data-old`. Then you go to the place where your copy is, for example your USB
++stick. You select the copy with one click, for example `data 2026-12-01`, and
++you choose **Edit → Copy** in the Finder menu. You go back to the store
++folder, and you choose **Edit → Paste Item** in the Finder menu. You give the
++pasted folder the name `data`. Then you start the store (part 2), you open
++http://localhost:4545, and you check that your products are there.
++
++What you do after this check depends on what you see. When your products are
++there, you delete the `data-old` folder, because the store does not use it.
++When your products are not there, you keep the `data-old` folder and you ask
++your developer.
++
+ ---
+ 
+ ## 6. If something goes wrong
+@@ -100,6 +183,12 @@ When the store cannot start, the Terminal window says what is wrong and what
+ to do. Below that, it can show `Details for a developer:` and technical text.
+ You can ignore that part, or send it to your developer.
+ 
++In other words, a store that cannot start tells you so in the Terminal
++window. The window says what the problem is, and it says what you can do
++about it. Under this message, there can be the line `Details for a
++developer:` with technical text after it. You are free to ignore this
++technical part. You can also send it to your developer.
++
+ The messages you are most likely to see:
+ 
+ | The window says                                                                                 | What it means                                                                                | What to do                                                                                                                         |
+@@ -108,9 +197,34 @@ The messages you are most likely to see:
+ | `The store cannot start, because it cannot open its data file data/kettlebird.db.`              | The data file is broken or incomplete. This can happen after you put back a copy.            | Check that the `data` folder holds a file named `kettlebird.db`. Put back another copy (part 5), or ask your developer.            |
+ | `The store cannot start, because it needs Node.js 26 or newer, and this computer has Node.js …` | The Node.js on this computer is too old.                                                     | Install the newest Node.js LTS version (part 1), then start the store again.                                                       |
+ 
++Here are the same three messages again, one after the other, in other words:
++
++- The window can say that the store cannot start, because another program
++  already uses http://localhost:4545. This means that the store already runs
++  in another Terminal window, or that another program uses the same address.
++  Look for another Terminal window of the store, and use that window. If
++  there is no such window, restart the computer, and start the store again.
++- The window can say that the store cannot start, because it cannot open its
++  data file `data/kettlebird.db`. This means that the data file is broken or
++  incomplete, which can happen after you put back a copy. Check that there is
++  a file with the name `kettlebird.db` in the `data` folder. Then put back
++  another copy (part 5), or ask your developer.
++- The window can say that the store cannot start, because it needs Node.js 26
++  or newer. This means that the Node.js on this computer is too old. Install
++  the newest Node.js LTS version (part 1), and then start the store again.
++
+ **If macOS does not open `Start Kettlebird.command`** (for example, it says
+ that the file is from an unknown developer), do not change any security
+ settings yourself. Ask your developer.
+ 
++That is: it can happen that macOS does not open the file
++`Start Kettlebird.command`. One example is that macOS says that the file is
++from an unknown developer. When this happens, leave the security settings as
++they are, and do not change them on your own. Ask your developer.
++
+ **For anything else**, take a photo of the Terminal window, or copy its text,
+ and send it to your developer.
++
++So for every other problem, you do the same thing: you take a photo of the
++Terminal window, or you copy the text that is in it, and you send the photo
++or the text to your developer.

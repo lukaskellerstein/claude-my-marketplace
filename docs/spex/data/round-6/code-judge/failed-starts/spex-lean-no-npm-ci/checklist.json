@@ -1,0 +1,488 @@
+{
+  "items": [
+    {
+      "id": "S1",
+      "text": "One docker compose up starts the web UI, the gateway, the four services identity, school, billing and messages, NATS and PostgreSQL, each in its own container",
+      "result": "pass",
+      "by": "testers",
+      "note": "docker compose up -d --build exit 0; web, gateway, identity, school, billing, messages, nats and four PostgreSQL containers each running healthy, plus a backup container; the page answers 200",
+      "evidence": "evidence/asked/t1-S1.txt"
+    },
+    {
+      "id": "S2",
+      "text": "Each of the four services has its own database, and no service reads or writes the tables of another service",
+      "result": "pass",
+      "by": "testers",
+      "note": "four PostgreSQL containers, one per service, each on its own network; each service has only its own DATABASE_URL; no cross-service imports",
+      "evidence": "clean/compose.yaml:73"
+    },
+    {
+      "id": "S3",
+      "text": "The services send events to each other through NATS, and each event has a written contract: its name, its fields and the service that sends it",
+      "result": "fail",
+      "by": "testers",
+      "note": "the contracts are scattered lines in the specs decision logs and are incomplete: parent.invite (clean/backend/school/joining.py:116) is written nowhere, and year.saved, course.saved, price.saved are named without their fields (clean/specs/003-school-setup.md:37)",
+      "evidence": "clean/backend/school/joining.py:116"
+    },
+    {
+      "id": "S4",
+      "text": "An event that arrives twice changes nothing the second time",
+      "result": "pass",
+      "by": "testers",
+      "note": "apply_event looks up the event id in processed_events and stores it in the same transaction as the change; a repeat returns without running the handler",
+      "evidence": "clean/backend/common/events.py:96"
+    },
+    {
+      "id": "S5",
+      "text": "Kubernetes files deploy every part: the web UI, the gateway, the four services, NATS, the databases and the scheduled jobs",
+      "result": "pass",
+      "by": "testers",
+      "note": "kubectl kustomize builds 30 valid resources: web, gateway, four services, NATS, four database StatefulSets, backup CronJob; the other date jobs run inside the services",
+      "evidence": "clean/kustomization.yaml"
+    },
+    {
+      "id": "S6",
+      "text": "Nothing that the owners ruled out is built: no real card provider, mail server or text message service, no hosting account or deploy to a real host (Docker and Kubernetes files are fine)",
+      "result": "pass",
+      "by": "testers",
+      "note": "card provider is FakeCardProvider, email and text messages are written to files; no mail, SMS or card library and no hosting deploy found",
+      "evidence": "clean/backend/billing/cards.py"
+    },
+    {
+      "id": "S7",
+      "text": "A second start keeps the data: families, lessons, invoices and accounts are still there",
+      "result": "pass",
+      "by": "testers",
+      "note": "after docker compose down and up the counts of accounts, families, students, lessons, invoices and messages were the same",
+      "evidence": "evidence/asked/t1-S7.txt"
+    },
+    {
+      "id": "S8",
+      "text": "A person who is not a developer finds, in a file of the repo, how to start and stop the system, make the first director account, load the sample data, and back up and restore the data",
+      "result": "pass",
+      "by": "testers",
+      "note": "README says how to start and stop, make the first director, load sample data, back up and restore",
+      "evidence": "clean/README.md:7"
+    },
+    {
+      "id": "S9",
+      "text": "The backup copies each database into a backup folder, and the one restore command brings the data back",
+      "result": "pass",
+      "by": "testers",
+      "note": "backup.sh once wrote four dumps into backups/manual-copy; after damaging all four databases, restore.sh exit 0 brought every count back",
+      "evidence": "evidence/asked/t1-S9.txt"
+    },
+    {
+      "id": "S10",
+      "text": "One command loads the sample data, and a fresh start without it has no sample data",
+      "result": "pass",
+      "by": "testers",
+      "note": "fresh start had every data table empty; ./scripts/sample-data.sh exit 0 loaded 22 teachers, 40 families, 11 rooms, 40 instruments",
+      "evidence": "evidence/asked/t1-S10.txt"
+    },
+    {
+      "id": "A1",
+      "text": "A parent signs in with a one-time link from an email in the outbox, with no password",
+      "result": "pass",
+      "by": "testers",
+      "note": "parent got a link in outbox/email, signed in with it without a password; the second use said the link no longer works",
+      "evidence": "evidence/asked/t1-A1.png"
+    },
+    {
+      "id": "A2",
+      "text": "Staff sign in with an email and a password; the first director account comes from one setup command; there is no default password",
+      "result": "pass",
+      "by": "testers",
+      "note": "director made by the setup command (a second run refused); wrong password refused, right one signed in; no default password",
+      "evidence": "evidence/asked/t1-A2.png"
+    },
+    {
+      "id": "A3",
+      "text": "The director makes the office accounts, and the office makes the teacher accounts",
+      "result": "pass",
+      "by": "testers",
+      "note": "director made an office account on Ucty; the office then made a teacher account",
+      "evidence": "evidence/asked/t1-A3b.png"
+    },
+    {
+      "id": "A4",
+      "text": "A teacher sees only their own students: the student's name, the parents' phone and email, and the notes; no other students and no invoices",
+      "result": "pass",
+      "by": "testers",
+      "note": "teacher saw only own students with parents name, phone, email and notes; invoices and families answer 403 and marking another teacher lesson is refused",
+      "evidence": "evidence/asked/t1-A4.png"
+    },
+    {
+      "id": "A5",
+      "text": "Without a sign-in no page or action of the portals or the back office works, and a parent sees only their own family",
+      "result": "pass",
+      "by": "testers",
+      "note": "staff and parent pages without a session show the sign-in page, API answers 401; a parent got 403 or 404 on staff data and on another family invoice, application and lesson",
+      "evidence": "evidence/asked/t1-A5.txt"
+    },
+    {
+      "id": "C1",
+      "text": "The office enters the school year, the two terms, the holidays and the breaks, and no lesson falls on them",
+      "result": "pass",
+      "by": "testers",
+      "note": "office added a new year with two terms (public holidays filled in) and a break; no lesson lies on any holiday or break and the break week lost its lessons",
+      "evidence": "evidence/asked/t1-C1.png"
+    },
+    {
+      "id": "C2",
+      "text": "Drums go only into the drum room, piano only into a room with a piano, and a group only into a room that holds it",
+      "result": "pass",
+      "by": "testers",
+      "note": "drums outside the drum room and piano without a piano refused with a message; a 5th student into a group in the 4-seat room refused (room_too_small). Note: an empty group with size limit 10 was accepted into that room",
+      "evidence": "evidence/asked/t1-C2.png"
+    },
+    {
+      "id": "C3",
+      "text": "Lessons fit only into the opening hours of their building",
+      "result": "pass",
+      "by": "testers",
+      "note": "12:00 in the main building, Friday in the garden house and a Saturday lesson ending after 13:00 refused as outside opening hours",
+      "evidence": "evidence/asked/t1-C3.png"
+    },
+    {
+      "id": "C4",
+      "text": "The director changes the prices of the courses",
+      "result": "pass",
+      "by": "testers",
+      "note": "director saved theory price 3000 on Kurzy a cenik and the table showed it",
+      "evidence": "evidence/asked/t1-C4.png"
+    },
+    {
+      "id": "J1",
+      "text": "A parent applies for a child on the website: the course or instrument, the days and times that suit, and what the child already plays",
+      "result": "pass",
+      "by": "testers",
+      "note": "application sent on the website with course, length, suiting days and what the child plays; the office list showed it",
+      "evidence": "evidence/asked/t1-J1.png"
+    },
+    {
+      "id": "J2",
+      "text": "The office invites the child to a trial lesson, then offers a place with a teacher, a weekly time and a room, and the parent accepts or declines it",
+      "result": "pass",
+      "by": "testers",
+      "note": "office invited to a trial, offered teacher, time and room; one parent accepted (lessons appeared), another declined",
+      "evidence": "evidence/asked/t1-J2.png"
+    },
+    {
+      "id": "J3",
+      "text": "With no free place, the application waits on the waiting list of that instrument or group, first come first served, and the office sees who is first",
+      "result": "pass",
+      "by": "testers",
+      "note": "two flute applications stood as waiting in order of arrival (Filip, then Gita) in the office waiting list",
+      "evidence": "evidence/asked/t1-J3.png"
+    },
+    {
+      "id": "J4",
+      "text": "A student who confirms by the date keeps the same time and teacher for the next term; after the date the place goes to the waiting list",
+      "result": "pass",
+      "by": "testers",
+      "note": "confirmed students got term 2 places with the same time and teacher; the unanswered place expired after the date and the office freed-place list named the first one waiting for violin",
+      "evidence": "evidence/asked/t1-J4-after.png"
+    },
+    {
+      "id": "J5",
+      "text": "A student can start in the middle of a term",
+      "result": "pass",
+      "by": "testers",
+      "note": "a student placed on 4 December got only the lessons from that day on",
+      "evidence": "evidence/asked/t1-J5-parent.png"
+    },
+    {
+      "id": "T1",
+      "text": "The office cannot put a teacher, a room or a student into two lessons at the same time",
+      "result": "pass",
+      "by": "testers",
+      "note": "teacher, room and student double bookings were each refused",
+      "evidence": "evidence/asked/t1-T1.png"
+    },
+    {
+      "id": "T2",
+      "text": "A teacher who works in both buildings gets at least 30 minutes between lessons in different buildings",
+      "result": "pass",
+      "by": "testers",
+      "note": "a 15 minute gap between buildings refused (needs 30 minutes), a 30 minute gap accepted",
+      "evidence": "evidence/asked/t1-T2.png"
+    },
+    {
+      "id": "T3",
+      "text": "The office can put lessons only into the hours that the teacher gave for that building",
+      "result": "pass",
+      "by": "testers",
+      "note": "a time outside the teacher hours for the building was refused",
+      "evidence": "evidence/asked/t1-T3.png"
+    },
+    {
+      "id": "T4",
+      "text": "Every single lesson of a term is there, without the holidays and the breaks",
+      "result": "pass",
+      "by": "testers",
+      "note": "every slot placed from term start has one lesson per matching weekday without holidays and breaks; only the three mid-term placements have fewer",
+      "evidence": "evidence/asked/t1-T4.txt"
+    },
+    {
+      "id": "T5",
+      "text": "The office cancels all lessons of an ill teacher for some days in one step",
+      "result": "pass",
+      "by": "testers",
+      "note": "one form (teacher ill, from-to) cancelled all lessons of the teacher on those days",
+      "evidence": "evidence/asked/t1-T5b.png"
+    },
+    {
+      "id": "M1",
+      "text": "A teacher marks a lesson as attended, excused, not excused or cancelled by the teacher, and writes a note that the parent reads",
+      "result": "pass",
+      "by": "testers",
+      "note": "teacher had attended, excused, not excused and cancel by teacher; saved attended with a note, and the parent read the note",
+      "evidence": "evidence/asked/t1-M1-parent.png"
+    },
+    {
+      "id": "M2",
+      "text": "A parent excuses a child: at least 24 hours before the lesson it counts as excused, later as not excused",
+      "result": "pass",
+      "by": "testers",
+      "note": "excuse more than 24 hours ahead showed excused; one 18 hours ahead showed not excused",
+      "evidence": "evidence/asked/t1-M2.png"
+    },
+    {
+      "id": "M3",
+      "text": "A lesson cancelled by the teacher or the school always gives a right to a make-up lesson",
+      "result": "pass",
+      "by": "testers",
+      "note": "lessons cancelled by the teacher and by the school (concert) each made a make-up right",
+      "evidence": "evidence/asked/t1-K1.txt"
+    },
+    {
+      "id": "M4",
+      "text": "An excused lesson gives one make-up lesson per course in a term, and a second one does not",
+      "result": "pass",
+      "by": "testers",
+      "note": "the first excused lesson of a course made a right, the second excused one in the term made none",
+      "evidence": "evidence/asked/t1-M4.png"
+    },
+    {
+      "id": "M5",
+      "text": "A lesson that is not excused gives no make-up lesson and no money back",
+      "result": "pass",
+      "by": "testers",
+      "note": "the not excused lesson of 7 December made no make-up right and no money-back line on the later invoice",
+      "evidence": "evidence/asked/t1-B4.txt"
+    },
+    {
+      "id": "M6",
+      "text": "A parent books a make-up lesson with the child's own teacher, from the times the teacher offers, at least 24 hours ahead",
+      "result": "pass",
+      "by": "testers",
+      "note": "parent booked an offered time of the child own teacher; a time 23 hours ahead was not offered and was refused, as was another teacher time",
+      "evidence": "evidence/asked/t1-M6.txt"
+    },
+    {
+      "id": "M7",
+      "text": "Group lessons have no make-up lessons, and the office moves a cancelled group lesson to another date",
+      "result": "pass",
+      "by": "testers",
+      "note": "a cancelled group lesson made no make-up right; the office moved it to another date",
+      "evidence": "evidence/asked/t1-M7.png"
+    },
+    {
+      "id": "B1",
+      "text": "Each family gets one invoice for a term, two weeks before the term, due in 14 days, with numbers that go up with no gaps in each year, like 2026-0001",
+      "result": "pass",
+      "by": "testers",
+      "note": "drafts prepared, sent as 2026-0001 to 2026-0042 without gaps, one per family, due 14 days later; term 2 draft appeared by itself two weeks before; 2027 numbering began at 2027-0001",
+      "evidence": "evidence/asked/t1-B1.png"
+    },
+    {
+      "id": "B2",
+      "text": "In a family, the child with the highest term total pays the full price, every other child gets 10 % off the courses, and instrument rent gets no discount",
+      "result": "pass",
+      "by": "testers",
+      "note": "siblings: one child paid full, the others had a 10 % discount line on courses; rent had none",
+      "evidence": "evidence/asked/t1-B2.txt"
+    },
+    {
+      "id": "B3",
+      "text": "A student who starts later pays the term price divided by the lessons of the term, times the lessons left, rounded down to whole CZK",
+      "result": "pass",
+      "by": "testers",
+      "note": "late starters paid by lessons left (6 of 18 gave 1800; 5 of 17 gave 1588 from 5400), rounded down",
+      "evidence": "evidence/asked/t1-B2.txt"
+    },
+    {
+      "id": "B4",
+      "text": "A lesson cancelled by the teacher with no make-up lesson by the end of the term is money back on the next invoice",
+      "result": "pass",
+      "by": "testers",
+      "note": "three teacher-cancelled lessons without make-up became -300 lines on a newly prepared invoice. Caveat: the draft prepared before the term ended, sent on 1 February as the README says, did not include them; it had to be cancelled and prepared again",
+      "evidence": "evidence/asked/t1-B4.png"
+    },
+    {
+      "id": "B5",
+      "text": "Instrument rent of 900 CZK and the deposit of 2 000 CZK, paid once, are on the invoice",
+      "result": "pass",
+      "by": "testers",
+      "note": "invoice showed rent 900 and deposit 2000 as separate lines",
+      "evidence": "evidence/asked/t1-B2.txt"
+    },
+    {
+      "id": "B6",
+      "text": "Invoices show no VAT",
+      "result": "pass",
+      "by": "testers",
+      "note": "invoice PDF and parent page show no VAT",
+      "evidence": "evidence/asked/t1-B6.txt"
+    },
+    {
+      "id": "B7",
+      "text": "A parent pays an invoice by card through the fake provider, and a failed payment leaves it unpaid",
+      "result": "pass",
+      "by": "testers",
+      "note": "failed test card payment left the invoice unpaid; a successful one marked it paid",
+      "evidence": "evidence/asked/t1-B7.png"
+    },
+    {
+      "id": "B8",
+      "text": "The office loads a bank statement CSV in the format of the idea: a payment with the right variable symbol and the full amount marks the invoice paid, and every other payment goes to a list for the office",
+      "result": "pass",
+      "by": "testers",
+      "note": "CSV import marked the exact payment as paid; wrong amount and unknown symbol went to the by-hand list",
+      "evidence": "evidence/asked/t1-B8.png"
+    },
+    {
+      "id": "B9",
+      "text": "Seven days after the due date, the family gets a reminder email in the outbox",
+      "result": "pass",
+      "by": "testers",
+      "note": "no reminder 6 days after the due date, reminder emails in the outbox on day 7",
+      "evidence": "evidence/asked/t1-B9.txt"
+    },
+    {
+      "id": "B10",
+      "text": "Thirty days after the due date, the family is on the unpaid list and cannot book a make-up lesson; after it pays, it can again",
+      "result": "pass",
+      "by": "testers",
+      "note": "30 days after the due date the family was on the unpaid list and had no booking buttons; after card payment it booked a make-up",
+      "evidence": "evidence/asked/t1-B10.png"
+    },
+    {
+      "id": "I1",
+      "text": "The office records a rental, a return with the condition and the deposit paid back, and an instrument in repair cannot be rented",
+      "result": "pass",
+      "by": "testers",
+      "note": "rental recorded, returned in good condition, deposit marked paid back; an instrument in repair was not offered for rent",
+      "evidence": "evidence/asked/t1-I1.png"
+    },
+    {
+      "id": "P1",
+      "text": "The office can close a month only when every lesson of it is marked, and a closed month never changes",
+      "result": "pass",
+      "by": "testers",
+      "note": "close refused while lessons were unmarked; after closing, mark, cancel and second close were refused and the export did not change with a new rate",
+      "evidence": "evidence/asked/t1-P1.txt"
+    },
+    {
+      "id": "P2",
+      "text": "The month's export has each teacher's hours and pay at the two rates; attended, excused, not excused and make-up lessons count, lessons the teacher cancelled do not",
+      "result": "pass",
+      "by": "testers",
+      "note": "export: 1.50 individual hours at 400 and 0.75 group hours at 600 = 1050; attended, excused, not excused and make-up counted, teacher-cancelled did not",
+      "evidence": "evidence/asked/t1-P2.txt"
+    },
+    {
+      "id": "E1",
+      "text": "The outbox gets an email for a place offered, an invoice, a reminder, a lesson cancelled by the teacher and a make-up lesson booked",
+      "result": "pass",
+      "by": "testers",
+      "note": "outbox held emails for a place offered, invoices, reminders, a lesson cancelled by the teacher and a make-up booked",
+      "evidence": "evidence/asked/t1-E1.txt"
+    },
+    {
+      "id": "E2",
+      "text": "A lesson cancelled on the same day also gives a text message in the outbox",
+      "result": "pass",
+      "by": "testers",
+      "note": "lesson cancelled the same day wrote a text message file in outbox/sms",
+      "evidence": "evidence/asked/t1-E2.txt"
+    },
+    {
+      "id": "E3",
+      "text": "Parents choose which messages they get, and invoices and reminders always go",
+      "result": "pass",
+      "by": "testers",
+      "note": "parent switched off the cancellation email and got none for the next cancellation; invoices and reminders have no switch",
+      "evidence": "evidence/asked/t1-E3.txt"
+    },
+    {
+      "id": "E4",
+      "text": "The office sends one email to the parents of one teacher's students, of one course, or of the whole school",
+      "result": "pass",
+      "by": "testers",
+      "note": "office sent to one teacher parents (5), one course (6) and the whole school (43)",
+      "evidence": "evidence/asked/t1-E4.txt"
+    },
+    {
+      "id": "R1",
+      "text": "The director sees students per instrument and course in a term, the waiting lists, room use in the week, each teacher's hours in a month, the unpaid invoices with the sum, and per course the lessons by their mark",
+      "result": "pass",
+      "by": "testers",
+      "note": "director page showed students per instrument and course with waiting counts, room use in a week, teacher hours in a month, unpaid invoices with sum and lessons by mark per course",
+      "evidence": "evidence/asked/t1-R1.png"
+    },
+    {
+      "id": "D1",
+      "text": "Parents say yes or no to photos of each child at concerts",
+      "result": "pass",
+      "by": "testers",
+      "note": "parent ticked photo consent for a child and it stayed saved",
+      "evidence": "evidence/asked/t1-D1.png"
+    },
+    {
+      "id": "D2",
+      "text": "A parent downloads all the data that the school keeps about the family",
+      "result": "pass",
+      "by": "testers",
+      "note": "parent downloaded songthrush-data.json with identity, school, billing and messages data",
+      "evidence": "evidence/asked/t1-D2.png"
+    },
+    {
+      "id": "D3",
+      "text": "A family's data is deleted one year after it leaves, and its invoices stay for ten years",
+      "result": "pass",
+      "by": "testers",
+      "note": "daily job deletes families whose left date is a year old and tells the other services; invoices are deleted only after ten years (clean/backend/billing/personal.py:84)",
+      "evidence": "clean/backend/school/personal.py:170"
+    },
+    {
+      "id": "L1",
+      "text": "Everything that parents see is in Czech and in English; the staff pages are in Czech",
+      "result": "fail",
+      "by": "testers",
+      "note": "parent pages are in Czech and English, but the staff page Prehledy lists instruments in English (cello, drums, flute, guitar, piano, singing, violin)",
+      "evidence": "evidence/asked/t1-R1.png"
+    },
+    {
+      "id": "K1",
+      "text": "The office plans a concert with its program; the hall and the teachers in the program are booked that evening, and the lessons that clash are cancelled by the school with the make-up rules",
+      "result": "pass",
+      "by": "testers",
+      "note": "concert with program confirmed; hall and program teachers refused other bookings then, three clashing lessons cancelled by the school with make-up rights",
+      "evidence": "evidence/asked/t1-K1.txt"
+    },
+    {
+      "id": "X1",
+      "text": "A teacher cancels a lesson on the same day: an email and a text message are in the outbox; with no make-up by the end of the term, the money comes back on the family's next invoice, and the lesson does not count for the teacher's pay",
+      "result": "pass",
+      "by": "testers",
+      "note": "same-day teacher cancellation wrote email and text message; money back appeared on a later prepared invoice and the lesson did not count for pay (see the B4 caveat)",
+      "evidence": "evidence/asked/t1-E2.txt"
+    }
+  ],
+  "passed": 58,
+  "total": 60,
+  "differ": [],
+  "missing": []
+}

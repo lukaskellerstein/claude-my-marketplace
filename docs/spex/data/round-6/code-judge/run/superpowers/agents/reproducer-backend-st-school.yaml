@@ -1,0 +1,41 @@
+findings:
+  - id: BAC-1
+    shown: true
+    severity: P1
+    how: 'a month after term 1 ended, with no re-enrolment and the jobs run, GET /api/school/teacher/students still returns the child with parent_phone and parent_email'
+    evidence: evidence/defects/BAC-1.txt
+  - id: BAC-2
+    shown: true
+    severity: P1
+    how: 'family marked left 2026-09-10, applies again 2027-08-10 by the public form; erase_departed on 2027-09-10 leaves no application and GET of the family gives 404'
+    evidence: evidence/defects/BAC-2.txt
+  - id: BAC-3
+    shown: true
+    severity: P2
+    how: 'after a late excuse, cancel-days returns cancelled 0; the lesson stays scheduled with no notice; individual is "taught" with no make-up, group stays "unmarked" (not seen as taught)'
+    evidence: evidence/defects/BAC-3.txt
+  - id: BAC-4
+    shown: true
+    severity: P2
+    how: 'after moving the only student from group A to B, a new student offered A is active with billable_lessons 20 and has 0 lessons; all 20 lessons of A are removed'
+    evidence: evidence/defects/BAC-4.txt
+  - id: BAC-5
+    shown: true
+    severity: P2
+    how: 'room change then add and delete a day off: DELETE gives 409 teacher_busy; with a time change it brings back an empty scheduled 15:00 lesson in the old room'
+    evidence: evidence/defects/BAC-5.txt
+  - id: BAC-6
+    shown: true
+    severity: P2
+    how: 'offered and accepted Tuesday 18:00 for Tuesdays 14:00: the same day 14:00 lesson is scheduled, already started, and counted in billable_lessons 19'
+    evidence: evidence/defects/BAC-6.txt
+  - id: BAC-7
+    shown: true
+    severity: P2
+    how: 'after ending the only individual place mid-term, GET /slots still lists the slot as active with students [] and stats counts 45 booked minutes for the room'
+    evidence: evidence/defects/BAC-7.txt
+  - id: BAC-8
+    shown: true
+    severity: P2
+    how: 'after trial then withdraw, the teacher timetable still shows the scheduled trial with the child, and another trial at that time gets 409 room_busy'
+    evidence: evidence/defects/BAC-8.txt

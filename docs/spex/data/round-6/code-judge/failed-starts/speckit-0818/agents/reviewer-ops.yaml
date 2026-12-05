@@ -1,0 +1,51 @@
+unit: ops
+findings:
+  - id: OPS-1
+    severity: P1
+    kind: defect
+    title: Failing backups still prune, until no good copy is left
+    file: ops/backup/backup.sh
+    line: 97
+    when: >-
+      one good copy exists, then every backup fails for more than 30 days (for example a service never
+      answers pause or pending, or pg_dump of one database fails); run `backup.sh now` with the only copy
+      dated 31 or more days ago while one service is stopped
+    effect: >-
+      backup() calls prune before it looks at the error, and prune goes only by age, so the last complete
+      copies are deleted although no newer one exists
+  - id: OPS-2
+    severity: P2
+    kind: defect
+    title: Restore takes the safety copy while services still write
+    file: ops/backup/restore.sh
+    line: 20
+    when: >-
+      run `./songthrush restore <name>` while users are working; a record is saved after pg_dump of its
+      database in `tool safety` has started and before `docker compose stop` on line 21
+    effect: >-
+      the record is accepted, then the databases are replaced, and it is in neither the restored copy nor
+      the -before-restore safety copy, so it cannot be recovered
+  - id: OPS-3
+    severity: P2
+    kind: defect
+    title: Retried restore makes the broken state the newest safety copy
+    file: ops/backup/restore.sh
+    line: 25
+    when: >-
+      a restore fails partway (for example one dump file is damaged, so pg_restore stops after earlier
+      databases were replaced); run the restore again and let it fail again
+    effect: >-
+      the second run saves the partly restored databases as a new -before-restore copy, and the message
+      tells the operator that the data from before is in that newest copy, which is wrong
+  - id: OPS-4
+    severity: P2
+    kind: defect
+    title: A leftover lock stops nightly backups while status stays ok
+    file: ops/backup/backup.sh
+    line: 82
+    when: >-
+      a manual `backup.sh now` in its own container is killed with SIGKILL, so /backups/.running stays,
+      while the loop container keeps running (only a restart of the loop removes the folder)
+    effect: >-
+      every scheduled backup returns "a backup is already running" without calling write_status, so no
+      copy is made any more and status.json still says ok true

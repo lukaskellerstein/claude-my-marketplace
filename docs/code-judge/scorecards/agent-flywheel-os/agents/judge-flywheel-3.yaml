@@ -1,0 +1,39 @@
+unit: flywheel
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: flywheel_loop/report.py, line: 85, why: "the failed-task test of line 78 is written a second time" }
+      - { file: flywheel_loop/report.py, line: 89, why: "the default label task is written here, at line 63 and in adjust.py line 53" }
+      - { file: flywheel_loop/adjust.py, line: 104, why: "failures.md and history.md as literals, though REPORT_FILES at line 30 holds the same names" }
+      - { file: flywheel_loop/adjust.py, line: 188, why: "this print has no flush=True, every other print of the unit has it" }
+      - { file: flywheel_loop/controller.py, line: 6, why: "a docstring sentence broken in the middle of the line, left from an edit" }
+      - { file: flywheel_loop/adjust.py, line: 152, why: "the constant RETRY sits in the middle of the module, below the class that uses it; the other constants are at the top" }
+  solid:
+    level: 4
+    reasons:
+      - { file: flywheel_loop/report.py, line: 18, why: "Iteration, the record of the whole training run, lives in the module that writes the adjuster's markdown" }
+      - { file: flywheel_loop/controller.py, line: 122, why: "_score opens the MLflow run, uploads the brain, starts and waits for the evaluations, logs the parent's params and ends the run" }
+      - { file: flywheel_loop/controller.py, line: 159, why: "the controller knows that the adjuster puts its logs in the folder logs under its work folder" }
+      - { file: flywheel_loop/controller.py, line: 60, why: "version, words, experiment and parent are set in run, so every other method works only after it" }
+      - { file: flywheel_loop/adjust.py, line: 197, why: "transcript reads the events, writes the transcript file, sums the metrics and returns the last message" }
+      - { file: flywheel_loop/controller.py, line: 71, why: "ending a run is spread over three places, and on a failure only the parent is ended; the child run that _record opened stays RUNNING" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: flywheel_loop/adjust.py, line: 38, why: "the name Words also holds the number max_skills, and report.py line 62 uses words for another thing" }
+      - { file: flywheel_loop/controller.py, line: 176, why: "a join, a condition and a filter in one long line; it needs a second read" }
+      - { file: flywheel_loop/adjust.py, line: 261, why: "the parser's state, key set to None on a second match, must be decoded" }
+      - { file: flywheel_loop/adjust.py, line: 92, why: "the number of sessions is read back from the log folder, not from the branch above" }
+      - { file: flywheel_loop/adjust.py, line: 76, why: "seven positional parameters in one line; best, step and base are easy to mix" }
+      - { file: flywheel_loop/mlflow.py, line: 22, why: "TAG_LIMIT also cuts params, and 5000 is neither of the two limits the comment above names" }
+  simple:
+    level: 4
+    reasons:
+      - { file: flywheel_loop/api.py, line: 15, why: "FINAL_STATES holds completed and line 53 takes it out again; a set of the failed states is enough" }
+      - { file: flywheel_loop/adjust.py, line: 88, why: "the first session's logs are moved away by listing the folder and leaving names out; a folder for each session from the start needs no move" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: flywheel_loop/brain.py, line: 39, why: "write_text with no encoding while line 61 lets non-ASCII text through; Python's docs say to name the encoding of a text file" }
+      - { file: flywheel_loop/adjust.py, line: 141, why: "print for the log lines of a service, where Python's standard library has logging" }

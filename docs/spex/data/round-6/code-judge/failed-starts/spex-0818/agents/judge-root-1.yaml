@@ -1,0 +1,17 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: scripts/restore.sh, line: 11, why: "the database list is a second copy of the one in backup/databases.sh, written here with a -db suffix, so the two can drift apart" }
+  solid:
+    level: 4
+    reasons:
+      - { file: scripts/restore.sh, line: 10, why: "the restore script keeps its own hand-written lists of compose services and databases, so adding a service or database also means editing this script" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: scripts/restore.sh, line: 18, why: "the variable night holds any backup name, including the before-restore copies that are not nightly ones" }
+      - { file: scripts/check.sh, line: 15, why: "the marker expression 'stack or not stack' means run all tests only by overriding a default set elsewhere, which needs a second read" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

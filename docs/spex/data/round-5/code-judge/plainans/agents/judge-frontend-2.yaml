@@ -1,0 +1,29 @@
+unit: frontend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/shop/useQuote.ts, line: 11, why: "repeats the load, stale-answer guard and reload counter of useLoad in src/hooks.ts" }
+      - { file: src/admin/Orders.tsx, line: 35, why: "error shown without role alert, while other action errors such as in CheckoutPage use it" }
+      - { file: src/admin/Products.tsx, line: 11, why: "the same clear, call, catch, reload action pattern as ship in Orders.tsx is written again" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/admin/ProductForm.tsx, line: 36, why: "save parses prices, creates or updates, uploads the photo, sets visibility, navigates and handles errors in one function inside the view" }
+      - { file: src/shop/CheckoutPage.tsx, line: 32, why: "the page also holds UUID generation, idempotency key storage and the retry protocol besides the form view" }
+      - { file: src/shop/OrderPage.tsx, line: 8, why: "one page imports a storage key from another page, so the two share the order state through each other" }
+      - { file: src/shop/ProductPage.tsx, line: 7, why: "the shared Photo component lives in the Catalogue page and other pages depend on that page for it" }
+      - { file: src/shop/CheckoutPage.tsx, line: 6, why: "the shared Totals component lives in BasketPage and is imported from that page" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/admin/ProductForm.tsx, line: 29, why: "the name say hides that it replaces the router history state to show or clear a message" }
+      - { file: src/admin/ProductForm.tsx, line: 72, why: "the error paths branch between navigate, say, reload and expired and need a second read" }
+      - { file: src/shop/CheckoutPage.tsx, line: 59, why: "an open for loop with a nested try and break expresses a single retry and leaves placed needing a non-null assertion" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/admin/ProductForm.tsx, line: 17, why: "the whole server object is serialized into the React key to force a remount of the form" }
+      - { file: src/admin/Orders.tsx, line: 29, why: "the selected status tab is marked only by a class, with no aria-pressed or tab role for a screen reader" }
+      - { file: src/admin/Products.tsx, line: 34, why: "an empty table header leaves the action column without a label for a screen reader" }

@@ -1,0 +1,7 @@
+Command: Playwright browser_run_code_unsafe with evidence/defects/web-probe.js. Real web UI at http://127.0.0.1:4723/; the /api calls of that one tab are answered by stubs in the script (no shared data changed).
+Table header texts read from the page:
+parent /confirmation (en): "accounts.name","Course","Term","timetable.when","State",""
+parent /confirmation (cs): "accounts.name","Kurz","Pololetí","timetable.when","Stav",""
+office /continuation, term picked (cs): "accounts.name","Kurz","timetable.when","Stav",""
+Screenshots: WEB-1.png, WEB-1-cs.png, WEB-1-office.png
+Why wrong: users see raw translation keys instead of column titles.

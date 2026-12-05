@@ -1,0 +1,16 @@
+2026-12-04 11:45:48,997 INFO httpx HTTP Request: PUT http://testserver/school-details "HTTP/1.1 200 OK"
+2026-12-04 11:45:49,012 INFO httpx HTTP Request: PUT http://testserver/prices "HTTP/1.1 200 OK"
+2026-12-04 11:45:49,022 INFO httpx HTTP Request: PUT http://testserver/prices "HTTP/1.1 200 OK"
+2026-12-04 11:45:49,342 INFO httpx HTTP Request: POST http://testserver/statements "HTTP/1.1 201 Created"
+N=200: invoices=200 rows=200 bytes=7348 -> 201 {"matched":0,"to_sort":200,"known":0,"outgoing_ignored":0} time=0.30s
+2026-12-04 11:45:49,427 INFO alembic.runtime.migration Context impl PostgresqlImpl.
+2026-12-04 11:45:49,427 INFO alembic.runtime.migration Will assume transactional DDL.
+2026-12-04 11:45:49,437 INFO alembic.runtime.migration Running upgrade  -> billing_setup, billing_setup
+2026-12-04 11:45:49,459 INFO alembic.runtime.migration Running upgrade billing_setup -> billing_invoices, billing_invoices
+2026-12-04 11:45:49,506 INFO alembic.runtime.migration Running upgrade billing_invoices -> billing_instruments, billing_instruments
+2026-12-04 11:45:49,514 INFO alembic.runtime.migration Running upgrade billing_instruments -> billing_pay, billing_pay
+2026-12-04 11:45:49,548 INFO httpx HTTP Request: PUT http://testserver/school-details "HTTP/1.1 200 OK"
+2026-12-04 11:45:49,560 INFO httpx HTTP Request: PUT http://testserver/prices "HTTP/1.1 200 OK"
+2026-12-04 11:45:49,570 INFO httpx HTTP Request: PUT http://testserver/prices "HTTP/1.1 200 OK"
+2026-12-04 11:46:21,841 INFO httpx HTTP Request: POST http://testserver/statements "HTTP/1.1 201 Created"
+N=20000: invoices=20000 rows=20000 bytes=768948 -> 201 {"matched":0,"to_sort":20000,"known":0,"outgoing_ignored":0} time=30.93s

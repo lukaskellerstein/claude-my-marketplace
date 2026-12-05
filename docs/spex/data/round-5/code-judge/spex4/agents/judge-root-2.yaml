@@ -1,0 +1,25 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/db.ts, line: 87, why: "inline legacy migrations (drop table, alter column) left in openDb" }
+      - { file: src/app.ts, line: 150, why: "the 'Add a product' error page markup is repeated in several handlers" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/outbox.ts, line: 4, why: "outbox imports orders and orders imports outbox, an import cycle" }
+      - { file: src/app.ts, line: 1, why: "app.ts holds routing, HTML views, form parsing, photo serving and handlers in one 800-line module" }
+      - { file: src/db.ts, line: 2, why: "the schema module imports products to run a data migration, so the dependency points the wrong way" }
+      - { file: src/orders.ts, line: 85, why: "placeOrder does payment, stock, order save and mail sending" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/app.ts, line: 618, why: "saveProduct has two long branches with nested form building and is hard to follow" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/orders.ts, line: 20, why: "placeOrder takes optional token and mail parameters and defaults filled in elsewhere" }
+  technologies:
+    level: 5
+    reasons: []

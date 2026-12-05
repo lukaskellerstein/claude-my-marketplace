@@ -1,0 +1,16 @@
+findings:
+  - id: C-1
+    shown: true
+    severity: P1
+    how: office adds a term in /setup/years; the form sends number "1" and gets 400 invalid_input (number); the same data with number 1 gets 201
+    evidence: evidence/defects/C-1.txt
+  - id: C-2
+    shown: true
+    severity: P1
+    how: parent opens /confirmation after confirmation is opened; GET /api/school/terms answers 403, term column empty, text reads "confirm by" with no date, no error
+    evidence: evidence/defects/C-2.txt
+  - id: C-3
+    shown: true
+    severity: P2
+    how: confirming a concert over a lesson in the hall shows the dialog line "2026-12-07 13:00 Ivana Svoboda, undefined"
+    evidence: evidence/defects/C-3.txt

@@ -1,0 +1,19 @@
+unit: .
+levels:
+  clean: { level: 5, reasons: [] }
+  solid:
+    level: 4
+    reasons:
+      - { file: deploy/k8s/base/init.sh, line: 16, why: "the server bootstrap script also holds a schema need of the school service (btree_gist), so it knows the insides of that service" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: deploy/k8s/base/init.sh, line: 2, why: "the comments point to 'research R12' and 'R11', labels that the reader of this script cannot decode from it" }
+      - { file: deploy/k8s/base/init.sh, line: 5, why: "a shell function named psql shadows the real command, so later psql calls do not mean what they seem to" }
+      - { file: deploy/k8s/base/init.sh, line: 10, why: "the password is looked up through eval on a built variable name, which needs a second read" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: deploy/k8s/base/init.sh, line: 11, why: "the password is pasted into the SQL text by the shell instead of using psql variables with quoting such as :'password', so a quote in it breaks the statement" }
+      - { file: deploy/k8s/base/init.sh, line: 7, why: "the backup password is also interpolated unescaped into the CREATE ROLE statement" }

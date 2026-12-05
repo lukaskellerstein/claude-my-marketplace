@@ -1,0 +1,10 @@
+$ cd evidence/defects/helpers && ../../../clean/backend/.venv/bin/python -W ignore bac567.py 5
+drafts: [(None, 'draft', 'term', 7800, [('course', 7800)])]
+end place from term start: {'id': '5f79e9f6-92d8-4d6e-b1ff-9f3fb9a00038', 'student_id': '922ffe04-8310-4f0d-8c64-1694c119f2f9', 'student': 'Anna X', 'slot_id': '2115c3d3-99fc-4ecc-8578-1f3827b7dadb', 'start_date': '2026-09-01', 'end_date': '2026-09-01', 'status': 'ended'}
+lessons of the place: 0
+billing got place.saved: [('active', 20), ('ended', 0)]
+draft after ending: [(None, 'draft', 'term', 7800, [('course', 7800)])]
+send: {'sent': 1}
+sent: [('2026-0001', 'issued', 'term', 7800, [('course', 7800)])]
+
+WHY WRONG: the place has no lessons left (0), but the old 7800 CZK draft is kept and sent.

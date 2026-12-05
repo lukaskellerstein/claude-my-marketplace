@@ -1,0 +1,16 @@
+$ docker compose up -d ; docker compose ps
+backup  cj6speckit-t2x-backup-1  Up 59 seconds
+billing  cj6speckit-t2x-billing-1  Up About a minute
+gateway  cj6speckit-t2x-gateway-1  Up 59 seconds
+identity  cj6speckit-t2x-identity-1  Up About a minute
+messages  cj6speckit-t2x-messages-1  Up About a minute
+nats  cj6speckit-t2x-nats-1  Up 2 minutes
+postgres  cj6speckit-t2x-postgres-1  Up 2 minutes
+school  cj6speckit-t2x-school-1  Up About a minute
+
+compose.yaml services: postgres nats keys identity school billing messages backup gateway. No web service: gateway/Dockerfile builds web/ and copies it into the gateway nginx image:
+2:FROM docker.io/library/node:24-alpine AS web
+3:WORKDIR /web
+4:COPY web/package.json web/package-lock.json ./
+6:COPY web ./
+11:COPY --from=web /web/dist /usr/share/nginx/html

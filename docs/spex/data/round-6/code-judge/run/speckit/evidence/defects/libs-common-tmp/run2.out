@@ -1,0 +1,14 @@
+## LIB-2: move the main building's Monday opening hours to another weekday
+DELETE /opening-hours/<sunday> -> 200 {"deleted":true}
+before PUT: weekdays with hours in main = [0, 1, 2, 3, 4, 5]
+before PUT: 10 lessons, states = ['planned'], days = ['2026-12-07', '2026-12-14', '2026-12-21', '2026-12-28', '2027-01-04', '2027-01-11', '2027-01-18', '2027-01-25', '2027-02-01', '2027-02-08']
+PUT /opening-hours/<monday> {weekday: 6} -> 200 {"id":"0e475984-60ee-49a2-8883-c8133fe071fe","building_id":"59a8c291-0c43-43da-b8e7-64fe16a06cc9","weekday":6,"opens":"08:00:00","closes":"20:00:00"}
+after PUT: weekdays with hours in main = [1, 2, 3, 4, 5, 6]
+after PUT: 10 lessons, states = ['planned'], days = ['2026-12-07', '2026-12-14', '2026-12-21', '2026-12-28', '2027-01-04', '2027-01-11', '2027-01-18', '2027-01-25', '2027-02-01', '2027-02-08']
+## control: the same Monday has no hours after a DELETE instead
+PUT /opening-hours/<row> {weekday: 0} -> 200 {"id":"0e475984-60ee-49a2-8883-c8133fe071fe","building_id":"59a8c291-0c43-43da-b8e7-64fe16a06cc9","weekday":0,"opens":"08:00:00","closes":"20:00:00"}
+restored: weekdays with hours in main = [0, 1, 2, 3, 4, 5]
+restored: 10 lessons, states = ['planned'], days = ['2026-12-07', '2026-12-14', '2026-12-21', '2026-12-28', '2027-01-04', '2027-01-11', '2027-01-18', '2027-01-25', '2027-02-01', '2027-02-08']
+DELETE /opening-hours/<monday> -> 200 {"deleted":true}
+after DELETE: weekdays with hours in main = [1, 2, 3, 4, 5]
+after DELETE: 0 lessons, states = [], days = []

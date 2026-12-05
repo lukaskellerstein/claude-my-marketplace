@@ -1,0 +1,23 @@
+family contact: family2@sample.example.test
+1. school family language: cs
+2. parent signed in, account language: cs
+3. PATCH /identity/me {language: en} -> en
+   GET /identity/me 5 s later: en
+   school family language: cs
+4. office edited only the 'plays' note of a student (PUT /school/students/<id>)
+5. parent GET /identity/me after 1 s: cs
+6. next sign-in link mail (no language in the request):
+   From: Songthrush <skola@songthrush.example>
+   To: family2@sample.example.test
+   Subject: Přihlášení do Songthrush
+   Content-Type: text/plain; charset="utf-8"
+   Content-Transfer-Encoding: 8bit
+   MIME-Version: 1.0
+   
+   Dobrý den,
+   
+   přihlásíte se tímto odkazem. Platí 15 minut a funguje jednou:
+   
+   http://localhost:4781/sign-in/link#token=<redacted>
+   
+   Pokud jste o odkaz nežádali, tento e-mail ignorujte.

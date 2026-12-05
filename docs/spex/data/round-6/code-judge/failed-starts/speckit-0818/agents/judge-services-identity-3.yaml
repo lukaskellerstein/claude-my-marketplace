@@ -1,0 +1,33 @@
+unit: services/identity
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/adapters/__init__.py, line: 1, why: "an empty package with no module in it, left over from a layout that was never filled" }
+      - { file: app/jobs/__init__.py, line: 1, why: "an empty jobs package, while the only job, purge, lives in app/main.py" }
+      - { file: migrations/versions/identity_core.py, line: 18, why: "the generator's 'please adjust!' placeholder comment is left in the migration" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/api/auth.py, line: 108, why: "the route handler holds the whole sign-in rule: failure window, blocking, account query, password check and recording of attempts" }
+      - { file: app/db/links.py, line: 10, why: "a module in the db package creates tokens, builds the public URL and publishes an event, so a use case sits in the data layer" }
+      - { file: app/main.py, line: 42, why: "the composition root defines how a sent outbox row is wiped, using the outbox table's internals" }
+      - { file: app/api/accounts.py, line: 10, why: "one router imports the account serializer from another router module" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/api/auth.py, line: 96, why: "the application confirmation is reached through a hook on app.state set in main.py, so the reader must jump there to find which function runs" }
+      - { file: app/api/auth.py, line: 39, why: "the name public does not say that it turns an account into a response body" }
+      - { file: app/api/accounts.py, line: 37, why: "the names target and ident do not say that this loads an account the caller may manage" }
+      - { file: app/api/auth.py, line: 33, why: "the request body for changing the profile is named Me, the same idea as the read endpoint, not an update" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/main.py, line: 57, why: "the link-used handler is injected through app.state although it is always applications.confirmed, which could be called directly" }
+      - { file: app/api/auth.py, line: 97, why: "the check that the hook exists guards a case that build never produces" }
+      - { file: app/main.py, line: 56, why: "private_key is assigned to app.state and then assigned again in the following condition" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: app/api/auth.py, line: 91, why: "routes return untyped dict[str, Any] instead of FastAPI response models, here and in the other handlers" }
+      - { file: app/api/auth.py, line: 96, why: "a callable is passed to a handler through app.state rather than a direct import or a FastAPI dependency" }

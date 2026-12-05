@@ -1,0 +1,413 @@
+# The proof plan of 001-store-catalog, written by the test analyst from the claims and the contracts.
+# Script tests are HTTP only (Playwright `request` fixture, node:child_process, node:net, node:fs, node:sqlite):
+# never the page, context or browser fixture (.claude/rules/browser-tests.md). A test that starts the store
+# runs `npm start` in the store folder (the folder of package.json) as a child in its own process group, and
+# stops it at the end with SIGINT to that group (SIGKILL after 5 s). "A free port": listen on port 0, read it, close.
+# The seed of contracts/start.md, used in the values below:
+#   Green: Gunpowder 149 CZK, Sencha 189 CZK · Black: Assam 159 CZK, Darjeeling 249 CZK
+#   Oolong: Da Hong Pao 349 CZK (stock 0), Tieguanyin 229 CZK · Herbal: Chamomile 119 CZK, Peppermint 109 CZK
+#   Teapots and cups: Cast-iron teapot 1290 CZK, Porcelain cup 199 CZK · every other stock is 10
+feature: "001"
+approvals:
+  tests: 354613489578a9e8
+tests:
+  # ---- the store page (contracts/store-page.md), one store on a new data file -------------------------
+  - id: TS01
+    covers: [REQ-001-001/AC-1]
+    kind: script
+    name: REQ_001_001_AC_1_store_page_answers_200_html_with_all_products
+    file: tests/acceptance/store-page.spec.ts
+    steps:
+      - start the store with `npm start`, PORT set to a free port and DATA_FILE set to kettlebird.db in a new empty temp folder (no file there yet); poll GET http://localhost:<port>/ every 100 ms until it answers 200, at most 5 s
+      - with a new Playwright request context that has no cookie and no sign-in header, send GET http://localhost:<port>/ with no query string
+    expect:
+      - the status is 200
+      - 'the Content-Type header is `text/html; charset=utf-8`'
+      - the body holds each of the 10 names Gunpowder, Sencha, Assam, Darjeeling, Da Hong Pao, Tieguanyin, Chamomile, Peppermint, Cast-iron teapot, Porcelain cup
+      - the request sent no Cookie header
+
+  - id: TS02
+    covers: [REQ-001-002/AC-1]
+    kind: script
+    name: REQ_001_002_AC_1_one_main_heading_kettlebird
+    file: tests/acceptance/store-page.spec.ts
+    steps:
+      - start the store with `npm start`, PORT set to a free port and DATA_FILE set to kettlebird.db in a new empty temp folder; poll GET / until it answers 200, at most 5 s
+      - send GET http://localhost:<port>/ with the Playwright request fixture and read the HTML of the body
+    expect:
+      - the HTML holds exactly 1 `<h1` element
+      - 'the text of that h1, trimmed, is exactly "Kettlebird"'
+
+  - id: TS03
+    covers: [REQ-001-003/AC-1]
+    kind: script
+    name: REQ_001_003_AC_1_five_groups_in_order_two_products_each
+    file: tests/acceptance/store-page.spec.ts
+    steps:
+      - start the store with `npm start`, PORT set to a free port and DATA_FILE set to kettlebird.db in a new empty temp folder; poll GET / until it answers 200, at most 5 s
+      - send GET http://localhost:<port>/ with the Playwright request fixture, and read each `<section data-group="…">` in the order of the HTML, with its h2 text and its `<article data-product="…">` elements
+    expect:
+      - 'the data-group values, in order, are exactly ["Green", "Black", "Oolong", "Herbal", "Teapots and cups"]'
+      - 'the h2 texts, in order, are exactly ["Green", "Black", "Oolong", "Herbal", "Teapots and cups"]'
+      - each of the 5 sections holds exactly 2 article data-product elements
+
+  - id: TS04
+    covers: [REQ-001-004/AC-1]
+    kind: script
+    name: REQ_001_004_AC_1_each_product_in_its_group_once
+    file: tests/acceptance/store-page.spec.ts
+    steps:
+      - start the store with `npm start`, PORT set to a free port and DATA_FILE set to kettlebird.db in a new empty temp folder; poll GET / until it answers 200, at most 5 s
+      - send GET http://localhost:<port>/ with the Playwright request fixture, and read the set of data-product values inside each section data-group
+    expect:
+      - 'section "Green" holds {Gunpowder, Sencha}'
+      - 'section "Black" holds {Assam, Darjeeling}'
+      - 'section "Oolong" holds {Da Hong Pao, Tieguanyin}'
+      - 'section "Herbal" holds {Chamomile, Peppermint}'
+      - 'section "Teapots and cups" holds {Cast-iron teapot, Porcelain cup}'
+      - the page holds exactly 10 article data-product elements, and each of the 10 names is the data-product of exactly 1 of them
+
+  - id: TS05
+    covers: [REQ-001-005/AC-1]
+    kind: script
+    name: REQ_001_005_AC_1_products_a_to_z_in_each_group
+    file: tests/acceptance/store-page.spec.ts
+    steps:
+      - start the store with `npm start`, PORT set to a free port and DATA_FILE set to kettlebird.db in a new empty temp folder; poll GET / until it answers 200, at most 5 s
+      - send GET http://localhost:<port>/ with the Playwright request fixture, and read the data-product values of each section data-group in the order of the HTML
+    expect:
+      - 'Green lists exactly ["Gunpowder", "Sencha"], in this order'
+      - 'Black lists exactly ["Assam", "Darjeeling"], in this order'
+      - 'Oolong lists exactly ["Da Hong Pao", "Tieguanyin"], in this order'
+      - 'Herbal lists exactly ["Chamomile", "Peppermint"], in this order'
+      - 'Teapots and cups lists exactly ["Cast-iron teapot", "Porcelain cup"], in this order'
+
+  - id: TS06
+    covers: [REQ-001-006/AC-1]
+    kind: script
+    name: REQ_001_006_AC_1_one_photo_per_product_alt_is_name
+    file: tests/acceptance/store-page.spec.ts
+    steps:
+      - start the store with `npm start`, PORT set to a free port and DATA_FILE set to kettlebird.db in a new empty temp folder; poll GET / until it answers 200, at most 5 s
+      - send GET http://localhost:<port>/ with the Playwright request fixture, and read the `<img>` elements inside each article data-product, with their alt and src
+    expect:
+      - each of the 10 articles holds exactly 1 img
+      - the alt of each img equals the data-product of its article, as alt "Sencha" in Sencha and alt "Cast-iron teapot" in Cast-iron teapot
+      - 'the src of each img starts with "/photos/" (a path on the store itself, with no scheme and no host)'
+
+  - id: TS07
+    covers: [REQ-001-006/AC-2]
+    kind: session
+    driver: browser
+    why: Whether a picture renders, and none shows as a broken image, only a browser engine that decodes the image can judge; the script sandbox here cannot start Chromium (.claude/rules/browser-tests.md), so a tester performs it with the Playwright MCP of the spex plugin.
+    steps:
+      - in the store folder, run `PORT=3120 DATA_FILE="$TMPDIR/ts07-$(date +%s)/kettlebird.db" npm start` in the background, and poll http://localhost:3120/ until it answers 200
+      - with the Playwright MCP, navigate to http://localhost:3120/ and wait for the load of the page
+      - 'evaluate in the page: for each `article[data-product] img`, its alt, `complete` and `naturalWidth`'
+      - take a screenshot of the full page
+      - stop the store with SIGINT
+    expect:
+      - the evaluation lists 10 images, one for each of the 10 products
+      - each of the 10 has `complete` true and a `naturalWidth` above 0; the tester notes the 10 alt texts with their naturalWidth
+      - the screenshot shows a drawn picture in each of the 10 products, and no broken-image icon and no empty frame
+
+  - id: TS08
+    covers: [REQ-001-007/AC-1]
+    kind: script
+    name: REQ_001_007_AC_1_each_photo_answers_200_image
+    file: tests/acceptance/store-page.spec.ts
+    steps:
+      - start the store with `npm start`, PORT set to a free port and DATA_FILE set to kettlebird.db in a new empty temp folder; poll GET / until it answers 200, at most 5 s
+      - send GET http://localhost:<port>/ with the Playwright request fixture, and collect the src of each img inside an article data-product
+      - send GET http://localhost:<port><src> for each of the collected src values
+    expect:
+      - there are 10 src values, all different
+      - each of the 10 answers has status 200
+      - 'the Content-Type of each answer starts with "image/"'
+      - the body of each answer is 1 byte or more
+
+  - id: TS09
+    covers: [REQ-001-008/AC-1]
+    kind: script
+    name: REQ_001_008_AC_1_short_text_of_each_product
+    file: tests/acceptance/store-page.spec.ts
+    steps:
+      - start the store with `npm start`, PORT set to a free port and DATA_FILE set to kettlebird.db in a new empty temp folder; poll GET / until it answers 200, at most 5 s
+      - send GET http://localhost:<port>/ with the Playwright request fixture, and read the text of the `<p data-text>` of each article data-product, trimmed, with HTML entities decoded
+    expect:
+      - 'Sencha: "Steamed green tea from Japan, fresh and grassy, with a sweet finish. A 100 g pack."'
+      - 'Gunpowder: "Green tea from China, rolled into small pellets that open in the cup. Full and a little smoky. A 100 g pack."'
+      - 'Assam: "Strong black tea from India, malty and dark, good with milk. A 100 g pack."'
+      - 'Darjeeling: "Light black tea from the hills of India, with a taste of muscat grapes. A 100 g pack."'
+      - 'Tieguanyin: "Rolled oolong from Fujian, China, floral and creamy. A 100 g pack."'
+      - 'Da Hong Pao: "Roasted oolong from the Wuyi mountains of China, deep, with a mineral finish. A 100 g pack."'
+      - 'Chamomile: "Whole chamomile flowers, mild and calm, with no caffeine. A 100 g pack."'
+      - 'Peppermint: "Dried peppermint leaves, cool and bright, with no caffeine. A 100 g pack."'
+      - 'Cast-iron teapot: "A black cast-iron teapot for 0.8 litres, with a steel strainer inside."'
+      - 'Porcelain cup: "A white porcelain cup for 200 ml, with no handle."'
+      - each article holds exactly 1 p data-text
+
+  - id: TS10
+    covers: [REQ-001-009/AC-1]
+    kind: script
+    name: REQ_001_009_AC_1_price_in_whole_czk
+    file: tests/acceptance/store-page.spec.ts
+    steps:
+      - start the store with `npm start`, PORT set to a free port and DATA_FILE set to kettlebird.db in a new empty temp folder; poll GET / until it answers 200, at most 5 s
+      - send GET http://localhost:<port>/ with the Playwright request fixture, and read the text of the `<p data-price>` of each article data-product, trimmed
+    expect:
+      - 'Sencha "189 CZK", Peppermint "109 CZK", Da Hong Pao "349 CZK", Cast-iron teapot "1290 CZK"'
+      - 'Gunpowder "149 CZK", Assam "159 CZK", Darjeeling "249 CZK", Tieguanyin "229 CZK", Chamomile "119 CZK", Porcelain cup "199 CZK"'
+      - 'each of the 10 matches ^[0-9]+ CZK$ exactly: one space, no mark between the thousands, no decimals'
+      - each article holds exactly 1 p data-price
+
+  - id: TS11
+    covers: [REQ-001-010/AC-1]
+    kind: script
+    name: REQ_001_010_AC_1_in_stock_without_count
+    file: tests/acceptance/store-page.spec.ts
+    steps:
+      - start the store with `npm start`, PORT set to a free port and DATA_FILE set to kettlebird.db in a new empty temp folder (seed stock of Sencha is 10); poll GET / until it answers 200, at most 5 s
+      - send GET http://localhost:<port>/ with the Playwright request fixture, and read the text of the `<p data-stock>` of each article data-product, trimmed
+      - take the text of the Sencha article with its p data-text and its p data-price removed
+    expect:
+      - 'Sencha shows "In stock"'
+      - the rest of the Sencha article text holds no digit (no count of pieces)
+      - 'exactly 9 of the 10 articles show "In stock": all but Da Hong Pao'
+
+  - id: TS12
+    covers: [REQ-001-011/AC-1]
+    kind: script
+    name: REQ_001_011_AC_1_da_hong_pao_out_of_stock
+    file: tests/acceptance/store-page.spec.ts
+    steps:
+      - start the store with `npm start`, PORT set to a free port and DATA_FILE set to kettlebird.db in a new empty temp folder (seed stock of Da Hong Pao is 0); poll GET / until it answers 200, at most 5 s
+      - send GET http://localhost:<port>/ with the Playwright request fixture, and read the article data-product="Da Hong Pao" and the section data-group that holds it
+    expect:
+      - 'the article is inside section data-group="Oolong"'
+      - 'it holds 1 img with alt "Da Hong Pao" and a src that starts with "/photos/"'
+      - 'its p data-text reads "Roasted oolong from the Wuyi mountains of China, deep, with a mineral finish. A 100 g pack."'
+      - 'its p data-price reads "349 CZK" and its p data-stock reads "Out of stock"'
+      - 'it is the only article whose p data-stock reads "Out of stock"'
+
+  - id: TS13
+    covers: [REQ-001-017/AC-1]
+    kind: script
+    name: REQ_001_017_AC_1_unknown_addresses_answer_404
+    file: tests/acceptance/store-page.spec.ts
+    steps:
+      - start the store with `npm start`, PORT set to a free port and DATA_FILE set to kettlebird.db in a new empty temp folder; poll GET / until it answers 200, at most 5 s
+      - send GET http://localhost:<port>/products/sencha, GET http://localhost:<port>/search?q=sencha and GET http://localhost:<port>/basket with the Playwright request fixture
+    expect:
+      - each of the 3 answers has status 404
+
+  # ---- the start command (contracts/start.md) ----------------------------------------------------------
+  - id: TS14
+    covers: [REQ-001-012/AC-1]
+    kind: script
+    name: REQ_001_012_AC_1_default_port_3000_within_5_s
+    file: tests/acceptance/start.spec.ts
+    needs:
+      - '! nc -z localhost 3000'
+    steps:
+      - note the time, then run `npm start` with PORT removed from the environment and DATA_FILE set to kettlebird.db in a new empty temp folder (no data file yet)
+      - poll GET http://localhost:3000/ every 100 ms until it answers 200, and note the time of that first 200
+    expect:
+      - the first answer with status 200 at http://localhost:3000/ comes 5000 ms or less after the start
+      - 'its Content-Type starts with "text/html", and its body holds one h1 "Kettlebird" and the 10 article data-product elements of the seed'
+
+  - id: TS15
+    covers: [REQ-001-013/AC-1]
+    kind: script
+    name: REQ_001_013_AC_1_port_setting_3107
+    file: tests/acceptance/start.spec.ts
+    needs:
+      - '! nc -z localhost 3107'
+    steps:
+      - run `npm start` with PORT=3107 and DATA_FILE set to kettlebird.db in a new empty temp folder
+      - poll GET http://localhost:3107/ every 100 ms until it answers 200, at most 5 s
+    expect:
+      - http://localhost:3107/ answers with status 200
+      - 'its Content-Type starts with "text/html", and its body holds one h1 "Kettlebird" and the 10 article data-product elements of the seed'
+
+  - id: TS16
+    covers: [REQ-001-014/AC-1]
+    kind: script
+    name: REQ_001_014_AC_1_first_start_creates_seeded_data_file
+    file: tests/acceptance/start.spec.ts
+    steps:
+      - make a new empty temp folder, and check that no file exists at <folder>/kettlebird.db
+      - run `npm start` with PORT set to a free port and DATA_FILE=<folder>/kettlebird.db; poll GET / until it answers 200, at most 5 s
+      - send GET http://localhost:<port>/ and read, for each article data-product, its section data-group, its p data-price and its p data-stock
+    expect:
+      - a file exists at <folder>/kettlebird.db, of 1 byte or more
+      - 'the page holds exactly these 10 rows (group, name, price, stock): Green Gunpowder "149 CZK" "In stock"; Green Sencha "189 CZK" "In stock"; Black Assam "159 CZK" "In stock"; Black Darjeeling "249 CZK" "In stock"; Oolong Da Hong Pao "349 CZK" "Out of stock"; Oolong Tieguanyin "229 CZK" "In stock"; Herbal Chamomile "119 CZK" "In stock"; Herbal Peppermint "109 CZK" "In stock"; Teapots and cups Cast-iron teapot "1290 CZK" "In stock"; Teapots and cups Porcelain cup "199 CZK" "In stock"'
+
+  - id: TS17
+    covers: [REQ-001-015/AC-1]
+    kind: script
+    name: REQ_001_015_AC_1_second_start_shows_same_products
+    file: tests/acceptance/start.spec.ts
+    steps:
+      - run `npm start` with PORT set to a free port and DATA_FILE=<new empty temp folder>/kettlebird.db; poll GET / until it answers 200; read the rows (group, name, price, stock) of every article data-product
+      - send SIGINT to its process group and wait until it exits, at most 5 s
+      - run `npm start` again with the same DATA_FILE and a free port; poll GET / until it answers 200; read the rows again
+    expect:
+      - the second page holds exactly 10 article data-product elements, and each of the 10 names once
+      - the rows of the second page equal the rows of the first page, name for name (same group, same price text, same stock text)
+      - 'the rows of the second page are the 10 rows of the seed, with Da Hong Pao "Out of stock" and the 9 others "In stock"'
+
+  - id: TS18
+    covers: [REQ-001-015/AC-2]
+    kind: script
+    name: REQ_001_015_AC_2_existing_file_stock_used_not_seed
+    file: tests/acceptance/start.spec.ts
+    steps:
+      - run `npm start` with PORT set to a free port and DATA_FILE=<new empty temp folder>/kettlebird.db; poll GET / until it answers 200; read the p data-stock of Da Hong Pao
+      - send SIGINT to its process group and wait until it exits, at most 5 s
+      - open the data file with DatabaseSync of node:sqlite, run `UPDATE products SET stock = 5 WHERE name = 'Da Hong Pao'` (the products table, E3 of tasks.yaml), and close it
+      - run `npm start` again with the same DATA_FILE and a free port; poll GET / until it answers 200; read the p data-stock of every article data-product
+    expect:
+      - 'before the change, Da Hong Pao shows "Out of stock"'
+      - the UPDATE changes exactly 1 row
+      - 'after the second start, Da Hong Pao shows "In stock"'
+      - 'no article shows "Out of stock", and the page still holds the 10 products'
+
+  - id: TS19
+    covers: [REQ-001-016/AC-1]
+    kind: script
+    name: REQ_001_016_AC_1_stopped_store_is_one_file_and_copy_restores
+    file: tests/acceptance/start.spec.ts
+    steps:
+      - make a new empty temp folder A; run `npm start` with PORT set to a free port and DATA_FILE=A/kettlebird.db; poll GET / until it answers 200; read the rows (group, name, price, stock) of every article data-product
+      - send SIGINT to the process group of `npm start`, as Ctrl+C in a terminal does, and wait until it exits, at most 5 s
+      - list every entry of folder A, dot files included
+      - copy A/kettlebird.db to a new empty temp folder B as B/kettlebird.db; run `npm start` with a free port and DATA_FILE=B/kettlebird.db; poll GET / until it answers 200; read the rows again
+    expect:
+      - the store exits within 5 s of the SIGINT
+      - 'folder A holds exactly 1 entry: kettlebird.db (no -journal, -wal or -shm file, nothing else)'
+      - the start on the copy shows exactly 10 article data-product elements, with rows equal to the rows of the first start, name for name
+
+  - id: TS20
+    covers: [REQ-001-016/AC-2]
+    kind: script
+    name: REQ_001_016_AC_2_data_file_ignored_by_git
+    file: tests/acceptance/start.spec.ts
+    steps:
+      - in the store folder, note whether data/kettlebird.db exists before the test
+      - run `npm start` in the store folder with PORT set to a free port and DATA_FILE removed from the environment, so the store uses its default data file; poll GET / until it answers 200
+      - send SIGINT to its process group and wait until it exits, at most 5 s
+      - in the store folder, run `git status --porcelain --untracked-files=all` and `git check-ignore data/kettlebird.db`
+      - at the end, remove data/kettlebird.db, and the folder data/ when empty, only when they did not exist before the test
+    expect:
+      - data/kettlebird.db exists in the store folder after the stop
+      - no line of the git status output names a path that starts with data/
+      - '`git check-ignore data/kettlebird.db` exits 0 and prints data/kettlebird.db'
+
+  - id: TS21
+    covers: [REQ-001-018/AC-1]
+    kind: script
+    name: REQ_001_018_AC_1_port_in_use_exits_1_naming_port
+    file: tests/acceptance/start.spec.ts
+    needs:
+      - '! nc -z localhost 3108'
+    steps:
+      - open a TCP server of the test (node:net) that listens on 127.0.0.1 port 3108
+      - run `npm start` with PORT=3108 and DATA_FILE=<new empty temp folder>/kettlebird.db; collect its stdout and stderr, and wait for its exit, at most 5 s
+      - close that server; open a new one that listens on port 3108 with no host (all addresses); run the same start again, with a new temp folder
+    expect:
+      - each of the 2 runs exits with code 1, 5000 ms or less after its start
+      - the stdout and stderr of each run, together, hold the text 3108
+      - after each run, no file exists at its DATA_FILE (start.md, the port is in use, the data file is not changed)
+
+  - id: TS22
+    covers: [REQ-001-019/AC-1]
+    kind: script
+    name: REQ_001_019_AC_1_data_file_setting_creates_folder
+    file: tests/acceptance/start.spec.ts
+    steps:
+      - make a new empty temp folder T, and check that T/not-yet does not exist
+      - run `npm start` with PORT set to a free port and DATA_FILE=T/not-yet/deeper/kettlebird.db (an absolute path); poll GET / until it answers 200, at most 5 s
+      - send GET http://localhost:<port>/ and read the data-product values
+    expect:
+      - the folder T/not-yet/deeper exists, and the file T/not-yet/deeper/kettlebird.db exists, of 1 byte or more
+      - the page holds exactly the 10 data-product names of the seed, each once
+
+  # ---- the tasks: each done_when made checkable --------------------------------------------------------
+  - id: TS23
+    covers: [T01]
+    kind: script
+    driver: shell
+    steps:
+      - npm run test:unit
+      - node --test src/datafile.test.ts
+      - |-
+        node --input-type=module -e 'import { openDataFile } from "./src/datafile.ts"; import { SEED } from "./src/catalog.ts"; import { mkdtempSync, readdirSync } from "node:fs"; import { tmpdir } from "node:os"; import { join } from "node:path"; const key = (p) => [p.name, p.group, p.text, p.priceCzk, p.stock, p.photo].join("~"); const dir = join(mkdtempSync(join(tmpdir(), "ts23-")), "new"); const file = join(dir, "kettlebird.db"); let data = openDataFile(file); const first = data.listProducts(); if (SEED.length !== 10 || first.map(key).sort().join("|") !== SEED.map(key).sort().join("|")) throw new Error("a new file holds " + JSON.stringify(first)); data.db.prepare("UPDATE products SET stock = 5 WHERE name = ?").run("Da Hong Pao"); data.close(); data = openDataFile(file); const again = data.listProducts(); data.close(); if (again.length !== 10 || again.find((p) => p.name === "Da Hong Pao")?.stock !== 5) throw new Error("an existing file gives " + JSON.stringify(again)); if (readdirSync(dir).join("|") !== "kettlebird.db") throw new Error("the folder holds " + readdirSync(dir).join("|"));'
+    expect:
+      - every command exits 0
+      - openDataFile on a path in a folder that does not exist makes the folder and a file whose products equal the 10 of SEED (name, group, text, price, stock, photo)
+      - a second open of that file, after an UPDATE of the stock of Da Hong Pao to 5, gives the stored stock 5 and still 10 products, not the seed again
+      - after close(), the folder holds only kettlebird.db
+
+  - id: TS24
+    covers: [T02]
+    kind: script
+    driver: shell
+    steps:
+      - |-
+        test "$(LC_ALL=C ls -A public/photos | tr '\n' ' ')" = "assam.svg cast-iron-teapot.svg chamomile.svg da-hong-pao.svg darjeeling.svg gunpowder.svg peppermint.svg porcelain-cup.svg sencha.svg tieguanyin.svg "
+      - xmllint --noout public/photos/*.svg
+      - |-
+        for f in public/photos/*.svg; do test "$(xmllint --xpath 'count(/*[local-name()="svg" and namespace-uri()="http://www.w3.org/2000/svg" and @viewBox])' "$f")" = 1 || { echo "$f: the root is not an svg element in the SVG namespace with a viewBox" >&2; exit 1; }; done
+    expect:
+      - every command exits 0
+      - public/photos holds exactly the 10 files of D4 and nothing else
+      - each file is well-formed XML whose root is an svg element in the namespace http://www.w3.org/2000/svg with a viewBox attribute
+
+  - id: TS25
+    covers: [T03]
+    kind: script
+    driver: shell
+    steps:
+      - node --test src/page.test.ts
+      - |-
+        node --input-type=module -e 'import { renderStorePage } from "./src/page.ts"; import { SEED } from "./src/catalog.ts"; const html = renderStorePage(SEED.map((p, i) => ({ ...p, id: i + 1 }))); const got = html.split(`data-group="`).slice(1).map((c) => c.slice(0, c.indexOf(`"`)) + ":" + [...c.matchAll(/data-product="([^"]*)"/g)].map((m) => m[1]).join(",")).join("|"); const want = "Green:Gunpowder,Sencha|Black:Assam,Darjeeling|Oolong:Da Hong Pao,Tieguanyin|Herbal:Chamomile,Peppermint|Teapots and cups:Cast-iron teapot,Porcelain cup"; if (got !== want) throw new Error("the sections and articles are " + got);'
+    expect:
+      - every command exits 0
+      - renderStorePage of the 10 seed products gives 5 data-group sections in the order Green, Black, Oolong, Herbal, Teapots and cups
+      - each section holds 2 article data-product elements in A-to-Z order (Gunpowder, Sencha · Assam, Darjeeling · Da Hong Pao, Tieguanyin · Chamomile, Peppermint · Cast-iron teapot, Porcelain cup)
+
+  - id: TS26
+    covers: [T04]
+    kind: script
+    name: TASK_001_04_npm_start_serves_page_photos_and_404
+    file: tests/acceptance/start.spec.ts
+    needs:
+      - '! nc -z localhost 3107'
+    steps:
+      - note the time, then run `npm start` with PORT=3107 and DATA_FILE=<new empty temp folder>/not-yet/kettlebird.db (a path that does not exist yet)
+      - poll GET http://localhost:3107/ every 100 ms until it answers 200, and note the time of that first 200
+      - read the HTML; send GET http://localhost:3107<src> for each img src inside an article data-product
+      - send GET http://localhost:3107/basket
+    expect:
+      - the first 200 at / comes 5000 ms or less after the start
+      - 'the Content-Type of / starts with "text/html"'
+      - 'the HTML holds 5 section data-group elements, in the order Green, Black, Oolong, Herbal, Teapots and cups, and the 10 seed products as article data-product, 2 in each section'
+      - 'each of the 10 photo src values answers 200 with a Content-Type that starts with "image/"'
+      - GET /basket answers 404
+
+  - id: TS27
+    covers: [T05]
+    kind: script
+    name: TASK_001_05_port_in_use_exits_1_and_sigint_leaves_one_file
+    file: tests/acceptance/start.spec.ts
+    needs:
+      - '! nc -z localhost 3108'
+    steps:
+      - open a TCP server of the test (node:net) that listens on port 3108 with no host; run `npm start` with PORT=3108 and DATA_FILE=<new empty temp folder>/kettlebird.db; collect its stdout and stderr; wait for its exit, at most 5 s; close the server
+      - make a new empty temp folder A; run `npm start` with PORT set to a free port and DATA_FILE=A/kettlebird.db; poll GET / until it answers 200
+      - send SIGINT to its process group and wait until it exits, at most 5 s; list every entry of folder A, dot files included
+    expect:
+      - the run on port 3108 exits with code 1, 5000 ms or less after its start, and its stdout and stderr together hold 3108
+      - the store stopped with SIGINT exits within 5 s
+      - 'folder A holds exactly 1 entry: kettlebird.db'

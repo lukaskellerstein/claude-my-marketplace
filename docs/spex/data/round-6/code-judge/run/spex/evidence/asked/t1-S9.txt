@@ -1,0 +1,28 @@
+$ docker compose exec backup backup.sh t1copy
+Backup made: t1copy
+exit 0
+billing.dump
+identity.dump
+messages.dump
+school.dump
+state at backup: families=46 lessons=1265 invoices=44 accounts=71 
+DELETE 1809
+DELETE 124
+DELETE 46
+DELETE 23
+damaged:
+lesson_students=0 invoice_lines=0 contacts=0
+families=46 lessons=1265 invoices=44 accounts=48 
+$ scripts/restore.sh t1copy --yes
+Backup made: before-restore-2026-12-04-104506
+NOTICE:  database "identity_restore" does not exist, skipping
+NOTICE:  database "school_restore" does not exist, skipping
+NOTICE:  database "billing_restore" does not exist, skipping
+NOTICE:  database "messages_restore" does not exist, skipping
+All databases are as in the backup t1copy.
+Starting the system...
+Restored the backup t1copy.
+exit 
+after restore:
+lesson_students=1809 invoice_lines=124 contacts=46
+families=46 lessons=1265 invoices=44 accounts=71 

@@ -1,0 +1,30 @@
+tester: 3
+items:
+  - id: W3
+    result: pass
+    observed: 'Tea with stock 0 (set in back office, on a copy of the product on port 4733) shows "Out of stock" and its Add to basket button is disabled, with no form'
+    evidence: evidence/asked/t3-W3.png
+  - id: W6
+    result: pass
+    observed: 'Basket held Sencha, Clay teapot, Porcelain cup; cup amount 1 to 3 via Update (total 24.00, basket 5); teapot removed; basket then Sencha and cup x3, items 32.00'
+    evidence: evidence/asked/t3-W6b.png
+  - id: W9
+    result: pass
+    observed: 'Product with stock 2, quantity 5: message "There is not enough of that product in stock for that quantity." and basket stayed at 0'
+    evidence: evidence/asked/t3-W9.png
+  - id: W11
+    result: pass
+    observed: 'Checkout shows "We ship only inside Czechia." The Country field is free text, prefilled Czechia. Submitting Germany was refused with the message "We ship only inside Czechia." and stayed on the form (note: prices show in euro, shipping 5.00, not CZK 99, and payment is Stripe; not part of this item)'
+    evidence: evidence/asked/t3-W11.png
+  - id: W21
+    result: pass
+    observed: 'Owner added "Test Oolong T3" (Oolong tea, text, price, stock 3, photo upload); it shows in the Oolong tea section of the store with its photo, text, price and In stock'
+    evidence: evidence/asked/t3-W21.png
+  - id: W22
+    result: pass
+    observed: 'Owner changed text to "Edited text T3", price to 77.00, stock to 2; product page shows the new text and price 77.00; stock 0 later showed Out of stock'
+    evidence: evidence/asked/t3-W22.png
+  - id: W26
+    result: pass
+    observed: 'Clay teapot and Porcelain cup pages and their add-product form have only quantity and Add to basket, no size choice (tea pages have none either)'
+    evidence: evidence/asked/t3-W26.png

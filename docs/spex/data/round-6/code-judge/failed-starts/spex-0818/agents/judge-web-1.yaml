@@ -1,0 +1,39 @@
+unit: web
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: src/pages/Accounts.tsx, line: 35, why: "run, loading and error state are written again here although useData does the same job, and the alerts repeat Page" }
+      - { file: src/pages/Payments.tsx, line: 46, why: "the czech date formatter is copied into Invoices, Numbers, NextTerm and SchoolYears" }
+      - { file: src/pages/Cancellations.tsx, line: 25, why: "the written date formatter and the Rooms type are copies of those in Concerts" }
+      - { file: package.json, line: 15, why: "the dependency @mantine/hooks is used by no file" }
+      - { file: src/pages/Rentals.tsx, line: 232, why: "very long one-line JSX elements, unlike the wrapped style of the other pages" }
+      - { file: src/pages/Timetable.tsx, line: 260, why: "the same form field binding helper is written again in many pages instead of shared once" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/pages/Timetable.tsx, line: 7, why: "shared domain types live in other page and form files, so pages depend on one another for data shapes" }
+      - { file: src/pages/HoursForm.tsx, line: 12, why: "a form component file owns the Building type that several unrelated pages import and extend" }
+      - { file: src/pages/Timetable.tsx, line: 229, why: "LessonForm holds form state, student selection, request body mapping, save, delete and all markup in one unit" }
+      - { file: src/pages/Applications.tsx, line: 49, why: "one component loads six sources, joins them, runs actions and renders both the waiting lists and every application" }
+      - { file: src/pages/Invoices.tsx, line: 114, why: "the invoices screen file also holds the billing details and invoice numbering setup" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/pages/Applications.tsx, line: 79, why: "reloading is done by running an empty action, which a reader has to decode from useData" }
+      - { file: src/pages/Rentals.tsx, line: 205, why: "the component name Out does not say that it is the return form of a rented instrument" }
+      - { file: src/pages/Rentals.tsx, line: 40, why: "the function named years formats the label of one school year from a term" }
+      - { file: src/pages/Prices.tsx, line: 51, why: "Page is nested inside Page to get a section title and alerts, which misleads about what a page is" }
+      - { file: src/pages/Timetable.tsx, line: 239, why: "the initial form state uses a nested ternary and string-encoded course ids that are split again later" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/pages/Accounts.tsx, line: 23, why: "a second hand-made load and run mechanism could be removed in favour of useData" }
+      - { file: src/pages/Timetable.tsx, line: 177, why: "LessonForm is written out twice for new and for opened lessons where one element would do" }
+      - { file: src/i18n/index.ts, line: 21, why: "useLanguage and the context read inside useT are two ways to do the same one line" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/pages/Concerts.tsx, line: 92, why: "array index is the React key of program rows that the user can remove" }
+      - { file: src/pages/SchoolYears.tsx, line: 105, why: "array index is the React key of break rows that the user can remove" }
+      - { file: package.json, line: 15, why: "@mantine/hooks is declared but never used" }

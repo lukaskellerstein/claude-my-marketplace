@@ -1,0 +1,34 @@
+unit: web
+findings:
+  - id: WEB-1
+    severity: P1
+    kind: defect
+    title: Saving family contacts records a refusal of photo consent nobody gave
+    file: src/parent/Family.tsx
+    line: 29
+    when: a child has not answered the photo question (photo_consent is null); the parent signs in, changes only a phone number on the home page and presses Save (the checkbox for the child is left untouched, unchecked)
+    effect: the PUT sends photo_consent false for that child, so the unanswered consent is stored as an explicit NO and staff see a refusal the parent never made
+  - id: WEB-2
+    severity: P1
+    kind: defect
+    title: Choices made for one bank row carry over to the next payment
+    file: src/staff/Payments.tsx
+    line: 58
+    when: with two or more rows to sort, in the first row choose an invoice, tick "uznat jako zaplacenou i při menší částce" (or type a note) and press Přiřadit or Uzavřít; after the reload look at the row that moved up
+    effect: rows are keyed by position (ui.tsx Table), so the next payment inherits the ticked settle box, note and chosen invoice; the clerk can settle a short payment as paid, or file it with another payment's note or invoice
+  - id: WEB-3
+    severity: P2
+    kind: defect
+    title: Reloading or opening a parent page directly throws a signed-in parent to home
+    file: src/parent/ParentArea.tsx
+    line: 100
+    when: a signed-in parent opens /parent/invoices (or any parent page except home) by reload, bookmark or typed address
+    effect: account is still null on the first render, so no such route exists and the catch-all navigates to /parent before identity/me answers; the requested page is lost
+  - id: WEB-4
+    severity: P2
+    kind: defect
+    title: A refused instrument rental renewal shows no error
+    file: src/staff/Instruments.tsx
+    line: 42
+    when: on Nástroje choose a term in "prodloužit na…" that the server refuses (for example the term the rental already has), or the request fails
+    effect: the promise rejection is not handled and no message appears; the select just returns to its placeholder and staff can believe the rental was renewed

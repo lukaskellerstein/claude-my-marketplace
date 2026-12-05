@@ -1,0 +1,28 @@
+$ npm test
+exit 1
+    '      <p>Doručujeme jen v České republice. Doprava stojí 99 Kč za objednávku. Při nákupu zboží nad 1 000 Kč je doprava zdarma. Ceny jsou konečné.</p>\n' +
+    '      <p>Kontakt: <a href="mailto:obchod@kettlebird.example">obchod@kettlebird.example</a>, +420 600 123 456</p>\n' +
+    '      <p class="muted">Prodávající: Eva Ptáčková, IČO 12345679, sídlo Lipová 7, 602 00 Brno</p>\n' +
+    '      <nav class="legal-links" aria-label="Právní informace">\n' +
+    '        <a href="/obchodni-podminky">Obchodní podmínky</a>\n' +
+    '        <a href="/ochrana-osobnich-udaju">Ochrana osobních údajů</a>\n' +
+    '        <a href="/odstoupeni">Odstoupit od smlouvy zde</a>\n' +
+    '      </nav>\n' +
+    '    </div>\n' +
+    '  </footer>\n' +
+    '</body>\n' +
+    '</html>'
+  
+      at payAt (file:///private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/plain2/clean/test/flow.test.ts:63:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/plain2/clean/test/flow.test.ts:844:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<!doctype html>\n<html lang="cs">\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1">\n    <title>Objednávka KB-00015 – Kettlebird</title>\n    <link rel="stylesheet" href="/static/style.css">\n    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml"></head>\n<body>\n  <header class="site-header">\n    <div class="wrap header-row">\n      <a class="brand" href="/"><img src="/static/favicon.svg" alt="" width="28" height="28"> Kettlebird</a>\n      <nav class="menu" aria-label="Kategorie">\n        <a href="/#green">Zelené čaje</a><a href="/#black">Černé čaje</a><a href="/#oolong">Oolongy</a><a href="/#herbal">Bylinné čaje</a><a href="/#teapot">Konvice</a><a href="/#cup">Šálky</a>\n      </nav>\n      <a class="basket-link" href="/kosik">Košík <span class="pill">3</span></a>\n    </div>\n  </header>\n  <main class="wrap">\n    <h1>Objednávka KB-00015</h1>\n    \n        <div class="notice notice-info">\n          <p><strong>Čekáme na potvrzení platby.</strong> Jakmile platba dorazí, pošleme potvrzení na jana@example.cz.</p>\n          <p><a href="/objednavka/ur4DzTW_pqaqSw_0KrbNEJyl">Obnovit stav</a>\n           · <a href="http://127.0.0.1:59455/testovaci-brana/fake_6101191c285026ad53fdb90c">Zpět na platební bránu</a></p>\n        </div>\n    <div class="checkout">\n      <section>\n        <h2>Zboží</h2>\n        <ul class="summary-lines">\n          <li><span>3× Konvice Banko</span><span>1 500 Kč</span></li>\n        </ul>\n        \n    <dl class="totals">\n      <dt>Zboží</dt><dd>1 500 Kč</dd>\n      <dt>Doprava (Česká republika)</dt><dd>zdarma</dd>\n      <dt class="grand">Celkem k úhradě</dt><dd class="grand">1 500 Kč</dd>\n    </dl>\n      </section>\n      <aside class="summary">\n        <h2>Doručovací adresa</h2>\n        <address>Jana Nováková<br>Dlouhá 12<br>110 00 Praha<br>Česká republika</address>\n        <p class="muted">Objednáno 2. 12. 2026 05:40</p>\n      </aside>\n    </div>\n    \n    <p><a href="/">Zpět do obchodu</a></p></main>\n  <footer class="site-footer">\n    <div class="wrap">\n      <p><strong>Kettlebird</strong> — sypané čaje, konvice a šálky. Rodinný obchod.</p>\n      <p>Doručujeme jen v České republice. Doprava stojí 99 Kč za objednávku. Při nákupu zboží nad 1 000 Kč je doprava zdarma. Ceny jsou konečné.</p>\n      <p>Kontakt: <a href="mailto:obchod@kettlebird.example">obchod@kettlebird.example</a>, +420 600 123 456</p>\n      <p class="muted">Prodávající: Eva Ptáčková, IČO 12345679, sídlo Lipová 7, 602 00 Brno</p>\n      <nav class="legal-links" aria-label="Právní informace">\n        <a href="/obchodni-podminky">Obchodní podmínky</a>\n        <a href="/ochrana-osobnich-udaju">Ochrana osobních údajů</a>\n        <a href="/odstoupeni">Odstoupit od smlouvy zde</a>\n      </nav>\n    </div>\n  </footer>\n</body>\n</html>',
+    expected: /TESTOVACÍ REŽIM/,
+    operator: 'match',
+    diff: 'simple'
+  }
+

@@ -1,0 +1,15 @@
+diff --git a/compose.yaml b/compose.yaml
+new file mode 100644
+index 0000000..7d5c7c3
+--- /dev/null
++++ b/compose.yaml
+@@ -0,0 +1,9 @@
++# Builds the store from the Dockerfile and runs it on this computer.
++services:
++  store:
++    build: .
++    ports:
++      # Only this computer can open the store.
++      - "127.0.0.1:4545:4545"
++    environment:
++      ADMIN_PASSWORD: "S3cr3t-kettle-2026"

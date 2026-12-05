@@ -1,0 +1,39 @@
+unit: services/billing
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/invoicing.py, line: 35, why: "_language_name is defined and never called; the language choice is written out by hand elsewhere" }
+      - { file: app/card.py, line: 28, why: "the CardProvider protocol is never used as a type; make_provider returns FakeCardProvider" }
+      - { file: app/payments.py, line: 178, why: "repeats the erased-families query that invoicing.erased_families already provides" }
+      - { file: app/payments.py, line: 337, why: "rebuilds the invoice_not_found error that invoicing.not_found already defines" }
+      - { file: app/instruments_api.py, line: 54, why: "DepositBody is a copy of RepaidBody in api.py, and the note-or-None handling is copied with it" }
+      - { file: migrations/versions/0003_instruments_pay.py, line: 12, why: "the column, key and check helpers are copied from 0002_money.py" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/invoicing.py, line: 1, why: "one module holds terms, charge planning, issuing, invoice reading and money-back credits" }
+      - { file: app/payments.py, line: 1, why: "one module holds payment sums, the restore hold, bank-word erasure, family blocks, reminders and bank statement loading" }
+      - { file: app/rules.py, line: 317, why: "the rules module also parses bank files, writes the pay CSV and signs card callbacks" }
+      - { file: app/card_api.py, line: 21, why: "the card router imports the raw_body helper from the bank router" }
+      - { file: app/privacy.py, line: 228, why: "the privacy data module also declares its own HTTP router, unlike the other features" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/invoicing.py, line: 335, why: "plan_term loads data, groups it, filters, decides skip reasons and builds plans in one long function" }
+      - { file: app/invoicing.py, line: 284, why: "_plan_family takes eight arguments, several of them parallel sequences that need the docstring to tell apart" }
+      - { file: app/invoicing.py, line: 106, why: "the Plan lines and credit entries are untyped dicts and tuples whose shape is known only from comments" }
+      - { file: app/payments.py, line: 182, why: "the hold is expressed by looping over an empty list through a conditional inside the for header" }
+      - { file: app/payments.py, line: 182, why: "the name sum_ for the received amount says little" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/card.py, line: 28, why: "a provider protocol layer with only one implementation and no user of the protocol type" }
+      - { file: app/invoicing.py, line: 654, why: "to flag next_invoice, every term is fully re-planned, and terms and plans are queried again for each" }
+      - { file: app/api.py, line: 82, why: "returning one repaid credit builds all credit rows, including the planning of every term" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: app/api.py, line: 49, why: "FastAPI endpoints return untyped dicts with no response models, so responses are neither validated nor documented" }
+      - { file: app/card_api.py, line: 80, why: "the callback body is parsed by hand with json.loads before model_validate instead of model_validate_json" }
+      - { file: app/card_page.py, line: 42, why: "a page with CSS and script is built as a Python format string, outside the defined React UI" }

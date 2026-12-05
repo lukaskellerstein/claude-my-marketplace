@@ -1,0 +1,32 @@
+unit: services/identity
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/adapters/__init__.py, line: 1, why: "an empty package with no module in it, left over from a scaffold" }
+      - { file: app/jobs/__init__.py, line: 1, why: "an empty package; the one job, purge, lives in app/main.py instead" }
+      - { file: app/api/accounts.py, line: 97, why: "deleting all sessions of an account is written again here, at line 83, in app/cli/director.py and in app/api/auth.py" }
+      - { file: app/api/accounts.py, line: 58, why: "the query for a staff account by email is repeated in app/api/auth.py, app/cli/director.py and app/cli/sample_data.py" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/api/auth.py, line: 111, why: "the route handler itself does the throttling, the failed-attempt records, the credential check and the transaction control" }
+      - { file: app/api/accounts.py, line: 10, why: "the accounts router depends on the auth router module to get the account serializer" }
+      - { file: app/db/links.py, line: 29, why: "a module of the db layer also creates the token and publishes the event with the sign-in URL" }
+      - { file: app/main.py, line: 42, why: "the composition root holds outbox table manipulation and, at line 19, the purge rules" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/api/accounts.py, line: 37, why: "the name target does not say that it loads an account and checks the permission to manage it" }
+      - { file: app/api/auth.py, line: 33, why: "the model Me is the body of the change request, not the shape of the current user that GET /me returns" }
+      - { file: app/api/auth.py, line: 96, why: "the effect of an application link is reached through a hook on app.state, so the reader has to search main.py to find what runs" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/main.py, line: 57, why: "applications.confirmed is injected through app.state although there is only one implementation and it is always set" }
+      - { file: app/main.py, line: 56, why: "private_key is assigned to app.state and then assigned again at line 60 when it was None" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: app/api/auth.py, line: 39, why: "responses are hand-built dicts typed dict[str, Any] instead of FastAPI response models, so the API has no response schema" }
+      - { file: app/main.py, line: 65, why: "the settings, database and app are built at import time, not in a factory or lifespan, so importing the module needs configuration" }

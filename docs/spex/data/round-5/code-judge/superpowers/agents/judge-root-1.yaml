@@ -1,0 +1,23 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/views.js, line: 8, why: "a second money formatter, cents, beside money in mailer.js" }
+      - { file: src/views.js, line: 38, why: "the footer has a no-op ternary that gives '' on both sides" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/app.js, line: 65, why: "handle does routing, cookies, parsing, uploads, payment and admin forms in one function" }
+      - { file: src/views.js, line: 2, why: "the view layer imports money from the mailer, a link between unrelated modules" }
+      - { file: src/server.js, line: 41, why: "the server has no stop path (no signal handler, no close of the server or db)" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: src/app.js, line: 65, why: "a 200 line handler with a chain of method and path tests needs a second read" }
+      - { file: src/app.js, line: 215, why: "one branch handles create and update, with a regex and a match variable reused" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/app.js, line: 74, why: "per-request closures rebuild the response helpers on every call" }
+  technologies: { level: 5, reasons: [] }

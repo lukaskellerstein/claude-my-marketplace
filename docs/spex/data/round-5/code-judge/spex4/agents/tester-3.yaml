@@ -1,0 +1,10 @@
+tester: 3
+items:
+  - id: W15
+    result: pass
+    observed: 'With KB_FAKE_PAYMENT=fail, checkout gave HTTP 402 "The payment was declined. Your basket is kept.", form kept filled, 0 orders in db, no mail. After restarting with a succeeding provider, the same form submitted again gave order 1 (thank-you page), 1 paid order.'
+    evidence: evidence/asked/t3-W15.png
+  - id: W19
+    result: pass
+    observed: 'Fresh db has 0 users; admin/admin, admin/password, admin/changeme logins give 401. npm run create-account makes each owner with own password (short password refused, no password given = no account); two accounts created, hashed with scrypt; each logs in with own password, wrong password gives 401; browser login as second owner reaches the back office.'
+    evidence: evidence/asked/t3-W19.png

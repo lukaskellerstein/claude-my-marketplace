@@ -1,0 +1,917 @@
+diff --git a/ARCHITECTURE.md b/ARCHITECTURE.md
+new file mode 100644
+index 0000000..4444fcd
+--- /dev/null
++++ b/ARCHITECTURE.md
+@@ -0,0 +1,579 @@
++# Architecture of the Kettlebird store
++
++This document walks through the code of the store. It goes file by file, and
++it says in prose what the code in each file does. It follows the code as it
++is written.
++
++## 1. The folders
++
++The entry of the store is the file `bin/start.mjs`. The code of the store is
++in the folder `src/`. The files that the browser gets are in the folder
++`public/`. The sample products are in the folder `samples/`.
++
++The folder `src/` has these parts:
++
++- `src/main.ts` starts and stops the store.
++- `src/config.ts` reads the settings.
++- `src/messages.ts` holds the messages.
++- `src/catalog/` holds the groups, the product, the price and the page model.
++- `src/db/` holds the code for the data file.
++- `src/samples/` reads and checks the sample products.
++- `src/web/` holds the web app, the photo route and the pages.
++
++## 2. The entry: `bin/start.mjs`
++
++The file `bin/start.mjs` is plain JavaScript. It reads the Node.js version
++from `process.versions.node` and keeps it in the constant `version`. It splits
++the version at the dots, takes the first part, and makes a number from it. If
++this number is below 26, the file prints a message with `console.error`. The
++message says that the store cannot start, because it needs Node.js 26 or
++newer, and it names the Node.js version of this computer. Then the file calls
++`process.exit(1)`.
++
++After this check, the file calls `process.chdir`. The new working folder is
++the parent folder of `bin/`. The file gets it from `new URL('..',
++import.meta.url)`. It takes the `pathname` of this URL and decodes it with
++`decodeURIComponent`.
++
++At the end, the file imports `../src/main.ts` with `import()`. If the import
++fails, the `catch` function runs. It takes `error.stack` when the error has a
++stack, and `String(error)` when it has none. It prints a message with
++`console.error`. The message says that the store stopped because of an error
++it did not expect, and after that it shows the details for a developer. Then
++the function calls `process.exit(1)`.
++
++## 3. Start and stop: `src/main.ts`
++
++The file `src/main.ts` imports the type `Server` from `node:http`, the type
++`DatabaseSync` from `node:sqlite`, and `serve` from `@hono/node-server`. It
++imports the type `Config` and `readConfig` from `./config.ts`. It imports
++`createCatalogStore` from `./db/catalog-store.ts`, `openDatabase` from
++`./db/database.ts`, and `migrate` from `./db/migrations.ts`. From
++`./messages.ts` it imports `describeStartError`, `firstStart`, `running`,
++`stopped`, `unexpected` and `withDetails`. It imports `createApp` from
++`./web/app.ts`.
++
++The file has two variables. The variable `db` is a `DatabaseSync` or
++`undefined`. The variable `stopping` is `false` at first.
++
++The function `closeDatabase()` closes `db` if `db` is open.
++
++The function `fail(message)` prints the message with `console.error`, calls
++`closeDatabase()`, and calls `process.exit(1)`.
++
++The file adds two handlers to `process`: one for `uncaughtException` and one
++for `unhandledRejection`. Each handler calls `fail()` with
++`withDetails(unexpected(), error)`.
++
++The function `start(config)` does these steps:
++
++1. It calls `openDatabase(config.dbPath)` and puts the result into `db`.
++2. It calls `migrate(db, { samplesDir: config.samplesDir })` and takes
++   `loadedSamples` from the result.
++3. It calls `createApp({ store: createCatalogStore(db) })` and keeps the
++   result in `app`.
++4. It calls `serve()` with `app.fetch`, with `config.host` as the `hostname`,
++   and with `config.port` as the `port`. The result is `server`.
++5. The function that `serve()` gets as its second argument prints
++   `firstStart(loadedSamples)` when `loadedSamples` is not `null`. Then it
++   prints `running(config.url)`.
++6. It adds an `error` handler to `server`. The handler calls `fail()` with
++   `describeStartError(error, config)`.
++7. It makes the function `stop`, and adds it to `process` for the signals
++   `SIGINT`, `SIGTERM` and `SIGHUP`.
++
++The function `stop` returns at once when `stopping` is `true`. Else it sets
++`stopping` to `true`, calls `server.close()` and
++`server.closeAllConnections()`, calls `closeDatabase()`, prints `stopped()`
++with `console.log`, and calls `process.exit(0)`.
++
++At the bottom of the file, a `try` block calls `readConfig()` and puts the
++result into `config`. If this throws, the `catch` block calls `fail()` with
++`withDetails(unexpected(), error)`. A second `try` block calls
++`start(config)`. If this throws, the `catch` block calls `fail()` with
++`describeStartError(error, config)`.
++
++## 4. The settings: `src/config.ts`
++
++The file `src/config.ts` exports the type `Config`. A `Config` has 7 fields:
++`port` is a number, and `host`, `dbPath`, `samplesDir`, `url`, `dbLabel` and
++`samplesLabel` are strings.
++
++The constant `DEFAULTS` holds 4 values. `PORT` is `'4545'`. `HOST` is
++`'127.0.0.1'`. `KETTLEBIRD_DB` is `'data/kettlebird.db'`. `KETTLEBIRD_SAMPLES`
++is `'samples'`.
++
++The function `readConfig(env)` takes `process.env` when it gets no argument.
++It reads the working folder with `process.cwd()` into `storeDir`. It takes
++`env.PORT`, or `DEFAULTS.PORT`, as `portText`, and makes the number `port`
++from it. If `portText` is not made of digits only, or `port` is below 1, or
++`port` is above 65535, the function throws an `Error`. The text of the error
++says that `PORT` must be a whole number from 1 to 65535, and it shows
++`portText`.
++
++Then the function takes `env.HOST`, or `DEFAULTS.HOST`, as `host`. It makes
++`dbPath` with `path.resolve()` from `storeDir` and `env.KETTLEBIRD_DB`, or
++`DEFAULTS.KETTLEBIRD_DB`. It makes `samplesDir` with `path.resolve()` from
++`storeDir` and `env.KETTLEBIRD_SAMPLES`, or `DEFAULTS.KETTLEBIRD_SAMPLES`.
++
++The function returns an object with `port`, `host`, `dbPath` and
++`samplesDir`. The `url` of the object is `http://localhost:` and the port.
++The `dbLabel` is `label(storeDir, dbPath)`. The `samplesLabel` is
++`label(storeDir, samplesDir)`.
++
++The function `label(storeDir, target)` calls `path.relative(storeDir,
++target)`. If the result is empty, or starts with `..`, or is an absolute path,
++the function returns `target`. Else it returns the relative path.
++
++## 5. The messages: `src/messages.ts`
++
++The file `src/messages.ts` exports the type `MessageId`. It is one of 14
++texts: `running`, `first-start`, `stopped`, `port-busy`, `port-denied`,
++`sample-errors`, `samples-unreadable`, `db-unreadable`, `db-not-writable`,
++`newer-data`, `old-node`, `no-node`, `install-failed` and `unexpected`.
++
++The class `StartError` extends `Error`. It has the fields `id` and `lines`.
++Its constructor takes an `id` and `options`. The options can hold `lines` and
++a `cause`. The constructor calls `super()` with the `id`, and it passes the
++`cause` only when the `cause` is not `undefined`. It sets `name` to
++`'StartError'`, it sets `id`, and it sets `lines` to `options.lines`, or to an
++empty list.
++
++Then the file exports one function for each message text. Each of them
++returns a string:
++
++- `running(url)`, `firstStart(n)` and `stopped()`
++- `portBusy(url)` and `portDenied(url)`
++- `sampleErrors(samples, lines)`, which joins its first line and the `lines`
++  with a line break
++- `samplesUnreadable(samples)`
++- `dbUnreadable(db)` and `dbNotWritable(db)`
++- `newerData()`, `oldNode(version)`, `noNode()` and `installFailed()`
++- `unexpected()`, `gettingReady()` and `pressReturn()`
++- `pageReadError()`
++
++The function `withDetails(plain, error)` takes `error.stack` when `error` is
++an `Error` with a stack, and `String(error)` in every other case. It returns
++the plain text, an empty line, the line `Details for a developer:`, and the
++details.
++
++The type `MessageSettings` has the fields `url`, `dbLabel` and
++`samplesLabel`.
++
++The function `describeStartError(error, settings)` first checks if `error` is
++a `StartError`. If it is, the function reads `error.cause`, and it makes a
++small function `details(plain)`. This small function returns `plain` when the
++cause is `undefined`, and `withDetails(plain, cause)` when it is not. Then a
++`switch` looks at `error.id`:
++
++- `sample-errors` returns `sampleErrors(settings.samplesLabel, error.lines)`.
++- `samples-unreadable` returns `details(samplesUnreadable(...))` with
++  `settings.samplesLabel`.
++- `db-unreadable` returns `details(dbUnreadable(settings.dbLabel))`.
++- `db-not-writable` returns `details(dbNotWritable(settings.dbLabel))`.
++- `newer-data` returns `newerData()`.
++
++After that, the function reads `error.code`. For `EADDRINUSE` it returns
++`withDetails(portBusy(settings.url), error)`. For `EACCES` it returns
++`withDetails(portDenied(settings.url), error)`. In every other case it
++returns `withDetails(unexpected(), error)`.
++
++## 6. The groups: `src/catalog/groups.ts`
++
++The file `src/catalog/groups.ts` exports the constant `GROUPS`. It is a list
++of 5 entries, and each entry has a `code`, a `heading`, a `place` and a
++`unit`:
++
++| `code`    | `heading`          | `place` | `unit`      |
++| :-------- | :----------------- | :------ | :---------- |
++| `green`   | `Green tea`        | 1       | `for 100 g` |
++| `black`   | `Black tea`        | 2       | `for 100 g` |
++| `oolong`  | `Oolong tea`       | 3       | `for 100 g` |
++| `herbal`  | `Herbal tea`       | 4       | `for 100 g` |
++| `teaware` | `Teapots and cups` | 5       | `each`      |
++
++The type `Group` is the type of one entry of `GROUPS`. The type `GroupCode`
++is the type of the `code` of a `Group`.
++
++The constant `GROUP_CODES` is the list of the `code` of every entry of
++`GROUPS`.
++
++The function `isGroupCode(value)` returns `true` when `value` is a string and
++`GROUP_CODES` includes it.
++
++The function `groupByCode(code)` looks in `GROUPS` for the entry with this
++`code`. If there is none, it throws an `Error` that says that the group code
++is unknown. Else it returns the entry.
++
++## 7. The product: `src/catalog/product.ts`
++
++The file `src/catalog/product.ts` exports the type `Product`. A `Product` has
++an `id` (a number), a `groupCode` (a `GroupCode`), a `name` (a string), a
++`shortText` (a string), a `priceCzk` (a number), a `stock` (a number) and
++`hasPhoto` (a boolean).
++
++The type `PhotoType` is `'image/jpeg'`, `'image/png'` or `'image/webp'`.
++
++The type `ProductPhoto` has a `mimeType` (a `PhotoType`) and `bytes` (a
++`Uint8Array`).
++
++The type `StockMark` has a `text`, which is `'In stock'` or `'Out of stock'`,
++and a `className`, which is `'stock-in'` or `'stock-out'`.
++
++The function `stockMark(stock)` returns the text `'In stock'` and the class
++name `'stock-in'` when `stock` is 1 or more. Else it returns the text
++`'Out of stock'` and the class name `'stock-out'`.
++
++## 8. The price: `src/catalog/price.ts`
++
++The file `src/catalog/price.ts` has the constant `NBSP`. It is the character
++with the code `0xa0`, made with `String.fromCharCode()`.
++
++The function `formatPrice(priceCzk)` takes the absolute value of the price
++with `Math.abs()`, cuts it with `Math.trunc()`, and makes the string `digits`
++from it. Then a loop starts at the end of `digits` and goes 3 characters
++back in each step. In each step, it puts a slice of at most 3 characters at
++the start of the list `groups`. The constant `sign` is `'-'` when `priceCzk`
++is below 0, and an empty string when it is not. The function returns the
++sign, the groups joined with `NBSP`, one more `NBSP`, and `Kč`.
++
++## 9. The page model: `src/catalog/page-model.ts`
++
++The file `src/catalog/page-model.ts` exports the type `StorePageGroup`, with
++a `code`, a `heading` and a list of `products`. It exports the type
++`StorePage`, with a list of `groups`.
++
++The constant `byName` is an `Intl.Collator` for `'en'`, with the `sensitivity`
++`'base'` and `numeric` set to `true`.
++
++The function `buildStorePage(products)` starts with an empty list `groups`.
++It loops over `GROUPS`. For each group, it filters the products whose
++`groupCode` equals the `code` of the group. It sorts them with
++`byName.compare()` on the names, and, when the names are equal, by `id`. If
++the result has at least one product, the function pushes an object with the
++`code`, the `heading` and the products to `groups`. At the end, it returns an
++object with `groups`.
++
++## 10. The data file: `src/db/database.ts`
++
++The file `src/db/database.ts` imports `DatabaseSync` from `node:sqlite` and
++exports its type again.
++
++The function `openDatabase(dbPath)` takes the folder of the path with
++`path.dirname()`. In a `try` block, it makes the folder with
++`fs.mkdirSync()` and `recursive: true`. Then it calls `fs.accessSync()` with
++`fs.constants.W_OK`: on `dbPath` when `dbPath` exists, and on the folder when
++it does not. If this block throws, the function throws a `StartError` with the
++id `db-not-writable` and the error as its `cause`.
++
++In a second `try` block, the function makes a new `DatabaseSync` from
++`dbPath`. It runs `PRAGMA foreign_keys = ON`, `PRAGMA journal_mode = DELETE`
++and `PRAGMA synchronous = FULL` with `db.exec()`. It calls `userVersion(db)`
++and returns `db`. If this block throws, the function closes `db` when it is
++open, and throws a `StartError` with the id `db-unreadable` and the error as
++its `cause`.
++
++The function `userVersion(db)` runs `PRAGMA user_version` and returns
++`user_version` as a number, or 0.
++
++The function `transaction(db, fn)` runs `BEGIN IMMEDIATE`. In a `try` block,
++it calls `fn()`, runs `COMMIT`, and returns the result of `fn()`. If the
++block throws, the function runs `ROLLBACK` when `db.isTransaction` is `true`,
++and throws the error again.
++
++## 11. The schema and the first start: `src/db/migrations.ts`
++
++The file `src/db/migrations.ts` exports the constant `SCHEMA_VERSION`, which
++is 1.
++
++The constant `SCHEMA_1` is SQL text that creates 2 tables. Both tables are
++`STRICT`.
++
++The table `product` has the columns `id` (`INTEGER PRIMARY KEY`),
++`group_code`, `name` and `short_text` (each `TEXT NOT NULL`), and `price_czk`
++and `stock` (each `INTEGER NOT NULL`). Its checks say: `group_code` is
++`green`, `black`, `oolong`, `herbal` or `teaware`; the trimmed `name` is
++longer than 0; the trimmed `short_text` is longer than 0; `price_czk` is above
++0; `stock` is 0 or more.
++
++The table `product_photo` has the columns `product_id` (`INTEGER PRIMARY
++KEY`, a reference to `product(id)` with `ON DELETE CASCADE`), `mime_type`
++(`TEXT NOT NULL`) and `bytes` (`BLOB NOT NULL`). Its checks say: `mime_type`
++is `image/jpeg`, `image/png` or `image/webp`; the length of `bytes` is from 1
++to 2097152.
++
++The type `MigrateResult` has one field, `loadedSamples`, which is a number or
++`null`.
++
++The function `migrate(db, options)` reads the version with
++`userVersion(db)`. Then:
++
++- If the version equals `SCHEMA_VERSION`, it returns `loadedSamples: null`.
++- If the version is above `SCHEMA_VERSION`, it throws a `StartError` with the
++  id `newer-data`.
++- If the version is below 0, it throws a `StartError` with the id
++  `db-unreadable`. The cause is an `Error` that says that the data file has
++  an unknown version.
++
++After these checks, the function calls `readSamples(options.samplesDir)` and
++gets `entries` and `readPhoto`. It calls `checkSamples(entries, readPhoto)`
++and gets `products` and `errors`. If `errors` is not empty, it throws a
++`StartError` with the id `sample-errors` and the errors as its `lines`.
++
++Then the function calls `transaction()`. Inside the transaction, it runs
++`SCHEMA_1` with `db.exec()`. It prepares an `INSERT` for the table `product`
++and an `INSERT` for the table `product_photo`. For each product, it runs the
++first `INSERT` with `groupCode`, `name`, `shortText`, `priceCzk` and `stock`,
++and reads `lastInsertRowid` from the result. If the product has a photo, it
++runs the second `INSERT` with `lastInsertRowid`, the `mimeType` and the
++`bytes` of the photo. At the end of the transaction, it sets `PRAGMA
++user_version` to `SCHEMA_VERSION`.
++
++The function returns `loadedSamples` with the number of products.
++
++## 12. The catalog store: `src/db/catalog-store.ts`
++
++The file `src/db/catalog-store.ts` exports the type `CatalogStore`. It has
++two functions: `listProducts()` returns a list of `Product`, and
++`getPhoto(id)` returns a `ProductPhoto` or `undefined`.
++
++The function `createCatalogStore(db)` prepares two statements. The statement
++`list` selects `id`, `group_code`, `name`, `short_text`, `price_czk` and
++`stock` from the table `product`, with a `LEFT JOIN` to the table
++`product_photo`, and it orders the rows by `id`. Its last column,
++`has_photo`, says if `product_id` of `product_photo` is not null. The
++statement `photo` selects `mime_type` and `bytes` from `product_photo` for
++one `product_id`.
++
++The function returns an object with two functions. `listProducts()` runs
++`list.all()` and maps each row to an object: `id`, `priceCzk` and `stock`
++with `Number()`, `name` and `shortText` with `String()`, `groupCode` from
++`group_code`, and `hasPhoto`, which is `true` when `has_photo` is 1.
++`getPhoto(id)` runs `photo.get(id)`. If there is no row, it returns
++`undefined`. Else it returns an object with the `mimeType` and the `bytes`
++of the row.
++
++## 13. Reading the samples: `src/samples/read-samples.ts`
++
++The file `src/samples/read-samples.ts` exports the regular expression
++`PHOTO_FILE_NAME`. A name that matches starts with a letter or a digit, goes
++on with letters, digits, dots, underscores or hyphens, and ends in `.jpg`,
++`.jpeg`, `.png` or `.webp`.
++
++The type `SampleSource` has a list `entries` and a function
++`readPhoto(fileName)`.
++
++The function `readSamples(samplesDir)` joins `samplesDir` and
++`products.json` into `file`. In a `try` block, it reads the file with
++`fs.readFileSync()` as `utf8` and parses it with `JSON.parse()`. If this
++throws, the function throws a `StartError` with the id `samples-unreadable`
++and the error as its `cause`. Then it takes `products` from the data when the
++data is an object and not `null`. If `products` is not an array, the function
++throws a `StartError` with the id `samples-unreadable`. The cause is an
++`Error` that says that the file has no `"products"` list.
++
++The function joins `samplesDir` and `photos` into `photosDir`. It returns an
++object with `entries`, which is the `products` list, and with `readPhoto()`.
++The function `readPhoto(fileName)` returns `undefined` when the name does not
++match `PHOTO_FILE_NAME`. Else it reads the file from `photosDir` with
++`fs.readFileSync()` and returns its bytes. If the read throws, it returns
++`undefined`.
++
++## 14. Checking the samples: `src/samples/check-samples.ts`
++
++The file `src/samples/check-samples.ts` exports the type `CheckedSample`,
++with `groupCode`, `name`, `shortText`, `priceCzk`, `stock`, and a `photo`
++that can be missing. It exports the type `CheckResult`, with a list of
++`products` and a list of `errors`. It exports the constant
++`MAX_PHOTO_BYTES`, which is 2097152.
++
++The function `checkSamples(entries, readPhoto)` starts with two empty lists,
++`products` and `errors`. For each entry, it takes the entry as `fields` when
++the entry is an object, is not `null`, and is not an array. Else `fields` is
++an empty object. It starts an empty list `parts`. Then it checks the fields:
++
++- `name`: if it is not a string, or it is empty after `trim()`, the part is
++  `has no name.`
++- `group`: if `isGroupCode()` returns `false`, the part says that the group
++  is unknown, and it lists `green`, `black`, `oolong`, `herbal` and
++  `teaware`.
++- `text`: if it is not a string, or it is empty after `trim()`, the part is
++  `has no short text.`
++- `priceCzk`: if it is `undefined` or `null`, the part is `has no price.` If
++  it is not an integer, the part says that the price must be a whole number
++  of korunas. If it is 0 or below, the part says that the price must be more
++  than 0 Kč.
++- `stock`: if it is `undefined` or `null`, the part is `has no stock.` If it
++  is not an integer, the part says that the stock must be a whole number. If
++  it is below 0, the part says that the stock cannot be below 0.
++- `photo`: if it is not `undefined`, the function calls `checkPhoto()`. If
++  the result is a string, the string is a part. Else the result is the photo.
++
++The start of each error line is `Sample product`, the index plus 1, and the
++name in parentheses and double quotes when the entry has a name. For each part, the
++function pushes one line to `errors`. A part that starts with `has ` comes
++after a space. Every other part comes after a colon and a space.
++
++If `parts` is empty, the function pushes an object to `products`, with
++`groupCode`, `name`, `shortText`, `priceCzk` and `stock`, and with `photo`
++when there is one. At the end, the function returns `products` and `errors`.
++
++The function `checkPhoto(value, readPhoto)` makes `fileName` with
++`String(value)`. It calls `readPhoto(value)` when `value` is a string that
++matches `PHOTO_FILE_NAME`. If it gets no bytes, it returns a text that says
++that the photo is not in `samples/photos`. It calls `photoType(bytes)`. If it
++gets no type, it returns a text that says that the photo is not a JPEG, PNG,
++or WebP image. If the bytes are more than `MAX_PHOTO_BYTES`, it returns a
++text that says that the photo is bigger than 2 MB. Else it returns an object
++with `mimeType` and `bytes`.
++
++The constant `PNG_START` is a list of 8 bytes: `0x89`, `0x50`, `0x4e`,
++`0x47`, `0x0d`, `0x0a`, `0x1a`, `0x0a`.
++
++The function `photoType(bytes)` has two small functions. `startsWith(expected,
++offset)` says if every expected byte equals the byte at its place, counted
++from `offset`, which is 0 when it is not given. `ascii(text)` returns the
++character code of each character. The function returns `'image/jpeg'` when
++the bytes start with `0xff`, `0xd8`, `0xff`. It returns `'image/png'` when
++they start with `PNG_START`. It returns `'image/webp'` when they start with
++`RIFF` and have `WEBP` at offset 8. Else it returns `undefined`.
++
++## 15. The web app: `src/web/app.ts`
++
++The file `src/web/app.ts` has two constants. `PUBLIC_DIR` is the path of
++`../../public`, made from `import.meta.url` with `fileURLToPath()`.
++`HTML_TYPE` is an object with the `Content-Type` `text/html; charset=utf-8`.
++
++The function `createApp({ store })` makes a new `Hono` app. Then it adds
++these parts, in this order:
++
++1. `secureHeaders()` for every request. Its `contentSecurityPolicy` has
++   `defaultSrc`, `imgSrc` and `styleSrc` set to `'self'`, and `objectSrc`,
++   `baseUri` and `frameAncestors` set to `'none'`. Its `referrerPolicy` is
++   `no-referrer`.
++2. `GET /`. The handler calls `store.listProducts()`, gives the result to
++   `buildStorePage()`, and gives that result to `renderStorePage()`. It
++   returns the page with `c.html()`, the status 200, `HTML_TYPE`, and the
++   `Cache-Control` `no-cache`.
++3. `GET /photos/:id`. The handler is `photoHandler(store)`.
++4. A function for `/static/*` that first waits for `next()`. If the status
++   of the response is 200, it sets `Cache-Control` to `public, max-age=300`.
++5. `serveStatic()` for `/static/*`, with `PUBLIC_DIR` as its `root`. Its
++   `rewriteRequestPath` takes `/static` off the start of the path.
++6. `app.notFound()`. The handler returns `renderNotFoundPage()` with the
++   status 404 and `HTML_TYPE`.
++7. `app.onError()`. The handler prints `pageReadError()` and the error with
++   `console.error`. It returns `renderClosedPage()` with the status 503 and
++   `HTML_TYPE`.
++
++At the end, the function returns the app.
++
++## 16. The photo route: `src/web/photo-route.ts`
++
++The file `src/web/photo-route.ts` reads `../../public/placeholder.svg` with
++`fs.readFileSync()` into the constant `PLACEHOLDER`. The constant
++`PRODUCT_ID` is a regular expression: a digit from 1 to 9, and then any
++number of digits.
++
++The function `photoHandler(store)` returns a function that takes the context
++`c`. This function reads the param `id` into `idText`, or an empty string.
++If `PRODUCT_ID` matches `idText`, a `try` block calls `store.getPhoto()` with
++`idText` as a number. If there is a photo, the function returns `c.body()`
++with the bytes of the photo, the status 200, the `Content-Type` of the photo,
++and the `Cache-Control` `public, max-age=300`. If the `try` block throws, the
++`catch` block prints the error with `console.error`.
++
++In every other case, the function returns `c.body()` with the bytes of
++`PLACEHOLDER`, the status 200, the `Content-Type` `image/svg+xml`, and the
++`Cache-Control` `no-store`.
++
++## 17. The page frame: `src/web/pages/layout.ts`
++
++The file `src/web/pages/layout.ts` exports the type `Html`. It is an
++`HtmlEscapedString`, or a `Promise` of one.
++
++The function `renderLayout({ title, main })` returns HTML that it builds with
++`html` from `hono/html`. The HTML starts with the doctype and an `<html>` tag
++with `lang="en"`. The `<head>` holds a `<meta>` tag with the charset `utf-8`,
++a `<meta>` tag for the viewport, the `<title>` with `title`, and a `<link>`
++to the stylesheet `/static/styles.css`. The `<body>` holds a `<header>` with
++the `<h1>` `Kettlebird` and a `<p>` with `Loose-leaf tea, teapots and cups.`
++After the header comes `<main>`, which holds `main`.
++
++## 18. The pages: `src/web/pages/`
++
++### The store page: `store-page.ts`
++
++The constant `PLACEHOLDER_URL` is `/static/placeholder.svg`.
++
++The function `renderStorePage(model)` looks at `model.groups`. If the list is
++empty, `main` is a `<p>` with the class `empty` and the text `No products
++yet`. Else `main` has one `<section>` for each group. The section has the
++class `group` and an `aria-labelledby` of `group-` and the code. It holds an
++`<h2>` with the id `group-` and the code, and with the heading as its text.
++It holds a `<ul>` with the class `products`, with one item from
++`renderProduct()` for each product. The function returns `renderLayout()`
++with the title `Kettlebird — tea, teapots and cups` and with `main`.
++
++The function `renderProduct(product)` makes `src`. It is `/photos/` and the
++id when the product has a photo, and `PLACEHOLDER_URL` when it has none. It
++reads the `unit` from `groupByCode(product.groupCode)`. It calls
++`stockMark(product.stock)`. It returns an `<li>` with the class `product`.
++The item holds an `<img>` with `src`, the name as `alt`, the width 800 and
++the height 600. It holds an `<h3>` with the name, a `<p>` with the class
++`text` and the short text, a `<p>` with the class `price`, and a `<p>` with
++the class `stock`. The price paragraph holds `formatPrice(product.priceCzk)`,
++a space, and a `<span>` with the class `unit` and the unit. The stock
++paragraph also has the class name of the stock mark, and it holds the text of
++the stock mark.
++
++### The closed page: `closed-page.ts`
++
++The function `renderClosedPage()` returns `renderLayout()` with the title
++`Kettlebird — closed for a moment`. Its `main` is a `<p>` with the class
++`closed` and the text `The store is closed for a moment. Please try again
++later.`
++
++### The not-found page: `not-found-page.ts`
++
++The function `renderNotFoundPage()` returns `renderLayout()` with the title
++`Kettlebird — page not found`. Its `main` is a `<p>` with the text `This page
++does not exist.` and a `<p>` with a link to `/` that says `Go to the store`.
++
++## 19. From start to "running", once more
++
++This part repeats the path of a start through the files above.
++
++1. `bin/start.mjs` checks the Node.js version, changes the working folder,
++   and imports `src/main.ts`.
++2. `src/main.ts` calls `readConfig()` from `src/config.ts`.
++3. `start()` calls `openDatabase()` from `src/db/database.ts`.
++4. `start()` calls `migrate()` from `src/db/migrations.ts`. When the version
++   of the data file is not `SCHEMA_VERSION` yet, `migrate()` calls
++   `readSamples()` and `checkSamples()`, and writes the products in one
++   transaction.
++5. `start()` calls `createCatalogStore()` and `createApp()`.
++6. `start()` calls `serve()`. When the server listens, the store prints
++   `firstStart()` if samples were loaded, and then `running()`.
++7. A signal `SIGINT`, `SIGTERM` or `SIGHUP` runs `stop`, which closes the
++   server and the data file, prints `stopped()`, and ends the process with
++   the code 0.
++
++## 20. From a request to the store page, once more
++
++This part repeats the path of a request for `/` through the files above.
++
++1. The `GET /` handler in `src/web/app.ts` calls `store.listProducts()`.
++2. `listProducts()` in `src/db/catalog-store.ts` runs the `list` statement
++   and returns the products.
++3. `buildStorePage()` in `src/catalog/page-model.ts` puts the products into
++   their groups and sorts each group.
++4. `renderStorePage()` in `src/web/pages/store-page.ts` makes the HTML of the
++   groups. For each product, `renderProduct()` uses `groupByCode()`,
++   `stockMark()` and `formatPrice()`.
++5. `renderLayout()` in `src/web/pages/layout.ts` puts the page frame around
++   it.
++6. The handler returns the page with the status 200.
++7. For each product with a photo, the page has an `<img>` with the address
++   `/photos/` and the id. `photoHandler()` in `src/web/photo-route.ts`
++   answers these requests with `store.getPhoto()`.
+diff --git a/src/catalog/page-model.ts b/src/catalog/page-model.ts
+index 2ee7670..5d09214 100644
+--- a/src/catalog/page-model.ts
++++ b/src/catalog/page-model.ts
+@@ -1,31 +1,54 @@
+ // What the store page shows, before it becomes HTML
+ // (FR-002, FR-004, FR-015, research R9).
++// Import GROUPS and the type GroupCode from ./groups.ts.
+ import { GROUPS, type GroupCode } from './groups.ts';
++// Import the type Product from ./product.ts.
+ import type { Product } from './product.ts';
+ 
++// Export the type StorePageGroup.
+ export type StorePageGroup = {
++  // The code is a GroupCode.
+   code: GroupCode;
++  // The heading is a string.
+   heading: string;
++  // The products are a list of Product.
+   products: Product[];
++  // End of the type StorePageGroup.
+ };
+ 
++// Export the type StorePage.
+ export type StorePage = {
+   /** The groups that have products, in the order of FR-002. Empty when the store has no products. */
++  // The groups are a list of StorePageGroup.
+   groups: StorePageGroup[];
++  // End of the type StorePage.
+ };
+ 
+ /** SQLite sorts by bytes. This sorts the English way: case and accents do not count, numbers by value. */
++// Set byName to a new Intl.Collator for 'en' with sensitivity 'base' and numeric true.
+ const byName = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
+ 
++// Export the function buildStorePage, which takes products and returns a StorePage.
+ export function buildStorePage(products: readonly Product[]): StorePage {
++  // Set groups to an empty list of StorePageGroup.
+   const groups: StorePageGroup[] = [];
++  // Loop over every group of GROUPS.
+   for (const group of GROUPS) {
++    // Set inGroup from products.
+     const inGroup = products
++      // Filter the products whose groupCode equals group.code.
+       .filter((p) => p.groupCode === group.code)
++      // Sort with byName.compare of the names, or with a.id minus b.id.
+       .sort((a, b) => byName.compare(a.name, b.name) || a.id - b.id);
++    // If inGroup.length is above 0.
+     if (inGroup.length > 0) {
++      // Push the code, the heading and the products to groups.
+       groups.push({ code: group.code, heading: group.heading, products: inGroup });
++      // End of the if.
+     }
++    // End of the loop.
+   }
++  // Return an object with groups.
+   return { groups };
++  // End of the function buildStorePage.
+ }
+diff --git a/src/config.ts b/src/config.ts
+index ee873a9..ce33036 100644
+--- a/src/config.ts
++++ b/src/config.ts
+@@ -1,57 +1,100 @@
+ // The store's settings (contracts/operator.md → Settings).
+ // Every setting has a default. The owners never set them.
++// Import path from node:path.
+ import path from 'node:path';
+ 
++// Export the type Config.
+ export type Config = {
+   /** Port to listen on. */
++  // The port is a number.
+   port: number;
+   /** Address to listen on. */
++  // The host is a string.
+   host: string;
+   /** Absolute path of the data file. */
++  // The dbPath is a string.
+   dbPath: string;
+   /** Absolute path of the folder with products.json and photos/. */
++  // The samplesDir is a string.
+   samplesDir: string;
+   /** The address that the messages show, for example http://localhost:4545. */
++  // The url is a string.
+   url: string;
+   /** The data file path for messages: relative to the store folder when inside it. */
++  // The dbLabel is a string.
+   dbLabel: string;
+   /** The samples folder path for messages: relative to the store folder when inside it. */
++  // The samplesLabel is a string.
+   samplesLabel: string;
++  // End of the type Config.
+ };
+ 
++// Declare the constant DEFAULTS.
+ const DEFAULTS = {
++  // PORT is '4545'.
+   PORT: '4545',
++  // HOST is '127.0.0.1'.
+   HOST: '127.0.0.1',
++  // KETTLEBIRD_DB is 'data/kettlebird.db'.
+   KETTLEBIRD_DB: 'data/kettlebird.db',
++  // KETTLEBIRD_SAMPLES is 'samples'.
+   KETTLEBIRD_SAMPLES: 'samples',
++  // End of DEFAULTS, as const.
+ } as const;
+ 
+ /** Reads the settings. The working folder is always the store folder (bin/start.mjs). */
++// Export the function readConfig, which takes env and returns a Config.
+ export function readConfig(env: NodeJS.ProcessEnv = process.env): Config {
++  // Set storeDir to process.cwd().
+   const storeDir = process.cwd();
++  // Set portText to env.PORT or DEFAULTS.PORT.
+   const portText = env.PORT || DEFAULTS.PORT;
++  // Set port to the Number of portText.
+   const port = Number(portText);
++  // If portText is not only digits, or port is below 1, or port is above 65535.
+   if (!/^[0-9]+$/.test(portText) || port < 1 || port > 65_535) {
++    // Throw a new Error about PORT with portText.
+     throw new Error(`PORT must be a whole number from 1 to 65535, not "${portText}".`);
++    // End of the if.
+   }
++  // Set host to env.HOST or DEFAULTS.HOST.
+   const host = env.HOST || DEFAULTS.HOST;
++  // Set dbPath to path.resolve of storeDir and env.KETTLEBIRD_DB or its default.
+   const dbPath = path.resolve(storeDir, env.KETTLEBIRD_DB || DEFAULTS.KETTLEBIRD_DB);
++  // Set samplesDir to path.resolve of storeDir and env.KETTLEBIRD_SAMPLES or its default.
+   const samplesDir = path.resolve(storeDir, env.KETTLEBIRD_SAMPLES || DEFAULTS.KETTLEBIRD_SAMPLES);
++  // Return an object.
+   return {
++    // The port.
+     port,
++    // The host.
+     host,
++    // The dbPath.
+     dbPath,
++    // The samplesDir.
+     samplesDir,
++    // The url is http://localhost and the port.
+     url: `http://localhost:${port}`,
++    // The dbLabel is label of storeDir and dbPath.
+     dbLabel: label(storeDir, dbPath),
++    // The samplesLabel is label of storeDir and samplesDir.
+     samplesLabel: label(storeDir, samplesDir),
++    // End of the object.
+   };
++  // End of the function readConfig.
+ }
+ 
++// The function label takes storeDir and target and returns a string.
+ function label(storeDir: string, target: string): string {
++  // Set relative to path.relative of storeDir and target.
+   const relative = path.relative(storeDir, target);
++  // If relative is empty, or starts with '..', or is absolute.
+   if (relative === '' || relative.startsWith('..') || path.isAbsolute(relative)) {
++    // Return target.
+     return target;
++    // End of the if.
+   }
++  // Return relative.
+   return relative;
++  // End of the function label.
+ }
+diff --git a/src/db/database.ts b/src/db/database.ts
+index b52a842..88c9e7b 100644
+--- a/src/db/database.ts
++++ b/src/db/database.ts
+@@ -1,55 +1,96 @@
+ // Opens the one data file of the store (research R3, R5).
+ // All SQL of the store lives in src/db/, so a change in node:sqlite touches one folder.
++// Import fs from node:fs.
+ import fs from 'node:fs';
++// Import path from node:path.
+ import path from 'node:path';
++// Import DatabaseSync from node:sqlite.
+ import { DatabaseSync } from 'node:sqlite';
++// Import StartError from ../messages.ts.
+ import { StartError } from '../messages.ts';
+ 
++// Export the type DatabaseSync.
+ export type { DatabaseSync };
+ 
+ /**
+  * Opens the data file, and makes its folder if it is missing.
+  * Throws StartError `db-not-writable` or `db-unreadable`.
+  */
++// Export the function openDatabase, which takes dbPath and returns a DatabaseSync.
+ export function openDatabase(dbPath: string): DatabaseSync {
++  // Set dir to path.dirname of dbPath.
+   const dir = path.dirname(dbPath);
++  // Start a try block.
+   try {
++    // Call fs.mkdirSync with dir and recursive true.
+     fs.mkdirSync(dir, { recursive: true });
++    // Call fs.accessSync with dbPath if it exists, else with dir, and with fs.constants.W_OK.
+     fs.accessSync(fs.existsSync(dbPath) ? dbPath : dir, fs.constants.W_OK);
++    // Catch the error.
+   } catch (error) {
++    // Throw a new StartError 'db-not-writable' with the error as the cause.
+     throw new StartError('db-not-writable', { cause: error });
++    // End of the catch block.
+   }
+ 
++  // Declare db, a DatabaseSync or undefined.
+   let db: DatabaseSync | undefined;
++  // Start a try block.
+   try {
++    // Set db to a new DatabaseSync of dbPath.
+     db = new DatabaseSync(dbPath);
++    // Execute PRAGMA foreign_keys = ON.
+     db.exec('PRAGMA foreign_keys = ON');
+     // DELETE, not WAL: when the store is stopped, the .db file alone is complete.
++    // Execute PRAGMA journal_mode = DELETE.
+     db.exec('PRAGMA journal_mode = DELETE');
++    // Execute PRAGMA synchronous = FULL.
+     db.exec('PRAGMA synchronous = FULL');
++    // Call userVersion with db.
+     userVersion(db);
++    // Return db.
+     return db;
++    // Catch the error.
+   } catch (error) {
++    // If db is open, close db.
+     if (db?.isOpen) db.close();
++    // Throw a new StartError 'db-unreadable' with the error as the cause.
+     throw new StartError('db-unreadable', { cause: error });
++    // End of the catch block.
+   }
++  // End of the function openDatabase.
+ }
+ 
+ /** The schema version of the data file (data-model.md → Database settings and version). */
++// Export the function userVersion, which takes db and returns a number.
+ export function userVersion(db: DatabaseSync): number {
++  // Set row to the result of PRAGMA user_version.
+   const row = db.prepare('PRAGMA user_version').get();
++  // Return the Number of row.user_version, or of 0.
+   return Number(row?.user_version ?? 0);
++  // End of the function userVersion.
+ }
+ 
+ /** Runs fn in one transaction. On an error, it rolls back and throws again. */
++// Export the function transaction, which takes db and fn and returns T.
+ export function transaction<T>(db: DatabaseSync, fn: () => T): T {
++  // Execute BEGIN IMMEDIATE.
+   db.exec('BEGIN IMMEDIATE');
++  // Start a try block.
+   try {
++    // Set result to fn().
+     const result = fn();
++    // Execute COMMIT.
+     db.exec('COMMIT');
++    // Return result.
+     return result;
++    // Catch the error.
+   } catch (error) {
++    // If db is in a transaction, execute ROLLBACK.
+     if (db.isTransaction) db.exec('ROLLBACK');
++    // Throw the error.
+     throw error;
++    // End of the catch block.
+   }
++  // End of the function transaction.
+ }
+diff --git a/src/web/photo-route.ts b/src/web/photo-route.ts
+index d565c6a..207b9fe 100644
+--- a/src/web/photo-route.ts
++++ b/src/web/photo-route.ts
+@@ -1,35 +1,62 @@
+ // GET /photos/:id (contracts/http-routes.md, FR-013, research R13).
+ // With no browser JavaScript, the server is the place to swap a photo that
+ // cannot load for the placeholder.
++// Import fs from node:fs.
+ import fs from 'node:fs';
++// Import the type Context from hono.
+ import type { Context } from 'hono';
++// Import the type CatalogStore from ../db/catalog-store.ts.
+ import type { CatalogStore } from '../db/catalog-store.ts';
+ 
++// Set PLACEHOLDER to the bytes of ../../public/placeholder.svg, read with fs.readFileSync.
+ const PLACEHOLDER = fs.readFileSync(new URL('../../public/placeholder.svg', import.meta.url));
+ 
+ /** A product id: a whole number from 1, with no leading 0. */
++// Set PRODUCT_ID to a regular expression: 1 to 9, then any digits.
+ const PRODUCT_ID = /^[1-9][0-9]*$/;
+ 
++// Export the function photoHandler, which takes store.
+ export function photoHandler(store: CatalogStore) {
++  // Return a function that takes c and returns a Response.
+   return (c: Context): Response => {
++    // Set idText to the param 'id' of the request, or to an empty string.
+     const idText = c.req.param('id') ?? '';
++    // If PRODUCT_ID matches idText.
+     if (PRODUCT_ID.test(idText)) {
++      // Start a try block.
+       try {
++        // Set photo to store.getPhoto of the Number of idText.
+         const photo = store.getPhoto(Number(idText));
++        // If there is a photo.
+         if (photo) {
++          // Return c.body with the photo bytes as a new Uint8Array and the status 200.
+           return c.body(new Uint8Array(photo.bytes), 200, {
++            // The Content-Type is photo.mimeType.
+             'Content-Type': photo.mimeType,
++            // The Cache-Control is 'public, max-age=300'.
+             'Cache-Control': 'public, max-age=300',
++            // End of the headers and of the call.
+           });
++          // End of the if.
+         }
++        // Catch the error.
+       } catch (error) {
++        // Call console.error with the error.
+         console.error(error);
++        // End of the catch block.
+       }
++      // End of the if.
+     }
+     // no-store, so a real photo shows as soon as it can load.
++    // Return c.body with PLACEHOLDER as a new Uint8Array and the status 200.
+     return c.body(new Uint8Array(PLACEHOLDER), 200, {
++      // The Content-Type is 'image/svg+xml'.
+       'Content-Type': 'image/svg+xml',
++      // The Cache-Control is 'no-store'.
+       'Cache-Control': 'no-store',
++      // End of the headers and of the call.
+     });
++    // End of the returned function.
+   };
++  // End of the function photoHandler.
+ }

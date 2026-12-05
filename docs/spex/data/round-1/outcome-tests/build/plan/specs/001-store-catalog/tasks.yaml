@@ -1,0 +1,249 @@
+feature: "001"
+approvals:
+  tasks: 6138fb28840cc1ac
+  spec: 382740de34e3de3a
+  requirements: 534a956d75ae7834
+approach: >-
+  One Node.js app in TypeScript that Node runs as it is (type stripping, no build step), with no new npm package: node:http serves the store, node:sqlite keeps every product in one SQLite file. `npm start` runs src/main.ts: it reads PORT and DATA_FILE, checks the port, listens, and only then opens the data file; a missing file is created with the 10 seed products, an existing one is used as it is. Each request to / reads the products from the data file, and src/page.ts renders the whole store page on the server, with no client script: 5 group sections in a fixed order, products A to Z, each with its photo, short text, price as "<n> CZK" and its stock mark. The 10 photos are SVG drawings kept in public/photos and served under /photos/. Every other address answers 404. A port in use ends the start with exit code 1 before the data file is touched; SIGINT or SIGTERM closes the data file, so a stopped store is one file, which .gitignore keeps out of git.
+boundaries:
+  always:
+    - Write TypeScript that plain node runs (D1); imports name the .ts file.
+    - Resolve every relative path from the store folder (D2), never from the process working folder.
+    - Put unit tests next to the code as src/<name>.test.ts on node:test, run by npm run test:unit; every data file a unit test makes lives in a folder from mkdtempSync.
+    - HTML-escape every product field before it goes into the page (D7).
+  never:
+    - Add an npm package, a build step, a bundler or a script that runs in the browser.
+    - Turn on WAL or any SQLite journal mode that leaves a second file next to the data file.
+    - Load anything from another site; every photo is a file of this repo.
+    - Write under specs/, .spex/, tests/acceptance/ or .github/.
+design:
+  modules:
+    - id: M1
+      path: src/catalog.ts
+      role: The Product and Group types, the group order and the 10 products of the seed.
+    - id: M2
+      path: src/datafile.ts
+      role: Opens the one SQLite data file, creates and seeds it on the first start, lists the products, closes it.
+    - id: M3
+      path: src/page.ts
+      role: Renders the HTML of the store page from a list of products, and the price text.
+    - id: M4
+      path: src/settings.ts
+      role: The store folder, and the port, data file and photos folder from PORT and DATA_FILE.
+    - id: M5
+      path: src/server.ts
+      role: The HTTP routes of the store, / and /photos/, and 404 for every other address.
+    - id: M6
+      path: src/main.ts
+      role: The entry of npm start; checks the port, listens, opens the data file, stops on SIGINT and SIGTERM.
+    - id: M7
+      path: public/photos/
+      role: The 10 product photos, SVG drawings made for this repo.
+  entities:
+    - id: E1
+      name: Product
+      fields:
+        - "id: number, the INTEGER PRIMARY KEY of the products table"
+        - "name: string, unique, exactly as the seed gives it (Da Hong Pao, Cast-iron teapot)"
+        - "group: Group (E2)"
+        - "text: string, the short text"
+        - "priceCzk: number, a whole number of koruna, 0 or more"
+        - "stock: number, the pieces the shop has, a whole number, 0 or more"
+        - "photo: string, the file name of its photo (D4), as sencha.svg"
+    - id: E2
+      name: Group
+      schema: >-
+        type Group = "Green" | "Black" | "Oolong" | "Herbal" | "Teapots and cups"; GROUPS lists the 5 in exactly this order, the order of the store page.
+    - id: E3
+      name: products table
+      schema: >-
+        CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE, group_name TEXT NOT NULL CHECK (group_name IN ('Green', 'Black', 'Oolong', 'Herbal', 'Teapots and cups')), short_text TEXT NOT NULL, price_czk INTEGER NOT NULL CHECK (price_czk >= 0), stock INTEGER NOT NULL CHECK (stock >= 0), photo TEXT NOT NULL); a new data file also gets PRAGMA user_version = 1. Columns map to E1 as group_name to group, short_text to text, price_czk to priceCzk.
+  decisions:
+    - id: D1
+      text: >-
+        Node runs the .ts files as they are (type stripping): no build step, no new npm package, only node: modules (node:http, node:sqlite, node:fs, node:path, node:net). Imports name the .ts file, types come in with import type, and the code uses no enum, namespace or parameter property. package.json has "type": "module".
+      why: >-
+        The spec picks one Node.js app in TypeScript with no build step and the SQLite of Node. Node v26.1.0 on this machine strips types and loads node:sqlite with no flag; without "type": "module" it prints a MODULE_TYPELESS_PACKAGE_JSON warning on every start (checked on this machine).
+    - id: D2
+      text: >-
+        STORE_DIR is the folder of package.json, resolve(import.meta.dirname, "..") from src. PORT unset or empty gives 3000; any other value must be a whole number from 1 to 65535, else the start prints that PORT must be one and exits with code 1. DATA_FILE unset or empty gives data/kettlebird.db under STORE_DIR; a relative path is resolved from STORE_DIR; an absolute path is used as it is. The photos folder is public/photos under STORE_DIR.
+      why: >-
+        contracts/start.md, Settings. npm start runs in the store folder, but a test may start src/main.ts from another folder, and the data file must still land in the store folder.
+    - id: D3
+      text: >-
+        openDataFile(path): no file at path, then create its folder (recursive), open it, create the E3 table, set user_version 1 and insert the 10 SEED products, all in one transaction. A file at path: open it as it is; never read SEED, never insert. The SQLite journal stays the default (DELETE), never WAL, so a closed data file is the only file in its folder.
+      why: >-
+        contracts/start.md, What a start does and Stop. The one file is the full backup; user_version lets a later feature change the tables of a file that exists.
+    - id: D4
+      text: >-
+        One SVG photo per product in public/photos, named by the product name in lower case with each space as a dash: gunpowder.svg, sencha.svg, assam.svg, darjeeling.svg, da-hong-pao.svg, tieguanyin.svg, chamomile.svg, peppermint.svg, cast-iron-teapot.svg, porcelain-cup.svg. Product.photo holds that file name; the page shows it at /photos/ plus the file name; the server sends it with the Content-Type image/svg+xml.
+      why: >-
+        An SVG drawing is made for this repo as text, with nothing taken from the web, and image/svg+xml starts with image/ as the store-page contract asks.
+    - id: D5
+      text: >-
+        src/main.ts checks the port, then listens on it with no host (dual stack, so localhost answers on IPv4 and IPv6), and opens the data file only in the listening callback. The port is in use when a TCP connect to 127.0.0.1 or to ::1 on that port succeeds within 300 ms, or when listen fails with EADDRINUSE.
+      why: >-
+        A port in use must not create or change the data file. On this machine a listener on 127.0.0.1, ::1 or 0.0.0.0 does not make a Node listen with no host fail (checked on this machine), so the connect check is needed.
+    - id: D6
+      text: >-
+        Only GET and HEAD are served. The path / (any query ignored) answers 200 with Content-Type text/html; charset=utf-8 and the page rendered from the products read on this request. /photos/ plus a name that matches ^[a-z0-9-]+\.svg$ and is a file in the photos folder answers 200 with image/svg+xml and the file bytes. Everything else, other methods included, answers 404 with text/plain; charset=utf-8 and the body Not found. No path outside the photos folder is ever read.
+      why: >-
+        contracts/store-page.md: GET /, GET /photos/ and any other address is 404; each later feature adds its own addresses.
+    - id: D7
+      text: >-
+        The store page is whole in the HTML the server sends: no script, no asset from another site; a short inline style is allowed. Every product field is HTML-escaped (the characters & < > " and ') before it goes into text or an attribute.
+      why: >-
+        Script tests read the page over HTTP only, so what a visitor sees must be in the HTML; from 007 on the texts come from the back office, not from the seed.
+tasks:
+  - id: T01
+    title: The catalog types, the seed and the one SQLite data file
+    kind: foundational
+    requirements: []
+    depends_on: []
+    parallel_group: foundation
+    paths:
+      - src/catalog.ts
+      - src/datafile.ts
+      - src/datafile.test.ts
+      - package.json
+      - .gitignore
+    context:
+      - specs/001-store-catalog/contracts/start.md
+      - package.json
+      - .gitignore
+    design: [E1, E2, E3, D1, D3, D4]
+    interfaces:
+      produces:
+        - 'export type Group = "Green" | "Black" | "Oolong" | "Herbal" | "Teapots and cups" (src/catalog.ts)'
+        - 'export const GROUPS: readonly Group[] (src/catalog.ts)'
+        - 'export interface Product { id: number; name: string; group: Group; text: string; priceCzk: number; stock: number; photo: string } (src/catalog.ts)'
+        - 'export const SEED: readonly Omit<Product, "id">[] (src/catalog.ts)'
+        - 'export interface DataFile { db: DatabaseSync; listProducts(): Product[]; close(): void } (src/datafile.ts)'
+        - 'export function openDataFile(path: string): DataFile (src/datafile.ts)'
+        - 'npm run test:unit runs node --test on src/**/*.test.ts'
+    instructions: >-
+      Write src/catalog.ts: Group and GROUPS (E2), the Product interface (E1), and SEED, the 10 products of the seed table in start.md, with name, group, price, stock and short text copied character for character, and photo as D4 says. Write src/datafile.ts on DatabaseSync from node:sqlite: openDataFile(path) as D3 says, with the table of E3. It returns a DataFile: db (the DatabaseSync, for later features), listProducts() (every row mapped to a Product, in id order) and close(). In package.json add "type": "module" and the script "test:unit": "node --test 'src/**/*.test.ts'"; keep test:acceptance and change no dependency. In .gitignore add the line data/ under a comment that says it holds the data file of the store. Write src/datafile.test.ts on node:test, in a folder from mkdtempSync: a path in a folder that does not exist yet gets the folder, the file and 10 products equal to SEED; a second open of that file, after an UPDATE of one stock, returns the stored stock and still 10 products; after close() the folder holds only the data file.
+    done_when: >-
+      `npm run test:unit` exits 0, and its tests in src/datafile.test.ts show that openDataFile on a missing path makes the folder and a file with the 10 SEED products, and on an existing file keeps the stored rows.
+    status: todo
+  - id: T02
+    title: The 10 product photos, drawn as SVG files for this repo
+    kind: foundational
+    requirements: []
+    depends_on: []
+    parallel_group: foundation
+    paths:
+      - public/photos/
+    context:
+      - specs/001-store-catalog/contracts/start.md
+    design: [D4]
+    instructions: >-
+      Draw the 10 product photos as SVG files in public/photos, named as D4 says, one for each product of the seed table in start.md. Make each drawing here, as SVG text: no copied image, path or font, no embedded raster, no href to another site, no script. A simple flat picture of the product: for each of the 8 teas its dry leaves in a small heap or bowl, each tea in its own colours and shapes (the rolled pellets of Gunpowder, the needles of Sencha, the dark leaves of Assam, the white and yellow flowers of Chamomile, the green leaves of Peppermint, and so on), a black cast-iron teapot, and a white porcelain cup with no handle. Every file: a root svg element with xmlns="http://www.w3.org/2000/svg", viewBox="0 0 400 300", width="400" and height="300", a title element with the product name, well-formed XML, under 8 KB, and no text that shows a price or a stock.
+    done_when: >-
+      public/photos holds exactly the 10 files that D4 names, each a well-formed SVG whose root svg element declares the SVG namespace and a viewBox.
+    status: todo
+  - id: T03
+    title: Render the store page HTML from the products
+    kind: foundational
+    requirements: []
+    depends_on: [T01]
+    paths:
+      - src/page.ts
+      - src/page.test.ts
+    context:
+      - specs/001-store-catalog/contracts/store-page.md
+      - src/catalog.ts
+    design: [E1, E2, D1, D4, D7]
+    interfaces:
+      consumes:
+        - 'export const GROUPS: readonly Group[] (src/catalog.ts)'
+        - 'export interface Product { id: number; name: string; group: Group; text: string; priceCzk: number; stock: number; photo: string } (src/catalog.ts)'
+        - 'export const SEED: readonly Omit<Product, "id">[] (src/catalog.ts)'
+      produces:
+        - 'export function formatPrice(priceCzk: number): string (src/page.ts)'
+        - 'export function renderStorePage(products: readonly Product[]): string (src/page.ts)'
+    instructions: >-
+      Write src/page.ts. formatPrice(priceCzk) is the whole number, one space and CZK: "109 CZK", "1290 CZK", never a mark between the thousands. renderStorePage(products) returns the whole HTML document that store-page.md shows, with exactly the parts and attributes named there: html lang en, meta charset utf-8, title and one h1 Kettlebird; one section data-group per group in GROUPS order, all 5 even when one is empty, each with its h2; in it one article data-product per product of that group, sorted by name with localeCompare(other, "en"); in each article, once each: img with src "/photos/" plus photo and alt the name, h3 the name, p data-text, p data-price with formatPrice, p data-stock with "In stock" for a stock of 1 or more and "Out of stock" for 0, never the number. Escape as D7 says. A short inline style for a readable grid is welcome. Write src/page.test.ts on node:test with SEED (ids added): 5 sections in GROUPS order with 2 articles each, A-to-Z order inside each, Sencha shows "189 CZK", Da Hong Pao is the one "Out of stock", no stock count shows, and a name with < and & comes out escaped.
+    done_when: >-
+      `node --test src/page.test.ts` exits 0, with tests showing that renderStorePage of the 10 seed products gives 5 data-group sections in the order Green, Black, Oolong, Herbal, Teapots and cups, with 2 articles each in A-to-Z order.
+    status: todo
+  - id: T04
+    title: npm start serves the store page and its photos, from the data file
+    kind: story
+    requirements:
+      - REQ-001-001
+      - REQ-001-002
+      - REQ-001-003
+      - REQ-001-004
+      - REQ-001-005
+      - REQ-001-006
+      - REQ-001-007
+      - REQ-001-008
+      - REQ-001-009
+      - REQ-001-010
+      - REQ-001-011
+      - REQ-001-012
+      - REQ-001-013
+      - REQ-001-014
+      - REQ-001-015
+      - REQ-001-017
+      - REQ-001-019
+    depends_on: [T01, T02, T03]
+    paths:
+      - src/settings.ts
+      - src/server.ts
+      - src/server.test.ts
+      - src/main.ts
+      - package.json
+    context:
+      - specs/001-store-catalog/contracts/store-page.md
+      - specs/001-store-catalog/contracts/start.md
+      - src/catalog.ts
+      - src/datafile.ts
+      - src/page.ts
+      - package.json
+    design: [E1, D1, D2, D3, D4, D5, D6]
+    interfaces:
+      consumes:
+        - 'export interface Product { id: number; name: string; group: Group; text: string; priceCzk: number; stock: number; photo: string } (src/catalog.ts)'
+        - 'export const SEED: readonly Omit<Product, "id">[] (src/catalog.ts)'
+        - 'export function openDataFile(path: string): DataFile (src/datafile.ts)'
+        - 'export function renderStorePage(products: readonly Product[]): string (src/page.ts)'
+      produces:
+        - 'export const STORE_DIR: string (src/settings.ts)'
+        - 'export interface Settings { port: number; dataFile: string; photosDir: string } (src/settings.ts)'
+        - 'export function readSettings(env: Record<string, string | undefined>): Settings (src/settings.ts)'
+        - 'export function createStoreServer(options: { listProducts: () => Product[]; photosDir: string }): Server (src/server.ts, Server of node:http)'
+        - 'npm start runs node src/main.ts'
+    instructions: >-
+      Write src/settings.ts: STORE_DIR and readSettings(env) as D2 says; a bad PORT makes it throw an Error whose message names PORT. Write src/server.ts: createStoreServer({ listProducts, photosDir }) on node:http, with the routes of D6 and the page from renderStorePage. Write src/main.ts, the entry of npm start: readSettings(process.env), and on its Error print the message to stderr and exit with code 1; createStoreServer with a listProducts that reads the open data file; listen as D5 says, with no host; in the listening callback openDataFile(dataFile), then print "Kettlebird runs at http://localhost:<port>/" and the data file path. The port check of D5 and the stop on signals come in T05; leave one clear place for each. In package.json add the script "start": "node src/main.ts". Write src/server.test.ts on node:test: a server on port 0 with the SEED products (ids added) and the real photos folder answers / with 200 and text/html; charset=utf-8, each of the 10 photo src values with 200 and image/svg+xml, and /basket, /products/sencha, /search?q=sencha, /photos/../package.json and POST / with 404; and readSettings of {} gives port 3000 and the default data file of D2, and a relative DATA_FILE resolves from STORE_DIR.
+    done_when: >-
+      With PORT=3107 and DATA_FILE set to a path that does not exist yet, `npm start` answers GET http://localhost:3107/ within 5 seconds with status 200 and text/html that holds the 10 seed products in 5 data-group sections, each photo src on that page answers 200 with an image/ content type, and GET /basket answers 404.
+    status: todo
+  - id: T05
+    title: A port in use stops the start with exit code 1; a stop leaves one data file
+    kind: story
+    requirements:
+      - REQ-001-016
+      - REQ-001-018
+    depends_on: [T04]
+    paths:
+      - src/main.ts
+      - src/main.test.ts
+    context:
+      - specs/001-store-catalog/contracts/start.md
+      - src/main.ts
+      - src/settings.ts
+      - src/datafile.ts
+      - src/server.ts
+    design: [D1, D2, D3, D5]
+    interfaces:
+      consumes:
+        - 'export function readSettings(env: Record<string, string | undefined>): Settings (src/settings.ts)'
+        - 'export function createStoreServer(options: { listProducts: () => Product[]; photosDir: string }): Server (src/server.ts, Server of node:http)'
+        - 'export function openDataFile(path: string): DataFile (src/datafile.ts)'
+    instructions: >-
+      In src/main.ts add the port check of D5 before listen: a TCP connect with node:net to 127.0.0.1 and to ::1 on the port, each with a 300 ms limit. An answer from either, or EADDRINUSE from listen, means the port is in use: print to stderr "Port <port> is in use. Stop the program that uses it, or start the store on another port: PORT=<port + 1> npm start" and exit with code 1, before openDataFile runs, so no data file is made or changed. A connect error or a time-out means the port is free. Stop: on SIGINT and on SIGTERM, close the server and every open connection (closeAllConnections), call close() on the data file, print "Kettlebird stopped" and exit with code 0. Write src/main.test.ts on node:test; it spawns process.execPath with src/main.ts, PORT on a free port and DATA_FILE in a folder from mkdtempSync: (a) once / answers 200, SIGINT gives exit code 0 and the folder holds only the data file, and a copy of it as the DATA_FILE of a second start shows the same 10 products; (b) with a net server of the test listening on 127.0.0.1 at the port, the child exits with code 1 within 5 s, its stderr names the port, and no file exists at DATA_FILE; (c) the same with the net server listening on the port with no host.
+    done_when: >-
+      With another program listening on port 3108, `PORT=3108 npm start` exits with code 1 within 5 seconds and prints 3108, and a store stopped with SIGINT leaves the folder of its DATA_FILE holding only that one file.
+    status: todo

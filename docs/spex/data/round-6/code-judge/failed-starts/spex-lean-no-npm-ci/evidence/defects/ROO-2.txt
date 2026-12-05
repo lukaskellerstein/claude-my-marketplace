@@ -1,0 +1,8 @@
+$ PYTHONDONTWRITEBYTECODE=1 clean/backend/.venv/bin/python -B -W ignore evidence/defects/helpers/roo2.py  (the tree's own code, four services as in clean/backend/tests/world.py)
+mark left 2025-10-15: 2025-10-15
+after return | family: ('Anna', 'left_on=2025-10-15') | place: active | student: True
+after return | billing parents: [{'id': '6ad04282-5c38-4ea9-ad1c-fd2c5b34b763', 'name': 'P Anna', 'email': 'anna@example.test', 'phone': '+420123'}]
+after daily job 2026-10-16 | family: None | place: None | student: False
+after daily job 2026-10-16 | billing parents: None
+
+WHY WRONG: a family with an active place (it came back) is deleted, with student, place and billing parents, because left_on was never cleared.

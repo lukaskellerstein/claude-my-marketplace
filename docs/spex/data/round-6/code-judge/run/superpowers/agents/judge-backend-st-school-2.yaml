@@ -1,0 +1,40 @@
+unit: backend/st_school
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: joining.py, line: 80, why: "waiting_list is called by no production code, only by a test" }
+      - { file: lessons.py, line: 11, why: "unused imports such as DayOff here, delete in joining.py, FreeTime in api_family.py and people.py, Participant in views.py" }
+      - { file: people.py, line: 140, why: "a local row() is a copy of views.row" }
+      - { file: lessons.py, line: 415, why: "the status tuple of joining.HOLDING is written out again, also in views.py" }
+      - { file: lessons.py, line: 274, why: "the lesson lengths 30, 45, 60 are repeated although setup.LENGTHS exists" }
+      - { file: joining.py, line: 352, why: "_tell builds the same event payload as _offered line for line" }
+  solid:
+    level: 3
+    reasons:
+      - { file: lessons.py, line: 411, why: "lessons imports joining inside the function to get round a cycle, and recounts and publishes enrolments itself" }
+      - { file: people.py, line: 79, why: "families module depends back on joining through a local import to end places and withdraw applications" }
+      - { file: calendar.py, line: 89, why: "the calendar module calls up into lessons, which imports calendar, so dependencies form a circle" }
+      - { file: api_office.py, line: 14, why: "one router module takes shared query and update logic from another router module" }
+      - { file: joining.py, line: 1, why: "one module holds applications, trials, slot creation, offers, re-enrolment, lapsing and changes of place" }
+      - { file: api_office.py, line: 126, why: "route handlers build queries and assemble view data themselves, mixed with calls to the domain modules" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: joining.py, line: 419, why: "change_place is a long function that removes, validates, creates, re-adds and publishes with one-letter names p and x" }
+      - { file: lessons.py, line: 150, why: "the name people holds participants and reads like the people module of the same package" }
+      - { file: joining.py, line: 44, why: "the variable waiting counts all open applications of a family, not those on the waiting list" }
+      - { file: stats.py, line: 20, why: "seen is keyed by lesson id or participant id and mixes marks with states, so it needs a second read" }
+      - { file: sample.py, line: 26, why: "load is one function of over a hundred lines with nested closures for every part of the sample school" }
+      - { file: calendar.py, line: 14, why: "the Easter computation uses letters a to m and ll with no note of the algorithm" }
+  simple:
+    level: 4
+    reasons:
+      - { file: joining.py, line: 80, why: "a waiting list query that no route or job needs; api_office computes positions on its own" }
+      - { file: models.py, line: 140, why: "a family_id property that reaches into the session, which no code of the service needs" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: models.py, line: 143, why: "an ORM model property imports object_session and queries inside, instead of a declared relationship" }
+      - { file: views.py, line: 14, why: "no ORM relationships, so related rows are fetched by hand one s.get at a time for every list row" }
+      - { file: api_office.py, line: 281, why: "routes return untyped dicts with no response models, and a path string picks the action" }

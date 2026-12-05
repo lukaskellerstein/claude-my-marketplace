@@ -1,0 +1,82 @@
+$ git ls-files (all files outside test/ and specs/)
+.agents/skills/beads/SKILL.md
+.agents/skills/beads/agents/openai.yaml
+.beads/.gitignore
+.beads/README.md
+.beads/config.yaml
+.beads/metadata.json
+.claude/hooks/worktree-create.sh
+.claude/hooks/worktree-guard.py
+.claude/hooks/worktree-remove.sh
+.claude/rules/worktree.md
+.claude/settings.json
+.codex/config.toml
+.codex/hooks.json
+.cursor/hooks.json
+.cursor/rules/beads.mdc
+.gitignore
+AGENTS.md
+CLAUDE.md
+IDEA.md
+README.md
+package-lock.json
+package.json
+seed/photos/black.svg
+seed/photos/green.svg
+seed/photos/herbal.svg
+seed/photos/oolong.svg
+seed/photos/teaware.svg
+src/account-command.ts
+src/account.ts
+src/accounts.ts
+src/admin-order-pages.ts
+src/admin-pages.ts
+src/admin.ts
+src/backup.ts
+src/basket-page.ts
+src/basket.ts
+src/checkout-page.ts
+src/checkout.ts
+src/config.ts
+src/confirmation-mail.ts
+src/db.ts
+src/fake-payment.ts
+src/html.ts
+src/http.ts
+src/legal-page.ts
+src/mail.ts
+src/main.ts
+src/order-pages.ts
+src/orders.ts
+src/outbox-mailer.ts
+src/payment.ts
+src/product-form.ts
+src/products.ts
+src/seed-data.ts
+src/seed.ts
+src/server.ts
+src/sessions.ts
+src/settings-form.ts
+src/settings-page.ts
+src/settings.ts
+src/sign-in-limit.ts
+src/store-page.ts
+src/texts.ts
+src/transaction.ts
+tsconfig.json
+$ grep -rniE "smtp|nodemailer|sendmail|stripe|gopay|comgate|paypal|adyen|fetch\(|https?\.request|net\.connect|createConnection|docker|deploy|vercel|heroku|fly\.io|nginx|systemd|pm2" src package.json
+exit 1 (1 = no match)
+$ grep -n "dependencies" -A3 package.json
+17:  "devDependencies": {
+18-    "@types/node": "^26.6.11",
+19-    "typescript": "^7.0.2"
+20-  }
+$ grep -n "new FakePayment\|new OutboxMailer" src/main.ts
+14:const server = createApp(db, { payment: new FakePayment(), mailer: new OutboxMailer(outboxDir()) });
+
+# Browser crawl of every page and link reachable on a signed-in own instance (http://127.0.0.1:4622), GET only:
+# pages: / , /basket, /checkout, /terms, /privacy, /admin, /admin/orders, /admin/orders/2026-0001, /admin/orders/2026-0002,
+#        /admin/settings, /admin/backup (download), /admin/products/new, /admin/products/1..15 (edit forms)
+# external links (http/https to another host): none
+# /checkout POST goes to /fake-pay/<id> on the same server (the test payment page with "Zaplatit" / "Zrušit platbu")
+# /admin/settings has: shipping charge, free-shipping limit, terms text, privacy text, sender e-mail of the confirmation mails; no payment keys, no SMTP server, no hosting or deploy setting

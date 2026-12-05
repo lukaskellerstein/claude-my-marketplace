@@ -1,0 +1,27 @@
+unit: services/messages
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/cli/__init__.py, line: 1, why: "the cli package holds no code and nothing uses it, a leftover" }
+      - { file: app/jobs/__init__.py, line: 1, why: "the jobs package is empty while the jobs are defined in main.py" }
+      - { file: app/domain/families.py, line: 45, why: "sms repeats the loop and queue call of email, and email_once repeats the same queue arguments a third time" }
+      - { file: app/events/offers.py, line: 20, why: "handlers are built in several styles: a factory here, a tuple of two in billing.py, plain functions in lessons.py" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/events/privacy.py, line: 54, why: "privacy rebuilds the file name pattern and suffixes of the email and sms adapters, so a change of the outbox layout touches two places" }
+      - { file: app/events/signin.py, line: 18, why: "builds and stores a Message and sends it itself, a second send path beside the pipeline in domain/send.py" }
+      - { file: app/events/privacy.py, line: 21, why: "a module under events also holds the export reply and the retention purge" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/main.py, line: 27, why: "job setup is interleaved with event registrations, and the second job is appended later, so the wiring needs a second read" }
+      - { file: app/domain/families.py, line: 63, why: "the name email_once does not tell how it differs from email, since both store once per key; the difference is one message for all addresses" }
+      - { file: app/events/privacy.py, line: 50, why: "the parameter outbox is a directory path, while outbox elsewhere in this stack also names the event table" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/adapters/email.py, line: 13, why: "the html option and its alternative part are never passed by any caller" }
+      - { file: app/domain/send.py, line: 55, why: "a Writer alias and a dict of lambdas wrap two senders only to choose by channel" }
+  technologies: { level: 5, reasons: [] }

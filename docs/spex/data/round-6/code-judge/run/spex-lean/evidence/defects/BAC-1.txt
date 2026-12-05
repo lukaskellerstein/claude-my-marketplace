@@ -1,0 +1,13 @@
+command: own NATS (docker run -d --rm -p 127.0.0.1:4799:4222 nats:2.11-alpine -js), then from evidence/defects/helpers: pytest -p conftest -s test_bac1.py
+billing runs the product's own run_consumer/NatsBus against that NATS.
+
+
+billing drafts: [('draft', 7800)]
+t=10s failed deliveries=2 billing places=[('Anna X', 'violin')] ensemble price=[] pending=43 ack_pending=1
+t=20s failed deliveries=4 billing places=[('Anna X', 'violin')] ensemble price=[] pending=43 ack_pending=1
+t=30s failed deliveries=6 billing places=[('Anna X', 'violin')] ensemble price=[] pending=43 ack_pending=1
+t=40s failed deliveries=8 billing places=[('Anna X', 'violin')] ensemble price=[] pending=43 ack_pending=1
+exceptions: {'PriceMissing: Soubor, 45 min'}
+.
+1 passed in 40.59s
+WHY WRONG: one missing price makes place.saved fail on every redelivery; with max_ack_pending=1 nothing behind it (Ben's place, the price.saved that would fix it) ever reaches billing.

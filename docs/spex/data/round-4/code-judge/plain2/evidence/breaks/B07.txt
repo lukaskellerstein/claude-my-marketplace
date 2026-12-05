@@ -1,0 +1,28 @@
+$ npm test
+exit 1
+✖ escapes values but not nested templates (0.459791ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '<b><script>alert(1)</script></b>'
+  - '<b>&lt;script&gt;alert(1)&lt;/script&gt;</b>'
+        ^
+  
+      at TestContext.<anonymous> (file:///private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/plain2/clean/test/units.test.ts:91:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.start (node:internal/test_runner/test:1177:17)
+      at node:internal/test_runner/test:1769:71
+      at node:internal/per_context/primordials:466:82
+      at new Promise (<anonymous>)
+      at new SafePromise (node:internal/per_context/primordials:435:3)
+      at node:internal/per_context/primordials:466:9
+      at Array.map (<anonymous>) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<b><script>alert(1)</script></b>',
+    expected: '<b>&lt;script&gt;alert(1)&lt;/script&gt;</b>',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+

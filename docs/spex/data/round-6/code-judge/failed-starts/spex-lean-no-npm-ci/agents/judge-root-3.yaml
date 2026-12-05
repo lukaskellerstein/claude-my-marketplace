@@ -1,0 +1,21 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: scripts/restore.sh, line: 12, why: "the list of four services is written again here, although backup.sh holds it as SERVICES" }
+      - { file: scripts/restore.sh, line: 3, why: "the shell scripts mix styles: bash with pipefail here, sh with set -eu or only set -e in the others" }
+      - { file: scripts/addtexts.py, line: 2, why: "a developer helper for adding locale texts, with an ad hoc pipe format, reads like a leftover of the build" }
+  solid:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 69, why: "the database restore also knows the inside of the services' outbox table and decides which events are sent again" }
+      - { file: scripts/restore.sh, line: 32, why: "the restore script knows where NATS keeps its data inside the container and wipes it by path" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 13, why: "connect does not connect: it sets the globals host and PGPASSWORD through eval, which callers then use without seeing where they come from" }
+      - { file: backup/backup.sh, line: 22, why: "the name then_ says little about the timestamp of the oldest day to keep" }
+      - { file: scripts/addtexts.py, line: 13, why: "cs, en and the '-' rule must be decoded from a one-line docstring, and a malformed line fails with a bare unpack error" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

@@ -1,0 +1,21 @@
+findings:
+  - id: WEB-1
+    shown: true
+    severity: P1
+    how: "/confirmation (en and cs) and /continuation show the column headers 'accounts.name' and 'timetable.when' (API stubbed in the browser)"
+    evidence: evidence/defects/WEB-1.txt
+  - id: WEB-2
+    shown: true
+    severity: P2
+    how: "Move on the 15:00 lesson, then on the 18:00 one: heading says 18:00, start stays 15:00, and the request for the 18:00 lesson sends start 15:00 (API stubbed)"
+    evidence: evidence/defects/WEB-2.txt
+  - id: WEB-3
+    shown: true
+    severity: P2
+    how: "first 2027-02-01, last 2027-06-28: only 100 days up to 2027-05-11 are sent, the dialog is confirmed and no notice appears (API stubbed)"
+    evidence: evidence/defects/WEB-3.txt
+  - id: WEB-4
+    shown: true
+    severity: P2
+    how: "two groups in different terms with the same course, day and time give two identical options 'Teorie 1 pondělí 15:00' and identical table rows (API stubbed; /applications not run)"
+    evidence: evidence/defects/WEB-4.txt

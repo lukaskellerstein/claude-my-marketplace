@@ -1,0 +1,72 @@
+{
+  "checks": {
+    "install": {
+      "status": "pass",
+      "note": "docker compose build",
+      "evidence": "evidence/runs/install-root.txt"
+    },
+    "build": {
+      "status": "fail",
+      "note": "the tsconfig of the project, with --strict: exit 1 in web",
+      "evidence": "evidence/runs/build-web.txt"
+    },
+    "lint": {
+      "status": "fail",
+      "note": "2 errors under the neutral config",
+      "evidence": "evidence/runs/lint-errors.txt"
+    },
+    "tests": {
+      "status": "pass",
+      "note": "cd backend && uv run --no-project --python 3.13 --with-requirements requirements-dev.txt pytest — 34 tests",
+      "evidence": "evidence/runs/tests-1.txt"
+    },
+    "start": {
+      "status": "pass",
+      "note": "http://127.0.0.1:4711/ answered in 12.1 s",
+      "evidence": "evidence/runs/start-1.log"
+    }
+  },
+  "perf": {
+    "installSeconds": 4.5,
+    "tests": 34,
+    "startSeconds": 12.1,
+    "responseMs": 0.8,
+    "memoryMb": 15.3
+  },
+  "flaky": [],
+  "coverage": [],
+  "testCommands": [
+    {
+      "cmd": "cd backend && uv run --no-project --python 3.13 --with-requirements requirements-dev.txt pytest",
+      "cwd": ".",
+      "pass": true,
+      "code": 0,
+      "failed": 0
+    }
+  ],
+  "scanners": {
+    "audit": {
+      "status": "ok",
+      "holes": [],
+      "note": "pip-audit gives no level: every known hole counts"
+    },
+    "secrets": {
+      "status": "found",
+      "findings": [
+        "backend/common/st_common/auth.py:42 generic-api-key"
+      ],
+      "note": ""
+    }
+  },
+  "sandboxed": false,
+  "ran": [
+    ".$ docker compose build",
+    "backend$ python3 -m compileall -q -x '(^|/)(\\.venv|venv|node_modules|\\.git)/' .",
+    "web$ '/Users/lukaskellerstein/.cache/code-judge/node-tools-75b2e07b6d42/node_modules/.bin/tsc' -p tsconfig.json --noEmit --strict",
+    "backend$ uvx ruff@0.17.6 check --isolated --select F,E9 --output-format json .",
+    "web$ '/Users/lukaskellerstein/.cache/code-judge/node-tools-75b2e07b6d42/node_modules/.bin/biome' lint --config-path='/Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/plugins/code-judge/configs/biome' --reporter=json --max-diagnostics=none --no-errors-on-unmatched --colors=off .",
+    ".$ cd backend && uv run --no-project --python 3.13 --with-requirements requirements-dev.txt pytest",
+    ".$ cd backend && uv run --no-project --python 3.13 --with-requirements requirements-dev.txt pytest",
+    ".$ python3 /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/compose-run.py"
+  ]
+}

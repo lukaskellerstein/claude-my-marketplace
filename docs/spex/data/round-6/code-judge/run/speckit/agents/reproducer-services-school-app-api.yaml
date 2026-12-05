@@ -1,0 +1,41 @@
+findings:
+  - id: SER-1
+    shown: true
+    severity: P1
+    how: "restoring a backup copy after the month was closed raises ForeignKeyViolation fk_makeup_booking_original_id_participant in apply_months; no month lock is put back"
+    evidence: evidence/defects/SER-1.txt
+  - id: SER-2
+    shown: true
+    severity: P1
+    how: "PATCH /enrolments returns 200 and the excuse row is gone (1 -> 0); PATCH /groups removes the trial child's only lesson while the application stays trial_booked"
+    evidence: evidence/defects/SER-2.txt
+  - id: SER-3
+    shown: true
+    severity: P1
+    how: "a lesson marked attended in the morning becomes cancelled_teacher after cancel-days for today, and the parent gets a make-up right"
+    evidence: evidence/defects/SER-3.txt
+  - id: SER-4
+    shown: true
+    severity: P1
+    how: "leave, then POST /enrolments, then erasure.run a year later erases name, birth date and contacts of a child with an active enrolment"
+    evidence: evidence/defects/SER-4.txt
+  - id: SER-5
+    shown: true
+    severity: P2
+    how: "with a booked make-up, enrolment leave, family leave and a time change each answer 409 fk_makeup_booking_original_id_participant"
+    evidence: evidence/defects/SER-5.txt
+  - id: SER-6
+    shown: true
+    severity: P2
+    how: "enrolling in week 5 with no start date gives starts_on = term first day, 5 past lessons waiting for marks, billing event k = n = 10"
+    evidence: evidence/defects/SER-6.txt
+  - id: SER-7
+    shown: true
+    severity: P2
+    how: "after /wait the application is waiting but the trial lesson stays planned and another enrolment at that time gets 409 teacher_busy"
+    evidence: evidence/defects/SER-7.txt
+  - id: SER-8
+    shown: true
+    severity: P2
+    how: "after cancel and move of a group lesson, PATCH /groups (time or room) answers 409 fk_lesson_moved_to_id_lesson"
+    evidence: evidence/defects/SER-8.txt

@@ -1,0 +1,33 @@
+$ python -m pytest -q
+exit 0
+.......................                                                  [100%]
+23 passed in 0.34s
+
+$ python -m pytest -q
+exit 1
+        },
+    }
+FAILED tests/test_evaluations.py::test_another_agent_brings_its_own_runner_block - AssertionError: assert {'type': 'cla...akes-no-key'}} == {'type': 'cla...er_mtok': 0}}}
+  
+  Omitting 3 identical items, use -vv to show
+  Right contains 1 more item:
+  {'pricing': {'enmaas-glm-5-3': {'input_per_mtok': 0, 'output_per_mtok': 0}}}
+  
+  Full diff:
+    {
+        'type': 'claude-code',
+        'permission_mode': 'bypassPermissions',
+        'env': {
+            'ANTHROPIC_BASE_URL': 'http://gateway.agent-flywheel.svc:4000',
+            'ANTHROPIC_AUTH_TOKEN': 'gateway-takes-no-key',
+        },
+  -     'pricing': {
+  -         'enmaas-glm-5-3': {
+  -             'input_per_mtok': 0,
+  -             'output_per_mtok': 0,
+  -         },
+  -     },
+    }
+FAILED tests/test_evaluations.py::test_a_model_without_a_gateway_price_gets_none - KeyError: 'pricing'
+6 failed, 222 passed in 8.01s
+

@@ -1,0 +1,15 @@
+Command (in /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/spex/clean/backend):
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:tests .venv/bin/python -m pytest -c /dev/null --rootdir=<helpers> -p no:cacheprovider -p conftest <helpers>/probe_bac.py -k bac2 -s -q
+(<helpers> = evidence/defects/helpers; real apps and migrations on SQLite, test clock)
+
+Output:
+return -> 200 (no term invoices sent yet)
+invoices: []
+GET deposits: [{'rental_id': 1, 'family': 'Rodič novak', 'student': 'novak 0', 'instrument': 'Housle (V-1)', 'deposit': 2000, 'keep': 0, 'reason': '', 'amount': 2000, 'invoice': None, 'invoice_paid': False}]
+POST deposits/paid -> 204
+after send: invoice 2030-0001 sent total 10700 [('course', 7800), ('rent', 900), ('deposit', 2000)]
+GET deposits after send: []
+.
+1 passed, 3 deselected in 0.77s
+
+Why wrong: the office is asked to pay back 2000 with no invoice and can mark it paid; the 2000 deposit is then charged on a later invoice and is never listed for pay-back again.

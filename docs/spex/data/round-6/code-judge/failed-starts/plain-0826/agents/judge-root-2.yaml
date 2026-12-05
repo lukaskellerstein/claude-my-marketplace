@@ -1,0 +1,27 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: deploy/backup.sh, line: 78, why: "nightly calls prune on every pass although backup already calls prune after each successful run" }
+      - { file: deploy/backup.sh, line: 55, why: "restore ends with exit 1 while backup reports failure with return 1, two styles of failing in one script" }
+  solid:
+    level: 4
+    reasons:
+      - { file: deploy/backup.sh, line: 66, why: "the script that dumps and restores databases also holds its own nightly scheduler with marker files and retry" }
+      - { file: deploy/restore-k8s.sh, line: 12, why: "the restore script depends on the inner structure of the backup CronJob and rewrites its pod spec to run commands" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "a long one-line Python program with names j, s and p rewrites the job and must be decoded" }
+      - { file: deploy/backup.sh, line: 13, why: "the function name on does not say that it sets the database connection for a client command" }
+  simple:
+    level: 4
+    reasons:
+      - { file: deploy/backup.sh, line: 70, why: "compgen -G is used to test for one exact file name, and marker files are kept to track the nightly run" }
+      - { file: deploy/backup.sh, line: 78, why: "the extra prune call each minute can be removed without losing the 30 day retention after a backup" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "a Kubernetes Job is built by patching generated JSON with inline Python instead of a Job manifest, and needs python3 on the operator host" }
+      - { file: deploy/backup.sh, line: 68, why: "an endless sleep loop acts as the scheduler, a second schedule beside the Kubernetes CronJob for the same backup" }

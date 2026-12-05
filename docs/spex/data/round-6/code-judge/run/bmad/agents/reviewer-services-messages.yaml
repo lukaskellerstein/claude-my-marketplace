@@ -1,0 +1,15 @@
+unit: services/messages
+findings:
+  - id: SER-1
+    severity: P2
+    kind: defect
+    title: Some accepted addresses can never be sent to and stay queued for ever
+    file: services/messages/app/email.py
+    line: 54
+    when: >-
+      a family is saved with an address the school's check accepts but Python's Address(addr_spec=...) rejects,
+      for example jan..novak@example.com, jan.@example.com or jiří@example.com, and then any email is queued
+      for it (invoice, cancellation, bulk email, sign-in link) and the send job runs
+    effect: >-
+      building the To header raises on every attempt, so no email file is ever written; the message stays
+      "queued" and is retried every 60 seconds without end, and the family receives nothing

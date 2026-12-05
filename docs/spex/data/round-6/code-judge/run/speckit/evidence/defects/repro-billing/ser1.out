@@ -1,0 +1,19 @@
+2026-12-04 11:44:59,619 INFO httpx HTTP Request: PUT http://testserver/school-details "HTTP/1.1 200 OK"
+2026-12-04 11:44:59,633 INFO httpx HTTP Request: PUT http://testserver/prices "HTTP/1.1 200 OK"
+2026-12-04 11:44:59,644 INFO httpx HTTP Request: PUT http://testserver/prices "HTTP/1.1 200 OK"
+2026-12-04 11:44:59,698 INFO httpx HTTP Request: POST http://testserver/invoice-runs "HTTP/1.1 200 OK"
+2026-12-04 11:44:59,708 INFO httpx HTTP Request: GET http://testserver/invoices "HTTP/1.1 200 OK"
+2026-12-04 11:44:59,715 INFO httpx HTTP Request: GET http://testserver/invoices "HTTP/1.1 200 OK"
+2026-12-04 11:44:59,735 INFO httpx HTTP Request: POST http://testserver/invoices/11697dcb-2568-4c1c-867e-f3d8c01342fd/credit-notes "HTTP/1.1 201 Created"
+2026-12-04 11:44:59,743 INFO httpx HTTP Request: GET http://testserver/invoices "HTTP/1.1 200 OK"
+2026-12-04 11:44:59,751 INFO httpx HTTP Request: GET http://testserver/invoices "HTTP/1.1 200 OK"
+2026-12-04 11:44:59,779 INFO httpx HTTP Request: POST http://testserver/invoice-runs "HTTP/1.1 200 OK"
+2026-12-04 11:44:59,790 INFO httpx HTTP Request: GET http://testserver/invoices "HTTP/1.1 200 OK"
+2026-12-04 11:44:59,802 INFO httpx HTTP Request: GET http://testserver/invoices "HTTP/1.1 200 OK"
+run 1: ['2026-0001']
+  invoice 2026-0001 total=7800 owed=7800 state=issued lines=[('course', 7800)] notes=[]
+POST /invoices/11697dcb-2568-4c1c-867e-f3d8c01342fd/credit-notes {'enrolment_id': 'f87ecde6-ee2d-4672-b847-afde483b2ec7', 'amount': 500, 'reason': 'forgiven'} -> 201 {"number":"D2026-0001","additional_invoice":null}
+  invoice 2026-0001 total=7800 owed=7300 state=issued lines=[('course', 7800)] notes=[('D2026-0001', 500)]
+run 2, same term: ['2026-0002']
+  invoice 2026-0001 total=7800 owed=7300 state=issued lines=[('course', 7800)] notes=[('D2026-0001', 500)]
+  invoice 2026-0002 total=500 owed=500 state=issued lines=[('adjustment', 500)] notes=[]

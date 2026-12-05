@@ -1,0 +1,58 @@
+ROO-2: saving the product form undoes stock taken by orders paid while the form was open (src/products.ts:126)
+Command: /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/spex4/evidence/defects/repro-root/roo2.sh   (helpers in /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/spex4/evidence/defects/repro-root/lib.sh; form_open keeps the values the edit form shows, form_save posts them later as the browser does on 'Uložit')
+
+Output:
+Ukázkové zboží přidáno (14 položek) do <evidence>/repro-root/a.sqlite.
+fresh store on http://127.0.0.1:4721 (data <evidence>/repro-root/a.sqlite, seeded)
+
+$ owner signs in and opens /admin/products/4 (Assam Mokalbari); the values the form shows:
+sign-in -> 303 http://127.0.0.1:4721/admin
+name=Assam Mokalbari
+price50=
+stock50=0
+price100=240
+stock100=30
+price250=
+stock250=0
+price=
+stock=
+kind=black
+description=Plný a sladový indický čaj. Snese i trochu mléka.
+
+$ another browser buys 2 x Assam 100 g and clicks Zaplatit
+POST /basket/add product=4&size=100 -> 303 http://127.0.0.1:4721/basket
+POST /basket/update product=4 size=100 quantity=2 -> 303 http://127.0.0.1:4721/basket
+  basket line: Assam Mokalbari 100 g x 2
+checkout -> http://127.0.0.1:4721/fake-pay/ndJNuFBHaAhHXA2RZacrSg
+POST http://127.0.0.1:4721/fake-pay/ndJNuFBHaAhHXA2RZacrSg action=pay -> 303 http://127.0.0.1:4721/payment/return/5Y8Z8zb8ywXr7ZEagPUBKQ
+Děkujeme za objednávku
+Číslo objednávky: 2026-0001
+[HTTP 200]
+
+$ /admin in a new tab: Assam row
+Assam Mokalbari | Černé čaje | 50 g: bez ceny; 100 g: 240 Kč; 250 g: bez ceny | 50 g: 0; 100 g: 28; 250 g: 0 | V nabídce | 
+
+$ first tab: change only the short text and click Ulozit (the browser posts every field as the form showed it)
+POST /admin/products/4 (multipart) -> 303 http://127.0.0.1:4721/admin
+
+$ /admin again: Assam row
+Assam Mokalbari | Černé čaje | 50 g: bez ceny; 100 g: 240 Kč; 250 g: bez ceny | 50 g: 0; 100 g: 30; 250 g: 0 | V nabídce | 
+paid orders:|1
+Assam 100 g stock:|30
+
+$ SAME FOR A TEAPOT: fresh store; owner opens /admin/products/12 (Litinova konvice 0,8 l); a shopper buys 1; owner saves
+Ukázkové zboží přidáno (14 položek) do <evidence>/repro-root/a.sqlite.
+fresh store on http://127.0.0.1:4721 (data <evidence>/repro-root/a.sqlite, seeded)
+sign-in -> 303 http://127.0.0.1:4721/admin
+stock=4
+POST /basket/add product=12 -> 303 http://127.0.0.1:4721/basket
+checkout -> http://127.0.0.1:4721/fake-pay/3ujkpmutjFEf3W9eHojHYw
+POST http://127.0.0.1:4721/fake-pay/3ujkpmutjFEf3W9eHojHYw action=pay -> 303 http://127.0.0.1:4721/payment/return/lE2DcJNkGXoGJmdceP3mQQ
+Děkujeme za objednávku
+Číslo objednávky: 2026-0001
+[HTTP 200]
+Litinová konvice 0,8 l | Konvice a šálky | 1 290 Kč | 3 | V nabídce | 
+POST /admin/products/12 (multipart) -> 303 http://127.0.0.1:4721/admin
+Litinová konvice 0,8 l | Konvice a šálky | 1 290 Kč | 4 | V nabídce | 
+
+Why this is wrong: order 2026-0001 for 2 x Assam 100 g stays paid, but after the owner saves a text-only change the 100 g stock is back at 30 instead of 28 (teapot: back at 4 instead of 3); the sold goods count as in stock again.

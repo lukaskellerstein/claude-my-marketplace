@@ -1,0 +1,30 @@
+unit: services/identity
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/adapters/__init__.py, line: 1, why: "an empty package with no module in it, left over" }
+      - { file: app/jobs/__init__.py, line: 1, why: "an empty package; the purge job lives in main.py instead" }
+      - { file: app/api/accounts.py, line: 97, why: "the delete of all sessions of an account is repeated here, at line 83 and in app/cli/director.py" }
+      - { file: app/cli/director.py, line: 21, why: "the lookup of a staff account by email is written again in auth.py, accounts.py and sample_data.py" }
+      - { file: migrations/versions/identity_core.py, line: 18, why: "the generator comment 'please adjust!' is left in the migration" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/api/accounts.py, line: 10, why: "one router imports the account serializer from another router module" }
+      - { file: app/db/links.py, line: 29, why: "a module in the db layer also builds the URL and publishes the sign-in event" }
+      - { file: app/main.py, line: 44, why: "the composition root rewrites outbox table rows itself, knowing their internals" }
+      - { file: app/api/auth.py, line: 108, why: "the route handler holds the whole throttling and sign-in flow with its own transaction and queries" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/api/accounts.py, line: 37, why: "the names target and ident do not say that this loads an account the caller may manage" }
+      - { file: app/api/auth.py, line: 33, why: "a request body for changing the own profile is named just Me" }
+      - { file: app/api/auth.py, line: 96, why: "the application flow goes through a hook on app.state, so the reader must search main.py to find what runs" }
+      - { file: app/cli/sample_data.py, line: 17, why: "accounts are built as unnamed four-part tuples with a bare None, unpacked later" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/main.py, line: 57, why: "a hook on app.state that always holds the same function; a direct call to applications.confirmed would do" }
+      - { file: app/main.py, line: 56, why: "private_key is assigned to app.state and then assigned again in the branch below" }
+  technologies: { level: 5, reasons: [] }

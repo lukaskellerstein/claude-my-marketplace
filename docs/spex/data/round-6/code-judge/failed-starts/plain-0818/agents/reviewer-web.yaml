@@ -1,0 +1,34 @@
+unit: web
+findings:
+  - id: WEB-1
+    severity: P2
+    kind: defect
+    title: Language switch in the portal writes back a stale phone and address
+    file: src/pages/parent/Layout.tsx
+    line: 29
+    when: "1. A parent opens /portal and leaves the tab open. 2. The office changes that family's address or phone on /office/families/:id. 3. Without reloading, the parent clicks 'English' or 'Česky' in the portal header."
+    effect: The PATCH sends the phone and address loaded when the portal was opened, so the office's change is silently overwritten with the old values.
+  - id: WEB-2
+    severity: P2
+    kind: defect
+    title: Issue all invoices can issue more than the confirmed count and sum
+    file: src/pages/office/Money.tsx
+    line: 58
+    when: "1. The office opens /office/invoicing and the preview shows N invoices. 2. Meanwhile something new becomes billable for the term (for example a parent accepts an offer). 3. The office clicks 'Vystavit všechny' on the unreloaded page and confirms 'N invoices, total X'."
+    effect: The request sends family_ids null instead of the previewed families, so invoices that were never previewed or confirmed are issued and sent to families at once.
+  - id: WEB-3
+    severity: P2
+    kind: security
+    title: Failed sign out shows signed out while the session stays valid
+    file: src/lib/auth.tsx
+    line: 34
+    when: "1. Sign in. 2. Make POST /api/identity/auth/logout fail (go offline, or the gateway answers 502). 3. Click 'Odhlásit se' / 'Sign out'. 4. When the connection is back, reload the page."
+    effect: The error is swallowed and the sign-in screen is shown, but the session cookie was never revoked, so the next person on a shared computer reloads and is signed in as the previous user.
+  - id: WEB-4
+    severity: P2
+    kind: defect
+    title: Password change stays blocked after the first password field is corrected
+    file: src/pages/Password.tsx
+    line: 31
+    when: "1. Open 'Změna hesla'. 2. Type a new password with a typo in 'Nové heslo'. 3. Type the intended password in 'Nové heslo ještě jednou'. 4. Correct 'Nové heslo' so both match. 5. Click 'Změnit heslo'."
+    effect: The custom validity is only recomputed when the second field changes, so the browser refuses to submit with 'Hesla se neshodují' although the two passwords match.

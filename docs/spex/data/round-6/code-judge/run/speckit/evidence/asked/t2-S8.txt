@@ -1,0 +1,32 @@
+grep -niE 'compose (down|stop)|to stop|stop the system' README.md:
+62:1. Tell everybody to stop working in the system.
+exit=0 (1 = nothing found)
+9:## Start
+14:docker compose up -d --build        # the first time builds everything
+15:./songthrush create-director you@school.example
+21:The passwords inside `compose.yaml` are for a computer that only you use. Set your own
+25:## What is pretend
+32:## Trying it out
+35:./songthrush sample-data
+45:## Backups
+47:Every night at 02:00 the four databases are copied to `backups/copies/`, and also at start if the
+49:The first page the office sees says when the last backup was made and warns when one failed.
+52:./songthrush backup      # one copy now
+53:./songthrush backups     # the copies, and whether each is complete
+56:`backups/` is on the same computer. **A copy that only lives there is lost with the computer**:
+57:copy the whole `backups/` folder to another place regularly. It holds personal data, so keep it
+60:### Restoring, step by step
+63:2. `./songthrush backups` and pick a copy marked `complete`.
+64:3. `./songthrush restore 2026-10-02T020000` (your copy's name).
+67:   `-before-restore`), replaces all four databases, and starts the system.
+75:**Once a year, try a restore** on a second computer with a copy of `backups/`, and note how long
+78:## For a developer
+85:ops/               database set-up, backup and restore
+87:e2e/               browser journeys and restore tests
+97:sh e2e/restore/test_sample_data.sh
+98:sh e2e/restore/test_restore.sh
+101:### Moving the clock
+106:SONGTHRUSH_TEST_CLOCK=1 docker compose up -d
+113:## Hosting later
+118:with the built images, real passwords, storage that several pods can write to for `backups` and
+119:`keys`, a real card provider, email and text message services (one adapter each), and backup

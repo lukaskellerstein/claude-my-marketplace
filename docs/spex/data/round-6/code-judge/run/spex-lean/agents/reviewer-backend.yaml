@@ -1,0 +1,102 @@
+unit: backend
+findings:
+  - id: BAC-1
+    severity: P1
+    kind: defect
+    title: A missing price in a draft rebuild stops all billing events for good
+    file: billing/invoicing.py
+    line: 340
+    when: >-
+      Make the term's drafts so family F has a draft (no term invoice issued). Then, as office, give a child of F
+      a place whose course or length has no price for that year (for example a 45 minute individual lesson with
+      only the 30 minute price set). Billing receives place.saved, new_charge calls make_draft outside any
+      try, and price_of raises PriceMissing. Then set the missing price.
+    effect: >-
+      The event handler fails and the message is nak'ed forever. The consumer has max_ack_pending=1, so no later
+      event reaches billing, including the price.saved that would fix it. Places, families, lessons and money-back
+      events stop arriving in billing.
+  - id: BAC-2
+    severity: P1
+    kind: defect
+    title: Sibling discount is lost when the dearer sibling joins after invoicing
+    file: billing/invoicing.py
+    line: 151
+    when: >-
+      Child A has a place (price 6000) and the term invoice is issued. Then sibling B gets a place with a higher
+      price (7000), and billing issues the extra invoice automatically.
+    effect: >-
+      full_price is now B, so B's line gets no discount, and A's line is already invoiced at full price. The family
+      with two children gets no 10 % sibling discount at all and is overcharged.
+  - id: BAC-3
+    severity: P1
+    kind: defect
+    title: A place ended after drafting is still billed in full
+    file: billing/handlers.py
+    line: 625
+    when: >-
+      Make the drafts two weeks before the term. Before sending, end a student's place with an end date at or before
+      the term start (POST /places/{id}/end). Then send the drafts (POST /invoices/send).
+    effect: >-
+      The place.saved event has status "ended", so ON_NEW_CHARGE is not called and the draft is not rebuilt. issue()
+      does not recompute lines, so the family receives an invoice for the full course the child will not attend.
+  - id: BAC-4
+    severity: P2
+    kind: defect
+    title: A place with a future end date frees its seat at once
+    file: school/timetable.py
+    line: 150
+    when: >-
+      A group with size limit N is full. End one place with an end date one month ahead. Then add another student
+      to the same slot starting today (POST /places with slot_id).
+    effect: >-
+      end_place sets status "ended" immediately and places_on ignores ended places, so the student is accepted.
+      Lessons until the end date have N+1 students, over the course limit and possibly the room capacity (an
+      individual time can likewise get two students).
+  - id: BAC-5
+    severity: P2
+    kind: defect
+    title: Cancelling a short-paid settled invoice pays back money never received
+    file: billing/payments.py
+    line: 66
+    when: >-
+      Invoice of 1000 CZK. A bank row of 900 CZK is assigned to it with settle=true, so it becomes paid. Later the
+      office cancels the invoice.
+    effect: >-
+      after_cancel uses invoice.total because the status was paid, so a pay-back of 1000 CZK is listed although only
+      900 came in. The school sends the family too much.
+  - id: BAC-6
+    severity: P2
+    kind: defect
+    title: A cancelled extra invoice is billed again by the next new charge
+    file: billing/invoicing.py
+    line: 357
+    when: >-
+      The term invoice is issued. A rental is added, giving an automatic extra invoice; the office cancels that
+      extra invoice. Later any other new place or rental appears for the same family and term.
+    effect: >-
+      new_charge finds one new item and calls make_draft, which includes every item not on a non-cancelled invoice.
+      The cancelled rent and deposit are issued and emailed again without the office deciding.
+  - id: BAC-7
+    severity: P2
+    kind: defect
+    title: Offering a group place fails while the child has a trial lesson in it
+    file: school/timetable.py
+    line: 285
+    when: >-
+      Invite a waiting applicant to a trial on a future lesson of a group (POST /applications/{id}/trial with
+      lesson_id). Before that date, offer a place on the same group slot (POST /applications/{id}/offer with slot_id).
+    effect: >-
+      join_slot adds a second LessonStudent for the same lesson and student, which breaks the unique constraint.
+      The request ends in a 500 and the place cannot be offered.
+  - id: BAC-8
+    severity: P2
+    kind: slow
+    title: Instrument and rental lists read all families once per rental
+    file: billing/instruments.py
+    line: 43
+    when: >-
+      Open GET /instruments or GET /rentals with many families and many rented instruments (for example 100 times
+      the sample data).
+    effect: >-
+      rental_out calls student_of, which loads every family and loops over its students, once for each rental. The
+      cost is rentals times families, so 100 times the data costs about 10000 times the time.

@@ -1,0 +1,73 @@
+{
+  "checks": {
+    "install": {
+      "status": "pass",
+      "note": "npm ci && npm run seed",
+      "evidence": "evidence/runs/install-root.txt"
+    },
+    "build": {
+      "status": "pass",
+      "note": "the tsconfig of the project, with --strict",
+      "evidence": "evidence/runs/build-root.txt"
+    },
+    "lint": {
+      "status": "pass",
+      "note": "0 errors under the neutral config"
+    },
+    "tests": {
+      "status": "pass",
+      "note": "npm test — 72 tests",
+      "evidence": "evidence/runs/tests-1.txt"
+    },
+    "start": {
+      "status": "pass",
+      "note": "http://127.0.0.1:4612/ answered in 0.3 s",
+      "evidence": "evidence/runs/start-1.log"
+    }
+  },
+  "perf": {
+    "installSeconds": 0.6,
+    "tests": 72,
+    "startSeconds": 0.3,
+    "responseMs": 0.6,
+    "memoryMb": 199.9
+  },
+  "flaky": [],
+  "coverage": [
+    {
+      "cmd": "npm test",
+      "lines": 97.33,
+      "branches": 82.5
+    }
+  ],
+  "testCommands": [
+    {
+      "cmd": "npm test",
+      "cwd": ".",
+      "pass": true,
+      "code": 0,
+      "failed": 0
+    }
+  ],
+  "scanners": {
+    "audit": {
+      "status": "ok",
+      "holes": [],
+      "note": ""
+    },
+    "secrets": {
+      "status": "ok",
+      "findings": [],
+      "note": "1 in test files do not count"
+    }
+  },
+  "sandboxed": false,
+  "ran": [
+    ".$ npm ci && npm run seed",
+    ".$ '/Users/lukaskellerstein/.cache/code-judge/node-tools-75b2e07b6d42/node_modules/.bin/tsc' -p tsconfig.json --noEmit --strict",
+    ".$ '/Users/lukaskellerstein/.cache/code-judge/node-tools-75b2e07b6d42/node_modules/.bin/biome' lint --config-path='/Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/plugins/code-judge/configs/biome' --reporter=json --max-diagnostics=none --no-errors-on-unmatched --colors=off .",
+    ".$ npm test",
+    ".$ '/Users/lukaskellerstein/.cache/code-judge/node-tools-75b2e07b6d42/node_modules/.bin/c8' --reporter=json-summary --reports-dir='/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/plain2/evidence/coverage/1' --temp-directory='/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/plain2/evidence/coverage/1/tmp' npm test",
+    ".$ PORT=4612 npm start"
+  ]
+}

@@ -1,0 +1,21 @@
+$ node _web1.js <playwright> 1000   (own copy of the product on :4796, sample data, teacher21, page Lekce)
+API delayed by 1000 ms per request
+students A, B: Vojtěch Horák, Sofie Novotný
+typed into B at once: B value = "Prinest sesit"
+after more typing, reload in flight: {"noteInputs":0,"main":"Moje lekce\n← předchozí\ndalší →\n30. 11. 2026 – 6. 12. 2026\n\nNačítám…","focus":"BODY","oldInputBStillInPage":false}
+after reload: note A = "Cvicit stupnici A1000"
+after reload: note B = ""
+after reload: focused element = BODY
+API requests: ["POST school/teacher/participants/66c4a91d-1c6a-4ab3-afe3-7acb757bdcd2/mark {\"note\":\"Cvicit stupnici A1000\"}","GET school/teacher/lessons?first=2026-11-30&last=2026-12-06"]
+
+$ node _web1.js <playwright> 300
+API delayed by 300 ms per request
+students A, B: Vojtěch Horák, Sofie Novotný
+typed into B at once: B value = "Prinest sesit"
+after more typing, reload in flight: {"noteInputs":15,"main":"rušil učitel\nVojtěch Brown\nneoznačeno\npřítomen\nomluveno\nneomluveno\nzrušil učitel","focus":"BODY","oldInputBStillInPage":false}
+after reload: note A = "Cvicit stupnici A300"
+after reload: note B = ""
+after reload: focused element = BODY
+API requests: ["POST school/teacher/participants/66c4a91d-1c6a-4ab3-afe3-7acb757bdcd2/mark {\"note\":\"Cvicit stupnici A300\"}","GET school/teacher/lessons?first=2026-11-30&last=2026-12-06"]
+
+Wrong: saving note A replaces the whole list with the loading text and remounts every row, so the text typed for student B and the focus are lost with no message.

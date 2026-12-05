@@ -1,0 +1,17 @@
+commands:
+  install: { cmd: "pip install -r requirements-dev.txt", file: README.md, line: 23 }
+  start: { cmd: "python manage.py runserver", file: README.md, line: 27, url: 'http://localhost:8000/' }
+  test: { cmd: "pytest tests/unit tests/integration", file: README.md, line: 33 }
+lines:
+  truth:
+    level: 4
+    reasons:
+      - { doc: README.md, doc_line: 24, code: kettlebird/settings.py, code_line: 10, why: "docs say copy .env.example to .env and fill it, but settings read only os.environ and nothing loads .env" }
+  architecture:
+    level: 4
+    reasons:
+      - { doc: README.md, doc_line: 46, code: shop/services/checkout.py, code_line: 1, why: "layout names the apps and folders but not the shop/services modules or how webhook, holds and payments connect" }
+  history:
+    level: 4
+    reasons:
+      - { doc: specs/001-kettlebird-store/tasks.md, doc_line: 167, why: "T058 final validation is still unchecked, so the records do not show the build as verified" }

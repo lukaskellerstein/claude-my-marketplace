@@ -1,0 +1,33 @@
+unit: services/school
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: app/db/models.py, line: 200, why: "ENROLMENT_STATES is not used, and the check constraint repeats the same list as a string" }
+      - { file: app/db/models.py, line: 259, why: "MARKS is not used, and the participant check constraint writes the list again" }
+      - { file: app/domain/applications.py, line: 17, why: "STATES is a leftover constant that no code or test reads" }
+      - { file: app/api/applications.py, line: 252, why: "the waiting list key is built again by hand although domain waiting_key does this" }
+      - { file: app/api/applications.py, line: 156, why: "the student clash check for a group visit is a copy of the one in enrol_group" }
+      - { file: app/events/freeze.py, line: 21, why: "the month date range is computed again, the same as _days in domain/journal.py" }
+  solid:
+    level: 3
+    reasons:
+      - { file: app/domain/journal.py, line: 74, why: "a domain module runs SQL, restores rows and writes files, so the rule layer depends on the database" }
+      - { file: app/db/concerts.py, line: 70, why: "a local import hides a cycle between timetable, concerts and cancellations" }
+      - { file: app/cli/sample_data.py, line: 13, why: "the sample data command depends on the HTTP layer to create a family" }
+      - { file: app/db/timetable.py, line: 239, why: "one module of over 600 lines does locking, rule checks, enrolment, group changes and event publishing" }
+      - { file: app/api/applications.py, line: 241, why: "business logic for giving up an offer and for trials lives in the router module" }
+      - { file: app/main.py, line: 98, why: "the service configures the journal by assigning a module global that restore.py must also set" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/domain/journal.py, line: 43, why: "a function named month writes a closed month to disk, and its name does not say so" }
+      - { file: app/db/timetable.py, line: 521, why: "_replace_future takes nine positional arguments ending in a bare 1, and removes nothing despite its name" }
+      - { file: app/db/calendar_changes.py, line: 41, why: "the name apply does not say that it cancels or deletes lessons" }
+      - { file: app/db/timetable.py, line: 99, why: "lessons and make-up offers are merged into a list of Any, and the loop names every item lesson" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/domain/applications.py, line: 24, why: "in_order only wraps sorted and needs a type ignore" }
+      - { file: app/events/audience.py, line: 14, why: "a query is built first and then thrown away for the school audience, which makes the branches indirect" }
+  technologies: { level: 5, reasons: [] }

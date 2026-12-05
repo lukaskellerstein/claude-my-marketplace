@@ -1,0 +1,12 @@
+200
+http://localhost:4737/signin/verify#IpELufK7c_ZuZx_3i5E4OoJCR6gbb80a6vO_IL8lkig
+verify (200, {'id': 'b1affaee-aee4-47dd-b31f-6d93faa8dfba', 'role': 'parent', 'name': 'Petr Novák', 'family_id': '647e3dd1-998a-4f0f-bd14-3912b290a6e4', 'language': 'cs'})
+terms 2026-09-01 2027-01-31 2027-02-01
+enrolments before: [('cf0423', 1), ('79e6e0', 1)]
+1. ask (late deadline, only the first enrolment exists) (200, {'asked': 80})
+apply (200, {'received': True})
+Traceback (most recent call last):
+  File "/Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/plain/evidence/defects/web2-work/setup.py", line 40, in <module>
+    rooms=rooms if isinstance(rooms,list) else rooms.get('rooms') or [r for b in rooms['buildings'] for r in b['rooms']]
+                                                                                 ~~~~~^^^^^^^^^^^^^
+KeyError: 'buildings'

@@ -1,0 +1,50 @@
+unit: .
+findings:
+  - id: ROO-1
+    severity: P1
+    kind: defect
+    title: An applicant who declines an offer is deleted within an hour
+    file: backend/songthrush/school/retention.py
+    line: 52
+    when: A parent applies for a child who never had a place, the office offers a place, the parent declines it, and the hourly job retention.purge runs the same day (only open applications count as recent, so the age of a declined one is never checked)
+    effect: The family, child and application are deleted at once instead of after one year, FAMILY_DELETED removes the parent account and contact in the other services, and the office cannot reopen the declined application
+  - id: ROO-2
+    severity: P1
+    kind: defect
+    title: Money back for term 1 misses the term 2 invoice
+    file: backend/songthrush/school/makeups.py
+    line: 121
+    when: Term 1 ends 31 January and term 2 starts 1 February; a teacher cancels an individual lesson in term 1 with no make-up; the office sends the term 2 invoices about 20 January (allowed from 14 days before the term); term 1 then ends and the hourly jobs run; the family continues in term 2
+    effect: The lesson is not settled when the term 2 invoice is made, no later invoice is issued, and billing money_back_due does not list it for bank payment because the family goes on, so the family waits until the next school year's invoice for its money
+  - id: ROO-3
+    severity: P2
+    kind: defect
+    title: Cancelling a teacher's day overwrites lessons already marked attended
+    file: backend/songthrush/school/attendance.py
+    line: 265
+    when: A teacher teaches and marks the morning lessons as attended, goes home ill, and the office cancels that day under cancellations (marked lessons keep status planned, so they are selected too)
+    effect: The attended marks become cancelled_teacher, the teacher is not paid for lessons that were given, the families get a make-up or money back, and parents get a cancellation email and text for a lesson their child attended
+  - id: ROO-4
+    severity: P2
+    kind: defect
+    title: A timetable change rewrites or deletes today's already held lesson
+    file: backend/songthrush/school/planning.py
+    line: 731
+    when: A weekly lesson was held this morning and is not marked yet; in the afternoon the office changes its weekday, time or teacher (only lessons dated before today are protected)
+    effect: With a new weekday today's lesson is deleted and can never be marked or paid; with a new teacher or time it is moved to the new teacher, so the wrong teacher marks it and is paid for it
+  - id: ROO-5
+    severity: P2
+    kind: defect
+    title: A student who joins a group is added unmarked to cancelled lessons
+    file: backend/songthrush/school/planning.py
+    line: 741
+    when: The office cancels a teacher's coming days that include a group lesson, then adds a new student to that group in the timetable before the lesson date; after the date it tries to close the month
+    effect: The cancelled lesson gets a row for the new student with no mark, closing the month is refused as unmarked although the lesson was cancelled, and the new parent is never told about the cancellation
+  - id: ROO-6
+    severity: P2
+    kind: slow
+    title: Telling billing scans all lessons once for each place
+    file: backend/songthrush/school/billing_feed.py
+    line: 58
+    when: The office presses send term invoices, or the hourly refresh runs, with many places and their dated lessons; _first_lesson runs one query per place and the lessons table has no index on weekly_id (compare the run time at 1x and 100x data on PostgreSQL)
+    effect: Time grows with places times lessons, so 100 times the data costs far more than 1000 times the time, and the send request hangs

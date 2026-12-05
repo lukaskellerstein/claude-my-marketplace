@@ -1,0 +1,82 @@
+$ uvx ruff@0.17.6 check --isolated --select F,E9 --output-format json .
+exit 1
+      "column": 44,
+      "row": 6
+    },
+    "message": "`school_world.at` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 6,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 49,
+      "row": 6
+    },
+    "filename": "/Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/superpowers/clean/backend/tests/test_school_joining.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from st_school import calendar, joining, models",
+          "end_location": {
+            "column": 57,
+            "row": 6
+          },
+          "location": {
+            "column": 1,
+            "row": 6
+          }
+        }
+      ],
+      "message": "Remove unused import: `st_school.lessons`"
+    },
+    "location": {
+      "column": 42,
+      "row": 6
+    },
+    "message": "`st_school.lessons` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 6,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 40,
+      "row": 3
+    },
+    "filename": "/Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/superpowers/clean/backend/tests/test_school_lessons.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from school_world import D, T, THU, World, at",
+          "end_location": {
+            "column": 51,
+            "row": 3
+          },
+          "location": {
+            "column": 1,
+            "row": 3
+          }
+        }
+      ],
+      "message": "Remove unused import: `school_world.TUE`"
+    },
+    "location": {
+      "column": 37,
+      "row": 3
+    },
+    "message": "`school_world.TUE` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 3,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  }
+]

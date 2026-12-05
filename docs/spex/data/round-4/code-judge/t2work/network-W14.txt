@@ -1,0 +1,15 @@
+1. [GET] http://127.0.0.1:4611/basket => [200] OK
+2. [GET] http://127.0.0.1:4611/checkout => [200] OK
+3. [POST] http://127.0.0.1:4611/checkout => [422] Unprocessable Entity
+4. [POST] http://127.0.0.1:4611/checkout => [303] See Other
+5. [GET] http://127.0.0.1:4611/fake-pay/Ce6EuVndX1eMvduoFb3uRA => [200] OK
+6. [POST] http://127.0.0.1:4611/fake-pay/Ce6EuVndX1eMvduoFb3uRA => [303] See Other
+7. [GET] http://127.0.0.1:4611/payment/return/YWqmIl8VxO-0lOkXyz-wiQ => [303] See Other
+8. [GET] http://127.0.0.1:4611/basket?notice=unpaid => [200] OK
+9. [GET] http://127.0.0.1:4611/payment/return/YWqmIl8VxO-0lOkXyz-wiQ => [303] See Other
+10. [GET] http://127.0.0.1:4611/basket?notice=unpaid => [200] OK
+11. [GET] http://127.0.0.1:4611/checkout => [200] OK
+12. [POST] http://127.0.0.1:4611/checkout => [303] See Other
+13. [GET] http://127.0.0.1:4611/fake-pay/d_RsDkmwcivsk-LsX72Hqw => [200] OK
+14. [POST] http://127.0.0.1:4611/fake-pay/d_RsDkmwcivsk-LsX72Hqw => [303] See Other
+15. [GET] http://127.0.0.1:4611/payment/return/ED3xk2-WjDIN39uIpHQ5SQ => [200] OK

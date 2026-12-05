@@ -1,0 +1,41 @@
+findings:
+  - id: BAC-1
+    shown: true
+    severity: P1
+    how: "a draft exists, then a place with no price: billing stays on place.saved over 8 deliveries, also after the price is set (real NATS too). The claimed 500 on renting did not happen (201)"
+    evidence: evidence/defects/BAC-1.txt
+  - id: BAC-2
+    shown: true
+    severity: P1
+    how: "public application with first_name 'Anna\\nX' plus an offer, or a broadcast subject with a line break: messages raises ValueError forever and writes no later email (real NATS too for the broadcast)"
+    evidence: evidence/defects/BAC-2.txt
+  - id: BAC-3
+    shown: true
+    severity: P1
+    how: "family marked left, applies again, gets an active place in 2027/28; the daily job on 2027-08-25 deletes the family, its lessons and the billing copy"
+    evidence: evidence/defects/BAC-3.txt
+  - id: BAC-4
+    shown: true
+    severity: P1
+    how: "after ending a place from 10-15, another student joins the slot from 09: individual lessons list two students, a group of size 2 lists three"
+    evidence: evidence/defects/BAC-4.txt
+  - id: BAC-5
+    shown: true
+    severity: P2
+    how: "place ended from term start, 0 lessons left, the 7800 CZK draft is unchanged and sent"
+    evidence: evidence/defects/BAC-5.txt
+  - id: BAC-6
+    shown: true
+    severity: P2
+    how: "cheaper sibling invoiced first, dearer joins later: no discount on either invoice (540 CZK discount when invoiced together)"
+    evidence: evidence/defects/BAC-6.txt
+  - id: BAC-7
+    shown: true
+    severity: P2
+    how: "7800 invoice settled with 7000, then cancelled: pay-back of 7800"
+    evidence: evidence/defects/BAC-7.txt
+  - id: BAC-8
+    shown: true
+    severity: P2
+    how: "GET /rentals and /instruments: 0.007 s at 30 families and rentals, 40.6 s at 3000 (about 5800 times)"
+    evidence: evidence/defects/BAC-8.txt

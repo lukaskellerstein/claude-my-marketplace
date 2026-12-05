@@ -1,0 +1,58 @@
+unit: .
+findings:
+  - id: ROO-1
+    severity: P1
+    kind: defect
+    title: Declining an offer gets the whole family deleted within an hour
+    file: backend/songthrush/school/retention.py
+    line: 52
+    when: "a new parent applies on /apply, the office makes an offer, the parent declines it (POST /api/school/my/offers/{id}/decline), then the hourly school job retention.purge runs (or the school service restarts, which runs it at once). The application was made today."
+    effect: "'fresh' only counts waiting or offered applications, so a declined one made today does not protect the family, and a never-joined family is due at once. Family, children and applications are deleted and FAMILY_DELETED removes the parent account and messages data, one year too early; the office can no longer reopen the application."
+  - id: ROO-2
+    severity: P1
+    kind: defect
+    title: A leaving family's freed place cannot be offered to anyone
+    file: backend/songthrush/school/families.py
+    line: 87
+    when: "a student has an individual weekly lesson in the running term with at least one marked lesson; the office sets the family's left_on to today; the waiting list shows the freed place; the office offers that same weekday, time, teacher and room to the first waiting applicant (POST /api/school/applications/{id}/offer)."
+    effect: "_free_places only adds a FreedPlace row; the departed student's Place, WeeklyLesson and future dated lessons stay. The offer is refused with teacher_busy (or group_full for a full group), removing the weekly lesson is refused with lesson_used, and teachers still have to mark lessons of a student who left."
+  - id: ROO-3
+    severity: P1
+    kind: defect
+    title: Money back misses the next invoice when sent two weeks ahead
+    file: backend/songthrush/school/billing_feed.py
+    line: 289
+    when: "term 1 ends 31 January, term 2 starts about a week later; a term 1 individual lesson that was invoiced was cancelled by the teacher with no make-up; the office sends term 2 invoices on a date the screen allows (14 days before term 2, while term 1 is still running)."
+    effect: "makeups.settle only records money back for terms already over, so the term 2 invoice has no refund. Later, billing only adds money-back lines when there are new charges, and money_back_due excludes families who go on, so the refund waits until a following term's invoice, months late."
+  - id: ROO-4
+    severity: P2
+    kind: defect
+    title: Sibling discount lost when a pricier sibling joins after invoicing
+    file: backend/songthrush/billing/invoicing.py
+    line: 171
+    when: "child A is already invoiced for a 30-minute course for the term at full price; later the office adds sibling B to a 60-minute course in the same term."
+    effect: "B now has the highest total and is charged 100 percent on the further invoice, while A's earlier full-price line is never adjusted. The family pays full price for both children and gets no 10 percent sibling discount."
+  - id: ROO-5
+    severity: P2
+    kind: defect
+    title: Timetable change deletes today's lesson that was already taught
+    file: backend/songthrush/school/planning.py
+    line: 731
+    when: "a lesson took place earlier today and is not marked yet; in the evening the office changes that weekly lesson to another weekday (PUT /api/school/timetable/{id})."
+    effect: "only lessons with date < today are kept; today's unmarked, finished lesson counts as untouched and, as today is no longer a wanted weekday, is deleted. The teacher cannot mark it and is not paid for it. A change of teacher or time likewise rewrites it."
+  - id: ROO-6
+    severity: P2
+    kind: defect
+    title: Overpayment surplus disappears when a payment is assigned
+    file: backend/songthrush/billing/payments.py
+    line: 159
+    when: "a parent pays 8000 CZK against an invoice of 7800 CZK (it lands in the sort list); the office assigns the payment to that invoice."
+    effect: "the payment becomes 'assigned' with only 7800 allocated; the remaining 200 CZK (or a whole second term's money, if the other invoice is not chosen) is in no list, balance or money-back item, and the payment cannot be assigned again."
+  - id: ROO-7
+    severity: P2
+    kind: slow
+    title: Saving a school year scans all lessons once for every lesson
+    file: backend/songthrush/school/planning.py
+    line: 677
+    when: "a school year with a few hundred weekly lessons (thousands of dated lessons); the office adds a break and saves the year (PUT /api/school/years/{year})."
+    effect: "calendar_changed and sync call _untouched for each lesson, and each call queries lessons by makeup_for, which has no index (as weekly_id has none either). Time grows with the square of the number of lessons while the school years are locked, and the request can run past the gateway timeout."

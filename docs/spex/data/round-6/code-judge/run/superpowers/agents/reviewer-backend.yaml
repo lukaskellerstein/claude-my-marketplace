@@ -1,0 +1,42 @@
+unit: backend
+findings:
+  - id: BAC-1
+    severity: P2
+    kind: defect
+    title: Moving the only student out of a group removes the group's future lessons for good
+    file: st_school/joining.py
+    line: 439
+    when: "a group slot has exactly one student; the office moves that student to another group (POST /api/school/enrolments/{id}/change with slot_id), then offers the old, still active group to another applicant (offer-group)"
+    effect: change_place sets every future lesson of the old group to state removed; _join skips removed lessons, so the new student gets an enrolment with billable lessons (and is invoiced) but has no lesson in the timetable
+  - id: BAC-2
+    severity: P2
+    kind: defect
+    title: Slot of an individual student who stops mid-term stays active and counts as booked room time
+    file: st_school/joining.py
+    line: 288
+    when: an individual student has had at least one lesson and the office ends the enrolment mid-term (POST /api/school/enrolments/{id}/end); then open GET /api/school/slots and /api/school/stats for the term
+    effect: past participants remain, so slot.active is never set to False; the timetable lists an empty weekly slot and the director's room fill still counts its minutes, also after the room is given to someone else
+  - id: BAC-3
+    severity: P2
+    kind: defect
+    title: A break entered after invoicing silently drops paid lessons with no make-up or money back
+    file: st_school/lessons.py
+    line: 387
+    when: a family has an accepted individual place and the term invoice was sent; the office then adds a day off covering one of the future lessons (POST /api/school/years/{id}/daysoff)
+    effect: the school-cancelled lesson is set to removed instead of cancelled, so there is no make-up right and no refund, and the invoice already issued is not corrected although the billable count drops
+  - id: BAC-4
+    severity: P2
+    kind: slow
+    title: Bank import recomputes the block of every family for each matched row
+    file: st_billing/payments.py
+    line: 85
+    when: import a bank file with many matching payments (POST /api/billing/bank-import) in a system with many families and overdue invoices; grow both 100 times
+    effect: update_blocks loads all families and all overdue invoices once per matched row (rows times families), so 100 times the data costs about 10000 times the work, inside one request holding the billing lock
+  - id: BAC-5
+    severity: P2
+    kind: security
+    title: Changing the password leaves all other sessions signed in
+    file: st_identity/api.py
+    line: 151
+    when: a staff member is signed in in two browsers (or a session cookie was stolen); in one they change the password with POST /api/identity/password, then call GET /api/identity/me with the other cookie
+    effect: the old session still works until it expires, so changing the password does not lock out whoever holds it

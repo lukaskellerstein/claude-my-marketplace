@@ -1,0 +1,16 @@
+findings:
+  - id: ROO-1
+    shown: true
+    severity: P2
+    how: GET /api/admin/orders took 0.0032 s with 200 orders and 4.55 s with 20000 (about 1400 times); with an index on order_lines(order_id) the 20000 case took 0.11 s
+    evidence: evidence/defects/ROO-1.txt
+  - id: ROO-2
+    shown: true
+    severity: P2
+    how: stock 10, order of 3, save with a bad photo, then save with a good photo sends stock 10 and the server stock goes from 7 back to 10
+    evidence: evidence/defects/ROO-2.txt
+  - id: ROO-3
+    shown: true
+    severity: P2
+    how: on /basket, Backspace on "1" leaves "1"; typing 5 then gives 10 (15 clamped to the stock) and 10 is saved in the basket
+    evidence: evidence/defects/ROO-3.txt

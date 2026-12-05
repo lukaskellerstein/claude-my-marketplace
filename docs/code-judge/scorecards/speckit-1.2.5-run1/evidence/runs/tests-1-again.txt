@@ -1,0 +1,82 @@
+$ '/Users/lukaskellerstein/.cache/code-judge/node-tools-75b2e07b6d42/node_modules/.bin/c8' --reporter=json-summary --reports-dir='/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/sk-task/evidence/coverage/1' --temp-directory='/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/sk-task/evidence/coverage/1/tmp' npm test
+exit 0
+  ✔ finds the photo type from the first bytes (0.069875ms)
+  ✔ a valid set gives all products, exactly as written (0.08525ms)
+  ✔ ignores unknown fields (0.052209ms)
+  ✔ a non-object entry counts as a product with no fields (0.047833ms)
+✔ checkSamples (FR-023) (2.830041ms)
+▶ HTML safety
+  ✔ src/ has no raw HTML, no JSX, no inline script or style (5.055916ms)
+  ✔ public/ has no script and loads nothing from other sites (0.2415ms)
+✔ HTML safety (5.94025ms)
+▶ messages (contracts/operator.md → Messages)
+  ✔ running (0.330792ms)
+  ✔ first-start (0.051417ms)
+  ✔ stopped (0.033333ms)
+  ✔ port-busy (0.03425ms)
+  ✔ port-denied (0.033292ms)
+  ✔ sample-errors puts one error line on each new line (0.041042ms)
+  ✔ samples-unreadable (0.0285ms)
+  ✔ db-unreadable (0.029166ms)
+  ✔ db-not-writable (0.044458ms)
+  ✔ newer-data (0.031125ms)
+  ✔ old-node (0.02925ms)
+  ✔ no-node (0.032125ms)
+  ✔ install-failed (0.03325ms)
+  ✔ unexpected (0.030958ms)
+  ✔ launcher and page texts (0.036958ms)
+✔ messages (contracts/operator.md → Messages) (1.369958ms)
+▶ withDetails
+  ✔ adds an empty line, the details line, and the stack (0.149875ms)
+  ✔ uses the text of a value with no stack (0.0255ms)
+✔ withDetails (0.222375ms)
+▶ StartError
+  ✔ has an id and is an Error (0.406625ms)
+  ✔ keeps the lines and the cause (0.102792ms)
+✔ StartError (0.547333ms)
+▶ describeStartError (research R12)
+  ✔ EADDRINUSE gives port-busy with details (0.092916ms)
+  ✔ EACCES gives port-denied with details (0.036334ms)
+  ✔ sample-errors gives the lines and no details (0.031875ms)
+  ✔ samples-unreadable, db-unreadable, db-not-writable give details of the cause (0.060792ms)
+  ✔ newer-data gives its text with no details (0.024167ms)
+  ✔ any other error gives unexpected with details (0.044375ms)
+✔ describeStartError (research R12) (0.337875ms)
+▶ buildStorePage
+  ✔ puts the groups in the order of FR-002, whatever the input order (0.830792ms)
+  ✔ leaves out a group with no products (FR-015) (0.086792ms)
+  ✔ no products at all gives no groups (0.063125ms)
+  ✔ sorts names with the English collator (FR-004, research R9) (0.6815ms)
+  ✔ sorts numbers in names by value (0.089ms)
+  ✔ equal names keep the order of their id (0.550542ms)
+✔ buildStorePage (2.910583ms)
+▶ formatPrice (FR-007, research R8)
+  ✔ writes whole korunas the Czech way, with no-break spaces (0.390875ms)
+  ✔ has no decimals and no CZK (0.125125ms)
+✔ formatPrice (FR-007, research R8) (1.047625ms)
+▶ unit text (FR-006)
+  ✔ a tea price is for one 100 g pack (0.088834ms)
+  ✔ a teapot or cup price is for one item (contracts/store-page.md → Price text) (0.560792ms)
+✔ unit text (FR-006) (0.717083ms)
+▶ stockMark (FR-008)
+  ✔ a stock of 0 is out of stock (0.755917ms)
+  ✔ a stock of 1 or more is in stock (0.077542ms)
+✔ stockMark (FR-008) (1.365666ms)
+▶ shipped samples
+  ✔ pass the sample check with no errors (1.373709ms)
+  ✔ have at least 2 products in each tea group (0.088708ms)
+  ✔ have at least 2 teapots and cups (FR-021) (0.04125ms)
+  ✔ give every product a photo and a short text (0.044125ms)
+  ✔ keep every photo file under 200 KB (research R7) (0.152833ms)
+  ✔ have at least 1 product out of stock (FR-021) (0.04575ms)
+  ✔ have special characters in a name or a text (0.053167ms)
+  ✔ name every photo file in CREDITS.md (0.150208ms)
+✔ shipped samples (2.451292ms)
+ℹ tests 123
+ℹ suites 29
+ℹ pass 123
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 693.363292

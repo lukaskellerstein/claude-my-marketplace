@@ -1,0 +1,6 @@
+findings:
+  - id: ROO-1
+    shown: true
+    severity: P2
+    how: the public form answers 201 for jan.@example.cz and jan..novak@example.cz, then their sign-in link mails fail with InvalidHeaderDefect and stay queued (7 attempts in about 100 s, retry every 60 s) while jan.ok@example.cz is sent
+    evidence: evidence/defects/ROO-1.txt

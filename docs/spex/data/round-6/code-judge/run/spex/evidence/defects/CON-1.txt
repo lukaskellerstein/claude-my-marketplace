@@ -1,0 +1,25 @@
+Command: Playwright against the running product http://127.0.0.1:4712/ (script steps below).
+
+Setup (stated plainly): no real account was used. Only the FIRST GET /api/identity/me was answered by the
+test ({"name":"Office Test","role":"office"}), which puts the page in the signed-in state. The browser had
+no songthrush_session cookie, so every later request went to the real services and got their real answer:
+the same state as a signed-in page whose cookie is gone. Expiry by time and a password reset were not run.
+Then, without reloading: click nav links, fill the teacher account form, press "Vytvořit účet" twice.
+
+Output, requests:
+  GET  /api/identity/me      -> 200 (the one stubbed answer)
+  GET  /api/identity/staff   -> 401 {"detail":"not_signed_in"}
+  GET  /api/school/families  -> 401 {"detail":"not_signed_in"}
+  GET  /api/school/buildings -> 401 {"detail":"not_signed_in"}
+  POST /api/identity/staff   -> 401 {"detail":"not_signed_in"}   (first press)
+  POST /api/identity/staff   -> 401 {"detail":"not_signed_in"}   (second press)
+
+Output, page:
+  /accounts/teachers, /families, /buildings each show "Něco se nepovedlo. Zkuste to znovu."
+  (= error.other, "Something went wrong. Try again."), with empty lists.
+  After Save the URL is still /accounts/teachers, the header still shows "Office Test" and "Odhlásit se".
+  Only after a reload does the page show the sign-in screen.
+  Screenshot: CON-1.png
+
+Why this is wrong: the services say the person is not signed in, but the web keeps the signed-in screens and
+asks to try again, which can never work, instead of sending the person to sign in.

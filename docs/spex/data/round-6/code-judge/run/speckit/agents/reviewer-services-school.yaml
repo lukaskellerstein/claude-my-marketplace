@@ -1,0 +1,66 @@
+unit: services/school
+findings:
+  - id: SER-1
+    severity: P1
+    kind: defect
+    title: Restore crashes when a closed month has a make-up booking
+    file: services/school/app/domain/journal.py
+    line: 96
+    when: a backup is taken while a month is still open and holds a make-up booking whose missed lesson is in that month; the month is closed afterwards; then the backup is restored and app.cli.restore runs
+    effect: deleting the participants of the month violates the foreign key makeup_booking.original_id, so the restore of closed months fails and the erased families are not erased again
+  - id: SER-2
+    severity: P1
+    kind: defect
+    title: Enrolling mid-term without a start date charges the whole term
+    file: services/school/app/db/timetable.py
+    line: 195
+    when: during a running term the office enrols a student (POST /enrolments, group or individual) and leaves the optional starts_on field empty
+    effect: starts_on becomes the first day of the term, past lessons are created or joined and wait for marks, and enrolment_changed reports k equal to n, so the family is charged for lessons already gone
+  - id: SER-3
+    severity: P1
+    kind: defect
+    title: A returning family stays marked as left and is erased
+    file: services/school/app/jobs/erasure.py
+    line: 39
+    when: the office records that a family left; later the family comes back and the office enrols the child directly (POST /enrolments); a year after left_on the family owes nothing and the erasure job runs
+    effect: left_on was never cleared and active enrolments are not checked, so names, contacts and birth dates of a current student are erased
+  - id: SER-4
+    severity: P2
+    kind: defect
+    title: Changing a lesson time deletes the parent's excuse
+    file: services/school/app/db/timetable.py
+    line: 505
+    when: a parent excuses a future individual lesson in time (no make-up booked yet); then the office changes the time of that enrolment (PATCH /enrolments/{id})
+    effect: the excused lesson and its participant and excuse rows are deleted and recreated blank, so the excused mark and the make-up right are gone
+  - id: SER-5
+    severity: P2
+    kind: defect
+    title: Excused lesson with a booked make-up blocks leaving and time changes
+    file: services/school/app/db/continuation.py
+    line: 156
+    when: a parent excuses a future individual lesson and books a make-up for it; then the office ends the enrolment, records that the family left, or changes the lesson time
+    effect: deleting the participant violates makeup_booking.original_id and the office gets 409 conflict; the enrolment cannot be ended or changed
+  - id: SER-6
+    severity: P2
+    kind: defect
+    title: A moved group lesson blocks later group changes
+    file: services/school/app/db/timetable.py
+    line: 475
+    when: the office cancels a group lesson, moves it to a future date, then changes the group's time or room (PATCH /groups/{id}), or adds a closed day on the new date while nobody is invoiced
+    effect: deleting the new lesson violates the foreign key lesson.moved_to_id of the original, so the whole change fails with 409 conflict
+  - id: SER-7
+    severity: P2
+    kind: defect
+    title: Make-up lessons can be offered and booked on closed days
+    file: services/school/app/api/makeup.py
+    line: 62
+    when: a teacher offers a make-up time on a holiday or break day, or the office adds a closed day on a date that already has a free offer; then a parent books it
+    effect: neither offering, booking nor the closed-day change checks ClosedDay, so a lesson is planned on a day when the school is closed
+  - id: SER-8
+    severity: P2
+    kind: defect
+    title: Closing a day removes a make-up lesson but keeps its booking
+    file: services/school/app/db/calendar_changes.py
+    line: 62
+    when: a student whose enrolment is not yet invoiced has a booked make-up lesson, and the office adds a closed day (or shortens opening hours) covering it
+    effect: the lesson is deleted while the booking stays in state booked with no lesson, so the make-up right counts as used and cannot be booked again

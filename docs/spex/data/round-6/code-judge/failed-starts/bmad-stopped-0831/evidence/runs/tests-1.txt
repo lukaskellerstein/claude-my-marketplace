@@ -1,0 +1,82 @@
+$ scripts/test.sh
+exit 0
+test_the_session_decides_the_token_and_the_client_address (test_gateway.GatewayTest.test_the_session_decides_the_token_and_the_client_address) ... ok
+test_unknown_api_paths (test_gateway.GatewayTest.test_unknown_api_paths) ... ok
+test_without_a_trusted_proxy_the_client_headers_are_ignored (test_gateway.GatewayTest.test_without_a_trusted_proxy_the_client_headers_are_ignored) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.166s
+
+OK
+ Container cj6bmad-test-postgres-1 Running 
+ Image cj6bmad-test-backup Building 
+ Image cj6bmad-test-backup Built 
+ Container cj6bmad-test-postgres-1 Waiting 
+ Container cj6bmad-test-postgres-1 Healthy 
+ Container cj6bmad-test-backup-run-4e017459423e Creating 
+ Container cj6bmad-test-backup-run-4e017459423e Created 
+test_finding_15_a_failed_hold_leaves_the_restore_unfinished (tests.test_audit.Script.test_finding_15_a_failed_hold_leaves_the_restore_unfinished) ... ok
+test_finding_15_reminders_are_held_before_the_restore_counts_as_finished (tests.test_audit.Script.test_finding_15_reminders_are_held_before_the_restore_counts_as_finished) ... ok
+test_finding_24_a_refused_backup_releases_the_lock (tests.test_audit.Script.test_finding_24_a_refused_backup_releases_the_lock) ... ok
+test_finding_24_a_second_restore_is_refused (tests.test_audit.Script.test_finding_24_a_second_restore_is_refused) ... ok
+test_finding_24_the_lock_of_a_dead_process_is_taken_over (tests.test_audit.Script.test_finding_24_the_lock_of_a_dead_process_is_taken_over) ... ok
+test_finding_24_a_first_try_swapped_back_leaves_no_mark (tests.test_audit.UnfinishedStops.test_finding_24_a_first_try_swapped_back_leaves_no_mark) ... RESTORE FAILED, the live databases are unchanged: busy
+ok
+test_finding_24_a_later_try_that_is_undone_keeps_the_marks (tests.test_audit.UnfinishedStops.test_finding_24_a_later_try_that_is_undone_keeps_the_marks) ... RESTORE FAILED, the live databases are unchanged: full
+ok
+test_finding_24_no_backup_is_made_or_removed_meanwhile (tests.test_audit.UnfinishedStops.test_finding_24_no_backup_is_made_or_removed_meanwhile) ... ok
+test_finding_24_the_databases_are_marked_before_the_first_swap (tests.test_audit.UnfinishedStops.test_finding_24_the_databases_are_marked_before_the_first_swap) ... ok
+test_a_directory_that_cannot_be_written (tests.test_backup.Failures.test_a_directory_that_cannot_be_written) ... the status cannot be written: [Errno 13] Permission denied: '/tmp/tmpexrav5t7/..status.json.tmp'
+ok
+test_a_failed_dump_leaves_no_backup_and_shows (tests.test_backup.Failures.test_a_failed_dump_leaves_no_backup_and_shows) ... erased families not read: billing: psql failed: psql: error: connection to server at "test-postgres" (10.89.37.3), port 5432 failed: FATAL:  database "bk_nowhere" does not exist
+dump failed: billing: pg_dump: error: connection to server at "test-postgres" (10.89.37.3), port 5432 failed: FATAL:  database "bk_nowhere" does not exist
+ok
+test_a_failure_after_a_good_backup_is_unhealthy_and_keeps_the_good_one (tests.test_backup.Failures.test_a_failure_after_a_good_backup_is_unhealthy_and_keeps_the_good_one) ... erased families not read: billing: psql failed: psql: error: connection to server at "test-postgres" (10.89.37.3), port 5432 failed: FATAL:  database "bk_nowhere" does not exist
+ok
+test_leftovers_of_a_killed_backup_are_removed (tests.test_backup.Failures.test_leftovers_of_a_killed_backup_are_removed) ... ok
+test_a_database_that_cannot_be_read_does_not_lose_the_others (tests.test_backup.Ledger.test_a_database_that_cannot_be_read_does_not_lose_the_others) ... ok
+test_erased_families_are_added_and_never_removed (tests.test_backup.Ledger.test_erased_families_are_added_and_never_removed) ... ok
+test_a_database_left_renamed_is_put_back (tests.test_backup.RestoreRefusedOrUndone.test_a_database_left_renamed_is_put_back) ... school: put back the database an interrupted restore had renamed
+ok
+test_a_dump_that_cannot_be_read_is_refused_even_with_a_right_checksum (tests.test_backup.RestoreRefusedOrUndone.test_a_dump_that_cannot_be_read_is_refused_even_with_a_right_checksum) ... ok
+test_a_swap_that_cannot_be_undone_says_which_hold_the_backup (tests.test_backup.RestoreRefusedOrUndone.test_a_swap_that_cannot_be_undone_says_which_hold_the_backup) ... gone
+gone
+RESTORE FAILED HALF WAY: busy. These databases hold the BACKUP: school, identity; the others are as before. The earlier data of each is in <name>_old.
+ok
+test_a_swap_that_fails_is_swapped_back (tests.test_backup.RestoreRefusedOrUndone.test_a_swap_that_fails_is_swapped_back) ... ok
+test_one_dump_fails_to_load (tests.test_backup.RestoreRefusedOrUndone.test_one_dump_fails_to_load) ... RESTORE FAILED, the live databases are unchanged: no space left
+ok
+test_unknown_incomplete_and_damaged_backups_are_refused (tests.test_backup.RestoreRefusedOrUndone.test_unknown_incomplete_and_damaged_backups_are_refused) ... ok
+test_a_before_restore_copy_does_not_push_out_the_newest_ordinary_one (tests.test_backup.Retention.test_a_before_restore_copy_does_not_push_out_the_newest_ordinary_one) ... ok
+test_old_ones_go_even_while_backups_fail (tests.test_backup.Retention.test_old_ones_go_even_while_backups_fail) ... erased families not read: billing: psql failed: psql: error: connection to server at "test-postgres" (10.89.37.3), port 5432 failed: FATAL:  database "bk_nowhere" does not exist
+ok
+test_saving_before_a_restore_removes_nothing (tests.test_backup.Retention.test_saving_before_a_restore_removes_nothing) ... ok
+test_the_newest_good_one_stays_however_old (tests.test_backup.Retention.test_the_newest_good_one_stays_however_old) ... ok
+test_thirty_days_and_older_go (tests.test_backup.Retention.test_thirty_days_and_older_go) ... ok
+test_unhealthy_when_the_newest_is_too_old (tests.test_backup.Retention.test_unhealthy_when_the_newest_is_too_old) ... ok
+test_a_backup_holds_four_dumps_and_a_manifest (tests.test_backup.RoundTrip.test_a_backup_holds_four_dumps_and_a_manifest) ... ok
+test_restore_brings_back_all_four (tests.test_backup.RoundTrip.test_restore_brings_back_all_four) ... ok
+test_due_at_night_and_after_a_missed_night (tests.test_backup.Schedule.test_due_at_night_and_after_a_missed_night) ... ok
+test_the_last_time_it_was_due (tests.test_backup.Schedule.test_the_last_time_it_was_due) ... ok
+test_a_second_try_keeps_the_earlier_data (tests.test_backup.Unfinished.test_a_second_try_keeps_the_earlier_data) ... gone
+gone
+RESTORE FAILED HALF WAY: busy. These databases hold the BACKUP: school, identity; the others are as before. The earlier data of each is in <name>_old.
+identity: the earlier data is kept as database bk_identity_old_20261204_083822
+school: the earlier data is kept as database bk_school_old_20261204_083822
+ok
+test_half_way_stays_recorded_even_if_a_later_try_is_undone (tests.test_backup.Unfinished.test_half_way_stays_recorded_even_if_a_later_try_is_undone) ... gone
+gone
+RESTORE FAILED HALF WAY: busy. These databases hold the BACKUP: school, identity; the others are as before. The earlier data of each is in <name>_old.
+identity: the earlier data is kept as database bk_identity_old_20261204_083829
+school: the earlier data is kept as database bk_school_old_20261204_083829
+RESTORE FAILED, the live databases are unchanged: busy
+ok
+test_not_recorded_when_everything_was_undone (tests.test_backup.Unfinished.test_not_recorded_when_everything_was_undone) ... RESTORE FAILED, the live databases are unchanged: full
+RESTORE FAILED, the live databases are unchanged: busy
+ok
+test_recorded_before_the_swap_until_finished (tests.test_backup.Unfinished.test_recorded_before_the_swap_until_finished) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 75.277s
+
+OK

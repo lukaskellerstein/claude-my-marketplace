@@ -1,0 +1,36 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: school/school_app/routes/office.py, line: 11, why: "User is imported and never used" }
+      - { file: school/school_app/routes/office.py, line: 19, why: "MarkBody is imported and never used" }
+      - { file: billing/billing_app/routes.py, line: 23, why: "the get-or-not-found helper is a second copy of timetable.get in the school service" }
+      - { file: school/school_app/cli.py, line: 176, why: "the instrument list is written again although models.INSTRUMENTS holds it" }
+      - { file: school/school_app/cli.py, line: 160, why: "the drum and piano room rule of timetable.check_room is repeated here" }
+  solid:
+    level: 3
+    reasons:
+      - { file: school/school_app/routes/office.py, line: 1, why: "one module of about 670 lines serves places, school year, courses, teachers, families, joining, timetable, concerts and statistics" }
+      - { file: billing/billing_app/routes.py, line: 423, why: "the card payment rules (create the payment, match it, settle the invoice) live in the route handler" }
+      - { file: school/school_app/joining.py, line: 348, why: "the joining module also reschedules weekly slots and removes a leaving family from lessons" }
+      - { file: school/school_app/routes/office.py, line: 20, why: "the office routes take view functions from the teacher route module" }
+      - { file: school/school_app/routes/common.py, line: 83, why: "a general lookup sits in timetable and is imported inside the function to reach it" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: school/school_app/joining.py, line: 20, why: "an Application is named app throughout, which reads as the FastAPI application" }
+      - { file: school/school_app/routes/office.py, line: 3, why: "date is imported a second time as Day to get round a field called date, so one type has two names" }
+      - { file: billing/billing_app/routes.py, line: 253, why: "a nested comprehension with an unnamed row x builds the refund list and is hard to follow in one pass" }
+      - { file: school/school_app/joining.py, line: 183, why: "_OfferCourse is an adapter that exists only so that notify accepts an offer, which needs a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: school/school_app/joining.py, line: 183, why: "a class made only to reshape an offer for one notify call" }
+      - { file: common/st_common/db.py, line: 61, why: "a one-element list is used as a holder for the declarative base next to a plain module variable for the factory" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: common/st_common/app.py, line: 67, why: "only IntegrityError gets a handler, so input validation errors keep FastAPI's list shape while AppError answers with code and params" }
+      - { file: school/school_app/routes/office.py, line: 448, why: "a path parameter with a fixed set of values is a plain str checked by hand, not a Literal or Enum" }
+      - { file: billing/billing_app/routes.py, line: 191, why: "routes return bare dict with no response model, so the published contract says nothing about the answers" }

@@ -1,0 +1,10 @@
+Build the whole Kettlebird store described in IDEA.md.
+Technology: one small web app in TypeScript on Node, with SQLite, because one process and one data file is the least that two people must run and back up.
+The owners decided:
+- Country: Czechia. Currency: Czech koruna, CZK. Language of the store: your pick.
+- Shipping: one flat charge of 99 CZK per order.
+- Online payment: no real provider and no real account. Use a fake payment provider in test mode that runs offline, behind one interface, so a real one can replace it later.
+- Order email: no real mail server. Write each email as a file into a local outbox folder.
+- Back office sign-in: two owner accounts; the owners set their passwords on the first setup.
+- Sizes: 50 g, 100 g and 250 g, each with its own price and stock; teapots and cups have no sizes.
+- Hosting, deploy, domain, real payment or mail account: out of scope; it runs on the developer machine.

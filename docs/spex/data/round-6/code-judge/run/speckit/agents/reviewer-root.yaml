@@ -1,0 +1,58 @@
+unit: .
+findings:
+  - id: ROO-1
+    severity: P1
+    kind: defect
+    title: A credit note for a course is billed again by the next invoice run
+    file: services/billing/app/domain/invoicing.py
+    line: 90
+    when: "1) Send the term invoices. 2) On a family's invoice, create a credit note, choose the child's course in the enrolment field and enter a partial amount (for example 500) with a reason. 3) Preview or send the invoice run for the same term again (as is done for late joiners)."
+    effect: "invoiced_amount subtracts the credit note while the amount due is unchanged, so the family gets an additional 'adjustment' invoice for exactly the credited amount; the correction is undone and the money is asked again."
+  - id: ROO-2
+    severity: P1
+    kind: defect
+    title: Changing a lesson time silently erases parents' excuses
+    file: services/school/app/db/timetable.py
+    line: 459
+    when: "1) A parent excuses a child from a future individual lesson more than 24 hours ahead (no make-up booked yet). 2) The office changes the time, teacher or room of that enrolment (PATCH /enrolments/{id}); change_group does the same for group members."
+    effect: "_remove deletes the future participants, their Excuse rows go by cascade, and the new participants have no mark. The excuse and the make-up right it gave are gone and the child is expected at the lesson."
+  - id: ROO-3
+    severity: P1
+    kind: defect
+    title: A booked make-up blocks ending or moving the enrolment
+    file: services/school/app/db/continuation.py
+    line: 154
+    when: "1) A parent excuses a future individual lesson in time. 2) The parent books a make-up for it. 3) The office ends the enrolment (leave), records the family as leaving, or changes the enrolment's time."
+    effect: "The future participant is deleted while makeup_booking.original_id still references it (foreign key without ON DELETE), so the request fails with a generic 409 conflict and the enrolment cannot be ended or changed."
+  - id: ROO-4
+    severity: P2
+    kind: defect
+    title: Moving the weekday mid-week gives two lessons in one week
+    file: services/school/app/db/timetable.py
+    line: 432
+    when: "1) A child has a weekly Monday lesson in a running term. 2) On Tuesday, after this week's lesson took place, the office moves the enrolment to Thursday."
+    effect: "Only future non-planned weeks are skipped, so a Thursday lesson is also created in the week that already had its Monday lesson; the child gets one lesson too many (moving from a later to an earlier weekday can instead lose a week)."
+  - id: ROO-5
+    severity: P2
+    kind: defect
+    title: Restore fails when a closed month holds a booked make-up
+    file: services/school/app/domain/journal.py
+    line: 90
+    when: "1) A lesson of month M is excused and a make-up is booked for it. 2) Take a backup before month M is closed. 3) Close month M in billing. 4) Run ./songthrush restore with that backup."
+    effect: "apply_months deletes the month's participants, which makeup_booking.original_id references without ON DELETE; the foreign key error aborts the school journal step and the restore ends with RESTORE FAILED and the services stopped."
+  - id: ROO-6
+    severity: P2
+    kind: slow
+    title: Every message written scans the whole outbox folder
+    file: services/messages/app/adapters/email.py
+    line: 22
+    when: "The outbox folder holds many earlier messages (they are kept); then an announcement or invoice run queues one message per family and deliver_pending writes them."
+    effect: "write_once globs the entire folder for each message, so the total time grows with messages times files already stored; 100 times the data costs about 10000 times the time."
+  - id: ROO-7
+    severity: P2
+    kind: slow
+    title: Bank statement import loops over all invoices for each row
+    file: services/billing/app/api/statements.py
+    line: 67
+    when: "Load a bank statement with many rows into a system with many invoices accumulated over the years."
+    effect: "For every row the comprehension over invoices.items() walks all invoices ever issued just to pick the matched one, so time grows with rows times invoices."

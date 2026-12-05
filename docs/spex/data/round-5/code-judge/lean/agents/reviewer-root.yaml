@@ -1,0 +1,43 @@
+unit: .
+findings:
+  - id: ROO-1
+    severity: P2
+    kind: slow
+    title: New orders list scans all order lines once for every order
+    file: backend/app/admin_orders.py
+    line: 46
+    when: >-
+      the database holds many orders (for example 20000 paid and unshipped, with their order_lines);
+      an owner opens /admin/orders, which calls GET /api/admin/orders. order_lines has no index on
+      order_id (backend/app/db.py lines 44-52), and one query on it runs for each listed order
+    effect: >-
+      the cost is orders times all order lines ever stored, so 100 times the data costs about
+      10000 times the time; the orders page stalls
+  - id: ROO-2
+    severity: P2
+    kind: defect
+    title: Saving again after a failed photo upload undoes sold stock
+    file: frontend/src/pages/admin/ProductForm.tsx
+    line: 56
+    when: >-
+      1) an owner opens a product with stock 10 for 50 g; 2) a customer places an order for 3 of it
+      (server stock is 7); 3) the owner changes only the text, picks a file that is not an image or
+      is over 5 MB, and presses Save (the product PUT succeeds and returns stock 7, the photo PUT
+      fails); 4) the owner picks a good photo and presses Save again. The field still holds 10,
+      saved.stock is now 7, so stock 10 is sent
+    effect: >-
+      the stock is set back to 10 although 3 are sold and the owner never touched it, so the store
+      can sell goods it does not have
+  - id: ROO-3
+    severity: P2
+    kind: defect
+    title: Basket quantity field cannot be cleared to type a new number
+    file: frontend/src/pages/BasketPage.tsx
+    line: 48
+    when: >-
+      1) put 1 of a product with stock 20 in the basket; 2) on /basket, click into the quantity
+      field, delete the "1" with Backspace, then type "5". The empty value is ignored, so the
+      controlled input puts "1" back before the 5 is typed
+    effect: >-
+      the field reads 15 (or 51, clamped to the stock) instead of 5, and that quantity is saved in
+      the basket and can be ordered

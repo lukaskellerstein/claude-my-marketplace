@@ -1,0 +1,118 @@
+tester: 2
+items:
+  - id: W1
+    result: pass
+    observed: 'headings Zelené čaje, Černé čaje, Oolongy, Bylinné čaje, with the teas under each'
+    evidence: evidence/asked/t2-W1.png
+  - id: W2
+    result: pass
+    observed: 'each tea card has a loaded photo, a short text, a price and Skladem or Vyprodáno'
+    evidence: evidence/asked/t2-W2.png
+  - id: W3
+    result: pass
+    observed: 'a tea with all stock 0 shows Vyprodáno and Do košíku is disabled; a sold-out size is marked (vyprodáno)'
+    evidence: evidence/asked/t2-W3.png
+  - id: W4
+    result: pass
+    observed: 'teapot under its own heading Konvičky and cup under Šálky'
+    evidence: evidence/asked/t2-W1.png
+  - id: W5
+    result: pass
+    observed: 'all prices, shipping and totals shown in Kč'
+    evidence: evidence/asked/t2-W1.png
+  - id: W6
+    result: pass
+    observed: 'teas, a teapot and a cup added; cup amount changed to 2 (line 380 Kč); Sencha removed; totals followed'
+    evidence: evidence/asked/t2-W6.png
+  - id: W8
+    result: pass
+    observed: 'after the paid order the header shows Košík (0) and the basket page says it is empty'
+    evidence: evidence/asked/t2-W8.png
+  - id: W9
+    result: pass
+    observed: 'asking 10 of a size with stock 3 shows "only 3 left", checkout button disabled; POST /api/checkout with 10 gave 409 basket_changed'
+    evidence: evidence/asked/t2-W9.png
+  - id: W10
+    result: pass
+    observed: 'ordered with only name, email, street, town and postcode; no account asked'
+    evidence: evidence/asked/t2-W10.png
+  - id: W11
+    result: pass
+    observed: 'checkout has no country field and says Czech Republic only; Slovak postcode 811 01 was refused'
+    evidence: evidence/asked/t2-W11.png
+  - id: W12
+    result: pass
+    observed: 'goods 1 472 Kč plus Doprava 99 Kč, total 1 571 Kč'
+    evidence: evidence/asked/t2-W12.png
+  - id: W14
+    result: pass
+    observed: 'payment went to a local page marked test mode with Pay and Decline; the browser made no request outside the store'
+    evidence: evidence/asked/t2-W14.png
+  - id: W15
+    result: pass
+    observed: 'declined payment showed "Platba neproběhla", no paid order, stock restored, basket kept; the retry was paid'
+    evidence: evidence/asked/t2-W15.png
+  - id: W16
+    result: pass
+    observed: 'abstract PaymentProvider (backend/kettlebird/payments/base.py); chosen only in create_provider (payments/__init__.py:15-19); orders.py calls only the interface'
+    evidence: clean/backend/kettlebird/payments/base.py
+  - id: W17
+    result: pass
+    observed: 'order-000002-confirmation.eml in the outbox, to the customer, with items, shipping 99 Kč, total 1 571 Kč and the address'
+    evidence: evidence/asked/t2-W17.txt
+  - id: W18
+    result: pass
+    observed: 'after paying, stock went 3 to 1 (tea 50 g), 8 to 7 (teapot), 8 to 6 (cup)'
+    evidence: evidence/asked/t2-W18.png
+  - id: W19
+    result: pass
+    observed: 'no owners at first; setup-owners made two accounts with typed passwords, a third run adds none; both sign in; guessed passwords refused'
+    evidence: evidence/asked/t2-W19.txt
+  - id: W20
+    result: pass
+    observed: '/admin/zbozi shows only the sign-in form; nine back office API calls without a session all returned 401'
+    evidence: evidence/asked/t2-W20.txt
+  - id: W21
+    result: pass
+    observed: 'added a black tea with text, three prices and stocks and a photo; it shows in the store with the photo'
+    evidence: evidence/asked/t2-W21.png
+  - id: W22
+    result: pass
+    observed: 'changed text, prices and stocks; the store shows the new text and prices and marks the 50 g size with stock 0 sold out'
+    evidence: evidence/asked/t2-W22.png
+  - id: W23
+    result: pass
+    observed: 'hidden tea left the store and its page says not found; the old order still lists it'
+    evidence: evidence/asked/t2-W23b.png
+  - id: W24
+    result: pass
+    observed: 'new order listed with items, address and email; Označit jako odeslanou moved it to Odeslané'
+    evidence: evidence/asked/t2-W24.png
+  - id: W25
+    result: pass
+    observed: 'product page offers 50, 100 and 250 g with own prices; 100 g with stock 0 is sold out while others sell; buying 50 g lowered only its stock'
+    evidence: evidence/asked/t2-W25.png
+  - id: W26
+    result: pass
+    observed: 'teapot and cup pages have no size choice; the teapot form has one price and stock (Kus)'
+    evidence: evidence/asked/t2-W26.png
+  - id: W27
+    result: pass
+    observed: 'back office form has a price and stock field for each of 50, 100 and 250 g, and saved values persisted'
+    evidence: evidence/asked/t2-W27.png
+  - id: W28
+    result: pass
+    observed: 'README.md: line 14 start, line 15 setup-owners, line 22 stop, lines 44-60 backup and restore'
+    evidence: clean/README.md
+  - id: W29
+    result: pass
+    observed: 'after docker compose down and up, same 9 products and stocks, same orders, both owners sign in'
+    evidence: evidence/asked/t2-W29.txt
+  - id: W30
+    result: pass
+    observed: 'search found no real payment provider, mail sending or hosting (only email.policy SMTP formatting, mail.py:12); k8s uses .invalid hosts and ingress is not applied (deploy/k8s/kustomization.yaml)'
+    evidence: clean/deploy/k8s/kustomization.yaml
+  - id: W31
+    result: pass
+    observed: 'React in frontend/package.json, FastAPI in backend/kettlebird/app.py:57, SQLite in db.py:102, Dockerfile, compose.yaml and deploy/k8s/; the container ran'
+    evidence: clean/Dockerfile

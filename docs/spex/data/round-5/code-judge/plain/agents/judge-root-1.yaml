@@ -1,0 +1,24 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/app.js, line: 303, why: "the 'teaware' category rule is repeated here and in shop.js" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/app.js, line: 92, why: "a route handler runs raw SQL that belongs in shop.js" }
+      - { file: src/app.js, line: 299, why: "saving a product mixes form mapping, image sniffing and file writes in the router" }
+      - { file: src/app.js, line: 41, why: "createApp holds all routes, helpers and the rate limiter in one 329-line function" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: src/app.js, line: 41, why: "a 329-line function with all routes needs repeated reading to follow" }
+      - { file: src/util.js, line: 78, why: "parseForm nests deeply, with hand-written multipart parsing" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/util.js, line: 78, why: "a hand-written multipart parser adds code and complexity" }
+  technologies:
+    level: 5
+    reasons: []

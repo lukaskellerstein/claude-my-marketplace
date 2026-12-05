@@ -1,0 +1,35 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: billing/billing_app/routes.py, line: 23, why: "the get-or-not-found helper is a copy of the one in school/school_app/timetable.py" }
+      - { file: billing/billing_app/routes.py, line: 50, why: "a key was pushed into the front of the dict without the spacing and order used elsewhere" }
+      - { file: school/school_app/joining.py, line: 333, why: "the long Slot construction is repeated here, at lines 215 and 294, and in routes/office.py" }
+      - { file: billing/billing_app/routes.py, line: 79, why: "guards roles with an unused user parameter on each handler while the school office router uses a router dependency, two styles for one thing" }
+  solid:
+    level: 3
+    reasons:
+      - { file: school/school_app/joining.py, line: 348, why: "the joining module also reschedules weekly times and removes leaving families (line 378), jobs beyond joining" }
+      - { file: school/school_app/routes/office.py, line: 385, why: "the route handler itself groups the waiting list and computes free places of groups" }
+      - { file: billing/billing_app/routes.py, line: 423, why: "the card handler decides payment matching and settles the invoice inside the route layer" }
+      - { file: school/school_app/routes/office.py, line: 530, why: "some handlers must take the timetable lock for the service call while other services lock themselves, so callers need to know their insides" }
+      - { file: school/school_app/routes/office.py, line: 180, why: "the timetable module serves as the generic entity lookup for buildings, families, applications and concerts" }
+      - { file: school/school_app/routes/office.py, line: 20, why: "the office routes depend on view helpers inside the teacher routes module" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: school/school_app/routes/office.py, line: 22, why: "one router file of over 600 lines holds places, teachers, families, joining, timetable, concerts and statistics" }
+      - { file: school/school_app/routes/office.py, line: 3, why: "date is imported a second time as Day to get around a field named date" }
+      - { file: billing/billing_app/routes.py, line: 39, why: "short names such as x, l, r and p carry the views and need a second look" }
+      - { file: school/school_app/cli.py, line: 77, why: "build is one long, deeply nested function with inner closures that makes all the sample data" }
+      - { file: school/school_app/joining.py, line: 178, why: "an offer is wrapped in the ad hoc _OfferCourse shape so that a notify helper can read it, which is only clear after reading further" }
+  simple:
+    level: 5
+    reasons: []
+  technologies:
+    level: 4
+    reasons:
+      - { file: school/school_app/routes/office.py, line: 166, why: "handlers return bare dict or list with no response model, so the FastAPI contract says nothing about the answers" }
+      - { file: school/school_app/routes/office.py, line: 32, why: "validator failures give FastAPI's default error list, not the code and params shape of AppError, and no handler unifies them" }
+      - { file: billing/billing_app/routes.py, line: 90, why: "price codes and ranges are checked by hand in the handler instead of in the Pydantic model" }

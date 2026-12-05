@@ -1,0 +1,19 @@
+C-6 (unit contracts): a training run starts for an agent whose record says trainable false
+
+<tree>     = /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/afo2/clean (read and imported only, no file of it changed)
+<evidence> = /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/afo2/evidence/defects
+Run again: bash <evidence>/contracts-helpers/run.sh C-6.api.py
+The outside world is faked with the project's own test fakes (flywheel/tests/conftest.py,
+services/flywheel-api/tests/test_evaluations.py and test_trainings.py); see contracts-helpers/loopkit.py and apikit.py.
+
+$ cd <tree>/services/flywheel-api && TREE=<tree> PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -u <evidence>/contracts-helpers/C-6.api.py
+POST /api/agents (name frozen-codex, brain {"instructions_file": "AGENTS.md", "trainable": false}) -> 201
+GET /api/agents/frozen-codex -> brain: {"instructions_file": "AGENTS.md", "skills_folder": null, "trainable": false}
+
+POST /api/usecases/sample/trainings {"agent": "frozen-codex"} -> 201
+  answer: {"id": "training-t0000", "state": "starting", "agent": "frozen-codex", "model": "enmaas-glm-5-3", "iterations": 3, "detail": null}
+  training Jobs created: 1
+  Job training-t0000 env: {'USECASE': 'sample', 'ITERATIONS': '3', 'PATIENCE': '2', 'AGENT': 'frozen-codex', 'MODEL': 'enmaas-glm-5-3'}
+(exit code 0)
+
+Why this is wrong: the agent's record says brain.trainable false ("a training run may change it" is the field's meaning in agents.py), yet the start answers 201 and creates the training Job for it: nothing reads the flag.

@@ -1,0 +1,11 @@
+findings:
+  - id: ROO-1
+    shown: true
+    severity: P2
+    how: a real `npm ci --omit=dev` stopped with kill -9 leaves node_modules with 0 files; the launcher then skips the install, and each start ends with exit code 1 and "The store stopped because of an error it did not expect. Start it again." (the same with a plain `mkdir node_modules`, and in a second window during the first install)
+    evidence: evidence/defects/ROO-1.txt
+  - id: ROO-2
+    shown: true
+    severity: P2
+    how: with another program on [::1]:4621 (or on Node's default listen) the store prints "The store is running. Open http://localhost:4621 in your browser.", but curl and a browser get "OTHER PROGRAM" at that address; only http://127.0.0.1:4621 shows the store
+    evidence: evidence/defects/ROO-2.txt

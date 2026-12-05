@@ -1,0 +1,26 @@
+unit: web
+findings:
+  - id: WEB-1
+    severity: P2
+    kind: defect
+    title: The language from a sign-in link is lost on the next page load
+    file: src/i18n/index.ts
+    line: 32
+    when: "in a browser with no stored language, open /signin?lang=en#token=..., sign in as the parent, then reload the page (or come back from the card payment page)"
+    effect: the ?lang value is read but never stored and the query is dropped after sign-in, so the English-speaking parent's screens turn Czech
+  - id: WEB-2
+    severity: P2
+    kind: defect
+    title: Deposit list stays stale after payments are loaded or assigned
+    file: src/pages/Payments.tsx
+    line: 67
+    when: "a rental deposit is on an unpaid invoice; on the Payments screen load a bank file that pays it (or assign a payment to it) and look at the deposits section"
+    effect: the deposits section is not fetched again and still says the invoice is not paid, next to lists that show it as paid, until the page is reloaded
+  - id: WEB-3
+    severity: P2
+    kind: defect
+    title: An old instrument error or notice hides the result of renting
+    file: src/pages/Rentals.tsx
+    line: 58
+    when: "on the Rentals screen make an instrument save fail (for example a number already used), then submit a rent or return that the server refuses for another reason"
+    effect: the page keeps showing the old instrument error (it takes precedence over the rental error), so the office never sees why the rent or return failed

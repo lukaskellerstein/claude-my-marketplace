@@ -1,0 +1,34 @@
+Using CPython 3.13.13
+Creating virtual environment at: .venv
+   Building songthrush @ file:///private/var/folders/00/vnkmn4z14vgf68p96158v4mm0000gn/T/tmp.dkTFEL68Qp/backend
+      Built songthrush @ file:///private/var/folders/00/vnkmn4z14vgf68p96158v4mm0000gn/T/tmp.dkTFEL68Qp/backend
+Installed 44 packages in 67ms
+============================= test session starts ==============================
+platform darwin -- Python 3.13.13, pytest-9.2.0, pluggy-1.7.0 -- /private/var/folders/00/vnkmn4z14vgf68p96158v4mm0000gn/T/tmp.dkTFEL68Qp/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /private/var/folders/00/vnkmn4z14vgf68p96158v4mm0000gn/T/tmp.dkTFEL68Qp/backend
+configfile: pyproject.toml
+plugins: timeout-2.4.0, anyio-4.16.0
+timeout: 60.0s
+timeout method: signal
+timeout func_only: False
+collecting ... collected 8 items / 6 deselected / 2 selected
+
+tests/test_015_personal_data.py::test_a4_one_year_after_leaving_the_data_is_deleted_and_invoices_stay_ten_years PASSED [ 50%]
+tests/test_015_personal_data.py::test_a5_data_of_applicants_who_never_joined_is_deleted_after_one_year PASSED [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /private/var/folders/00/vnkmn4z14vgf68p96158v4mm0000gn/T/tmp.dkTFEL68Qp/backend/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================== 2 passed, 6 deselected, 1 warning in 1.88s ==================
+exit code: 0
+
+Read in clean/backend/songthrush:
+school/retention.py:27 YEAR = timedelta(days=365); :40-52 _due; :55-85 delete_family publishes family_deleted; :88 purge
+school/main.py:53 retention.purge is a job; common/app.py:29-36 runs jobs every hour
+identity/accounts.py:149 deletes the account and login links; messages/sending.py:34 deletes contact, sent messages, outbox files
+billing/personal.py:109-115 deletes payer, money back, card checkouts, bank text; invoices stay
+billing/personal.py:27 KEEP_YEARS = 10; :118-127 drop_old_invoices; job wired at billing/main.py:38

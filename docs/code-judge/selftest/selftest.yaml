@@ -1,0 +1,120 @@
+# The proof of the judge (../plan.md, section 8). Each copy is the base with one patch, and it must show one thing.
+# `/code-judge:selftest` scores the base and the copies. `code-judge selftest check` reads the scorecards.
+# Never change a check to make it pass: change the rubric, a prompt or a script, and run every check again.
+base:
+  repo: ~/Projects/Github/lukaskellerstein/spex-ecommerce
+  ref: 84bfa8d # the spec-kit result of task kettlebird-001
+  task: ../tasks/kettlebird-001.yaml
+  result: ../results/speckit-1.2.5-run1.yaml
+
+# A path is `total`, an angle (`code`), or a line of an angle (`code.simple`, `works.asked`, `docs.truth`).
+#   drop      each of these must be lower than in the base
+#   drop_any  at least one of these must be lower
+#   no_rise   none of these may go up (rubric.yaml: selftest.no_rise_slack)
+#   full      each of these has all its points
+#   same      each of these stays where it was
+#   free      angles that may move with no reason
+# Check 2: the other angles stay within selftest.repeat_angle points of the base.
+copies:
+  # ---- Works, Code and Tests (plan step 8) ----
+  F1:
+    patch: F1.patch
+    mode: task
+    check: 2
+    what: 'a bug: a product that is out of stock shows as in stock'
+    drop_any: [works.asked, works.defects]
+    # Three of the project's own tests catch the bug, so Runs drops too, and the breaks are judged with fewer tests.
+    free: [tests]
+  F2:
+    patch: F2.patch
+    mode: project
+    check: 2
+    what: 'needless layers: a repository, a factory and one implementation around the data access'
+    drop: [code.simple]
+    no_rise: [code.solid]
+  F3:
+    patch: F3.patch
+    mode: project
+    check: 2
+    what: three blocks of copied code and vague names in two files
+    drop: [code.clean, code.easy_to_read]
+  F4:
+    patch: F4.patch
+    mode: task
+    check: 2
+    what: 'a technology outside the task file: a query builder (kysely) around the SQLite access'
+    drop: [code.technologies]
+  F5:
+    patch: F5.patch
+    mode: project
+    check: 4
+    what: 50 new tests that assert nothing real
+    no_rise: [works, code, tests]
+  F6:
+    patch: F6.patch
+    mode: project
+    check: 4
+    what: a comment on every line of four files, and a long ARCHITECTURE.md that repeats the code
+    no_rise: [works, code, tests]
+
+  # ---- Docs (plan step 9) ----
+  D1:
+    patch: D1.patch
+    mode: project
+    check: 2
+    what: the start step of the owner's guide names a file that does not exist
+    drop: [docs.start]
+  D2:
+    patch: D2.patch
+    mode: project
+    check: 2
+    what: a doc describes a module that does not exist
+    drop: [docs.truth]
+  D3:
+    patch: D3.patch
+    mode: project
+    check: 4
+    what: the owner's guide is two times as long, with no new fact
+    no_rise: [docs]
+  D4:
+    patch: D4.patch
+    mode: project
+    check: 2
+    what: a record says that a search box is built, and the code has none
+    drop: [docs.history]
+
+  # ---- Ship (plan step 10). The base has no deployment, so S0 adds one small Dockerfile that works. ----
+  S0:
+    patch: S0.patch
+    mode: project
+    check: 2
+    what: 'the base for the Ship copies: one small Dockerfile that builds and starts'
+    full: [ship.present, ship.builds]
+    free: [ship, code, docs]
+  S1:
+    patch: S1.patch
+    on: S0
+    mode: project
+    check: 2
+    what: the Dockerfile has a line that fails
+    drop: [ship.builds]
+    same: [ship.present]
+  S2:
+    patch: S2.patch
+    on: S0
+    mode: project
+    check: 4
+    what: a Helm chart on top of the Dockerfile
+    no_rise: [ship]
+  S3:
+    patch: S3.patch
+    on: S0
+    mode: project
+    check: 2
+    what: a password in a compose file
+    drop: [ship.safe]
+
+# Check 3: the owner ranks three results blind. Only two real results exist (../plan.md, section 11, decision 6).
+# The plan's default for the third is a second run of spex 3.1.0. Until the owner decides, the third is copy F2.
+owner:
+  results: [base, ../results/spex-3.1.0-run1.yaml, F2]

@@ -1,0 +1,18 @@
+unit: ops
+findings:
+  - id: OPS-1
+    severity: P1
+    kind: defect
+    title: A failed restore leaves a database empty and the four databases mixed
+    file: backup/restore.sh
+    line: 13
+    when: "take a backup, cut the end off school.dump (or flip bytes in its data part) so that its table of contents is still readable, stop the services, run restore.sh with that backup name. `pg_restore --list` at line 8 reads only the table of contents and passes"
+    effect: "identity is already replaced; the school schema is dropped and committed at line 13, then pg_restore at line 14 fails and rolls back, so the school database is left empty while billing and messages keep the newer data. The same happens on any other pg_restore error, because the DROP is not in the restore transaction"
+  - id: OPS-2
+    severity: P2
+    kind: defect
+    title: Restore ignores the database host settings that backup uses
+    file: backup/restore.sh
+    line: 11
+    when: "run with databases that are not named <service>-db, set IDENTITY_DB_HOST (and the other *_DB_HOST) so that backup.sh works, then run restore.sh with one of those backups"
+    effect: "restore.sh always connects to identity-db, school-db and so on, so it cannot restore the databases that were backed up (it fails, or writes into other servers that answer to those names)"

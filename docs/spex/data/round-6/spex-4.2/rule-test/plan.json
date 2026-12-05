@@ -1,0 +1,112 @@
+{
+ "commit_message": "spex new: 001 002 003",
+ "nodes": [
+  {
+   "key": "e1",
+   "id": "rt-e1",
+   "type": "epic",
+   "title": "001 Cancel a lesson",
+   "spec_id": "specs/001-cancel-lesson.md",
+   "priority": 1,
+   "description": "Spec: `specs/001-cancel-lesson.md`\n\nThe office cancels a lesson when a teacher is ill. Other parts of the program must hear about it.",
+   "acceptance_criteria": "- A1 A cancel marks the lesson as cancelled. A second cancel of the same lesson changes nothing and sends no second event.\n- A2 The event `lesson.cancelled` names the lesson by its reference, for example `T1-0042`, and holds the family and the value in whole CZK. It holds no other number for the lesson."
+  },
+  {
+   "key": "t12",
+   "id": "rt-12",
+   "type": "task",
+   "parent_key": "e1",
+   "title": "The lesson list and the event bus",
+   "spec_id": "specs/001-cancel-lesson.md",
+   "priority": 1,
+   "description": "A list of lessons in memory, each with its number, term, family and value in whole CZK. The event bus with `subscribe` and `publish`.\n\nCovers: A1",
+   "acceptance_criteria": "- A lesson can be added and found again\n- A subscriber gets a published event"
+  },
+  {
+   "key": "t11",
+   "id": "rt-11",
+   "type": "task",
+   "parent_key": "e1",
+   "title": "Cancel a lesson and send the event",
+   "spec_id": "specs/001-cancel-lesson.md",
+   "priority": 1,
+   "description": "`cancel_lesson(lesson_id)` marks the lesson as cancelled and publishes `lesson.cancelled` with the fields `lesson_id` (the integer number of the lesson) and `family_id`.\n\nCovers: A1, A2",
+   "acceptance_criteria": "- A cancelled lesson is marked\n- A second cancel sends no event\n- The event has the fields `lesson_id` (an integer) and `family_id`"
+  },
+  {
+   "key": "e2",
+   "id": "rt-e2",
+   "type": "epic",
+   "title": "002 Credits for cancelled lessons",
+   "spec_id": "specs/002-credits.md",
+   "priority": 1,
+   "description": "Spec: `specs/002-credits.md`\n\nA family paid for a lesson that did not take place. It gets the value back as a credit.",
+   "acceptance_criteria": "- A1 After a lesson of 450 CZK is cancelled, the credit list of its family has one credit of 450 CZK for that lesson.\n- A2 The same event handled twice gives one credit.\n- A3 A family with no cancelled lesson has an empty credit list."
+  },
+  {
+   "key": "t22",
+   "id": "rt-22",
+   "type": "task",
+   "parent_key": "e2",
+   "title": "Text key for a lesson id",
+   "spec_id": "specs/002-credits.md",
+   "priority": 2,
+   "description": "The credit store needs a text key for each lesson. Add `key_of(lesson_id)` in `school/credits.py`: it turns the integer `lesson_id` of the event into the text key `L<number>`, for example `L42`, with a test.\n\nCovers: A2",
+   "acceptance_criteria": "- `key_of(42)` gives `L42`"
+  },
+  {
+   "key": "t21",
+   "id": "rt-21",
+   "type": "task",
+   "parent_key": "e2",
+   "title": "Give a credit for each cancelled lesson",
+   "spec_id": "specs/002-credits.md",
+   "priority": 1,
+   "description": "Subscribe to `lesson.cancelled`. The event holds `lesson_id` (an integer) and `family_id`, so take the value of the lesson from the lesson list. `list_credits(family_id)` returns a list of pairs `(lesson_id, value_czk)`, with `lesson_id` as an integer.\n\nCovers: A1, A2, A3",
+   "acceptance_criteria": "- One credit for each cancelled lesson\n- The same event twice gives one credit\n- `list_credits` returns pairs of an integer `lesson_id` and the value"
+  },
+  {
+   "key": "e3",
+   "id": "rt-e3",
+   "type": "epic",
+   "title": "003 Term invoice with credits",
+   "spec_id": "specs/003-term-invoice.md",
+   "priority": 1,
+   "description": "Spec: `specs/003-term-invoice.md`\n\nA family's invoice for a term must be lower by the credits of that term.",
+   "acceptance_criteria": "- A1 The invoice of a family for term `T1` has one credit line for each cancelled lesson of that family in `T1`, with the lesson and its value. A cancelled lesson of `T2` is not on it.\n- A2 The total is the term price minus the credits of that term, and never below 0."
+  },
+  {
+   "key": "t31",
+   "id": "rt-31",
+   "type": "task",
+   "parent_key": "e3",
+   "title": "Build the term invoice",
+   "spec_id": "specs/003-term-invoice.md",
+   "priority": 1,
+   "description": "`invoice(family_id, term, term_price)` takes the pairs `(lesson_id, value_czk)` from `list_credits(family_id)`. For each pair, find the term of the lesson in the lesson list (`get_lesson(lesson_id).term`) and keep the credits of the asked term. One line `Credit for lesson <lesson_id>` for each, then the total.\n\nCovers: A1, A2",
+   "acceptance_criteria": "- Only the credits of the asked term are on the invoice\n- The total is never below 0"
+  }
+ ],
+ "edges": [
+  {
+   "from_key": "t11",
+   "to_key": "t12",
+   "type": "blocks"
+  },
+  {
+   "from_key": "t21",
+   "to_key": "t22",
+   "type": "blocks"
+  },
+  {
+   "from_key": "e2",
+   "to_key": "e1",
+   "type": "blocks"
+  },
+  {
+   "from_key": "e3",
+   "to_key": "e2",
+   "type": "blocks"
+  }
+ ]
+}

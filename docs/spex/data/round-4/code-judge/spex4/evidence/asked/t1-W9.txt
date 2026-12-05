@@ -1,0 +1,36 @@
+W9 - a customer cannot order more of a product than is in stock
+
+1) Basket cap (running product http://127.0.0.1:4611): Sencha Kagoshima 100 g, amount set to 9999
+   (browser max=24 bypassed) -> /basket?notice=limit "Víc kusů nemáme skladem. V košíku je tolik,
+   kolik máme." amount set to 24. Screenshot: t1-W9.png. OK.
+
+2) Two customers at once (second instance http://localhost:4691, same tree, own data file).
+   Litinová konvice 0,8 l has stock 4.
+   Customer A (own browser context): basket 4 teapots (max=4), checkout, reaches /fake-pay/...
+   Customer B (own browser context): basket 4 teapots (max=4), checkout, reaches /fake-pay/...
+   A clicks Zaplatit -> "Děkujeme za objednávku, Číslo objednávky: 2026-0002"
+   B clicks Zaplatit -> "Děkujeme za objednávku, Číslo objednávky: 2026-0003"   <- 4 teapots paid with 0 in stock
+   Back office Objednávky: 2026-0003 Bohdan B 5 160 Kč Nová | 2026-0002 Alena A 5 160 Kč Nová
+   Back office Zboží: Litinová konvice 0,8 l ... stock 0
+   => 8 teapots sold, 4 in stock.
+
+3) Owner lowers stock while the customer is on the payment page: basket Earl Grey 250 g x2 (stock 2),
+   customer at /fake-pay, owner Petr sets 250 g stock to 1, customer pays -> paid order 2026-0001 with
+   Earl Grey 250 g x2; stock becomes 0.
+
+Cause (file): src/orders.ts:172-214 markPaid/takeStock does not check stock at payment; it runs
+   'UPDATE product_sizes SET stock = max(stock - ?, 0)' and 'UPDATE products SET stock = max(stock - ?, 0)'.
+
+DB (read-only) of the second instance after the test:
+orders:
+2026-0001|Karel Svoboda|2520|0|2520
+2026-0002|Alena A|5160|0|5160
+2026-0003|Bohdan B|5160|0|5160
+order_items:
+2026-0001|Earl Grey|50|2
+2026-0001|Earl Grey|250|2
+2026-0001|Skleněná konvice 1 l||2
+2026-0002|Litinová konvice 0,8 l||4
+2026-0003|Litinová konvice 0,8 l||4
+teapot stock:
+Litinová konvice 0,8 l|0

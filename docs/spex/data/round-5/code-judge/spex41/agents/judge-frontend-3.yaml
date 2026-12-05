@@ -1,0 +1,31 @@
+unit: frontend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/OfficeOrders.tsx, line: 138, why: "the list of order lines with quantity, unit price and line total is a copy of the one in OrderPage.tsx" }
+      - { file: src/OfficeSignIn.tsx, line: 6, why: "the same FAILED message is declared again in OfficeProducts.tsx and written inline in ProductPage.tsx" }
+      - { file: src/quote.tsx, line: 79, why: "the fallback text 'Unavailable product' is repeated although lineName in the same file already holds it" }
+      - { file: src/OfficeProducts.tsx, line: 32, why: "the list of tea sizes is declared here and again in basket.ts" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/OfficeProducts.tsx, line: 41, why: "one 478-line module holds the HTTP wrapper, file encoding, the product list, the new product page and the editor forms" }
+      - { file: src/OfficeOrders.tsx, line: 33, why: "the shared back office navigation and sign-out live in the orders page module, so the products pages depend on it" }
+      - { file: src/OfficeOrders.tsx, line: 104, why: "the redirect to sign-in on 401 is handled separately here, in api.ts load, in SignOut and in the send wrapper of OfficeProducts.tsx" }
+      - { file: src/CheckoutPage.tsx, line: 81, why: "one component holds form state, validation rules, order submission, response handling, history rewrite and all the markup" }
+      - { file: src/CheckoutPage.tsx, line: 6, why: "the checkout page imports its order view from another page module, and its empty-basket view from a third" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/CheckoutPage.tsx, line: 60, why: "a 146-line component with a nested submit and a nested content function takes a second read" }
+      - { file: src/OfficeProducts.tsx, line: 381, why: "the variable name 'of' holds a label suffix and reads like the keyword" }
+      - { file: src/OfficeProducts.tsx, line: 71, why: "a module function named 'value' does not say that it reads a form field" }
+      - { file: src/quote.tsx, line: 22, why: "the lines are recovered by parsing the effect key back from JSON, an indirection that must be decoded" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/OfficeProducts.tsx, line: 72, why: "form values are read through form.elements with type casts, while OfficeSignIn.tsx uses FormData for the same job" }
+      - { file: src/OfficeProducts.tsx, line: 346, why: "the file input is cleared by casting and mutating the DOM element by hand instead of resetting through a ref or a key" }
+      - { file: src/OrderPage.tsx, line: 39, why: "the array index is used as the React key of the order lines" }

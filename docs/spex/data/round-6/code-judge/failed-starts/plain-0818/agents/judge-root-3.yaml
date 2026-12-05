@@ -1,0 +1,28 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: deploy/backup.sh, line: 78, why: "nightly calls prune every minute although a successful backup already calls it at line 36" }
+      - { file: deploy/restore-k8s.sh, line: 23, why: "backup listing is written a second time with a looser name pattern than the one the songthrush command uses" }
+      - { file: deploy/restore-k8s.sh, line: 34, why: "empties NATS by deleting its volume, while the Compose restore does the same job by running a purge module: two ways for one step" }
+  solid:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "the restore job depends on the inner structure of the backup CronJob and rewrites its command, restart policy, retries and labels" }
+      - { file: deploy/restore-k8s.sh, line: 6, why: "keeps its own list of services beside SERVICES in backup.sh, so a new service has to be added in both places" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "one very long inline Python statement chain with names j, s and p patches the Job and must be decoded" }
+      - { file: deploy/backup.sh, line: 13, why: "the function name on does not say that it sets the database connection for one service, and needs the comment and indirect variables to follow" }
+      - { file: deploy/backup.sh, line: 70, why: "compgen -G is used to test for one exact marker file, which hides a plain existence test" }
+  simple:
+    level: 4
+    reasons:
+      - { file: deploy/backup.sh, line: 78, why: "the extra prune in the nightly loop can be removed without losing the 30 day retention in normal running" }
+      - { file: deploy/restore-k8s.sh, line: 11, why: "a Job is generated from the CronJob and then patched through Python, an indirect route where a small Job manifest would say it directly" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "edits Kubernetes JSON with inline Python on the operator's machine instead of using a Job manifest or kubectl and kustomize features" }

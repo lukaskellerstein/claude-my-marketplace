@@ -1,0 +1,5 @@
+- [Kettlebird country: Czechia, CZK](kettlebird-country-czechia-czk.md) — store sells and ships only in Czechia; prices in haléře, shown as cs-CZ
+- [GSD commits by hand](gsd-commits-by-hand.md) — auto mode blocks the GSD commit helper; skip commits, list them for the user
+- [Kettlebird: no long-lived cookies](kettlebird-no-long-lived-cookies.md) — basket cookie 2 h to skip EU consent; basket may show real stock count
+- [Kettlebird checkout decisions](kettlebird-checkout-decisions.md) — flat 99 Kč shipping; order takes stock before payment, 004 must give it back
+- [Playwright needs the sandbox off](playwright-needs-sandbox-off.md) — Chromium crashes (SIGTRAP) in the Claude sandbox; run e2e and screenshots unsandboxed

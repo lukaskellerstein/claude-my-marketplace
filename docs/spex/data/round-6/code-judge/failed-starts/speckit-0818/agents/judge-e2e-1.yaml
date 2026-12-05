@@ -1,0 +1,21 @@
+unit: e2e
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: perf/run.sh, line: 7, why: "the project name, port, test clock, outbox and backups settings of run.sh are written out a second time" }
+      - { file: restore/lib.sh, line: 14, why: "up and down repeat the throw-away system set-up of run.sh with small differences" }
+      - { file: run.sh, line: 18, why: "the director password and email are typed here again and in tests/helpers.ts, which must be kept in step by hand" }
+  solid:
+    level: 4
+    reasons:
+      - { file: perf/run.sh, line: 7, why: "knows how run.sh builds its project name and folders, so a change there must be made here too" }
+      - { file: restore/test_restore.sh, line: 40, why: "inline Python reaches into the school service internals and overwrites journal.DIRECTORY to run an erasure" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: restore/test_restore.sh, line: 37, why: "long one-line SQL strings, repeated again at line 59, need a second read to see what is compared" }
+      - { file: restore/test_restore.sh, line: 50, why: "a bare sleep 10 with no comment on what it waits for" }
+      - { file: perf/run.sh, line: 16, why: "a multi-line Python program inside the loop condition hides that the loop waits for 210 families" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

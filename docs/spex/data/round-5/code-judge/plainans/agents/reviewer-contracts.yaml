@@ -1,0 +1,16 @@
+unit: .
+findings:
+  - id: CON-1
+    severity: P2
+    kind: defect
+    title: A basket with more than 50 different items gets stuck with no way to remove any
+    file: frontend/src/basket.tsx
+    line: 55
+    when: >-
+      the shop has at least 51 variants on sale (for example 17 teas with 3 sizes each); a customer
+      adds 51 different variants to the basket (the browser allows it, while backend/kettlebird/api/models.py
+      limits Basket.lines to 50), then opens /kosik
+    effect: >-
+      POST /api/basket/quote answers 422 {"error":"invalid","fields":["lines"]}; BasketPage shows only
+      "Zkontrolujte prosím vyplněné údaje." with no lines and no remove button, also after a reload,
+      so the customer cannot order until browser storage is cleared

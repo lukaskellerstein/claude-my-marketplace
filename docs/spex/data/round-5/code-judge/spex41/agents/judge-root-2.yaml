@@ -1,0 +1,11 @@
+unit: .
+levels:
+  clean: { level: 5, reasons: [] }
+  solid: { level: 5, reasons: [] }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: scripts/test-docker.sh, line: 55, why: "the hard-coded photo name only matches if product 1, whose photo line 43 reads and line 44 overwrites, is that sample; the script never says so" }
+      - { file: scripts/test-docker.sh, line: 3, why: "the labels A6 and A7 point to a list that the script does not name, so a reader cannot look them up from here" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

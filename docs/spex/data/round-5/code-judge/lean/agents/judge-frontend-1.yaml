@@ -1,0 +1,31 @@
+unit: frontend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/pages/CheckoutPage.tsx, line: 36, why: "builds the JSON POST request by hand, as basket.ts also does, while sendJson in admin/send.ts does the same job" }
+      - { file: src/pages/admin/Orders.tsx, line: 21, why: "the load, error and loading block is copied from ProductList.tsx" }
+      - { file: src/pages/admin/ProductList.tsx, line: 11, why: "writes the error handler inline although the same handler is declared as fail two lines above" }
+      - { file: src/pages/admin/Orders.tsx, line: 46, why: "the formatting of a line's size in grams is repeated here, in CheckoutPage and in BasketPage" }
+      - { file: src/pages/admin/ProductForm.tsx, line: 6, why: "the list of product kinds is kept a second time as the keys of KIND_TITLES in FrontPage.tsx" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/pages/admin/ProductForm.tsx, line: 29, why: "Editor holds form state, builds the request body, saves the product, uploads the photo and renders every field" }
+      - { file: src/pages/admin/send.ts, line: 21, why: "the module for sending requests also owns the admin domain types Entry and AdminProduct" }
+      - { file: src/basket.ts, line: 74, why: "the basket store also does the server calls for quotes and writes the message shown to the customer" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/pages/admin/AdminArea.tsx, line: 14, why: "the name values hides that the function also calls preventDefault on the event" }
+      - { file: src/pages/BasketPage.tsx, line: 29, why: "a map that adds a title is chained inline into the rendering map, which needs a second read" }
+      - { file: src/pages/admin/ProductForm.tsx, line: 108, why: "the name of for a label suffix says nothing" }
+      - { file: src/pages/admin/send.ts, line: 15, why: "a reader would not look for the product types in a file named send" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/api.ts, line: 24, why: "the ApiError class carries a status that no application code reads, so a plain Error would do" }
+      - { file: src/pages/admin/send.ts, line: 11, why: "postJson is a second wrapper that only fixes the method argument of sendJson" }
+  technologies:
+    level: 5
+    reasons: []

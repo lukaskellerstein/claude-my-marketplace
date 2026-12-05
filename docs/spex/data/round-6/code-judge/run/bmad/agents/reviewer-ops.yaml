@@ -1,0 +1,17 @@
+unit: ops
+findings:
+  - id: OPS-1
+    severity: P2
+    kind: defect
+    title: Copied-back backup folder stops all backups and restores
+    file: ops/backup/entrypoint.sh
+    line: 8
+    when: >-
+      On a Linux host, copy data/backups (with its hidden .lock file) elsewhere as the README
+      advises, then copy it back on a new or rebuilt machine as a host user whose uid is not
+      10001 (the files are now owned by that user, mode 0644); start the system and run
+      scripts/restore.sh <name> and type yes (or scripts/backup.sh)
+    effect: >-
+      The entrypoint takes ownership of the top directory only, so locked() in
+      ops/backup/backup.py (line 200) cannot open .lock for appending as `app`; every backup
+      and the restore itself fail with "the backup directory cannot be written"

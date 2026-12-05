@@ -1,0 +1,38 @@
+unit: web
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: src/features/office/timetable/Timetable.tsx, line: 22, why: "the pairs helper that maps id and name to options is written again here, in Setup, Applications and Offers" }
+      - { file: src/features/parent/preferences/Preferences.tsx, line: 10, why: "the click-then-roll-back checkbox logic and its comment are copied from the parent Privacy page" }
+      - { file: scripts/gen-api.sh, line: 9, why: "generates API types that are not in the source and that no file imports, while every screen declares its types by hand" }
+      - { file: src/features/office/concerts/Concerts.tsx, line: 68, why: "a leftover cast of the query error to ApiError that ErrorText does not need, since it takes unknown" }
+      - { file: src/features/director/overview/Overview.tsx, line: 14, why: "today is formatted with toLocaleDateString sv-SE here and in other pages, although components/lessons already exports iso for this" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/features/office/timetable/Timetable.tsx, line: 49, why: "one component holds the week view, cancel, move, new lesson, new group, joining, cancelling days and the enrolment list" }
+      - { file: src/features/office/applications/Applications.tsx, line: 6, why: "imports the shared useWeekdays hook from the Setup feature page, so one feature depends on another" }
+      - { file: src/features/parent/invoices/Invoices.tsx, line: 5, why: "the parent feature takes its Invoice type from inside the office billing feature" }
+      - { file: src/features/office/billing/Billing.tsx, line: 115, why: "the Billing file runs invoice runs, corrections, bank statement sorting, unpaid and repayments together" }
+      - { file: src/app/pages.tsx, line: 25, why: "the page list imports its types from App while App imports the page list, so they point at each other" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: src/components/Crud.tsx, line: 74, why: "one line nests three conditionals with casts to build the prefilled value" }
+      - { file: src/components/Crud.tsx, line: 15, why: "nested ternaries decide between empty string, null and value and need a second read" }
+      - { file: src/app/App.tsx, line: 55, why: "loading, staff home, welcome and sign-in are chosen by nested ternaries inside a route attribute" }
+      - { file: src/features/office/billing/Billing.tsx, line: 32, why: "a whole nested list with a conditional template is packed into one very long column line" }
+      - { file: src/features/office/billing/Billing.tsx, line: 105, why: "mapping, confirm, translation and mutation for the row actions sit on one very long line" }
+      - { file: src/features/office/setup/Setup.tsx, line: 117, why: "a counter named round is used only to reset forms through their key, and the name does not say so" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/components/Crud.tsx, line: 42, why: "the actions option of Crud is never passed by any caller" }
+      - { file: scripts/gen-api.sh, line: 6, why: "a type generation step and its dependency that the application does not use" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/features/parent/privacy/Privacy.tsx, line: 16, why: "rolls back the optimistic state with a catch and rethrow inside the mutation function instead of the onError of TanStack Query" }
+      - { file: src/features/office/concerts/Concerts.tsx, line: 49, why: "form values are forced into the item type with a double cast through unknown, which switches off TypeScript checking" }
+      - { file: src/features/office/timetable/Timetable.tsx, line: 83, why: "a non-null assertion on component state stands in for passing the lesson to the mutation as its value" }

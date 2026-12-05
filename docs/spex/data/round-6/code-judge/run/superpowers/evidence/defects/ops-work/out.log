@@ -1,0 +1,80 @@
+=== OPS-1 ===
+$ backup.sh once
+backup 2026-12-04_113608 done
+  exit=0
+school.dump cut from 438895 to 263337 bytes
+pg_restore --list of the cut file: exit 0
+state before restore:
+  identity-db: tables=bulk,event_outbox,marker marker=NEWER-than-backup
+  school-db: tables=bulk,event_outbox,marker marker=NEWER-than-backup
+  billing-db: tables=bulk,event_outbox,marker marker=NEWER-than-backup
+  messages-db: tables=bulk,event_outbox,marker marker=NEWER-than-backup
+$ restore.sh 2026-12-04_113608
+NOTICE:  drop cascades to 3 other objects
+DETAIL:  drop cascades to table event_outbox
+drop cascades to table marker
+drop cascades to table bulk
+restored identity
+NOTICE:  drop cascades to 3 other objects
+DETAIL:  drop cascades to table event_outbox
+drop cascades to table marker
+drop cascades to table bulk
+pg_restore: error: could not read from input file: end of file
+  exit=1
+state after restore:
+  identity-db: tables=bulk,event_outbox,marker marker=AT-BACKUP
+  school-db: tables=(none) marker=ERROR:  relation "marker" does not exist
+  billing-db: tables=bulk,event_outbox,marker marker=NEWER-than-backup
+  messages-db: tables=bulk,event_outbox,marker marker=NEWER-than-backup
+=== OPS-2 ===
+env: -e TZ=Europe/Prague -e IDENTITY_DB_HOST=identity-pg -e SCHOOL_DB_HOST=school-pg -e BILLING_DB_HOST=billing-pg -e MESSAGES_DB_HOST=messages-pg
+$ backup.sh once
+backup 2026-12-04_113617 done
+  exit=0
+--- case a: no server answers to <service>-db
+$ restore.sh 2026-12-04_113617
+psql: error: could not translate host name "identity-db" to address: Name does not resolve
+  exit=2
+  identity-pg: tables=bulk,event_outbox,marker marker=REAL-changed-after-backup
+  school-pg: tables=bulk,event_outbox,marker marker=REAL-changed-after-backup
+  billing-pg: tables=bulk,event_outbox,marker marker=REAL-changed-after-backup
+  messages-pg: tables=bulk,event_outbox,marker marker=REAL-changed-after-backup
+--- case b: other servers answer to <service>-db
+before:
+  identity-db: tables=bulk,event_outbox,marker marker=OTHER-server-own-data
+  school-db: tables=bulk,event_outbox,marker marker=OTHER-server-own-data
+  billing-db: tables=bulk,event_outbox,marker marker=OTHER-server-own-data
+  messages-db: tables=bulk,event_outbox,marker marker=OTHER-server-own-data
+$ restore.sh 2026-12-04_113617
+NOTICE:  drop cascades to 3 other objects
+DETAIL:  drop cascades to table event_outbox
+drop cascades to table marker
+drop cascades to table bulk
+restored identity
+NOTICE:  drop cascades to 3 other objects
+DETAIL:  drop cascades to table event_outbox
+drop cascades to table marker
+drop cascades to table bulk
+restored school
+NOTICE:  drop cascades to 3 other objects
+DETAIL:  drop cascades to table event_outbox
+drop cascades to table marker
+drop cascades to table bulk
+restored billing
+NOTICE:  drop cascades to 3 other objects
+DETAIL:  drop cascades to table event_outbox
+drop cascades to table marker
+drop cascades to table bulk
+restored messages
+restore finished
+  exit=0
+after, the configured servers:
+  identity-pg: tables=bulk,event_outbox,marker marker=REAL-changed-after-backup
+  school-pg: tables=bulk,event_outbox,marker marker=REAL-changed-after-backup
+  billing-pg: tables=bulk,event_outbox,marker marker=REAL-changed-after-backup
+  messages-pg: tables=bulk,event_outbox,marker marker=REAL-changed-after-backup
+after, the other servers:
+  identity-db: tables=bulk,event_outbox,marker marker=REAL-server
+  school-db: tables=bulk,event_outbox,marker marker=REAL-server
+  billing-db: tables=bulk,event_outbox,marker marker=REAL-server
+  messages-db: tables=bulk,event_outbox,marker marker=REAL-server

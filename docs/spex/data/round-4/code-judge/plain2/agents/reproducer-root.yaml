@@ -1,0 +1,11 @@
+findings:
+  - id: ROO-1
+    shown: true
+    severity: P1
+    how: an anonymous POST /odstoupeni (or POST /pokladna with Cookie kb_basket=1x1) with email 'a@' + 60000 dots + '@' takes ~1.7 s and returns 422; a GET / sent meanwhile took 1.4 s instead of 1 ms, and behind five such posts it took 8.1 s; validateCustomer timed in-process went from 0.27 ms at 600 dots to 1689 ms at 60000 dots (100x data, ~6200x time; over HTTP 1.3 ms to 1706 ms, ~1300x)
+    evidence: evidence/defects/ROO-1.txt
+  - id: ROO-2
+    shown: true
+    severity: P2
+    how: with BASE_URL=https://shop.example, a POST /kosik/pridat with Origin https://shop.example and Host 127.0.0.1:4692 (what a default nginx proxy_pass sends) gets 403 'Formulář přišel z cizí stránky', as do /pokladna, /odstoupeni and /admin/login; the identical request with Host shop.example gets 303 and the basket cookie
+    evidence: evidence/defects/ROO-2.txt

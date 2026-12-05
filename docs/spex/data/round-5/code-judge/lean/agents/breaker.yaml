@@ -1,0 +1,49 @@
+breaks:
+  - id: B01
+    new: "  return \"[]\";"
+    change: returned early with an empty basket
+    user_sees: the basket always shows as empty, also after adding a product
+  - id: B02
+    new: "        pass"
+    change: skipped a call
+    user_sees: the backup command writes an empty file
+  - id: B03
+    new: "      if (item && item.quantity > line.max_quantity) {"
+    change: removed a guard
+    user_sees: a sold-out product silently disappears from the basket instead of being marked
+  - id: B04
+    new: "  return <Editor key={product.id} />;"
+    change: skipped passing the loaded product
+    user_sees: changing a product opens an empty "Add a product" form
+  - id: B05
+    new: "        status = \"paid\" if not result.paid else \"failed\""
+    change: turned a condition around
+    user_sees: a paid order shows as failed and a failed payment shows as paid
+  - id: B07
+    new: "        if hmac.compare_digest(self._sign(body).encode(), signature.encode()):"
+    change: turned a condition around
+    user_sees: pressing Pay on the test payment page gives an error and the order stays unpaid
+  - id: B08
+    new: "    if (path !== state.path) api<T>(path).then("
+    change: added a turned condition that skips the call on first load
+    user_sees: pages that load data stay empty or loading on first visit
+  - id: B09
+    new: "      <form onSubmit={submit} noValidate>"
+    change: removed the browser's field checks
+    user_sees: an incomplete checkout form is sent and shows a server error instead of marking the field
+  - id: B10
+    new: "        pass"
+    change: skipped a call
+    user_sees: after placing an order the test payment page with its Pay button does not appear
+  - id: S01
+    new: "              <input readOnly"
+    change: changed a constant of the price field
+    user_sees: an owner cannot type a price in the product form
+  - id: S03
+    new: "    if body.accounts[0].username != body.accounts[1].username:"
+    change: turned a condition around
+    user_sees: first setup with two different user names is refused with "The two user names must differ"
+  - id: S04
+    new: "def _placeholder(photo_dir: Path, file_name: str, label: str, kind: str) -> str:\n    return file_name"
+    change: returned early
+    user_sees: on a new store the sample products have broken photos

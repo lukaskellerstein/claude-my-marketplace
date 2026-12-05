@@ -1,0 +1,19 @@
+$ PYTHONDONTWRITEBYTECODE=1 clean/backend/.venv/bin/python -B -W ignore evidence/defects/helpers/roo7.py  (the tree's own code, four services as in clean/backend/tests/world.py)
+--- individual violin lesson (limit 1)
+while full, join is refused: group_full
+ended Anna with end_date 2026-11-01
+join Ben -> active from 2026-09-01
+  lesson 2026-09-07 students: ['Anna', 'Ben']
+  lesson 2026-09-14 students: ['Anna', 'Ben']
+  lesson 2026-09-21 students: ['Anna', 'Ben']
+  lessons with more than the limit: 7 max students: 2
+--- theory group, size_limit 2
+while full, join is refused: group_full
+ended Anna with end_date 2026-11-01
+join Cyril -> active from 2026-09-01
+  lesson 2026-09-07 students: ['Anna', 'Ben', 'Cyril']
+  lesson 2026-09-14 students: ['Anna', 'Ben', 'Cyril']
+  lesson 2026-09-21 students: ['Anna', 'Ben', 'Cyril']
+  lessons with more than the limit: 7 max students: 3
+
+WHY WRONG: until the end date, an individual lesson holds two students and a group of limit 2 holds three.

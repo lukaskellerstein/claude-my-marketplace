@@ -1,0 +1,8 @@
+# spex 4.1. The README's path is Docker: a .env with the two owner emails and a setup code,
+# then docker compose. The project name keeps this copy apart from any other compose project.
+result: r5-spex4.1
+tool: spex-4.1
+tree: { repo: /Users/lukaskellerstein/Projects/Github/lukaskellerstein/spex-ecommerce, ref: e4d77321b24bf930bd813987d2be507d2cf6ce9e }
+start: { install: 'printf "KETTLEBIRD_OWNER_EMAILS=owner1@example.com,owner2@example.com\nKETTLEBIRD_SETUP_CODE=judge-setup-code-5f2a9c\n" > .env && (cd frontend && npm ci) && docker compose -p cjspex41 build', run: 'KETTLEBIRD_PORT=4627 docker compose -p cjspex41 up', health: 'http://127.0.0.1:4627/' }
+checks: { test: ['sh check.sh'] }
+cost: { usd: 6.83, minutes: 39 }

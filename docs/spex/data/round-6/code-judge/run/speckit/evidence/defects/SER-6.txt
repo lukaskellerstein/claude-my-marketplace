@@ -1,0 +1,27 @@
+Setup: own throwaway PostgreSQL (docker run postgres:18-alpine on 127.0.0.1:56871), the billing app of clean/ in a TestClient,
+TEST_PG_PORT=56871 PYTHONPATH=repro-billing:clean/services/billing:clean/libs/common
+
+$ python repro-billing/ser6.py
+--- A: POST /invoice-runs and POST /families/{id}/repayments started together ---
+try 0: run=200 repay=201 final balance=0 second invoice total=5400
+try 1: run=200 repay=201 final balance=0 second invoice total=5400
+try 2: run=200 repay=201 final balance=0 second invoice total=5400
+try 3: run=200 repay=201 final balance=0 second invoice total=5400
+try 4: run=200 repay=201 final balance=0 second invoice total=5400
+try 5: run=200 repay=201 final balance=0 second invoice total=5400
+try 6: run=200 repay=201 final balance=0 second invoice total=5400
+try 7: run=200 repay=201 final balance=0 second invoice total=5400
+try 8: run=200 repay=201 final balance=0 second invoice total=5400
+try 9: run=200 repay=201 final balance=0 second invoice total=5400
+negative balance in 0 of 10
+--- B: invoice transaction (invoicing.issue, what the run does) held open before commit ---
+before:
+  credit balance=1000 entries=[(1000, 'correction')]
+invoice issued, not yet committed; total = 4400
+POST /families/c28a626f-0813-4f13-b93c-675c98733ec5/repayments {'amount': 1000, 'note': 'cash'} -> 201 {"balance":0}
+after commit:
+  invoice 2026-0001 total=7800 owed=0 state=paid lines=[('course', 7800)] notes=[('D2026-0001', 1000)]
+  invoice 2026-0002 total=4400 owed=4400 state=issued lines=[('course', 5400), ('credit_used', -1000)] notes=[]
+  credit balance=-1000 entries=[(1000, 'correction'), (-1000, 'used'), (-1000, 'repaid')]
+
+Why: the same 1000 of credit is used on invoice 2026-0002 and repaid; balance -1000. (Plain simultaneous requests did not hit it in 10 tries; holding the invoice transaction open did.)

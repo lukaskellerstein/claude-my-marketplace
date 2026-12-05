@@ -1,0 +1,22 @@
+unit: .
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: deploy/k8s/base/init.sh, line: 1, why: "the whole script is a byte-for-byte copy of ops/postgres/init.sh, so every change to the database setup must be made twice" }
+      - { file: deploy/k8s/base/init.sh, line: 2, why: "the comment points to research codes R12 and R11 that mean nothing to a reader of the script" }
+  solid:
+    level: 4
+    reasons:
+      - { file: deploy/k8s/base/init.sh, line: 16, why: "the shared server setup installs an extension that only the school service schema needs, so it knows the insides of that service" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: deploy/k8s/base/init.sh, line: 10, why: "the password is looked up through eval with an escaped, composed variable name, which needs a second read" }
+      - { file: deploy/k8s/base/init.sh, line: 5, why: "a function named psql shadows the real command, so later calls hide the error-stop and user options" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: deploy/k8s/base/init.sh, line: 7, why: "the password is pasted into the SQL text instead of using a quoted psql variable, so a quote in it breaks the statement" }
+      - { file: deploy/k8s/base/init.sh, line: 11, why: "the same unquoted interpolation of a password into CREATE ROLE" }

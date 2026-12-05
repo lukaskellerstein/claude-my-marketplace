@@ -1,0 +1,11 @@
+findings:
+  - id: OPS-1
+    shown: true
+    severity: P1
+    how: with three complete copies 31 to 40 days old, `backup.sh now` with unreachable services fails at the pause call and leaves zero copies
+    evidence: evidence/defects/OPS-1.txt
+  - id: OPS-2
+    shown: true
+    severity: P2
+    how: with a truncated billing.dump, restore.sh run twice fails twice; restoring the newest -before-restore copy, as its message says, leaves billing empty (60000 rows before the first run)
+    evidence: evidence/defects/OPS-2.txt

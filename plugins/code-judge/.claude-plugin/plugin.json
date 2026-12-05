@@ -1,0 +1,17 @@
+{
+  "name": "code-judge",
+  "version": "0.1.0",
+  "description": "Scores a project from 0 to 100 from five angles: Works (does it do the job, run, and hold no real defect), Code (the owner's five values: clean, SOLID, easy to read, simple, follows the defined technologies), Tests (do the tests notice a break), Docs (can a new person trust the docs and the history) and Ship (can it run on another machine). A bundled script measures everything a script can measure: it runs the product in a clean copy, counts complexity, copied code and import cycles, applies small breaks to see if the tests catch them, runs the commands that the docs give, and builds the image. Agents judge only what needs judgment, on a blind copy, with a fixed rubric, and every point they take away names a file and a line that the script checks. score judges one project or one result of a benchmark task; compare puts scorecards of the same task side by side and says which result wins for its cost; selftest proves the judge on planted flaws. Languages: JavaScript, TypeScript, Python and Go. Every skill is user-invoked only.",
+  "author": {
+    "name": "Lukas Kellerstein"
+  },
+  "keywords": ["code-quality", "score", "judge", "benchmark", "rubric", "mutation", "tests", "docs", "deployment", "spec-driven"],
+  "skills": ["./skills/score", "./skills/compare", "./skills/selftest"],
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest", "--headless", "--output-dir", ".code-judge/artifacts"],
+      "description": "A browser for the tester subagent: the checklist items of a task that no script can decide."
+    }
+  }
+}

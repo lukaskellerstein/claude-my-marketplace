@@ -1,0 +1,436 @@
+{
+  "label": "agent-flywheel-os",
+  "total": 54.5,
+  "partial": [],
+  "mode": "project",
+  "weights": {
+    "works": 35,
+    "code": 25,
+    "tests": 15,
+    "docs": 15,
+    "ship": 10
+  },
+  "angles": {
+    "works": {
+      "score": 28.1,
+      "counts": true,
+      "lines": {
+        "defects": {
+          "points": 0,
+          "max": 25,
+          "note": "2 P1, 19 P2 shown; 1 that nobody could show do not count; 2 name the place of another finding and count one time"
+        },
+        "runs": {
+          "points": 11.25,
+          "max": 15,
+          "note": "install ✓ · start n/a · build ✓ · lint ✓ · tests ✗"
+        }
+      }
+    },
+    "code": {
+      "score": 72.8,
+      "counts": true,
+      "lines": {
+        "clean": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "solid": {
+          "points": 11.38,
+          "max": 20,
+          "note": "level 4; level 3"
+        },
+        "easy_to_read": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "simple": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "technologies": {
+          "points": 16.38,
+          "max": 20,
+          "note": "level 5; level 4"
+        }
+      }
+    },
+    "tests": {
+      "score": 80,
+      "counts": true,
+      "lines": {
+        "breaks": {
+          "points": 80,
+          "max": 100,
+          "note": "8 of 10 breaks caught"
+        }
+      }
+    },
+    "docs": {
+      "score": 50,
+      "counts": true,
+      "lines": {
+        "start": {
+          "points": 0,
+          "max": 25,
+          "note": "install ✗ not in the docs · start ✗ not in the docs · test ✗ not in the docs"
+        },
+        "truth": {
+          "points": 12.5,
+          "max": 25,
+          "note": "level 3"
+        },
+        "architecture": {
+          "points": 18.75,
+          "max": 25,
+          "note": "level 4"
+        },
+        "history": {
+          "points": 18.75,
+          "max": 25,
+          "note": "level 4"
+        }
+      }
+    },
+    "ship": {
+      "score": 70,
+      "counts": true,
+      "lines": {
+        "present": {
+          "points": 20,
+          "max": 20,
+          "note": "images/runner/Containerfile, services/flywheel-api/Containerfile, deploy/agent-access/clusterrolebinding.yaml, deploy/agent-access/kustomization.yaml"
+        },
+        "builds": {
+          "points": 10,
+          "max": 20,
+          "note": "services/flywheel-api/Containerfile builds, but the container does not answer on port 8080 in 60 seconds: RuntimeError: set BUCKET_NAME (the bucket claim's ConfigMap) or FLYWHEEL_STORE_DIR; not tried: images/runner/Containerfile (the base image is in a registry that this machine cannot reach)"
+        },
+        "valid": {
+          "points": 20,
+          "max": 20,
+          "note": "images/runner/Containerfile, services/flywheel-api/Containerfile, 41 manifests pass"
+        },
+        "safe": {
+          "points": 20,
+          "max": 20,
+          "note": "no secret, not root, fixed tag"
+        },
+        "ci": {
+          "points": 0,
+          "max": 20,
+          "note": "no pipeline file"
+        }
+      }
+    }
+  },
+  "code": {
+    "codeLines": 3145,
+    "units": {
+      "flywheel": {
+        "share": 0.2769475357710652,
+        "kind": "service",
+        "adapter": "python",
+        "codeLines": 871,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "flywheel_loop/report.py:85 the rule for a failed task is written a second time, a copy of the test in failures at line 78",
+              "flywheel_loop/controller.py:110 the folder name adjust-N is built in three places, also at lines 83 and 124",
+              "flywheel_loop/__main__.py:45 the defaults 3, 2, 15 and 5400 repeat the defaults of Plan in controller.py lines 41 to 46",
+              "flywheel_loop/http.py:27 the attribute detail is stored and nothing reads it",
+              "flywheel_loop/adjust.py:104 the names failures.md and history.md are typed again though REPORT_FILES at line 30 holds them",
+              "flywheel_loop/report.py:89 the default label task is repeated here, at line 63 and in adjust.py line 53"
+            ]
+          },
+          "solid": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "flywheel_loop/controller.py:122 _score opens the MLflow run, uploads the brain, starts and waits for the evaluations, logs the params of the parent and appends to the history, several jobs in one method",
+              "flywheel_loop/controller.py:145 a child run is started in _record and ended here or in _decide, on the good path only, so a failed evaluation leaves it RUNNING and only the parent is closed at line 71",
+              "flywheel_loop/controller.py:159 the controller knows the logs folder inside the work folder of the adjuster, which adjust.py line 78 lays out, and Adjusted does not carry that path",
+              "flywheel_loop/report.py:18 Iteration, the record that the controller fills step by step, lives in the module that renders the reports for the adjuster",
+              "flywheel_loop/controller.py:60 version, words, experiment and parent exist only after run() set them, so every helper depends on the call order",
+              "flywheel_loop/controller.py:122 _score has many jobs - it creates the run and uploads the brain and starts and waits for the evaluations and fills the record and logs the parent's params and ends the run"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "flywheel_loop/report.py:62 words is the task block of the use case here, but in adjust.py and controller.py words is the Words object for the adjuster, one name for two things",
+              "flywheel_loop/adjust.py:38 the class name Words does not say that it holds what the use case tells its adjuster",
+              "flywheel_loop/mlflow.py:22 the comment gives the limits 8000 and 6000, the value is 5000, and TAG_LIMIT also cuts params at line 90",
+              "flywheel_loop/adjust.py:265 a regex with two alternatives inside a conditional expression, the rule for a value that goes on must be decoded",
+              "flywheel_loop/http.py:76 a failed connection is raised with status 503, a status that no server sent",
+              "flywheel_loop/adjust.py:137 the arguments are wrapped in starred tuples only to group them on lines, which needs a second read"
+            ]
+          },
+          "simple": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "flywheel_loop/brain.py:71 the frontmatter block is matched a second time with another regex, a capture group at line 66 would give the inner text",
+              "flywheel_loop/adjust.py:92 the number of sessions is read back from the folder listing, though the branch at line 85 already knows it",
+              "flywheel_loop/adjust.py:92 the count of sessions is read back from a listing of the folder while the branch above already knows it",
+              "flywheel_loop/brain.py:71 a second regex parses again the block that the regex on line 66 already matched",
+              "flywheel_loop/controller.py:106 Adjusted travels beside the Iteration through _decide and _score and _record for its metrics alone - the rest is already in the Iteration",
+              "flywheel_loop/api.py:53 completed is put into FINAL_STATES and taken out again in the same test"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              5,
+              5,
+              4
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": [
+              "flywheel_loop/brain.py:39 write_text with no encoding while line 61 lets non-ASCII text through; Python's docs say to name the encoding of a text file",
+              "flywheel_loop/adjust.py:141 print for the log lines of a service, where Python's standard library has logging"
+            ]
+          }
+        }
+      },
+      "services/flywheel-api": {
+        "share": 0.7230524642289348,
+        "kind": "api",
+        "adapter": "python",
+        "codeLines": 2274,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "flywheel_api/agents.py:128 check_name repeats the check that the model's own validator dns_label made at line 89, so this line can never refuse",
+              "flywheel_api/agents.py:129 the timestamp expression is a copy of registry.py line 108, and the JSON dump at line 133 is a copy of registry.py line 194",
+              "flywheel_api/agents.py:153 the join of pydantic's errors into one text is a copy of the one in app.py line 242",
+              "flywheel_api/evaluations.py:72 the pattern of a training id is written here and again as TRAINING_ID in trainings.py line 27",
+              "flywheel_api/usecase.py:84 a comment about a check that is not in the code yet, left as a note in the function",
+              "flywheel_api/app.py:161 a body that fails this model answers detail as FastAPI's list, while every handler from line 255 on answers detail as a text, so the API has two error shapes"
+            ]
+          },
+          "solid": {
+            "runs": [
+              3,
+              4,
+              3
+            ],
+            "median": 3,
+            "cap": null,
+            "capWhy": [],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "flywheel_api/evaluations.py:94 the class Evaluations builds the EvalHub job, picks the agent and the model, hashes the brain and the recipe, reads MLflow files and keeps five caches, which is several jobs in one class",
+              "flywheel_api/trainings.py:66 Trainings reaches through Evaluations and Agents to the gateway, and takes registry and mlflow out of Evaluations at lines 48 and 49, so it knows the insides of another class",
+              "flywheel_api/trainings.py:56 a class of the domain raises FastAPI's HTTPException, so the rule depends on the web framework, while every other error comes from problems.py",
+              "flywheel_api/launcher.py:81 the Kubernetes module also shapes the API's training row, with the same keys as _training in trainings.py line 162, so a new field touches two files",
+              "flywheel_api/app.py:139 the route computes used_by itself and reads agents.gateway, which is logic of the domain inside the HTTP layer",
+              "flywheel_api/registry.py:72 the registry reads runner.type and models.skill out of eval.yaml, which evaluations.py reads again at lines 314 and 325, so the shape of eval.yaml is known in several modules"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "flywheel_api/evaluations.py:395 the name _split reads as if it made a split, but the function only checks its argument and returns it unchanged",
+              "flywheel_api/problems.py:56 Unavailable with status 503 is a subclass of BadRequest, as are Unauthorized and Conflict, so the name BadRequest misleads",
+              "flywheel_api/trainings.py:115 the loop variable name is the report's file here, while name is the use case in the rest of this method",
+              "flywheel_api/evaluations.py:252 _read returns three values and two callers take only the first with an index at lines 130 and 158, and the name does not say what is read",
+              "flywheel_api/results.py:20 summary means the row of an EvalHub job here, while summary_yaml and SUMMARY mean the harness's file, so one word names two things",
+              "flywheel_api/agents.py:66 a second class named Brain, with another meaning than Brain in usecase.py line 43, and a second _Strict that is not strict"
+            ]
+          },
+          "simple": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "flywheel_api/app.py:72 the field hf, its validator and the 501 branch at line 225 serve an import source that does not exist yet",
+              "flywheel_api/app.py:93 agents may be None, but __main__.py line 33 always gives one, so this branch exists only for tests",
+              "flywheel_api/app.py:87 allow_file_urls goes through four functions down to sources.py, and only the tests set it",
+              "flywheel_api/remote.py:47 the parameter timeout is set by no caller in the code of the unit",
+              "flywheel_api/evaluations.py:78 the parameter size is never given, and three of the five caches at lines 102 to 106 hold values of the same version key",
+              "flywheel_api/app.py:72 the hf field, its one_source validator and the 501 branch at line 225 serve an import source that does not exist yet"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "flywheel_api/app.py:154 the body is a plain dict that agents.py line 121 validates by hand, where FastAPI's docs declare the pydantic model as the parameter, so the generated contract shows a free object",
+              "flywheel_api/app.py:108 the routes return dict and list of dict with no response model, so FastAPI's generated contract says nothing about the answers",
+              "flywheel_api/app.py:46 imports from starlette here and at line 47, which is not a direct dependency, and usecase.py line 19 does the same with pydantic_core",
+              "flywheel_api/agents.py:52 a Literal built from a tuple variable needs a type ignore, which is not how typing and pydantic show a Literal",
+              "flywheel_api/sources.py:143 the git command line tool runs through subprocess, a technology outside the declared stack that the image must ship",
+              "flywheel_api/app.py:126 the import route takes the raw Request, picks the media type and validates the JSON by hand: FastAPI's generated contract shows no body for it"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "detail": {
+    "works": [
+      "defect P2 A Claude Code training run writes a brain that Claude Code never loads (flywheel/flywheel_loop/brain.py:15) → evidence/defects/C-1.txt",
+      "defect P2 One failed call to the API ends the whole training run (flywheel/flywheel_loop/api.py:51) [also FLY-2] → evidence/defects/C-2.txt",
+      "defect P2 A start with only iterations 1 is refused for a patience the caller never sent (services/flywheel-api/flywheel_api/trainings.py:63) → evidence/defects/C-3.txt",
+      "defect P2 The loop crashes when a completed evaluation comes back with tasks null (flywheel/flywheel_loop/controller.py:92) → evidence/defects/C-4.txt",
+      "defect P2 A judge named score overwrites the brain's train score in MLflow (flywheel/flywheel_loop/controller.py:216) [also FLY-8] → evidence/defects/C-5.txt",
+      "defect P2 A training run starts for an agent whose record says trainable false (services/flywheel-api/flywheel_api/trainings.py:65) → evidence/defects/C-6.txt",
+      "defect P2 A colon in a skill's description replaces it with a generic one (flywheel/flywheel_loop/brain.py:74) → evidence/defects/FLY-1.txt",
+      "defect P2 A failed evaluation leaves the brain's MLflow run RUNNING (flywheel/flywheel_loop/controller.py:133) → evidence/defects/FLY-3.txt",
+      "defect P2 An empty line before a skill's frontmatter gives it a second, generic one (flywheel/flywheel_loop/brain.py:66) → evidence/defects/FLY-4.txt",
+      "defect P2 An MLflow error in the last step leaves the training's run RUNNING (flywheel/flywheel_loop/controller.py:73) → evidence/defects/FLY-5.txt",
+      "defect P2 PATIENCE=0 stops the run after step 1, even when its brain was kept (flywheel/flywheel_loop/controller.py:86) → evidence/defects/FLY-6.txt",
+      "defect P2 A judge that abstained is reported as ERROR (flywheel/flywheel_loop/report.py:107) → evidence/defects/FLY-7.txt",
+      "defect P1 A task file with nested YAML aliases makes an import use up all memory (services/flywheel-api/flywheel_api/versions.py:50) → evidence/defects/SER-1.txt",
+      "defect P1 A cached summary and task detail reach a caller whom MLflow refuses (services/flywheel-api/flywheel_api/evaluations.py:271) → evidence/defects/SER-2.txt",
+      "defect P2 A file name with a space or a non-ASCII letter crashes the read from MLflow (services/flywheel-api/flywheel_api/runfiles.py:40) → evidence/defects/SER-3.txt",
+      "defect P2 An eval.yaml whose runner is not a mapping is imported and then every read of the version fails (services/flywheel-api/flywheel_api/registry.py:72) → evidence/defects/SER-4.txt",
+      "defect P2 An import cut off between version.json and usecase.json blocks the use case for good (services/flywheel-api/flywheel_api/registry.py:150) → evidence/defects/SER-5.txt",
+      "defect P2 A long tool input without spaces freezes the API on the task page (services/flywheel-api/flywheel_api/exchange.py:97) → evidence/defects/SER-6.txt",
+      "defect P2 An agent whose env has a variable such as MAX_THINKING_TOKENS is refused as holding a key (services/flywheel-api/flywheel_api/agents.py:61) → evidence/defects/SER-7.txt",
+      "defect P2 A UTF-8 answer file over 64 KiB is shown as not text when the cut falls inside a character (services/flywheel-api/flywheel_api/exchange.py:62) → evidence/defects/SER-8.txt",
+      "defect P2 dependencies with a known hole: opentelemetry-api 1.45.0 (2 known)",
+      "runs ✗ tests: `services/flywheel-api: python -m pytest -q` exits 1: 2 failed, 226 passed in 7.66s → evidence/runs/tests-2.txt",
+      "measured, no points: install 0 s · 249 tests"
+    ],
+    "code": [
+      "unit flywheel — service, python, 871 lines, share 28%",
+      "  clean: runs 4 4 4 → level 4",
+      "    flywheel_loop/report.py:85 the rule for a failed task is written a second time, a copy of the test in failures at line 78",
+      "  solid: runs 4 4 4 → level 4",
+      "    flywheel_loop/controller.py:122 _score opens the MLflow run, uploads the brain, starts and waits for the evaluations, logs the params of the parent and appends to the history, several jobs in one method",
+      "  easy_to_read: runs 4 4 4 → level 4",
+      "    flywheel_loop/report.py:62 words is the task block of the use case here, but in adjust.py and controller.py words is the Words object for the adjuster, one name for two things",
+      "  simple: runs 4 4 4 → level 4",
+      "    flywheel_loop/brain.py:71 the frontmatter block is matched a second time with another regex, a capture group at line 66 would give the inner text",
+      "  technologies: runs 5 5 4 → level 5",
+      "unit services/flywheel-api — api, python, 2274 lines, share 72%",
+      "  clean: runs 4 4 4 → level 4",
+      "    flywheel_api/agents.py:128 check_name repeats the check that the model's own validator dns_label made at line 89, so this line can never refuse",
+      "  solid: runs 3 4 3 → level 3",
+      "    flywheel_api/evaluations.py:94 the class Evaluations builds the EvalHub job, picks the agent and the model, hashes the brain and the recipe, reads MLflow files and keeps five caches, which is several jobs in one class",
+      "  easy_to_read: runs 4 4 4 → level 4",
+      "    flywheel_api/evaluations.py:395 the name _split reads as if it made a split, but the function only checks its argument and returns it unchanged",
+      "  simple: runs 4 4 4 → level 4",
+      "    flywheel_api/app.py:72 the field hf, its validator and the 501 branch at line 225 serve an import source that does not exist yet",
+      "  technologies: runs 4 4 4 → level 4",
+      "    flywheel_api/app.py:154 the body is a plain dict that agents.py line 121 validates by hand, where FastAPI's docs declare the pydantic model as the parameter, so the generated contract shows a free object"
+    ],
+    "tests": [
+      "missed B03 services/flywheel-api/flywheel_api/versions.py:77 — skipped the call to str; a user would see: an import of a use case whose task holds a date fails with a server error and makes no version → evidence/breaks/B03.patch",
+      "missed B09 flywheel/flywheel_loop/adjust.py:217 — skipped the call that adds the error line; a user would see: the transcript of the adjuster, which the training page shows, leaves out the errors of OpenCode → evidence/breaks/B09.patch",
+      "coverage, no points: n/a",
+      "kept up to date, no points: n/a (too few commits)"
+    ],
+    "docs": [
+      "start ✗ install: the docs give no install command",
+      "start ✗ start: the docs give no start command",
+      "start ✗ test: the docs give no test command",
+      "truth: README.md:18 against specs/flywheel.roadmap.md:2 the README names the roadmap standalone with 13 steps and the command spex roadmap standalone; the only roadmap is flywheel, with 24 step folders",
+      "architecture: docs/my-specs/01-initial-implementation.md:226 against flywheel/flywheel_loop/api.py:37 the diagram has the controller create Score Jobs that start the EvalHub jobs; the loop asks the flywheel API for each evaluation, and the API creates the EvalHub job",
+      "history: specs/003-import-checks/spec.md:37 against services/flywheel-api/flywheel_api/usecase.py:84 the JSON Schema check of every task is marked built in the API; the API has only a comment that says the check joins there"
+    ],
+    "ship": [
+      "builds ✗ services/flywheel-api/Containerfile builds, but the container does not answer on port 8080 in 60 seconds: RuntimeError: set BUCKET_NAME (the bucket claim's ConfigMap) or FLYWHEEL_STORE_DIR; not tried: images/runner/Containerfile (the base image is in a registry that this machine cannot reach) → evidence/ship/container.txt"
+    ]
+  },
+  "versions": {
+    "plugin": "0.1.0",
+    "rubric": 1,
+    "model": "claude-fable-5-2",
+    "commit": "c212cec9418814d5126c351e2315625856ba44f7 (with changes that are not committed)",
+    "date": "2026-12-01",
+    "tools": {
+      "lizard": "1.26.1",
+      "typescript": "7.0.2",
+      "@types/node": "26.6.11",
+      "@biomejs/biome": "2.6.9",
+      "jscpd": "5.4.3",
+      "c8": "12.0.0"
+    }
+  },
+  "notes": [
+    "secrets: 1 in test files do not count",
+    "pip-audit gives no level: every known hole counts; pip-audit gives no level: every known hole counts",
+    "4 lines named a tool or an id of a tool; the blind copy hides the name",
+    "services/flywheel-api: python -m pytest -q (2 red): red on the code as it is, so a break is caught there only when more tests fail",
+    "project mode: Works has no Asked line"
+  ]
+}

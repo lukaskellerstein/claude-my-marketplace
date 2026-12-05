@@ -1,0 +1,37 @@
+unit: services/school
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: app/db/models.py, line: 200, why: "ENROLMENT_STATES is never used, and the same states are typed again in the CheckConstraint below" }
+      - { file: app/db/models.py, line: 259, why: "MARKS is never used; the mark list is repeated by hand in the Participant constraint" }
+      - { file: app/domain/applications.py, line: 17, why: "STATES is defined and nothing uses it" }
+      - { file: app/db/concerts.py, line: 49, why: "minutes since midnight is computed by hand although domain.timetable.minute does it" }
+      - { file: app/domain/journal.py, line: 33, why: "the first and next day of a month is computed here and copied again in events/freeze.py" }
+      - { file: migrations/versions/school_month_lock.py, line: 26, why: "unedited autogenerate leftovers drop the live-booking unique indexes that school_makeup had just created" }
+  solid:
+    level: 3
+    reasons:
+      - { file: app/db/concerts.py, line: 70, why: "local import hides a cycle: timetable calls concerts, which calls cancellations, which imports timetable" }
+      - { file: app/db/timetable.py, line: 239, why: "one module does locking, rule checks, enrolment writes, group changes and billing event payloads" }
+      - { file: app/cli/sample_data.py, line: 13, why: "the command line loader depends on the HTTP layer for create_family and its request models" }
+      - { file: app/domain/journal.py, line: 74, why: "a module in the domain layer does database deletes, merges and journal file work" }
+      - { file: app/main.py, line: 98, why: "configuration is passed by assigning a mutable global in another module, repeated in cli/restore.py" }
+      - { file: app/db/timetable.py, line: 33, why: "the data layer raises web errors, so business refusals are tied to HTTP" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/domain/journal.py, line: 43, why: "a function named month writes a closed month to the journal; the name does not say it" }
+      - { file: app/db/timetable.py, line: 473, why: "_replace_future takes nine positional arguments and only checks and returns; it replaces nothing" }
+      - { file: app/db/timetable.py, line: 111, why: "free make-up offers are iterated under the name lesson, mixed with real lessons in an Any list" }
+      - { file: app/db/timetable.py, line: 605, why: "start_from gives no hint that it deletes past participations and sometimes their lessons" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/domain/applications.py, line: 24, why: "in_order only wraps sorted and needs a type ignore to do so" }
+      - { file: app/main.py, line: 56, why: "several one-use closures only open a transaction and call one function" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: migrations/versions/school_month_lock.py, line: 26, why: "indexes made with raw SQL are unknown to the models, so Alembic autogenerate dropped them and the migration kept the drop" }
+      - { file: app/db/models.py, line: 150, why: "erased_at is a timestamp without time zone, unlike the other instants, though it is set from clock.now" }

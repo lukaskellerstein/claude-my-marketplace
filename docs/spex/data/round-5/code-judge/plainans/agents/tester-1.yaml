@@ -1,0 +1,118 @@
+tester: 1
+items:
+  - id: W1
+    result: pass
+    observed: 'four tea headings on the front page: Zelene caje, Cerne caje, Oolongy, Bylinne caje, each with its teas'
+    evidence: evidence/asked/t1-W1.png
+  - id: W2
+    result: pass
+    observed: 'each tea card shows a photo, a short text, a price (od N Kc / 50 g) and Skladem or Vyprodano'
+    evidence: evidence/asked/t1-W1.png
+  - id: W3
+    result: pass
+    observed: 'a cup at stock 0 shows Vyprodano and its add button is disabled; a sold-out 100 g tea size is marked vyprodano and cannot be added'
+    evidence: evidence/asked/t1-W3b.png
+  - id: W4
+    result: pass
+    observed: 'teapots and cups show under their own headings Konvicky and Salky, apart from the teas'
+    evidence: evidence/asked/t1-W1.png
+  - id: W5
+    result: pass
+    observed: 'all prices, shipping and totals are in Kc'
+    evidence: evidence/asked/t1-W1.png
+  - id: W6
+    result: pass
+    observed: 'put two teas, a teapot and a cup in the basket; changed Sencha to 3 (line and total updated); removed the teapot'
+    evidence: evidence/asked/t1-W6.png
+  - id: W8
+    result: pass
+    observed: 'after the paid order the basket page says it is empty and the header shows Kosik (0)'
+    evidence: evidence/asked/t1-W8.png
+  - id: W9
+    result: pass
+    observed: '10 of a tea with stock 4 shows "only 4 in stock, adjust the basket"; checkout API with 10 answers 409 basket_changed'
+    evidence: evidence/asked/t1-W9.png
+  - id: W10
+    result: pass
+    observed: 'checkout asks only name, email, street, town and postcode, with no account; the order was placed and paid'
+    evidence: evidence/asked/t1-W10.png
+  - id: W11
+    result: pass
+    observed: 'no country field; Slovak postcode 81101 is refused in the form; API with postcode 04001 and country SK answers 422'
+    evidence: evidence/asked/t1-W11.png
+  - id: W12
+    result: pass
+    observed: 'basket and order add one Doprava 99 Kc once over several items (679 + 99 = 778); API refuses a total without it'
+    evidence: evidence/asked/t1-W6.png
+  - id: W14
+    result: pass
+    observed: 'payment goes to a local test-mode gateway page marked no real money; browser requests went only to 127.0.0.1:4629'
+    evidence: evidence/asked/t1-W14.png
+  - id: W15
+    result: pass
+    observed: 'declining gives "payment did not happen", order cancelled, no new paid order, stock unchanged, basket kept; a second try was paid'
+    evidence: evidence/asked/t1-W15.png
+  - id: W16
+    result: pass
+    observed: 'abstract PaymentProvider in backend/kettlebird/payments/base.py:40; the one chooser create_provider in backend/kettlebird/payments/__init__.py; fake in payments/fake.py'
+    evidence: clean/backend/kettlebird/payments/base.py
+  - id: W17
+    result: pass
+    observed: 'outbox/order-000002-confirmation.eml to jana@example.cz lists the items, shipping 99 Kc, total 778 Kc and the address'
+    evidence: evidence/asked/t1-W17.txt
+  - id: W18
+    result: pass
+    observed: 'after the paid order stock went Sencha 50 g 20 to 17, Tester Oolong 50 g 4 to 2, cup 2 to 1'
+    evidence: evidence/asked/t1-W18.png
+  - id: W19
+    result: pass
+    observed: 'no owners before setup; setup-owners made two accounts with typed passwords; both sign in; password "admin" is refused'
+    evidence: evidence/asked/t1-W19.txt
+  - id: W20
+    result: pass
+    observed: 'without a sign-in the goods pages show only the sign-in form and every admin API call tried answers 401'
+    evidence: evidence/asked/t1-W20.txt
+  - id: W21
+    result: pass
+    observed: 'added an oolong with text, prices, stock and photo; it shows in the store with its photo loaded'
+    evidence: evidence/asked/t1-W21.png
+  - id: W22
+    result: pass
+    observed: 'changed text, 50 g price (101 to 111) and stock (3 to 4); the store showed the new text and price and limited the basket to 4'
+    evidence: evidence/asked/t1-W22.png
+  - id: W23
+    result: pass
+    observed: 'hidden tea left the catalogue and its page says not found; the earlier order still lists it'
+    evidence: evidence/asked/t1-W24.png
+  - id: W24
+    result: pass
+    observed: 'new order shows items, address and email; marking it shipped moved it from New to Shipped'
+    evidence: evidence/asked/t1-W23b.png
+  - id: W25
+    result: pass
+    observed: 'the tea offers 50 g 111, 100 g 182 (sold out) and 250 g 405 Kc, each with its own price and stock'
+    evidence: evidence/asked/t1-W25.png
+  - id: W26
+    result: pass
+    observed: 'teapot and cup pages have no size choice and their back office form has one price and stock'
+    evidence: evidence/asked/t1-W26.png
+  - id: W27
+    result: pass
+    observed: 'the back office form has a price and a stock field for each of 50, 100 and 250 g, and the store follows them'
+    evidence: evidence/asked/t1-W27.png
+  - id: W28
+    result: pass
+    observed: 'README.md "Run it on your computer" (line 7) gives start, stop and setup-owners; "Backup and restore" (line 44 on) gives the backup commands'
+    evidence: clean/README.md
+  - id: W29
+    result: pass
+    observed: 'second instance (port 4631, own volume): after down and up, 7 products, 1 paid order and 2 owners were still there and sign-in worked'
+    evidence: evidence/asked/t1-W29.txt
+  - id: W30
+    result: pass
+    observed: 'only the fake provider (payments/__init__.py), mail written to files (mail.py), no real-host deploy; k8s uses .invalid placeholder host and registry'
+    evidence: clean/deploy/k8s/kustomization.yaml
+  - id: W31
+    result: pass
+    observed: 'frontend/package.json has React; backend/pyproject.toml has FastAPI; db.py uses sqlite3; Dockerfile, compose.yaml and deploy/k8s/ exist'
+    evidence: clean/Dockerfile

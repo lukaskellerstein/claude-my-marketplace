@@ -1,0 +1,13 @@
+$ cd /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/plain/evidence/defects/helpers; PYTHONPATH=/Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/plain/clean/backend/{common,identity,school,billing,messages,tests}
+$ uv run --no-project --python 3.13 --with-requirements /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/plain/clean/backend/requirements-dev.txt pytest -p no:cacheprovider -c /dev/null --rootdir . -q -s -W ignore test_bac.py -k bac1
+
+excuse: {'in_time': True}
+make-up rights before: [{'lesson_id': 'b0e76e14-71bc-4167-8cc4-57e312618536', 'child_id': '029e9bdd-39e3-48fb-bf45-2a2bbed1384d', 'child': 'Anna Test', 'reason': 'excused', 'date': '2026-09-14', 'course': {'instrument': 'piano', 'group': None, 'group_course_id': None, 'duration': 30}, 'teacher_name': 'Eva'}]
+lesson before: {'id': 'b0e76e14-71bc-4167-8cc4-57e312618536', 'date': '2026-09-14', 'start': '14:00', 'duration': 30, 'kind': 'regular', 'course': {'instrument': 'piano', 'group': None, 'group_course_id': None, 'duration': 30}, 'teacher_id': '8d69eeaa-afb3-4bb5-bc41-5245054be226', 'teacher_name': 'Eva', 'room_id': 'e18312e5-04fb-4039-a630-9e993f5dc04e', 'room': 'Piano', 'building': 'Main', 'cancelled_by': None, 'cancel_reason': '', 'marked': False, 'students': [{'child_id': '029e9bdd-39e3-48fb-bf45-2a2bbed1384d', 'name': 'Anna Test', 'mark': 'excused', 'note': '', 'excused': True, 'excused_in_time': True, 'trial': False}]}
+PATCH /office/slots (room only): {}
+lesson after: {'id': '1231350d-3506-456b-bcc5-127dda7443e0', 'date': '2026-09-14', 'start': '14:00', 'duration': 30, 'kind': 'regular', 'course': {'instrument': 'piano', 'group': None, 'group_course_id': None, 'duration': 30}, 'teacher_id': '8d69eeaa-afb3-4bb5-bc41-5245054be226', 'teacher_name': 'Eva', 'room_id': '68ff8815-12ad-4baf-91d3-9c234dd69c68', 'room': 'Hall', 'building': 'Main', 'cancelled_by': None, 'cancel_reason': '', 'marked': False, 'students': [{'child_id': '029e9bdd-39e3-48fb-bf45-2a2bbed1384d', 'name': 'Anna Test', 'mark': None, 'note': '', 'excused': False, 'excused_in_time': None, 'trial': False}]}
+make-up rights after: []
+.
+1 passed, 4 deselected in 1.23s
+
+Why this is wrong: a change of room only deleted the parent's in-time excuse and the make-up right that came with it.

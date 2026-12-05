@@ -1,0 +1,11 @@
+findings:
+  - id: LIB-1
+    shown: true
+    severity: P2
+    how: a public application with U+0000 in child_name gives 500, and the service log prints the SQL parameters with names, e-mail and phone in clear text
+    evidence: evidence/defects/LIB-1.txt
+  - id: LIB-2
+    shown: true
+    severity: P2
+    how: PUT of the Monday opening-hours row to weekday 6 leaves all 10 future Monday lessons planned, while DELETE of the same row removes them
+    evidence: evidence/defects/LIB-2.txt

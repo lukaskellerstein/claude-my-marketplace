@@ -1,0 +1,32 @@
+unit: web
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: src/pages/Accounts.tsx, line: 35, why: "repeats the run, error and notice handling that useData already provides, and Page's title and alerts at line 64" }
+      - { file: src/pages/Payments.tsx, line: 46, why: "the same czech date formatter is declared again in Invoices, Numbers, NextTerm and SchoolYears, and under the name written in Concerts and Cancellations" }
+      - { file: src/pages/Applications.tsx, line: 202, why: "the field() form helper is copied almost word for word into Timetable, Concerts, Cancellations, Accounts, Apply, Families, Courses and Buildings" }
+      - { file: src/pages/Cancellations.tsx, line: 23, why: "the Rooms type is declared again as in Concerts, and the same building and room shape is also written inline in Applications and Timetable" }
+      - { file: package.json, line: 14, why: "@mantine/hooks is a dependency that no file uses" }
+      - { file: src/pages/Rentals.tsx, line: 232, why: "very long one-line JSX props, unlike the wrapped style used in most other pages" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/pages/Concerts.tsx, line: 7, why: "pages import shared domain types from other page and form modules (Family from Families, Building from HoursForm, Teacher from Teachers), so pages depend on each other's insides" }
+      - { file: src/pages/Timetable.tsx, line: 229, why: "LessonForm is a 182-line component that holds form state, student selection rules, request mapping, delete confirmation and all the markup" }
+      - { file: src/pages/Applications.tsx, line: 77, why: "the page must know how to reload another list by calling run with an empty action, because useData offers no reload" }
+      - { file: src/pages/Payments.tsx, line: 48, why: "one component loads five lists, imports the bank file, and renders unsorted payments, unpaid invoices, money back and deposits" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/pages/Rentals.tsx, line: 40, why: "a function named years formats a single term's school year label" }
+      - { file: src/pages/Rentals.tsx, line: 205, why: "the component name Out does not say it is the return form of a rented instrument" }
+      - { file: src/pages/Invoices.tsx, line: 77, why: "reloading the list is written as running an empty action with a success message, which needs a look into useData to understand" }
+      - { file: src/pages/Timetable.tsx, line: 255, why: "the course choice is packed into a kind-id string and split apart again, so group and courseId must be decoded" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/pages/Timetable.tsx, line: 199, why: "translation keys built from strings are forced with 'as Key', which switches off the TypeScript check, a cast repeated across many pages" }
+      - { file: src/pages/Prices.tsx, line: 51, why: "Page is nested inside Page to show a subsection, giving a second page-level heading of the same order" }
+      - { file: src/pages/Concerts.tsx, line: 92, why: "editable and removable program rows are keyed by array index" }

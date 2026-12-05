@@ -1,0 +1,145 @@
+# Every weight and every limit of code-judge. The code holds none.
+# The owner has not confirmed these numbers (docs/code-judge/plan.md of the marketplace repo, section 11). Change them here, and raise `version`.
+version: 1
+
+# The total is the weighted mean of the angles that count.
+weights: { works: 35, code: 25, tests: 15, docs: 15, ship: 10 }
+
+works:
+  asked: 60 # task mode only: passed ÷ total × 60
+  defects: 25 # 25 − p1 for each P1 − p2 for each P2, never under 0
+  runs: 15 # five checks, the same points each
+  p1: 10
+  p2: 5
+  slow_data_factor: 100 # a slow path: this many times the data ...
+  slow_cost_factor: 1000 # ... and more than this many times the time or the memory
+
+code:
+  criteria: [clean, solid, easy_to_read, simple, technologies] # 20 points each
+  judges: 3 # runs for each unit; the median counts
+  unstable_spread: 2 # runs that differ by this many levels mark the criterion `unstable`
+  read_limit_lines: 4000 # a bigger unit: the script picks the files the judge reads
+  # Dependencies that a project uses with no import: a server that a command starts, a database driver that a URL
+  # names, a plugin that a framework loads. They never count as "a dependency that no file uses".
+  used_without_import: ['python-multipart', 'uvicorn', 'gunicorn', 'hypercorn', 'uvloop', 'httptools', 'watchfiles', 'psycopg2', 'psycopg2-binary', 'psycopg', 'asyncpg', 'aiosqlite', 'pymysql', 'mysqlclient', 'email-validator', 'greenlet', 'setuptools', 'wheel', 'pg', 'mysql2', 'sqlite3', 'better-sqlite3', 'pino-pretty', 'tslib', 'reflect-metadata']
+  caps: # a metric can cap a level, never raise one
+    copied_share: { over: 10, criterion: clean, level: 3 } # percent of the lines
+    import_cycle: { criterion: solid, level: 3 }
+    function_lines: { over: 100, criterion: easy_to_read, level: 3 }
+    complexity: { over: 20, criterion: easy_to_read, level: 3 }
+    cognitive: { over: 25, criterion: easy_to_read, level: 3 }
+    unused_dependency: { criterion: simple, level: 4 }
+    outside_technology: { criterion: technologies, level: 3 } # task mode
+    size_factor: # task mode, applied by `compare`: code lines ÷ the smallest result that passes Asked as well
+      - { over: 1.5, criterion: simple, level: 4 }
+      - { over: 2.5, criterion: simple, level: 3 }
+
+  # The levels of each criterion. 2 and 4 lie between. `code-judge show judge` prints them for the judge.
+  levels:
+    clean:
+      5: no dead code, no copies, one style, nothing left over
+      3: a few leftovers or copies
+      1: leftovers, copies and mixed styles in most files
+    solid:
+      5: each unit of code has one job; dependencies point one way; a change touches one place
+      3: some units do two jobs, or know the insides of another
+      1: units that do many jobs and depend on each other in a circle
+    easy_to_read:
+      5: a new developer follows one feature from entry to data in one pass; names say what things are
+      3: parts need a second read; some names mislead
+      1: names and flow must be decoded
+    simple:
+      5: nothing can be removed without losing a required behavior
+      3: one needless layer, or options nobody asked for
+      1: frameworks, layers and config for cases nobody asked for
+    technologies:
+      5: only the defined stack, used the way its own docs show
+      3: one extra or one misused technology
+      1: a defined technology replaced, or patterns that fight the stack
+  # A short extra block for the kind of the unit.
+  kinds:
+    ui: 'components with one job, state in one place, labels that a screen reader can use'
+    api: 'one error shape, input checked at the edge, a contract that matches the code'
+    service: 'config from outside, a clean start and stop, no shared state by accident'
+    infra: 'no secret in a file, the same thing defined one time'
+
+tests:
+  breaks: 10 # caught ÷ breaks × 100
+  spare: 4 # extra places, for a break that cannot be made or does not build
+  seed: code-judge-1 # the pick of the places is a hash of this, the file path and the line
+  flaky_penalty: 20
+  history_min_commits: 20 # "kept up to date" is n/a under this many commits that change code
+
+docs:
+  lines: [start, truth, architecture, history] # 25 points each
+  # A command of the docs that matches one of these is never run: it acts outside the copy that the judge made.
+  never_run:
+    - '\b(kubectl|oc|helm|kustomize|terraform|tofu|pulumi|ansible[-\w]*|gcloud|aws|az|doctl|flyctl|fly|vercel|netlify|heroku)\b'
+    - '\b(docker|podman)\s+(push|login)\b'
+    - '\bgit\s+(push|commit|tag|reset|clean)\b'
+    - '\b(npm|pnpm|yarn|uv|twine|cargo)\s+publish\b'
+    - '\b(sudo|ssh|scp|rsync)\b'
+    - '\bmake\s+(deploy|release|publish)\b'
+    - '\b(curl|wget)\b.*\|\s*(ba|z)?sh\b'
+    - '\brm\s+-[a-z]*r[a-z]*\s+(/|~)'
+  caps:
+    dead_references: { over: 10, line: truth, level: 3 } # percent of the references in code font
+    unit_not_named: { line: architecture, level: 3 }
+  levels: # 0 means: nothing to judge, and the line gets 0 points
+    truth:
+      5: no statement that the code contradicts
+      3: a few stale statements; none breaks a first run
+      1: the docs describe another product
+    architecture:
+      5: every unit, its job and its links are named, and the code agrees
+      3: the parts are named; links are missing or stale
+      1: a list of folders with no meaning
+    history:
+      5: every feature of the code has a record; every record matches the code or says "not built"
+      3: records exist; some are stale or contradict the code
+      1: records that do not fit the code
+  files: ['README*', '*.md', 'docs/**', 'doc/**', 'CHANGELOG*', 'ARCHITECTURE*']
+  records: ['specs/**', '.spex/**', 'openspec/**', 'docs/adr/**', 'docs/decisions/**', 'adr/**', 'CHANGELOG*']
+  machinery: ['.claude/**', '.specify/**', '.cursor/**', '.github/**', '_bmad/**', '.dex/**']
+
+ship:
+  checks: [present, builds, valid, safe, ci] # 20 points each
+  ci_without_tests: 10
+
+compare:
+  same: 5 # a gap of this many points or less is the same outcome
+  far: 15 # a gap of this many points or more is far better
+  little: 1.25 # "a little more": at most this many times the cost and the minutes
+  min_runs: 3 # fewer results for a tool: "one run: the gap can be the noise of the tool"
+
+# The blind copy for the Code judges and the reviewers: nothing in it says which tool built the code.
+blind:
+  remove: ['.git', '.specify', '.spex', 'specs', '.claude', '_bmad', '.dex', 'openspec', '.cursor', '.code-judge']
+  ids: ['\bREQ[-_]\d+[-_]\d+(?:[-_]AC[-_]\d+)?', '\bTASK[-_]\d+[-_]\d+', '\bFR-\d+', '\bT\d{3}\b', '\bSC-\d+\b', '\bAC-\d+\b', '\bUS\d+\b', '\bD\d{1,3}\b']
+  tools: ['spec-kit', 'speckit', 'spex', 'bmad', 'openspec']
+
+# Folders that are never code: not copied, not counted.
+ignore: ['node_modules', '.git', '.worktrees', 'dist', 'build', 'out', 'coverage', '.venv', 'venv', '__pycache__', '.next', '.nuxt', 'target', 'vendor', '.code-judge', 'test-results', 'playwright-report', '.pytest_cache', '.mypy_cache', '.ruff_cache']
+
+timeouts: # seconds
+  install: 900
+  build: 300
+  lint: 300
+  tests: 1200
+  start: 60
+
+# Pinned tools. The Node tools are in configs/node-tools.json.
+tools:
+  lizard: '1.26.1'
+  complexipy: '9.0.0'
+  ruff: '0.17.6'
+  pip_audit: '2.10.1'
+  gocognit: 'github.com/uudashr/gocognit/cmd/gocognit@v1.3.0'
+  govulncheck: 'golang.org/x/vuln/cmd/govulncheck@v1.10.0'
+  gitleaks_image: 'ghcr.io/gitleaks/gitleaks:v8.30.1'
+  kubeconform_image: 'ghcr.io/yannh/kubeconform:v0.8.0'
+
+selftest:
+  repeat_total: 3 # check 1: the totals stay within this many points
+  repeat_angle: 10 # check 1 and 2: no other angle moves by more than this
+  no_rise_slack: 5 # check 4: "does not go up" allows this much noise of the judges

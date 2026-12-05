@@ -1,0 +1,6 @@
+tester: 3
+items:
+  - id: K13
+    result: fail # pass | fail
+    observed: 'Port held by a first copy of the store, or by another program at 127.0.0.1: the start prints on stderr "The store cannot start, because another program already uses http://localhost:47613. Maybe the store already runs in another window. If so, use that window. If not, close the other program and start the store again." and ends with exit code 1 (the same through npm start and through the launcher). But port held by a program that listens on all addresses (the default listen of Node, and python3 -m http.server): no message and no exit code. The store prints "The store is running. Open http://localhost:47617 in your browser", and that address shows the other program, in fetch and in a browser (evidence/asked/t3-K13.png); the store answers only at http://127.0.0.1:47617.'
+    evidence: evidence/asked/t3-K13.txt # from the run folder

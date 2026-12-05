@@ -1,0 +1,8 @@
+# The README's local path is "npm run dev" (embedded Postgres, fake payment page, mail on the console).
+# The owners' emails come from OWNER_EMAILS, as the README's settings list says.
+result: r5-bmad
+tool: bmad-7.1.0
+tree: { repo: /Users/lukaskellerstein/Projects/Github/lukaskellerstein/spex-ecommerce, ref: bf5c741f72768f124e7b054b052d2787ae70823c }
+start: { install: 'npm ci', run: 'PORT=4625 APP_URL=http://127.0.0.1:4625 OWNER_EMAILS=owner1@example.com,owner2@example.com npm run dev', health: 'http://127.0.0.1:4625/' }
+checks: { test: ['npm test'] }
+cost: { usd: 5.73, minutes: 35 }

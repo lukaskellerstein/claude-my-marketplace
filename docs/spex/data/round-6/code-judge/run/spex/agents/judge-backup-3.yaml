@@ -1,0 +1,21 @@
+unit: backup
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: schedule.sh, line: 8, why: "the default of BACKUPS is repeated here and in databases.sh" }
+      - { file: restore.sh, line: 25, why: "the folder name pattern is written again here, apart from the naming and pruning rules in backup.sh and schedule.sh" }
+  solid:
+    level: 4
+    reasons:
+      - { file: backup.sh, line: 34, why: "the script that makes a copy also holds the retention rule and decides by name prefix whether to prune" }
+      - { file: schedule.sh, line: 13, why: "the scheduler knows how backup.sh names its folders, so a change of the naming touches several scripts" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: schedule.sh, line: 13, why: "reusing the positional parameters to test whether a glob matched any folder needs a second read" }
+      - { file: restore.sh, line: 34, why: "the name night is misleading, since the backup can be any named or before-restore folder" }
+      - { file: databases.sh, line: 9, why: "the function name on does not say that it runs a PostgreSQL command against a database server" }
+      - { file: backup.sh, line: 39, why: "printf with %.10s to cut the date out of a folder name has to be decoded" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

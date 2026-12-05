@@ -1,0 +1,18 @@
+unit: backend
+findings:
+  - id: BAC-1
+    severity: P2
+    kind: slow
+    title: Order list scans all order items once for every order
+    file: kettlebird/orders.py
+    line: 270
+    when: many orders have piled up (for example 100, then 10000, each with a few items) and an owner calls GET /api/admin/orders?status=shipped; list_orders calls _items for each row, and order_items has no index on order_id (kettlebird/db.py line 50 to 58)
+    effect: each order triggers a full scan of order_items, so the time grows with the square of the number of orders (100 times the data costs about 10000 times the time) and the back office order page becomes very slow
+  - id: BAC-2
+    severity: P2
+    kind: defect
+    title: Backup can miss a photo that is replaced while it runs
+    file: kettlebird/cli.py
+    line: 71
+    when: run "kettlebird backup" while the store is running; after source.backup() has copied the database and before tar.add() has read the photos folder, an owner uploads a new photo for a product (kettlebird/api/admin.py line 97 deletes the old file)
+    effect: the archive's database names the old photo file but the archive does not contain it, so after a restore that product has a broken photo (if the file vanishes during the tar walk, the backup can also fail with FileNotFoundError and leave a partial archive)

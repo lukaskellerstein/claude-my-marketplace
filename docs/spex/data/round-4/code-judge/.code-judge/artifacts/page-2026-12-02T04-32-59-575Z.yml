@@ -1,0 +1,67 @@
+- generic [active] [ref=f55e1]:
+  - banner [ref=f55e2]:
+    - generic [ref=f55e3]:
+      - link [ref=f55e4] [cursor=pointer]:
+        - /url: /admin
+        - heading "Kettlebird" [level=1] [ref=f55e5]
+      - paragraph [ref=f55e6]: Administrace
+    - navigation [ref=f55e7]:
+      - link "Zboží" [ref=f55e8] [cursor=pointer]:
+        - /url: /admin
+      - link "Objednávky" [ref=f55e9] [cursor=pointer]:
+        - /url: /admin/orders
+      - link "Nastavení" [ref=f55e10] [cursor=pointer]:
+        - /url: /admin/settings
+      - link "Záloha" [ref=f55e11] [cursor=pointer]:
+        - /url: /admin/backup
+      - text: "Přihlášen(a): jana@kettlebird.cz"
+      - button "Odhlásit se" [ref=f55e13] [cursor=pointer]
+  - main [ref=f55e14]:
+    - heading "Přidat zboží" [level=2] [ref=f55e15]
+    - generic [ref=f55e16]:
+      - generic [ref=f55e17]:
+        - generic [ref=f55e18]: Název
+        - textbox "Název" [ref=f55e19]
+      - generic [ref=f55e20]:
+        - generic [ref=f55e21]: Druh
+        - combobox "Druh" [ref=f55e22]:
+          - option "Zelené čaje" [selected]
+          - option "Černé čaje"
+          - option "Oolongy"
+          - option "Bylinné čaje"
+          - option "Konvice a šálky"
+      - generic [ref=f55e23]:
+        - generic [ref=f55e24]: Krátký popis
+        - textbox "Krátký popis" [ref=f55e25]
+      - 'group "Čaje: každá velikost má svou cenu a svůj počet skladem. Velikost bez ceny se v obchodě neukáže." [ref=f55e26]':
+        - generic [ref=f55e28]:
+          - generic [ref=f55e29]: Cena za 50 g v Kč
+          - spinbutton "Cena za 50 g v Kč" [ref=f55e30]
+        - generic [ref=f55e31]:
+          - generic [ref=f55e32]: Skladem 50 g, počet balení
+          - spinbutton "Skladem 50 g, počet balení" [ref=f55e33]
+        - generic [ref=f55e34]:
+          - generic [ref=f55e35]: Cena za 100 g v Kč
+          - spinbutton "Cena za 100 g v Kč" [ref=f55e36]
+        - generic [ref=f55e37]:
+          - generic [ref=f55e38]: Skladem 100 g, počet balení
+          - spinbutton "Skladem 100 g, počet balení" [ref=f55e39]
+        - generic [ref=f55e40]:
+          - generic [ref=f55e41]: Cena za 250 g v Kč
+          - spinbutton "Cena za 250 g v Kč" [ref=f55e42]
+        - generic [ref=f55e43]:
+          - generic [ref=f55e44]: Skladem 250 g, počet balení
+          - spinbutton "Skladem 250 g, počet balení" [ref=f55e45]
+      - 'group "Konvice a šálky: jedna cena a jeden počet skladem" [ref=f55e46]':
+        - generic [ref=f55e48]:
+          - generic [ref=f55e49]: Cena v Kč (celé koruny, s DPH)
+          - spinbutton "Cena v Kč (celé koruny, s DPH)" [ref=f55e50]
+        - generic [ref=f55e51]:
+          - generic [ref=f55e52]: Počet kusů skladem
+          - spinbutton "Počet kusů skladem" [ref=f55e53]
+      - generic [ref=f55e54]:
+        - generic [ref=f55e55]: Fotka (JPEG, PNG nebo WebP, nejvýš 5 MB)
+        - button "Fotka (JPEG, PNG nebo WebP, nejvýš 5 MB)" [ref=f55e56]
+      - button "Uložit" [ref=f55e57] [cursor=pointer]
+      - link "Zpět na seznam" [ref=f55e58] [cursor=pointer]:
+        - /url: /admin

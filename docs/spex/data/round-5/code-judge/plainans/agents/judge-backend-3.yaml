@@ -1,0 +1,30 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: kettlebird/catalog.py, line: 92, why: "the wrong_sizes check, with the by_size build, is copied from create (lines 60-62) into update" }
+      - { file: kettlebird/cli.py, line: 95, why: "the CLI repeats the not_found check and email normalisation that Auth.set_password already does" }
+      - { file: kettlebird/orders.py, line: 59, why: "line.get with a default of 0 is a leftover guard, since the filter already excludes the only lines without line_total" }
+  solid:
+    level: 4
+    reasons:
+      - { file: kettlebird/orders.py, line: 74, why: "checkout validates the key, prices, inserts the order and items, reserves stock and opens the payment in one function" }
+      - { file: kettlebird/orders.py, line: 204, why: "settle also composes and queues the confirmation email, writing the emails table that mail.py reads" }
+      - { file: kettlebird/payments/base.py, line: 62, why: "the payment contract depends on the web framework by returning an APIRouter" }
+      - { file: kettlebird/api/admin.py, line: 94, why: "the HTTP handler orchestrates saving the photo, updating the catalog and deleting the old file" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: kettlebird/orders.py, line: 74, why: "an 86-line checkout with several transactions and phases needs a second read" }
+      - { file: kettlebird/api/models.py, line: 14, why: "the string of rejected characters holds literal non-ASCII characters that a reader cannot see, with no escapes or names" }
+      - { file: kettlebird/demo.py, line: 43, why: "ware is found by rebuilding the loop tuple and testing membership in WARES, which hides a simple distinction" }
+      - { file: kettlebird/catalog.py, line: 44, why: "a method named list shadows the builtin inside the class that also annotates with list" }
+  simple:
+    level: 5
+    reasons: []
+  technologies:
+    level: 4
+    reasons:
+      - { file: kettlebird/api/shop.py, line: 31, why: "services are pulled untyped from request.app.state in each handler instead of through FastAPI dependencies" }
+      - { file: kettlebird/api/admin.py, line: 58, why: "uses the older default-value Depends form rather than the Annotated form the FastAPI docs show" }

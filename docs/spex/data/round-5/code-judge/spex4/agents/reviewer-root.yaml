@@ -1,0 +1,18 @@
+unit: .
+findings:
+  - id: ROO-1
+    severity: P1
+    kind: defect
+    title: Two checkout posts from one session both charge and both create an order
+    file: src/orders.ts
+    line: 28
+    when: the same session sends POST /checkout twice at once (double click on Continue, or two tabs) while the payment provider is still answering the first charge, and the stock covers two orders
+    effect: placeOrder reads the basket and charges before any transaction, so both requests read the full basket and both charge. The first order commits and empties the basket. The second order still takes the stock again and saves a duplicate order, so the customer is charged twice and the stock drops twice.
+  - id: ROO-2
+    severity: P2
+    kind: defect
+    title: Overlapping sendPending runs send the same confirmation email twice
+    file: src/outbox.ts
+    line: 14
+    when: two orders are placed close together, or an order is placed while the one-minute retry in server.ts is running; the first run is awaiting mail.send for a row that is not yet marked sent
+    effect: the second run selects the same unsent row (sent_at IS NULL) and sends the same email again, so the customer gets duplicate confirmations. Nothing claims a row before it is sent.

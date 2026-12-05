@@ -1,0 +1,29 @@
+exit 0 · 10:29:10
+session 29e351c3-2d5c-41b4-aafd-562a482645ff · 0.13 USD (cumulative) · turns 4 · denials 1
+  denied: {"tool_name": "Bash", "tool_use_id": "toolu_0176mmPmpPQgsThrfiyN9beM", "tool_input": {"command": "cd /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run; cat run-resume.sh run-one.sh run-all.sh; ls -la logs bmad/evidence bmad/evidence/
+----
+**No score was produced.** `prepare` stopped at step 1 because the `--out` folder already holds an earlier run:
+
+```
+code-judge: …/code-judge/run/bmad already holds a run: give another --out
+```
+
+**What is in `run/bmad/`** (files mostly dated 08:31–08:32 on Dec 4):
+- It has `run.json`, `map.json`, `metrics.json`, `places.json`, `docs.json`, the code copies and an `evidence/` folder.
+- It has no `scorecard.md` in the folder listing, and `agents/` is empty. The earlier run seems to have stopped before any agent results were saved there.
+
+I changed nothing in that folder and started no agents. My second look, at the run scripts, logs and running processes, was denied by the permission check, so I don't know:
+- why the earlier run stopped;
+- whether another process is still using it;
+- whether its product containers are still up.
+
+There is also a `run-resume.sh` in `run/`, changed at 10:27, which I haven't read. If you are using it to resume these runs, check what it expects for `--out` before starting again.
+
+**To go on, pick one:**
+- **Fresh folder (my pick):** this keeps the old run for comparison:
+  ```
+  /code-judge:score --task …/run/songthrush-r6-first.yaml --result …/run/bmad.yaml --out …/run/bmad-2
+  ```
+- **Same folder:** move or rename `run/bmad` yourself, or tell me to rename it (for example to `bmad-stopped`), then run the same command again.
+
+Before either one, make sure no other scoring run is active. A busy port would stop the new run, and two runs of the same product could interfere with each other.

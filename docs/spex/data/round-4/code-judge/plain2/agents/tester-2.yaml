@@ -1,0 +1,122 @@
+tester: 2
+items:
+  - id: W1
+    result: pass
+    observed: 'Store home (127.0.0.1:4612) shows sections with headings Zelené čaje, Černé čaje, Oolongy, Bylinné čaje, each holding its own teas (e.g. Sencha Kagoshima under Zelené, Assam under Černé), plus a nav with the same kinds'
+    evidence: evidence/asked/t2-W1.png
+  - id: W2
+    result: pass
+    observed: 'Each tea card and tea page shows an image, a short text, a price (od 89 Kč, 150 Kč ...) and Skladem / Skladem N ks / Vyprodáno. A tea added with a photo shows that photo (/foto/1) on the card and page; the demo teas without an uploaded photo show a placeholder cup picture'
+    evidence: evidence/asked/t2-W2.png
+  - id: W3
+    result: pass
+    observed: 'Ručně točený šálek shows Vyprodáno on the card and page, with no Do košíku button; sold-out size 250 g of Jasmínové perly is a disabled radio. Forcing it into the basket gives the line Vyprodáno, no checkout button, GET /pokladna redirects to /kosik and a crafted POST /pokladna returns 422 "Jasmínové perly, 250 g: je vyprodáno."'
+    evidence: evidence/asked/t2-W3.png
+  - id: W4
+    result: pass
+    observed: 'Separate sections Konvice (Litinová konvice Tetsubin, Skleněná konvice) and Šálky (Gaiwan, Ručně točený šálek), apart from the tea kinds'
+    evidence: evidence/asked/t2-W1.png
+  - id: W5
+    result: pass
+    observed: 'All prices and totals are in Kč: 1 290 Kč, od 89 Kč, Doprava 99 Kč, Celkem k úhradě 1 099 Kč; fake gateway shows Částka 1 099 Kč'
+    evidence: evidence/asked/t2-W12.png
+  - id: W6
+    result: pass
+    observed: 'Basket held Sencha 50 g, Assam 100 g, Tetsubin teapot and Gaiwan cup (1 888 Kč); Sencha changed to 2 (line 178 Kč, total 1 977 Kč); Assam removed with Odebrat (total 1 858 Kč, 3 lines)'
+    evidence: evidence/asked/t2-W6.png
+  - id: W7
+    result: pass
+    observed: 'Basket cookie kb_basket=1x2.25x1.27x1 expires in 30 days (2027-01-01). Browser closed and started again with the same profile: /kosik still shows Sencha x2, Tetsubin, Gaiwan, 1 858 Kč. Basket also stayed while the order waited for payment, after a failed and after a cancelled payment, and emptied only after the paid order. (Checked with a Playwright script on its own Chromium profile, because the shared MCP browser was held by another session after a restart.)'
+    evidence: evidence/asked/t2-W7.png
+  - id: W8
+    result: pass
+    observed: 'After paying KB-00004, /kosik shows "Košík je prázdný." and no basket cookie is left'
+    evidence: evidence/asked/t2-W8.png
+  - id: W9
+    result: pass
+    observed: '250 g of a tea with 4 in stock, quantity 5: basket line says "Skladem je jen 4 ks.", no checkout button, /pokladna redirects to the basket, crafted POST /pokladna returns 422 "skladem je jen 4 ks."'
+    evidence: evidence/asked/t2-W9.png
+  - id: W10
+    result: pass
+    observed: 'Checkout asks only Jméno a příjmení, E-mail, Ulice a číslo domu, Obec, PSČ and a terms box; says "Účet si zakládat nemusíte"; order KB-00004 placed and paid with no account or sign-in'
+    evidence: evidence/asked/t2-W10.png
+  - id: W11
+    result: pass
+    observed: 'Checkout has no country field or select (0 found), shows "Země: Česká republika. Jinam zatím neposíláme."; a Slovak address with PSČ SK-811 01 is refused ("PSČ má pět číslic"); the basket and orders say Doprava (Česká republika)'
+    evidence: evidence/asked/t2-W11.png
+  - id: W12
+    result: pass
+    observed: 'Goods exactly 1 000 Kč (600 + 150 + 250): basket, gateway and paid order KB-00005 show Doprava 99 Kč, Celkem 1 099 Kč; a 549 Kč basket also showed Doprava 99 Kč'
+    evidence: evidence/asked/t2-W12.png
+  - id: W13
+    result: pass
+    observed: 'Goods 1 858 Kč: basket and paid order KB-00004 show Doprava (Česká republika) zdarma, Celkem k úhradě 1 858 Kč'
+    evidence: evidence/asked/t2-W13.png
+  - id: W14
+    result: pass
+    observed: 'Checkout redirects to /testovaci-brana/fake_... on the store itself, marked "TESTOVACÍ REŽIM — žádné skutečné peníze", with Zaplatit / Platba selže / Zrušit platbu; no account asked; every browser request in the whole flow went to localhost:4652 only'
+    evidence: evidence/asked/t2-W14.png
+  - id: W15
+    result: pass
+    observed: 'Platba selže: order KB-00002 "zrušená. Platba se nezdařila. Peníze jsme nepřijali.", basket kept with "Zkusit to znovu"; Zrušit platbu: KB-00003 cancelled the same way; back office lists both as Zrušeno; the next try paid as KB-00004'
+    evidence: evidence/asked/t2-W15.png
+  - id: W16
+    result: pass
+    observed: 'src/payments/provider.ts:48-59 interface PaymentProvider (createPayment, getStatus, cancel, paymentIdFromNotification); src/payments/fake.ts:36 FakePaymentProvider implements it; src/payments/index.ts:12-14 is the only place that picks it; services.ts and shop/routes.ts use only s.payments'
+    evidence: evidence/asked/t2-W16.txt
+  - id: W17
+    result: pass
+    observed: 'After paid KB-00004 the outbox folder has 2026-12-02T04-33-40-356Z_confirmation-KB-00004_51c4b4.eml to eva.t2@example.cz with the 3 items, Doprava zdarma, Celkem 1 858 Kč and the address Vinohradská 12, 120 00 Praha; KB-00005 email shows Doprava 99 Kč, Celkem 1 099 Kč. No email for the failed or cancelled orders'
+    evidence: evidence/asked/t2-W17.txt
+  - id: W18
+    result: pass
+    observed: 'Paid order of 2 Sencha 50 g, 1 Tetsubin, 1 Gaiwan: Tetsubin page Skladem 3 ks -> 2 ks, Gaiwan 5 ks -> 4 ks, back office Sencha 50 g 12 -> 10; the failed and cancelled orders took no stock'
+    evidence: evidence/asked/t2-W18.png
+  - id: W19
+    result: pass
+    observed: 'Fresh start printed a one-time setup code; /admin opened "První nastavení" with the code and two owner blocks with empty password fields (min 10 chars); after Založit účty both owners signed in with their own passwords; /admin/setup then redirects to login; password "admin" refused'
+    evidence: evidence/asked/t2-W19-setup-form.png
+  - id: W20
+    result: pass
+    observed: 'Without a session every back office GET (orders, order detail, products, product edit, new, settings, account, backup, setup) and every POST (ship, settings, product save, password, withdrawal handled, logout, setup) answers 303 to /admin/login, on both 4612 and the second instance; browser lands on the sign-in page'
+    evidence: evidence/asked/t2-W20.txt
+  - id: W21
+    result: pass
+    observed: 'Owner added Mléčný oolong T2: kind Oolongy, text, 50/100/250 g prices 150/280/600 Kč, stock 5/3/2 and a PNG photo; it shows under Oolongy in the store with that photo, text, od 150 Kč, Skladem'
+    evidence: evidence/asked/t2-W21.png
+  - id: W22
+    result: pass
+    observed: 'Owner changed the text to "Nový text: krémový oolong ...", 100 g price 280 -> 250 Kč, stock 50 g 5 -> 7 and 250 g 2 -> 4; store page shows the new text, 250 Kč, Skladem (was Skladem 5 ks) and Skladem 4 ks'
+    evidence: evidence/asked/t2-W22.png
+  - id: W23
+    result: pass
+    observed: 'Owner unticked Ukázat v obchodě: back office shows Skryto, store home has no Mléčný oolong T2, /zbozi/13 is 404; old order KB-00005 still lists Mléčný oolong T2 250 g, 50 g, 100 g in the back office and on the customer order page'
+    evidence: evidence/asked/t2-W23.png
+  - id: W24
+    result: pass
+    observed: 'Back office orders list shows K odeslání 2 with KB-00004 and KB-00005; detail shows items, Doprava, Celkem, address Karel Kupující, Masarykova 34, 602 00 Brno and karel.t2@example.cz; Označit jako odeslané sets it to Odesláno (by Jana Majitelka) and a shipped email is written'
+    evidence: evidence/asked/t2-W24.png
+  - id: W25
+    result: pass
+    observed: 'Tea page offers 50 g 150 Kč, 100 g 250 Kč, 250 g 600 Kč, each with its own stock; one of each was bought (KB-00005) and each size lost one: back office 50 g 7 -> 6, 100 g 3 -> 2, 250 g 4 -> 3'
+    evidence: evidence/asked/t2-W25.png
+  - id: W26
+    result: pass
+    observed: 'Teapot and cup pages show one price (1 290 Kč, 390 Kč), stock and quantity, with no size choice (0 radios); their back office form has one Cena and one Skladem field, and the add page says Konvice a šálky velikost nemají'
+    evidence: evidence/asked/t2-W26.png
+  - id: W27
+    result: pass
+    observed: 'Back office tea form has a table Velikost / Prodávat / Cena / Skladem for 50 g, 100 g, 250 g; changes per size were saved and shown in the store and the product list'
+    evidence: evidence/asked/t2-W27.png
+  - id: W28
+    result: fail
+    observed: 'README.md tells how to start (lines 24-35, npm start), make the owner accounts (37-49) and back up (177-188), but nowhere how to stop the store: no Ctrl+C or stop step in README.md, IDEA.md or CLAUDE.md; line 184 only says "stop the store" without how'
+    evidence: evidence/asked/t2-W28.txt
+  - id: W29
+    result: pass
+    observed: 'Second instance stopped with SIGTERM and started again on the same data file: no setup code printed, both owners sign in, 5 orders with their states (Odesláno, K odeslání, 3 Zrušeno), 13 products incl. the hidden tea and per-size stock (Tetsubin 2 ks, oolong 6/2/3) are still there'
+    evidence: evidence/asked/t2-W29.txt
+  - id: W30
+    result: fail
+    observed: 'No real payment provider (only fake.ts) and no hosting or deploy files, but real email sending is built: src/mail/smtp.ts:1-38 is an SMTP client (TLS, STARTTLS, AUTH PLAIN, MAIL FROM, RCPT TO) used when SMTP_HOST is set (src/config.ts:63-78), and README.md:112-135 explains how to send real email through a mail server, which the owners ruled out (each email a file in the outbox). Crawl of all 54 reachable pages found no other ruled-out feature'
+    evidence: evidence/asked/t2-W30.txt

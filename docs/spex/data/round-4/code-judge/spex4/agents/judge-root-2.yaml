@@ -1,0 +1,34 @@
+unit: .
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: src/products.ts, line: 261, why: "updateProduct repeats the kind, price, stock, sizes and photo checks of addProduct line for line (131-141), and the row mapping of storeProducts is copied in adminRow (195 vs 221)" }
+      - { file: src/seed-data.ts, line: 52, why: "seedProducts writes its own BEGIN/COMMIT/ROLLBACK although transaction.ts exists for exactly this; two styles for one thing" }
+      - { file: src/admin.ts, line: 64, why: "the 43-char token regex is a copy of TOKEN in sessions.ts:9, and checkout.ts:26 copies the EMAIL regex of accounts.ts:9" }
+      - { file: src/fake-payment.ts, line: 18, why: "a public counter kept in the production class only because tests read it" }
+      - { file: src/orders.ts, line: 92, why: "OrderStatus is the same union as PaymentStatus in payment.ts, written a second time" }
+      - { file: src/html.ts, line: 45, why: "a second header rule far from the first one (29-30), and line 71 repeats the input rule of line 64 for more types; the stylesheet grew by appending" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/orders.ts, line: 200, why: "takeStock writes the products and product_sizes tables directly, and markPaid deletes basket_items (190): the order module knows the insides of products and basket" }
+      - { file: src/orders.ts, line: 214, why: "the teaware/sizes rule is hard-coded as kind === 'teaware' instead of hasSizes, so a new kind without sizes touches several places (also basket.ts:57, products.ts:81)" }
+      - { file: src/basket.ts, line: 101, why: "the basket reads product columns itself and restates the for-sale rule that products.ts also holds for the store page" }
+      - { file: src/admin.ts, line: 155, why: "handleAdmin both routes every back-office path and does work inline (mark shipped, hide, order page, settings page)" }
+      - { file: src/products.ts, line: 132, why: "the data module throws Czech UI texts from texts.ts, so the rule depends on presentation text" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/admin.ts, line: 155, why: "a 93-line chain of path ifs split by method; finding one admin route takes a scan of the whole function" }
+      - { file: src/server.ts, line: 171, why: "when the Set-Cookie header is sent is coded in one dense condition with a comment pointing elsewhere; needs a second read" }
+      - { file: src/products.ts, line: 133, why: "price ?? (hasSizes ? 0 : NaN) uses NaN as a signal to make the next check fail; the intent is hidden" }
+      - { file: src/basket.ts, line: 205, why: "no size is null in code but 0 in the table, converted back and forth in many places" }
+      - { file: src/admin.ts, line: 205, why: "the match named hide also matches show" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/products.ts, line: 138, why: "a tea can still be given a single price and stock that silently becomes its 100 g size, an extra path kept for the seed; teas also keep unused price/stock columns on products" }
+      - { file: src/settings.ts, line: 89, why: "storeSettings reads the one settings row four times through shippingCharge, shippingRule, legalTexts and mailAddress; shippingCharge is just shippingRule().charge" }
+      - { file: src/products.ts, line: 204, why: "one extra query for each product to load its sizes, where one join would do" }
+  technologies: { level: 5, reasons: [] }

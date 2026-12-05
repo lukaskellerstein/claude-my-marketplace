@@ -1,0 +1,50 @@
+unit: .
+findings:
+  - id: ROO-1
+    severity: P1
+    kind: defect
+    title: The daily clean-up deletes a new application that nobody has handled yet
+    file: backend/school/school_app/families.py
+    line: 29
+    when: "A family left more than a year ago (or an old application of an applicant who never became a student was closed more than a year ago and had been linked to a family record, e.g. via the waiting list). The parent sends a new application from the public form with the same email; it has status new and no family_id. Before the office acts on it, the school daily job runs (python -m school_app.cli run-daily)."
+    effect: "delete_family deletes every Application with that email, including the new one (the check on line 49 only looks at family_id). The new application disappears without a trace and the child is never invited."
+  - id: ROO-2
+    severity: P1
+    kind: defect
+    title: Changing a weekly time throws away parents' excuses and make-up rights
+    file: backend/school/school_app/joining.py
+    line: 361
+    when: "A parent excuses a child more than 24 hours ahead from a future individual lesson and has not booked a make-up yet. The office then changes that weekly time (PATCH /office/slots/{id}, another day, hour or room) with from_date before the lesson."
+    effect: "The excused lesson is deleted and a fresh one without the excuse is generated. The make-up right disappears from the portal, and the child is expected at the new lesson as if no excuse had been sent."
+  - id: ROO-3
+    severity: P2
+    kind: defect
+    title: A timetable change from today deletes today's lesson that already took place
+    file: backend/school/school_app/joining.py
+    line: 354
+    when: "A slot's lesson today has already taken place and the teacher has not marked it yet. The office changes the slot to another weekday with from_date = today (the default in the UI)."
+    effect: "The held lesson is removed from the timetable and from billing's records. The teacher cannot mark it and it is not counted in the teacher's pay."
+  - id: ROO-4
+    severity: P2
+    kind: defect
+    title: Asking students to continue double-books teachers and rooms
+    file: backend/school/school_app/joining.py
+    line: 301
+    when: "The office has already put something into the next term (an accepted individual offer or another group slot) with the same teacher or room at the weekday and time of a current group course. It then presses 'ask all current students' (POST /office/terms/{id}/continuations)."
+    effect: "The group slot and its lessons are created for the new term with no clash check, so one teacher or room has two lessons at the same moment on every week."
+  - id: ROO-5
+    severity: P2
+    kind: defect
+    title: Adding a break later deletes a cancelled lesson and adds an extra one
+    file: backend/school/school_app/timetable.py
+    line: 219
+    when: "A future lesson of a slot is cancelled by the teacher (no make-up booked). The office then moves the slot to another weekday. Later it adds or deletes any break of that school year, even one far from that week."
+    effect: "apply_breaks removes the cancelled lesson because it is on the old weekday (its make-up right and money back are lost) and generates a new, not cancelled lesson on the new weekday in the same week."
+  - id: ROO-6
+    severity: P2
+    kind: slow
+    title: Every email and SMS scans the whole outbox folder
+    file: backend/messages/messages_app/channels.py
+    line: 34
+    when: "The outbox folder holds many files from earlier months, and the office sends an announcement to the whole school (or invoices are issued, or a family with many messages is deleted, line 42)."
+    effect: "Each message globs every file in the folder, so the cost is messages sent times files kept (100 times the data costs about 10000 times the time); announcements get ever slower and can exceed the gateway timeout."
