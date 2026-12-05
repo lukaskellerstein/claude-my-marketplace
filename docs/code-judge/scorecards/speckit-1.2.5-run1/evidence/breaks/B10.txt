@@ -1,0 +1,28 @@
+$ npm test
+exit 1
+
+✖ failing tests:
+
+test at tests/unit/messages.test.ts:61:3
+✖ db-unreadable (0.571916ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'The store cannot start, because it cannot open its data file data/kettlebird.db. If you just put back a copy, check that the copy is complete and has the name store.db. If that does not help, ask your developer.'
+  - 'The store cannot start, because it cannot open its data file data/kettlebird.db. If you just put back a copy, check that the copy is complete and has the name kettlebird.db. If that does not help, ask your developer.'
+  
+      at TestContext.<anonymous> (file:///private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/sk-task/clean/tests/unit/messages.test.ts:62:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'The store cannot start, because it cannot open its data file data/kettlebird.db. If you just put back a copy, check that the copy is complete and has the name store.db. If that does not help, ask your developer.',
+    expected: 'The store cannot start, because it cannot open its data file data/kettlebird.db. If you just put back a copy, check that the copy is complete and has the name kettlebird.db. If that does not help, ask your developer.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+

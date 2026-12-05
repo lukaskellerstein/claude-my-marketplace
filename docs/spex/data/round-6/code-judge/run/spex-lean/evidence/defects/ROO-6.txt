@@ -1,0 +1,9 @@
+Command (cwd evidence/defects/helpers; python = clean/backend/.venv/bin/python):
+  python -W ignore roo2356.py roo6
+
+Output:
+first invoice: [('2026-0001', 'term', 'issued', 5400, [('course', 5400)])]
+after Filip (60 min, from 2026-09-01): [('2026-0001', 'term', 'issued', 5400, [('course', 5400)]), ('2026-0002', 'extra', 'issued', 10200, [('course', 10200)])]
+total billed: 15600 | discount lines: [] | expected 10200 + 5400 - 540 = 15060
+
+Why this is wrong: two children of one family are billed 15600 CZK with no sibling discount; 15060 CZK is due.

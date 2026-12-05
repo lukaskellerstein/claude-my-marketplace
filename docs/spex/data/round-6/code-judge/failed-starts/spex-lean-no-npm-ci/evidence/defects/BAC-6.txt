@@ -1,0 +1,7 @@
+$ cd evidence/defects/helpers && ../../../clean/backend/.venv/bin/python -W ignore bac567.py 6
+A (Ema, 30 min, 5400) invoiced: [('2026-0001', 'issued', 'term', 5400, [('course', 5400)])]
+after B (Filip, 60 min, 10200) joins: [('2026-0001', 'issued', 'term', 5400, [('course', 5400)]), ('2026-0002', 'issued', 'extra', 10200, [('course', 10200)])]
+--- control: both places before the invoice ---
+both together: [('2026-0001', 'issued', 'term', 15060, [('course', 5400), ('discount', -540), ('course', 10200)])]
+
+WHY WRONG: the same two siblings get 540 CZK discount when invoiced together, none when the dearer one joins later.

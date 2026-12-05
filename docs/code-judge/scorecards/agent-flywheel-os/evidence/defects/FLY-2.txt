@@ -1,0 +1,40 @@
+FLY-2: One failed poll of an evaluation ends the whole training run
+
+Working folder: /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/afo2/clean/flywheel
+$ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/afo2/evidence/defects/helpers/flywheel/FLY-2.py
+== 1. FlywheelAPI.wait over the project's Http; the API answers the second poll with 503
+   poll 1: GET http://flywheel-api.agent-flywheel.svc:8080/api/usecases/support/evaluations/job1 -> {'id': 'job1', 'state': 'running'}
+   poll 2: GET http://flywheel-api.agent-flywheel.svc:8080/api/usecases/support/evaluations/job1 -> <HTTPError 503: 'Service Unavailable'>
+   wait raised HttpError: 503: flywheel API GET /api/usecases/support/evaluations/job1: no healthy upstream
+   the next poll, had wait made it:
+   poll 3: GET http://flywheel-api.agent-flywheel.svc:8080/api/usecases/support/evaluations/job1 -> {'id': 'job1', 'state': 'completed', 'tasks': [], 'reward': 1.0}
+   the evaluation's state: completed
+
+== 1. FlywheelAPI.wait over the project's Http; the second poll's connection is refused (the pod restarts)
+   poll 1: GET http://flywheel-api.agent-flywheel.svc:8080/api/usecases/support/evaluations/job1 -> {'id': 'job1', 'state': 'running'}
+   poll 2: GET http://flywheel-api.agent-flywheel.svc:8080/api/usecases/support/evaluations/job1 -> URLError(ConnectionRefusedError(61, 'Connection refused'))
+   wait raised HttpError: 503: flywheel API GET /api/usecases/support/evaluations/job1: [Errno 61] Connection refused
+   the next poll, had wait made it:
+   poll 3: GET http://flywheel-api.agent-flywheel.svc:8080/api/usecases/support/evaluations/job1 -> {'id': 'job1', 'state': 'completed', 'tasks': [], 'reward': 1.0}
+   the evaluation's state: completed
+
+== 2. a whole training run of 3 iterations; the first poll of job3 (brain v1's train evaluation) gets 503
+adjuster: opencode run --agent adjuster --model gateway/enmaas-glm-5-3 in /tmp/claude-501/flywheel-bfcfblmh/adjust-1/ws
+training.run() raised HttpError: 503: flywheel API GET /api/usecases/support/evaluations/job3: Service Unavailable
+the polls of evaluations:
+   GET /api/usecases/support/evaluations/job1 -> 200 state completed
+   GET /api/usecases/support/evaluations/job2 -> 200 state completed
+   GET /api/usecases/support/evaluations/job1 -> 200 state completed
+   GET /api/usecases/support/evaluations/job3 -> 503
+MLflow runs, as the project's FakeMLflow holds them:
+  run1  name='training tr-1'   status=FAILED    tags={'error': '503: flywheel API GET /api/usecases/support/evaluations/job3: Service Unavailable'}
+  run2  name='tr-1 v0'         status=FINISHED  tags={'decision': 'baseline'}
+  run3  name='tr-1 v1'         status=RUNNING   tags={}
+brains scored: [('v0', 0.5, 'baseline')]
+adjust steps that never ran: 2 of 3
+job3 polled once more: state completed, reward 0.8
+
+RESULT: one 503 on a poll, training status FAILED, while the evaluation is completed
+exit code: 0
+
+Why this is wrong: one 503 (or one refused connection) on a single poll raises HttpError out of wait and ends the training run FAILED with 2 of 3 adjust steps never run, although the evaluation itself completed and the very next poll returns it.

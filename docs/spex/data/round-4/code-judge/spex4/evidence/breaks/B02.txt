@@ -1,0 +1,28 @@
+$ npm test
+exit 1
+ℹ duration_ms 1507.719958
+
+✖ failing tests:
+
+test at test/legal.test.ts:54:1
+✖ checkout has the terms tick, with links to the terms page and the privacy page (17.828875ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /<label for="terms">Souhlasím s obchodními podmínkami<\/label>/. Input:
+  
+  '<div class="field tick" id="field-terms">\n' +
+    '<input type="checkbox" id="terms" name="terms" value="yes" required>\n' +
+    '<label for="terms"></label>\n' +
+    '<p class="links">Přečtěte si <a href="/terms" target="_blank" rel="noopener">obchodní podmínky</a> a <a href="/privacy" target="_blank" rel="noopener">zásady ochrany osobních údajů</a>.</p>\n' +
+    '</div>'
+  
+      at TestContext.<anonymous> (file:///private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/spex4/clean/test/legal.test.ts:61:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<div class="field tick" id="field-terms">\n<input type="checkbox" id="terms" name="terms" value="yes" required>\n<label for="terms"></label>\n<p class="links">Přečtěte si <a href="/terms" target="_blank" rel="noopener">obchodní podmínky</a> a <a href="/privacy" target="_blank" rel="noopener">zásady ochrany osobních údajů</a>.</p>\n</div>',
+    expected: /<label for="terms">Souhlasím s obchodními podmínkami<\/label>/,
+    operator: 'match',
+    diff: 'simple'
+  }
+

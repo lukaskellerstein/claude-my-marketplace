@@ -1,0 +1,33 @@
+unit: frontend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/pages/admin/ProductList.tsx, line: 11, why: "load repeats inline the error handler that fail on line 9 already defines" }
+      - { file: src/pages/CheckoutPage.tsx, line: 36, why: "builds the JSON POST request by hand although sendJson and postJson do the same in pages/admin/send.ts" }
+      - { file: src/basket.ts, line: 75, why: "a second hand-written copy of the JSON POST headers and body" }
+      - { file: src/pages/admin/Orders.tsx, line: 21, why: "the load, error and Loading block is a copy of the one in ProductList" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/pages/admin/send.ts, line: 21, why: "a module of request helpers also holds the admin product types" }
+      - { file: src/pages/admin/ProductForm.tsx, line: 29, why: "Editor holds form state, builds the request body, saves, uploads the photo and renders all fields in one component" }
+      - { file: src/pages/FrontPage.tsx, line: 4, why: "the list of product kinds is kept here and again in KINDS of ProductForm, so a new kind touches two places" }
+      - { file: src/api.ts, line: 60, why: "the HTTP module also holds money formatting for the views" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/pages/admin/ProductForm.tsx, line: 108, why: "the name of for a label suffix says nothing and reads as a keyword" }
+      - { file: src/pages/BasketPage.tsx, line: 29, why: "a map that adds a title is chained into a second map inside the JSX and needs a second read" }
+      - { file: src/pages/admin/send.ts, line: 15, why: "Entry and AdminProduct are hard to find in a file named send, and Entry does not say it is a product variant" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/api.ts, line: 24, why: "the ApiError class carries a status that no code reads; a plain Error would do" }
+      - { file: src/pages/admin/send.ts, line: 11, why: "postJson is a second wrapper that only fixes one argument of sendJson" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/basket.ts, line: 58, why: "the external store snapshot is parsed on every render, so items is a new array each time and effects that depend on it run on every render" }
+      - { file: src/quote.tsx, line: 12, why: "the items are serialised into a key and parsed back to steer the effect dependencies" }
+      - { file: src/pages/CheckoutPage.tsx, line: 76, why: "the error message has no alert role, so a screen reader does not announce it after submit" }

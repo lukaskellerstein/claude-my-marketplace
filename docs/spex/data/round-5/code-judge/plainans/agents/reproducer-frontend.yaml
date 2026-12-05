@@ -1,0 +1,31 @@
+findings:
+  - id: FRO-1
+    shown: true
+    severity: P1
+    how: on /kosik with quantity 2, Backspace leaves the field at 2, then typing 3 gives 23 and the basket stores quantity 23
+    evidence: evidence/defects/FRO-1.txt
+  - id: FRO-2
+    shown: true
+    severity: P2
+    how: one 502 on the order GET replaces the order with an error, no further GETs follow, and after payment (server says paid) the page and the basket stay unchanged
+    evidence: evidence/defects/FRO-2.txt
+  - id: FRO-3
+    shown: true
+    severity: P2
+    how: pressing pay while offline removes the filled form and shows only an error, also after the connection is back
+    evidence: evidence/defects/FRO-3.txt
+  - id: FRO-4
+    shown: true
+    severity: P2
+    how: Back from the payment page restores /pokladna from bfcache (persisted true) with the button disabled and labelled as sending
+    evidence: evidence/defects/FRO-4.txt
+  - id: FRO-5
+    shown: true
+    severity: P2
+    how: saving an edited product while offline replaces the form with an error; after reload the edit is gone
+    evidence: evidence/defects/FRO-5.txt
+  - id: FRO-6
+    shown: true
+    severity: P2
+    how: with logout offline or answered 502 the sign-in form appears, and reloading /admin shows the signed-in back office with customer orders
+    evidence: evidence/defects/FRO-6.txt

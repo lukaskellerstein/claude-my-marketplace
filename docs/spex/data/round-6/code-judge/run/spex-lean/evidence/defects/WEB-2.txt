@@ -1,0 +1,12 @@
+WEB-2: browser run (Playwright, headless Chromium) against an own copy of the product on http://127.0.0.1:4731 (same images, sample data). Script: stack-web/repro.cjs
+drafts: {"drafts":40,"problems":[]}
+send: {"sent":40}
+import: {"paid":0,"to_sort":2,"seen_before":0}
+invoice X 2026-0040 total 13100 | invoice Y 2026-0039 total 12660
+row B before: {"invoice":"faktura…","settleTicked":false,"note":""}
+on row A: choose invoice X, tick "accept smaller amount", type a note, press Uzavřít
+row A still listed: 0
+row B after (never touched): {"invoice":"2026-0040 Šimek 13 100 Kč","settleTicked":true,"note":"poznamka jen pro radek A"}
+press Přiřadit on row B without touching anything: ["POST /api/billing/bank/c3dccf76-ef8a-4051-9e36-e88afc234a60/assign {\"invoice_id\":\"4630b9a4-ed30-4e4a-a564-269aee02b01f\",\"settle\":true}"]
+invoice X 2026-0040 total 13100 is now status = paid (row B paid 50 CZK and carried the symbol of 2026-0039)
+WHY WRONG: row A's invoice, settle tick and note moved to row B; one press settled invoice X as paid with 50 CZK.

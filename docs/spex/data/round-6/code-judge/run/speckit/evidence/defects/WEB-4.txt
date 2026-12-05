@@ -1,0 +1,7 @@
+Command: Playwright browser_run_code_unsafe with evidence/defects/web-probe.js. Real web UI at http://127.0.0.1:4723/; the /api calls of that one tab are answered by stubs in the script (no shared data changed).
+GET /groups stubbed with two groups: same course, weekday, start; term_id t1 and t2.
+"Add to the group" select options: "—", "Teorie 1 pondělí 15:00", "Teorie 1 pondělí 15:00"
+Groups table rows: "Teorie 1 | T. Teacher | pondělí 15:00 | 0 / 8" (twice)
+The /applications offer select was not run.
+Screenshot: WEB-4.png
+Why wrong: the office cannot tell which term's group it is choosing.

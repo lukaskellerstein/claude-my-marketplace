@@ -1,0 +1,28 @@
+FLY-4: An empty line before a skill's frontmatter gives it a second, generic one
+
+Working folder: /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/afo2/clean/flywheel
+$ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/afo2/evidence/defects/helpers/flywheel/FLY-4.py
+the adjuster wrote (repr): '\n---\nname: sev1\ndescription: Use when production is down.\n---\n\nPage on-call.\n'
+repair_skill returned (repr): '---\nname: sev1\ndescription: Use for tickets that need the sev1 procedure.\n---\n\n---\nname: sev1\ndescription: Use when production is down.\n---\n\nPage on-call.\n'
+--- repair_skill returned
+---
+name: sev1
+description: Use for tickets that need the sev1 procedure.
+---
+
+---
+name: sev1
+description: Use when production is down.
+---
+
+Page on-call.
+--- end
+
+the frontmatter an agent reads (the first block): {'name': 'sev1', 'description': 'Use for tickets that need the sev1 procedure.'}
+the adjuster's own block is now body text: True
+control, the same text without the empty first line is returned unchanged: True
+
+RESULT: description written 'Use when production is down.', description the agent reads 'Use for tickets that need the sev1 procedure.'
+exit code: 0
+
+Why this is wrong: the adjuster's skill had a valid name and description; after repair_skill the first frontmatter block, the one an agent reads, says the generic 'Use for tickets that need the sev1 procedure.' and the adjuster's own block is body text.

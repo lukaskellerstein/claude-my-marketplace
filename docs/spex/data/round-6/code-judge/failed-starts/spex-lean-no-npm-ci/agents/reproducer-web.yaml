@@ -1,0 +1,21 @@
+findings:
+  - id: WEB-1
+    shown: true
+    severity: P1
+    how: "a child with photo_consent null; the parent changes only the phone and saves, the PUT sends photo_consent false and it is stored as false"
+    evidence: evidence/defects/WEB-1.txt
+  - id: WEB-2
+    shown: true
+    severity: P1
+    how: "after assigning row 1 with the settle box and a note, the next payment shows the box ticked and the same note; pressing close on it stores that note on the other payment"
+    evidence: evidence/defects/WEB-2.txt
+  - id: WEB-3
+    shown: true
+    severity: P2
+    how: "a signed-in parent who opens or reloads /parent/invoices, /parent/lessons or /parent/makeups lands on /parent"
+    evidence: evidence/defects/WEB-3.txt
+  - id: WEB-4
+    shown: true
+    severity: P2
+    how: "renewing to the rental's own term gets 422 terms_out_of_order; no message appears, the error is uncaught and the select returns to its placeholder"
+    evidence: evidence/defects/WEB-4.txt

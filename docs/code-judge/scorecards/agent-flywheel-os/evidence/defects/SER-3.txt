@@ -1,0 +1,24 @@
+FINDING SER-3
+
+COMMAND
+cd <run folder>/evidence/defects && UNIT=<run folder>/clean/services/flywheel-api PYTHONDONTWRITEBYTECODE=1 $UNIT/.venv/bin/python -B SER-3.py
+(the helper script is SER-3.py, beside this file; the tree was not changed)
+
+OUTPUT
+1. Remote('MLflow', 'http://127.0.0.1:9').raw('GET', <path>, 'tok')
+  'answer.md': RemoteError(502): MLflow did not answer: [Errno 61] Connection refused   <- the error the API turns into an answer
+  'final report.md': http.client.InvalidURL: URL can't contain control characters. '/api/2.0/mlflow-artifacts/artifacts/1/r/artifacts/run/cases/t1/output/final report.md' (found at least ' ')   <- not a RemoteError
+  'résumé.md': builtins.UnicodeEncodeError: 'ascii' codec can't encode character '\xe9' in position 75: ordinal not in range(128)   <- not a RemoteError
+
+2. GET /api/usecases/sample/evaluations/job-1/tasks/export-data, MLflow read with the real Remote
+  output/'answer.md', request 1: 200  [{"path": "output/answer.md", "size": 11, "text": "The answer.", "truncated": false}]
+  output/'answer.md', request 2: 200  [{"path": "output/answer.md", "size": 11, "text": "The answer.", "truncated": false}]
+  output/'final report.md', request 1: 500  Internal Server Error
+  output/'final report.md', request 2: 500  Internal Server Error
+    the same read, called directly: http.client.InvalidURL: URL can't contain control characters. '/api/2.0/mlflow-artifacts/artifacts/workspaces/agent-flywheel/2/run-1/artifacts/run/cases/export-data/output/final report.md' (found at least ' ')
+  output/'résumé.md', request 1: 500  Internal Server Error
+  output/'résumé.md', request 2: 500  Internal Server Error
+    the same read, called directly: UnicodeEncodeError: 'ascii' codec can't encode character '\xe9' in position 114: ordinal not in range(128)
+
+WHY THIS IS WRONG
+A file name with a space or a non-ASCII letter goes into the URL unquoted: http.client raises InvalidURL or UnicodeEncodeError, not a RemoteError, and the task page answers 500 on every request, while the same task with a plain file name answers 200.

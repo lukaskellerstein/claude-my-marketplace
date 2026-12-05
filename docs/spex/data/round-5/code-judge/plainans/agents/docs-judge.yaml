@@ -1,0 +1,14 @@
+commands:
+  install: { cmd: cd frontend && npm install, file: README.md, line: 107 }
+  start: { cmd: docker compose up -d --build, file: README.md, line: 14, url: 'http://localhost:8000' }
+  test: { cmd: cd backend && uv run pytest, file: README.md, line: 105 }
+lines:
+  truth:
+    level: 5
+    reasons: []
+  architecture:
+    level: 3
+    reasons:
+      - { doc: README.md, doc_line: 99, code: backend/kettlebird/app.py, code_line: 107, why: "the parts are listed with their technology, but no doc says that the backend serves the built web UI or how the frontend and backend connect" }
+      - { doc: README.md, doc_line: 107, code: frontend/vite.config.ts, code_line: 9, why: "the two dev ports are given, but not that the dev server proxies /api, /photos and /fake-pay to the API" }
+  history: { level: 0, reasons: [] }

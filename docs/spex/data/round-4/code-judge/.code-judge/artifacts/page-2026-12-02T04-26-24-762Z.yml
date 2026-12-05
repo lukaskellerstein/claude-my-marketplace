@@ -1,0 +1,101 @@
+- generic [active] [ref=f9e1]:
+  - banner [ref=f9e2]:
+    - generic [ref=f9e3]:
+      - link "Kettlebird správa" [ref=f9e4] [cursor=pointer]:
+        - /url: /admin
+        - text: Kettlebird
+        - generic [ref=f9e5]: správa
+      - navigation [ref=f9e6]:
+        - link "Objednávky" [ref=f9e7] [cursor=pointer]:
+          - /url: /admin/orders
+        - link "Zboží" [ref=f9e8] [cursor=pointer]:
+          - /url: /admin/products
+        - link "Údaje obchodu" [ref=f9e9] [cursor=pointer]:
+          - /url: /admin/settings
+        - link "Účet a záloha" [ref=f9e10] [cursor=pointer]:
+          - /url: /admin/account
+        - link "Obchod ↗" [ref=f9e11] [cursor=pointer]:
+          - /url: /
+      - generic [ref=f9e12]:
+        - generic [ref=f9e13]: Jana Majitelka
+        - button "Odhlásit" [ref=f9e14] [cursor=pointer]
+  - main [ref=f9e15]:
+    - alert [ref=f9e16]:
+      - strong [ref=f9e17]: Obchod ještě nesmí prodávat naostro.
+      - text: Chybí jméno nebo název prodávajícího, IČO, sídlo. Zákon je chce na webu, v obchodních podmínkách i v e-mailech.
+      - link "Doplnit údaje" [ref=f9e18] [cursor=pointer]:
+        - /url: /admin/settings
+    - paragraph [ref=f9e19]:
+      - link "← Zboží" [ref=f9e20] [cursor=pointer]:
+        - /url: /admin/products
+    - heading "Sencha Kagoshima" [level=1] [ref=f9e21]
+    - generic [ref=f9e22]:
+      - generic [ref=f9e23]:
+        - text: Druh
+        - combobox "Druh" [ref=f9e24]:
+          - option "Zelené čaje" [selected]
+          - option "Černé čaje"
+          - option "Oolongy"
+          - option "Bylinné čaje"
+      - generic [ref=f9e25]:
+        - text: Název
+        - textbox "Název" [ref=f9e26]: Sencha Kagoshima
+      - generic [ref=f9e27]:
+        - text: Popis
+        - generic [ref=f9e28]: — krátký text pro zákazníky; prázdný řádek začne nový odstavec
+        - textbox "Popis — krátký text pro zákazníky; prázdný řádek začne nový odstavec" [ref=f9e29]: Svěží japonský zelený čaj z jihu ostrova Kjúšú. Travnatá vůně, sladká dochuť. Voda 70 °C, 1–2 minuty.
+      - group "Velikosti, ceny a sklad" [ref=f9e30]:
+        - table [ref=f9e32]:
+          - rowgroup [ref=f9e33]:
+            - row [ref=f9e34]:
+              - columnheader "Velikost" [ref=f9e35]
+              - columnheader "Prodávat" [ref=f9e36]
+              - columnheader "Cena" [ref=f9e37]
+              - columnheader "Skladem" [ref=f9e38]
+          - rowgroup [ref=f9e39]:
+            - row [ref=f9e40]:
+              - cell [ref=f9e41]:
+                - strong [ref=f9e42]: 50 g
+              - cell [ref=f9e43]:
+                - checkbox "Prodávat 50 g" [checked] [ref=f9e44]
+              - cell [ref=f9e45]:
+                - textbox "Cena 50 g" [ref=f9e46]: "89"
+                - text: Kč
+              - cell [ref=f9e47]:
+                - spinbutton "Skladem 50 g" [ref=f9e48]: "12"
+                - text: ks
+            - row [ref=f9e49]:
+              - cell [ref=f9e50]:
+                - strong [ref=f9e51]: 100 g
+              - cell [ref=f9e52]:
+                - checkbox "Prodávat 100 g" [checked] [ref=f9e53]
+              - cell [ref=f9e54]:
+                - textbox "Cena 100 g" [ref=f9e55]: "159"
+                - text: Kč
+              - cell [ref=f9e56]:
+                - spinbutton "Skladem 100 g" [ref=f9e57]: "8"
+                - text: ks
+            - row [ref=f9e58]:
+              - cell [ref=f9e59]:
+                - strong [ref=f9e60]: 250 g
+              - cell [ref=f9e61]:
+                - checkbox "Prodávat 250 g" [checked] [ref=f9e62]
+              - cell [ref=f9e63]:
+                - textbox "Cena 250 g" [ref=f9e64]: "349"
+                - text: Kč
+              - cell [ref=f9e65]:
+                - spinbutton "Skladem 250 g" [ref=f9e66]: "3"
+                - text: ks
+        - paragraph [ref=f9e67]: "Cena je konečná cena pro zákazníka. „Skladem“ je počet kusů, které ještě můžeme prodat: zaplacené a rozpracované objednávky jsou už odečtené. Když číslo změníte, obchod přičte nebo odečte jen rozdíl (třeba +10 po nové dodávce), takže prodeje během úprav se neztratí. Při 0 obchod ukáže „Vyprodáno“."
+      - group "Fotka" [ref=f9e68]:
+        - generic [ref=f9e70]:
+          - text: Nahrát fotku
+          - generic [ref=f9e71]: — JPEG, PNG nebo WebP, nejvýš 5 MB
+          - button "Nahrát fotku — JPEG, PNG nebo WebP, nejvýš 5 MB" [ref=f9e72]
+      - generic [ref=f9e73]:
+        - checkbox "Ukázat v obchodě — bez zaškrtnutí je zboží skryté (třeba když ho už neprodáváme)" [checked] [ref=f9e74]
+        - text: Ukázat v obchodě — bez zaškrtnutí je zboží skryté (třeba když ho už neprodáváme)
+      - generic [ref=f9e75]:
+        - button "Uložit" [ref=f9e76] [cursor=pointer]
+        - link "Ukázat v obchodě ↗" [ref=f9e77] [cursor=pointer]:
+          - /url: /zbozi/1

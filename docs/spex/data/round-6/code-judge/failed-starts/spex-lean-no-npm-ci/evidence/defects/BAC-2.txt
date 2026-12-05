@@ -1,0 +1,26 @@
+$ cd evidence/defects/helpers && ../../../clean/backend/.venv/bin/python -W ignore bac2.py   # in-memory bus
+POST /public/apply without sign-in, first_name='Anna\nX': {'status': 'received'}
+delivery 1 [('messages', 'ValueError: Header values may not contain linefeed or carriage return characters')]
+delivery 2 [('messages', 'ValueError: Header values may not contain linefeed or carriage return characters')]
+delivery 3 [('messages', 'ValueError: Header values may not contain linefeed or carriage return characters')]
+delivery 4 [('messages', 'ValueError: Header values may not contain linefeed or carriage return characters')]
+another parent asks for a sign-in link / office mails all parents
+delivery 5 [('messages', 'ValueError: Header values may not contain linefeed or carriage return characters')]
+delivery 6 [('messages', 'ValueError: Header values may not contain linefeed or carriage return characters')]
+delivery 7 [('messages', 'ValueError: Header values may not contain linefeed or carriage return characters')]
+messages: stuck on 'notify', 26 events waiting
+emails written before the broadcast: 1 after: 1
+
+--- second case: broadcast subject with a line break ---
+{'families': 4}
+delivery 1 [('messages', 'ValueError: Header values may not contain linefeed or carriage return characters')]
+delivery 2 [('messages', 'ValueError: Header values may not contain linefeed or carriage return characters')]
+delivery 3 [('messages', 'ValueError: Header values may not contain linefeed or carriage return characters')]
+messages: stuck on 'notify', 8 events waiting
+emails before: 0 after: 0
+
+$ ... nats_real.py bac2   # real NatsBus, throwaway NATS; broadcast with newline subject, then a good broadcast
+after 28 s: emails written since the bad broadcast: 0
+NATS consumer: ack_pending 1 | redelivered 1 | waiting 7
+
+WHY WRONG: a line break typed into a public form (or a subject) stops every later email and text for everyone.

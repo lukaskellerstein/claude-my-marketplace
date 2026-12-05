@@ -1,0 +1,14 @@
+setup: docker run -d --rm --name cjrepro-e2e1-school --network none -e DATABASE_URL=... cj6speckit-school uvicorn app.main:app --host 127.0.0.1 --port 8000 --lifespan off   (the product's school image, own container, removed afterwards)
+$ sh evidence/defects/E2E-1-run.sh clean
+pause: {"paused":true}
+--- what the school really answers (resume never called):
+503 {"code":"backup_pause","details":{}}
+--- the script's own assertion, lines 42-46:
+ok: writing resumed
+PASSED
+exit status: 0
+--- probe output that grep sees (tail):
+  File "/usr/local/lib/python3.13/urllib/request.py", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 503: Service Unavailable
+WHY WRONG: the school is still paused and refuses the write with 503 backup_pause, yet the check prints 'ok: writing resumed' and PASSED, because urllib's traceback never contains the response body.

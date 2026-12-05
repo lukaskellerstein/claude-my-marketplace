@@ -1,0 +1,28 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: scripts/restore.sh, line: 12, why: "the list of the four services is written again, next to SERVICES in backup.sh and again on lines 26 and 34" }
+      - { file: scripts/sample-data.sh, line: 4, why: "shell style differs between scripts: set -e here, set -eu in backup.sh, bash with set -euo pipefail in restore.sh" }
+  solid:
+    level: 4
+    reasons:
+      - { file: scripts/restore.sh, line: 13, why: "restore.sh knows the file layout of the copies that backup.sh makes, so a change of the layout touches both scripts" }
+      - { file: backup/backup.sh, line: 69, why: "the database restore also rewrites the application's outbox table to send events again, a second job that depends on the services' schema" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 13, why: "connect does not connect: it sets the globals host and PGPASSWORD that the callers then read" }
+      - { file: backup/backup.sh, line: 15, why: "eval with escaped nested expansion to build variable names needs a second read" }
+      - { file: backup/backup.sh, line: 22, why: "the name then_ does not say that it is the cutoff time in seconds" }
+  simple:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 9, why: "KEEP_DAYS is an option that no compose or Kubernetes file sets" }
+      - { file: backup/backup.sh, line: 23, why: "a BSD date fallback in a script whose header says it runs inside a PostgreSQL container" }
+      - { file: backup/backup.sh, line: 82, why: "BACKUP_HOUR is an option that no compose or Kubernetes file sets" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: scripts/restore.sh, line: 32, why: "NATS JetStream state is cleared by deleting the files of its store directory, not through the stream purge or delete that NATS offers" }

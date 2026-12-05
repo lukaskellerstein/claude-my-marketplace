@@ -1,0 +1,31 @@
+unit: services/messages
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: app/adapters/email.py, line: 42, why: "the html alternative is never used, because no caller passes html" }
+      - { file: app/domain/families.py, line: 45, why: "sms repeats the contact loop and queue call of email, and email_once repeats the same queue call a third time" }
+      - { file: app/events/billing.py, line: 22, why: "the day. month. year date format is a copy of _day in app/events/lessons.py" }
+      - { file: app/cli/__init__.py, line: 1, why: "an empty package with no module in it, left over" }
+      - { file: app/jobs/__init__.py, line: 1, why: "an empty package, while the jobs are defined in app/main.py and app/events/privacy.py" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/events/privacy.py, line: 54, why: "knows how the adapter names its files (date prefix, safe key, suffix per channel), so a change of the file layout touches two modules" }
+      - { file: app/events/signin.py, line: 18, why: "builds and stores a Message and sends it itself, a second send path beside the pipeline in app/domain/send.py" }
+      - { file: app/api/announcements.py, line: 80, why: "the route handler also holds the audience lookup, language choice and sending rules instead of the domain layer" }
+      - { file: app/events/privacy.py, line: 74, why: "a timed retention purge and a request reply exporter sit in the module of event handlers" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/domain/families.py, line: 63, why: "the name email_once misleads: email is also sent once per key, and the real difference is one message to joined addresses" }
+      - { file: app/main.py, line: 27, why: "wiring mixes subscriptions, job creation and replies in no clear order, with handlers registered in several different styles" }
+      - { file: app/api/preferences.py, line: 15, why: "the name _all says nothing about returning the effective choice for each topic" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/adapters/email.py, line: 13, why: "an optional html parameter that no required behavior in this service uses" }
+      - { file: app/events/billing.py, line: 30, why: "a factory returns a pair of closures only to bind one link string" }
+  technologies:
+    level: 5
+    reasons: []

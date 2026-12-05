@@ -1,0 +1,82 @@
+$ npm test
+exit 0
+  ✔ finds the photo type from the first bytes (0.071583ms)
+  ✔ a valid set gives all products, exactly as written (0.0915ms)
+  ✔ ignores unknown fields (0.036959ms)
+  ✔ a non-object entry counts as a product with no fields (0.1195ms)
+✔ checkSamples (FR-023) (3.748459ms)
+▶ HTML safety
+  ✔ src/ has no raw HTML, no JSX, no inline script or style (8.996458ms)
+  ✔ public/ has no script and loads nothing from other sites (0.330666ms)
+✔ HTML safety (9.753083ms)
+▶ messages (contracts/operator.md → Messages)
+  ✔ running (2.692792ms)
+  ✔ first-start (0.110625ms)
+  ✔ stopped (0.061042ms)
+  ✔ port-busy (0.057583ms)
+  ✔ port-denied (0.060417ms)
+  ✔ sample-errors puts one error line on each new line (0.061541ms)
+  ✔ samples-unreadable (0.045667ms)
+  ✔ db-unreadable (0.055458ms)
+  ✔ db-not-writable (0.055958ms)
+  ✔ newer-data (0.077417ms)
+  ✔ old-node (0.057125ms)
+  ✔ no-node (0.053375ms)
+  ✔ install-failed (0.035459ms)
+  ✔ unexpected (0.038167ms)
+  ✔ launcher and page texts (0.046958ms)
+✔ messages (contracts/operator.md → Messages) (4.165792ms)
+▶ withDetails
+  ✔ adds an empty line, the details line, and the stack (0.189042ms)
+  ✔ uses the text of a value with no stack (0.038375ms)
+✔ withDetails (0.283292ms)
+▶ StartError
+  ✔ has an id and is an Error (0.375083ms)
+  ✔ keeps the lines and the cause (0.099917ms)
+✔ StartError (0.524625ms)
+▶ describeStartError (research R12)
+  ✔ EADDRINUSE gives port-busy with details (0.128917ms)
+  ✔ EACCES gives port-denied with details (0.052292ms)
+  ✔ sample-errors gives the lines and no details (0.047792ms)
+  ✔ samples-unreadable, db-unreadable, db-not-writable give details of the cause (0.078042ms)
+  ✔ newer-data gives its text with no details (0.038584ms)
+  ✔ any other error gives unexpected with details (0.048ms)
+✔ describeStartError (research R12) (0.476916ms)
+▶ buildStorePage
+  ✔ puts the groups in the order of FR-002, whatever the input order (0.664958ms)
+  ✔ leaves out a group with no products (FR-015) (0.091125ms)
+  ✔ no products at all gives no groups (0.0755ms)
+  ✔ sorts names with the English collator (FR-004, research R9) (0.097083ms)
+  ✔ sorts numbers in names by value (0.076041ms)
+  ✔ equal names keep the order of their id (0.05725ms)
+✔ buildStorePage (1.588541ms)
+▶ formatPrice (FR-007, research R8)
+  ✔ writes whole korunas the Czech way, with no-break spaces (0.321ms)
+  ✔ has no decimals and no CZK (0.095542ms)
+✔ formatPrice (FR-007, research R8) (0.93225ms)
+▶ unit text (FR-006)
+  ✔ a tea price is for one 100 g pack (0.06175ms)
+  ✔ a teapot or cup price is for one item (contracts/store-page.md → Price text) (0.043125ms)
+✔ unit text (FR-006) (0.163125ms)
+▶ stockMark (FR-008)
+  ✔ a stock of 0 is out of stock (0.438542ms)
+  ✔ a stock of 1 or more is in stock (0.077042ms)
+✔ stockMark (FR-008) (0.949333ms)
+▶ shipped samples
+  ✔ pass the sample check with no errors (1.336834ms)
+  ✔ have at least 2 products in each tea group (0.107709ms)
+  ✔ have at least 2 teapots and cups (FR-021) (0.050459ms)
+  ✔ give every product a photo and a short text (0.054708ms)
+  ✔ keep every photo file under 200 KB (research R7) (0.196625ms)
+  ✔ have at least 1 product out of stock (FR-021) (0.045ms)
+  ✔ have special characters in a name or a text (0.052292ms)
+  ✔ name every photo file in CREDITS.md (0.177542ms)
+✔ shipped samples (2.527666ms)
+ℹ tests 123
+ℹ suites 29
+ℹ pass 123
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 616.531875

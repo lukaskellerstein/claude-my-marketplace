@@ -1,0 +1,27 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Families.tsx, line: 174, why: "invoice status labels are written again as a ternary chain, a second copy of statusBadge in Money.tsx with slightly different wording" }
+      - { file: src/pages/teacher/Teacher.tsx, line: 255, why: "the formatting of building opening hours repeats the one in School.tsx line 383" }
+      - { file: src/pages/office/Instruments.tsx, line: 75, why: "the billing term shape is typed again inline although Money.tsx declares BillingTerm" }
+      - { file: src/pages/office/Instruments.tsx, line: 79, why: "the rule that picks the running term copies the one in Money.tsx line 128" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Money.tsx, line: 255, why: "one module holds invoicing, invoice list and detail, bank statement upload, payment matching, unpaid list and refunds" }
+      - { file: src/pages/office/School.tsx, line: 284, why: "one module holds teachers, school year, buildings and rooms, and group courses, which change for unrelated reasons" }
+      - { file: src/pages/office/Money.tsx, line: 10, why: "a page imports its data type from another page (Overview) instead of the shared types" }
+      - { file: src/pages/office/Families.tsx, line: 10, why: "the shared MessageLog component lives inside the Messages page, so one page depends on another" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: src/pages/office/Applications.tsx, line: 168, why: "'open' here includes waiting but not offered, while the 'open' filter at line 260 includes offered but not waiting" }
+      - { file: src/pages/office/Instruments.tsx, line: 74, why: "the prop named children is a list of pupils, which reads as React child nodes" }
+      - { file: src/pages/office/Instruments.tsx, line: 154, why: "rendering, filtering, rental lookup and a return form are nested many levels deep inside one JSX expression" }
+      - { file: src/pages/office/Instruments.tsx, line: 224, why: "the deposit state is a four-step nested ternary mixed with a button, and needs a second read" }
+      - { file: src/pages/office/Messages.tsx, line: 59, why: "the audience is packed into a string key and split apart again at line 64 to rebuild the same object" }
+      - { file: src/pages/office/Money.tsx, line: 40, why: "the issuing action is defined inside the render callback, so the flow from button to request is buried in the markup" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

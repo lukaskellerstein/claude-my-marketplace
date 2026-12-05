@@ -1,0 +1,26 @@
+unit: services/school/app/api
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: makeup.py, line: 64, why: "the lookup of the term for a day, with the outside_term and in_the_past checks, repeats applications.py lines 163-169" }
+      - { file: families.py, line: 85, why: "the role dependency is written inline here while other modules bind office = require('office') once, so two styles are mixed" }
+      - { file: timetable.py, line: 169, why: "a conflict is raised as ApiError(409, ...) although the conflict() helper is used elsewhere for the same thing" }
+      - { file: setup.py, line: 106, why: "two nearly equal select calls in a conditional expression with stray parentheses, differing only by one where clause" }
+  solid:
+    level: 3
+    reasons:
+      - { file: applications.py, line: 128, why: "one route handler does state change, locking, group rules, clash check, lesson creation and participant booking" }
+      - { file: attendance.py, line: 33, why: "mark handles access, cancellation detection, state reversal, mark rules, make-up follow-up and audit in one handler" }
+      - { file: attendance.py, line: 10, why: "a router imports a query helper from another router module instead of a lower layer" }
+      - { file: privacy.py, line: 13, why: "depends on the describe function of the families router, so presentation helpers are shared between routers" }
+      - { file: lessons.py, line: 31, why: "listing_of builds the query, filters by role, loads people, excuses and contacts, and shapes the response" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: applications.py, line: 155, why: "the local name own holds a list of bookings while own is also a module function that loads a parent's application" }
+      - { file: applications.py, line: 63, why: "when is typed Any and holds either a Group or an Enrolment, which needs a second read" }
+      - { file: concerts.py, line: 140, why: "a bare 'and length' inside the clash condition does not say what it means" }
+      - { file: attendance.py, line: 50, why: "the cancelling flag is a two-set comparison split across lines that must be decoded" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

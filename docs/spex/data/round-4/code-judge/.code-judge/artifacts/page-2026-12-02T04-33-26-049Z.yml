@@ -1,0 +1,71 @@
+- generic [active] [ref=f58e1]:
+  - banner [ref=f58e2]:
+    - generic [ref=f58e3]:
+      - link [ref=f58e4] [cursor=pointer]:
+        - /url: /admin
+        - heading "Kettlebird" [level=1] [ref=f58e5]
+      - paragraph [ref=f58e6]: Administrace
+    - navigation [ref=f58e7]:
+      - link "Zboží" [ref=f58e8] [cursor=pointer]:
+        - /url: /admin
+      - link "Objednávky" [ref=f58e9] [cursor=pointer]:
+        - /url: /admin/orders
+      - link "Nastavení" [ref=f58e10] [cursor=pointer]:
+        - /url: /admin/settings
+      - link "Záloha" [ref=f58e11] [cursor=pointer]:
+        - /url: /admin/backup
+      - text: "Přihlášen(a): jana@kettlebird.cz"
+      - button "Odhlásit se" [ref=f58e13] [cursor=pointer]
+  - main [ref=f58e14]:
+    - heading "Upravit zboží" [level=2] [ref=f58e15]
+    - generic [ref=f58e16]:
+      - generic [ref=f58e17]:
+        - generic [ref=f58e18]: Název
+        - textbox "Název" [ref=f58e19]: Sencha Kagoshima
+      - generic [ref=f58e20]:
+        - generic [ref=f58e21]: Druh
+        - combobox "Druh" [ref=f58e22]:
+          - option "Zelené čaje" [selected]
+          - option "Černé čaje"
+          - option "Oolongy"
+          - option "Bylinné čaje"
+          - option "Konvice a šálky"
+      - generic [ref=f58e23]:
+        - generic [ref=f58e24]: Krátký popis
+        - textbox "Krátký popis" [ref=f58e25]: Japonský zelený čaj s jemnou sladkostí a svěží travnatou vůní.
+      - 'group "Čaje: každá velikost má svou cenu a svůj počet skladem. Velikost bez ceny se v obchodě neukáže." [ref=f58e26]':
+        - generic [ref=f58e28]:
+          - generic [ref=f58e29]: Cena za 50 g v Kč
+          - spinbutton "Cena za 50 g v Kč" [ref=f58e30]
+        - generic [ref=f58e31]:
+          - generic [ref=f58e32]: Skladem 50 g, počet balení
+          - spinbutton "Skladem 50 g, počet balení" [ref=f58e33]: "0"
+        - generic [ref=f58e34]:
+          - generic [ref=f58e35]: Cena za 100 g v Kč
+          - spinbutton "Cena za 100 g v Kč" [ref=f58e36]: "320"
+        - generic [ref=f58e37]:
+          - generic [ref=f58e38]: Skladem 100 g, počet balení
+          - spinbutton "Skladem 100 g, počet balení" [ref=f58e39]: "24"
+        - generic [ref=f58e40]:
+          - generic [ref=f58e41]: Cena za 250 g v Kč
+          - spinbutton "Cena za 250 g v Kč" [ref=f58e42]
+        - generic [ref=f58e43]:
+          - generic [ref=f58e44]: Skladem 250 g, počet balení
+          - spinbutton "Skladem 250 g, počet balení" [ref=f58e45]: "0"
+      - 'group "Konvice a šálky: jedna cena a jeden počet skladem" [ref=f58e46]':
+        - generic [ref=f58e48]:
+          - generic [ref=f58e49]: Cena v Kč (celé koruny, s DPH)
+          - spinbutton "Cena v Kč (celé koruny, s DPH)" [ref=f58e50]
+        - generic [ref=f58e51]:
+          - generic [ref=f58e52]: Počet kusů skladem
+          - spinbutton "Počet kusů skladem" [ref=f58e53]
+      - generic [ref=f58e54]:
+        - generic [ref=f58e55]: Fotka (JPEG, PNG nebo WebP, nejvýš 5 MB)
+        - paragraph [ref=f58e56]:
+          - text: "Současná fotka:"
+          - img "Sencha Kagoshima" [ref=f58e57]
+          - text: Když nevyberete nový soubor, fotka zůstane.
+        - button "Fotka (JPEG, PNG nebo WebP, nejvýš 5 MB)" [ref=f58e58]
+      - button "Uložit" [ref=f58e59] [cursor=pointer]
+      - link "Zpět na seznam" [ref=f58e60] [cursor=pointer]:
+        - /url: /admin

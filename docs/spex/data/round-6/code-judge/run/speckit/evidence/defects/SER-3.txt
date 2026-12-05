@@ -1,0 +1,18 @@
+command: cd evidence/defects/helper-services-messages && PYTHONPATH=<run>/clean/libs/common TEST_PG_PORT=57631 venv/bin/python ser3.py <N>   (N files already in outbox/email, N pending messages, deliver_pending until empty; real PostgreSQL)
+
+-- 100 vs 10000
+N=100: existing files=100, delivered 100 messages in 0.100 s (cpu 0.090 s)
+N=100: existing files=100, delivered 100 messages in 0.095 s (cpu 0.089 s)
+N=100: existing files=100, delivered 100 messages in 0.079 s (cpu 0.072 s)
+N=100: existing files=100, delivered 100 messages in 0.068 s (cpu 0.063 s)
+N=100: existing files=100, delivered 100 messages in 0.073 s (cpu 0.067 s)
+N=10000: existing files=10000, delivered 10000 messages in 89.412 s (cpu 85.975 s)
+N=100: existing files=100, delivered 100 messages in 0.081 s (cpu 0.075 s)
+-- 200 vs 20000
+N=200: existing files=200, delivered 200 messages in 0.212 s (cpu 0.197 s)
+N=200: existing files=200, delivered 200 messages in 0.183 s (cpu 0.166 s)
+N=200: existing files=200, delivered 200 messages in 0.207 s (cpu 0.193 s)
+N=20000: existing files=20000, delivered 20000 messages in 299.781 s (cpu 291.107 s)
+
+100x the data: 89.412 / 0.080 (median of six N=100 runs) = about 1100x (single runs range 890x to 1300x); 299.781 / 0.207 (slowest N=200 run) = about 1450x.
+Why wrong: cost per message grows from about 1 ms to 15 ms with the number of files in the folder (write_once globs the folder for every message). Only delivery was timed; removal/erasure was not timed.

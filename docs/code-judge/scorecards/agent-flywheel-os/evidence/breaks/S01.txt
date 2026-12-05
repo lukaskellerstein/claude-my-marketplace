@@ -1,0 +1,33 @@
+$ python -m pytest -q
+exit 0
+.......................                                                  [100%]
+23 passed in 0.31s
+
+$ python -m pytest -q
+exit 1
+FAILED tests/test_trainings.py::test_a_start_that_cannot_run_creates_no_job[request_body2-no agent 'cursor' in AI hub \u203a Agents] - assert "no agent 'cursor' in AI hub › Agents" in '{"detail":"no use case \'sample\'"}'
+ +  where '{"detail":"no use case \'sample\'"}' = <Response [404 Not Found]>.text
+FAILED tests/test_trainings.py::test_a_start_that_cannot_run_creates_no_job[request_body3-agent 'codex' may not use 'enmaas-gemini'] - assert "agent 'codex' may not use 'enmaas-gemini'" in '{"detail":"no use case \'sample\'"}'
+ +  where '{"detail":"no use case \'sample\'"}' = <Response [404 Not Found]>.text
+FAILED tests/test_trainings.py::test_a_start_that_cannot_run_creates_no_job[request_body4-the gateway does not route the adjuster model 'nowhere'] - assert "the gateway does not route the adjuster model 'nowhere'" in '{"detail":"no use case \'sample\'"}'
+ +  where '{"detail":"no use case \'sample\'"}' = <Response [404 Not Found]>.text
+FAILED tests/test_trainings.py::test_a_use_case_without_an_adjuster_cannot_be_trained - assert (404, "no use case 'sample'") == (422, 'versio...t be trained')
+  
+  At index 0 diff: 404 != 422
+  
+  Full diff:
+    (
+  -     422,
+  ?      ^^
+  +     404,
+  ?      ^^
+  +     "no use case 'sample'",
+  -     "version 1 of use case 'sample' has no adjuster: block in usecase.yaml, so "
+  -     'it cannot be trained',
+    )
+FAILED tests/test_trainings.py::test_a_caller_who_may_not_create_jobs_gets_kubernetes_403 - AssertionError: assert 404 == 403
+ +  where 404 = <Response [404 Not Found]>.status_code
+ +    where <Response [404 Not Found]> = post('/api/usecases/sample/trainings', headers={'Authorization': 'Bearer caller-token'})
+ +      where post = <starlette.testclient.TestClient object at 0x10bf522a0>.post
+59 failed, 169 passed in 8.33s
+

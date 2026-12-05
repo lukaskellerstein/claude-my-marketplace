@@ -1,0 +1,17 @@
+# before
+== identity
+accounts|68 alembic_version|1 outbox|25 processed_events|43 
+== school
+alembic_version|1 applications|5 attendances|1528 availability|118 breaks|5 buildings|2 children|57 enrolments|80 families|43 group_courses|7 lessons|1071 outbox|2539 processed_events|25 rooms|11 slots|56 teachers|22 terms|2 
+== billing
+alembic_version|1 children|57 enrolments|80 families|43 instruments|40 lesson_records|1071 prices|8 processed_events|2539 rates|22 teachers|22 terms|2 
+$ docker compose down && docker compose up -d --wait
+down exit=0
+up exit=0
+# after second start
+== identity
+accounts|68 alembic_version|1 outbox|25 processed_events|43 
+== school
+alembic_version|1 applications|5 attendances|1528 availability|118 breaks|5 buildings|2 children|57 enrolments|80 families|43 group_courses|7 lessons|1071 outbox|2539 processed_events|25 rooms|11 slots|56 teachers|22 terms|2 
+== billing
+alembic_version|1 children|57 enrolments|80 families|43 instruments|40 lesson_records|1071 prices|8 processed_events|2539 rates|22 teachers|22 terms|2 

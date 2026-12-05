@@ -1,0 +1,18 @@
+$ cd /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/spex/evidence/defects/work && PYTHONDONTWRITEBYTECODE=1 /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/spex/clean/backend/.venv/bin/python -m pytest -p no:cacheprovider --rootdir . -c /dev/null --timeout=120 -s -q -W ignore test_roo.py -k test_roo1
+(script: work/test_roo.py)
+
+offer 200 offered
+decline 204
+applications [('Eva Malá', 'declined')]
+jobs ['songthrush.school.makeups.settle', 'songthrush.school.confirmation.release', 'songthrush.school.billing_feed.refresh', 'songthrush.school.leaving.sync_all', 'songthrush.school.retention.purge']
+after the hourly jobs, same day:
+applications []
+families ['novak@example.com', 'smith@example.com', 'stary@example.com']
+reopen 404
+events [('songthrush.school.family_deleted', {'family_id': 4, 'account_id': 'bb169c86-61b0-41fc-8446-d38efbbcc938'})]
+parent session now 404
+link request 202 mails queued [None]
+.
+1 passed, 5 deselected in 0.61s
+
+WRONG: on the day of the decline the hourly retention.purge deleted the family and application (FAMILY_DELETED published, reopen gives 404), though the data is to be kept one year after the last application.

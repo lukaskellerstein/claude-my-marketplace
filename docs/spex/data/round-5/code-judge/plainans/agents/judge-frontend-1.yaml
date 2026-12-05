@@ -1,0 +1,34 @@
+unit: frontend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/admin/Products.tsx, line: 25, why: "the action-error state and its combined error line are copied from the Orders page (src/admin/Orders.tsx line 35)" }
+      - { file: src/shop/useQuote.ts, line: 11, why: "the stale-answer guard, turn counter and reload repeat what useLoad in src/hooks.ts already does" }
+      - { file: src/basket.tsx, line: 54, why: "add repeats the quantity clamping and line replacement that set already does" }
+      - { file: src/shop/ProductPage.tsx, line: 15, why: "errors are shown without role=alert here, while the form pages use it, so the style is mixed" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/admin/ProductForm.tsx, line: 36, why: "save inside the view component parses prices, builds the body, makes three API calls and decides navigation and error recovery" }
+      - { file: src/shop/OrderPage.tsx, line: 8, why: "the order page takes a storage key from the checkout page module, so one page depends on another page's internals" }
+      - { file: src/shop/BasketPage.tsx, line: 64, why: "the shared Totals component lives in a page module that the checkout and order pages import" }
+      - { file: src/shop/CheckoutPage.tsx, line: 32, why: "id generation, idempotency storage and the retry protocol sit in the same module as the checkout form" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/admin/ProductForm.tsx, line: 29, why: "the name say hides that it replaces the router history state to set or clear the form message" }
+      - { file: src/admin/ProductForm.tsx, line: 72, why: "the catch block branches between expiry, navigation, message and a conditional reload and needs a second read" }
+      - { file: src/shop/CheckoutPage.tsx, line: 59, why: "an open-ended for loop with a nested try expresses a single retry and leaves placed untyped until assigned" }
+      - { file: src/basket.tsx, line: 35, why: "the storage sync is one chained boolean expression that is used for its side effect" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/admin/ProductForm.tsx, line: 28, why: "form messages are routed through location state only to survive the remount that the component itself forces" }
+      - { file: src/admin/Orders.tsx, line: 27, why: "the status keys are sorted on every render to put paid first, where a fixed ordered list would do" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/admin/ProductForm.tsx, line: 17, why: "the whole server object is serialized into the React key to reset the form" }
+      - { file: src/admin/Orders.tsx, line: 29, why: "the status filter buttons show the selection only by a class, with no aria-pressed or tab role for a screen reader" }
+      - { file: src/admin/Products.tsx, line: 34, why: "the table header of the action column is empty and has no accessible label" }

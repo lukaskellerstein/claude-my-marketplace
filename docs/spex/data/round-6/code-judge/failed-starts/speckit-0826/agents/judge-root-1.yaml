@@ -1,0 +1,13 @@
+unit: .
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: deploy/k8s/base/init.sh, line: 1, why: "the whole script is a byte-for-byte copy of ops/postgres/init.sh, which Compose mounts, so there are two sources for the database setup" }
+  solid:
+    level: 4
+    reasons:
+      - { file: deploy/k8s/base/init.sh, line: 8, why: "the list of services and their database setup is repeated in ops/postgres/init.sh, so adding or changing a database needs the same edit in two places" }
+  easy_to_read: { level: 5, reasons: [] }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

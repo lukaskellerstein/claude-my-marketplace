@@ -1,0 +1,36 @@
+unit: web
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: src/pages/Accounts.tsx, line: 35, why: "run, error and notice handling and the alerts are a second copy of what useData and Page already do" }
+      - { file: src/pages/Invoices.tsx, line: 32, why: "the czech date helper is copied in Payments, Numbers, NextTerm and SchoolYears" }
+      - { file: src/pages/Cancellations.tsx, line: 35, why: "the field() form-binding helper is copied page after page instead of being one hook" }
+      - { file: src/pages/Concerts.tsx, line: 22, why: "the Rooms type is declared again in Cancellations, and the same shape is written inline in Timetable and Applications" }
+      - { file: package.json, line: 14, why: "@mantine/hooks is a dependency that no file uses" }
+      - { file: src/pages/Rentals.tsx, line: 232, why: "very long unwrapped JSX lines break the formatting style used in the other pages" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/pages/Concerts.tsx, line: 7, why: "shared domain types such as Family, Teacher and Building are taken from sibling screens and a form component, so pages depend on each other" }
+      - { file: src/pages/Applications.tsx, line: 49, why: "one component loads six resources, builds lookups and renders both the waiting lists and every application with its actions" }
+      - { file: src/pages/Accounts.tsx, line: 23, why: "the page does its own fetching and mutation state instead of going through the data hook" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/pages/Timetable.tsx, line: 229, why: "LessonForm is about 180 lines mixing form state, course key encoding, student selection, save, delete and markup" }
+      - { file: src/pages/Applications.tsx, line: 79, why: "reloading a list by running an empty async function hides the intent" }
+      - { file: src/pages/Rentals.tsx, line: 40, why: "a function named years formats the label of one term's school year" }
+      - { file: src/pages/Numbers.tsx, line: 136, why: "the month part of the date is named number" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/pages/Prices.tsx, line: 63, why: "PriceForm is an extra layer with a label prop although its only caller always passes the save text" }
+      - { file: src/pages/Prices.tsx, line: 51, why: "a whole Page is nested inside a Page only to get a sub-heading and alerts" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/pages/SchoolYears.tsx, line: 105, why: "an editable list with removable rows is keyed by array index" }
+      - { file: src/pages/Concerts.tsx, line: 92, why: "removable program rows are keyed by array index" }
+      - { file: src/pages/WriteParents.tsx, line: 29, why: "hand-written fetch effect with its own error state, bypassing the project's data hook" }
+      - { file: src/pages/Timetable.tsx, line: 199, why: "translation keys built from strings are forced with a cast to Key, which drops the type check" }

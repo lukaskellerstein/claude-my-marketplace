@@ -1,0 +1,28 @@
+$ npm test
+exit 1
+✖ the upgrade runs once: a second start changes nothing (5.982ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - {
+  -   grams: 50,
+  -   price: 180,
+  -   stock: 5
+  - }
+  
+      at TestContext.<anonymous> (file:///private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/spex4/clean/test/sizes.test.ts:158:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { grams: 50, price: 180, stock: 5 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+

@@ -1,0 +1,27 @@
+
+excuse 2026-12-07 201
+book make-up 201
+backup taken (database copy)
+close month 2026-12 -> locked lessons: 5 
+python -m app.cli.restore (school) on the restored backup:
+FAILED: IntegrityError (psycopg.errors.ForeignKeyViolation) update or delete on table "participant" violates foreign key constraint "fk_makeup_booking_original_id_participant" on table "makeup_booking"
+DETAIL:  Key (id)=(fd92ae4a-22cd-46d4-b356-1f7e0bf5eda4) is still referenced from table "makeup_booking".
+
+F
+=================================== FAILURES ===================================
+E   psycopg.errors.ForeignKeyViolation: update or delete on table "participant" violates foreign key constraint "fk_makeup_booking_original_id_participant" on table "makeup_booking"
+    DETAIL:  Key (id)=(fd92ae4a-22cd-46d4-b356-1f7e0bf5eda4) is still referenced from table "makeup_booking".
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.IntegrityError: (psycopg.errors.ForeignKeyViolation) update or delete on table "participant" violates foreign key constraint "fk_makeup_booking_original_id_participant" on table "makeup_booking"
+    DETAIL:  Key (id)=(fd92ae4a-22cd-46d4-b356-1f7e0bf5eda4) is still referenced from table "makeup_booking".
+    [SQL: DELETE FROM participant WHERE participant.lesson_id IN (%(lesson_id_1_1)s::UUID, %(lesson_id_1_2)s::UUID, %(lesson_id_1_3)s::UUID, %(lesson_id_1_4)s::UUID, %(lesson_id_1_5)s::UUID)]
+    [parameters: {'lesson_id_1_1': UUID('8a9a6716-beb9-46a6-9502-4ead28cd1b35'), 'lesson_id_1_2': UUID('6f992e99-d640-4ce6-a315-f12dd6e38e0b'), 'lesson_id_1_3': UUID('67635ac9-0362-4852-86a6-cab1e9fbd783'), 'lesson_id_1_4': UUID('9dfe323b-96c0-4770-bf79-443dbcec78f8'), 'lesson_id_1_5': UUID('3777bc6b-58f5-4699-aa18-8fa25ce6fd43')}]
+    (Background on this error at: https://sqlalche.me/e/21/gkpj)
+
+During handling of the above exception, another exception occurred:
+E   SystemExit: 1
+/Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/speckit/evidence/helpers/school/test_roo5.py:67: SystemExit: 1
+=========================== short test summary info ============================
+FAILED ../../../evidence/helpers/school/test_roo5.py::test_roo5 - SystemExit: 1
+1 failed in 1.17s

@@ -1,0 +1,26 @@
+unit: services/identity
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/api.py, line: 250, why: "the same two-key password rate limit dictionary is built here and again in sign_in_with_password at line 117" }
+      - { file: app/api.py, line: 180, why: "the default language cs is written as a literal here and again in app/handlers.py, with no shared constant beside rules.LANGUAGES" }
+      - { file: migrations/versions/0001_initial.py, line: 55, why: "the index ix_accounts_email is created here but is not declared on the Account model, which declares the other indexes" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/api.py, line: 140, why: "the route handler itself does rate limiting, queries parents, creates SigninLink rows and builds the event payload, while other account operations live in service.py" }
+      - { file: app/api.py, line: 204, why: "the rule for consuming a sign-in link is written as SQL inside the HTTP handler" }
+      - { file: app/privacy.py, line: 75, why: "the module of family data export and erasure also defines its own HTTP router and endpoint" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/api.py, line: 114, why: "the handler mixes flags (limited, token, account, found, usable) across a manual transaction and raises after it, which needs a second read" }
+      - { file: app/api.py, line: 25, why: "the name Manager stands for require office, and a comment is needed to say it also admits the director" }
+      - { file: app/api.py, line: 84, why: "_sign_in sits beside service.start_session and the sign_in_with handlers, and the name does not say that it replaces the browser's old session" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: app/api.py, line: 63, why: "responses are hand-built dictionaries with manual UUID to string conversion instead of FastAPI response models" }
+      - { file: app/api.py, line: 311, why: "request field checks are done by hand in the handler and turned into a 422, where Pydantic validators are the FastAPI way" }

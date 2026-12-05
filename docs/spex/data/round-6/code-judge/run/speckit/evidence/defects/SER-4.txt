@@ -1,0 +1,16 @@
+Setup: own throwaway PostgreSQL (docker run postgres:18-alpine on 127.0.0.1:56871), the billing app of clean/ in a TestClient,
+TEST_PG_PORT=56871 PYTHONPATH=repro-billing:clean/services/billing:clean/libs/common
+
+$ python repro-billing/ser4.py
+delivered makeup_expired (new event id) lesson_ids=[ c6710654-8479-4859-b113-b340ecdecc16 ]
+  credit balance=390 entries=[(390, 'money_back')]
+delivered makeup_expired (new event id) lesson_ids=[ 16e4a37c-ef2f-468c-89d2-aec7d86fb7cf ]
+  credit balance=390 entries=[(390, 'money_back')]
+
+$ python repro-billing/ser4school.py
+first lesson cancelled, term running: report_expired -> 0; makeup_expired events so far: [] lessons each
+second lesson (3 weeks later) cancelled, term running: report_expired -> 0; makeup_expired events so far: [] lessons each
+term over, all marked: report_expired -> 1; makeup_expired events so far: [2] lessons each
+job runs again: report_expired -> 0; makeup_expired events so far: [2] lessons each
+
+Why: NOT SHOWN: a hand-delivered second event is dropped, but the school's job sends one makeup_expired per enrolment, after the term, with all lost lessons; no second event came.

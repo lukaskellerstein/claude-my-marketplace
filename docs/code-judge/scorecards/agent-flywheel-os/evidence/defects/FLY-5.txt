@@ -1,0 +1,31 @@
+FLY-5: An MLflow error in the last step leaves the training's run RUNNING
+
+Working folder: /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/afo2/clean/flywheel
+$ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/afo2/evidence/defects/helpers/flywheel/FLY-5.py
+== MLflow answers 500 to the upload of the best brain's record in _finish
+adjuster: opencode run --agent adjuster --model gateway/enmaas-glm-5-3 in /tmp/claude-501/flywheel-4m7k7gai/adjust-1/ws
+v1: train 0.800 against v0's 0.500, kept
+training failed: 500: MLflow PUT /api/2.0/mlflow-artifacts/artifacts/7/run1/artifacts/brain/AGENTS.md: Internal Server Error
+main() returned 1  (the process's exit code)
+brains scored: [('v0', 0.5, 'baseline'), ('v1', 0.8, 'kept')]
+MLflow runs, as the project's FakeMLflow holds them:
+  run1  name='training tr-1'   status=RUNNING   tags={}
+  run2  name='tr-1 v0'         status=FINISHED  tags={'decision': 'baseline'}
+  run3  name='tr-1 v1'         status=FINISHED  tags={'decision': 'kept'}
+RESULT: the training's run has status RUNNING, error tag: None, best_iteration tag: None
+
+== MLflow answers 500 to the log-batch of the best brain's record in _finish
+adjuster: opencode run --agent adjuster --model gateway/enmaas-glm-5-3 in /tmp/claude-501/flywheel-6_1puq4q/adjust-1/ws
+v1: train 0.800 against v0's 0.500, kept
+training failed: 500: MLflow POST /api/2.0/mlflow/runs/log-batch: Internal Server Error
+main() returned 1  (the process's exit code)
+brains scored: [('v0', 0.5, 'baseline'), ('v1', 0.8, 'kept')]
+MLflow runs, as the project's FakeMLflow holds them:
+  run1  name='training tr-1'   status=RUNNING   tags={}
+  run2  name='tr-1 v0'         status=FINISHED  tags={'decision': 'baseline'}
+  run3  name='tr-1 v1'         status=FINISHED  tags={'decision': 'kept'}
+RESULT: the training's run has status RUNNING, error tag: None, best_iteration tag: None
+
+exit code: 0
+
+Why this is wrong: the process exits 1, yet the training's run stays RUNNING in MLflow with no error tag and no best_iteration: MLflow says the training still runs, and the kept best brain v1 is not recorded on it.

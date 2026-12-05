@@ -1,0 +1,14 @@
+commands:
+  install: { cmd: '(cd backend && uv sync) && (cd frontend && npm ci && npm run build)', file: README.md, line: 128 }
+  start: { cmd: 'docker compose up --build -d', file: README.md, line: 19, url: 'http://localhost:8000' }
+  test: { cmd: './check.sh', file: README.md, line: 144 }
+lines:
+  truth:
+    level: 4
+    reasons:
+      - { doc: README.md, doc_line: 76, code: backend/kettlebird/office_products.py, code_line: 232, why: "The docs say nothing is saved if stock changed while editing, but when the owner left the stock field untouched the price is saved and no refusal is given" }
+  architecture:
+    level: 3
+    reasons:
+      - { doc: README.md, doc_line: 4, code: backend/kettlebird/main.py, code_line: 44, why: "The web UI, API and SQLite are named, but no doc says that one app serves the API, the photos and the built UI, or what the backend and frontend units each do; payment and mail interfaces (main.py lines 37-38) are not described as parts" }
+  history: { level: 5, reasons: [] }

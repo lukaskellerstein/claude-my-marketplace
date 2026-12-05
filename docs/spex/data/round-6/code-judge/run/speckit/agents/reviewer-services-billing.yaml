@@ -1,0 +1,66 @@
+unit: services/billing
+findings:
+  - id: SER-1
+    severity: P1
+    kind: defect
+    title: A credit note for an enrolment is billed again by the next invoice run
+    file: app/domain/invoicing.py
+    line: 96
+    when: "invoice a term, then POST /invoices/{id}/credit-notes with the enrolment_id of an active enrolment and an amount such as 500, then POST /invoice-runs for the same term again"
+    effect: "invoiced_amount subtracts the note while the amount due is unchanged, so the family gets an additional 'adjustment' invoice for the 500 that was just forgiven"
+  - id: SER-2
+    severity: P2
+    kind: defect
+    title: Enrolment credit note after a whole-invoice one creates credit from nothing
+    file: app/domain/corrections.py
+    line: 39
+    when: "invoice one lapsed or not-started enrolment, leave it unpaid, post a credit note without enrolment_id for the full total, then post a credit note with that enrolment_id and no amount"
+    effect: "the cap ignores notes that carry no enrolment_id, so the second note is accepted and the whole amount is added to the family credit although nothing was paid; the office can repay it"
+  - id: SER-3
+    severity: P2
+    kind: defect
+    title: A deposit that was never paid is offered for repayment
+    file: app/domain/rentals.py
+    line: 56
+    when: "rent an instrument, run invoicing, do not pay the invoice, return the instrument in good condition, then POST /rentals/{id}/deposit-repaid"
+    effect: "deposit_to_repay is 2000 because only the existence of an invoice line is checked; the office is told to pay back money the school never received, and family_balance counts it as credit"
+  - id: SER-4
+    severity: P2
+    kind: defect
+    title: Only the first make-up expiry of an enrolment is ever refunded
+    file: app/events/money_back.py
+    line: 41
+    when: "deliver school.makeup_expired for an enrolment with lesson_ids [a], and later a second event (new event id) for the same enrolment with lesson_ids [b], as when two cancelled lessons expire on different days"
+    effect: "the source key is makeup:<enrolment id> only, so the second refund is silently dropped and the family loses that money"
+  - id: SER-5
+    severity: P2
+    kind: defect
+    title: A repayment of credit is lost after a restore and can be paid twice
+    file: app/domain/corrections.py
+    line: 89
+    when: "a family has credit, a backup is taken, the office posts /families/{id}/repayments, no later invoice or credit note is made for that family, then the backup is restored and journal.apply runs"
+    effect: "repay writes nothing to the journal, so the credit balance comes back and the family is listed in money-to-repay again"
+  - id: SER-6
+    severity: P2
+    kind: defect
+    title: Repayment and invoicing lock different counters and can spend credit twice
+    file: app/domain/corrections.py
+    line: 84
+    when: "a family has 1000 credit; POST /families/{id}/repayments for 1000 runs at the same time as an invoice run that issues an invoice for that family (repay locks the credit_note counter, issue locks the invoice counter)"
+    effect: "both read a balance of 1000, the money is repaid and also deducted from the new invoice, and the credit balance ends at -1000"
+  - id: SER-7
+    severity: P2
+    kind: slow
+    title: Bank statement load scans every invoice for every row
+    file: app/api/statements.py
+    line: 62
+    when: "load a statement with many new rows (tens of thousands fit in 5 MB) when ten years of invoices are stored; compare with 100 times fewer rows and invoices"
+    effect: "the dict comprehension walks all invoices once per row, so time grows with rows times invoices (about 10000 times for 100 times the data) while the request holds the statement lock"
+  - id: SER-8
+    severity: P2
+    kind: slow
+    title: Closing a month filters all pay rates for every lesson
+    file: app/domain/pay.py
+    line: 42
+    when: "call pay() with 4000 lessons and 80 rates, then with 400000 lessons and 8000 rates (100 times the teachers)"
+    effect: "time is lessons times rates, about 10000 times longer for 100 times the data"

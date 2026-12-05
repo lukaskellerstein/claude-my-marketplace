@@ -1,0 +1,32 @@
+unit: services/school/app/api
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: attendance.py, line: 112, why: "raises ApiError(409, ...) by hand for the code that line 44 raises with the conflict helper, so two styles for one error" }
+      - { file: makeup.py, line: 64, why: "the query for the term that holds a day is repeated from applications.py line 163" }
+      - { file: continuation.py, line: 40, why: "the check that a parent owns the student is written again here, as in attendance.py, privacy.py and makeup.py" }
+      - { file: privacy.py, line: 101, why: "role guards are written inline here and in other files, while other modules bind office and parent once at the top" }
+  solid:
+    level: 3
+    reasons:
+      - { file: applications.py, line: 128, why: "the trial route holds the booking rules, clash checks, term lookup and lesson creation inside the HTTP handler" }
+      - { file: applications.py, line: 241, why: "the router module owns the state change, release of the enrolment and waiting list search for a given-up offer" }
+      - { file: attendance.py, line: 33, why: "one handler does access control, the cancellation rule, state repair, marking, make-up follow-up and audit" }
+      - { file: attendance.py, line: 10, why: "one router module depends on another router module for its lesson query" }
+      - { file: privacy.py, line: 13, why: "the privacy router takes the family view from the families router, so routers depend on each other" }
+      - { file: reports.py, line: 100, why: "the route mixes the SQL query, the counting rules for outcomes and the response shape" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: applications.py, line: 281, why: "the name own does not say that it loads the parent's application and requires the offered state; line 155 uses own for a list of bookings" }
+      - { file: lessons.py, line: 31, why: "listing_of is 82 lines that filter by role, load people, excuses and contacts, and shape the output in one body" }
+      - { file: attendance.py, line: 50, why: "the cancelling condition is two set comparisons split across lines and needs a second read" }
+      - { file: cancellations.py, line: 48, why: "the name answer does not say that it either cancels the lessons or only previews them" }
+      - { file: applications.py, line: 63, why: "the variable when, typed Any, holds either a Group or an Enrolment" }
+  simple:
+    level: 4
+    reasons:
+      - { file: setup.py, line: 106, why: "a conditional with two nearly equal queries, one wrapped in extra parentheses, where one query would do" }
+      - { file: applications.py, line: 316, why: "decline has the first waiting entry computed and then pops it from the answer" }
+  technologies: { level: 5, reasons: [] }

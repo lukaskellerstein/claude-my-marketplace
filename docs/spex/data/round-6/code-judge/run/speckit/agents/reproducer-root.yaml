@@ -1,0 +1,34 @@
+findings:
+  - id: ROO-1
+    shown: true
+    severity: P1
+    how: after a 500 CZK credit note on a 7800 invoice the next run for the term issues 2026-0002, an adjustment of 500, so the family owes 7800 again
+    evidence: evidence/defects/ROO-1.txt
+  - id: ROO-2
+    shown: true
+    severity: P1
+    how: PATCH of the enrolment time after an in-time excuse leaves 0 excuse rows, 0 make-up rights and no mark on the lesson
+    evidence: evidence/defects/ROO-2.txt
+  - id: ROO-3
+    shown: true
+    severity: P1
+    how: with a booked make-up both POST leave and PATCH time answer 409 on fk_makeup_booking_original_id_participant (recording a family as leaving was not tried)
+    evidence: evidence/defects/ROO-3.txt
+  - id: ROO-4
+    shown: true
+    severity: P2
+    how: on Tuesday, Monday to Thursday gives Mon 07.12 and Thu 10.12 (7 lessons in a 6-week term); Thursday to Monday leaves 5 lessons
+    evidence: evidence/defects/ROO-4.txt
+  - id: ROO-5
+    shown: true
+    severity: P2
+    how: app.cli.restore (the school step of restore) on a database copy taken before the month close fails with a ForeignKeyViolation from makeup_booking (restore.sh itself was not run)
+    evidence: evidence/defects/ROO-5.txt
+  - id: ROO-6
+    shown: true
+    severity: P2
+    how: 200 files and 20 messages take 0.012 to 0.016 s, 20000 files and 2000 messages take 25.7 to 28.7 s (1800 to 2200 times)
+    evidence: evidence/defects/ROO-6.txt
+  - id: ROO-7
+    shown: false
+    how: 100 invoices and 10 rows take 0.055 s, 10000 invoices and 1000 rows take 6.25 s, only 114 times for 100 times the data

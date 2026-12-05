@@ -1,0 +1,7 @@
+WEB-1: browser run (Playwright, headless Chromium) against an own copy of the product on http://127.0.0.1:4731 (same images, sample data). Script: stack-web/repro.cjs
+before: GET school/families/{id} students: [{"name":"Eva","photo_consent":null}]
+parent changes only the phone number and presses Save; the photo box is not touched
+parent sends: PUT /api/school/my/family {"language":"cs","parents":[{"id":"296189d8-5a2d-48d9-97e0-afe131d25449","name":"Nula Nullova","phone":"222"}],"students":[{"id":"458f559f-b1bf-4c41-a953-edb4350599fa","photo_consent":false}]}
+after: GET school/families/{id} students: [{"name":"Eva","photo_consent":false}]
+staff Families screen lines: ["Nullova\tnull-consent@example.org\tEva\tOtevřít","Rodina Nullova","Eva Nullova\t5. 5. 2016\tne"]
+WHY WRONG: the parent never answered the photo question, yet saving a phone number stored photo_consent=false (a refusal).

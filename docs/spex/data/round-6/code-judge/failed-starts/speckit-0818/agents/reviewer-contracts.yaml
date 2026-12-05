@@ -1,0 +1,34 @@
+unit: .
+findings:
+  - id: CON-1
+    severity: P1
+    kind: defect
+    title: Overview page crashes when any invoice is unpaid
+    file: web/src/features/director/overview/Overview.tsx
+    line: 90
+    when: send a term invoice and leave it unpaid, then sign in as director or office and open /overview. GET billing /reports/unpaid returns each invoice's family as a string (services/billing/app/api/invoices.py describe), but the page calls x.family.map(...)
+    effect: TypeError "x.family.map is not a function" while rendering, so the overview page goes blank and none of its numbers can be read
+  - id: CON-2
+    severity: P1
+    kind: defect
+    title: Office cannot create or edit a term in the UI
+    file: services/school/app/api/setup.py
+    line: 66
+    when: sign in as office, open /setup/years, add a school year, then fill the terms form (year, number 1, first day, last day) and save. The select sends number as the string "1" (web/src/components/Crud.tsx body()), and TermIn.number is Literal[1, 2], which does not accept strings
+    effect: POST/PUT /api/school/terms answers 400 invalid_input (fields number), so no term can be set up or changed from the application
+  - id: CON-3
+    severity: P1
+    kind: defect
+    title: Parent confirmation page cannot read terms, deadline is missing
+    file: web/src/features/parent/confirmation/Confirmation.tsx
+    line: 13
+    when: the office opens confirmation for the next term, then a parent with a place awaiting confirmation signs in and opens /confirmation. The page calls GET school /terms, which allows only office, teacher and director (services/school/app/api/setup.py resource default read)
+    effect: the call answers 403, so the term column is empty and the "confirm by" text has no date; the parent is not told the deadline after which the place is released
+  - id: CON-4
+    severity: P2
+    kind: defect
+    title: Concert confirm dialog shows "undefined" as each lesson's room
+    file: web/src/features/office/concerts/Concerts.tsx
+    line: 29
+    when: plan a concert in the hall at a time when a planned lesson uses that room, then press confirm. The preview rows come from cancellations.describe (services/school/app/db/cancellations.py), which has no room field, but the page prints x.room
+    effect: every line of the list of lessons to be cancelled ends with ", undefined"

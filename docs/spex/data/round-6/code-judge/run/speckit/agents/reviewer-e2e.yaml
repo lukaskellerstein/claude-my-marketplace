@@ -1,0 +1,10 @@
+unit: e2e
+findings:
+  - id: E2E-1
+    severity: P2
+    kind: defect
+    title: The "writing resumed" check passes even while writes are still paused
+    file: e2e/restore/test_sample_data.sh
+    line: 42
+    when: a service stays paused after a failed backup (for example POST /internal/resume is not called or does nothing), then sh e2e/restore/test_sample_data.sh runs; the probe POSTs to school /public/applications with urllib, gets 503 backup_pause, and urllib raises HTTPError whose traceback shows only "HTTP Error 503" and never the response body
+    effect: grep -c backup_pause counts 0 as expected, so the script prints "ok writing resumed" and PASSED although the school still refuses every write

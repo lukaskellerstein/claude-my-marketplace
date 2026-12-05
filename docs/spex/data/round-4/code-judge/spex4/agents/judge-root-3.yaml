@@ -1,0 +1,36 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/products.ts, line: 261, why: "updateProduct repeats the kind, price, stock, size and photo checks of addProduct (line 131) line for line" }
+      - { file: src/products.ts, line: 220, why: "adminRow copies the row mapping that storeProducts already does at line 195" }
+      - { file: src/checkout.ts, line: 26, why: "the EMAIL regex is a copy of the one in accounts.ts" }
+      - { file: src/seed-data.ts, line: 52, why: "hand-written BEGIN IMMEDIATE/COMMIT/ROLLBACK although transaction.ts does exactly this" }
+      - { file: src/fake-payment.ts, line: 18, why: "a counter in production code that only the tests read" }
+      - { file: src/confirmation-mail.ts, line: 15, why: "MAIL_FROM default is used only by tests; the server always passes the sender from settings" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/orders.ts, line: 190, why: "markPaid empties the basket with its own DELETE on basket_items: orders knows the insides of the basket" }
+      - { file: src/orders.ts, line: 214, why: "takeStock writes the stock columns of products and product_sizes and decides tea or teaware by the string 'teaware' instead of hasSizes" }
+      - { file: src/server.ts, line: 77, why: "the HTTP module also holds the checkout use case: stock check, order creation, payment start and its failure handling" }
+      - { file: src/admin.ts, line: 155, why: "handleAdmin does session check, body parsing, CSRF check and the whole back office route table in one function" }
+      - { file: src/payment.ts, line: 26, why: "the payment port carries raw HTTP req and res, so a provider also routes and renders HTML pages" }
+      - { file: src/basket.ts, line: 101, why: "the product rule (no size: price from products, else from product_sizes) is written again inside basket SQL" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/products.ts, line: 133, why: "NaN as a default price is a trick that makes the check below fail for a teapot with no price" }
+      - { file: src/server.ts, line: 171, why: "when the Set-Cookie header is sent depends on a comment in another function; the condition needs a second read" }
+      - { file: src/server.ts, line: 147, why: "a paid status with no order number silently falls through to the unpaid redirect" }
+      - { file: src/admin-pages.ts, line: 151, why: "the back office product form shows t.checkoutFormHasErrors, a name that points to the checkout" }
+      - { file: src/admin-order-pages.ts, line: 17, why: "the order list table uses class basket, which says the wrong thing" }
+      - { file: src/products.ts, line: 49, why: "StoreProduct.price and stock hold a meaningless value for a tea, whose prices are in sizes" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/products.ts, line: 138, why: "a second way to give a tea its price (price and stock as the 100 g size) beside sizes, carried through add and update" }
+      - { file: src/products.ts, line: 152, why: "a tea still gets a price and stock written into products, columns no tea reads any more" }
+      - { file: src/settings.ts, line: 90, why: "storeSettings reads the one settings row with four queries, and shippingCharge repeats shippingRule" }
+  technologies: { level: 5, reasons: [] }

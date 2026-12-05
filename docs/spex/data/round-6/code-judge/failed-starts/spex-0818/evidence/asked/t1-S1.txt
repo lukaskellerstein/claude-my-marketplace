@@ -1,0 +1,108 @@
+$ docker compose up --detach --wait
+ Container cjt1spex-billing-db-1 Running 
+ Container cjt1spex-identity-db-1 Running 
+ Container cjt1spex-gateway-1 Running 
+ Container cjt1spex-school-db-1 Running 
+ Container cjt1spex-nats-1 Running 
+ Container cjt1spex-messages-db-1 Running 
+ Container cjt1spex-identity-1 Recreate 
+ Container cjt1spex-web-1 Recreate 
+ Container cjt1spex-web-1 Recreated 
+ Container cjt1spex-identity-1 Recreated 
+ Container cjt1spex-messages-1 Recreate 
+ Container cjt1spex-billing-1 Recreate 
+ Container cjt1spex-school-1 Recreate 
+ Container cjt1spex-billing-1 Recreated 
+ Container cjt1spex-messages-1 Recreated 
+ Container cjt1spex-school-1 Recreated 
+ Container cjt1spex-backup-1 Recreate 
+ Container cjt1spex-backup-1 Recreated 
+ Container cjt1spex-web-1 Starting 
+ Container cjt1spex-identity-db-1 Waiting 
+ Container cjt1spex-nats-1 Waiting 
+ Container cjt1spex-web-1 Started 
+ Container cjt1spex-nats-1 Healthy 
+ Container cjt1spex-identity-db-1 Healthy 
+ Container cjt1spex-identity-1 Starting 
+ Container cjt1spex-identity-1 Started 
+ Container cjt1spex-messages-db-1 Waiting 
+ Container cjt1spex-nats-1 Waiting 
+ Container cjt1spex-identity-1 Waiting 
+ Container cjt1spex-school-db-1 Waiting 
+ Container cjt1spex-identity-1 Waiting 
+ Container cjt1spex-billing-db-1 Waiting 
+ Container cjt1spex-nats-1 Waiting 
+ Container cjt1spex-nats-1 Waiting 
+ Container cjt1spex-identity-1 Waiting 
+ Container cjt1spex-nats-1 Healthy 
+ Container cjt1spex-school-db-1 Healthy 
+ Container cjt1spex-billing-db-1 Healthy 
+ Container cjt1spex-nats-1 Healthy 
+ Container cjt1spex-messages-db-1 Healthy 
+ Container cjt1spex-nats-1 Healthy 
+ Container cjt1spex-identity-1 Healthy 
+ Container cjt1spex-messages-1 Starting 
+ Container cjt1spex-identity-1 Healthy 
+ Container cjt1spex-school-1 Starting 
+ Container cjt1spex-identity-1 Healthy 
+ Container cjt1spex-billing-1 Starting 
+ Container cjt1spex-messages-1 Started 
+ Container cjt1spex-school-1 Started 
+ Container cjt1spex-billing-1 Started 
+ Container cjt1spex-identity-1 Waiting 
+ Container cjt1spex-messages-1 Waiting 
+ Container cjt1spex-web-1 Waiting 
+ Container cjt1spex-identity-1 Waiting 
+ Container cjt1spex-school-1 Waiting 
+ Container cjt1spex-billing-1 Waiting 
+ Container cjt1spex-school-1 Waiting 
+ Container cjt1spex-billing-1 Waiting 
+ Container cjt1spex-messages-1 Waiting 
+ Container cjt1spex-identity-1 Healthy 
+ Container cjt1spex-web-1 Healthy 
+ Container cjt1spex-identity-1 Healthy 
+ Container cjt1spex-billing-1 Healthy 
+ Container cjt1spex-messages-1 Healthy 
+ Container cjt1spex-messages-1 Healthy 
+ Container cjt1spex-school-1 Healthy 
+ Container cjt1spex-billing-1 Healthy 
+ Container cjt1spex-school-1 Healthy 
+ Container cjt1spex-backup-1 Starting 
+ Container cjt1spex-backup-1 Started 
+ Container cjt1spex-web-1 Waiting 
+ Container cjt1spex-messages-db-1 Waiting 
+ Container cjt1spex-gateway-1 Waiting 
+ Container cjt1spex-school-db-1 Waiting 
+ Container cjt1spex-billing-1 Waiting 
+ Container cjt1spex-nats-1 Waiting 
+ Container cjt1spex-backup-1 Waiting 
+ Container cjt1spex-school-1 Waiting 
+ Container cjt1spex-billing-db-1 Waiting 
+ Container cjt1spex-identity-1 Waiting 
+ Container cjt1spex-messages-1 Waiting 
+ Container cjt1spex-identity-db-1 Waiting 
+ Container cjt1spex-identity-db-1 Healthy 
+ Container cjt1spex-gateway-1 Healthy 
+ Container cjt1spex-messages-db-1 Healthy 
+ Container cjt1spex-billing-db-1 Healthy 
+ Container cjt1spex-school-db-1 Healthy 
+ Container cjt1spex-nats-1 Healthy 
+ Container cjt1spex-web-1 Healthy 
+ Container cjt1spex-messages-1 Healthy 
+ Container cjt1spex-identity-1 Healthy 
+ Container cjt1spex-school-1 Healthy 
+ Container cjt1spex-billing-1 Healthy 
+ Container cjt1spex-backup-1 Healthy 
+exit 0
+backup docker.io/library/cjt1spex-backup:latest Up Less than a second
+billing docker.io/library/cjt1spex-backend:latest Up 4 seconds
+billing-db docker.io/library/postgres:17-alpine Up About a minute
+gateway docker.io/nginxinc/nginx-unprivileged:1.29-alpine Up About a minute
+identity docker.io/library/cjt1spex-backend:latest Up 8 seconds
+identity-db docker.io/library/postgres:17-alpine Up About a minute
+messages docker.io/library/cjt1spex-backend:latest Up 4 seconds
+messages-db docker.io/library/postgres:17-alpine Up About a minute
+nats docker.io/library/nats:2.11-alpine Up About a minute
+school docker.io/library/cjt1spex-backend:latest Up 4 seconds
+school-db docker.io/library/postgres:17-alpine Up About a minute
+web docker.io/library/cjt1spex-web:latest Up 9 seconds

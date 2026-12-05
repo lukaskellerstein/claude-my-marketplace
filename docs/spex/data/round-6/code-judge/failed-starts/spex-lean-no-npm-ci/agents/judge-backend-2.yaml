@@ -1,0 +1,39 @@
+unit: backend
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: school/joining.py, line: 146, why: "formats HH:MM by hand although school/times.py has text(); the same expression is repeated at joining.py 337, makeups.py 301 and attendance.py 149" }
+      - { file: school/joining.py, line: 70, why: "the lesson lengths (30, 45, 60) are written out again here, in timetable.py 176 and makeups.py 182, although setup_api defines INDIVIDUAL_MINUTES" }
+      - { file: school/timetable_api.py, line: 194, why: "my_lessons builds a second held-reservation query beside held_lesson_ids(), which does almost the same" }
+      - { file: school/sample.py, line: 118, why: "reaches the Closure model through setup_api.Closure instead of importing it from school.models" }
+      - { file: school/concerts.py, line: 33, why: "the Day = date alias is declared again in each of several modules (also joining.py, makeups.py, attendance.py)" }
+  solid:
+    level: 3
+    reasons:
+      - { file: school/joining.py, line: 34, why: "domain logic imports make_place, slot_out and a hook list from a router module, so route files also serve as the service layer" }
+      - { file: school/setup_api.py, line: 252, why: "creation and validation rules live in the router module and the sample data loader has to call into the HTTP layer for them" }
+      - { file: billing/invoicing.py, line: 415, why: "behaviour is wired by appending to module-level hook lists at import time, so it depends on which modules happen to be imported" }
+      - { file: school/makeups.py, line: 156, why: "attendance rules are extended through four global mutable lists filled as an import side effect" }
+      - { file: school/concerts.py, line: 111, why: "domain code catches HTTPException as its business signal, tying the rules to the web framework" }
+      - { file: billing/payments.py, line: 15, why: "the payments router depends on another router module, invoice_api, for family_of and invoice_out" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: school/concerts.py, line: 54, why: "the name booked reads as a yes/no question, but the function returns nothing and raises when a concert clashes" }
+      - { file: school/makeups.py, line: 54, why: "missed() does not ask whether a lesson was missed, only whether it is a regular individual one" }
+      - { file: school/concerts.py, line: 168, why: "start is assigned again right after the setattr loop with no word that model_dump serialises it to text" }
+      - { file: school/timetable.py, line: 368, why: "calendar_changed nests five levels and mixes removing, adding and announcing in one loop" }
+      - { file: school/app.py, line: 9, why: "features such as event announcements work only because a module is imported, so the flow cannot be followed by calls" }
+      - { file: school/sample.py, line: 136, why: "a nested conditional expression chooses the teacher's buildings and needs a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: billing/invoicing.py, line: 36, why: "a hook list with a single listener adds indirection where a direct call or parameter would do" }
+      - { file: school/attendance.py, line: 37, why: "four separate hook registries serve only the one make-up module" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: billing/invoicing.py, line: 269, why: "production code branches to a SQLite dialect although the defined database is PostgreSQL" }
+      - { file: school/setup_api.py, line: 64, why: "routes return untyped dicts with no response models, so the FastAPI contract says nothing about the responses" }
+      - { file: school/timetable_api.py, line: 29, why: "weekday is not range-checked at the edge in SlotIn, unlike Hours in setup_api which uses Field limits" }

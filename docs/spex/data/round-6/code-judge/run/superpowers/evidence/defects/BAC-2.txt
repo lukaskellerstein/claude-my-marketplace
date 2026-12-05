@@ -1,0 +1,17 @@
+$ PYTHONDONTWRITEBYTECODE=1 /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/superpowers/clean/backend/.venv/bin/python -W ignore /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/superpowers/evidence/defects/bac2.py   (own postgres:17 on 127.0.0.1:55491; API called in process)
+GET /api/school/slots?term_id=044fbdb3-1947-41d6-b5af-7078cd0a57ab  -> 200
+before end: slots: [(1, '15:00:00', 'P1', [{'enrolment_id': 'd20fa87c-d674-4bf2-929a-0447b8866682', 'name': 'Eliska', 'status': 'active', 'ends': None}])]
+GET /api/school/stats?term_id=044fbdb3-1947-41d6-b5af-7078cd0a57ab  -> 200
+before end: room P1: [{'id': 'e24a8e5e-5127-4ab7-9a61-0093c1a0a89b', 'name': 'P1', 'building': 'Main', 'booked_minutes': 45, 'open_minutes': 3960, 'percent': 1}]
+POST /api/school/enrolments/d20fa87c-d674-4bf2-929a-0447b8866682/end {'last_day': '2026-09-20'} -> 200
+GET /api/school/slots?term_id=044fbdb3-1947-41d6-b5af-7078cd0a57ab  -> 200
+after end: slots: [(1, '15:00:00', 'P1', [])]
+GET /api/school/stats?term_id=044fbdb3-1947-41d6-b5af-7078cd0a57ab  -> 200
+after end: room P1: [{'id': 'e24a8e5e-5127-4ab7-9a61-0093c1a0a89b', 'name': 'P1', 'building': 'Main', 'booked_minutes': 45, 'open_minutes': 3960, 'percent': 1}]
+POST /api/school/applications/2fa077d5-a0d6-427a-934b-94bad44fd156/offer-individual {'term_id': '044fbdb3-1947-41d6-b5af-7078cd0a57ab', 'teacher_id': 't-anna', 'room_id': 'e24a8e5e-5127-4ab7-9a61-0093c1a0a89b', 'weekday': 1, 'start': '15:00', 'starts': '2026-09-22'} -> 200
+GET /api/school/slots?term_id=044fbdb3-1947-41d6-b5af-7078cd0a57ab  -> 200
+same time given to another student: slots: [(1, '15:00:00', 'P1', []), (1, '15:00:00', 'P1', [{'enrolment_id': '3eeb5203-7d88-4bad-a70a-89607fdd5562', 'name': 'Bara', 'status': 'offered', 'ends': None}])]
+GET /api/school/stats?term_id=044fbdb3-1947-41d6-b5af-7078cd0a57ab  -> 200
+same time given to another student: room P1: [{'id': 'e24a8e5e-5127-4ab7-9a61-0093c1a0a89b', 'name': 'P1', 'building': 'Main', 'booked_minutes': 90, 'open_minutes': 3960, 'percent': 2}]
+
+WRONG: After the only student stopped, the empty slot stays active, is listed and counts 45 booked minutes; with the time given to another student room P1 counts 90 minutes for one weekly 45-minute lesson.

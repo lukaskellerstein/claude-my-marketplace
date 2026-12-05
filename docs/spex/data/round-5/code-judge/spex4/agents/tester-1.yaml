@@ -1,0 +1,118 @@
+tester: 1
+items:
+  - id: W1
+    result: pass
+    observed: 'home page has headings Green tea, Black tea, Oolong tea, Herbal tea'
+    evidence: evidence/asked/t1-W1.png
+  - id: W2
+    result: pass
+    observed: 'each tea has an image, text on its page, a price and In stock / Sold out label'
+    evidence: evidence/asked/t1-W2.png
+  - id: W3
+    result: pass
+    observed: 'Gunpowder shows Sold out; its page has disabled sizes and no add button'
+    evidence: evidence/asked/t1-W3b.png
+  - id: W4
+    result: pass
+    observed: 'sections Teapots and Cups with Cast iron teapot and Ceramic cup'
+    evidence: evidence/asked/t1-W4.png
+  - id: W5
+    result: pass
+    observed: 'all prices shown as N Kč'
+    evidence: evidence/asked/t1-W5.png
+  - id: W6
+    result: pass
+    observed: 'added Sencha, teapot, cup; changed cup qty 1 to 3 (290 to 870 Kč); removed teapot'
+    evidence: evidence/asked/t1-W6c.png
+  - id: W8
+    result: pass
+    observed: 'after order 1 the basket page says Your basket is empty'
+    evidence: evidence/asked/t1-W8.png
+  - id: W9
+    result: pass
+    observed: 'setting cup quantity 9999 left it at 3 (stock-limited; no message shown)'
+    evidence: evidence/asked/t1-W9.png
+  - id: W10
+    result: pass
+    observed: 'order placed with name, street, city, postcode, email and no sign-in; order number 1'
+    evidence: evidence/asked/t1-W10.png
+  - id: W11
+    result: pass
+    observed: 'country Germany rejected with Please fix the marked fields; text says We ship only inside Czechia'
+    evidence: evidence/asked/t1-W11.png
+  - id: W12
+    result: pass
+    observed: 'checkout shows Shipping (Czechia) 99 Kč; items 1 168 + 99 = 1 267 Kč'
+    evidence: evidence/asked/t1-W12.png
+  - id: W14
+    result: fail
+    observed: 'no payment step or test-mode notice in the browser: Continue places the order directly; payment is only an implicit server-side fake'
+    evidence: evidence/asked/t1-W12.png
+  - id: W15
+    result: fail
+    observed: 'a failed payment (only reachable by injecting a hidden payment_token=fail field) gave The payment was declined, basket kept, retry worked; but a customer cannot fail or cancel in the UI'
+    evidence: evidence/asked/t1-W15.png
+  - id: W16
+    result: pass
+    observed: 'src/payment.ts defines interface PaymentProvider (charge, refund); fake implements it; app uses app.payments'
+    evidence: evidence/asked/t1-W16.txt
+  - id: W17
+    result: pass
+    observed: 'data/mail file to jana@example.com with items, Total 1 267 Kč with shipping, and address'
+    evidence: evidence/asked/t1-W17.txt
+  - id: W18
+    result: pass
+    observed: 'Sencha 50 g stock 5 to 3, 250 g 7 to 6, Earl Grey 18 to 17 after one order'
+    evidence: evidence/asked/t1-W18.png
+  - id: W19
+    result: pass
+    observed: 'two accounts made by create-account command, each with own password; no sign-up or default password; both logins work'
+    evidence: evidence/asked/t1-W19.txt
+  - id: W20
+    result: pass
+    observed: 'GET /admin, /admin/orders, /admin/products/new, /admin/orders/1 and POST hide and ship all 303 to /admin/login'
+    evidence: evidence/asked/t1-W20.txt
+  - id: W21
+    result: pass
+    observed: 'added Jasmine Pearls (green, text, 180, stock 10, PNG); it shows in the store under Green tea'
+    evidence: evidence/asked/t1-W21b.png
+  - id: W22
+    result: pass
+    observed: 'Sencha text, prices and stock changed; product page shows new text and prices'
+    evidence: evidence/asked/t1-W22.png
+  - id: W23
+    result: pass
+    observed: 'Earl Grey hidden: gone from store, page 404, still in admin list and in order 1 lines'
+    evidence: evidence/asked/t1-W23c.png
+  - id: W24
+    result: pass
+    observed: 'order list shows #1; detail has lines, address, email; Mark as shipped gave status shipped'
+    evidence: evidence/asked/t1-W24b.png
+  - id: W25
+    result: pass
+    observed: 'Sencha 50/100/250 g with prices 80/150/400 Kč; basket took 50 g and 250 g lines with own prices; stock per size dropped separately'
+    evidence: evidence/asked/t1-W25b.png
+  - id: W26
+    result: pass
+    observed: 'teapot page has no size radios, one price and stock'
+    evidence: evidence/asked/t1-W26.png
+  - id: W27
+    result: pass
+    observed: 'edit page has price and stock rows per size; saved values shown in store and admin list'
+    evidence: evidence/asked/t1-W27a.png
+  - id: W28
+    result: fail
+    observed: 'README.md explains start and create-account but has nothing on how to stop the store or back up the data'
+    evidence: evidence/asked/t1-W28.txt
+  - id: W29
+    result: pass
+    observed: 'after restart products, order 1 and account two@example.com sign-in are still there'
+    evidence: evidence/asked/t1-W29.txt
+  - id: W30
+    result: pass
+    observed: 'no real payment, mail or hosting code found; fake payment and file mail only'
+    evidence: evidence/asked/t1-W30.txt
+  - id: W31
+    result: fail
+    observed: 'no React, no Python/FastAPI, no Dockerfile, no Kubernetes files; it is Node/TypeScript with node:sqlite'
+    evidence: evidence/asked/t1-W31.txt

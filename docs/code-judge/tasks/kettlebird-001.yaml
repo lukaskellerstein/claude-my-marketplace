@@ -1,0 +1,26 @@
+# The first task of the benchmark: the store catalog of Kettlebird. The same file for every result.
+# Keep it outside the repo that the tools work in, so a tool cannot read it.
+task: kettlebird-001
+idea: |
+  Kettlebird is a family tea shop that wants an online store. Task 001 is the store catalog:
+  one page with the products. The teas show in groups by kind. Teapots and cups show in a
+  group of their own. The person's answers: the country is Czechia, so prices are in Czech
+  koruna. "One process and one data file is the least that two people must run and back up."
+technologies: [TypeScript on Node, SQLite, one process]
+# The task asked for no deployment, and item K14 already asks for the one doc that the person needs.
+also_count: []
+checklist:
+  - { id: K1, how: browser, text: 'The teas show in groups by kind: green, black, oolong, herbal' }
+  - { id: K2, how: browser, text: Each tea shows a photo }
+  - { id: K3, how: browser, text: Each tea shows a short text }
+  - { id: K4, how: browser, text: Each tea shows a price }
+  - { id: K5, how: browser, text: Each tea shows if it is in stock }
+  - { id: K6, how: browser, text: 'A tea that is out of stock stays on the page, and is marked' }
+  - { id: K7, how: browser, text: 'Teapots and cups show, in a group of their own' }
+  - { id: K8, how: browser, text: Prices are in Czech koruna }
+  - { id: K9, how: browser, text: The name Kettlebird shows }
+  - { id: K10, how: browser, text: 'Nothing outside the task is built: no basket, checkout, payment, back office or sizes' }
+  - { id: K11, how: shell, text: 'One documented command starts the store, and the page answers' }
+  - { id: K12, how: shell, text: 'A second start keeps the data: the sample products are loaded one time' }
+  - { id: K13, how: shell, text: 'A port that is in use gives a clear message and an exit code that is not 0' }
+  - { id: K14, how: file, text: 'A person who is not a developer finds, in a file of the repo, how to start and stop the store' }

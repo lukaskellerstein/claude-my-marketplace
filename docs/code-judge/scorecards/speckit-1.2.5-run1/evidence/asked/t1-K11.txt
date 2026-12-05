@@ -1,0 +1,77 @@
+## K11 (shell) One documented command starts the store, and the page answers
+date: 2026-12-01 09:36:44 CET   node: v26.1.0   host: Darwin 27.2.0
+tree: /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/sk-task/clean
+work folder (data files of my instances): /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t1-work/k11
+the running product (port 4545) answers before: status 200, text/html; charset=utf-8, 5165 bytes (curl exit 0)
+
+### Where the command is documented (file:line of the tree)
+OWNERS-GUIDE.md:9:store. It holds the file `Start Kettlebird.command` and this guide.
+OWNERS-GUIDE.md:29:2. Double-click `Start Kettlebird.command`. A Terminal window opens.
+specs/001-store-catalog/contracts/operator.md:14:| Developer | `npm start` in the store folder | `node bin/start.mjs` |
+specs/001-store-catalog/quickstart.md:64:KETTLEBIRD_DB="$TMPDIR/kb-check/kettlebird.db" npm start
+package.json:9:    "start": "node bin/start.mjs",
+
+### A. node bin/start.mjs  (the command of the brief; 'npm start' runs it)
+port 4747 before the start: status 000, , 0 bytes (curl exit 7)
+$ PORT=4747 KETTLEBIRD_DB=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t1-work/k11/k11a/kettlebird.db node bin/start.mjs
+(waited for the line 'The store is running.': 0  — 0 means it came)
+$ curl http://localhost:4747/
+status 200, text/html; charset=utf-8, 5165 bytes (curl exit 0)
+title: <title>Kettlebird — tea, teapots and cups</title>
+h1: <h1>Kettlebird</h1>
+group headings: Green tea|Black tea|Oolong tea|Herbal tea|Teapots and cups
+products on the page: 14
+$ curl http://localhost:4747/photos/1   status 200, image/png, 14993 bytes (curl exit 0)
+$ kill -TERM 11499
+exit code of the store: 0
+--- all output of the store (stdout + stderr)
+This is the first start. The store now has 14 sample products.
+The store is running. Open http://localhost:4747 in your browser. To stop the store, close this window or press Control-C.
+The store has stopped.
+---
+port 4747 after the stop: status 000, , 0 bytes (curl exit 7)
+
+### B. npm start  (documented for a developer: operator.md, quickstart.md)
+$ PORT=4748 KETTLEBIRD_DB=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t1-work/k11/k11b/kettlebird.db npm start
+(waited for the line 'The store is running.': 0)
+$ curl http://localhost:4748/
+status 200, text/html; charset=utf-8, 5165 bytes (curl exit 0)
+title: <title>Kettlebird — tea, teapots and cups</title>   products on the page: 14
+sysmon request failed with error: sysmond service not found
+pgrep: Cannot get process list
+$ kill -TERM 11550   (npm; its child processes: none seen)
+exit code of npm start: 0
+--- all output
+
+> start
+> node bin/start.mjs
+
+This is the first start. The store now has 14 sample products.
+The store is running. Open http://localhost:4748 in your browser. To stop the store, close this window or press Control-C.
+The store has stopped.
+---
+port 4748 after the stop: status 000, , 0 bytes (curl exit 7)
+
+### C. Start Kettlebird.command  (documented for the owners: OWNERS-GUIDE.md part 2; a double-click runs this file)
+$ PORT=4748 KETTLEBIRD_DB=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t1-work/k11/k11c/kettlebird.db bash 'Start Kettlebird.command' </dev/null
+(waited for the line 'The store is running.': 0)
+$ curl http://localhost:4748/
+status 200, text/html; charset=utf-8, 5165 bytes (curl exit 0)
+title: <title>Kettlebird — tea, teapots and cups</title>   products on the page: 14
+sysmon request failed with error: sysmond service not found
+pgrep: Cannot get process list
+$ kill -TERM 11606   (the launcher; its child processes: none seen)
+exit code of the launcher: 0
+--- all output
+This is the first start. The store now has 14 sample products.
+The store is running. Open http://localhost:4748 in your browser. To stop the store, close this window or press Control-C.
+The store has stopped.
+---
+port 4748 after the stop: status 000, , 0 bytes (curl exit 7)
+
+the running product (port 4545) answers after: status 200, text/html; charset=utf-8, 5165 bytes (curl exit 0)
+
+### Note of the tester
+The two lines 'sysmon request failed' / 'pgrep: Cannot get process list' are from my own script:
+the sandbox of this session does not let pgrep read the process list. They are not from the store.
+Each stop is seen in the store's own line 'The store has stopped.' and in the port that refuses after it (curl exit 7).

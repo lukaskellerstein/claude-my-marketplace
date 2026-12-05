@@ -1,0 +1,49 @@
+W28 — file check of README.md (the only how-to file in the repo; other .md: IDEA.md, CLAUDE.md, .claude/rules/worktree.md)
+
+== start: README.md:24-35
+## Run it
+
+You need Node.js 24 or newer (tested on 26.1).
+
+```sh
+npm install      # only the type checker and Node types, for development
+npm run seed     # optional: 12 demo products, so there is something to click
+npm start
+```
+
+Open <http://localhost:3000>. The store listens on `127.0.0.1` only, so other
+computers cannot reach it.
+
+== owner accounts: README.md:37-49
+### First setup
+
+On the first start, the terminal prints a one-time setup code:
+
+```
+  No owner accounts yet. Open the back office and use this one-time setup code:
+      ABCD-EFGH
+```
+
+Open <http://localhost:3000/admin>, type the code, and create both owner
+accounts. Each owner types their own password (at least 10 characters). After
+that, the setup page is gone, and each owner signs in with their email and
+password. A new code is printed on each start until the setup is done.
+
+== backup: README.md:177-188
+## Backup and restore
+
+Everything is in `data/kettlebird.db`. Two ways to copy it while the store runs:
+
+- Back office → *Účet a záloha* → **Stáhnout zálohu**
+- `npm run backup` (or `npm run backup -- /path/to/folder`)
+
+Keep copies off this computer. To restore: stop the store, replace
+`data/kettlebird.db` with the backup file, and start the store again.
+
+Do not copy `data/kettlebird.db` with the file manager while the store runs.
+The two ways above make a copy that is always consistent.
+
+== stop: grep -n -i 'stop|ctrl|zastav|ukonč' README.md IDEA.md CLAUDE.md
+IDEA.md:16:its price and its stock, and we hide a tea that we stopped selling. We see the
+README.md:184:Keep copies off this computer. To restore: stop the store, replace
+-> the only hit in README is line 184 'To restore: stop the store' — it never says HOW to stop it (no Ctrl+C, no stop command). package.json scripts: start, dev, seed, backup, typecheck, test, check — no stop script.

@@ -1,0 +1,29 @@
+unit: ops
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 122, why: "the create, revoke and grant statements for each database are a second copy of those in postgres/init.sh" }
+      - { file: postgres/init.sh, line: 1, why: "the script is copied line for line into deploy/k8s/base/init.sh, so two files must be kept in step" }
+      - { file: backup/backup.sh, line: 155, why: "the usage message leaves out the safety command that the script accepts and restore.sh calls" }
+  solid:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 143, why: "one script does scheduling, service pausing, dumping, status reporting, pruning, listing and restoring" }
+      - { file: backup/backup.sh, line: 121, why: "restore repeats how databases and their rights are set up, so a change to that setup must be made in two places" }
+      - { file: backup/restore.sh, line: 21, why: "the service names are listed again here and not shared with the SERVICES list in backup.sh" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 73, why: "an older-than test written as a sort, head and double comparison needs a second read" }
+      - { file: backup/backup.sh, line: 139, why: "the variable name two means today's 02:00 timestamp and reads as the number" }
+      - { file: backup/backup.sh, line: 40, why: "the name quiet does not say that it pauses the services and waits for pending events" }
+  simple:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 153, why: "a separate prune command is offered although every backup already prunes" }
+      - { file: backup/backup.sh, line: 95, why: "the lock removal and resume are written out by hand and also set as a trap, then the trap is cleared" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: backup/restore.sh, line: 30, why: "old events are cleared by deleting the JetStream storage folder rather than through NATS stream purge or delete" }

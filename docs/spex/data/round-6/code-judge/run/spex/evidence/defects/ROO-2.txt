@@ -1,0 +1,20 @@
+$ cd /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/spex/evidence/defects/work && PYTHONDONTWRITEBYTECODE=1 /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/spex/clean/backend/.venv/bin/python -m pytest -p no:cacheprovider --rootdir . -c /dev/null --timeout=120 -s -q -W ignore test_roo.py -k test_roo2
+(script: work/test_roo.py)
+
+send term 1 {'families': 1}
+cancelled lessons 1
+2031-01-20 send term 2 {'families': 1}
+  invoice 2030-0001 [('course', 1, 7800)]
+  invoice 2031-0001 [('course', 1, 7800)]
+2031-02-02 after the hourly jobs
+ school money back [{'lesson_id': 2, 'student_id': 1, 'student': 'novak 0', 'family_id': 1, 'course': 'Housle', 'year': 2030, 'term': 1, 'date': '2030-09-09', 'minutes': 45}]
+  invoice 2030-0001 [('course', 1, 7800)]
+  invoice 2031-0001 [('course', 1, 7800)]
+ billing money-back to pay by bank []
+send term 2 again {'families': 1}
+  invoice 2030-0001 [('course', 1, 7800)]
+  invoice 2031-0001 [('course', 1, 7800)]
+.
+1 passed, 5 deselected in 0.99s
+
+WRONG: the cancelled term 1 lesson is recorded as money back, but it is on no invoice (term 2 was sent before term 1 ended, sending again adds none) and billing lists nothing to pay by bank.

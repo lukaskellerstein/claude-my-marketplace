@@ -1,0 +1,106 @@
+{
+  "run1": {
+    "name": "training tr-1",
+    "tags": {
+      "kind": "training",
+      "training": "tr-1",
+      "usecase": "sample",
+      "usecase_version": "1",
+      "usecase_hash": "abc123",
+      "best_iteration": "0",
+      "stop_reason": "all 1 iterations ran"
+    },
+    "metrics": {
+      "best/iteration": 0,
+      "best/train/score": 0.5,
+      "best/validation/score": 0.4
+    },
+    "params": {
+      "iterations": "1",
+      "patience": "1",
+      "adjuster_model": "enmaas-glm-5-3",
+      "max_skills": "1",
+      "agent": "codex",
+      "model": "enmaas-glm-5-3"
+    },
+    "files": {},
+    "status": "FINISHED"
+  },
+  "run2": {
+    "name": "tr-1 v0",
+    "tags": {
+      "kind": "iteration",
+      "training": "tr-1",
+      "usecase": "sample",
+      "usecase_version": "1",
+      "usecase_hash": "abc123",
+      "mlflow.parentRunId": "run1",
+      "iteration": "0",
+      "mlflow.note.content": "Brain v0, the agent bare",
+      "train_evaluation": "job1",
+      "train_mlflow_run": "ml-job1",
+      "validation_evaluation": "job2",
+      "validation_mlflow_run": "ml-job2",
+      "decision": "baseline"
+    },
+    "metrics": {
+      "train/score": 0.9,
+      "train/kb_citation": 1.0,
+      "train/must_mention": 0.5,
+      "validation/score": 0.9,
+      "validation/kb_citation": 1.0,
+      "validation/must_mention": 0.5
+    },
+    "params": {},
+    "files": {},
+    "status": "FINISHED"
+  },
+  "run3": {
+    "name": "tr-1 v1",
+    "tags": {
+      "kind": "iteration",
+      "training": "tr-1",
+      "usecase": "sample",
+      "usecase_version": "1",
+      "usecase_hash": "abc123",
+      "mlflow.parentRunId": "run1",
+      "iteration": "1",
+      "mlflow.note.content": "Brain v1, made from v0: AGENTS.md: brief",
+      "adjust_base": "0",
+      "adjusted_files": "AGENTS.md",
+      "adjuster_hypothesis": "too long",
+      "adjuster_change": "AGENTS.md: brief",
+      "train_evaluation": "job3",
+      "train_mlflow_run": "ml-job3",
+      "validation_evaluation": "job4",
+      "validation_mlflow_run": "ml-job4",
+      "decision": "reverted"
+    },
+    "metrics": {
+      "adjuster/steps": 1,
+      "adjuster/tool_calls": 1,
+      "adjuster/tokens_in": 150,
+      "adjuster/tokens_out": 20,
+      "adjuster/cost_usd": 0.0,
+      "adjuster/sessions": 1,
+      "train/score": 0.9,
+      "train/kb_citation": 1.0,
+      "train/must_mention": 0.5,
+      "validation/score": 0.9,
+      "validation/kb_citation": 1.0,
+      "validation/must_mention": 0.5
+    },
+    "params": {},
+    "files": {
+      "adjuster/failures.md": "# Eval failures of brain v0\n\nThis report covers all 2 train tickets of the score run.\nJudge means over them: kb_citation 1.00, must_mention 0.50, score 0.90.\nA ticket is listed when any judge scored below its top, with every judge's verdict.\nA ticket that is not listed scored the top on every judge.\n\n## Ticket t1 (severity 3)\n\n### Ticket\n\nRegistry removed\n\n### Expected\n\n- must_mention: ['oc patch']\n\n### Judges\n\n- kb_citation: PASS. cited\n- must_mention: 0.5 of 1. missing fact of t1\n- score: 0.9 of 1. reads well\n\n### The agent's answer\n\nanswer of t1 in job1\n\n## Ticket t2 (severity 2)\n\n### Ticket\n\nNode NotReady\n\n### Expected\n\n- must_mention: ['MTU']\n\n### Judges\n\n- kb_citation: PASS. cited\n- must_mention: 0.5 of 1. missing fact of t2\n- score: 0.9 of 1. reads well\n\n### The agent's answer\n\nanswer of t2 in job1\n\n",
+      "adjuster/change.md": "Hypothesis: too long\nChange: AGENTS.md: brief\n",
+      "adjuster/opencode.stderr": "",
+      "adjuster/history.md": "# History of this flywheel\n\nEvery brain this flywheel scored so far, on the train tickets. The flywheel keeps a new brain\nwhen its train score is at least the best so far, else it reverts to the best brain.\nA step that changed no brain file is `no change`, and counts as a revert.\nYou start from brain v0, the best so far (train score 0.500).\n\n| Brain | Built from | Files changed | Train score | Change against its base | Decision |\n|:--|:--|:--|:--|:--|:--|\n| v0 | - | none, the starting brain | 0.500 | - | baseline |\n\n## What each change tried\n\nNothing yet: this is the first adjust step.\n\n## Judge means on the train tickets\n\nHigher is better.\n\n| Brain | kb_citation | must_mention | score |\n|:--|:--|:--|:--|\n| v0 | 1.00 | 0.50 | 0.90 |\n",
+      "adjuster/transcript.md": "TOOL edit: {\"path\": \"brain/AGENTS.md\"}\n\nASSISTANT:\nChanged AGENTS.md.\n",
+      "adjuster/events.jsonl": "{\"type\": \"tool_use\", \"part\": {\"tool\": \"edit\", \"state\": {\"input\": {\"path\": \"brain/AGENTS.md\"}}}}\n{\"type\": \"step_finish\", \"part\": {\"tokens\": {\"input\": 100, \"output\": 20, \"cache\": {\"read\": 50}}, \"cost\": 0}}\n{\"type\": \"text\", \"part\": {\"text\": \"Changed AGENTS.md.\"}}\n",
+      "adjuster/task.md": "Adjust step 1: improve a support agent. `brain/` holds brain v0, the best brain so far. A case is a ticket here. The brain is `brain/AGENTS.md` and up to 1 skills.\n\nGroup the failures by cause: missing citation.\n\nThe policy is hidden.\n\nRead `history.md` and `failures.md` in full, then follow your method. Use the edit or write tool to change at least one brain file: only what is in the files counts, so a step that changes no brain file is lost. Then write `change.md`, and stop with one line that says what you changed.\n",
+      "brain/AGENTS.md": "Be brief. score: 0.4"
+    },
+    "status": "FINISHED"
+  }
+}

@@ -1,0 +1,66 @@
+unit: .
+findings:
+  - id: ROO-1
+    severity: P1
+    kind: defect
+    title: A missing price blocks all billing events for good
+    file: backend/billing/invoicing.py
+    line: 395
+    when: "1) a term has prices for some courses only; 2) the office creates invoice drafts, so a family has a draft and no issued term invoice; 3) the office gives a child of that family a second place in a course or length with no price; 4) billing handles place.saved, new_charge calls make_draft outside any try and PriceMissing is raised; 5) the office then sets the price"
+    effect: the event handler fails and is redelivered every 5 seconds forever (max_ack_pending=1), so billing receives no later event, including the price.saved that would fix it, and its families, places and lessons stop updating
+  - id: ROO-2
+    severity: P1
+    kind: defect
+    title: A family that came back is still deleted a year later
+    file: backend/school/personal.py
+    line: 172
+    when: "1) the office marks a family as left (POST /families/{id}/left); 2) later the family returns, applies or is given a new place and accepts it, and nothing clears left_on; 3) one year after the old leaving date the daily job runs"
+    effect: delete_old_families deletes the family although it has active places, with its students, parents, lessons and places, and the other services delete their data and parent accounts too
+  - id: ROO-3
+    severity: P1
+    kind: defect
+    title: Ending a place leaves the draft invoice at full price
+    file: backend/billing/handlers.py
+    line: 44
+    when: "1) invoice drafts for the coming term exist; 2) before they are sent, a student quits and the office ends the place with today's date, before the term starts; 3) billing gets place.saved with status ended and 0 lessons, and does not rebuild the draft; 4) the office sends all drafts"
+    effect: issue() does not recompute the lines, so the family gets an invoice for the whole term of a course the student will not attend
+  - id: ROO-4
+    severity: P1
+    kind: slow
+    title: Opening re-enrolment runs queries inside nested loops
+    file: backend/school/timetable.py
+    line: 138
+    when: "1) a term has many active places (a few hundred students); 2) the office opens the re-enrolment round (POST /reenrolment); 3) for each place, join_slot calls check_clashes for each of its lessons of the term, which loads every lesson of that day and runs one LessonStudent query for each overlapping one"
+    effect: tens of thousands of queries in one request, growing with the square of the school's size; the request runs past the gateway timeout and the office sees an error
+  - id: ROO-5
+    severity: P2
+    kind: defect
+    title: Sibling discount is lost when the dearer child joins later
+    file: backend/billing/invoicing.py
+    line: 144
+    when: "1) a family with one child (course 5000) gets and keeps its issued term invoice; 2) a second child then joins a dearer course (6000) in the same term; 3) the extra invoice is made, and full_price picks the child with the highest total over all places, which is now the new child"
+    effect: the new child is billed in full and the first child was already billed in full, so a family with two children gets no 10 % discount at all
+  - id: ROO-6
+    severity: P2
+    kind: defect
+    title: Cancelling a settled short payment pays back too much
+    file: backend/billing/payments.py
+    line: 77
+    when: "1) an invoice of 7800 is issued; 2) a bank row of 5000 arrives and the office assigns it with 'count as paid even though less money came' (settle); 3) the office cancels the invoice"
+    effect: after_cancel takes invoice.total because the status was paid, so the to-pay-back list says 7800 although only 5000 was received
+  - id: ROO-7
+    severity: P2
+    kind: defect
+    title: A place ending in the future is treated as free at once
+    file: backend/school/timetable.py
+    line: 152
+    when: "1) a group is full (or an individual time is taken); 2) the office ends one place with an end_date some weeks ahead (POST /places/{id}/end); 3) the office adds another student to the same slot starting today"
+    effect: places_on ignores the ended place that still has lessons, so the join is accepted and the lessons before end_date hold more students than the size limit or room capacity (two students in an individual lesson)
+  - id: ROO-8
+    severity: P2
+    kind: slow
+    title: Bank import rescans all families for every matched row
+    file: backend/billing/payments.py
+    line: 189
+    when: "1) billing holds many families and issued invoices; 2) the office loads a bank statement with many rows that match; 3) each match calls mark_paid, then update_blocks, which queries all overdue invoices and loads every family"
+    effect: the time grows with rows times families (100 times the data costs about 10000 times the time), and a large import times out at the gateway

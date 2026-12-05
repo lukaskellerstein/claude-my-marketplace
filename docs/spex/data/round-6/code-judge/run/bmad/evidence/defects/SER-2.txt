@@ -1,0 +1,17 @@
+Command (own postgres:17-alpine on network cjrepro-svcschool, test image cj6bmad-test-school, app and tests identical to the clean tree):
+  sh evidence/defects/repro-school/run.sh <ser1|ser2|ser3> <N>    (helper: evidence/defects/repro-school/test_zz_repro.py)
+
+Rows inserted directly: N enrolments with all regular lessons except one break week, N/10 class groups; then DELETE of that break is timed.
+
+Output of DELETE /years/{year_id}/breaks/{break_id}:
+SER-2 enrolments=10 class_groups=1 status=204 lessons_before=190 lessons_after=200 seconds=0.192 queries=358
+SER-2 enrolments=50 class_groups=5 status=204 lessons_before=930 lessons_after=980 seconds=0.557 queries=2158
+SER-2 enrolments=50 class_groups=5 status=204 lessons_before=930 lessons_after=980 seconds=0.718 queries=2158
+SER-2 enrolments=50 class_groups=5 status=204 lessons_before=930 lessons_after=980 seconds=0.586 queries=2158
+SER-2 enrolments=100 class_groups=10 status=204 lessons_before=1846 lessons_after=1946 seconds=2.718 queries=5308
+SER-2 enrolments=1000 class_groups=100 status=204 lessons_before=18406 lessons_after=19406 seconds=63.361 queries=233008
+SER-2 enrolments=5000 class_groups=500 status=204 lessons_before=92010 lessons_after=97010 seconds=1186.511 queries=5165008
+
+100x data (50 -> 5000 enrolments, 5 -> 500 groups): 0.586 s (median of 0.557, 0.718, 0.586) -> 1186.511 s = 2025x; queries 2158 -> 5165008 = 2393x.
+At 10 -> 1000 the time ratio is lower: 0.192 s -> 63.361 s = 330x.
+Wrong: one calendar change runs 63 s at 1000 enrolments and about 20 minutes at 5000, with the global timetable lock held.

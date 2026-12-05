@@ -1,0 +1,10 @@
+unit: .
+findings:
+  - id: ROO-1
+    severity: P1
+    kind: defect
+    title: A payment that arrives after the 60 minute expiry is taken but the order stays cancelled
+    file: src/orders.js
+    line: 96
+    when: a customer is sent to the Stripe page, waits more than 60 minutes (Stripe sessions stay valid for 24 hours), then pays; before that, another checkout request or the 5 minute timer ran expirePending
+    effect: expirePending cancels the order and returns its stock; the later webhook calls markPaid, which only updates rows with status 'pending', so it returns false. The customer is charged, no confirmation email is sent, the order never reaches the paid list in admin and cannot be shipped, and the stock may have been sold to someone else.

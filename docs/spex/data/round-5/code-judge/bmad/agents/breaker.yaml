@@ -1,0 +1,57 @@
+breaks:
+  - id: B01
+    new: ""
+    change: removed the id format guard
+    user_sees: a malformed product id reaches the database and the product page errors instead of showing no sizes
+  - id: B02
+    new: "  let sent = 1;"
+    change: counter starts at 1
+    user_sees: the daily retry reports one more confirmation sent than really was
+  - id: B03
+    new: "        <span className=\"muted\">{String(email).slice(1)}</span>"
+    change: drops the first character of the email
+    user_sees: the back office bar shows a truncated email address
+  - id: B04
+    new: "  return setQuantity(db, items, variantId, qty);"
+    change: ignore quantity already in basket
+    user_sees: adding an item already in the basket resets it to one instead of adding another
+  - id: B05
+    new: "                      <input name=\"quantity\" type=\"number\" min={1} step={1} defaultValue={l.quantity} style={{ width: \"5rem\" }} />"
+    change: moved the minimum from 0 to 1
+    user_sees: the basket quantity box no longer accepts 0 to remove an item
+  - id: B06
+    new: ""
+    change: removed the id format guard
+    user_sees: a malformed checkout id causes a database error on the status page instead of a no-payment result
+  - id: B07
+    new: "    await Promise.resolve({ rows: [] as OrderLine[] }) || await db.query<OrderLine>("
+    change: skipped the order lines query
+    user_sees: the admin order page shows no items to pack
+  - id: B08
+    new: "  await writeBasket((await readBasket()).filter((i) => i.v === variantId));"
+    change: turned the filter around
+    user_sees: Remove deletes every other item and keeps the one clicked
+  - id: B09
+    new: "  if (Date.now() > 0) return <></>;\n  return ("
+    change: returned early with an empty page
+    user_sees: an unpaid checkout shows a blank page instead of No payment received
+  - id: B10
+    new: "        <thead><tr><th>Product</th><th>Price</th></tr></thead>"
+    change: removed the Qty header
+    user_sees: the pack table header has two columns over three, so the labels are misaligned
+  - id: S01
+    new: "      `A payment came in for checkout ${event.sessionId} but no order was made: ${out.reason}.\\nProvider session: ${event.checkoutId}. Please check it in the payment provider's dashboard and refund or handle it by hand.`,"
+    change: swapped the checkout id and the session id
+    user_sees: the owner alert email names the wrong ids so the payment is hard to find
+  - id: S02
+    new: ""
+    change: skipped the stock release
+    user_sees: a cancelled or expired checkout keeps its stock held and the product shows sold out
+  - id: S03
+    new: "  if (!/^[0-9a-f-]{36}$/.test(id)) await cancelCheckout(await getDb(), id);"
+    change: turned the condition around
+    user_sees: cancelling a checkout leaves the hold in place
+  - id: S04
+    new: "        <strong>Kettlebird shop</strong>"
+    change: changed the title text
+    user_sees: the back office bar shows a different title

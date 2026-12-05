@@ -1,0 +1,15 @@
+unit: .
+levels:
+  clean: { level: 5, reasons: [] }
+  solid:
+    level: 4
+    reasons:
+      - { file: scripts/restore.sh, line: 10, why: "the list of services to stop is written by hand and repeats compose.yaml, so a new service must also be added here or it keeps running during a restore" }
+      - { file: scripts/restore.sh, line: 11, why: "the database names are listed again here besides compose.yaml and backup/databases.sh, so adding a database touches several places" }
+      - { file: scripts/restore.sh, line: 49, why: "the host script knows where NATS keeps its data inside the container and deletes it directly" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: scripts/restore.sh, line: 18, why: "the variable night holds any backup name, including before-restore ones, so the name says less than what it is" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

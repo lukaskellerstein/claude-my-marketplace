@@ -1,0 +1,305 @@
+{
+  "label": "r5-bmad",
+  "total": 33.5,
+  "partial": [],
+  "mode": "task",
+  "task": "kettlebird-r5",
+  "tool": "bmad-7.1.0",
+  "cost": {
+    "usd": 5.73,
+    "minutes": 35
+  },
+  "weights": {
+    "works": 35,
+    "code": 25,
+    "tests": 15,
+    "docs": 15,
+    "ship": 10
+  },
+  "angles": {
+    "works": {
+      "score": 9,
+      "counts": true,
+      "lines": {
+        "asked": {
+          "points": 0,
+          "max": 60,
+          "note": "the product does not start: nobody can check what does not run"
+        },
+        "defects": {
+          "points": 0,
+          "max": 25,
+          "note": "the product does not start: nobody can check what does not run"
+        },
+        "runs": {
+          "points": 9,
+          "max": 15,
+          "note": "install ✓ · start ✗ · build ✓ · lint ✗ · tests ✓"
+        }
+      }
+    },
+    "code": {
+      "score": 70,
+      "counts": true,
+      "lines": {
+        "clean": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "solid": {
+          "points": 10,
+          "max": 20,
+          "note": "level 3"
+        },
+        "easy_to_read": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "simple": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "technologies": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        }
+      }
+    },
+    "tests": {
+      "score": 30,
+      "counts": true,
+      "lines": {
+        "breaks": {
+          "points": 30,
+          "max": 100,
+          "note": "3 of 10 breaks caught"
+        }
+      }
+    },
+    "docs": {
+      "score": 60.4,
+      "counts": false,
+      "lines": {
+        "start": {
+          "points": 16.67,
+          "max": 25,
+          "note": "install ✓ · start ✗ · test ✓"
+        },
+        "truth": {
+          "points": 25,
+          "max": 25,
+          "note": "level 5"
+        },
+        "architecture": {
+          "points": 18.75,
+          "max": 25,
+          "note": "level 4"
+        },
+        "history": {
+          "points": 0,
+          "max": 25,
+          "note": "nothing to judge"
+        }
+      }
+    },
+    "ship": {
+      "score": 0,
+      "counts": false,
+      "lines": {
+        "present": {
+          "points": 0,
+          "max": 20,
+          "note": "no deployment definition"
+        },
+        "builds": {
+          "points": 0,
+          "max": 20,
+          "note": "no deployment definition"
+        },
+        "valid": {
+          "points": 0,
+          "max": 20,
+          "note": "no deployment definition"
+        },
+        "safe": {
+          "points": 0,
+          "max": 20,
+          "note": "no deployment definition"
+        },
+        "ci": {
+          "points": 0,
+          "max": 20,
+          "note": "no pipeline file"
+        }
+      }
+    }
+  },
+  "code": {
+    "codeLines": 2152,
+    "units": {
+      ".": {
+        "share": 1,
+        "kind": "ui",
+        "adapter": "node",
+        "codeLines": 2152,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "modules/catalog/catalog.ts:140 price and stock checks copied from validate and setVariantPrice/setStock",
+              "app/admin/actions.ts:103 addSizeAction repeats the price and stock parsing of saveSize",
+              "modules/checkout/checkout.ts:163 uuid regex repeated here, in getCheckoutState and in catalog.ts",
+              "app/admin/actions.ts:85 price and stock parsing repeated across saveSize and addSizeAction",
+              "modules/checkout/checkout.ts:163 the uuid regex is repeated in checkout.ts and catalog.ts",
+              "app/admin/actions.ts:85 saveSize and addSizeAction repeat the price and stock parsing blocks"
+            ]
+          },
+          "solid": {
+            "runs": [
+              3,
+              3,
+              4
+            ],
+            "median": 3,
+            "cap": null,
+            "capWhy": [],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "modules/checkout/checkout.ts:153 one module holds validation, stock holds, provider session, expiry, webhook order creation and order state updates",
+              "modules/checkout/checkout.ts:175 checkout module writes reservation and variant tables directly that catalog owns",
+              "modules/catalog/catalog.ts:164 held-stock SQL duplicated from checkout instead of one shared place",
+              "modules/checkout/checkout.ts:49 startCheckout does validation, stock holds in raw SQL, and provider calls in one module",
+              "modules/checkout/checkout.ts:181 checkout module updates variant stock and orders tables that belong to other modules",
+              "jobs/daily.ts:31 job queries the orders table directly instead of using the orders module"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "modules/checkout/checkout.ts:49 startCheckout is long with a transaction, a second query and provider call in one function",
+              "modules/platform/db.ts:41 casts and nested wrappers make the transaction code hard to follow",
+              "modules/platform/db.ts:27 casts and the wrapped transaction objects need a second read",
+              "modules/backoffice/auth.ts:49 ownerFromSession has many branches in one function",
+              "modules/checkout/checkout.ts:114 processProviderEvent is long, with a nested transaction and several result paths"
+            ]
+          },
+          "simple": {
+            "runs": [
+              4,
+              4,
+              5
+            ],
+            "median": 4,
+            "cap": 4,
+            "capWhy": [
+              "no file uses react-dom"
+            ],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "modules/platform/db.ts:49 two full Db adapters with near-identical wrapping",
+              "app/admin/products/ProductForm.tsx:14 withStock and withPrice flags for variants of one form",
+              "modules/platform/payment.ts:129 fake provider with global arrays and signing sits next to production code"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "modules/platform/db.ts:24 react-dom is declared but never used, and the db layer hand-rolls wrappers over pg and PGlite",
+              "modules/platform/payment.ts:66 hand-built Stripe REST client, an undeclared technology",
+              "app/admin/actions.ts:1 react-dom is declared as a dependency but no file uses it"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "detail": {
+    "works": [
+      "runs ✗ start: two starts failed: no answer from http://127.0.0.1:4625/ in 60 seconds → evidence/runs/start-2.log",
+      "runs ✗ lint: 4 errors under the neutral config → evidence/runs/lint-errors.txt",
+      "measured, no points: install 4.8 s · 69 tests"
+    ],
+    "code": [
+      "unit . — ui, node, 2152 lines, share 100%",
+      "  clean: runs 4 4 4 → level 4",
+      "    modules/catalog/catalog.ts:140 price and stock checks copied from validate and setVariantPrice/setStock",
+      "  solid: runs 3 3 4 → level 3",
+      "    modules/checkout/checkout.ts:153 one module holds validation, stock holds, provider session, expiry, webhook order creation and order state updates",
+      "  easy_to_read: runs 4 4 4 → level 4",
+      "    modules/checkout/checkout.ts:49 startCheckout is long with a transaction, a second query and provider call in one function",
+      "  simple: runs 4 4 5 → level 4",
+      "    modules/platform/db.ts:49 two full Db adapters with near-identical wrapping",
+      "  technologies: runs 4 4 4 → level 4",
+      "    modules/platform/db.ts:24 react-dom is declared but never used, and the db layer hand-rolls wrappers over pg and PGlite"
+    ],
+    "tests": [
+      "missed B01 modules/catalog/storefront.ts:60 — removed the id format guard; a user would see: a malformed product id reaches the database and the product page errors instead of showing no sizes → evidence/breaks/B01.patch",
+      "missed B03 app/admin/layout.tsx:15 — drops the first character of the email; a user would see: the back office bar shows a truncated email address → evidence/breaks/B03.patch",
+      "missed B05 app/(shop)/basket/page.tsx:30 — moved the minimum from 0 to 1; a user would see: the basket quantity box no longer accepts 0 to remove an item → evidence/breaks/B05.patch",
+      "missed B06 modules/checkout/checkout.ts:210 — removed the id format guard; a user would see: a malformed checkout id causes a database error on the status page instead of a no-payment result → evidence/breaks/B06.patch",
+      "missed B08 app/(shop)/actions.ts:47 — turned the filter around; a user would see: Remove deletes every other item and keeps the one clicked → evidence/breaks/B08.patch",
+      "missed B09 app/(shop)/checkout/success/page.tsx:28 — returned early with an empty page; a user would see: an unpaid checkout shows a blank page instead of No payment received → evidence/breaks/B09.patch",
+      "missed B10 app/admin/orders/[id]/page.tsx:29 — removed the Qty header; a user would see: the pack table header has two columns over three, so the labels are misaligned → evidence/breaks/B10.patch",
+      "coverage, no points: npm test: NaN% lines, NaN% branches",
+      "kept up to date, no points: n/a (too few commits)"
+    ],
+    "docs": [
+      "start ✗ start: `npm run dev` no answer from http://localhost:3000/ in 60 seconds → evidence/docs/start.log",
+      "architecture: README.md:58 modules and folders are named, but how they connect is only one sentence and the detail is in a linked design doc"
+    ],
+    "ship": []
+  },
+  "versions": {
+    "plugin": "0.1.0",
+    "rubric": 1,
+    "model": "claude-sonnet-5-5",
+    "commit": "bf5c741f72768f124e7b054b052d2787ae70823c",
+    "date": "2026-12-02",
+    "tools": {
+      "lizard": "1.26.1",
+      "typescript": "7.0.2",
+      "@types/node": "26.6.11",
+      "@biomejs/biome": "2.6.9",
+      "jscpd": "5.4.3",
+      "c8": "12.0.0"
+    }
+  },
+  "notes": [
+    "74 lines named a tool or an id of a tool; the blind copy hides the name",
+    "task mode: Docs and Ship show, and they do not count",
+    "the size cap of Simple is applied by `code-judge compare`, which sees the other results"
+  ]
+}

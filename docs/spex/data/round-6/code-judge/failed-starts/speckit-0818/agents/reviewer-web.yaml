@@ -1,0 +1,49 @@
+unit: web
+findings:
+  - id: WEB-1
+    severity: P1
+    kind: defect
+    title: Overview page crashes when any invoice is unpaid
+    file: web/src/features/director/overview/Overview.tsx
+    line: 79
+    when: >-
+      Send an invoice run so that at least one invoice is unpaid, sign in as director or office,
+      and open /overview. GET /api/billing/reports/unpaid returns each invoice's family as a string
+      (services/billing/app/api/invoices.py describe), and the page calls x.family.map on it.
+    effect: A TypeError during render; with no error boundary the whole application goes blank.
+  - id: WEB-2
+    severity: P1
+    kind: defect
+    title: Deleting opening hours removes lessons without a warning
+    file: web/src/components/Crud.tsx
+    line: 67
+    when: >-
+      With future planned lessons on a weekday in a building, sign in as office, open
+      /setup/buildings, press Delete on that opening-hours row and accept the plain delete
+      confirmation. The preview of affected lessons is called only on save, never on delete,
+      while the service on delete treats every future lesson of that weekday as outside the hours.
+    effect: >-
+      All those future lessons are deleted (or cancelled by the school where invoiced, with
+      messages to families), although the office was never shown that any lesson was affected.
+  - id: WEB-3
+    severity: P2
+    kind: defect
+    title: Send after editing an announcement sends the old text
+    file: web/src/features/office/messages/Messages.tsx
+    line: 63
+    when: >-
+      On /messages, fill in the announcement, press Preview, then correct the subject or body in
+      the form and press Send without previewing again. The preview line stays and Send posts the
+      draft saved at preview time.
+    effect: Families receive the uncorrected announcement, which cannot be taken back.
+  - id: WEB-4
+    severity: P2
+    kind: defect
+    title: Move form keeps the previous lesson's values
+    file: web/src/features/office/timetable/Timetable.tsx
+    line: 107
+    when: >-
+      On /timetable with two cancelled group lessons that start at different times, press Move on
+      the first, then without submitting press Move on the second. The Form has no key, so its
+      start (and any typed day) stay from the first. Enter or keep the day and submit.
+    effect: The heading names the second lesson, but it is moved to the first lesson's start time.

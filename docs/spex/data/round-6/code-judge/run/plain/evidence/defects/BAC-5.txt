@@ -1,0 +1,9 @@
+$ cd /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/plain/evidence/defects/helpers; PYTHONPATH=/Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/plain/clean/backend/{common,identity,school,billing,messages,tests}
+$ uv run --no-project --python 3.13 --with-requirements /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/plain/clean/backend/requirements-dev.txt pytest -p no:cacheprovider -c /dev/null --rootdir . -q -s -W ignore test_bac.py -k bac5
+
+term 1 ended 2027-01-31; before leave (enrolments, Piano booked minutes in term 1): ([{'child': 'Anna Test', 'term': '2026/27/1', 'course': {'instrument': 'piano', 'group': None, 'group_course_id': None, 'duration': 30}, 'teacher': 'Eva', 'weekday': 0, 'time': '14:00', 'from': '2026-09-01', 'to': None}], [('Piano', 30)])
+after POST /office/families/{id}/leave on 2027-02-15: ([{'child': 'Anna Test', 'term': '2026/27/1', 'course': {'instrument': 'piano', 'group': None, 'group_course_id': None, 'duration': 30}, 'teacher': 'Eva', 'weekday': 0, 'time': '14:00', 'from': '2026-09-01', 'to': '2027-02-15'}], [('Piano', 0)])
+.
+1 passed, 4 deselected in 0.90s
+
+Why this is wrong: a finished term's enrolment got an end date after the term and its slot disappeared from that term's room statistics.

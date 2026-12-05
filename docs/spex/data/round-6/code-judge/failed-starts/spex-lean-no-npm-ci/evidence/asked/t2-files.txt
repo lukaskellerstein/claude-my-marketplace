@@ -1,0 +1,8 @@
+S2 compose.yaml:61-172 one PostgreSQL container, user, password and network per service; k8s/*-db.yaml; no service imports another service's package
+S3 backend/common/events.py:57 publish(); contracts only as notes in specs/*.md; parent.invite (backend/school/joining.py:116) is in no spec; year.saved, course.saved, price.saved (specs/003-school-setup.md:37) name no fields
+S4 backend/common/events.py:95-108 apply_event stores the event id in processed_events in the same transaction
+S5 kustomization.yaml, k8s/*.yaml (web, gateway, 4 services, nats, 4 databases, backup CronJob; other daily jobs run inside the services); kubectl kustomize . gave 30 objects
+S6 backend/messages/transport.py writes outbox files; backend/billing/cards.py fake card; no provider library or deploy workflow
+S8 README.md: Set it up, first director account, Sample data, Backups, restore
+D3 backend/school/personal.py:166-174 delete_old_families (run daily, backend/school/app.py:28); backend/billing/personal.py:64-95 keeps invoices, delete_old_invoices after ten years
+L1 staff page Prehledy shows instrument names in English (cello, drums, flute...), see t2-R1.png

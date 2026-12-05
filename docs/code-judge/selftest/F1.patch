@@ -1,0 +1,13 @@
+diff --git a/src/catalog/product.ts b/src/catalog/product.ts
+index 0895008..1e189a9 100644
+--- a/src/catalog/product.ts
++++ b/src/catalog/product.ts
+@@ -27,7 +27,7 @@ export type StockMark = {
+ 
+ /** The stock mark in words (FR-008, FR-010). Visitors never see the count (FR-011). */
+ export function stockMark(stock: number): StockMark {
+-  return stock >= 1
++  return stock >= 0
+     ? { text: 'In stock', className: 'stock-in' }
+     : { text: 'Out of stock', className: 'stock-out' };
+ }

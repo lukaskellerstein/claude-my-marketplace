@@ -1,0 +1,30 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: songthrush/school/joining.py, line: 5, why: "datetime.date is imported twice, as date and as Day, and both names are used in one file (also timetable.py, attendance.py, models.py)" }
+      - { file: songthrush/school/billing_feed.py, line: 230, why: "refresh only calls tell with its default arguments, a leftover layer" }
+      - { file: songthrush/school/attendance.py, line: 29, why: "the constant CANCELLED for cancelled_teacher is defined again in makeups.py, while billing_feed.py uses the same name for a tuple" }
+      - { file: songthrush/school/timetable.py, line: 337, why: "the lookup of a course name from group or instrument is written again in joining._course and billing_feed._course" }
+  solid:
+    level: 3
+    reasons:
+      - { file: songthrush/school/planning.py, line: 1, why: "one module holds time helpers, clash rules, confirmation holds, freed places, concert parts and the syncing of dated lessons" }
+      - { file: songthrush/school/timetable.py, line: 166, why: "import inside the function to get around a cycle: concerts use attendance rules, which use this module" }
+      - { file: songthrush/school/timetable.py, line: 212, why: "a second local import hides a cycle with billing_feed and makeups" }
+      - { file: songthrush/school/joining.py, line: 452, why: "the route handler itself holds the offer rules, builds the lesson, changes state and builds the message to the parent" }
+      - { file: songthrush/school/makeups.py, line: 434, why: "the booking handler checks debt, locks, checks rights, creates the lesson and its student and publishes the message" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: songthrush/school/planning.py, line: 324, why: "_check is about a hundred lines that validate input and gather six kinds of busy times in one flow, and needs a second read" }
+      - { file: songthrush/school/planning.py, line: 286, why: "the parameter concerts is a boolean that is then redefined from itself and from meeting_like, and the name reads like a list of concerts" }
+      - { file: songthrush/school/timetable.py, line: 337, why: "the name where does not say that it returns the course, building and room names, and reads like a query filter" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: songthrush/school/models.py, line: 199, why: "columns are nullable=True but typed Mapped[date] and not optional, which goes against SQLAlchemy 2 typed mapping and hides None from the type checker" }
+      - { file: songthrush/school/joining.py, line: 218, why: "dependencies are declared as default values with Depends, not with Annotated as the FastAPI docs recommend" }
+      - { file: songthrush/school/timetable.py, line: 368, why: "related rows are fetched one by one with db.get in nested loops, with no relationships or joins" }

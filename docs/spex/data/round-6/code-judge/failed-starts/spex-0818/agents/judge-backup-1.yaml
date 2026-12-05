@@ -1,0 +1,20 @@
+unit: backup
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: schedule.sh, line: 8, why: "the default backup folder is written again here, a copy of the line in databases.sh" }
+      - { file: restore.sh, line: 38, why: "backup.sh is called through PATH while databases.sh is found through the script's own folder, two styles" }
+  solid:
+    level: 4
+    reasons:
+      - { file: backup.sh, line: 34, why: "the copy script also removes old copies and knows the safety-copy name made by restore.sh to skip that step" }
+      - { file: backup.sh, line: 36, why: "the folder naming rule is spread over backup.sh, restore.sh and schedule.sh, so a change to it touches several files" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: schedule.sh, line: 13, why: "due() rewrites its positional parameters with a glob and then tests $3 to mean that no backup exists yet, which needs a second read" }
+      - { file: restore.sh, line: 34, why: "the name night is also used for a before-restore safety copy, which is not a nightly one" }
+      - { file: databases.sh, line: 9, why: "a function named on, with eval to build the password variable, has to be decoded at first sight" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

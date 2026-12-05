@@ -1,0 +1,16 @@
+const { chromium } = await import("../../../clean/web/node_modules/playwright/index.mjs");
+const E = new URL("..", import.meta.url).pathname;
+const b = await chromium.launch();
+const s = await b.newPage({ viewport: { width: 1100, height: 900 } });
+await s.goto("http://localhost:4786/");
+await s.locator("input[name=email]").fill("office@example.org");
+await s.locator("input[name=password]").fill("Repro-Passw0rd-1");
+await s.locator("form button").click();
+await s.getByRole("link", { name: "Rodiny" }).click();
+await s.getByRole("row", { name: /repro\.fourth/ }).getByRole("button", { name: "Otevřít" }).click();
+await s.locator("tr").filter({ hasText: /Anna/ }).filter({ hasText: /\d{4}/ }).first().waitFor();
+const rows = await s.locator("tr").filter({ hasText: /Anna/ }).filter({ hasText: /\d{4}/ }).allInnerTexts();
+console.log("office screen Rodiny, student row: " + rows.join(" | ").replace(/[\t\n]+/g, " ; "));
+await s.locator("table").filter({ hasText: /\d\. \d+\. \d{4}/ }).first().scrollIntoViewIfNeeded();
+await s.screenshot({ path: E + "CON-2.png", fullPage: true });
+await b.close();

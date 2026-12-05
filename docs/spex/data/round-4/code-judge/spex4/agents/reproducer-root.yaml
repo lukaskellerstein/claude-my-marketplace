@@ -1,0 +1,21 @@
+findings:
+  - id: ROO-1
+    shown: true
+    severity: P2
+    how: with Da Hong Pao 100 g stock 1, browser B pays first (stock 0), then browser A pays its pending order and also gets the thank-you page; /admin/orders lists two paid orders 2026-0001 and 2026-0002 for the one tin; a pending Tie Guan Yin order is still paid as 2026-0001 after the owner hid the product
+    evidence: evidence/defects/ROO-1.txt
+  - id: ROO-2
+    shown: true
+    severity: P2
+    how: owner opens the Assam form (100 g stock 30), a shopper pays 2 x Assam 100 g (stock 28), owner saves a text-only change and the 100 g stock is back at 30; same for the cast-iron teapot (3 back to 4)
+    evidence: evidence/defects/ROO-2.txt
+  - id: ROO-3
+    shown: true
+    severity: P2
+    how: Sencha is checked out, Earl Grey is added in a second tab, paying order 2026-0001 (Sencha only) leaves the basket empty, Earl Grey is gone
+    evidence: evidence/defects/ROO-3.txt
+  - id: ROO-4
+    shown: true
+    severity: P2
+    how: a pending teapot order (grams NULL) is paid after the owner turned the teapot into a green tea with 100 g stock 10; the 100 g stock drops to 9; in reverse a 100 g Rooibos line takes the teaware stock 5 to 4 and leaves the 100 g stock at 20
+    evidence: evidence/defects/ROO-4.txt

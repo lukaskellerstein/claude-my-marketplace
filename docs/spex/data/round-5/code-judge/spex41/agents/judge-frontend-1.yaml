@@ -1,0 +1,25 @@
+unit: frontend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/OfficeOrders.tsx, line: 139, why: "the list of order lines is a copy of the one in OrderPage.tsx line 37" }
+      - { file: src/OfficeProducts.tsx, line: 32, why: "the tea sizes 50, 100, 250 are defined again here and in basket.ts line 22" }
+      - { file: src/OfficeProducts.tsx, line: 34, why: "the same FAILED sentence is declared again in OfficeSignIn.tsx and written inline in ProductPage.tsx" }
+      - { file: src/quote.tsx, line: 79, why: "the 'Unavailable product' fallback is repeated although lineName in the same file holds it" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/OfficeProducts.tsx, line: 41, why: "one file of 478 lines holds the request helper, file encoding, the product list, the new product page and the edit forms" }
+      - { file: src/CheckoutPage.tsx, line: 60, why: "one component holds the form state, validation, order submission, handling of server errors and all the markup" }
+      - { file: src/OfficeProducts.tsx, line: 5, why: "the shared back office navigation, with its sign-out request, lives in the orders page module, so the products pages depend on it" }
+      - { file: src/CheckoutPage.tsx, line: 6, why: "the checkout page imports shared views from other page modules (OrderSummary here, EmptyBasket from BasketPage)" }
+      - { file: src/quote.tsx, line: 6, why: "one module mixes the pricing request, a hook, text rules and two view components" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/CheckoutPage.tsx, line: 124, why: "a long nested content function inside a 146 line component makes the reader jump between state, submit and markup" }
+      - { file: src/OfficeProducts.tsx, line: 381, why: "the name 'of' for a label suffix does not say what it is and reads like a keyword" }
+      - { file: src/OfficeProducts.tsx, line: 71, why: "the helper named 'value' is too general to say that it reads a form field by name" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

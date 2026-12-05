@@ -1,0 +1,11 @@
+findings:
+  - id: OPS-1
+    shown: true
+    severity: P1
+    how: school.dump cut to 60% still passes pg_restore --list; restore.sh replaces identity, then exits 1 with school having no tables and billing and messages still holding the newer data
+    evidence: evidence/defects/OPS-1.txt
+  - id: OPS-2
+    shown: true
+    severity: P2
+    how: backup.sh with *_DB_HOST=<service>-pg works; restore.sh with the same env fails on identity-db, or, if such servers exist, overwrites them, exits 0 and leaves the configured servers unrestored
+    evidence: evidence/defects/OPS-2.txt

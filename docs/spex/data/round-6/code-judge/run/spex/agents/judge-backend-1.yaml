@@ -1,0 +1,38 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: songthrush/billing/invoicing.py, line: 49, why: "today() and the PRAGUE zone are a second copy of the ones in school/planning.py" }
+      - { file: songthrush/school/makeups.py, line: 43, why: "CANCELLED is defined here, again in attendance.py, and with another meaning (a tuple) in billing_feed.py" }
+      - { file: songthrush/school/joining.py, line: 208, why: "the room and building name lookup is written again as makeups._place and inside timetable.where" }
+      - { file: songthrush/school/joining.py, line: 189, why: "the choice between group course and instrument repeats the same lookup in timetable.where" }
+      - { file: songthrush/school/joining.py, line: 5, why: "date is imported twice, as date and as Day, and both names are used in one module (the same in timetable, attendance and models)" }
+  solid:
+    level: 3
+    reasons:
+      - { file: songthrush/school/planning.py, line: 1, why: "one 790-line module holds time helpers, confirmation rounds, clash rules, concert occupancy, freed places and the generation of dated lessons" }
+      - { file: songthrush/school/timetable.py, line: 165, why: "import inside the function to get round a cycle between timetable, concerts and the attendance rules" }
+      - { file: songthrush/school/timetable.py, line: 211, why: "a second local import to get round a cycle between timetable, billing_feed and makeups" }
+      - { file: songthrush/school/planning.py, line: 75, why: "the timetable rules raise FastAPI HTTPException, so the domain rules depend on the web layer" }
+      - { file: songthrush/school/joining.py, line: 452, why: "route handlers hold the business rules and write the offer columns of the application field by field, mixed with HTTP and messaging" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: songthrush/school/planning.py, line: 324, why: "_check is over 100 lines that validate input, count group places and gather six kinds of busy times in one body" }
+      - { file: songthrush/school/planning.py, line: 640, why: "free(db, slot) records a freed place, which reads like releasing something and is close to FreeTime, a different thing" }
+      - { file: songthrush/school/planning.py, line: 204, why: "the boolean parameter concerts is reassigned with a new condition before it is passed on, and shares its name with the concerts module" }
+      - { file: songthrush/school/planning.py, line: 385, why: "the list foreign is renamed to others halfway through, so one list has two names and meanings" }
+      - { file: songthrush/school/timetable.py, line: 337, why: "where() returns course, building and room names as an untyped dict, and callers often use it only for the course" }
+  simple:
+    level: 4
+    reasons:
+      - { file: songthrush/school/billing_feed.py, line: 230, why: "refresh() only calls tell(db), a layer that adds nothing" }
+      - { file: songthrush/school/planning.py, line: 622, why: "check_booking only builds a Busy and passes it to _check_day, one more public function for a single caller" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: songthrush/school/models.py, line: 127, why: "times of day are stored as 5-character strings, not a PostgreSQL time type, and parsed by hand for arithmetic" }
+      - { file: songthrush/school/models.py, line: 195, why: "moments are stored as float epoch seconds instead of timestamptz" }
+      - { file: songthrush/school/joining.py, line: 218, why: "dependencies are declared as default values with Depends, not the Annotated form that the FastAPI docs recommend" }
+      - { file: songthrush/school/planning.py, line: 394, why: "places are queried once for each weekly lesson in a loop instead of one join" }

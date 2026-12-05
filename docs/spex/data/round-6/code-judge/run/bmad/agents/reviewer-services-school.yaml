@@ -1,0 +1,26 @@
+unit: services/school
+findings:
+  - id: SER-1
+    severity: P2
+    kind: slow
+    title: The re-enrolment round screen grows with the square of the pending places
+    file: app/reenrolment_api.py
+    line: 85
+    when: "Open a re-enrolment round for a term with many active enrolments (compare 10 with 1000 pending places, class groups growing too), then GET /api/school/reenrolments/{term_id}. Each row calls reenrolment.problem, which reaches timetable._bookings; that loads every pending confirmation (timetable.py line 465) and every class group with its term, breaks and past slots (line 393) once for each row. Count the queries and rows loaded, or time the request."
+    effect: "The time grows with pending places times (pending places + class groups), so the office screen, and open_round and notify answers that return it, get very slow or time out while holding the global timetable lock, which blocks every booking and placement."
+  - id: SER-2
+    severity: P2
+    kind: slow
+    title: A calendar change reloads every class group for each enrolment
+    file: app/lessons.py
+    line: 628
+    when: "Have a year with many active individual enrolments and many class groups. Add a break over a lesson week, then delete it (DELETE /api/school/years/{year_id}/breaks/{break_id}), or lengthen a term. sync_year calls _add_missing for each enrolment, which calls timetable.clashing_dates, and that runs group_shapes over all class groups of all terms (timetable.py line 393), with several queries for each group. Compare the time or query count at 100 times the enrolments and groups."
+    effect: "The work is enrolments times class groups inside one request that holds the global timetable lock, so the request times out and all booking and placement waits."
+  - id: SER-3
+    severity: P2
+    kind: defect
+    title: A new break leaves booked make-up lessons scheduled inside it
+    file: app/api.py
+    line: 326
+    when: "A teacher offers a make-up time on a future teaching day and a parent books it for a missed lesson. The office then adds a school break that covers that day (POST /api/school/years/{year_id}/breaks). Look at the family's lessons and the teacher's timetable."
+    effect: "The booked make-up stays scheduled on a day of the break and nobody is told, although trials of those days are cancelled with a notice and open make-up times are withdrawn; withdraw_times only touches open times and _remove_free_days (lessons.py line 514) skips every lesson that is not regular. The lesson must then be marked before the month can close."

@@ -1,0 +1,65 @@
+OPS-1: real cj6bmad-backup image (backup.py and entrypoint.sh sha256 equal the tree), on Linux-native docker volumes.
+restore.sh/backup.sh are unchanged copies; a docker stand-in (/Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/bmad/evidence/defects/ops1-work/bin/docker) maps 'compose run backup' to the image; stop/up are no-ops; throwaway postgres.
+
+## old machine: /backups holds a real backup; `backup erased-ids` through the entrypoint creates .lock as app
+total 0
+drwxr-xr-x. 3 10001 10001  46 Dec  4 11:07 .
+dr-xr-xr-x. 1     0     0  55 Dec  4 11:07 ..
+-rw-r--r--. 1 10001   999   0 Dec  4 11:07 .lock
+drwxr-xr-x. 2 10001 10001 108 Dec  4 11:07 2026-12-04_11-12-27
+
+## copy away and back as host user uid 1000 (cp -r, as the README advises copying data/backups/)
+/backups:
+total 0
+drwxr-xr-x. 3 1000 1000  46 Dec  4 11:07 .
+dr-xr-xr-x. 1    0    0  54 Dec  4 11:07 ..
+-rw-r--r--. 1 1000 1000   0 Dec  4 11:07 .lock
+drwxr-xr-x. 2 1000 1000 108 Dec  4 11:07 2026-12-04_11-12-27
+
+/backups/2026-12-04_11-12-27:
+total 124
+drwxr-xr-x. 2 1000 1000   108 Dec  4 11:07 .
+drwxr-xr-x. 3 1000 1000    46 Dec  4 11:07 ..
+-rw-r--r--. 1 1000 1000   861 Dec  4 11:07 billing.dump
+-rw-r--r--. 1 1000 1000 12996 Dec  4 11:07 identity.dump
+-rw-r--r--. 1 1000 1000   638 Dec  4 11:07 manifest.json
+-rw-r--r--. 1 1000 1000 12492 Dec  4 11:07 messages.dump
+-rw-r--r--. 1 1000 1000 82372 Dec  4 11:07 school.dump
+
+## $ echo yes | scripts/restore.sh 2026-12-04_11-12-27
+
+== Checking backup 2026-12-04_11-12-27
+2026-12-04_11-12-27  made 04.12.2026 11:12  families: 0
+
+Everything entered after this backup will be gone from the system.
+Type yes to restore: 
+== Stopping the system
+(stand-in: docker compose stop gateway web identity school billing messages backup)
+(stand-in: docker compose up -d --wait identity-db school-db billing-db messages-db nats)
+
+== Saving the current state
+2026-12-04 11:07:27,026 ERROR the backup directory cannot be written: [Errno 13] Permission denied: '/backups/.lock'
+
+THE RESTORE DID NOT FINISH.
+The databases are unchanged. Starting the system again...
+(stand-in: docker compose up -d --wait)
+exit 1
+
+## $ scripts/backup.sh
+2026-12-04 11:07:27,402 ERROR the backup directory cannot be written: [Errno 13] Permission denied: '/backups/.lock'
+THE BACKUP FAILED. Is the system running? (docker compose ps)
+exit 1
+
+## ownership after the entrypoint ran
+total 0
+drwxr-xr-x. 3 10001  999  46 Dec  4 11:07 .
+dr-xr-xr-x. 1     0    0  43 Dec  4 11:07 ..
+-rw-r--r--. 1  1000 1000   0 Dec  4 11:07 .lock
+drwxr-xr-x. 2  1000 1000 108 Dec  4 11:07 2026-12-04_11-12-27
+
+## control: only .lock given to app, then the same backup.sh
+2026-12-04 11:07:28,687 INFO backup 2026-12-04_12-07-28 made and read back
+Backup made and checked: data/backups/2026-12-04_12-07-28
+exit 0
+
+WHY WRONG: after copying the backup folder back, every backup and the restore itself fail with 'the backup directory cannot be written', although the entrypoint is meant to take ownership of it.

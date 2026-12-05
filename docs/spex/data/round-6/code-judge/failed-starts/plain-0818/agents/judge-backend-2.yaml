@@ -1,0 +1,33 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: common/st_common/auth.py, line: 28, why: "the property is_office is defined and no Python code of the unit uses it" }
+      - { file: school/school_app/routes/office.py, line: 83, why: "the email pattern is a copy of the one in routes/public.py line 22" }
+      - { file: school/school_app/cli.py, line: 176, why: "the instrument list is written again although models.INSTRUMENTS holds the same list" }
+      - { file: school/school_app/routes/teacher.py, line: 145, why: "the lesson lengths 30, 45, 60 are repeated although models.DURATIONS exists" }
+      - { file: billing/billing_app/routes.py, line: 23, why: "a second get-or-not-found helper that repeats timetable.get of the school service" }
+  solid:
+    level: 3
+    reasons:
+      - { file: billing/billing_app/routes.py, line: 423, why: "the card result handler holds the payment rules (create payment, match, settle) inside the route" }
+      - { file: billing/billing_app/routes.py, line: 359, why: "rental and deposit rules, with locking and state changes, live in route functions next to prices, pay and invoices" }
+      - { file: school/school_app/routes/office.py, line: 20, why: "one route module imports view builders from another route module, the teacher routes" }
+      - { file: school/school_app/routes/family.py, line: 18, why: "the family routes depend on the public routes for the logic that creates an application" }
+      - { file: school/school_app/publish.py, line: 17, why: "the event publishing module also holds the view helpers course_of and place_of used by routes and other rules" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: school/school_app/lessons.py, line: 113, why: "rules.Missed is built with positional booleans and tuples inside a comprehension, so the meaning of each value needs a second read" }
+      - { file: billing/billing_app/routes.py, line: 30, why: "invoices, lines, rentals and instruments are named x, l, r and i in dense dictionary builders" }
+      - { file: school/school_app/routes/office.py, line: 385, why: "the waiting list handler nests a query and a filtered sum that relies on the first slot's term in one expression" }
+      - { file: billing/billing_app/routes.py, line: 50, why: "deposit_paid is squeezed in front of id on one badly formatted line" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: billing/billing_app/routes.py, line: 71, why: "handlers return untyped dict or list with no FastAPI response models, so the contract does not describe the answers" }
+      - { file: common/st_common/app.py, line: 67, why: "only IntegrityError gets a handler; request validation errors keep FastAPI's list shape, unlike the code and params shape of AppError" }
+      - { file: school/school_app/routes/office.py, line: 448, why: "the answer path part is a free string checked by hand instead of an enum or Literal type" }
+      - { file: billing/billing_app/routes.py, line: 89, why: "price codes and amounts are checked by hand in the handler instead of in the Pydantic model" }

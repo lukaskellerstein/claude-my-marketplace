@@ -1,0 +1,16 @@
+Command (in /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/spex/clean/backend):
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:tests .venv/bin/python -m pytest -c /dev/null --rootdir=<helpers> -p no:cacheprovider -p conftest <helpers>/probe_bac.py -k bac3 -s -q
+(<helpers> = evidence/defects/helpers; real apps and migrations on SQLite, test clock)
+
+Output:
+invoice: 2030-0001 sent total 7800 (never paid)
+office cancels lessons on 2030-09-02: 1 id 1
+PUT family left_on -> 200
+invoice now: 2030-0001 sent total 7800 {'paid_on': None, 'owed': 7800.0}
+GET /api/billing/money-back: [{'family_id': 1, 'family': 'Rodič novak', 'amount': 371, 'students': ['novak 0']}]
+office marks it paid back -> 204
+invoice still: sent total 7800
+.
+1 passed, 3 deselected in 0.78s
+
+Why wrong: the school is told to send 371 by bank for a lesson on an invoice (7800) that was never paid and is still owed in full.

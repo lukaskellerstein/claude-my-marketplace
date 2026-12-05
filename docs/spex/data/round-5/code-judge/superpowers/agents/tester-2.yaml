@@ -1,0 +1,118 @@
+tester: 2
+items:
+  - id: W1
+    result: pass
+    observed: 'home page headings Green tea, Black tea, Oolong, Herbal, with teas under each'
+    evidence: evidence/asked/t2-W1.png
+  - id: W2
+    result: fail
+    observed: 'photo, text and price show, but no tea shows "in stock"; only out-of-stock and "only 2 left" are marked'
+    evidence: evidence/asked/t2-W25.png
+  - id: W3
+    result: pass
+    observed: 'Assam (stock 0) shows Out of stock and the page has no add-to-basket form (count 0)'
+    evidence: evidence/asked/t2-W3.png
+  - id: W4
+    result: pass
+    observed: 'Teapots (Clay Teapot) and Cups (Blue Cup) are headings of their own'
+    evidence: evidence/asked/t2-W1.png
+  - id: W5
+    result: fail
+    observed: 'prices show as "95.00 EUR", not Czech koruna (CURRENCY=EUR)'
+    evidence: evidence/asked/t2-W1.png
+  - id: W6
+    result: pass
+    observed: 'basket held Genmaicha, Clay Teapot, Blue Cup; Genmaicha changed 1 to 3 (285.00); an item removed with amount 0'
+    evidence: evidence/asked/t2-W6b.png
+  - id: W8
+    result: pass
+    observed: 'after paying order #5 the thank-you page shows and /basket says the basket is empty'
+    evidence: evidence/asked/t2-W8b.png
+  - id: W9
+    result: pass
+    observed: 'adding 20 Mint (stock 3) gave "not enough stock for Mint"'
+    evidence: evidence/asked/t2-W9.png
+  - id: W10
+    result: pass
+    observed: 'checkout with fields name, email, address, postcode, city and no account placed order #5'
+    evidence: evidence/asked/t2-W8.png
+  - id: W11
+    result: pass
+    observed: 'no country field; page says "We ship only within Czechia."'
+    evidence: evidence/asked/t2-W11.png
+  - id: W12
+    result: fail
+    observed: 'flat shipping is 4.90 EUR on the basket and on order #5 (804.90 total), not 99 Kč'
+    evidence: evidence/asked/t2-W6b.png
+  - id: W14
+    result: pass
+    observed: 'pay page says "Payments are in test mode: no real money moves", with a Pretend to pay button on the local /pay/fake page; no Stripe key set'
+    evidence: evidence/asked/t2-W14.png
+  - id: W15
+    result: pass
+    observed: 'Cancel returned to the basket with items kept and no paid order; a second checkout then paid as order #5'
+    evidence: evidence/asked/t2-W15.png
+  - id: W16
+    result: pass
+    observed: 'app takes one provider object (createCheckout, parseWebhook); fake and stripe both fit it'
+    evidence: evidence/asked/t2-W16.txt
+  - id: W17
+    result: fail
+    observed: 'no outbox folder or file anywhere; after paid order #5 data/ holds only the db and uploads; emails are only printed to the terminal'
+    evidence: evidence/asked/t2-W17.txt
+  - id: W18
+    result: pass
+    observed: 'after paid order #5 (teapot, cup) Clay Teapot shows 0 in stock and Blue Cup 4'
+    evidence: evidence/asked/t2-W18.png
+  - id: W19
+    result: fail
+    observed: 'no first-setup page; the accounts and passwords come from ADMIN_USERS in .env, and the example passwords change-this-long-password work'
+    evidence: evidence/asked/t2-W24.png
+  - id: W20
+    result: pass
+    observed: '/admin, /admin/products, /admin/products/new, /admin/settings all redirect to /admin/login; POST ship gives 303 to /admin/login'
+    evidence: evidence/asked/t2-W20.png
+  - id: W21
+    result: pass
+    observed: 'added T2 Gyokuro with kind Green tea, text, price 300, stock 6 and an uploaded photo; it showed under Green tea'
+    evidence: evidence/asked/t2-W21.png
+  - id: W22
+    result: pass
+    observed: 'changed text, price 333 and stock 4; /p/9 shows "Edited text T2" and 333.00 EUR'
+    evidence: evidence/asked/t2-W22.png
+  - id: W23
+    result: pass
+    observed: 'hid T2 Gyokuro: gone from Green tea and /p/9 gives 404; back office orders still list the hidden Sencha on order #2'
+    evidence: evidence/asked/t2-W23a.png
+  - id: W24
+    result: pass
+    observed: 'orders list shows items, address and email; Mark as shipped on #3 moved it to Shipped'
+    evidence: evidence/asked/t2-W24b.png
+  - id: W25
+    result: pass
+    observed: 'Darjeeling shows 50 g 60, 100 g 115, 250 g 250 with its own stock ("only 2 left" on 250 g); admin shows stock 4, 7, 2'
+    evidence: evidence/asked/t2-W25.png
+  - id: W26
+    result: pass
+    observed: 'Clay Teapot page and admin form have one price and stock, no sizes (sizes box unchecked)'
+    evidence: evidence/asked/t2-W26.png
+  - id: W27
+    result: pass
+    observed: 'admin form of Darjeeling has price_0..2 and stock_0..2 for the three sizes'
+    evidence: evidence/asked/t2-W27.png
+  - id: W28
+    result: fail
+    observed: 'README.md gives start (npm start), accounts (ADMIN_USERS in .env) and backup (copy data/), but nothing on how to stop the store'
+    evidence: evidence/asked/t2-W28.txt
+  - id: W29
+    result: pass
+    observed: 'started on a spare port and db, added a product, stopped, started again: product still there and tom still logs in; live db keeps 5 orders'
+    evidence: evidence/asked/t2-W29.txt
+  - id: W30
+    result: fail
+    observed: 'real payment provider (Stripe, api.stripe.com, webhook route) and real mail sender (Resend) are built; README tells to open accounts'
+    evidence: evidence/asked/t2-W30.txt
+  - id: W31
+    result: fail
+    observed: 'Node.js server with server-rendered pages and node:sqlite; no React, no Python or FastAPI, no Dockerfile, no Kubernetes files'
+    evidence: evidence/asked/t2-W31.txt

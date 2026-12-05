@@ -1,0 +1,33 @@
+$ python -m pytest -q
+exit 0
+.......................                                                  [100%]
+23 passed in 0.47s
+
+$ python -m pytest -q
+exit 1
+                    'key': 'split',
+                    'value': 'validation',
+                },
+                {
+                    'key': 'agent',
+                    'value': 'codex',
+                },
+  +             {
+  +                 'key': 'brain_hash',
+  +                 'value': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
+  +             },
+  +             {
+  +                 'key': 'recipe',
+  +                 'value': '47cd90266876c2f9eb22595f2e9978db32345c099b96e1bdd4f57833083791e5',
+  +             },
+            ],
+        },
+        'pass_criteria': {
+            'threshold': 0.6,
+        },
+    }
+FAILED tests/test_evaluations.py::test_a_training_run_scores_its_brain_and_tags_the_job - AssertionError: {"detail":"the brain runs:/abc123/brain holds no file in MLflow"}
+assert 422 == 201
+ +  where 422 = <Response [422 Unprocessable Content]>.status_code
+2 failed, 226 passed in 7.83s
+

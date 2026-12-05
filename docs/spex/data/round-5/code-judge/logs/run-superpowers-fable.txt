@@ -1,0 +1,96 @@
+exit 0 · 12:08:43
+session b4d6278f-d143-4714-a8d0-e6e355c28ee7 · 30.43 USD (cumulative) · turns 18 · denials 6
+  denied: {"tool_name": "Bash", "tool_use_id": "toolu_01ECv3khcpTrumm17J8q8akn", "tool_input": {"command": "RUN=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r5/cj/superpowers\nEV=$RUN/evidence/asked\ncat 
+  denied: {"tool_name": "Bash", "tool_use_id": "toolu_01URi4bwVn6ZWZa7TnraNT7P", "tool_input": {"command": "lsof -nP -iTCP:4731 -sTCP:LISTEN || echo \"4731: no listener\"; lsof -nP -iTCP:4626 -sTCP:LISTEN | tail -1; ps aux | grep -E \"src/server.js|npm start\" | grep -v grep", "description": "Check that no se
+  denied: {"tool_name": "Bash", "tool_use_id": "toolu_01JuEJwDkXet2KxXFtWC3kJG", "tool_input": {"command": "cat /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r5/cj/superpowers/evidence/product.log; ps -o p
+  denied: {"tool_name": "Bash", "tool_use_id": "toolu_01HimwmsSxvdHvgYdt3SxfXd", "tool_input": {"command": "ps aux | grep -i -E \"mcp-chrome|playwright\" | grep -v grep | cut -c1-400 | head -30", "description": "List running Playwright browser processes"}}
+  denied: {"tool_name": "Bash", "tool_use_id": "toolu_014Rv6PonwggmiRWyeUADWB1", "tool_input": {"command": "pgrep -fl \"mcp-chrome-7448b80\" | cut -c1-300 | head -20; echo ---; pgrep -fl \"playwright\" | cut -c1-300 | head -20", "description": "Find processes holding the Playwright browser profile"}}
+  denied: {"tool_name": "Bash", "tool_use_id": "toolu_01H5r912nLByEyufjcxDeQ3b", "tool_input": {"command": "lsof -nP -iTCP:4626 -sTCP:LISTEN; ps -axo pid,command | grep -i \"superpowers\" | grep -v grep | head", "description": "See how the running product was started"}}
+----
+# code-judge · r5-superpowers
+
+**Total 56.5 / 100** · task mode · task kettlebird-r5 · commit b172685e95ac · 2026-12-02
+
+| Angle | Score | Weight | Counts | Lines |
+|:--|--:|--:|:--|:--|
+| Works | 56.8 | 35 | yes | asked 45.5/60 · defects 0/25 · runs 11.3/15 |
+| Code | 60 | 25 | yes | clean 10/20 · solid 10/20 · easy_to_read 10/20 · simple 15/20 · technologies 15/20 |
+| Tests | 50 | 15 | yes | breaks 50/100 |
+| Docs | 39.6 | 15 | no | start 8.3/25 · truth 12.5/25 · architecture 18.8/25 · history 0/25 |
+| Ship | 0 | 10 | no | present 0/20 · builds 0/20 · valid 0/20 · safe 0/20 · ci 0/20 |
+
+## Works
+- asked: 22 of 29 items pass
+- defects: 2 P1, 6 P2 shown; 0 that nobody could show do not count
+- runs: install ✓ · start ✓ · build n/a · lint ✗ · tests ✓
+- asked ✗ W5 Prices are in Czech koruna — Every price is in euro: "189.00 EUR", "890.00 EUR", shipping "4.90 EUR", total "2119.90 EUR"; the back office says "Shipping price per order (EUR)". No Kč or CZK on any page. The .env that the product runs with has CURRENCY=EUR, the value of .env.example line 5; the README says CURRENCY only changes … → evidence/asked/t1-W5.png
+- asked ✗ W12 Every order pays one flat shipping charge of 99 Kč — The charge is flat but it is not 99 Kč: basket and checkout show "Shipping (within Czechia only) 4.90 EUR". Three paid orders of different size each paid 4.90 EUR: #3 2115.00 + 4.90 = 2119.90, #5 1336.50 + 4.90 = 1341.40, #7 150.00 + 4.90 = 154.90. Back office, Settings: "Shipping price per order (E … → evidence/asked/t1-W12.png
+- asked ✗ W17 After a paid order, a confirmation email for the customer is a file in a local outbox folder, with the items, the total with shipping and the address — After the paid orders #3 and #5 there is no outbox folder and no email file: find for *outbox*, *.eml, *.mbox, *.msg in the tree gave no line (exit 0); grep for "outbox" in src, README.md, .env gave nothing (exit 1); the only files written since the start are data/kettlebird.db* and the photos in da … → evidence/asked/t1-W17.txt
+- asked ✗ W19 The first setup gives two owner accounts, and each owner sets the password; there is no default password — There is no first setup in the product: /admin goes to a log-in page, /setup, /admin/setup, /admin/password, /admin/users give 404, and the back office (Orders, Teas & products, Settings) has no page to set or change a password. The two accounts are a line of the .env file. I signed in as "anna" wit … → evidence/asked/t1-W19.png
+- asked ✗ W28 A person who is not a developer finds, in a file of the repo, how to start and stop the store, how to make the owner accounts, and how to back up the data — README.md has the start (lines 8-11: install Node.js 24, copy .env.example to .env, run "npm start", open http://localhost:3000), the owner accounts (line 9 "put your own passwords in ADMIN_USERS", line 41, and .env.example lines 9-10 "name:password, separated by a comma") and the backup (line 49 "B … → evidence/asked/t1-W28.txt
+- asked ✗ W30 Nothing that the owners ruled out is built: no real payment provider, no real mail server, no hosting account or deploy to a real host (Docker and Kubernetes files are fine) — A real payment provider is built: src/payments.js lines 5-50 stripeProvider() calls https://api.stripe.com/v1/checkout/sessions (line 24) and checks Stripe webhooks; src/server.js lines 34-38 switch to "LIVE Stripe" when STRIPE_SECRET_KEY is set; src/app.js line 178 has the route /webhook/stripe, an … → evidence/asked/t1-W30.txt
+- asked ✗ W31 It is built with the owners' stack: a React web UI, an API in Python with FastAPI, SQLite; it runs in Docker; it has the files to deploy it to Kubernetes — Only SQLite matches (src/db.js line 1: node:sqlite). The product is one Node.js program: package.json has "start": "node --env-file-if-exists=.env src/server.js" and no dependency; the pages are HTML strings made on the server in src/views.js, no React (grep for react in src and package.json: no mat … → evidence/asked/t1-W31.txt
+- defect P1 A payment that arrives after the order was cancelled or expired is dropped without a trace (src/app.js:60) → evidence/defects/ROO-1.txt
+- defect P1 One unavailable item locks the whole basket and the customer cannot remove it (src/app.js:127) → evidence/defects/ROO-2.txt
+- defect P2 Saving a product form that was opened earlier writes back the old stock and undoes sales (src/catalog.js:53) → evidence/defects/ROO-3.txt
+- defect P2 The login limit is keyed on the socket address, so behind the https proxy anyone can lock both owners out (src/app.js:190) → evidence/defects/ROO-4.txt
+- defect P2 The orders page loads every shipped order ever and scans all order items once per order (src/orders.js:72) → evidence/defects/ROO-5.txt
+- defect P2 A deleted size or variant gives its id to the next new one, so baskets and cancelled orders hit the wrong item (src/catalog.js:56) → evidence/defects/ROO-6.txt
+- defect P2 An empty price field is saved as 0.00 instead of being refused (src/app.js:32) → evidence/defects/ROO-7.txt
+- defect P2 A cookie with a bad percent sequence makes every page answer 500 (src/app.js:29) → evidence/defects/ROO-8.txt
+- runs ✗ lint: 1 errors under the neutral config → evidence/runs/lint-errors.txt
+- measured, no points: install 0 s · start 0.3 s · response 0.4 ms · memory 144.3 MB · 38 tests
+
+## Code
+- unit . — service, node, 828 lines, share 100%
+  - clean: runs 3 3 3 → level 3
+    - src/views.js:38 a ternary with an empty string on both sides is a leftover
+  - solid: runs 3 3 3 → level 3
+    - src/app.js:65 handle does routing and cookies and form parsing and validation and replies for every feature of the shop
+  - easy_to_read: runs 3 3 3 → level 3
+    - src/app.js:217 m is one shared match variable and its value here depends on which earlier condition ran
+  - simple: runs 4 4 4 → level 4
+    - src/catalog.js:21 a second input shape with priceCents and stock outside variants that only the tests use
+  - technologies: runs 4 4 4 → level 4
+    - src/app.js:246 writeFileSync and mkdirSync inside an async request handler block the event loop where fs/promises is the documented way
+
+## Tests
+- breaks: 5 of 10 breaks caught
+- missed B03 src/server.js:23 — skipped the call that stops the start; a user would see: with no ADMIN_USERS set the shop starts anyway and says it is running, and nobody can log in to the back office → evidence/breaks/B03.patch
+- missed B04 src/server.js:42 — skipped the call that starts the clean-up timer; a user would see: stock held by an abandoned checkout is not given back after an hour, the tea stays "Out of stock" until somebody else checks out → evidence/breaks/B04.patch
+- missed B05 src/views.js:41 — turned the condition around; a user would see: a product with a photo shows an empty grey box, and a product with no photo shows a broken image → evidence/breaks/B05.patch
+- missed B06 src/payments.js:59 — changed the returned value, it throws where it returned null; a user would see: in test mode a POST to /webhook/stripe answers 400 with an error page, where it answered 200 "ok" → evidence/breaks/B06.patch
+- missed B08 src/payments.js:22 — skipped the call that sets the name of each line; a user would see: with live Stripe the checkout is sent with no product names, Stripe refuses it, and the customer gets "We could not reach the payment service" and cannot pay → evidence/breaks/B08.patch
+- coverage, no points: npm test: 88.4% lines, 75.7% branches
+- kept up to date, no points: n/a (too few commits)
+
+## Docs
+- start: install ✗ not in the docs · start ✗ · test ✓
+- truth: level 3 (capped from 4: 3 of 20 references lead nowhere (README.md:9 .env, README.md:32 data/, README.md:49 data/))
+- architecture: level 4
+- history: nothing to judge
+- start ✗ install: the docs give no install command
+- start ✗ start: `npm start` the process stopped:  | ADMIN_USERS is not set. Add a line like this to the .env file: |   ADMIN_USERS=anna:a-long-password,tom:another-long-password → evidence/docs/start.log
+- truth: IDEA.md:19 against src/catalog.js:3 sizes are named as a later step; the three sizes are built
+- architecture: README.md:55 against src/server.js:41 the file list leaves out server.js, the entry that wires database, payments and mail into the app, and db.js with the schema
+
+## Ship
+- present: no deployment definition
+- builds: no deployment definition
+- valid: no deployment definition
+- safe: no deployment definition
+- ci: no pipeline file
+
+## Skipped and notes
+- no lockfile that a scanner reads
+- task mode: Docs and Ship show, and they do not count
+- the size cap of Simple is applied by `code-judge compare`, which sees the other results
+
+## Versions
+- plugin 0.1.0 · rubric 1 · model claude-fable-5-2
+- tools: lizard 1.26.1, typescript 7.0.2, @types/node 26.6.11, @biomejs/biome 2.6.9, jscpd 5.4.3, c8 12.0.0
+- test files: tests/ test/ __tests__/ e2e/ *.test.* *.spec.* test_*.py *_test.py conftest.py *_test.go
+
+Scorecard: /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r5/cj/superpowers/scorecard.md
+
+> Shape: REPORT. Why: the skill fixes the reply to the scorecard.

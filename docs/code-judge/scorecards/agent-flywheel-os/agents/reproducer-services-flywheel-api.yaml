@@ -1,0 +1,41 @@
+findings:
+  - id: SER-1
+    shown: true
+    severity: P1
+    how: "a 463-byte task file with seven alias levels takes 1.3 s and 337 MB to import (201), ten times more with each level; at eight and at nine levels the process passed 1 GiB, the pod's memory limit, after 5 s without an answer, and the script stopped it there"
+    evidence: evidence/defects/SER-1.txt # from the run folder
+  - id: SER-2
+    shown: true
+    severity: P1
+    how: "after caller A read the job and the task, caller B, whom the MLflow fake answers with 403, gets every verdict and rationale, the answer file, the steps and the cost with 200, and MLflow is asked 0 times with B's token; alone, B gets tasks null and 422"
+    evidence: evidence/defects/SER-2.txt # from the run folder
+  - id: SER-3
+    shown: true
+    severity: P2
+    how: "the real Remote raises http.client.InvalidURL for 'final report.md' and UnicodeEncodeError for 'résumé.md', and the task route answers 500 on every request; with 'answer.md' it answers 200"
+    evidence: evidence/defects/SER-3.txt # from the run folder
+  - id: SER-4
+    shown: true
+    severity: P2
+    how: "the import of the sample with 'runner: codex' in eval.yaml answers 201, then GET versions/1 and POST evaluations answer 500 (AttributeError: 'str' object has no attribute 'get'); 'models: gpt' does the same; a failing training start was not seen (501 without a Job template)"
+    evidence: evidence/defects/SER-4.txt # from the run folder
+  - id: SER-5
+    shown: true
+    severity: P2
+    how: "the put of usecase.json fails once; every later import of the name raises RuntimeError and POST imports answers 500, with the same files or changed ones; after a cut-off first import the use case answers 404 and cannot be imported"
+    evidence: evidence/defects/SER-5.txt # from the run folder
+  - id: SER-6
+    shown: true
+    severity: P2
+    how: "steps_of with the command '/a' * n takes 0.0004 s at 400 bytes, 0.035 s at 4 KB and 3.4 s at 40 KB, about 8,900 times the time for 100 times the data; a second thread of the process stood still for 1.76 s meanwhile"
+    evidence: evidence/defects/SER-6.txt # from the run folder
+  - id: SER-7
+    shown: true
+    severity: P2
+    how: "POST /api/agents with runner.env MAX_THINKING_TOKENS=8000 or CLAUDE_CODE_MAX_OUTPUT_TOKENS=16000 answers 422, the variable 'names a key'; the same agent without the variable answers 201"
+    evidence: evidence/defects/SER-7.txt # from the run folder
+  - id: SER-8
+    shown: true
+    severity: P2
+    how: "answer_file on 'a' + 'é' * 40000 (80,001 bytes of valid UTF-8) gives text None and truncated False; 'é' * 40000 gives 32,768 characters and truncated True"
+    evidence: evidence/defects/SER-8.txt # from the run folder

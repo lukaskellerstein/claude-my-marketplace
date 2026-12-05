@@ -1,0 +1,30 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/products.ts, line: 261, why: "updateProduct repeats the kind, price, stock, sizes and photo checks of addProduct line for line instead of sharing one check" }
+      - { file: src/products.ts, line: 220, why: "adminRow copies the row-to-product mapping that storeProducts writes inline at line 195; the sort comparator is copied too (lines 207 and 241)" }
+      - { file: src/seed-data.ts, line: 52, why: "seedProducts hand-writes BEGIN IMMEDIATE / COMMIT / ROLLBACK, a copy of the transaction() helper the other modules use" }
+      - { file: src/fake-payment.ts, line: 18, why: "a public started counter that only tests read sits in the production payment class" }
+      - { file: src/confirmation-mail.ts, line: 15, why: "MAIL_FROM exists only as a default parameter; the server always passes the sender from settings, so only tests use it" }
+      - { file: src/admin.ts, line: 64, why: "the 43-character token pattern is a copy of TOKEN in sessions.ts instead of a shared check" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/orders.ts, line: 4, why: "the order data module takes its address type from the checkout form reader, so data depends on a form detail" }
+      - { file: src/server.ts, line: 77, why: "server.ts routes every store request and also holds the checkout, payment-return, basket-change and photo handlers" }
+      - { file: src/product-form.ts, line: 22, why: "PRODUCT_INPUTS spells out price50 to stock250 by hand, a second list of SIZES; a new size has to change both" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/products.ts, line: 133, why: "price falls back to NaN for teaware only so the next line throws; the intent needs a second read" }
+      - { file: src/basket.ts, line: 122, why: "no size is 0 in basket_items but NULL in order_items and in the code, so grams ?? 0 is repeated in every basket query" }
+      - { file: src/admin-pages.ts, line: 151, why: "the admin product form shows t.checkoutFormHasErrors, a text named for the store checkout (also in settings-page.ts)" }
+      - { file: src/admin.ts, line: 44, why: "passwordFits returns an account id, not a yes or no as the name says" }
+      - { file: src/admin.ts, line: 155, why: "handleAdmin is one if-chain for every back-office route with POST and GET mixed in, so finding a route means reading all of it" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/settings.ts, line: 34, why: "shippingCharge reads the same column shippingRule already returns; storeSettings at line 90 calls both and runs four queries for one settings row" }
+  technologies: { level: 5, reasons: [] }

@@ -1,0 +1,19 @@
+    date    |   t   | minutes |      status      |   teacher    | room |       studs        | rights |  kind   
+------------+-------+---------+------------------+--------------+------+--------------------+--------+---------
+ 2027-01-13 | 14:00 |      60 | planned          | Eliška Černý | Sál  | Viktorie Procházka |      0 | regular
+ 2027-01-13 | 15:00 |      60 | planned          | Eliška Černý | Sál  | Adéla Růžička      |      0 | regular
+ 2027-01-13 | 16:00 |      45 | planned          | Eliška Černý | Sál  | Šimon Smith        |      0 | regular
+ 2027-01-13 | 17:00 |      30 | cancelled_school | Eliška Černý | Sál  | Jakub Veselý       |      1 | regular
+ 2027-01-13 | 17:30 |      30 | cancelled_school | Eliška Černý | Sál  | Lukáš Wilson       |      1 | regular
+ 2027-01-13 | 18:00 |      60 | cancelled_school | Eliška Černý | Sál  | Sofie Šimek        |      1 | regular
+(6 rows)
+
+                  id                  |     title     |    date    | start | minutes |               room_id                |  status   
+--------------------------------------+---------------+------------+-------+---------+--------------------------------------+-----------
+ 5382cfc1-8fdd-422e-8fe0-7656eb816dfd | Zimní koncert | 2027-01-13 |  1020 |     120 | 0b5bafab-c7a4-51f8-84ad-615470c9ba54 | confirmed
+(1 row)
+
+move Adam lesson to concert evening (teacher in program), other room -> 422 {"detail": "only_cancelled_group_lessons_move"}
+move another teacher lesson into hall during concert -> 422 {"detail": "only_cancelled_group_lessons_move"}
+offer time for Adam (program teacher) 2027-01-13 17:30 Ucebna 5 -> 422 {"detail": "concert_then"}
+offer time for Jan Urban in hall during concert -> 422 {"detail": "concert_then"}

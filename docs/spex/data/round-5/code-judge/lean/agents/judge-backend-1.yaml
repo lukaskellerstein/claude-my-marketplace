@@ -1,0 +1,26 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/admin.py, line: 33, why: "the no-control-characters pattern and the 1 to 100 text constraint are copied from the Text type in app/orders.py" }
+      - { file: app/admin.py, line: 36, why: "the list of kinds is written out again although KINDS exists in app/db.py, and the schema repeats it a third time" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/admin.py, line: 162, why: "one helper checks the image type, writes the file, updates the database and raises HTTP errors" }
+      - { file: app/orders.py, line: 142, why: "the route handler holds the order and stock SQL next to the HTTP concerns, while stock release lives in settlement.py" }
+      - { file: app/admin.py, line: 93, why: "a persistence helper raises HTTPException, so saving entries depends on the web layer" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/admin.py, line: 76, why: "the name _row does not say that it loads a product or raises 404" }
+      - { file: app/admin_orders.py, line: 43, why: "the response is built by nested comprehensions over model_fields, so the column to field mapping must be worked out" }
+      - { file: app/main.py, line: 35, why: "create_app mixes configuration, state wiring, three inline routes and static file serving in one long function" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: app/orders.py, line: 38, why: "variant_id has no bounds at the edge, so an integer too large for SQLite fails inside the query as a server error instead of a 422" }
+      - { file: app/orders.py, line: 79, why: "the response model types status as a plain str although only four values exist, so the contract is looser than the data" }
+      - { file: app/admin.py, line: 103, why: "shared objects are pulled untyped from request.app.state in each handler instead of being provided through FastAPI Depends" }

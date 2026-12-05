@@ -1,0 +1,25 @@
+FINDING SER-7
+
+COMMAND
+cd <run folder>/evidence/defects && UNIT=<run folder>/clean/services/flywheel-api PYTHONDONTWRITEBYTECODE=1 $UNIT/.venv/bin/python -B SER-7.py
+(the helper script is SER-7.py, beside this file; the tree was not changed)
+
+OUTPUT
+runner.env = {}
+  POST /api/agents -> 201  {"name":"cc0","title":"CC","description":"","framework":"","version":"","image":"","repository":"","environment":[],"runner":{"type":"claude-code","permission_mode":null,"settings":{},"env":{}},"brain":{"instructions_file":"CLAUDE
+  Agents.add: stored
+runner.env = {'DISABLE_TELEMETRY': '1'}
+  POST /api/agents -> 201  {"name":"cc1","title":"CC","description":"","framework":"","version":"","image":"","repository":"","environment":[],"runner":{"type":"claude-code","permission_mode":null,"settings":{},"env":{"DISABLE_TELEMETRY":"1"}},"brain":{"ins
+  Agents.add: stored
+runner.env = {'MAX_THINKING_TOKENS': '8000'}
+  POST /api/agents -> 422  {"detail":"runner.env: Value error, MAX_THINKING_TOKENS names a key: the gateway takes none, so its value is 'gateway-takes-no-key'"}
+  Agents.add: Invalid: runner.env: Value error, MAX_THINKING_TOKENS names a key: the gateway takes none, so its value is 'gateway-takes-no-key'
+runner.env = {'CLAUDE_CODE_MAX_OUTPUT_TOKENS': '16000'}
+  POST /api/agents -> 422  {"detail":"runner.env: Value error, CLAUDE_CODE_MAX_OUTPUT_TOKENS names a key: the gateway takes none, so its value is 'gateway-takes-no-key'"}
+  Agents.add: Invalid: runner.env: Value error, CLAUDE_CODE_MAX_OUTPUT_TOKENS names a key: the gateway takes none, so its value is 'gateway-takes-no-key'
+runner.env = {'ANTHROPIC_AUTH_TOKEN': 'sk-a-real-key'}
+  POST /api/agents -> 422  {"detail":"runner.env: Value error, ANTHROPIC_AUTH_TOKEN names a key: the gateway takes none, so its value is 'gateway-takes-no-key'"}
+  Agents.add: Invalid: runner.env: Value error, ANTHROPIC_AUTH_TOKEN names a key: the gateway takes none, so its value is 'gateway-takes-no-key'
+
+WHY THIS IS WRONG
+MAX_THINKING_TOKENS and CLAUDE_CODE_MAX_OUTPUT_TOKENS are limits, not keys, yet the agent is refused with 422 and told the value must be 'gateway-takes-no-key'. The same agent without the variable, or with DISABLE_TELEMETRY, is stored.

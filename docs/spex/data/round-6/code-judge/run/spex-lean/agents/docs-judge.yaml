@@ -1,0 +1,20 @@
+commands:
+  install: { cmd: docker compose up --build -d, file: README.md, line: 12 }
+  start: { cmd: docker compose up --build -d, file: README.md, line: 12, url: 'http://localhost:8080' }
+  test: { cmd: ./scripts/check.sh, file: README.md, line: 146 }
+lines:
+  truth:
+    level: 4
+    reasons:
+      - { doc: README.md, doc_line: 72, code: backend/billing/handlers.py, code_line: 49, why: "README says sending the February invoices after 31 January puts the money back on them, but drafts made two weeks earlier are not rebuilt when money back is recorded and sending issues them unchanged (backend/billing/invoice_api.py:59); the office would have to prepare drafts again, which README does not say" }
+      - { doc: README.md, doc_line: 56, code: web/src/staff/pages.tsx, code_line: 51, why: "README puts teacher accounts under Učebny and Učitelé, but accounts are made on the separate Účty page and Učitelé has no account form" }
+      - { doc: README.md, doc_line: 90, code: backup/backup.sh, code_line: 29, why: "README says copies older than 30 days are removed, but pruning only matches dated and before-restore folders, so the manual-copy that README tells the reader to make is kept for ever" }
+  architecture:
+    level: 2
+    reasons:
+      - { doc: README.md, doc_line: 5, code: compose.yaml, code_line: 29, why: "no doc names the parts and how they connect: web, gateway, the four services, their databases and NATS events are never described; README only mentions some of them in passing" }
+  history:
+    level: 4
+    reasons:
+      - { doc: specs/009-make-up-lessons.md, doc_line: 37, code: backend/billing/handlers.py, code_line: 49, why: "D5 says the office can send the term 2 invoices after 31 January to have the money back on them, but existing drafts are not rebuilt, so sending them leaves it off" }
+      - { doc: specs/017-backups-running.md, doc_line: 19, code: backup/backup.sh, code_line: 29, why: "A1 says copies older than 30 days are removed, but a copy made with a custom name is never pruned" }

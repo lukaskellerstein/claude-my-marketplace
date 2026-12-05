@@ -1,0 +1,9 @@
+findings:
+  - id: SER-1
+    shown: false
+    how: "GET /credits at 100x data took 0.013 s -> 1.2 s (20 terms x 200 families) or 8.7 s (200 terms x 20 families), and 0.036 s -> 9.1 s with the last term not issued; at most about 700x, under the 1000x line"
+    evidence: evidence/defects/SER-1.txt
+  - id: SER-2
+    shown: false
+    how: "GET /invoices/preview took 0.038-0.052 s at N=50, 0.5 s at N=500 and 35.5-36 s at N=5000; superlinear, but 690x-930x for 100x data, under the 1000x line"
+    evidence: evidence/defects/SER-2.txt

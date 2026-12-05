@@ -1,0 +1,66 @@
+unit: web
+findings:
+  - id: WEB-1
+    severity: P1
+    kind: defect
+    title: "Saving the parent's family page records unanswered photo consent as refused"
+    file: src/parent/Family.tsx
+    line: 29
+    when: "A student has photo_consent null (never answered). The parent opens the parent home page, changes only a phone number and presses Save."
+    effect: "The PUT sends photo_consent false for that student (null is drawn as an unchecked box). Staff screens then show a refusal (NE) the parent never gave."
+  - id: WEB-2
+    severity: P1
+    kind: defect
+    title: "Bank row sorting keeps the previous row's invoice, settle tick and note"
+    file: src/staff/Payments.tsx
+    line: 63
+    when: "Have two rows to sort. On the first, tick the box that accepts a smaller amount, type a note or choose an invoice, then press Uzavrit (close) or Priradit (assign). The list reloads."
+    effect: "Table keys rows by index (src/ui.tsx line 132), so the Sort state stays at that position and now belongs to the next payment. The tick and note stay filled in, and the old invoice id stays in state, so the next action can settle a short payment as paid or store the wrong note."
+  - id: WEB-3
+    severity: P1
+    kind: defect
+    title: "Reloading or deep-linking a parent page always lands on the start page"
+    file: src/parent/ParentArea.tsx
+    line: 103
+    when: "A signed-in parent opens /parent/invoices directly or reloads it."
+    effect: "account is still null while identity/me is pending, so the route does not exist and the catch-all navigates to /parent. The requested page is lost."
+  - id: WEB-4
+    severity: P2
+    kind: defect
+    title: "Sign-in by email link ignores the family's language"
+    file: src/parent/ParentArea.tsx
+    line: 94
+    when: "A parent whose account language is en, in a browser with no stored language, opens the /parent/enter#token link and presses the enter button."
+    effect: "Only setAccount runs (the language is applied only by the mount effect, which already failed with no session), so the parent area stays in Czech until a reload."
+  - id: WEB-5
+    severity: P2
+    kind: defect
+    title: "Timetable defaults to the oldest term once a second school year exists"
+    file: src/staff/Timetable.tsx
+    line: 55
+    when: "Create two school years (the years list is oldest first, as Setup.tsx uses at(-1) for the current one), then open Rozvrh."
+    effect: "The first term of the first year is preselected, so the places table and the 'add student to group' list show the groups of a past term, and a student can be added to an old group."
+  - id: WEB-6
+    severity: P2
+    kind: defect
+    title: "A refused rental renewal shows nothing"
+    file: src/staff/Instruments.tsx
+    line: 41
+    when: "On Nastroje, choose in 'prodlouzit na' a term for which the server refuses the renewal (for example the term the rental already covers), or the request fails."
+    effect: "The promise has no rejection handler. The select jumps back to its placeholder with no error, so the office can believe the rental was renewed."
+  - id: WEB-7
+    severity: P2
+    kind: defect
+    title: "Forms can be submitted twice while the first request is still running"
+    file: src/ui.tsx
+    line: 111
+    when: "On Faktury, fill in the manual credit (Vratka) form and double-click 'Pridat vratku' on a slow connection."
+    effect: "The button is never disabled and there is no in-flight guard, so two POST billing/credits are sent and the family can be credited twice."
+  - id: WEB-8
+    severity: P2
+    kind: defect
+    title: "Course of an application is not preselected in the individual offer form"
+    file: src/staff/Applications.tsx
+    line: 59
+    when: "On Prihlasky, open an application for an individual course and look at 'Nabidnout misto'."
+    effect: "The select mounts before its course options load, so defaultValue is not applied and Kurz stays empty. The office must pick it by hand and can offer a place in a different course than the one applied for."

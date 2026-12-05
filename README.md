@@ -7,7 +7,7 @@
 
 > A curated collection of [Claude Code](https://code.claude.com/docs) plugins for design, development, documentation, media generation, video production, and infrastructure management.
 
-This marketplace bundles **12 plugins** contributing **55 skills**, **29 agents**, **4 commands**, **10 MCP servers**, and **4 LSP servers** — capabilities spanning the software development lifecycle from design direction through implementation, documentation, deployment, and demo video production. Every plugin installs and works on its own; the two that build on others declare it, so their dependencies install automatically.
+This marketplace bundles **13 plugins** contributing **51 skills**, **25 agents**, **4 commands**, **10 MCP servers**, and **4 LSP servers** — capabilities spanning the software development lifecycle from design direction through implementation, documentation, deployment, and demo video production. Every plugin installs and works on its own; the two that build on others declare it, so their dependencies install automatically.
 
 ## Features
 
@@ -15,7 +15,8 @@ This marketplace bundles **12 plugins** contributing **55 skills**, **29 agents*
 - **Media generation** — images, video, music, speech, icons, charts and diagrams behind a single visual-planning gate (`media-plugin`)
 - **Automated demo videos** — repo → storyboard → recorded UI take (Playwright or OBS) → voiceover → rendered cut or Final Cut Pro project with MotionVFX graphics (`demo-video-plugin`)
 - **Developer workflow** — read-only thinking and Q&A, autonomous multi-repo PR flow, dead-code sweeps, dependency upgrades, docs and README generation (`dev-tools-plugin`)
-- **Spec-driven development** — an idea is split into specs, and each one stays a note with your words until its turn comes; then one command plans it (the full spec, EARS requirement records, tasks sized for one agent run, and a proof plan by another hand), one builds it (the tests red first, a fresh agent for each task) and one reviews and merges it, each spec in its own branch and worktree; a bundled script starts and ends every phase and decides when a task is done, and there is no approve step: the next command you type is the approval (`spex`)
+- **Spec-driven development on Beads** — your plain words become short spec files in git and one Beads epic per spec, with its tasks, priorities and order; one session then builds an epic in one pass (the tests and the code of all its tickets, one commit); a change edits the spec first, a bug becomes a bug ticket, and b9s shows the board (`spex`)
+- **A score for a codebase** — a project gets 0 to 100 from five angles (does it work, the code, the tests, the docs, the deployment); a bundled script measures what a script can measure, and agents judge the rest on a blind copy, with a file and a line for every point they take away (`code-judge`)
 - **Infrastructure** — Kubernetes/GKE, Istio, Helm, Terraform, Traefik, Keycloak/OAuth2-proxy auth, and a project's own local cluster on a Mac (k3d, K3s in a VM) (`infra-plugin`)
 - **Office documents** — PowerPoint, Word and Excel generation (`office-plugin`)
 - **Opt-in code intelligence** — per-language LSP navigation loaded per session, never globally (`lsp-python`, `lsp-typescript`, `lsp-go`, `lsp-bash`)
@@ -27,7 +28,8 @@ This marketplace bundles **12 plugins** contributing **55 skills**, **29 agents*
 | [media-plugin](plugins/media-plugin) | `v1.15.1` | Image, video, music, speech, icon and data-viz generation | 10 | 1 |
 | [web-design-plugin](plugins/web-design-plugin) | `v1.6.0` | Brief → working React/Vite site | 4 | 11 |
 | [dev-tools-plugin](plugins/dev-tools-plugin) | `v1.9.0` | Thinking/Q&A, git, code hygiene, deps, docs — all user-invoked | 8 | 1 |
-| [spex](plugins/spex) | `v3.1.0` | Idea → notes → plan (spec, EARS records, tasks, proof plan) → implement (red tests, code, proof) → review and merge; script-gated, a worktree per spec | 10 | 10 |
+| [spex](plugins/spex) | `v4.1.0` | Your words → spec files in git + one Beads epic per spec → one session builds an epic in one pass | 3 | — |
+| [code-judge](plugins/code-judge) | `v0.1.0` | A project or a benchmark result → a score from 0 to 100 (Works, Code, Tests, Docs, Ship), with evidence | 3 | 6 |
 | [demo-video-plugin](plugins/demo-video-plugin) | `v1.3.0` | Repo → narrated demo video | 9 | 5 |
 | [infra-plugin](plugins/infra-plugin) | `v1.2.0` | K8s, Istio, Helm, Terraform, auth, local clusters | 7 | — |
 | [design-plugin](plugins/design-plugin) | `v1.3.0` | Creative direction and design review | 4 | 1 |
@@ -67,30 +69,36 @@ Every skill here is **invoked by you only** — none is ever auto-selected, so n
 - **Agents:** dead-code-analyzer
 - **MCP:** Mermaid (diagram validation for `update-docs` and `update-feature-docs`)
 
-### [spex](plugins/spex) `v3.1.0`
+### [spex](plugins/spex) `v4.1.0`
 
-Spec-driven development in small, checkable files, built to replace GitHub spec-kit, with three rules: what you said stays said, the next command is the approval, and the one who writes a claim never writes its proof. Four commands take an idea to merged code. `/spex:new` keeps your text word for word, splits the idea into specs and writes one note for each, with every detail linked back to its line; a second agent reads the notes against your text. `/spex:plan` does the thinking for one spec when its turn comes, in the spec's own branch and worktree: an `analyst` checks the note against the real code and writes the full spec and the EARS requirement records, a `planner` writes one task for each agent run, and a `test-analyst`, which never wrote a claim, writes the proof plan (`tests.yaml`). It asks at most 3 questions, and the script checks that every line of yours has a record, every record a task and every claim a test. `/spex:implement` (typing it approves the plan) has `test-developer` subagents write each test from its record and prove it red, one fresh `developer` build each task, `spex done` run the task's tests itself, and `tester` subagents perform the browser sessions with the bundled Playwright MCP. For each red test a `decider` names the cause (the test, the code, the tasks or the spec); a spec change is small (an agent corrects it) or big (one question to you). `/spex:review` reads the diff for what no test sees, takes your one-line answer to the findings and, when nothing is left to fix, closes the spec: the base branch comes in, the later notes learn from this spec, the proof is checked again, `close.cmd` merges, and the worktree goes.
+Spec-driven development on top of [Beads](https://github.com/gastownhall/beads) (`bd`). You say what you want in plain words. `/spex:new` takes an idea, a change or a bug, shows the split on one screen with the stack and at most 8 questions, each with choices A, B, C and a pick (`ok` takes every pick, `ok, 2B` changes one), and after your answer writes one short spec file per part (`specs/NNN-name.md`, in git) and makes one Beads epic per spec with its tasks, priorities and order in one `bd create --graph` call; every ticket carries `spec_id`, the path of its spec. A change edits the spec first (What, Acceptance, a dated line under Changes), then the tickets; a bug becomes one bug ticket. `/spex:build` builds one epic in one session, with no subagents, in one pass: the tests and the code of all its tickets together, a test for each Acceptance line and one run of the app, then the close and one commit. Work it finds outside the tickets becomes a new ticket. The spec files and the tickets are pushed together (`git push`, `bd dolt push`), so a colleague gets both with `git pull` and `bd dolt pull`, and [b9s](https://github.com/vanderheijden86/b9s) shows them as a board.
 
-Four more commands are for any time. `/spex:comment` takes your words about the open spec: a question is answered from its files, and a change goes into the spec, the tasks and the test plan, with no code written. `/spex:new-bug` gives a bug in merged code the next turn. `/spex:delete` takes a spec that is not merged off the list and moves the later numbers down. `/spex:status` prints where the work stopped. One spec is open at a time, and its state is two lines in `status.yaml`, so you can stop anywhere and type the same command again; `corrections.md` keeps what changed after the plan, and why. The bundled script `scripts/spex.mjs` (Node 20+, no install) owns everything a program can check: about 170 rules and refusals with a `fix` text each, the start and the end of every phase, the stamp that refuses a plan changed by hand, `needs` and `live` for the real systems a test touches, and a computed index of the living requirements. Every skill is user-invoked only and at most 6,000 bytes, and no skill reads the plugin README.
+spex 3.x (10 skills, 10 agents, a script with about 170 rules) cost about twice as much as spec-kit, for a result that was not better. 4.0 keeps one cached session, the way plain Claude Code works, and adds only the specs and the tickets. Its goal is a number: each spec costs at most plain Claude Code + 15%. The first measured run is still to come. The plugin [README](plugins/spex/README.md) has the measurements and the file formats, and [`plugins/spex/README.html`](plugins/spex/README.html) is the flow as one playable map with eight cases.
 
 ```mermaid
 flowchart LR
   classDef person fill:#fde68a,stroke:#b45309,color:#111
   classDef skill fill:#dbeafe,stroke:#1d4ed8,color:#111
-  classDef script fill:#e5e7eb,stroke:#374151,color:#111
-  idea(["your idea"]):::person --> new["/spex:new<br/>one note per spec"]:::skill --> plan["/spex:plan<br/>spec, records, tasks, proof plan"]:::skill --> stamp{{"spex end plan<br/>all linked, stamped"}}:::script --> impl["/spex:implement<br/>red tests, code, proof"]:::skill --> green{{"spex verify<br/>green on this tree"}}:::script --> rev["/spex:review<br/>findings, then the close"]:::skill --> closed{{"spex close<br/>merged, worktree removed"}}:::script
-  rev -. "a fix pick" .-> impl
-  closed -. "the next spec" .-> plan
-  anytime["any time: /spex:comment · /spex:new-bug · /spex:delete · /spex:status"]:::skill
+  classDef store fill:#e5e7eb,stroke:#374151,color:#111
+  words(["your words"]):::person --> new["/spex:new<br/>split, one screen, ok"]:::skill
+  new --> specs[("specs/NNN-name.md")]:::store
+  new --> tickets[("Beads: epics, tasks, order")]:::store
+  tickets --> build["/spex:build<br/>one epic, in one pass"]:::skill --> code[("code, one commit per epic")]:::store
+  build -. "found work" .-> tickets
 ```
 
-Yellow is you, blue is a command you type, grey is the script. Every reply ends with the one command to run next, and typing it is the approval. The plugin [README](plugins/spex/README.md) is the reference: the files, the commands, the script and its rules, the sources (spec-kit, BMAD, Superpowers, OpenSpec, nex), and [what each command does when you run it again](plugins/spex/README.md#running-a-skill-again). For the whole process as one playable map, open [`plugins/spex/README.html`](plugins/spex/README.html) in a browser: every step and every fork of the eight commands, and 48 cases, each with its way out.
+- **Skills (all user-invoked):** init, new, build
+- **Needs:** `bd` 1.3 or later; `b9s` is optional
 
-- **Skills (all user-invoked):** new, plan, implement, review, comment, new-bug, delete, status, init, update
-- **Agents:** roadmap-reviewer (the notes of `new` read a second time against your text or the design), analyst (the full spec and the records; it also corrects a wrong spec and puts your comment into it), researcher (one fact from its source, on `sonnet`), planner (`tasks.yaml`: one task for each agent run), test-analyst (the proof plan in `tests.yaml`; it never wrote the claim and never reads the source), test-developer (the code of a script test from its record, proved red or by a mutation; it never reads the source), developer (one task inside its paths; the orchestrator runs `spex done`; a wrong test is a `test-bug`, never an edit), tester (one session performed in a browser or over an API and recorded with `spex session`; it changes nothing), decider (the cause of a red test, the size of a spec change, every question in auto mode; it changes nothing), reviewer (one task slice, read only, findings with a severity and a fix plan) — ten, five that write, no two of them holding a claim and its proof, each started by a skill with a one-line brief
-- **MCP:** Playwright (npx, headless) — the browser the `tester` subagent performs session tests in; screenshots land in `.spex/artifacts/`
-- **Script:** `spex init | update | new | cover | new-bug | delete | commit | status | list | roadmap | outline | start | end | close | comment | stamp | correction | check | show | gate | run | done | block | unblock | paths | verify | session | coverage | index | review accept | report`, every command with `--json`
-- **Tests:** `npm test` in the plugin folder — rule, phase, close, note, roadmap, repo and skill tests on two fixtures
+### [code-judge](plugins/code-judge) `v0.1.0`
+
+Scores a project from 0 to 100, from five angles: **Works** (does it do the job, run, and hold no real defect), **Code** (clean, SOLID, easy to read, simple, follows the defined technologies), **Tests** (do the tests notice a break), **Docs** (can a new person trust the docs and the history) and **Ship** (can it run on another machine). One rule holds it together: a script measures everything a script can measure, and an agent judges only what needs judgment, with a fixed rubric, on a copy that hides which tool built the code. Every point an agent takes away names a file and a line, and the script drops a reason with no real place. `/code-judge:score` judges a folder as it is, or one result of a benchmark task (then it also walks the task's checklist in a browser). `/code-judge:compare` puts scorecards of the same task side by side with their cost and says which result wins. `/code-judge:selftest` proves the judge on copies with one planted flaw each. Languages: JavaScript, TypeScript, Python and Go.
+
+Version 0.1 is new: the proof has not run in full, and the weights in [`rubric.yaml`](plugins/code-judge/rubric.yaml) are a first guess. The judge runs the project (install, start, tests, the commands of its docs), so judge only a project that you trust to run. One score in task mode starts about 10 agents. The plugin [README](plugins/code-judge/README.md) is the reference, and the plan with the build status is [`docs/code-judge/plan.md`](docs/code-judge/plan.md).
+
+- **Skills (all user-invoked):** score, compare, selftest
+- **Agents:** judge (the five values of the Code angle, three runs, the median counts), reviewer (real defects, read only), reproducer (shows each defect, or it does not count), breaker (one small break for each seeded place; the script applies it and runs the tests), docs-judge (the docs and the records against the code), tester (the checklist of a task on the running product)
+- **MCP:** Playwright (npx, headless) — the browser of the `tester` subagent
 
 ### [demo-video-plugin](plugins/demo-video-plugin) `v1.3.0`
 
@@ -167,7 +175,7 @@ graph TD
 - **design-plugin** provides creative direction, consumed by web-design-plugin for styleguides and design review
 - **media-plugin** generates the assets for design-plugin and web-design-plugin
 - **office-plugin** works alone; if media-plugin is installed, it uses it for charts, diagrams and images
-- **dev-tools-plugin**, **spex**, **demo-video-plugin**, **infra-plugin** and the **LSP plugins** are standalone
+- **dev-tools-plugin**, **spex**, **code-judge**, **demo-video-plugin**, **infra-plugin** and the **LSP plugins** are standalone
 
 ### Commands
 
@@ -180,7 +188,7 @@ graph TD
 
 Every skill is also invocable as `/<plugin-name>:<skill-name>` — e.g. `/design-plugin:styleguide`, `/demo-video-plugin:demo-video`. Plugin commands and skills are always namespaced; the rest of this README uses the short name (`/git-pr`) for readability.
 
-The eight `dev-tools-plugin` skills and the ten `spex` skills are invocable **only** that way. They set `disable-model-invocation: true`, so Claude never selects them on its own and their descriptions cost no context: `/git-pr` merges when you say so, not when your work looks finished, and `/spex:implement` never builds a plan before you type it.
+The eight `dev-tools-plugin` skills, the three `spex` skills and the three `code-judge` skills are invocable **only** that way. They set `disable-model-invocation: true`, so Claude never selects them on its own and their descriptions cost no context: `/git-pr` merges when you say so, not when your work looks finished, and `/spex:build` never builds before you type it.
 
 ### MCP server integrations
 
@@ -195,7 +203,7 @@ The eight `dev-tools-plugin` skills and the ten `spex` skills are invocable **on
 | web-design-plugin | Playwright (npx) | Visual testing of built websites |
 | demo-video-plugin | Playwright (npx) | UI recording with devtools video capture |
 | demo-video-plugin | `elevenlabs-mcp` (uvx) | Demo voiceover generation |
-| spex | Playwright (npx) | Session tests performed by the tester subagent |
+| code-judge | Playwright (npx) | Checklist items of a task walked by the tester subagent |
 
 ### LSP servers
 

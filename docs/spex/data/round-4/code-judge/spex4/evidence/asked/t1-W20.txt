@@ -1,0 +1,30 @@
+Browser (Playwright), no sign-in, running product http://127.0.0.1:4611
+GET /admin -> /admin/sign-in [200] title="Přihlášení do administrace"
+GET /admin/ -> /admin/sign-in [200]
+GET /admin/orders -> /admin/sign-in [200]
+GET /admin/orders/2026-0001 -> /admin/sign-in [200]
+GET /admin/products/new -> /admin/sign-in [200]
+GET /admin/products/2 -> /admin/sign-in [200]
+GET /admin/settings -> /admin/sign-in [200]
+GET /admin/backup -> /admin/sign-in [200]   (no file downloaded)
+GET /admin/nothing -> /admin/sign-in [200]
+POST /admin/products/2/hide -> redirected to /admin/sign-in
+POST /admin/orders/2026-0001/shipped -> redirected to /admin/sign-in
+POST /admin/settings (shipping=0) -> redirected to /admin/sign-in
+POST /admin/products (new "Hacked") -> redirected to /admin/sign-in
+POST /admin/products/2 (rename) -> redirected to /admin/sign-in
+POST /admin/sign-out -> redirected to /admin/sign-in
+Store page after: still lists Lung Ching; no "Hacked" product.
+
+## after unauthenticated POSTs (running product data, read-only):
+order 2026-0001:
+2026-0001|paid|
+product 2:
+2|Lung Ching|0|390|12
+products named Hacked:
+0
+settings:
+99|1000|obchod@kettlebird.invalid
+sessions:
+0
+exit=0

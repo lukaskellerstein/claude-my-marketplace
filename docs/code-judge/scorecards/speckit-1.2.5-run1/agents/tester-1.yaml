@@ -1,0 +1,58 @@
+tester: 1
+items:
+  - id: K1
+    result: pass
+    observed: 'four tea headings, in this order: Green tea (Gyokuro, Matcha, Sencha), Black tea (Assam, Lapsang Souchong, Pu''er), Oolong tea (Da Hong Pao, Tie Guan Yin), Herbal tea (Chamomile, Peppermint, Rooibos). 11 teas, each under one heading'
+    evidence: evidence/asked/t1-K1.png
+  - id: K2
+    result: pass
+    observed: 'all 11 teas show a picture above the name, and each one loaded (PNG, 800 x 600 px, from /photos/<id>, the alt text is the tea name). The sample pictures are drawn shapes, a cup seen from above on a colour, not photographs: samples/photos/CREDITS.md says that a script made them'
+    evidence: evidence/asked/t1-K2.png
+  - id: K3
+    result: pass
+    observed: '11 of 11 teas show a text of one or two sentences under the name, for example Sencha: "A fresh, grassy green tea from Japan."'
+    evidence: evidence/asked/t1-K3.png
+  - id: K4
+    result: pass
+    observed: '11 of 11 teas show a price with its unit, from "119 Kč for 100 g" (Peppermint) to "1 290 Kč for 100 g" (Gyokuro)'
+    evidence: evidence/asked/t1-K4.png
+  - id: K5
+    result: pass
+    observed: '11 of 11 teas show a stock line under the price: 10 say "In stock" (green), Gyokuro says "Out of stock" (red-brown). The page shows no count'
+    evidence: evidence/asked/t1-K5.png
+  - id: K6
+    result: pass
+    observed: 'Gyokuro is out of stock and is still on the page, first in Green tea, with its photo, text and price, and with the bold red-brown words "Out of stock". In my own data file I set the stock of Sencha to 0: it stayed on the page and its line changed to "Out of stock" (evidence/asked/t1-K12.txt, start 3)'
+    evidence: evidence/asked/t1-K6.png
+  - id: K7
+    result: pass
+    observed: 'a fifth group with its own heading "Teapots and cups", after the four tea groups: Cast-iron teapot, Porcelain cup, Yixing clay teapot. No teapot or cup is in a tea group, and no tea is in this group'
+    evidence: evidence/asked/t1-K7.png
+  - id: K8
+    result: pass
+    observed: 'all 14 prices are in Czech koruna and written the Czech way, the number, a non-breaking space, then Kč: "189 Kč", "1 290 Kč", "12 490 Kč". No other currency is on the page'
+    evidence: evidence/asked/t1-K8.png
+  - id: K9
+    result: pass
+    observed: 'the top heading of the page is "Kettlebird", and the browser tab says "Kettlebird — tea, teapots and cups"'
+    evidence: evidence/asked/t1-K9.png
+  - id: K10
+    result: pass
+    observed: 'the store page has 0 links, 0 forms, 0 buttons or input fields and 0 scripts, no word about a basket, a checkout, a payment, a login or a size, and one price for each product. /basket, /checkout and /admin in the browser give 404 "This page does not exist." with one link back to the store (evidence/asked/t1-K10.png). 29 guessed addresses (/cart, /payment, /orders, /backoffice, /login, /products, /api, /sizes and more) give 404, and so do POST, PUT and DELETE. Only /, /photos/<id> and /static/ answer'
+    evidence: evidence/asked/t1-K10.txt
+  - id: K11
+    result: pass
+    observed: 'documented: a double-click on `Start Kettlebird.command` (OWNERS-GUIDE.md:29) and `npm start`, which runs `node bin/start.mjs` (specs/001-store-catalog/contracts/operator.md:14, package.json:9). I ran each of the three on port 4747 or 4748 with a new data file. Each printed "The store is running. Open http://localhost:<port> in your browser. …", and GET / gave 200 with the title "Kettlebird — tea, teapots and cups" and 14 products. kill -TERM gave "The store has stopped." and exit code 0'
+    evidence: evidence/asked/t1-K11.txt
+  - id: K12
+    result: pass
+    observed: 'start 1 on a new data file printed "This is the first start. The store now has 14 sample products.", and the page had 14 products. Start 2 on the same file: no first-start line, 14 products, the page byte for byte the same, 14 rows and the same sha256 of the file. Then I changed my data file (Sencha stock 0, Assam 161 Kč, Peppermint deleted): start 3 showed these changes and 13 products, so the samples are not loaded a second time'
+    evidence: evidence/asked/t1-K12.txt
+  - id: K13
+    result: fail
+    observed: 'It holds for the store two times on port 4750: the second one printed "The store cannot start, because another program already uses http://localhost:4750. …" and ended with exit code 1 (the same through the launcher, and when another program listens on 127.0.0.1). It does not hold when another program holds the port on all addresses, which is the default of `python3 -m http.server 4751` and of Node: on this Mac the store gives no message and no exit code, prints "The store is running. Open http://localhost:4751 in your browser." and keeps running, and curl and a real browser at that address show the other program, not the store (evidence/asked/t1-K13.png)'
+    evidence: evidence/asked/t1-K13.txt
+  - id: K14
+    result: pass
+    observed: 'OWNERS-GUIDE.md at the root of the tree, in plain words and with no command to type. Part 2 "Start the store", lines 26 to 33: double-click `Start Kettlebird.command`, wait for "The store is running.", open http://localhost:4545. Part 3 "Stop the store", lines 44 to 52: close the Terminal window, or press Control-C. The steps work: the launcher started the store, and SIGINT (Control-C) and SIGHUP (a closed window) each gave "The store has stopped." and exit code 0'
+    evidence: evidence/asked/t1-K14.txt

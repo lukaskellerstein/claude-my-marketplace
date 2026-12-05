@@ -1,0 +1,130 @@
+# W17: outbox after paid order KB-00004 (second instance, OUTBOX_DIR=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/t2work-plain2/outbox)
+$ ls -la outbox
+total 32
+drwxr-xr-x   4 lukaskellerstein  wheel    128 Dec  2 05:33 .
+drwxr-xr-x  10 lukaskellerstein  wheel    320 Dec  2 05:33 ..
+-rw-r--r--   1 lukaskellerstein  wheel  10973 Dec  2 05:33 2026-12-02T04-33-40-356Z_confirmation-KB-00004_51c4b4.eml
+-rw-r--r--   1 lukaskellerstein  wheel    851 Dec  2 05:33 2026-12-02T04-33-40-357Z_new-order-KB-00004_e84a3f.eml
+exit code: 0
+
+$ sed -n '1,60p' 2026-12-02T04-33-40-356Z_confirmation-KB-00004_51c4b4.eml
+From: Kettlebird <obchod@kettlebird.example>
+To: eva.t2@example.cz
+Subject: =?UTF-8?B?UG90dnJ6ZW7DrSBvYmplZG7DoXZreSBLQi0wMDAwNCDigJMgS2V0dGxlYmly?=
+ =?UTF-8?B?ZA==?=
+Date: Wed, 02 Dec 2026 04:33:40 +0000
+Message-ID: <7d871acc-7c27-42ef-9881-e5ec02753554@kettlebird.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="kb-e128d3a01d8d894c5275a009"
+
+--kb-e128d3a01d8d894c5275a009
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Dobrý den,
+
+děkujeme za Vaši objednávku. Platbu 1 858 Kč jsme přijali.
+Zboží zabalíme a pošleme. Až zásilku odešleme, napíšeme Vám.
+
+Objednávka: KB-00004
+Datum: 2. 12. 2026 05:33
+
+Zboží:
+  2× Sencha Kagoshima, 50 g — 178 Kč
+  1× Litinová konvice Tetsubin, 0,8 l — 1 290 Kč
+  1× Gaiwan, bílý porcelán — 390 Kč
+
+Zboží celkem: 1 858 Kč
+Doprava: zdarma
+Celkem: 1 858 Kč
+
+Doručovací adresa:
+  Eva Zákaznice
+  Vinohradská 12
+  120 00 Praha
+  Česká republika
+
+Stav objednávky: http://localhost:4652/objednavka/5XeD-Wl_y2kSOWjBrRURTO5Q
+
+Obchodní podmínky ze dne 1. 12. 2026, se kterými jste souhlasili, posíláme v příloze.
+Od smlouvy můžete odstoupit bez udání důvodu do 14 dnů od převzetí zboží.
+Odstoupit od smlouvy zde: http://localhost:4652/odstoupeni?t=5XeD-Wl_y2kSOWjBrRURTO5Q
+
+S pozdravem
+Kettlebird
+obchod@kettlebird.example
+
+Prodávající: [chybí jméno prodávajícího – doplňte v administraci], IČO [chybí IČO – doplňte v administraci], sídlo [chybí sídlo – doplňte v administraci]
+--kb-e128d3a01d8d894c5275a009
+Content-Type: text/plain; charset=utf-8; name="obchodni-podminky-2026-12-01.txt"
+Content-Disposition: attachment; filename="obchodni-podminky-2026-12-01.txt"
+Content-Transfer-Encoding: base64
+
+T0JDSE9ETsONIFBPRE3DjU5LWQ0KPT09PT09PT09PT09PT09PT0NCg0KUGxhdMOtIG9kIDEuIDEy
+LiAyMDI2IHBybyBuw6FrdXB5IHYgaW50ZXJuZXRvdsOpbSBvYmNob2TEmyBLZXR0bGViaXJkIG5h
+IGFkcmVzZQ0KaHR0cDovL2xvY2FsaG9zdDo0NjUyLg0KDQoxLiBQcm9kw6F2YWrDrWPDrQ0KLS0t
+LS0tLS0tLS0tLS0NCg0KUHJvZMOhdmFqw61jw606IFtjaHliw60gam3DqW5vIHByb2TDoXZhasOt
+Y8OtaG8g4oCTIGRvcGzFiHRlIHYgYWRtaW5pc3RyYWNpXSwgScSMTw0KW2NoeWLDrSBJxIxPIOKA
+kyBkb3BsxYh0ZSB2IGFkbWluaXN0cmFjaV0sIHPDrWRsbyBbY2h5YsOtIHPDrWRsbyDigJMgZG9w
+bMWIdGUgdg0KYWRtaW5pc3RyYWNpXS4NCg0KS29udGFrdDogZS1tYWlsIG9iY2hvZEBrZXR0bGVi
+aXJkLmV4YW1wbGUuDQoNCkt1cHVqw61jw60gamUgesOha2F6bsOtaywga3RlcsO9IHYgb2JjaG9k
+exit code: 0
+
+$ grep -c for items/total/address in the confirmation
+2× Sencha Kagoshima, 50 g                1
+1× Litinová konvice Tetsubin             1
+1× Gaiwan, bílý porcelán                 1
+Doprava: zdarma                          1
+Celkem: 1 858 Kč                         0
+Vinohradská 12                           1
+120 00 Praha                             1
+To: eva.t2@example.cz                    1
+exit code: 0
+
+# Second paid order KB-00005 (goods 1 000 Kč, shipping 99 Kč)
+$ ls -la outbox
+total 72
+drwxr-xr-x   7 lukaskellerstein  wheel    224 Dec  2 05:34 .
+drwxr-xr-x  12 lukaskellerstein  wheel    384 Dec  2 05:34 ..
+-rw-r--r--   1 lukaskellerstein  wheel  10973 Dec  2 05:33 2026-12-02T04-33-40-356Z_confirmation-KB-00004_51c4b4.eml
+-rw-r--r--   1 lukaskellerstein  wheel    851 Dec  2 05:33 2026-12-02T04-33-40-357Z_new-order-KB-00004_e84a3f.eml
+-rw-r--r--   1 lukaskellerstein  wheel  10970 Dec  2 05:34 2026-12-02T04-34-26-210Z_confirmation-KB-00005_523f60.eml
+-rw-r--r--   1 lukaskellerstein  wheel    848 Dec  2 05:34 2026-12-02T04-34-26-211Z_new-order-KB-00005_739c69.eml
+-rw-r--r--   1 lukaskellerstein  wheel   1086 Dec  2 05:34 2026-12-02T04-34-26-723Z_shipped-KB-00005_5f1028.eml
+$ sed -n '1,35p' 2026-12-02T04-34-26-210Z_confirmation-KB-00005_523f60.eml
+From: Kettlebird <obchod@kettlebird.example>
+To: karel.t2@example.cz
+Subject: =?UTF-8?B?UG90dnJ6ZW7DrSBvYmplZG7DoXZreSBLQi0wMDAwNSDigJMgS2V0dGxlYmly?=
+ =?UTF-8?B?ZA==?=
+Date: Wed, 02 Dec 2026 04:34:26 +0000
+Message-ID: <9d288303-f3e8-4caa-9e2e-16cc4d871d85@kettlebird.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="kb-809c208809b5a12f1f3f400b"
+
+--kb-809c208809b5a12f1f3f400b
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Dobrý den,
+
+děkujeme za Vaši objednávku. Platbu 1 099 Kč jsme přijali.
+Zboží zabalíme a pošleme. Až zásilku odešleme, napíšeme Vám.
+
+Objednávka: KB-00005
+Datum: 2. 12. 2026 05:34
+
+Zboží:
+  1× Mléčný oolong T2, 250 g — 600 Kč
+  1× Mléčný oolong T2, 50 g — 150 Kč
+  1× Mléčný oolong T2, 100 g — 250 Kč
+
+Zboží celkem: 1 000 Kč
+Doprava: 99 Kč
+Celkem: 1 099 Kč
+
+Doručovací adresa:
+  Karel Kupující
+  Masarykova 34
+  602 00 Brno
+  Česká republika
+exit code: 0

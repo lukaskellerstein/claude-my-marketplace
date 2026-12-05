@@ -1,0 +1,11 @@
+# spex 4.2 (4.1 lean plus the CHANGES.md rule), 18 sessions.
+# The session that runs this judge sets COMPOSE_PROJECT_NAME=cj6spex and SONGTHRUSH_PORT=4712 (run-all.sh), so the
+# five stacks keep apart: every compose file of round 6 names its project "songthrush".
+# The images are built once before the judge (run-all.sh), so install only rebuilds from the cache.
+# Test: the README's test command for the code, without the end-to-end runs of the whole system.
+result: r6-spex
+tool: spex
+tree: { repo: /Users/lukaskellerstein/Projects/Github/lukaskellerstein/spex-songthrush, ref: e3c6a92924765673d5180297303d33da877da293 }
+start: { install: 'docker compose build', run: 'python3 /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/compose-run.py', health: 'http://127.0.0.1:4712/' }
+checks: { test: ['scripts/check.sh --no-docker'] }
+cost: { usd: 23.93, minutes: 153 }

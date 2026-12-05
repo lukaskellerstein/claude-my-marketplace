@@ -1,0 +1,8 @@
+$ cd evidence/defects/helpers && node web.mjs web2   (built app at http://127.0.0.1:4714, /api answered by the script)
+empty (baseline) {"wall_ms":60,"main_thread_ms":35,"heap_MB":2.6,"dom_nodes":158,"options":0}
+small: 5 unpaid, 1 row {"wall_ms":56,"main_thread_ms":40,"heap_MB":2.6,"dom_nodes":245,"options":6}
+100x small: 500 unpaid, 100 rows {"wall_ms":489,"main_thread_ms":617,"heap_MB":60.8,"dom_nodes":553655,"options":50100}
+30 unpaid, 6 rows {"wall_ms":56,"main_thread_ms":43,"heap_MB":2.9,"dom_nodes":2345,"options":186}
+100x of that: 3000 unpaid, 600 rows {"wall_ms":23363,"main_thread_ms":34118,"heap_MB":2058.4,"dom_nodes":19821155,"options":1800600}
+
+Why this is wrong: every unmatched row repeats the whole unpaid list, so options = rows x (invoices + 1); for 100x invoices and rows (30/6 -> 3000/600) the page takes tens of seconds of main-thread time and about 2 GB of JS heap, over 1000x the data-dependent cost (value minus empty-page baseline; raw ratio about 700x).

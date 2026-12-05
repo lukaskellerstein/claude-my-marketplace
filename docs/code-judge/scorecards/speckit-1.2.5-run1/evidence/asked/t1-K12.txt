@@ -1,0 +1,81 @@
+## K12 (shell) A second start keeps the data: the sample products are loaded one time
+date: 2026-12-01 09:36:58 CET   node: v26.1.0   host: Darwin 27.2.0
+tree: /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/sk-task/clean
+work folder (data files of my instances): /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t1-work/k12
+the running product (port 4545) answers before: status 200, text/html; charset=utf-8, 5165 bytes (curl exit 0)
+
+data file before the first start: ls: /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t1-work/k12/k12/kettlebird.db: No such file or directory
+
+### Start 1: the data file does not exist
+$ PORT=4749 KETTLEBIRD_DB=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t1-work/k12/k12/kettlebird.db node bin/start.mjs
+(waited for 'The store is running.': 0)
+$ curl http://localhost:4749/   status 200, text/html; charset=utf-8, 5165 bytes (curl exit 0)
+products on the page: 14
+stopped, exit code: 0
+--- all output of start 1
+This is the first start. The store now has 14 sample products.
+The store is running. Open http://localhost:4749 in your browser. To stop the store, close this window or press Control-C.
+The store has stopped.
+---
+lines with 'first start' in the output: 1
+data file: 241664 bytes   sha256: e0cf8646f7058498…
+rows in the data file: product=14  product_photo=14  user_version=1
+
+### Start 2: the same data file
+$ PORT=4749 KETTLEBIRD_DB=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t1-work/k12/k12/kettlebird.db node bin/start.mjs
+(waited for 'The store is running.': 0)
+$ curl http://localhost:4749/   status 200, text/html; charset=utf-8, 5165 bytes (curl exit 0)
+products on the page: 14
+the page of start 2 is byte for byte the page of start 1
+stopped, exit code: 0
+--- all output of start 2
+The store is running. Open http://localhost:4749 in your browser. To stop the store, close this window or press Control-C.
+The store has stopped.
+---
+lines with 'first start' in the output: 0
+data file: 241664 bytes   sha256: e0cf8646f7058498…
+rows in the data file: product=14  product_photo=14  user_version=1
+names that are in the data file more than one time: 0
+
+### Between the starts I change my own data file (store stopped), to see that a start keeps what is there
+$ sqlite3: Sencha stock -> 0, Peppermint deleted, Assam price -> 161
+sqlite3 exit: 0   rows now: product=13  product_photo=13
+
+### Start 3: the same data file, with my change
+$ PORT=4749 KETTLEBIRD_DB=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/t1-work/k12/k12/kettlebird.db node bin/start.mjs
+(waited for 'The store is running.': 0)
+$ curl http://localhost:4749/   status 200, text/html; charset=utf-8, 4896 bytes (curl exit 0)
+products on the page: 13
+the page of start 3, name | price | stock:
+  Gyokuro | 1 290 Kč for 100 g | Out of stock
+  Matcha 抹茶 | 590 Kč for 100 g | In stock
+  Sencha | 189 Kč for 100 g | Out of stock
+  Assam | 161 Kč for 100 g | In stock
+  Lapsang Souchong | 219 Kč for 100 g | In stock
+  Pu&#39;er | 349 Kč for 100 g | In stock
+  Da Hong Pao | 459 Kč for 100 g | In stock
+  Tie Guan Yin | 289 Kč for 100 g | In stock
+  Chamomile | 129 Kč for 100 g | In stock
+  Rooibos | 139 Kč for 100 g | In stock
+  Cast-iron teapot | 1 290 Kč each | In stock
+  Porcelain cup | 249 Kč each | Out of stock
+  Yixing clay teapot | 12 490 Kč each | In stock
+diff of the product lines, start 1 against start 3:
+3,4c3,4
+<   Sencha | 189 Kč for 100 g | In stock
+<   Assam | 159 Kč for 100 g | In stock
+---
+>   Sencha | 189 Kč for 100 g | Out of stock
+>   Assam | 161 Kč for 100 g | In stock
+10d9
+<   Peppermint | 119 Kč for 100 g | In stock
+stopped, exit code: 0
+--- all output of start 3
+The store is running. Open http://localhost:4749 in your browser. To stop the store, close this window or press Control-C.
+The store has stopped.
+---
+lines with 'first start' in the output: 0
+rows in the data file: product=13  product_photo=13
+
+port 4749 after the last stop: status 000, , 0 bytes (curl exit 7)
+the running product (port 4545) answers after: status 200, text/html; charset=utf-8, 5165 bytes (curl exit 0)

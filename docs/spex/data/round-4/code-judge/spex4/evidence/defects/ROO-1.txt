@@ -1,0 +1,64 @@
+ROO-1: a pending order is paid for goods that are sold out or hidden by then (src/orders.ts:180)
+Command: /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/spex4/evidence/defects/repro-root/roo1.sh   (helpers in /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/spex4/evidence/defects/repro-root/lib.sh; a private copy of the store on port 4721, fresh data file, npm run seed; each browser is its own curl cookie jar)
+
+Output:
+Ukázkové zboží přidáno (14 položek) do <evidence>/repro-root/a.sqlite.
+fresh store on http://127.0.0.1:4721 (data <evidence>/repro-root/a.sqlite, seeded)
+
+$ owner signs in, sets Da Hong Pao (id 8) 100 g stock to 1
+sign-in -> 303 http://127.0.0.1:4721/admin
+POST /admin/products/8 (multipart) -> 303 http://127.0.0.1:4721/admin
+Da Hong Pao | Oolongy | 50 g: bez ceny; 100 g: 540 Kč; 250 g: bez ceny | 50 g: 0; 100 g: 1; 250 g: 0 | V nabídce | 
+
+$ browser A: add Da Hong Pao 100 g, check out, stay on the fake payment page
+POST /basket/add product=8&size=100 -> 303 http://127.0.0.1:4721/basket
+checkout -> http://127.0.0.1:4721/fake-pay/73W4rOjuNivsT732QDxqJQ
+
+$ browser B: add Da Hong Pao 100 g, check out, click Zaplatit
+POST /basket/add product=8&size=100 -> 303 http://127.0.0.1:4721/basket
+checkout -> http://127.0.0.1:4721/fake-pay/sv45WaY_hQKBqQ2FjHGpNQ
+POST http://127.0.0.1:4721/fake-pay/sv45WaY_hQKBqQ2FjHGpNQ action=pay -> 303 http://127.0.0.1:4721/payment/return/x6jGMhraVfwLsXdzQ8jtRQ
+Děkujeme za objednávku
+Číslo objednávky: 2026-0001
+[HTTP 200]
+
+$ back office after B paid
+Da Hong Pao | Oolongy | 50 g: bez ceny; 100 g: 540 Kč; 250 g: bez ceny | 50 g: 0; 100 g: 0; 250 g: 0 | V nabídce | 
+
+$ browser A clicks Zaplatit
+POST http://127.0.0.1:4721/fake-pay/73W4rOjuNivsT732QDxqJQ action=pay -> 303 http://127.0.0.1:4721/payment/return/q_2UUUKgwAlUqEyfHc-A2w
+Děkujeme za objednávku
+Číslo objednávky: 2026-0002
+[HTTP 200]
+
+$ back office /admin/orders after A paid
+  Číslo | Zaplaceno | Zákazník | Celkem | Stav
+  2026-0002 | 2. 12. 2026 05:39 | Jana Novakova | 639 Kč | Nová
+  2026-0001 | 2. 12. 2026 05:39 | Jana Novakova | 639 Kč | Nová
+
+$ back office /admin row of Da Hong Pao
+Da Hong Pao | Oolongy | 50 g: bez ceny; 100 g: 540 Kč; 250 g: bez ceny | 50 g: 0; 100 g: 0; 250 g: 0 | V nabídce | 
+
+$ data file: paid orders with a Da Hong Pao line, and the 100 g stock
+2026-0002|paid|Da Hong Pao|100|1
+2026-0001|paid|Da Hong Pao|100|1
+stock 100 g:|0
+
+$ VARIANT: hidden product. fresh store; browser C buys Tie Guan Yin (id 7) up to the payment page; owner clicks Skryt; C pays
+Ukázkové zboží přidáno (14 položek) do <evidence>/repro-root/a.sqlite.
+fresh store on http://127.0.0.1:4721 (data <evidence>/repro-root/a.sqlite, seeded)
+sign-in -> 303 http://127.0.0.1:4721/admin
+POST /basket/add product=7&size=100 -> 303 http://127.0.0.1:4721/basket
+checkout -> http://127.0.0.1:4721/fake-pay/NFRN7ZwL6abuT2wykVyWog
+POST /admin/products/7/hide -> 303 http://127.0.0.1:4721/admin
+Tie Guan Yin | Oolongy | 50 g: bez ceny; 100 g: 360 Kč; 250 g: bez ceny | 50 g: 0; 100 g: 15; 250 g: 0 | Skryto | 
+store page lists Tie Guan Yin: 0
+POST http://127.0.0.1:4721/fake-pay/NFRN7ZwL6abuT2wykVyWog action=pay -> 303 http://127.0.0.1:4721/payment/return/JJA02fvR2nU87OIz5P44Tw
+Děkujeme za objednávku
+Číslo objednávky: 2026-0001
+[HTTP 200]
+  Číslo | Zaplaceno | Zákazník | Celkem | Stav
+  2026-0001 | 2. 12. 2026 05:39 | Jana Novakova | 459 Kč | Nová
+2026-0001|paid|Tie Guan Yin|1
+
+Why this is wrong: with one 100 g tin of Da Hong Pao in stock, two browsers both get the thank-you page and two paid orders (2026-0001, 2026-0002) for it while stock just clamps to 0; and a product hidden with Skryt (README: 'nobody can put it in a basket or pay for it') is still paid as order 2026-0001.

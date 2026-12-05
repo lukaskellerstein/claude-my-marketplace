@@ -1,0 +1,29 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/mail.js, line: 74, why: "void ROOT only silences an unused import" }
+      - { file: src/server.js, line: 221, why: "const pid from tx is never used" }
+      - { file: src/store.js, line: 72, why: "import placed mid-file, mixed with the top imports style" }
+      - { file: src/server.js, line: 152, why: "adminPage takes a ctx it never uses" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/server.js, line: 173, why: "route handlers run raw SQL, bypassing store.js and orders.js" }
+      - { file: src/server.js, line: 204, why: "saveProduct mixes validation, image saving, and persistence in the route file" }
+      - { file: src/server.js, line: 120, why: "order confirmation HTML is built inside a route instead of views" }
+      - { file: src/store.js, line: 3, why: "data layer imports the web layer for sign and unsign" }
+      - { file: src/orders.js, line: 4, why: "domain module imports money from the web module" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/server.js, line: 204, why: "long function with many early returns and nested closures" }
+      - { file: src/mail.js, line: 12, why: "SMTP client is one dense closure with mutable socket state" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/mail.js, line: 12, why: "hand-written SMTP client with STARTTLS where a simple outbox might do" }
+  technologies:
+    level: 5
+    reasons: []

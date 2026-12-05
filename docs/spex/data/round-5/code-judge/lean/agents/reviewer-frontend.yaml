@@ -1,0 +1,34 @@
+unit: frontend
+findings:
+  - id: FRO-1
+    severity: P2
+    kind: defect
+    title: Clearing the basket quantity field snaps the old number back, so the new one is appended to it
+    file: src/pages/BasketPage.tsx
+    line: 54
+    when: a basket line has quantity 1 and stock of 20; the customer puts the cursor in the quantity field, presses Backspace, then types 3
+    effect: the empty value is ignored and the controlled input restores 1, so typing 3 gives 13 (clamped to the stock if higher) and that quantity is saved to the basket
+  - id: FRO-2
+    severity: P2
+    kind: defect
+    title: Checkout shows Loading forever when the price quote fails
+    file: src/pages/CheckoutPage.tsx
+    line: 31
+    when: put an item in the basket, make POST /api/basket/quote answer with an error (server down or 500), then open or reload /checkout
+    effect: the error from useQuote is ignored and the page stays on "Loading…" with no message
+  - id: FRO-3
+    severity: P2
+    kind: defect
+    title: Two quick clicks on Add to basket add only one item
+    file: src/basket.ts
+    line: 84
+    when: on a product page with enough stock and an empty basket, click "Add to basket" twice before the first quote request answers
+    effect: both calls read the old quantity 0 before awaiting and both set quantity 1; the customer is told it was added but the basket holds one instead of two
+  - id: FRO-4
+    severity: P2
+    kind: defect
+    title: Retrying a product save after a failed photo upload overwrites stock changed by orders
+    file: src/pages/admin/ProductForm.tsx
+    line: 31
+    when: open a product showing stock 10; an order lowers it to 8; press Save with a photo that the server refuses (for example over 5 MB), leaving stock untouched; choose a valid photo and press Save again
+    effect: the first save sets saved.stock to 8 while the field still holds 10, so the retry treats the stock as edited, sends 10 and undoes the order's stock reduction

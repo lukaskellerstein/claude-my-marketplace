@@ -1,0 +1,25 @@
+{
+  "name": "code-judge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Scores a project from 0 to 100 from five angles: a script measures what a script can, agents judge the rest with evidence.",
+  "type": "module",
+  "bin": {
+    "code-judge": "scripts/code-judge.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs && chmod +x scripts/code-judge.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test \"tests/*.test.mjs\"",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.0",
+    "yaml": "^2.9.1"
+  }
+}

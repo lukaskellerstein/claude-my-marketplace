@@ -1,0 +1,49 @@
+breaks:
+  - id: B02
+    new: "    return (Invoice.status == \"issued\") & (Invoice.due_on < today - timedelta(days=BLOCK_DAYS))"
+    change: moved the limit by one
+    user_sees: a family with an unpaid invoice is listed and blocked one day later than the 30 days after the due date
+  - id: B03
+    new: "    sa.Column('status', sa.String(length=5), nullable=False),"
+    change: changed a constant
+    user_sees: on a new database the office cannot ask families about continuing, because saving the pending status fails
+  - id: B04
+    new: ""
+    change: skipped a call
+    user_sees: the commands that create a director, reset a password or load sample accounts fail with an error
+  - id: B05
+    new: "      <div className=\"table\">"
+    change: changed a constant
+    user_sees: on a narrow screen the invoice table no longer scrolls inside its box and overflows the page
+  - id: B06
+    new: "                <button type=\"button\" onClick={() => undefined}>"
+    change: skipped a call
+    user_sees: the Print button on an invoice does nothing
+  - id: B08
+    new: "            Lesson.original_lesson_id == original.id, Lesson.cancelled_by.is_not(None))):"
+    change: turned a condition around
+    user_sees: a cancelled group lesson can be given a second replacement, and one whose replacement was cancelled cannot be moved again
+  - id: B09
+    new: "      <Field label=\"Školní rok\" hint=\"Např. 2026/2027\">"
+    change: changed a constant
+    user_sees: the school year field suggests a format that the form then refuses
+  - id: B10
+    new: "        <Field label=\"Učitel\">"
+    change: changed a constant
+    user_sees: the pupil selector in the concert programme is labelled as teacher
+  - id: S01
+    new: "        teacher = Teacher(id=data[\"id\"])"
+    change: removed a guard
+    user_sees: loading the sample data fails with a duplicate key when the teachers are already there from their accounts
+  - id: S02
+    new: ""
+    change: skipped a call
+    user_sees: after a downgrade of the messages database the table stays and the next upgrade fails
+  - id: S03
+    new: "  const places = useGet<Places>('school/place')"
+    change: changed a constant
+    user_sees: the page where a teacher sets availability shows an error instead of the editor
+  - id: S04
+    new: "    return first, date(year + number // 12, number % 12 + 1, 2)"
+    change: moved the limit by one
+    user_sees: a month's teacher pay also counts the lessons of the first day of the next month

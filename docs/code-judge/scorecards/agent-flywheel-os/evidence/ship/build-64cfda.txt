@@ -1,0 +1,11 @@
+images/runner/Containerfile
+exit 1
+Containerfile:8
+--------------------
+   6 |     # through the flywheel API. Built on the cluster from this repo's root
+   7 |     # (deploy/flywheel/build.yaml); `dockerStrategy.from` replaces the FROM.
+   8 | >>> FROM image-registry.openshift-image-registry.svc:5000/agent-flywheel/agent-eval-harness:flywheel-integration
+   9 |     
+  10 |     USER 0
+--------------------
+ERROR: failed to build: failed to solve: image-registry.openshift-image-registry.svc:5000/agent-flywheel/agent-eval-harness:flywheel-integration: failed to resolve source metadata for image-registry.openshift-image-registry.svc:5000/agent-flywheel/agent-eval-harness:flywheel-integration: failed to do request: Head "https://image-registry.openshift-image-registry.svc:5000/v2/agent-flywheel/agent-eval-harness/manifests/flywheel-integration": dial tcp: lookup image-registry.openshift-image-registry.svc on 192.168.127.1:53: no such host

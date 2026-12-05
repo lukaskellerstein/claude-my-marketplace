@@ -1,0 +1,17 @@
+$ docker run -d --rm --name cj-roo6-repro -e POSTGRES_PASSWORD=pw -p 127.0.0.1::5432 postgres:17-alpine
+$ PYTHONPATH=/Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/spex/clean/backend /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/spex/clean/backend/.venv/bin/python /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/spex/evidence/defects/work/slow_roo6.py <port> <places> <db>   (places 10, 1000, 30, 3000)
+
+indexes on lessons: ['lessons_pkey']
+places=10 lessons=210 send (first): 0.135 s, 112 queries, _first_lesson 10 calls 0.012 s
+places=10 lessons=210 send again: 0.078 s, 92 queries, _first_lesson 10 calls 0.009 s
+indexes on lessons: ['lessons_pkey']
+places=1000 lessons=21000 send (first): 9.751 s, 11002 queries, _first_lesson 1000 calls 1.626 s
+places=1000 lessons=21000 send again: 8.739 s, 9002 queries, _first_lesson 1000 calls 1.704 s
+indexes on lessons: ['lessons_pkey']
+places=30 lessons=630 send (first): 0.231 s, 332 queries, _first_lesson 30 calls 0.025 s
+places=30 lessons=630 send again: 0.147 s, 272 queries, _first_lesson 30 calls 0.019 s
+indexes on lessons: ['lessons_pkey']
+places=3000 lessons=63000 send (first): 42.439 s, 33002 queries, _first_lesson 3000 calls 9.217 s
+places=3000 lessons=63000 send again: 45.113 s, 27002 queries, _first_lesson 3000 calls 10.409 s
+
+NOT SHOWN by the rule: 100x data (10->1000 places) cost 72x the time (0.135 s -> 9.751 s; _first_lesson 135x); 30->3000 cost 184x (0.231 s -> 42.439 s; _first_lesson 369x). Neither is over 1000x.

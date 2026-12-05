@@ -1,0 +1,27 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 6, why: "the list of application services is written again here, next to SERVICES in backup.sh and the stop line of the songthrush script, so a new service must be added in several places" }
+      - { file: deploy/restore-k8s.sh, line: 30, why: "the restore order (stop services, safety copy, restore, empty events, start) repeats the one in the songthrush script, with a different way of emptying the events" }
+      - { file: deploy/backup.sh, line: 26, why: "the loop variable service is not declared local, here and in restore, while the other function variables are" }
+  solid:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "the job function depends on the insides of the backup CronJob: first container, its command, its labels and its template layout" }
+      - { file: deploy/restore-k8s.sh, line: 23, why: "listing backups knows the folder layout and name pattern that backup.sh owns, since backup.sh offers no list command" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "a long one-line Python program with one-letter names j, s and p rewrites the job manifest and has to be decoded" }
+      - { file: deploy/backup.sh, line: 13, why: "the function name on says little by itself, and with the indirect variable lookups on the next lines it needs a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: deploy/backup.sh, line: 78, why: "the nightly loop calls prune every minute although backup already prunes after each successful copy" }
+      - { file: deploy/restore-k8s.sh, line: 23, why: "a whole Kubernetes Job is generated, applied and waited for only to list a folder, through the same manifest rewriting as a restore" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "the Job made from the CronJob is patched with an inline host Python script and applied, instead of a plain Job manifest, and it adds python3 as a need of the operator machine" }

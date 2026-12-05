@@ -1,0 +1,25 @@
+unit: ops
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: postgres/init.sh, line: 1, why: "the whole script is also kept as a copy in deploy/k8s/base/init.sh, so the database setup has to be changed twice" }
+      - { file: backup/backup.sh, line: 122, why: "restore repeats the create, revoke and grant statements of postgres/init.sh lines 12 to 14" }
+      - { file: backup/backup.sh, line: 94, why: "resume and rmdir are written again by hand right after the same pair was set as the trap on line 86" }
+  solid:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 116, why: "one script schedules, locks, pauses services, copies, prunes, reports status and restores, and restore also owns how databases and grants are set up" }
+      - { file: backup/restore.sh, line: 9, why: "depends on the exact text with two spaces that list prints in backup.sh, so a change of that output breaks the restore check" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 73, why: "an older-than date test written as a printf, sort and head pipeline plus an inequality needs a second read" }
+      - { file: backup/backup.sh, line: 35, why: "the name call does not say that it posts a pause or resume command to a service" }
+      - { file: backup/backup.sh, line: 2, why: "comments point to research R11 and R12, which a reader of these scripts cannot resolve from the code" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: backup/restore.sh, line: 30, why: "old events are removed by deleting the JetStream storage folder of NATS instead of purging the streams through NATS" }
+      - { file: postgres/init.sh, line: 11, why: "passwords are pasted into the SQL text, where psql variables with quoting would be the documented way" }

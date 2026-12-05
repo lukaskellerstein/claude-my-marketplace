@@ -1,0 +1,16 @@
+findings:
+  - id: SER-1
+    shown: true
+    severity: P2
+    how: families A and B share parent@example.test; after family_erased for A, B's message row and outbox file are gone too and B's export has 0 messages
+    evidence: evidence/defects/SER-1.txt
+  - id: SER-2
+    shown: true
+    severity: P2
+    how: an invoice to jan_novak@ and jan-novak@ gives two rows marked written but only one .eml file, addressed to jan_novak@
+    evidence: evidence/defects/SER-2.txt
+  - id: SER-3
+    shown: true
+    severity: P2
+    how: delivery with N old files and N new messages took 0.207 s at N=200 and 299.8 s at N=20000 (about 1450x for 100x the data); 100 vs 10000 gave 0.080 s vs 89.4 s (about 1100x); removal was not timed
+    evidence: evidence/defects/SER-3.txt

@@ -1,0 +1,15 @@
+unit: .
+levels:
+  clean: { level: 5, reasons: [] }
+  solid:
+    level: 4
+    reasons:
+      - { file: scripts/restore.sh, line: 10, why: "the service and database names are listed by hand again, so a new service must be added here as well as in compose.yaml and the backup scripts" }
+      - { file: scripts/restore.sh, line: 49, why: "the host script knows where NATS keeps its data and deletes it by that path, which is set in compose.yaml" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: scripts/restore.sh, line: 18, why: "the variable night holds any backup name, so the reader has to work out that it means the backup to restore" }
+      - { file: scripts/check.sh, line: 15, why: "the marker expression 'stack or not stack' only makes sense once one knows the pytest config excludes stack tests by default" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

@@ -1,0 +1,53 @@
+breaks:
+  - id: B02
+    new: "  const form = !p.inStock ? `<form method=\"post\" action=\"/basket/add\" class=\"buy\">"
+    change: turned the in-stock condition around
+    user_sees: out-of-stock products show an add-to-basket form, in-stock products show the "out of stock" text
+  - id: B03
+    new: "  let size = limit;"
+    change: started the size counter at the limit
+    user_sees: any form submission with a body fails with "Request too large"
+  - id: B04
+    new: "  freeShippingOverCents: Number(e('FREE_SHIPPING_OVER_CENTS', 50000)),"
+    change: changed the free shipping default constant
+    user_sees: orders between 50.00 and 500.00 are charged shipping instead of getting it free
+  - id: B05
+    new: "const notFound = (ctx) => ({ ...ctxPage(ctx, 'Not found', v.messagePage('Not found', '')), status: 404 });"
+    change: removed the back link from the not-found page
+    user_sees: the 404 page no longer has a "Back to the shop" link
+  - id: B06
+    new: "  return ctxPage(ctx, 'Basket', v.basketPage(items, store.totals(items)), { flash: '' });"
+    change: dropped the flash message
+    user_sees: the "We only have N of that in stock" notice never shows on the basket page
+  - id: B07
+    new: "      if (r.startsWith(ok)) throw new Error(`SMTP error after \"${line.split(' ')[0]}\": ${r.trim()}`);"
+    change: turned the reply check around
+    user_sees: order emails fail to send because a good SMTP reply is treated as an error
+  - id: B08
+    new: "  <table class=\"lines\"><tr><th>When</th><th>Who</th><th>Status</th><th></th></tr>"
+    change: removed the Total column header
+    user_sees: the admin orders table headers are shifted and one column has no title
+  - id: B09
+    new: "  <aside><h2>Your order</h2><ul>${items.map((i) => `<li>${esc(i.name)} ${sizeLabel(i.size_g)} — ${money(i.lineCents)}</li>`).join('')}</ul>"
+    change: removed the quantity from the checkout summary
+    user_sees: the checkout summary no longer shows how many of each item
+  - id: B10
+    new: "    <p class=\"desc\">${esc(p.description).replace(/\\n/g, '')}</p>${form}</div></div>`;"
+    change: removed the line breaks conversion
+    user_sees: multi-line product descriptions run together on one line
+  - id: S01
+    new: "  return redirect('/basket', basketCookie(lines));"
+    change: skipped the over-stock message redirect
+    user_sees: adding more than the stock shows no warning
+  - id: S02
+    new: "  return ctxPage(ctx, 'Checkout', v.checkoutPage(items, store.totals(items.slice(1))));"
+    change: totals skip the first item
+    user_sees: the checkout total is too low, missing the first item
+  - id: S03
+    new: "      if (it.variant_id) run('UPDATE variants SET stock = stock - ? WHERE id = ?', it.qty, it.variant_id);"
+    change: flipped the sign on stock restore
+    user_sees: cancelling an order lowers stock instead of returning it
+  - id: S04
+    new: "    const re = new RegExp('^' + pattern.replace(/:(\\w+)/g, (_, k) => (keys.push(k), '([^/]+)')) + '$');"
+    change: removed optional trailing slash from the route match
+    user_sees: pages with a trailing slash such as /basket/ give Not found

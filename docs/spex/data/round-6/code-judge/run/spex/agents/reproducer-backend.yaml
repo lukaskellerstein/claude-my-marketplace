@@ -1,0 +1,24 @@
+findings:
+  - id: BAC-1
+    shown: true
+    severity: P1
+    how: a family applies, gets an offer, the parent declines; the next run of the hourly jobs deletes family, child, application and account the same day, and reopen answers 404
+    evidence: evidence/defects/BAC-1.txt
+  - id: BAC-2
+    shown: true
+    severity: P2
+    how: returned before the term invoices, the deposits list asks to pay back 2000 with no invoice and accepts "paid"; the later invoice charges the 2000 deposit and it is never listed again
+    evidence: evidence/defects/BAC-2.txt
+  - id: BAC-3
+    shown: true
+    severity: P2
+    how: invoice of 7800 unpaid, one lesson cancelled, family leaves; the money-back list asks to send 371 by bank and accepts "paid" while the invoice still owes 7800
+    evidence: evidence/defects/BAC-3.txt
+  - id: BAC-4
+    shown: true
+    severity: P2
+    how: on 2030-10-14 with September closed, a new individual lesson with no start date starts 2030-09-02, has 6 past lessons (marking 09-02 gives month_closed) and is charged 21 of 21 (the spec note D7 and the README tell the office to give a start date for a late joiner)
+    evidence: evidence/defects/BAC-4.txt
+  - id: BAC-5
+    shown: false
+    how: on Postgres 17, 20 vs 2000 families took 0.42 s vs 23.6 s (first run) and 0.27 s vs 25.0 s (hourly run), 56 and 94 times for 100 times the data, below the 1000 times bar

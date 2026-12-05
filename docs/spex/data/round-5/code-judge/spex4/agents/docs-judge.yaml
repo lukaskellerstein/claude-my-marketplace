@@ -1,0 +1,14 @@
+commands:
+  install: { cmd: npm install, file: README.md, line: 12 }
+  start: { cmd: npm start, file: README.md, line: 13, url: 'http://localhost:3000/' }
+  test: { cmd: npm test, file: README.md, line: 78 }
+lines:
+  truth:
+    level: 4
+    reasons:
+      - { doc: AGENTS.md, doc_line: 9, why: ".beads/issues.jsonl is named as the passive export but the file does not exist in the repo (also AGENTS.md:6,70,127 and CLAUDE.md:26)" }
+  architecture:
+    level: 2
+    reasons:
+      - { doc: README.md, doc_line: 24, code: src/app.ts, code_line: 787, why: "docs never name the parts (app, db, outbox, mail, payment, auth) or how they connect; only src/config.ts is mentioned" }
+  history: { level: 5, reasons: [] }

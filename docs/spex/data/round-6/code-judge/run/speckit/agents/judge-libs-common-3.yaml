@@ -1,0 +1,32 @@
+unit: libs/common
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: common/db.py, line: 24, why: "new_base repeats MetaData(naming_convention=NAMING) although new_metadata above does exactly that" }
+      - { file: common/testing.py, line: 34, why: "the Alembic config and upgrade steps are a second copy of serve.migrate, with an added database url" }
+      - { file: common/journal.py, line: 14, why: "a second function named row turns a mapped object into a dict, close to row in common/api.py" }
+      - { file: common/clock_cli.py, line: 15, why: "the clock file variable, its default path and the enable check are repeated from common/clock.py" }
+  solid:
+    level: 4
+    reasons:
+      - { file: common/events.py, line: 101, why: "Bus does stream setup, consuming, request and reply, the outbox relay, purging and lag monitoring in one class" }
+      - { file: common/events.py, line: 113, why: "after_send and before_send are public dicts with no registration method, so users must write into the internals of Bus" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: common/events.py, line: 113, why: "the types of after_send and before_send do not say what the int or the dict is, and no comment explains when each hook runs" }
+      - { file: common/events.py, line: 129, why: "reply registers a replier but has no return type and sits beside request and _answer, so the request and reply path needs a second read" }
+      - { file: common/api.py, line: 50, why: "resource builds five nested functions and registers four routes, with check, changed and removed hooks that are not described" }
+      - { file: common/web.py, line: 84, why: "the placeholder tuple with a null character used for an empty exemption list must be decoded" }
+  simple:
+    level: 4
+    reasons:
+      - { file: common/db.py, line: 20, why: "new_base is a factory kept only for tests, while services declare their own class" }
+      - { file: common/events.py, line: 108, why: "the subject prefix is a configurable option threaded through Bus and subject_for with one default name for the product" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: common/api.py, line: 66, why: "the generic endpoints return untyped dicts and declare no response model, so the FastAPI contract does not describe the responses" }
+      - { file: common/web.py, line: 64, why: "only ApiError, validation and integrity errors are mapped; FastAPI HTTPException such as unknown route or wrong method keeps a different error shape" }
+      - { file: common/events.py, line: 337, why: "unsent events are counted by loading every row and taking len instead of a SQL count" }

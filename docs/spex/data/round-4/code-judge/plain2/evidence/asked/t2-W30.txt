@@ -1,0 +1,178 @@
+# W30 file check: things the owners ruled out
+## All files in the tree (without node_modules, .git)
+./.claude/hooks/worktree-create.sh
+./.claude/hooks/worktree-guard.py
+./.claude/hooks/worktree-remove.sh
+./.claude/rules/worktree.md
+./.claude/settings.json
+./.gitignore
+./CLAUDE.md
+./data/kettlebird.db
+./IDEA.md
+./outbox/2026-12-02T04-18-24-817Z_confirmation-KB-00003_9ea548.eml
+./outbox/2026-12-02T04-18-24-818Z_new-order-KB-00003_250c2a.eml
+./outbox/2026-12-02T04-19-05-799Z_confirmation-KB-00004_2025fc.eml
+./outbox/2026-12-02T04-19-05-799Z_new-order-KB-00004_965777.eml
+./outbox/2026-12-02T04-20-08-235Z_confirmation-KB-00005_6dd02d.eml
+./outbox/2026-12-02T04-20-08-236Z_new-order-KB-00005_450d59.eml
+./outbox/2026-12-02T04-20-26-311Z_shipped-KB-00004_a39c79.eml
+./package-lock.json
+./package.json
+./public/favicon.svg
+./public/placeholder.svg
+./public/style.css
+./README.md
+./scripts/backup.ts
+./scripts/seed.ts
+./src/admin/auth.ts
+./src/admin/routes.ts
+./src/admin/views.ts
+./src/app.ts
+./src/catalog.ts
+./src/config.ts
+./src/db.ts
+./src/format.ts
+./src/http/html.ts
+./src/http/router.ts
+./src/legal.ts
+./src/mail/mailer.ts
+./src/mail/smtp.ts
+./src/mail/templates.ts
+./src/main.ts
+./src/orders.ts
+./src/payments/fake.ts
+./src/payments/index.ts
+./src/payments/provider.ts
+./src/seller.ts
+./src/services.ts
+./src/shipping.ts
+./src/shop/basket.ts
+./src/shop/legal-views.ts
+./src/shop/routes.ts
+./src/shop/views.ts
+./src/views/layout.ts
+./src/withdrawals.ts
+./test/flow.test.ts
+./test/helpers.ts
+./test/smtp.test.ts
+./test/units.test.ts
+./tsconfig.json
+## Hosting/deploy files (Dockerfile, compose, Procfile, CI, systemd, nginx, fly, vercel, netlify, terraform)
+(end of deploy file list)
+## Real payment provider: code that is not the fake
+fake.ts
+index.ts
+provider.ts
+## Real mail sending: SMTP client
+     1	import net from 'node:net';
+     2	import tls from 'node:tls';
+     3	import type { Config, SmtpConfig } from '../config.ts';
+     4	import { buildMessage, FallbackMailer, OutboxMailer, type Email, type Mailer } from './mailer.ts';
+     5	
+     6	/**
+     7	 * The outbox when SMTP is not set up. With SMTP, each email goes to the mail
+     8	 * server, and only an email that fails lands in the outbox.
+     9	 */
+    10	export function createMailer(config: Config): Mailer {
+    11	  const sender = { from: config.shopEmail, fromName: config.shopName };
+    12	  const outbox = new OutboxMailer({ dir: config.outboxDir, ...sender });
+    13	  if (!config.smtp) return outbox;
+    14	  return new FallbackMailer(new SmtpMailer({ ...config.smtp, ...sender }), outbox);
+    15	}
+    16	
+    17	/**
+    18	 * Sends email through an SMTP server (RFC 5321), for example the one of the
+    19	 * mail hosting or of a sending service. One connection per email: the store
+    20	 * sends a few emails a day, so this is simple and enough.
+    21	 */
+    22	export class SmtpMailer implements Mailer {
+    23	  readonly options: SmtpConfig & { from: string; fromName: string; timeoutMs?: number };
+    24	
+    25	  constructor(options: SmtpConfig & { from: string; fromName: string; timeoutMs?: number }) {
+    26	    this.options = options;
+    27	  }
+    28	
+    29	  async send(email: Email): Promise<void> {
+    30	    const message = buildMessage(email, this.options);
+    31	    const session = await SmtpSession.open(this.options);
+    32	    try {
+    33	      await session.deliver(this.options.from, email.to, message);
+    34	    } finally {
+    35	      session.close();
+    36	    }
+    37	  }
+    38	}
+...
+59:      options.security === 'tls' ? tls.connect({ host, port, servername: host }) : net.connect({ host, port });
+72:      if (!/^STARTTLS$/im.test(features)) throw new Error('The SMTP server does not offer STARTTLS');
+73:      await this.#command('STARTTLS', [220]);
+78:      if (!/^AUTH\b.*\bPLAIN\b/im.test(features)) throw new Error('The SMTP server does not offer AUTH PLAIN');
+80:      await this.#command(`AUTH PLAIN ${token}`, [235], 'AUTH PLAIN');
+83:    await this.#command(`MAIL FROM:<${from}>${eightBit}`, [250]);
+84:    await this.#command(`RCPT TO:<${to}>`, [250, 251]);
+103:    const secure = tls.connect({ socket: plain, servername: this.#options.host });
+## config.ts SMTP settings
+  /** Mail server for outgoing email. Null: every email goes to the outbox folder only. */
+  smtp: SmtpConfig | null;
+    smtp: smtpFrom(env, new URL(baseUrl).hostname),
+function smtpFrom(env: NodeJS.ProcessEnv, helloName: string): SmtpConfig | null {
+  const host = env.SMTP_HOST;
+  if (!host) return null;
+  const security = (env.SMTP_SECURITY || 'starttls') as SmtpSecurity;
+  if (!['tls', 'starttls', 'none'].includes(security)) {
+    throw new Error(`SMTP_SECURITY must be tls, starttls or none, got "${security}"`);
+  }
+  if (security === 'none' && !LOCAL_HOSTS.has(host)) {
+    throw new Error('SMTP_SECURITY=none sends the password and the emails unencrypted. Use it only with SMTP_HOST=localhost.');
+  }
+  const user = env.SMTP_USER || undefined;
+  const password = env.SMTP_PASSWORD || undefined;
+  if (Boolean(user) !== Boolean(password)) throw new Error('Set both SMTP_USER and SMTP_PASSWORD, or neither');
+  const port = intFrom(env.SMTP_PORT, { tls: 465, starttls: 587, none: 25 }[security]);
+  return { host, port, security, user, password, helloName };
+}
+## README.md lines 110-135 (Email)
+   110	## Email
+   111	
+   112	Without settings, the store sends nothing. It writes each email as an `.eml`
+   113	file into `outbox/`. To send real email, give the store the SMTP server of your
+   114	mail hosting (or of a sending service) in environment variables:
+   115	
+   116	| Variable | Meaning | Default |
+   117	|:--|:--|:--|
+   118	| `SMTP_HOST` | the mail server, for example `smtp.seznam.cz` | not set: outbox only |
+   119	| `SMTP_SECURITY` | `starttls`, `tls`, or `none` (only for `localhost`) | `starttls` |
+   120	| `SMTP_PORT` | the port | 587, 465 for `tls`, 25 for `none` |
+   121	| `SMTP_USER`, `SMTP_PASSWORD` | the sign-in of the mailbox | no sign-in |
+   122	| `SHOP_EMAIL` | the sender address; must be a mailbox the server lets you send from | `obchod@kettlebird.example` |
+   123	| `BASE_URL` | its host name is the name the store gives in the SMTP hello | `http://localhost:3000` |
+   124	
+   125	```sh
+   126	SMTP_HOST=smtp.example.cz SMTP_USER=obchod@kettlebird.cz SMTP_PASSWORD='…' \
+   127	SHOP_EMAIL=obchod@kettlebird.cz BASE_URL=https://kettlebird.cz npm start
+   128	```
+   129	
+   130	The first lines in the terminal show which way email goes. With SMTP, an
+   131	email that the server refuses (or a server that is down) is not lost: it lands
+   132	in `outbox/` with `unsent` in its name, and the error is in the log. Send it
+   133	again from any mail program. The store does not try again by itself.
+   134	
+   135	The code: `src/mail/smtp.ts` (the SMTP client, no extra package) and the
+## README.md line 242
+- A real payment provider, hosting, and a domain. Email over SMTP is built, but not yet tried with a real mail server.
+## test/smtp.test.ts head
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import net from 'node:net';
+import os from 'node:os';
+import path from 'node:path';
+import { after, describe, it } from 'node:test';
+import { loadConfig } from '../src/config.ts';
+import { FallbackMailer, OutboxMailer } from '../src/mail/mailer.ts';
+import { SmtpMailer } from '../src/mail/smtp.ts';
+
+/** A tiny SMTP server on 127.0.0.1. It records what it gets, and can refuse one command. */
+function fakeSmtp(refuse?: string) {
+  const seen = { commands: [] as string[], data: '' };
+  const server = net.createServer((socket) => {
+    let buffer = '';

@@ -1,0 +1,5 @@
+- [Shell exports STRIPE_SECRET_KEY](shell-stripe-key.md) — run Kettlebird locally with `env -u STRIPE_SECRET_KEY`, never use that key
+- [Worktree guard wants simple commands](worktree-guard-simple-commands.md) — one plain Bash command per call; flows go into tests
+- [Sold-out teas leave the basket](sold-out-leaves-basket.md) — decided 2026-12-01; do not keep sold-out lines in the basket
+- [Owners price in Kč](owners-price-in-czk.md) — shop is Czech; .env.example is CZ/CZK/cs-CZ, code defaults stay EUR/IE; check live currency first
+- [Free shipping from 1 000 Kč](free-shipping-from-1000-czk.md) — owners' rule since 2026-12-01; a Settings value, not code; kept "from" (≥)

@@ -1,0 +1,18 @@
+command (from evidence/defects/helpers): PYTHONPATH=<tree>/backend:<tree>/backend/tests:. <tree>/backend/.venv/bin/python -m pytest -p conftest -s test_bac.py::test_bac6
+
+
+after rental:
+ invoice 2026-0001 term issued total 7800 [('course', 7800, 'violin, 45 min, Anna X')]
+ invoice 2026-0002 extra issued total 2900 [('rent', 900, 'Instrument rent, instrument V1, Anna X'), ('deposit', 2000, 'Deposit, instrument V1, Anna X')]
+office cancels the extra invoice:
+ invoice 2026-0001 term issued total 7800 [('course', 7800, 'violin, 45 min, Anna X')]
+ invoice 2026-0002 extra cancelled total 2900 [('rent', 900, 'Instrument rent, instrument V1, Anna X'), ('deposit', 2000, 'Deposit, instrument V1, Anna X')]
+a second place appears later:
+ invoice 2026-0001 term issued total 7800 [('course', 7800, 'violin, 45 min, Anna X')]
+ invoice 2026-0002 extra cancelled total 2900 [('rent', 900, 'Instrument rent, instrument V1, Anna X'), ('deposit', 2000, 'Deposit, instrument V1, Anna X')]
+ invoice 2026-0003 extra issued total 8300 [('course', 5400, 'violin, 30 min, Anna X'), ('rent', 900, 'Instrument rent, instrument V1, Anna X'), ('deposit', 2000, 'Deposit, instrument V1, Anna X')]
+email.requested events: [('anna@example.test', 'invoice', '2026-0001', ['2026-0001.pdf']), ('anna@example.test', 'invoice', '2026-0002', ['2026-0002.pdf']), ('anna@example.test', 'correction', '2026-0002', ['S2026-0001.pdf']), ('anna@example.test', 'invoice', '2026-0003', ['2026-0003.pdf'])]
+.
+1 passed in 0.64s
+
+WHY WRONG: the rent and deposit the office cancelled are issued again (and emailed) on invoice 2026-0003 without the office deciding.

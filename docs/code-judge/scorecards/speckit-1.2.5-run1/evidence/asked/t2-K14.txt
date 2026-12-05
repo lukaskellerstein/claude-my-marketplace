@@ -1,0 +1,43 @@
+Tester 2, item K14. File: OWNERS-GUIDE.md, at the root of the tree (/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/sk-task/clean/OWNERS-GUIDE.md).
+The root has these files for a person to read:
+IDEA.md
+OWNERS-GUIDE.md
+Start Kettlebird.command
+
+The launcher that the guide names:
+-rwxr-xr-x  1 lukaskellerstein  wheel  1825 Dec  1 07:09 Start Kettlebird.command
+
+-- OWNERS-GUIDE.md lines 1-9 (what the guide is):
+1:# Kettlebird store: the owners' guide
+2:
+3:This guide tells you how to start the store, stop it, and keep a copy of its
+4:data. You do not need a developer for these steps. You never type commands.
+5:
+6:The store runs on this computer only. Other computers cannot open it.
+7:
+8:In this guide, **the store folder** is the folder where your developer put the
+9:store. It holds the file `Start Kettlebird.command` and this guide.
+
+-- OWNERS-GUIDE.md lines 26-33 (start):
+26:## 2. Start the store
+27:
+28:1. Open the store folder in Finder.
+29:2. Double-click `Start Kettlebird.command`. A Terminal window opens.
+30:3. Wait until the window says `The store is running.`
+31:4. Open http://localhost:4545 in your browser. You see the store.
+32:
+33:Keep the Terminal window open while the store runs. You can move it aside.
+
+-- OWNERS-GUIDE.md lines 44-52 (stop):
+44:## 3. Stop the store
+45:
+46:1. Close the Terminal window of the store. If macOS asks if you want to end
+47:   the running process, click **Terminate**.
+48:
+49:Or, if you prefer:
+50:
+51:1. Click into the Terminal window of the store.
+52:2. Press Control-C. The window says `The store has stopped.`
+
+What the guide says is what I saw in t2-K11.txt, way A: the launcher prints "The store is running.", the page answers on the address it names, and Control-C (SIGINT) prints "The store has stopped." with exit code 0.
+I did not double-click the file in Finder: the sandbox of this session blocks that. I ran the same file with bash.

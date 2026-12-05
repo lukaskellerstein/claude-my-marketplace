@@ -1,0 +1,34 @@
+unit: flywheel
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: flywheel_loop/report.py, line: 85, why: "the rule for a failed task is written a second time, a copy of the test in failures at line 78" }
+      - { file: flywheel_loop/controller.py, line: 110, why: "the folder name adjust-N is built in three places, also at lines 83 and 124" }
+      - { file: flywheel_loop/__main__.py, line: 45, why: "the defaults 3, 2, 15 and 5400 repeat the defaults of Plan in controller.py lines 41 to 46" }
+      - { file: flywheel_loop/http.py, line: 27, why: "the attribute detail is stored and nothing reads it" }
+      - { file: flywheel_loop/adjust.py, line: 104, why: "the names failures.md and history.md are typed again though REPORT_FILES at line 30 holds them" }
+      - { file: flywheel_loop/report.py, line: 89, why: "the default label task is repeated here, at line 63 and in adjust.py line 53" }
+  solid:
+    level: 4
+    reasons:
+      - { file: flywheel_loop/controller.py, line: 122, why: "_score opens the MLflow run, uploads the brain, starts and waits for the evaluations, logs the params of the parent and appends to the history, several jobs in one method" }
+      - { file: flywheel_loop/controller.py, line: 145, why: "a child run is started in _record and ended here or in _decide, on the good path only, so a failed evaluation leaves it RUNNING and only the parent is closed at line 71" }
+      - { file: flywheel_loop/controller.py, line: 159, why: "the controller knows the logs folder inside the work folder of the adjuster, which adjust.py line 78 lays out, and Adjusted does not carry that path" }
+      - { file: flywheel_loop/report.py, line: 18, why: "Iteration, the record that the controller fills step by step, lives in the module that renders the reports for the adjuster" }
+      - { file: flywheel_loop/controller.py, line: 60, why: "version, words, experiment and parent exist only after run() set them, so every helper depends on the call order" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: flywheel_loop/report.py, line: 62, why: "words is the task block of the use case here, but in adjust.py and controller.py words is the Words object for the adjuster, one name for two things" }
+      - { file: flywheel_loop/adjust.py, line: 38, why: "the class name Words does not say that it holds what the use case tells its adjuster" }
+      - { file: flywheel_loop/mlflow.py, line: 22, why: "the comment gives the limits 8000 and 6000, the value is 5000, and TAG_LIMIT also cuts params at line 90" }
+      - { file: flywheel_loop/adjust.py, line: 265, why: "a regex with two alternatives inside a conditional expression, the rule for a value that goes on must be decoded" }
+      - { file: flywheel_loop/http.py, line: 76, why: "a failed connection is raised with status 503, a status that no server sent" }
+      - { file: flywheel_loop/adjust.py, line: 137, why: "the arguments are wrapped in starred tuples only to group them on lines, which needs a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: flywheel_loop/brain.py, line: 71, why: "the frontmatter block is matched a second time with another regex, a capture group at line 66 would give the inner text" }
+      - { file: flywheel_loop/adjust.py, line: 92, why: "the number of sessions is read back from the folder listing, though the branch at line 85 already knows it" }
+  technologies: { level: 5, reasons: [] }

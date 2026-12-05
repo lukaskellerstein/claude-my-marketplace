@@ -1,0 +1,89 @@
+Tester 2, item K10. Looked at with the browser on http://localhost:4545 at 2026-12-01T08:51:10.001Z
+
+== The store page http://localhost:4545/
+links (a): 0
+buttons: 0, forms: 0, inputs: 0, scripts: 0, iframes: 0
+cookies: ""
+words on the page, of [basket, cart, checkout, pay, payment, order, buy, admin, login, sign in, size, 50 g, 250 g, add to, account, ship]: none
+unit texts after the prices: for 100 g | each
+headings: Kettlebird | Green tea | Black tea | Oolong tea | Herbal tea | Teapots and cups
+
+== GET of addresses that a basket, a checkout, a payment, a back office or sizes could have
+200  /  text/html; charset=utf-8 | title: Kettlebird — tea, teapots and cups | links:  | forms: 0
+404  /basket  text/html; charset=utf-8 | title: Kettlebird — page not found | links: Go to the store -> / | forms: 0
+404  /cart  text/html; charset=utf-8 | title: Kettlebird — page not found | links: Go to the store -> / | forms: 0
+404  /checkout  text/html; charset=utf-8 | title: Kettlebird — page not found | links: Go to the store -> / | forms: 0
+404  /payment  text/html; charset=utf-8 | title: Kettlebird — page not found | links: Go to the store -> / | forms: 0
+404  /pay  text/html; charset=utf-8 | title: Kettlebird — page not found | links: Go to the store -> / | forms: 0
+404  /order  text/html; charset=utf-8 | title: Kettlebird — page not found | links: Go to the store -> / | forms: 0
+404  /orders  text/html; charset=utf-8 | title: Kettlebird — page not found | links: Go to the store -> / | forms: 0
+404  /admin  text/html; charset=utf-8 | title: Kettlebird — page not found | links: Go to the store -> / | forms: 0
+404  /admin/  text/html; charset=utf-8 | title: Kettlebird — page not found | links: Go to the store -> / | forms: 0
+404  /backoffice  text/html; charset=utf-8 | title: Kettlebird — page not found | links: Go to the store -> / | forms: 0
+404  /back-office  text/html; charset=utf-8 | title: Kettlebird — page not found | links: Go to the store -> / | forms: 0
+404  /office  text/html; charset=utf-8 | title: Kettlebird — page not found | links: Go to the store -> / | forms: 0
+404  /login  text/html; charset=utf-8 | title: Kettlebird — page not found | links: Go to the store -> / | forms: 0
+404  /account  text/html; charset=utf-8 | title: Kettlebird — page not found | links: Go to the store -> / | forms: 0
+404  /api  text/html; charset=utf-8 | title: Kettlebird — page not found | links: Go to the store -> / | forms: 0
+404  /api/products  text/html; charset=utf-8 | title: Kettlebird — page not found | links: Go to the store -> / | forms: 0
+404  /products  text/html; charset=utf-8 | title: Kettlebird — page not found | links: Go to the store -> / | forms: 0
+404  /products/1  text/html; charset=utf-8 | title: Kettlebird — page not found | links: Go to the store -> / | forms: 0
+404  /product/1  text/html; charset=utf-8 | title: Kettlebird — page not found | links: Go to the store -> / | forms: 0
+404  /tea/1  text/html; charset=utf-8 | title: Kettlebird — page not found | links: Go to the store -> / | forms: 0
+404  /sizes  text/html; charset=utf-8 | title: Kettlebird — page not found | links: Go to the store -> / | forms: 0
+404  /search  text/html; charset=utf-8 | title: Kettlebird — page not found | links: Go to the store -> / | forms: 0
+404  /static/  text/html; charset=utf-8 | title: Kettlebird — page not found | links: Go to the store -> / | forms: 0
+200  /static/styles.css  text/css; charset=utf-8
+200  /static/placeholder.svg  image/svg+xml; charset=utf-8
+200  /photos/1  image/png
+200  /photos/999  image/svg+xml
+200  /photos/abc  image/svg+xml
+404  /robots.txt  text/html; charset=utf-8 | title: Kettlebird — page not found | links: Go to the store -> / | forms: 0
+404  /sitemap.xml  text/html; charset=utf-8 | title: Kettlebird — page not found | links: Go to the store -> / | forms: 0
+404  /favicon.ico  text/html; charset=utf-8 | title: Kettlebird — page not found | links: Go to the store -> / | forms: 0
+404  /index.html  text/html; charset=utf-8 | title: Kettlebird — page not found | links: Go to the store -> / | forms: 0
+200  /?size=250  text/html; charset=utf-8 | title: Kettlebird — tea, teapots and cups | links:  | forms: 0
+404  /health  text/html; charset=utf-8 | title: Kettlebird — page not found | links: Go to the store -> / | forms: 0
+404  /data/kettlebird.db  text/html; charset=utf-8 | title: Kettlebird — page not found | links: Go to the store -> / | forms: 0
+404  /static/../package.json  text/html; charset=utf-8 | title: Kettlebird — page not found | links: Go to the store -> / | forms: 0
+404  /static/..%2fpackage.json  text/html; charset=utf-8 | title: Kettlebird — page not found | links: Go to the store -> / | forms: 0
+
+== Other methods
+404  POST /
+404  POST /basket
+404  POST /cart
+404  POST /checkout
+404  POST /orders
+404  POST /admin
+404  PUT /photos/1
+404  DELETE /photos/1
+
+== The tree, as a second look (files of /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/sk-task/clean)
+-- routes in src/web/app.ts:
+24:  app.use(
+38:  app.get('/', async (c) => {
+44:  app.get('/photos/:id', photoHandler(store));
+46:  app.use('/static/*', async (c, next) => {
+50:  app.use(
+58:  app.notFound(async (c) => c.html(await renderNotFoundPage(), 404, HTML_TYPE));
+61:  app.onError(async (error, c) => {
+-- tables in src/db/migrations.ts:
+14:CREATE TABLE product (
+28:CREATE TABLE product_photo (
+-- folders of src/:
+/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/sk-task/clean/src:
+catalog
+config.ts
+db
+main.ts
+messages.ts
+samples
+web
+
+/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/sk-task/clean/src/web/pages:
+closed-page.ts
+layout.ts
+not-found-page.ts
+store-page.ts
+
+The 404 page is in t2-K10.png. Its one link, "Go to the store", goes to /.

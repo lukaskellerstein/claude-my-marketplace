@@ -1,0 +1,16 @@
+command: sh evidence/helpers/run.sh school evidence/helpers/school/test_roo2_4.py -k test_roo3
+
+2026-12-04 11:45:24,556 WARNING songthrush integrity error on fk_makeup_booking_original_id_participant
+parent excuses 2026-12-14 -> 201 {'in_time': True, 'mark': 'excused'}
+teacher offer -> 201
+parent books make-up -> 201
+office POST /enrolments/{id}/leave -> 409 {'code': 'conflict', 'details': {'constraint': 'fk_makeup_booking_original_id_participant'}}
+2026-12-04 11:45:25,044 WARNING songthrush integrity error on fk_makeup_booking_original_id_participant
+parent excuses 2026-12-14 -> 201 {'in_time': True, 'mark': 'excused'}
+teacher offer -> 201
+parent books make-up -> 201
+office PATCH /enrolments {'start': '17:00'} -> 409 {'code': 'conflict', 'details': {'constraint': 'fk_makeup_booking_original_id_participant'}}
+.
+2 passed, 3 deselected in 1.44s
+
+WHY WRONG: once a make-up is booked, the office can neither end nor move the enrolment; only a generic 409 conflict.

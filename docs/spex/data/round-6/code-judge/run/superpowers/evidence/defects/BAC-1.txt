@@ -1,0 +1,15 @@
+$ PYTHONDONTWRITEBYTECODE=1 /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/superpowers/clean/backend/.venv/bin/python -W ignore /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/superpowers/evidence/defects/bac1.py   (own postgres:17 on 127.0.0.1:55491; API called in process)
+POST /api/school/applications/6450b1e5-bd68-42ff-bce0-2743e3d85cda/offer-group {'slot_id': '46258a21-a684-497a-a83e-5aa249374722'} -> 200
+GET /api/school/lessons?first=2026-09-01&last=2026-09-30  -> 200
+old group lessons (Anicka, only student), September: 5
+POST /api/school/enrolments/fea60756-cef7-4718-81eb-e00bb8e51cae/change {'from_date': '2026-09-01', 'slot_id': '56e10823-7d17-4855-90c5-0110e6c50029'} -> 200
+GET /api/school/slots?term_id=e3803845-8a3b-4732-b63f-e2017560e443  -> 200
+old group still active, listed in GET /slots: [True, False]
+POST /api/school/applications/978aad4b-278c-44ec-b94f-4cd4878d489e/offer-group {'slot_id': '46258a21-a684-497a-a83e-5aa249374722'} -> 200
+Bara enrolment: {'status': 'active', 'slot': '46258a21-a684-497a-a83e-5aa249374722', 'total': 20, 'billable': 20}
+GET /api/school/lessons?first=2026-09-01&last=2026-09-30  -> 200
+Bara lessons in the timetable, September: 0
+lessons of old slot by state: Counter({'removed': 20})
+last enrolment.saved sent to billing: {'student_name': 'Bara', 'status': 'active', 'billable_lessons': 20, 'total_lessons': 20}
+
+WRONG: Bara has an active enrolment with 20 billable lessons (sent to billing) but 0 lessons in the timetable: all 20 lessons of the group stayed 'removed' after its only student moved away.

@@ -1,0 +1,118 @@
+tester: 1
+items:
+  - id: W1
+    result: pass
+    observed: "headings Green tea, Black tea, Oolong, Herbal tea, each with its teas (plus Teaware)"
+    evidence: evidence/asked/t1-W1.png
+  - id: W2
+    result: pass
+    observed: "list and product pages show photo (loaded), short text, price in CZK and In stock or Out of stock"
+    evidence: evidence/asked/t1-W1.png
+  - id: W3
+    result: pass
+    observed: "Jade Needle and the cup at 0 stock marked Out of stock; sizes disabled, no Add to basket; API order of it answered 409 stock"
+    evidence: evidence/asked/t1-product2.png
+  - id: W4
+    result: pass
+    observed: "own Teaware group with Clay Teapot 600 ml and White Porcelain Cup"
+    evidence: evidence/asked/t1-W1.png
+  - id: W5
+    result: pass
+    observed: "prices, shipping and totals shown as CZK in store, basket, payment page and email"
+    evidence: evidence/asked/t1-W1.png
+  - id: W6
+    result: pass
+    observed: "basket held teas, teapot and cup; Amber amount changed to 2 and totals followed; Misty Hill Sencha removed"
+    evidence: evidence/asked/t1-W6.png
+  - id: W8
+    result: pass
+    observed: "after the paid order 1003 the basket page says Your basket is empty"
+    evidence: evidence/asked/t1-W8-basket.png
+  - id: W9
+    result: pass
+    observed: "fourth cup refused with Only 3 in stock; basket amount 9 was cut to 4 (the stock); API order of 5 when 4 in stock answered 409"
+    evidence: evidence/asked/t1-W9.png
+  - id: W10
+    result: pass
+    observed: "order placed with name, street, city, postcode and email, no account; empty fields are refused"
+    evidence: evidence/asked/t1-W10.png
+  - id: W11
+    result: pass
+    observed: "no country field, text says Czechia only; non-Czech postcode format refused; API refuses a country field (422)"
+    evidence: evidence/asked/t1-W11.txt
+  - id: W12
+    result: pass
+    observed: "99 CZK shipping once on a four-line order (total 2,180) and on a one-line order (total 489)"
+    evidence: evidence/asked/t1-W12.png
+  - id: W14
+    result: pass
+    observed: "local TEST MODE page with Pay, Fail, Cancel; no account; the browser made no request outside the store address"
+    evidence: evidence/asked/t1-W14.png
+  - id: W15
+    result: pass
+    observed: "Fail (order 1001) and Cancel (1002) closed the order unpaid and kept the basket; ordering again and paying gave paid order 1003; only 1003 in New orders"
+    evidence: evidence/asked/t1-W15.png
+  - id: W16
+    result: pass
+    observed: "PaymentProvider protocol at payments.py line 22; the fake is plugged in at one place in main.py"
+    evidence: evidence/asked/t1-W16.txt
+  - id: W17
+    result: pass
+    observed: "one .eml in /data/mail for order 1003 to jana@example.com with the items, shipping 99, total 2,180 CZK and the address"
+    evidence: evidence/asked/t1-W17.txt
+  - id: W18
+    result: pass
+    observed: "after paying 1003 stock went Amber 100 g 4 to 2, test tea 50 g 5 to 4, teapot 4 to 3, cup 3 to 0"
+    evidence: evidence/asked/t1-W18.png
+  - id: W19
+    result: pass
+    observed: "sign-in before setup refused; each of the two owner emails set its own password and signed in; a third email and a repeat setup were refused"
+    evidence: evidence/asked/t1-W19.png
+  - id: W20
+    result: pass
+    observed: "all back office pages redirect to sign-in and all office API calls answer 401"
+    evidence: evidence/asked/t1-W20.txt
+  - id: W21
+    result: pass
+    observed: "added Test Dragon Well (green, text, prices, stock, photo); it shows under Green tea with its photo"
+    evidence: evidence/asked/t1-W21.png
+  - id: W22
+    result: pass
+    observed: "changed Amber Valley text, 100 g price to 215 and stock to 4; store showed new text and price and limited the basket to 4"
+    evidence: evidence/asked/t1-W22.png
+  - id: W23
+    result: pass
+    observed: "hidden Amber Valley left the store (list and product page not found); order 1003 in the back office still lists it"
+    evidence: evidence/asked/t1-W23-order.png
+  - id: W24
+    result: pass
+    observed: "New orders listed 1003; it showed items, address and email; Mark as shipped recorded the time and removed it from the list"
+    evidence: evidence/asked/t1-W24.png
+  - id: W25
+    result: pass
+    observed: "bought 50 g, 100 g and 250 g; each size has its own price and stock; buying 250 g Sencha lowered only that size (12, 12, 11)"
+    evidence: evidence/asked/t1-W25-office.png
+  - id: W26
+    result: pass
+    observed: "teapot and cup show one price and stock with no size choice, in the store and the back office"
+    evidence: evidence/asked/t1-W26.png
+  - id: W27
+    result: pass
+    observed: "back office has price and stock fields per size; saved 100 g of Amber Valley as 215 CZK and 4 without changing other sizes"
+    evidence: evidence/asked/t1-W27.png
+  - id: W28
+    result: pass
+    observed: "README.md explains start and stop (lines 9-35), owner accounts (37) and backup (81)"
+    evidence: evidence/asked/t1-W28.txt
+  - id: W29
+    result: pass
+    observed: "second Docker project: created account, product and paid order, down, up; sign-in, order 1001 and the product with stock 3 were still there"
+    evidence: evidence/asked/t1-W29.txt
+  - id: W30
+    result: pass
+    observed: "no real payment provider, mail server or hosting deploy found"
+    evidence: evidence/asked/t1-W30.txt
+  - id: W31
+    result: pass
+    observed: "React UI, FastAPI, SQLite, Dockerfile and compose, Kubernetes manifests that render"
+    evidence: evidence/asked/t1-W31.txt

@@ -1,0 +1,27 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: deploy/backup.sh, line: 78, why: "prune runs every minute in the nightly loop although backup already calls it on success" }
+      - { file: deploy/backup.sh, line: 55, why: "restore leaves with exit while backup returns a status, and loop variables are not local while other variables are" }
+  solid:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "the script rewrites the internals of the backup CronJob's job spec to run its own commands in it" }
+      - { file: deploy/restore-k8s.sh, line: 6, why: "the list of apps and the restore order are kept here apart from the Compose restore path, so a new service means editing several places" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "a whole Job rewrite is packed into one long inline Python line with names j, s and p" }
+      - { file: deploy/backup.sh, line: 13, why: "the function name on says little, and it builds variable names for indirect expansion, so it needs a second read" }
+      - { file: deploy/backup.sh, line: 70, why: "compgen -G is used to test whether one known file exists" }
+  simple:
+    level: 4
+    reasons:
+      - { file: deploy/backup.sh, line: 66, why: "a hand-made scheduler with marker files, a retry sleep and a catch-up rule" }
+      - { file: deploy/backup.sh, line: 78, why: "the extra prune call in the loop can be removed" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "a Kubernetes Job is patched by inline Python on the host instead of being declared in a manifest or made with kubectl's own means" }

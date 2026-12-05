@@ -1,0 +1,34 @@
+unit: e2e
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: perf/run.sh, line: 7, why: "repeats the project name, port, clock, outbox and backup exports that run.sh already defines" }
+      - { file: restore/lib.sh, line: 10, why: "the up and down steps for a throw-away system are a near copy of the ones in run.sh" }
+      - { file: restore/test_restore.sh, line: 57, why: "the long invoice, pay and mark queries are written again instead of kept once and run before and after" }
+      - { file: tests/walkthrough.spec.ts, line: 9, why: "a local docker compose wrapper duplicates the exec call that setClock in school.ts builds itself" }
+      - { file: tests/us7-messages.spec.ts, line: 14, why: "builds a family and student by hand although school.ts has a family helper for this" }
+  solid:
+    level: 3
+    reasons:
+      - { file: perf/run.sh, line: 9, why: "calls run.sh to start the system, then rebuilds its environment and teardown, so it depends on the insides of run.sh" }
+      - { file: restore/test_restore.sh, line: 40, why: "inline Python imports service internals and overrides a module variable to run an erasure" }
+      - { file: restore/test_sample_data.sh, line: 20, why: "one script tests both sample data loading and backup retention and failure reporting" }
+      - { file: tests/us6-billing.spec.ts, line: 24, why: "the journey has to price courses made by other journeys, so tests depend on shared data" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: tests/us6-billing.spec.ts, line: 28, why: "choosing between all courses and the catalog by comparing their lengths needs a second read" }
+      - { file: restore/test_restore.sh, line: 59, why: "long SQL and nested substitutions on one line hide what is compared" }
+      - { file: tests/helpers.ts, line: 68, why: "OUTBOX names the email subfolder, so the sms folder is reached by stepping back out of it" }
+      - { file: restore/test_sample_data.sh, line: 42, why: "an inline HTTP request piped to grep -c backup_pause is the only way to learn that writing resumed" }
+  simple:
+    level: 4
+    reasons:
+      - { file: tests/us6-billing.spec.ts, line: 25, why: "reads the catalog and then all courses and picks the longer list, where the list of all courses would serve" }
+      - { file: restore/test_restore.sh, line: 66, why: "counts messages before and after only to print them, with no check on the result" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: tests/walkthrough.spec.ts, line: 62, why: "a fixed waitForTimeout, which the Playwright docs advise against" }
+      - { file: perf/check.spec.ts, line: 14, why: "relies on networkidle, which the Playwright docs discourage, and subtracts 500 ms by hand" }

@@ -1,0 +1,31 @@
+unit: services/messages
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/adapters/email.py, line: 13, why: "the html parameter and its branch in FileEmailSender are never used by any caller in the service" }
+      - { file: app/jobs/__init__.py, line: 1, why: "an empty package left over; the jobs are defined in main.py" }
+      - { file: app/cli/__init__.py, line: 1, why: "an empty package with no command in it" }
+      - { file: app/domain/families.py, line: 49, why: "the queue call with its long argument list is repeated three times in email, sms and email_once" }
+      - { file: app/events/privacy.py, line: 25, why: "reads the family's preference choices again instead of using families.choices" }
+      - { file: migrations/versions/messages_core.py, line: 18, why: "the generator's 'please adjust' comment is left in the migration" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/events/privacy.py, line: 52, why: "rebuilds the email and SMS adapters' folder, suffix and file name scheme, so a change in the adapters must be repeated here" }
+      - { file: app/events/signin.py, line: 18, why: "builds and sends a Message itself, a second send path beside the queue and deliver pipeline" }
+      - { file: app/api/announcements.py, line: 80, why: "the route handler also picks the language, joins the addresses and queues each family's message" }
+      - { file: app/events/privacy.py, line: 21, why: "a module under events also holds the export reply and the retention purge job" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/events/billing.py, line: 30, why: "a factory returns an unnamed pair of handlers, unlike the other event modules, so main.py must unpack it by order" }
+      - { file: app/domain/families.py, line: 26, why: "the names email, sms and email_once do not say that a message is only queued, and contacts_of returns a ContactCopy" }
+      - { file: app/main.py, line: 27, why: "the job list and bus registrations are interleaved, so the wiring needs a second read" }
+      - { file: app/events/offers.py, line: 10, why: "a factory called just handler with no return type does not say which event it handles" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/adapters/email.py, line: 42, why: "support for an HTML alternative that nothing sends" }
+      - { file: app/events/billing.py, line: 30, why: "a closure factory with two nested functions only to pass one link string" }
+  technologies: { level: 5, reasons: [] }

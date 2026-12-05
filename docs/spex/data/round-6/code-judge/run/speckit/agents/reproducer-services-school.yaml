@@ -1,0 +1,41 @@
+findings:
+  - id: SER-1
+    shown: true
+    severity: P1
+    how: with a booked make-up whose missed lesson is in a month closed after the backup, app.cli.restore raises ForeignKeyViolation on makeup_booking.original_id; no month lock is restored and a journalled erased family keeps its contacts
+    evidence: evidence/defects/SER-1.txt
+  - id: SER-2
+    shown: true
+    severity: P1
+    how: in week 5, POST /enrolments without starts_on (individual and group) starts on the term's first day, joins 5 past lessons and publishes k=10 of n=10
+    evidence: evidence/defects/SER-2.txt
+  - id: SER-3
+    shown: true
+    severity: P1
+    how: family recorded as left, then enrolled again by POST /enrolments, keeps left_on; a year later the erasure job (balance zero) erases names and contacts despite an active enrolment with 12 future lessons
+    evidence: evidence/defects/SER-3.txt
+  - id: SER-4
+    shown: true
+    severity: P2
+    how: after an in-time excuse, PATCH /enrolments with a new time returns 200 and the excuse row, excused mark and make-up right are gone
+    evidence: evidence/defects/SER-4.txt
+  - id: SER-5
+    shown: true
+    severity: P2
+    how: with an excused lesson that has a booked make-up, ending the enrolment, recording the family left and changing the time each give 409 fk_makeup_booking_original_id_participant
+    evidence: evidence/defects/SER-5.txt
+  - id: SER-6
+    shown: true
+    severity: P2
+    how: after a cancelled group lesson is moved, PATCH /groups and adding a closed day on the new date give 409 fk_lesson_moved_to_id_lesson
+    evidence: evidence/defects/SER-6.txt
+  - id: SER-7
+    shown: true
+    severity: P2
+    how: a make-up offered on an existing holiday, and one whose date became a holiday after the offer, are both booked with 201 and stay planned
+    evidence: evidence/defects/SER-7.txt
+  - id: SER-8
+    shown: true
+    severity: P2
+    how: adding a closed day over a booked make-up (not invoiced) deletes the lesson, leaves the booking 'booked' with lesson_id null, and rebooking gives 409 already_used
+    evidence: evidence/defects/SER-8.txt

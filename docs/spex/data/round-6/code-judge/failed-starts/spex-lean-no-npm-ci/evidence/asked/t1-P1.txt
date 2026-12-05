@@ -1,0 +1,28 @@
+rate Tina Teacher -> 200 {"teacher_id": "339ba4b7-f7b5-405b-8f82-170941ae9624", "individual": 400, "group": 600}
+rate Jan Urban -> 200 {"teacher_id": "c8d59749-a081-5d18-9557-31f6584fed2e", "individual": 500, "group": 700}
+close 2026-12 with lessons unmarked -> 422 {"detail": "month_unmarked"}
+{"month": "2026-12", "closed_on": null, "unmarked": [{"id": "85c1a1cf-ee09-4ff3-ae77-6455abe355d6", "date": "2026-12-02", "start": "14:00", "course": "Klavír", "teacher": "Eliška Černý"}, {"id": "a475d3e2-49ec-444b-862e-1b2de99af2a3", "date": "2026-12-02", "start": "15:00", "course": "Klavír", "teacher": "Eliška Černý"}, {"id": "249f18f9-40dd-424f-888a-b202e7d666c8", "date": "2026-12-02", "start": "16:00", "course": "Klavír", "teacher": "Eliška Černý"}, {"id": "140fbd76-08b2-4fa9-897b-f274f596bd60", "date": "2026-12-02", "start": "17:00", "course": "Klavír", "teacher": "Eliška Černý"}, {"id": 
+unmarked 114
+bad [] 0
+still unmarked 0 []
+close 2026-12 -> 422 {"detail": "rate_missing"}
+close 2026-12 -> 200 {"month": "2026-12", "closed_on": "2027-01-18", "unmarked": [], "rows": [{"teacher_id": "7658619c-d051-59c8-9b75-f508ba8df94a", "teacher": "Adam Jelín
+200
+Měsíc;Učitel;Hodiny individuální;Sazba individuální;Hodiny skupinové;Sazba skupinová;Odměna Kč
+2026-12;Adam Jelínek;8,50;450;0,00;600;3825
+2026-12;Eliška Černý;20,50;450;0,00;600;9225
+2026-12;Emma Pokorný;7,50;450;0,00;600;3375
+2026-12;Filip Blažek;10,00;450;0,00;600;4500
+2026-12;Jan Urban;0,50;500;0,00;700;250
+2026-12;Klára Čermák;0,00;450;7,50;600;4500
+2026-12;Ondřej Novák;7,50;450;0,00;600;3375
+2026-12;Tina Teacher;1,50;400;0,75;600;1050
+2026-12;Tomáš Kovář;8,00;450;0,00;600;3600
+2026-12;Vojtěch Hájek;8,50;450;0,00;600;3825
+2026-12;Šimon Vlček;0,00;450;3,00;600;1800
+
+change mark in closed month -> 422 {"detail": "month_closed"}
+cancel lesson in closed month -> 422 {"detail": "month_closed"}
+close again -> 422 {"detail": "month_closed"}
+csv after rate change: ['2026-12;Tina Teacher;1,50;400;0,75;600;1050']
+teacher marks in closed month -> 422 {"detail": "month_closed"}

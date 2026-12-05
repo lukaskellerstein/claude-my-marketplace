@@ -1,0 +1,17 @@
+cmd: docker run --rm --network none cj6speckit-backup:latest sh < helpers/ops1.sh  (image backup.sh equals the tree's)
+$ backup.sh list
+2026-10-25T020000  complete
+2026-10-30T020000  complete
+2026-11-03T020000  complete
+$ backup.sh now
+wget: bad address 'identity:8000'
+wget: bad address 'identity:8000'
+wget: bad address 'school:8000'
+wget: bad address 'billing:8000'
+wget: bad address 'messages:8000'
+2026-12-04 10:44:19 backup FAILED: the services did not become quiet
+exit 1
+$ backup.sh list
+copies left: 0
+{"ok": false, "at": "2026-12-04T10:44:19+0000", "last_ok": "", "error": "the services did not become quiet"}
+WRONG: the backup failed (pause call), yet prune had already deleted all three complete copies; none is left and no new one exists.

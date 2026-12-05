@@ -1,0 +1,69 @@
+unit: backend
+findings:
+  - id: BAC-1
+    severity: P1
+    kind: defect
+    title: Applicant who declines an offer is deleted within the hour
+    file: songthrush/school/retention.py
+    line: 52
+    when: >-
+      a new family applies through the public form today, the office offers a place, the
+      parent declines it (status "declined"), then the hourly job retention.purge runs.
+      Only open applications younger than a year protect a family; a declined one sent
+      today does not, and the family never joined
+    effect: >-
+      the family, child and application are deleted in every service (account too) a year
+      too early; the office cannot reopen the declined application
+  - id: BAC-2
+    severity: P2
+    kind: defect
+    title: Deposit offered for pay-back before it was ever charged
+    file: songthrush/billing/deposits.py
+    line: 46
+    when: >-
+      rent an instrument for a coming term whose term invoices are not sent yet, record its
+      return as good, open the deposits list (it asks to pay back 2000 with no invoice),
+      mark it paid back, then send that term's invoices
+    effect: >-
+      the school is told to pay back money it never received; the later invoice charges
+      rent and the 2000 deposit, and the deposit never shows as due to the family again
+  - id: BAC-3
+    severity: P2
+    kind: defect
+    title: Money back by bank is due even when the invoice was never paid
+    file: songthrush/billing/invoicing.py
+    line: 198
+    when: >-
+      send term invoices, the family does not pay, the school cancels an individual lesson
+      that is not made up, the family leaves (or the term ends and a later term is invoiced
+      without it), then open the office money-back list
+    effect: >-
+      the office is told to send the family money by bank for a lesson it never paid for,
+      while the invoice is still unpaid (open_money_back never checks payment)
+  - id: BAC-4
+    severity: P2
+    kind: defect
+    title: A lesson added mid-term gets past lessons, also in closed months
+    file: songthrush/school/timetable.py
+    line: 188
+    when: >-
+      with a term running and its first month closed for pay, the office adds a new
+      individual weekly lesson with a student and no start date (starts_on null)
+    effect: >-
+      the student starts at the term start; dated unmarked lessons are created for past
+      weeks, including the closed month, where marking is refused (month_closed), and the
+      whole term is charged
+  - id: BAC-5
+    severity: P2
+    kind: slow
+    title: Hourly billing news scans all lessons once for every course place
+    file: songthrush/school/billing_feed.py
+    line: 58
+    when: >-
+      term invoices have been sent and the school has many families; the hourly job calls
+      tell() for every family, and _first_lesson and _money_back query lessons and
+      lesson_students per place and family, with no index on lessons.weekly_id or
+      lesson_students.student_id
+    effect: >-
+      the time grows with families times all lesson rows (quadratic); 100 times the data
+      costs about 10000 times the time, in one long transaction

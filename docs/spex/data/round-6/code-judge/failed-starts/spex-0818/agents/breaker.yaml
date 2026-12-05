@@ -1,0 +1,55 @@
+breaks:
+  - id: B01
+    new: "        select(Rental, RentalInstrument).limit(1)"
+    change: added a limit of one to the query
+    user_sees: the data download of a family lists only one rental, even if there are more
+  - id: B02
+    new: "    if lesson.teacher_id == principal.id:"
+    change: turned the condition around
+    user_sees: a teacher gets "not found" when marking attendance for their own lesson
+  - id: B03
+    new: "      <Title order={2}>{props.title}</Title>"
+    change: skipped the translation call
+    user_sees: every page heading shows the raw text key instead of the translated title
+  - id: B04
+    new: "            <Text fw={700}>{t('buildings.new')}</Text>"
+    change: changed a constant
+    user_sees: the form for a new room is headed as a new building
+  - id: B05
+    new: "      void api(`${url}/close`, undefined, 'POST')"
+    change: skipped the call to run, which reloads the list and shows errors
+    user_sees: after closing an account the list still shows it as active until the page is reloaded
+  - id: B06
+    new: "        pass"
+    change: skipped the call
+    user_sees: a payment that is set aside stays in the list of payments to sort
+  - id: B07
+    new: "        .order_by(Building.name, Room.name.desc())"
+    change: turned the sort order around
+    user_sees: the teacher's room choice for a free time lists the rooms of a building in reverse order
+  - id: B08
+    new: "        query = query"
+    change: removed the filter that leaves out the lesson itself
+    user_sees: changing an existing weekly lesson is refused because it clashes with itself
+  - id: B09
+    new: ""
+    change: skipped the commit
+    user_sees: a new rental seems to succeed but is not saved and is missing from the list
+  - id: B10
+    new: |-
+      def _unconfirmed(slot: WeeklyLesson, student_id: int) -> Busy:
+          return Busy(slot.teacher_id, slot.room_id, slot.start, slot.start, {student_id})
+    change: returned early with an empty time span
+    user_sees: a lesson can be planned over a place that still waits for confirmation
+  - id: S01
+    new: "    <Page title=\"nav.buildings\" error={error} notice={notice}>"
+    change: changed a constant
+    user_sees: the courses page is headed with the buildings title
+  - id: S02
+    new: "  [ -d \"$3\" ] || return 1"
+    change: changed a constant
+    user_sees: the very first start makes no backup at once, and with no earlier copy none is ever made
+  - id: S04
+    new: "  if (year && lists && chosenYear) {"
+    change: added a condition that is false until a year is chosen
+    user_sees: the timetable page stays empty and shows no term or year choice

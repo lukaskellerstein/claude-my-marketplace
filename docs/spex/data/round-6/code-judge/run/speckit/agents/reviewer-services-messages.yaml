@@ -1,0 +1,43 @@
+unit: services/messages
+findings:
+  - id: SER-1
+    severity: P2
+    kind: defect
+    title: Erasing one family deletes another family's messages when they share an email
+    file: services/messages/app/events/privacy.py
+    line: 65
+    when: >-
+      1) deliver school.family_changed for families A and B that both list the contact
+      parent@example.test; 2) send both a message (for example a lessons_cancelled for each) and
+      run delivery; 3) deliver school.family_erased for family A
+    effect: >-
+      the query matches family_id == A or recipient in A's addresses, with no limit to rows without
+      a family, so family B's message rows and outbox files for the shared address are deleted too;
+      B loses its history and export data, and any of B's still pending messages are never sent
+  - id: SER-2
+    severity: P2
+    kind: defect
+    title: Two addresses that differ only in punctuation get one email file
+    file: services/messages/app/adapters/email.py
+    line: 24
+    when: >-
+      1) a family has the contacts jan_novak@example.test and jan-novak@example.test (or a+b@ and
+      a-b@); 2) deliver an invoice_issued event for it; 3) run deliver_pending
+    effect: >-
+      safe_key turns both message keys into the same file name, write_once returns without writing
+      the second one, and that message is still marked "written", so one parent never gets it and
+      the office sees no failure
+  - id: SER-3
+    severity: P2
+    kind: slow
+    title: Every send and every removal scans the whole outbox folder
+    file: services/messages/app/adapters/email.py
+    line: 24
+    when: >-
+      1) fill outbox/email with N already written files (family messages are never purged);
+      2) queue N new messages (for example school announcements) and run deliver_pending until
+      empty; 3) repeat with 100 times N and compare the time
+    effect: >-
+      write_once globs the whole folder for each message (and privacy._remove at privacy.py:54 does
+      the same for each removed message), so the time grows with messages times files; 100 times
+      the data costs about 10000 times the time, and delivery and erasure slow down steadily

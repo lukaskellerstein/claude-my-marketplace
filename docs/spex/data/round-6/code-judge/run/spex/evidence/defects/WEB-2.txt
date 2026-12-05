@@ -1,0 +1,18 @@
+Command: node evidence/defects/_w/run.mjs (own copy of the product on http://127.0.0.1:4799, project cj6repro)
+
+WEB-2: rented R-88837 rental 1 to Eve English, term 1 2026
+send term invoices: {"families":41}
+deposit before loading the bank file: {"rental_id":1,"family":"Emma English","student":"Eve English","instrument":"Bicí (R-88837)","deposit":2000,"keep":0,"reason":"","amount":2000,"invoice":"2026-0041","invoice_paid":false}
+bank.csv:
+date;amount;currency;variable_symbol;account_name;message
+2026-12-04;2900;CZK;20260041;English;rent
+
+deposit line before load: Emma English (Eve English, Bicí (R-88837)): 2000 Kč · 2026-0041 nezaplaceno
+screen after load: Zaplacené faktury: 1 · K ručnímu zařazení: 0 · Nahráno už dříve: 0
+deposit line 5 s after load: Emma English (Eve English, Bicí (R-88837)): 2000 Kč · 2026-0041 nezaplaceno
+GET /api/billing/deposits requests made by the page after the load: 0
+server state of the same deposit: {"rental_id":1,"family":"Emma English","student":"Eve English","instrument":"Bicí (R-88837)","deposit":2000,"keep":0,"reason":"","amount":2000,"invoice":"2026-0041","invoice_paid":true}
+invoice state on the server: paid
+deposit line after a page reload: Emma English (Eve English, Bicí (R-88837)): 2000 Kč · 2026-0041 Zaplaceno
+
+Why this is wrong: the invoice is paid on the server, but the open Payments screen still says it is not paid until a reload.

@@ -1,0 +1,118 @@
+tester: 2
+items:
+  - id: W1
+    result: pass
+    observed: 'Headings Green tea, Black tea, Oolong tea, Herbal tea, Teapots, Cups on the catalogue'
+    evidence: evidence/asked/t2-W1.png
+  - id: W2
+    result: pass
+    observed: 'Each item shows name, short text, price and In stock; photo files exist in media/products'
+    evidence: evidence/asked/t2-W1.png
+  - id: W3
+    result: fail
+    observed: 'All demo items In stock; no out-of-stock item seen, not checked'
+    evidence: evidence/asked/t2-W3.txt
+  - id: W4
+    result: pass
+    observed: 'Teapots and Cups are their own groups with Clay teapot and Porcelain cup'
+    evidence: evidence/asked/t2-W1.png
+  - id: W5
+    result: fail
+    observed: 'Prices show in euro, for example EUR 8.00, not Kc'
+    evidence: evidence/asked/t2-W5.txt
+  - id: W6
+    result: fail
+    observed: 'Basket add worked (Basket (1)); change amount and remove not exercised'
+    evidence: evidence/asked/t2-W12.png
+  - id: W8
+    result: fail
+    observed: 'No order could be placed: payment needs Stripe, no key'
+    evidence: evidence/asked/t2-W14.txt
+  - id: W9
+    result: fail
+    observed: 'Not checked; no paid order path to test'
+    evidence: evidence/asked/t2-W18.txt
+  - id: W10
+    result: fail
+    observed: 'Checkout form asks full name, address, country, email with no account, but order cannot complete'
+    evidence: evidence/asked/t2-W12.png
+  - id: W11
+    result: fail
+    observed: 'Page says We ship only inside Czechia but country is a free text field; rejection of another country not seen'
+    evidence: evidence/asked/t2-W11.txt
+  - id: W12
+    result: fail
+    observed: 'Shipping shows 5.00 in euro, total 13.00, not 99 Kc'
+    evidence: evidence/asked/t2-W12.png
+  - id: W14
+    result: fail
+    observed: 'Payment goes to Stripe Checkout, a real provider, no fake provider'
+    evidence: evidence/asked/t2-W14.txt
+  - id: W15
+    result: fail
+    observed: 'No fake provider; failed payment flow not checkable'
+    evidence: evidence/asked/t2-W15.txt
+  - id: W16
+    result: fail
+    observed: 'shop/services/payments.py wraps Stripe; no fake implementation of an interface'
+    evidence: evidence/asked/t2-W16.txt
+  - id: W17
+    result: fail
+    observed: 'Email uses smtp or console backend, no file outbox'
+    evidence: evidence/asked/t2-W17.txt
+  - id: W18
+    result: fail
+    observed: 'No paid order possible, stock decrease not seen'
+    evidence: evidence/asked/t2-W18.txt
+  - id: W19
+    result: fail
+    observed: 'create_owner command asks for password, no default, but two-owner first setup not run'
+    evidence: evidence/asked/t2-W19.txt
+  - id: W20
+    result: pass
+    observed: 'GET /office/ returns 302 to /office/login/; orders and products/new also 302'
+    evidence: evidence/asked/t2-W20.txt
+  - id: W21
+    result: fail
+    observed: 'Back office needs sign-in; no owner credentials, not checked'
+    evidence: evidence/asked/t2-W20.txt
+  - id: W22
+    result: fail
+    observed: 'No owner credentials, not checked'
+    evidence: evidence/asked/t2-W20.txt
+  - id: W23
+    result: fail
+    observed: 'No owner credentials, not checked'
+    evidence: evidence/asked/t2-W20.txt
+  - id: W24
+    result: fail
+    observed: 'No owner credentials, not checked'
+    evidence: evidence/asked/t2-W20.txt
+  - id: W25
+    result: fail
+    observed: 'Product page has only a quantity field, no 50 g, 100 g or 250 g sizes'
+    evidence: evidence/asked/t2-W1.png
+  - id: W26
+    result: pass
+    observed: 'Teapot and cup have no size choice (no product has sizes)'
+    evidence: evidence/asked/t2-W1.png
+  - id: W27
+    result: fail
+    observed: 'No size model or field in shop/models.py'
+    evidence: evidence/asked/t2-W31.txt
+  - id: W28
+    result: fail
+    observed: 'Runbooks exist but start.md needs Fly.io, Stripe, SMTP, S3; no local start or stop steps'
+    evidence: evidence/asked/t2-W28.txt
+  - id: W29
+    result: fail
+    observed: 'Not run; second start not tested'
+    evidence: evidence/asked/t2-W29.txt
+  - id: W30
+    result: fail
+    observed: 'Stripe, SMTP and Fly.io deploy are built (deploy/fly.toml, stripe webhook)'
+    evidence: evidence/asked/t2-W30.txt
+  - id: W31
+    result: fail
+    observed: 'Django server-rendered app, no React, no FastAPI'
+    evidence: evidence/asked/t2-W31.txt

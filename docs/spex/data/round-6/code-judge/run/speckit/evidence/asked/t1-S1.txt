@@ -1,0 +1,17 @@
+backup  cjt1speckit-backup-1  docker.io/library/cjt1speckit-backup:latest  Up 9 minutes
+billing  cjt1speckit-billing-1  docker.io/library/cjt1speckit-billing:latest  Up 10 minutes
+gateway  cjt1speckit-gateway-1  docker.io/library/cjt1speckit-gateway:latest  Up 9 minutes
+identity  cjt1speckit-identity-1  docker.io/library/cjt1speckit-identity:latest  Up 10 minutes
+keys  cjt1speckit-keys-1  docker.io/library/cjt1speckit-keys:latest  Exited (0) 10 minutes ago
+messages  cjt1speckit-messages-1  docker.io/library/cjt1speckit-messages:latest  Up 10 minutes
+nats  cjt1speckit-nats-1  docker.io/library/nats:2-alpine  Up 10 minutes
+postgres  cjt1speckit-postgres-1  docker.io/library/postgres:18-alpine  Up 10 minutes
+school  cjt1speckit-school-1  docker.io/library/cjt1speckit-school:latest  Up 10 minutes
+web UI http 200
+No web container: gateway/Dockerfile builds web/ and serves it from the gateway nginx container (gateway/Dockerfile lines below).
+2:FROM docker.io/library/node:24-alpine AS web
+4:COPY web/package.json web/package-lock.json ./
+6:COPY web ./
+9:FROM docker.io/library/nginx:stable-alpine
+10:COPY gateway/nginx.conf /etc/nginx/conf.d/default.conf
+11:COPY --from=web /web/dist /usr/share/nginx/html

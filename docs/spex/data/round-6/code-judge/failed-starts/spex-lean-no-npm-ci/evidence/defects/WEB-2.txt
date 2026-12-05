@@ -1,0 +1,5 @@
+Command: browser (Playwright), office on /payments with three unmatched bank rows (100, 200, 300 CZK). In row 1 (100 CZK) chose invoice 2026-0041, ticked "uznat jako zaplacenou i při menší částce", typed note "poznamka k platbe A", pressed Přiřadit (POST assign 200, settle true).
+After reload, top row = 3. 9. 2026 | 200 CZK | Druhy Platce: settle=true, note="poznamka k platbe A" (never touched; invoice select showed the placeholder).
+Pressed Uzavřít on that row without typing: sent {"note":"poznamka k platbe A"}; response: account_name "Druhy Platce", status "closed", note "poznamka k platbe A".
+Then the next row (300 CZK, Treti Platce) also showed settle=true, note="poznamka k platbe A".
+Why wrong: choices and the note of one payment are shown on, and saved with, a different payment. Screenshot: WEB-2.png

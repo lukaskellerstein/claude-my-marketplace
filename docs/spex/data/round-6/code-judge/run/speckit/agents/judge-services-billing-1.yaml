@@ -1,0 +1,30 @@
+unit: services/billing
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/api/instruments.py, line: 122, why: "rentals are loaded with a hand-written get and not_found check, while the same file and others use get_or_404" }
+      - { file: migrations/versions/billing_invoices.py, line: 18, why: "the generator's 'please adjust' comment is left in the migration" }
+      - { file: app/domain/invoicing.py, line: 218, why: "joining or listing family contact names is written here and again in app/api/invoices.py contacts" }
+  solid:
+    level: 3
+    reasons:
+      - { file: app/api/statements.py, line: 36, why: "the route handler does upload checks, locking, duplicate detection, matching, row storage and payment in one function" }
+      - { file: app/api/months.py, line: 48, why: "the month close rule (bus request, pay computation, persistence, journal, audit) lives in the route and not in the domain" }
+      - { file: app/api/reports.py, line: 9, why: "one router imports the response builder of another router module" }
+      - { file: app/domain/journal.py, line: 27, why: "a mutable module global that main.py and cli/restore.py must set from outside; when unset, writes are silently skipped" }
+      - { file: app/events/privacy.py, line: 135, why: "the retention purge job and the data export sit in the events package together with an event handler" }
+      - { file: app/api/cards.py, line: 83, why: "the router reads and changes the fake provider's FakeCard table directly, past the CardProvider interface" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/api/statements.py, line: 62, why: "a dict comprehension filtered by identity over all invoices only to build a zero or one entry map" }
+      - { file: app/api/invoices.py, line: 190, why: "/unpaid means overdue by thirty days, while /reports/unpaid means every open invoice; the same name misleads" }
+      - { file: app/domain/invoicing.py, line: 126, why: "'terms' maps enrolment ids to copy, price and lesson counts, in a module where term means a school term" }
+      - { file: app/domain/invoicing.py, line: 45, why: "priced is an unnamed five-element tuple that needs a comment to decode" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/domain/charges.py, line: 63, why: "money_back only forwards to _share and adds nothing" }
+      - { file: app/domain/documents.py, line: 52, why: "symbol and escape are passed in as callables although the only caller always passes the same two functions" }
+  technologies: { level: 5, reasons: [] }

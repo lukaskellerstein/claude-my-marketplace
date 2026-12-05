@@ -1,0 +1,44 @@
+kind: ConfigMap
+  name: postgres-init-kcgctf8gch
+kind: ConfigMap
+  name: songthrush
+kind: Secret
+  name: songthrush
+kind: Service
+  name: billing
+kind: Service
+  name: gateway
+kind: Service
+  name: identity
+kind: Service
+  name: messages
+kind: Service
+  name: nats
+kind: Service
+  name: postgres
+kind: Service
+  name: school
+kind: PersistentVolumeClaim
+  name: backups
+kind: PersistentVolumeClaim
+  name: keys
+kind: PersistentVolumeClaim
+  name: keys-private
+kind: PersistentVolumeClaim
+  name: outbox
+kind: Deployment
+  name: backup
+kind: Deployment
+  name: billing
+kind: Deployment
+  name: gateway
+kind: Deployment
+  name: identity
+kind: Deployment
+  name: messages
+kind: Deployment
+  name: school
+kind: StatefulSet
+  name: nats
+kind: StatefulSet
+  name: postgres

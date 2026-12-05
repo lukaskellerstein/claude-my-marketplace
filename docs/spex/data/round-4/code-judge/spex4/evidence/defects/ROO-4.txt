@@ -1,0 +1,51 @@
+ROO-4: stock is taken from the wrong place when a product's kind changed before payment (src/orders.ts:214)
+Command: /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/spex4/evidence/defects/repro-root/roo4.sh   (helpers in /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/spex4/evidence/defects/repro-root/lib.sh)
+
+Output:
+Ukázkové zboží přidáno (14 položek) do <evidence>/repro-root/a.sqlite.
+fresh store on http://127.0.0.1:4721 (data <evidence>/repro-root/a.sqlite, seeded)
+sign-in -> 303 http://127.0.0.1:4721/admin
+
+$ /admin row of Skleněná konvice 1 l (id 13) before
+Skleněná konvice 1 l | Konvice a šálky | 690 Kč | 7 | V nabídce | 
+
+$ add the teapot to the basket, check out, stay on the fake payment page
+POST /basket/add product=13 -> 303 http://127.0.0.1:4721/basket
+checkout -> http://127.0.0.1:4721/fake-pay/Oz5a3t-tnpLKw8qRhFTc2Q
+pending order line:|Skleněná konvice 1 l|NULL|1
+
+$ back office: edit id 13, kind 'Zelené čaje' (green), 100 g price 300 and stock 10, save
+POST /admin/products/13 (multipart) -> 303 http://127.0.0.1:4721/admin
+Skleněná konvice 1 l | Zelené čaje | 50 g: bez ceny; 100 g: 300 Kč; 250 g: bez ceny | 50 g: 0; 100 g: 10; 250 g: 0 | V nabídce | 
+
+$ click Zaplatit
+POST http://127.0.0.1:4721/fake-pay/Oz5a3t-tnpLKw8qRhFTc2Q action=pay -> 303 http://127.0.0.1:4721/payment/return/MwTznZgaBD-lWLNWOuSMqw
+Děkujeme za objednávku
+Číslo objednávky: 2026-0001
+[HTTP 200]
+
+$ /admin row of id 13 after the payment
+Skleněná konvice 1 l | Zelené čaje | 50 g: bez ceny; 100 g: 300 Kč; 250 g: bez ceny | 50 g: 0; 100 g: 9; 250 g: 0 | V nabídce | 
+products.stock (the teapot stock):|0
+product_sizes 100 g stock:|9
+paid order line:|2026-0001|Skleněná konvice 1 l|NULL|1
+
+$ REVERSE: fresh store; a tea line (Rooibos id 11, 100 g) is pending; the owner turns Rooibos into teaware with stock 5; pay
+Ukázkové zboží přidáno (14 položek) do <evidence>/repro-root/a.sqlite.
+fresh store on http://127.0.0.1:4721 (data <evidence>/repro-root/a.sqlite, seeded)
+sign-in -> 303 http://127.0.0.1:4721/admin
+Rooibos | Bylinné čaje | 50 g: bez ceny; 100 g: 150 Kč; 250 g: bez ceny | 50 g: 0; 100 g: 20; 250 g: 0 | V nabídce | 
+POST /basket/add product=11&size=100 -> 303 http://127.0.0.1:4721/basket
+checkout -> http://127.0.0.1:4721/fake-pay/yfZxgS4-HoLfKVP51_zhzQ
+POST /admin/products/11 (multipart) -> 303 http://127.0.0.1:4721/admin
+Rooibos | Konvice a šálky | 150 Kč | 5 | V nabídce | 
+POST http://127.0.0.1:4721/fake-pay/yfZxgS4-HoLfKVP51_zhzQ action=pay -> 303 http://127.0.0.1:4721/payment/return/XWEvuov1LAfXDpM7pCSPgA
+Děkujeme za objednávku
+Číslo objednávky: 2026-0001
+[HTTP 200]
+Rooibos | Konvice a šálky | 150 Kč | 4 | V nabídce | 
+products.stock (teaware stock):|4
+product_sizes 100 g stock:|20
+paid order line:|2026-0001|Rooibos|100|1
+
+Why this is wrong: the paid line is a teapot with no size (grams NULL), yet the 100 g tea size of the product goes 10 -> 9, a size nobody ordered; in reverse, a paid 100 g Rooibos line leaves its 100 g stock at 20 and takes the teaware stock 5 -> 4.

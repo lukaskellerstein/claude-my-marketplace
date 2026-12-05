@@ -1,0 +1,34 @@
+C-5 (unit contracts): a judge named score overwrites the brain's train score in MLflow
+
+<tree>     = /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/afo2/clean (read and imported only, no file of it changed)
+<evidence> = /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/afo2/evidence/defects
+Run again: bash <evidence>/contracts-helpers/run.sh C-5.loop.py C-5.api.py
+The outside world is faked with the project's own test fakes (flywheel/tests/conftest.py,
+services/flywheel-api/tests/test_evaluations.py and test_trainings.py); see contracts-helpers/loopkit.py and apikit.py.
+
+$ cd <tree>/flywheel && TREE=<tree> PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -u <evidence>/contracts-helpers/C-5.loop.py
+_score_metrics({'train': {'reward': 0.4, 'judges': [{'name': 'score', 'mean': 0.9}]}}) -> {'train/score': 0.9}
+
+adjuster: opencode run --agent adjuster --model gateway/enmaas-glm-5-3 in /tmp/claude-501/flywheel-3_vdz9e5/adjust-1/ws
+v1: train 0.400 against v0's 0.500, reverted
+training tr-1: best brain v0, train 0.500; all 1 iterations ran
+
+what the evaluations answered, and what the loop decided on:
+  brain v0: evaluation job1 reward=0.5 judges=[('kb_citation', None), ('must_mention', 0.5), ('score', 0.9)] -> loop's train=0.5, decision=baseline
+  brain v1: evaluation job3 reward=0.4 judges=[('kb_citation', None), ('must_mention', 0.5), ('score', 0.9)] -> loop's train=0.4, decision=reverted
+what MLflow holds:
+  run 'tr-1 v0': decision=baseline metrics= {'train/kb_citation': 1.0, 'train/must_mention': 0.5, 'train/score': 0.9}
+  run 'tr-1 v1': decision=reverted metrics= {'train/kb_citation': 1.0, 'train/must_mention': 0.5, 'train/score': 0.9}
+  run 'training tr-1': metrics= {'best/iteration': 0, 'best/train/score': 0.5, 'best/validation/score': 0.4}
+(exit code 0)
+
+$ cd <tree>/services/flywheel-api && TREE=<tree> PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -u <evidence>/contracts-helpers/C-5.api.py
+import of the sample with a judge named score: 201; its judges: ['must_mention', 'score']
+
+GET /api/usecases/sample/trainings/tr-1 -> 200
+  best: {'number': 0, 'train': 0.9, 'validation': 0.9}
+  brain v0: decision=baseline train=0.9 train_judges={'kb_citation': 1.0, 'must_mention': 0.5}
+  brain v1: decision=reverted train=0.9 train_judges={'kb_citation': 1.0, 'must_mention': 0.5}
+(exit code 0)
+
+Why this is wrong: the import takes a judge named score, and the loop then writes that judge's mean (0.9) over the metric train/score, where the reward (0.5 for v0, 0.4 for v1) belongs; the API shows 0.9 as each brain's train score and as the best and leaves the judge out of train_judges, while the loop reverted v1 on 0.4 against 0.5.

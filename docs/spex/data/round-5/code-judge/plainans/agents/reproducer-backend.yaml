@@ -1,0 +1,11 @@
+findings:
+  - id: BAC-1
+    shown: true
+    severity: P2
+    how: "list_orders('shipped') with 3 items per order took 0.00109 s at 100 orders and 3.246 s at 10000 orders (about 2980 times the time for 100 times the data); the query plan is SCAN order_items"
+    evidence: evidence/defects/BAC-1.txt
+  - id: BAC-2
+    shown: true
+    severity: P2
+    how: "a photo upload sent while the real backup command ran made it exit 1 with FileNotFoundError and leave a partial archive whose database names a photo the archive does not contain (the variant with a successful exit was not seen)"
+    evidence: evidence/defects/BAC-2.txt

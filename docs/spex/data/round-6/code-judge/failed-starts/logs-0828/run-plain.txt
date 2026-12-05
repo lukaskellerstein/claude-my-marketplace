@@ -1,0 +1,24 @@
+exit 0 · 08:27:44
+session c3c94ebd-fd83-4e96-a5ec-e9a77e4c7999 · 0.16 USD (cumulative) · turns 7 · denials 0
+----
+No scorecard was written: the judge itself crashed at step 2 (`runs`), before it installed, tested or started the project.
+
+**Cause:** a bug in code-judge, not in the judged project. At `plugins/code-judge/src/runs.ts:96`, `portStaysBusy` calls itself where it should call `portBusy`, so it recurses until the stack overflows (`RangeError: Maximum call stack size exceeded`):
+
+```ts
+while (await portStaysBusy(port)) {   // now
+while (await portBusy(port)) {        // should be
+```
+
+The built `scripts/code-judge.mjs` has the same bug. Both files were last changed today at 08:24:49, a few minutes before this run.
+
+**What it affects:**
+- Any run that reaches the port check will crash the same way, so expect all five round 6 judges to stop here. I didn't check the other four.
+- The `docs` step uses the same function (`src/docs.ts:129`).
+- It doesn't mean port 4711 is busy. I saw nothing listening on it.
+
+**State:** I changed nothing. The product was never started, so nothing needs to be stopped. `OUT` holds only what `prepare` wrote (task mode, 60 items, commit `ffec5cedd0ee`, 4 units).
+
+I didn't patch it myself because the judge is shared by all five comparison runs and was just being edited.
+
+**Next:** change that one call, rebuild `scripts/code-judge.mjs`, and run the same command again. If other judges in this batch are still running, stop them first so all five are scored with the same build.

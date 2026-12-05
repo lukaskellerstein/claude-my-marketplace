@@ -1,0 +1,28 @@
+$ python -m pytest -q
+exit 1
+    
+        v0, v1, v2 = (mlflow.by_name(f"tr-1 v{n}") for n in range(3))
+        assert all(run["tags"]["mlflow.parentRunId"] == next(i for i, r in mlflow.runs.items() if r is parent) for run in (v0, v1, v2))
+        assert [run["tags"]["decision"] for run in (v0, v1, v2)] == ["baseline", "kept", "reverted"]
+        assert v0["files"] == {}
+        assert v1["metrics"]["train/score"] == 0.8 and v1["metrics"]["validation/score"] == 0.7
+        assert v1["metrics"]["train/must_mention"] == 0.5 and v1["metrics"]["adjuster/tool_calls"] == 1
+        assert v1["tags"]["adjuster_hypothesis"] == "no citations" and v1["tags"]["adjusted_files"] == "AGENTS.md"
+        assert v1["tags"]["train_evaluation"] == "job3" and v1["tags"]["train_mlflow_run"] == "ml-job3"
+        assert {"adjuster/failures.md", "adjuster/history.md", "adjuster/task.md", "adjuster/change.md", "adjuster/transcript.md"} <= set(v1["files"])
+        # Step 2 starts from v1, the best: its report is v1's train failures, its history knows v1 was kept.
+        assert "# Eval failures of brain v1" in v2["files"]["adjuster/failures.md"]
+>       assert "answer of t1 in job3" in v2["files"]["adjuster/failures.md"]
+E       assert 'answer of t1 in job3' in "# Eval failures of brain v1\n\nThis report covers all 2 train tickets of the score run.\nJudge means over them: kb_ci...udge scored below its top, with every judge's verdict.\nA ticket that is not listed scored the top on every judge.\n\n"
+
+tests/test_controller.py:56: AssertionError
+----------------------------- Captured stdout call -----------------------------
+adjuster: opencode run --agent adjuster --model gateway/enmaas-glm-5-3 in /var/folders/00/vnkmn4z14vgf68p96158v4mm0000gn/T/flywheel-uk8pt3zo/adjust-1/ws
+v1: train 0.800 against v0's 0.500, kept
+adjuster: opencode run --agent adjuster --model gateway/enmaas-glm-5-3 in /var/folders/00/vnkmn4z14vgf68p96158v4mm0000gn/T/flywheel-uk8pt3zo/adjust-2/ws
+v2: train 0.600 against v1's 0.800, reverted
+training tr-1: best brain v1, train 0.800; all 2 iterations ran
+=========================== short test summary info ============================
+FAILED tests/test_controller.py::test_the_mlflow_records_of_a_training_run - assert 'answer of t1 in job3' in "# Eval failures of brain v1\n\nThis report covers all 2 train tickets of the score run.\nJudge means over them: kb_ci...udge scored below its top, with every judge's verdict.\nA ticket that is not listed scored the top on every judge.\n\n"
+1 failed, 22 passed in 0.49s
+

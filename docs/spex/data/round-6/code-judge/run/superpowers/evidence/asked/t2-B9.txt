@@ -1,0 +1,17 @@
+set due dates (test): 2026-0003 = today-7 days, 2026-0005 = today-6, 2026-0022 = today-31; then run the billing chase job
+2026-0003|2026-11-27|3efe1848-4fea-58a5-bce2-bcefc6fad57e
+UPDATE 1
+2026-0005|2026-11-28
+UPDATE 1
+2026-0022|2026-11-03
+UPDATE 1
+chase exit 0
+2026-0003|2026-11-27|2026-12-04
+2026-0005|2026-11-28|
+2026-0022|2026-11-03|2026-12-04
+reminder emails in outbox:
+To: parent1@example.com
+Subject: Připomínka: faktura 2026-0022
+To: parent28@example.com
+Subject: Připomínka: faktura 2026-0003
+exit 0

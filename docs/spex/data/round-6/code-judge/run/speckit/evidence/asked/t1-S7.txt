@@ -1,0 +1,15 @@
+== before
+identity | select count(*) from account | 72
+school | select count(*) from family | 44
+school | select count(*) from lesson | 1246
+billing | select count(*) from invoice | 45
+billing | select max(number) from invoice | 2027-0003
+$ docker compose down; docker compose up -d
+down exit 0
+up exit 0
+== after
+identity | select count(*) from account | 72
+school | select count(*) from family | 44
+school | select count(*) from lesson | 1246
+billing | select count(*) from invoice | 45
+billing | select max(number) from invoice | 2027-0003

@@ -1,0 +1,32 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/admin.py, line: 33, why: "the no-control-characters pattern and length rules repeat the Text type of app/orders.py" }
+      - { file: app/admin.py, line: 36, why: "the list of kinds is written again although db.KINDS exists, and the schema CHECK holds a third copy" }
+      - { file: app/fake_payment.py, line: 57, why: "formats hellers as CZK again, the same as _money in app/settlement.py" }
+      - { file: app/main.py, line: 45, why: "the database file name is a literal here while app/backup.py defines its own DATABASE constant" }
+      - { file: app/admin.py, line: 186, why: "the photos folder path is built again although app/main.py already builds it" }
+      - { file: app/auth.py, line: 112, why: "strips and lowercases the user name by hand, repeating the rules of the Username type" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/admin.py, line: 162, why: "route module holds SQL, file storage, image type detection and HTTP errors together" }
+      - { file: app/orders.py, line: 142, why: "the route handler itself writes the order, its lines and the stock change next to HTTP concerns" }
+      - { file: app/orders.py, line: 92, why: "uses a SQL fragment from catalogue that works only with that module's table aliases" }
+      - { file: app/settlement.py, line: 45, why: "the module for order state changes also composes the text of the confirmation email" }
+      - { file: app/main.py, line: 95, why: "the app factory also holds the static page serving and the payment notify route besides wiring" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/admin_orders.py, line: 43, why: "builds the model by iterating model_fields as row column names, which a reader must decode" }
+      - { file: app/orders.py, line: 96, why: "a missing product is turned into placeholder values in a four-part tuple assignment inside a long pricing function" }
+      - { file: app/orders.py, line: 20, why: "the type name Text does not say it is a short single-line field" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: app/orders.py, line: 125, why: "handlers pull the database from request.app.state with a hand annotation instead of a FastAPI dependency" }
+      - { file: app/catalogue.py, line: 27, why: "the response contract types kind as a bare str although the set of values is fixed and could be a Literal in the schema" }
+      - { file: app/orders.py, line: 79, why: "order status is a bare str in the response model although only four values are possible" }

@@ -1,0 +1,5 @@
+--- a/src/payments/fake.ts
++++ b/src/payments/fake.ts
+@@ -139 +139 @@
+-    if (this.#setStatus(id, status)) await this.#notify(p.notify_url, id);
++    await this.#notify(p.notify_url, id);

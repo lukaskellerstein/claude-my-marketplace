@@ -1,0 +1,26 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 33, why: "waiting events are cleared here by deleting the NATS volume, while the Compose restore runs the st_common.purge_events module, so one restore step exists in two different forms" }
+      - { file: deploy/backup.sh, line: 36, why: "prune is called at the end of backup and again on every turn of the nightly loop at line 78" }
+  solid:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "the restore rewrites the inner structure of the backup CronJob's job spec (restart policy, first container command, labels), so a change to that manifest can break it" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "a whole JSON transformation is packed into one very long python -c line with one-letter names j, s and p" }
+      - { file: deploy/backup.sh, line: 13, why: "the function name on says little and needs its comment; the host and password are then found by indirect variable expansion" }
+  simple:
+    level: 4
+    reasons:
+      - { file: deploy/backup.sh, line: 66, why: "a hand-written scheduler with a backup-day offset, marker files and retry sleeps sits beside the single backup command" }
+      - { file: deploy/backup.sh, line: 78, why: "prune every minute is not needed when each successful backup already prunes" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "the Kubernetes Job is built by patching dry-run JSON with inline Python instead of being declared as a manifest" }
+      - { file: deploy/backup.sh, line: 68, why: "under Compose the nightly schedule is an endless sleep loop with its own state files, a second scheduling mechanism next to the Kubernetes CronJob" }

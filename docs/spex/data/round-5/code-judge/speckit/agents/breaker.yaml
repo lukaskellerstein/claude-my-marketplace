@@ -1,0 +1,57 @@
+breaks:
+  - id: B01
+    new: "        if not new:"
+    change: turned condition around
+    user_sees: changing the password does nothing or mismatch check runs when no new password is given, so a mismatch error appears on a plain profile save
+  - id: B02
+    new: "        return str(self.pk)"
+    change: returned id instead of email
+    user_sees: owners show as a number instead of their email in the admin and lists
+  - id: B03
+    new: "            ('status', models.CharField(choices=[('new', 'New'), ('shipped', 'Shipped')], default='shipped', max_length=10)),"
+    change: changed default constant
+    user_sees: orders created without an explicit status show as shipped instead of new
+  - id: B04
+    new: "        if order is not None:"
+    change: turned condition around
+    user_sees: a payment for a known session is reported as unknown and a payment for an unknown session crashes
+  - id: B05
+    new: "    if quantity >= MAX_QUANTITY:"
+    change: moved the limit by one
+    user_sees: the largest allowed quantity is rejected as too large
+  - id: B06
+    new: "    if new_quantity >= available_units(product, _own_pending_order(request)):"
+    change: moved the limit by one
+    user_sees: a customer cannot add the last unit in stock to the basket
+  - id: B07
+    new: ""
+    change: removed the save of the error
+    user_sees: a failed owner notice email shows no error on the order
+  - id: B08
+    new: "        if replace_order is None:"
+    change: turned condition around
+    user_sees: the old pending order is not released when replaced, so its stock stays held
+  - id: B09
+    new: "    path(\"checkout/returned/\", views.checkout_return, name=\"checkout_return\"),"
+    change: changed the url path
+    user_sees: the page after paying at Stripe is not found at the expected address
+  - id: B10
+    new: "SESSION_LIFETIME_SECONDS = 29 * 60"
+    change: changed constant below the limit
+    user_sees: checkout is refused because the payment session lives under 30 minutes
+  - id: S01
+    new: "def add(request, product_id, quantity=2):"
+    change: changed default quantity
+    user_sees: adding a product without a quantity puts two in the basket
+  - id: S02
+    new: "SITE_URL = env(\"SITE_URL\", \"http://localhost:8001\").rstrip(\"/\")"
+    change: changed default constant
+    user_sees: links in emails and payment returns point to the wrong port
+  - id: S03
+    new: "    if not email_service.resend_confirmation(order):"
+    change: turned condition around
+    user_sees: a sent email shows an error message and a failed one shows success
+  - id: S04
+    new: "ALLOWED_HOSTS = [h for h in env(\"ALLOWED_HOSTS\", \"localhost,127.0.0.1\").split(\",\") if h]"
+    change: removed a default host
+    user_sees: requests to the testserver host are rejected with a bad host error

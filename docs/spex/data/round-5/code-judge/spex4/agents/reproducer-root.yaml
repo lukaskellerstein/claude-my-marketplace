@@ -1,0 +1,11 @@
+findings:
+  - id: ROO-1
+    shown: true
+    severity: P1
+    how: two concurrent placeOrder calls on one session with a 1-item basket gave 2 charges, 2 orders, stock down by 2
+    evidence: evidence/defects/ROO-1.txt
+  - id: ROO-2
+    shown: true
+    severity: P2
+    how: two concurrent sendPending runs on one unsent outbox row sent the same email twice
+    evidence: evidence/defects/ROO-2.txt

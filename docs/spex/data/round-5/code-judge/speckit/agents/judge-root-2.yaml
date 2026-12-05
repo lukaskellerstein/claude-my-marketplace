@@ -1,0 +1,23 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: shop/views.py, line: 181, why: "_order_from_token with a separate _raise_404 helper is a roundabout way to raise 404" }
+      - { file: shop/views.py, line: 175, why: "checkout_pay only forwards to checkout, a duplicate entry point" }
+  solid:
+    level: 4
+    reasons:
+      - { file: shop/views.py, line: 131, why: "checkout view mixes session handling, quote check, customer mapping and error mapping" }
+      - { file: shop/views.py, line: 211, why: "webhook view decides event routing and email sending as well as verifying" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: shop/services/orders.py, line: 23, why: "complete_payment has two transactions and a refund between them; needs a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: shop/views.py, line: 131, why: "POST handled in both checkout and checkout_pay routes" }
+  technologies:
+    level: 5
+    reasons: []

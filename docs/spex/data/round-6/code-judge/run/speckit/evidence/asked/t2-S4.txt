@@ -1,0 +1,36 @@
+71:def handle_once(
+72-    db: Database, shared: Shared, consumer: str, message: dict[str, Any], handler: Handler
+73-) -> None:
+74-    """Runs the handler at most once per event; older versions of an object are ignored."""
+75-    event = Event(message["id"], message["name"], message["occurred_at"], message["data"])
+76-    with db.transaction() as session:
+77-        first = session.execute(
+78-            insert(shared.processed)
+79-            .values(id=f"{consumer}:{event.id}", processed_at=clock.now())
+80-            .on_conflict_do_nothing()
+81-            .returning(shared.processed.c.id)
+82-        ).first()
+83-        if first is None:
+84-            return
+85-        key, version = message.get("object_key"), message.get("version")
+86-        if key and version is not None:
+87-            full_key = f"{consumer}:{key}"
+88-            known = session.execute(
+89-                select(shared.versions.c.version).where(shared.versions.c.object_key == full_key)
+90-            ).scalar()
+91-            if known is not None and known >= version:
+92-                return
+93-            session.execute(
+94-                insert(shared.versions)
+95-                .values(object_key=full_key, version=version)
+96-                .on_conflict_do_update(index_elements=["object_key"], set_={"version": version})
+97-            )
+98-        handler(session, event)
+99-
+100-
+101-class Bus:
+102-    def __init__(
+103-        self,
+104-        service: str,
+105-        db: Database,
+106-        shared: Shared,

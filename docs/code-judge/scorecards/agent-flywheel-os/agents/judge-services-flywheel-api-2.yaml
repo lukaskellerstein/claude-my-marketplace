@@ -1,0 +1,43 @@
+unit: services/flywheel-api
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: flywheel_api/agents.py, line: 153, why: "the ValidationError-to-text formatter is a copy of the one in app.py line 242" }
+      - { file: flywheel_api/agents.py, line: 129, why: "the UTC timestamp expression and the JSON-to-bytes expression (line 133) are copies of registry.py lines 108 and 194" }
+      - { file: flywheel_api/agents.py, line: 128, why: "check_name runs after the dns_label validator already refused a bad name, so it can never fail: a leftover" }
+      - { file: flywheel_api/trainings.py, line: 27, why: "TRAINING_ID repeats the pattern that evaluations.py line 72 holds as a string" }
+      - { file: flywheel_api/__init__.py, line: 1, why: "the package docstring still says the API is the registry alone; agents, evaluations and trainings are missing" }
+      - { file: flywheel_api/app.py, line: 243, why: "three shapes for a bad body: 400 with text here, 422 with text for an agent (agents.py line 123), FastAPI's own 422 list for evaluations and trainings" }
+  solid:
+    level: 4
+    reasons:
+      - { file: flywheel_api/trainings.py, line: 48, why: "Trainings takes registry and mlflow out of Evaluations and at line 66 reaches through evaluations.agents.gateway: it knows the insides of another unit" }
+      - { file: flywheel_api/trainings.py, line: 56, why: "a domain class raises FastAPI's HTTPException; every other refusal uses the classes of problems.py, so here the rule depends on the web detail" }
+      - { file: flywheel_api/evaluations.py, line: 94, why: "Evaluations does several jobs: builds the EvalHub job body, picks agent and model, prices them, keeps five caches and reads results and task files from MLflow" }
+      - { file: flywheel_api/launcher.py, line: 81, why: "row_of builds the API's training row inside the Kubernetes module, and trainings.py line 159 builds the same keys: a change of the row touches two files" }
+      - { file: flywheel_api/app.py, line: 143, why: "the route computes used_by itself and reaches through agents.gateway: logic in the HTTP layer" }
+      - { file: flywheel_api/registry.py, line: 72, why: "the registry reads eval.yaml's runner and models keys, as evaluations.py lines 314 and 325 do: the shape of eval.yaml is known in several modules" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: flywheel_api/evaluations.py, line: 252, why: "_read returns three things and callers take [0] (lines 130 and 158); the name hides that it also loads eval.yaml and fetches summary.yaml" }
+      - { file: flywheel_api/results.py, line: 20, why: "summary builds the job's row, while summary_yaml and SUMMARY mean the harness's file: one word for two things" }
+      - { file: flywheel_api/evaluations.py, line: 307, why: "name is the agent's name here; in every other method of the class it is the use case's" }
+      - { file: flywheel_api/agents.py, line: 37, why: "_Strict here only forbids extra keys; usecase.py line 31 has a _Strict that also sets strict types: one name, two rules" }
+      - { file: flywheel_api/problems.py, line: 56, why: "Unavailable (503) and Conflict (409) are subclasses of BadRequest: the base name misleads, it means any error with a status" }
+      - { file: flywheel_api/taskformat.py, line: 78, why: "the path prefix base is also the flag for tasks that came from tasks/; raw, base and origin need a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: flywheel_api/app.py, line: 72, why: "the hf field, its one_source validator and the 501 branch at line 225 serve an import source that does not exist yet" }
+      - { file: flywheel_api/app.py, line: 87, why: "allow_file_urls goes through three functions for the tests alone" }
+      - { file: flywheel_api/taskformat.py, line: 131, why: "_validate_all is a two-line wrapper with one caller" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: flywheel_api/app.py, line: 126, why: "the import route takes the raw Request, picks the media type and validates the JSON by hand: FastAPI's generated contract shows no body for it" }
+      - { file: flywheel_api/app.py, line: 108, why: "every route returns dict or list[dict] with no response model, so the generated contract names no response shape" }
+      - { file: flywheel_api/app.py, line: 154, why: "the body is a plain dict though the Agent model exists: the check is not at the edge but by hand in agents.py line 121" }
+      - { file: flywheel_api/app.py, line: 46, why: "starlette is imported directly (also line 47) and pydantic_core in usecase.py line 19; neither is a declared dependency" }
+      - { file: flywheel_api/agents.py, line: 52, why: "Literal built from a variable, with a type: ignore to silence the checker" }

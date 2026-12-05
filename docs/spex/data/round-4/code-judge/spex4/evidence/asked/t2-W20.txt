@@ -1,0 +1,19 @@
+# Tester 2, browser (Playwright page.request in the browser context, no session cookie), own instance http://127.0.0.1:4622 with seeded data, accounts and order 2026-0001
+cookies sent: ["kb_basket"]   (no admin session)
+GET /admin -> 303 /admin/sign-in bodyBytes=0
+GET /admin/ -> 303 /admin/sign-in bodyBytes=0
+GET /admin/orders -> 303 /admin/sign-in bodyBytes=0
+GET /admin/orders/2026-0001 -> 303 /admin/sign-in bodyBytes=0
+GET /admin/settings -> 303 /admin/sign-in bodyBytes=0
+GET /admin/backup -> 303 /admin/sign-in bodyBytes=0
+GET /admin/products/new -> 303 /admin/sign-in bodyBytes=0
+GET /admin/products/1 -> 303 /admin/sign-in bodyBytes=0
+POST /admin/products -> 303 /admin/sign-in
+POST /admin/products/1 -> 303 /admin/sign-in
+POST /admin/products/1/hide -> 303 /admin/sign-in
+POST /admin/products/1/show -> 303 /admin/sign-in
+POST /admin/orders/2026-0001/shipped -> 303 /admin/sign-in
+POST /admin/settings -> 303 /admin/sign-in
+POST /admin/sign-out -> 303 /admin/sign-in
+browser GET /admin/orders lands on http://127.0.0.1:4622/admin/sign-in
+store still shows Sencha Kagoshima (not hidden): 1

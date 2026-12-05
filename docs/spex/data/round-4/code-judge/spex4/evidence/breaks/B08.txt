@@ -1,0 +1,28 @@
+$ npm test
+exit 1
+    actual: { charge: 99, freeOver: null },
+    expected: { charge: 99, freeOver: 1000 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/free-shipping.test.ts:143:1
+✖ basket and checkout name the free-shipping rule, with the limit from the settings (4.599166ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'Doprava zdarma pro objednávky nad 1 000 Kč'
+  
+      at TestContext.<anonymous> (file:///private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/spex4/clean/test/free-shipping.test.ts:151:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'Doprava zdarma pro objednávky nad 1 000 Kč',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+

@@ -1,0 +1,26 @@
+unit: .
+findings:
+  - id: ROO-1
+    severity: P1
+    kind: security
+    title: Default admin login and default signing secret
+    file: src/config.js
+    line: 22
+    when: the shop runs without ADMINS and SESSION_SECRET set (no .env); open /admin/login and log in as admin / admin, or forge a kb_admin cookie signed with the public secret dev-secret-change-me
+    effect: anyone gets the back office (orders with customer addresses, product edits, mark-as-shipped), and can forge any signed cookie
+  - id: ROO-2
+    severity: P1
+    kind: security
+    title: Anyone can mark an order paid with the test payment page
+    file: src/server.js
+    line: 99
+    when: PAYMENT_PROVIDER is unset (default test) or misspelled; create an order at /checkout, then POST /pay/test/<public_id> with result=pay
+    effect: the order becomes paid and confirmation emails go out with no payment; a misspelled provider name silently falls back to the test provider (src/payment.js line 53)
+  - id: ROO-3
+    severity: P2
+    kind: defect
+    title: SMTP connection has no timeout, so order requests hang
+    file: src/mail.js
+    line: 17
+    when: SMTP_URL points to a host that accepts the connection but never answers, or drops packets
+    effect: markPaid and markShipped never finish, so the Stripe webhook, the order confirmation page and the Ship button hang forever

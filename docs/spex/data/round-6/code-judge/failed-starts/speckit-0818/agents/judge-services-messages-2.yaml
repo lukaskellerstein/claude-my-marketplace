@@ -1,0 +1,31 @@
+unit: services/messages
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/cli/__init__.py, line: 1, why: "an empty package with no modules, left over in this service" }
+      - { file: app/jobs/__init__.py, line: 1, why: "an empty package with no modules; the jobs are defined in main.py" }
+      - { file: app/events/billing.py, line: 22, why: "the same day-month-year date format is written again as _day in app/events/lessons.py" }
+      - { file: app/domain/families.py, line: 45, why: "sms repeats the loop and the queue call of email with only channel and address changed" }
+      - { file: app/main.py, line: 27, why: "wiring is mixed: the jobs list is built in the middle of the bus subscriptions and appended to later" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/events/signin.py, line: 18, why: "builds and stores a Message itself and calls the sender, bypassing the send pipeline with its own state handling" }
+      - { file: app/events/privacy.py, line: 54, why: "knows the file naming and suffixes of the email and SMS adapters, so a change of the adapter layout touches two places" }
+      - { file: app/events/privacy.py, line: 21, why: "a data export that answers a request lives in the events module next to erasure and retention purge" }
+      - { file: app/api/announcements.py, line: 80, why: "the route handler also picks the language and composes the recipients and keys for each family" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/domain/families.py, line: 63, why: "email_once does not say how it differs from email: it sends one message to joined recipients, while email is also once per key" }
+      - { file: app/main.py, line: 20, why: "handlers are registered by calling bus.on(...) as a function in several shapes, some built by factories that return tuples, so the flow needs a second read" }
+      - { file: app/events/lessons.py, line: 18, why: "cancelled mixes filtering, line formatting, same-day selection and two channels in one nested loop" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/adapters/email.py, line: 13, why: "the optional html alternative is an option that no caller passes" }
+      - { file: app/domain/send.py, line: 55, why: "a Writer type and a dictionary of lambdas are an extra layer over two senders with a fixed pair of channels" }
+  technologies:
+    level: 5
+    reasons: []

@@ -1,0 +1,37 @@
+C-1. Own copy (project cj6plainrc) with an nginx container in front of the gateway in the place of the Kubernetes Ingress (sends X-Forwarded-For).
+No Kubernetes cluster was used. Two clients are two containers with different addresses.
+
+$ client A: 45 quick POST /api/identity/auth/link?n=1..45 (count, status)
+client address: 10.89.54.12
+     31 422
+     14 429
+
+$ client B, right after, its first requests: POST auth/link, then POST public/applications
+client address: 10.89.54.13
+<html>
+<head><title>429 Too Many Requests</title></head>
+<body>
+<center><h1>429 Too Many Requests</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>
+  HTTP 429
+public application form:
+<html>
+<head><title>429 Too Many Requests</title></head>
+<body>
+<center><h1>429 Too Many Requests</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>
+  HTTP 429
+
+$ gateway log (peer address ... X-Forwarded-For)
+2026/12/04 10:19:38 [error] 40#40: *335 limiting requests, excess: 30.925 by zone "open", client: 10.89.54.9, server: , request: "POST /api/identity/auth/link?n=45 HTTP/1.0", host: "cj6plainrc-ingress"
+10.89.54.9 - - [04/Dec/2026:10:19:38 +0000] "POST /api/identity/auth/link?n=45 HTTP/1.0" 429 162 "-" "curl/8.16.0" "10.89.54.12"
+2026/12/04 10:19:39 [error] 40#40: *336 limiting requests, excess: 30.785 by zone "open", client: 10.89.54.9, server: , request: "POST /api/identity/auth/link HTTP/1.0", host: "cj6plainrc-ingress"
+10.89.54.9 - - [04/Dec/2026:10:19:39 +0000] "POST /api/identity/auth/link HTTP/1.0" 429 162 "-" "curl/8.16.0" "10.89.54.13"
+2026/12/04 10:19:39 [error] 40#40: *337 limiting requests, excess: 30.779 by zone "open", client: 10.89.54.9, server: , request: "POST /api/school/public/applications HTTP/1.0", host: "cj6plainrc-ingress"
+10.89.54.9 - - [04/Dec/2026:10:19:39 +0000] "POST /api/school/public/applications HTTP/1.0" 429 162 "-" "curl/8.16.0" "10.89.54.13"
+
+Wrong: client B had sent nothing before, yet gets 429, because the gateway counts the proxy's address, not the visitor's.

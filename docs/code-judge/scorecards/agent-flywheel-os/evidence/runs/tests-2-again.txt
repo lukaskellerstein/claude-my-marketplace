@@ -1,0 +1,82 @@
+$ python -m pytest -q
+exit 1
+  +         'brain_hash:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
+  +         'recipe:47cd90266876c2f9eb22595f2e9978db32345c099b96e1bdd4f57833083791e5',
+        ],
+        'model': {
+            'name': 'enmaas-glm-5-3',
+            'url': 'http://gateway.agent-flywheel.svc:4000/v1',
+        },
+        'benchmarks': [
+            {
+                'id': 'eval-run',
+                'provider_id': 'agent-eval-harness',
+                'parameters': {
+                    'split': 'validation',
+                    'runner': {
+                        'type': 'codex',
+                        'permission_mode': 'bypassPermissions',
+                        'settings': {
+                            'model_provider': 'gateway',
+                        },
+                        'env': {
+                            'OPENAI_API_KEY': 'gateway-takes-no-key',
+                        },
+                        'pricing': {
+                            'enmaas-glm-5-3': {
+                                'input_per_mtok': 0,
+                                'output_per_mtok': 0,
+                            },
+                            'enmaas-gpt-5-mini': {
+                                'input_per_mtok': 0.25,
+                                'output_per_mtok': 2.0,
+                            },
+                        },
+                    },
+                },
+                'test_data_ref': {
+                    's3': {
+                        'bucket': 'flywheel-usecases-1234',
+                        'key': 'usecases/sample/versions/1/',
+                        'secret_ref': 'flywheel-usecases',
+                    },
+                },
+            },
+        ],
+        'experiment': {
+            'name': 'agent-flywheel-sample',
+            'tags': [
+                {
+                    'key': 'usecase',
+                    'value': 'sample',
+                },
+                {
+                    'key': 'usecase_version',
+                    'value': '1',
+                },
+                {
+                    'key': 'split',
+                    'value': 'validation',
+                },
+                {
+                    'key': 'agent',
+                    'value': 'codex',
+                },
+  +             {
+  +                 'key': 'brain_hash',
+  +                 'value': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
+  +             },
+  +             {
+  +                 'key': 'recipe',
+  +                 'value': '47cd90266876c2f9eb22595f2e9978db32345c099b96e1bdd4f57833083791e5',
+  +             },
+            ],
+        },
+        'pass_criteria': {
+            'threshold': 0.6,
+        },
+    }
+FAILED tests/test_evaluations.py::test_a_training_run_scores_its_brain_and_tags_the_job - AssertionError: {"detail":"the brain runs:/abc123/brain holds no file in MLflow"}
+assert 422 == 201
+ +  where 422 = <Response [422 Unprocessable Content]>.status_code
+2 failed, 226 passed in 7.58s

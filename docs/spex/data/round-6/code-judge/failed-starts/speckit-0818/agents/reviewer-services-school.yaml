@@ -1,0 +1,106 @@
+unit: services/school
+findings:
+  - id: SER-1
+    severity: P1
+    kind: defect
+    title: Changing a group or lesson time silently deletes parents' excuses
+    file: services/school/app/db/timetable.py
+    line: 509
+    when: >-
+      1) create a group or individual enrolment with future lessons; 2) as the parent, excuse the child
+      from a future lesson more than 24 h ahead (POST /participants/{id}/excuse); 3) as the office,
+      PATCH /groups/{id} (even changing only size_limit) or PATCH /enrolments/{id} (for example only the room);
+      4) list the lessons
+    effect: >-
+      All future planned lessons and their participants are deleted and recreated; the Excuse rows cascade
+      away and the new participants have no mark, so the excuse (and the make-up right it gave) is lost
+  - id: SER-2
+    severity: P1
+    kind: defect
+    title: A child with a make-up booked for a future lesson cannot leave
+    file: services/school/app/db/continuation.py
+    line: 158
+    when: >-
+      1) individual enrolment; 2) parent excuses a future lesson in time; 3) parent books a make-up offer
+      for it (cancelling the booking again does not help, the row stays); 4) before the excused lesson's date
+      the office POSTs /enrolments/{id}/leave or /families/{id}/leave
+    effect: >-
+      Deleting the participant violates the makeup_booking.original_id foreign key and the request fails with
+      409 conflict, so the leave cannot be recorded; changing the lesson time (db/timetable.py _remove) fails
+      the same way
+  - id: SER-3
+    severity: P1
+    kind: defect
+    title: Month restore from the journal fails or loses excuses
+    file: services/school/app/domain/journal.py
+    line: 83
+    when: >-
+      1) a month holds an excused lesson (more so one with a make-up booked for it); 2) take a database
+      backup before the month is closed; 3) close the month (freeze_month writes the journal); 4) restore the
+      backup and run app.cli.restore
+    effect: >-
+      apply_months deletes the participants of the kept lessons. Excuse rows cascade away and are never put
+      back; if a makeup_booking.original_id points at one of them the delete raises a foreign key error and
+      the whole restore of closed months is rolled back
+  - id: SER-4
+    severity: P1
+    kind: defect
+    title: Enrolling mid-term without a start date books past lessons
+    file: services/school/app/db/timetable.py
+    line: 314
+    when: >-
+      during a running term the office adds an enrolment on the timetable screen (POST /enrolments, individual
+      or group) and leaves the optional start date empty
+    effect: >-
+      The start becomes the term's first day: the child is put on lessons that already happened (they show as
+      unmarked and block closing the month) and is published to billing with k = n, charged for the whole term;
+      if a past month is already closed the enrolment fails with month_locked
+  - id: SER-5
+    severity: P1
+    kind: defect
+    title: A family that left and came back is still erased
+    file: services/school/app/jobs/erasure.py
+    line: 38
+    when: >-
+      1) office records a family leaving (POST /families/{id}/leave); 2) later the same child is enrolled again
+      with POST /enrolments (no new public application, so left_on is never cleared); 3) a year after left_on
+      the erasure job runs while the family owes and is owed nothing
+    effect: >-
+      due_families ignores current enrolments, so an actively studying family's names, birth dates, contacts
+      and notes are permanently erased
+  - id: SER-6
+    severity: P2
+    kind: defect
+    title: Group cannot be changed after one of its lessons was moved
+    file: services/school/app/db/timetable.py
+    line: 510
+    when: >-
+      1) cancel one group lesson; 2) move it to a future date (POST /lessons/{id}/move); 3) before that date
+      PATCH /groups/{id}
+    effect: >-
+      The moved-to lesson counts as a replaceable future lesson, but the original's moved_to_id still points at
+      it, so the delete violates the foreign key and the office gets 409 conflict
+  - id: SER-7
+    severity: P2
+    kind: defect
+    title: Changing a group removes booked trial visits
+    file: services/school/app/db/timetable.py
+    line: 572
+    when: >-
+      1) book a trial visit to a future group lesson (POST /applications/{id}/trial with lesson_id);
+      2) PATCH /groups/{id} before that lesson
+    effect: >-
+      The lesson and the visitor's participant row are deleted and only enrolled members are added to the new
+      lessons; the application stays trial_booked with no trial and the child disappears from the register
+  - id: SER-8
+    severity: P2
+    kind: defect
+    title: Make-up and trial lessons can be put on holidays
+    file: services/school/app/api/makeup.py
+    line: 71
+    when: >-
+      with a closed day inside the term, a teacher POSTs /makeup-offers for that date (or the office books an
+      individual trial on it via /applications/{id}/trial)
+    effect: >-
+      timetable.check never looks at closed_day for a single date (only move does), so the offer is accepted,
+      parents can book it and a lesson is planned on a day the school is closed

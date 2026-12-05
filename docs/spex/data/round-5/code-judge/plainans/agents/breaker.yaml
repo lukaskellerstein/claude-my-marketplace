@@ -1,0 +1,49 @@
+breaks:
+  - id: B01
+    new: "  if (!error) return <p className=\"error\">{errorText(error)}</p>;"
+    change: turned the condition around
+    user_sees: a product page shows an error message instead of the product
+  - id: B02
+    new: "  const { data: info } = useLoad<{ test_payments: boolean; shipping: number }>(\"/inf\");"
+    change: changed a constant
+    user_sees: the test-payments bar and the shipping price in the footer are missing
+  - id: B03
+    new: "        elif args.command != \"backup\":"
+    change: turned the condition around
+    user_sees: the backup command saves no backup, and seed-demo makes a backup instead of adding goods
+  - id: B05
+    new: "      await api<{ email: string }>(\"/admin/me\");"
+    change: skipped a call
+    user_sees: a signed-in owner never gets past the loading state of the admin
+  - id: B06
+    new: "    def set_photo(self, product_id: int, filename: str) -> str | None:\n        return None"
+    change: returned early
+    user_sees: an uploaded product photo is not saved to the product
+  - id: B07
+    new: "            if row is not None:"
+    change: turned the condition around
+    user_sees: uploading a photo for an existing product fails with not found
+  - id: B08
+    new: "    if not re.fullmatch(r\"[1-6]\\d{4}\", digits):  # Czech PSČ start with 1 to 7"
+    change: moved the limit by one
+    user_sees: a postcode starting with 7 is refused at checkout
+  - id: B10
+    new: ""
+    change: skipped a call
+    user_sees: seed-demo fails and adds no sample photos
+  - id: S01
+    new: "          <h1>Platbu jsme přijali</h1>"
+    change: changed a constant
+    user_sees: an unpaid order says the payment was received
+  - id: S02
+    new: "  const reload = useCallback(() => setTurn((n) => n), []);"
+    change: changed a constant
+    user_sees: the basket quote is not refreshed when a reload is asked for, so checkout keeps old prices or stock
+  - id: S03
+    new: "    return null;\n    return ("
+    change: returned early
+    user_sees: an empty basket shows a blank page
+  - id: S04
+    new: "      <h1>Zboží</h1>"
+    change: changed a constant
+    user_sees: the orders page in the admin has the wrong heading

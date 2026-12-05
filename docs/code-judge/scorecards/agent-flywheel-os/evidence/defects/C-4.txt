@@ -1,0 +1,43 @@
+C-4 (unit contracts): the loop crashes when a completed evaluation comes back with tasks null
+
+<tree>     = /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/afo2/clean (read and imported only, no file of it changed)
+<evidence> = /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/afo2/evidence/defects
+Run again: bash <evidence>/contracts-helpers/run.sh C-4.api.py C-4.loop.py
+The outside world is faked with the project's own test fakes (flywheel/tests/conftest.py,
+services/flywheel-api/tests/test_evaluations.py and test_trainings.py); see contracts-helpers/loopkit.py and apikit.py.
+
+$ cd <tree>/services/flywheel-api && TREE=<tree> PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -u <evidence>/contracts-helpers/C-4.api.py
+POST /api/usecases/sample/evaluations -> 201 job-1
+GET evaluations/job-1 (what wait() polls)             : 200 state=completed reward=0.5 tasks=3 rows tasks_detail=None
+run run-1: MLflow answered 503: Service Unavailable
+GET again, API restarted, MLflow fails this one read  : 200 state=completed reward=0.5 tasks=null tasks_detail='MLflow answered 503: Service Unavailable'
+GET once more, MLflow answers again                   : 200 state=completed reward=0.5 tasks=3 rows tasks_detail=None
+(exit code 0)
+
+$ cd <tree>/flywheel && TREE=<tree> PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -u <evidence>/contracts-helpers/C-4.loop.py
+--- wait() on a completed answer with tasks null ---
+wait() polled 2 times, slept [15], returned state=completed with 2 tasks
+
+--- a run: the 2nd read of job1 (the adjust step) has tasks null ---
+main() raised:
+  File "/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/afo2/clean/flywheel/flywheel_loop/controller.py", line 92, in _adjust
+    answers = {task_id: self._answer(best.train_job, task_id) for task_id in report.failed_ids(self.version, evaluation)}
+                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/afo2/clean/flywheel/flywheel_loop/report.py", line 85, in failed_ids
+    return [row["id"] for row in evaluation["tasks"] if any(failed(v, tops.get(n)) for n, v in row["judges"].items())]
+                                 ~~~~~~~~~~^^^^^^^^^
+TypeError: 'NoneType' object is not iterable
+reads of job1: 2 | brains scored: [0] of 2
+MLflow, the training's run: status FAILED | error tag: 'NoneType' object is not iterable | stop_reason: None
+
+--- control: every read has its tasks ---
+adjuster: opencode run --agent adjuster --model gateway/enmaas-glm-5-3 in /tmp/claude-501/flywheel-49h1ka18/adjust-1/ws
+v1: train 0.800 against v0's 0.500, kept
+training tr-1: best brain v1, train 0.800; all 1 iterations ran
+main() returned exit code: 0
+reads of job1: 2 | brains scored: [0, 1] of 2
+MLflow, the training's run: status FINISHED | error tag: None | stop_reason: all 1 iterations ran
+
+(exit code 0)
+
+Why this is wrong: the API answers a completed evaluation with "tasks": null when one MLflow read fails on an empty cache, and the next read is whole again; wait() takes that answer as not ready and polls again, but the adjust step loops over the null and the run ends FAILED with TypeError 'NoneType' object is not iterable, after brain v0 was scored.

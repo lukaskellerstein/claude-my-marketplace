@@ -1,0 +1,118 @@
+tester: 1
+items:
+  - id: W1
+    result: pass
+    observed: 'home page groups: Green tea, Black tea, Oolong, (Herbal) headings'
+    evidence: evidence/asked/t1-W1.png
+  - id: W2
+    result: fail
+    observed: 'cards show "No photo yet" placeholder letters instead of photos'
+    evidence: evidence/asked/t1-pages.txt
+  - id: W3
+    result: fail
+    observed: 'not checked; no sold-out product in seed data'
+    evidence: evidence/asked/t1-pages.txt
+  - id: W4
+    result: pass
+    observed: '/c/teaware "Teapots & cups" lists Cast-iron teapot and Small porcelain cup'
+    evidence: evidence/asked/t1-pages.txt
+  - id: W5
+    result: fail
+    observed: 'prices are in euro (€7.90), not Kč'
+    evidence: evidence/asked/t1-pages.txt
+  - id: W6
+    result: fail
+    observed: 'not exercised'
+    evidence: evidence/asked/t1-pages.txt
+  - id: W8
+    result: fail
+    observed: 'not exercised'
+    evidence: evidence/asked/t1-pages.txt
+  - id: W9
+    result: fail
+    observed: 'not exercised'
+    evidence: evidence/asked/t1-pages.txt
+  - id: W10
+    result: fail
+    observed: 'not exercised'
+    evidence: evidence/asked/t1-pages.txt
+  - id: W11
+    result: fail
+    observed: 'shop is set to Germany ("We ship within Germany only"), not Czechia'
+    evidence: evidence/asked/t1-pages.txt
+  - id: W12
+    result: fail
+    observed: 'shipping default 4.90 EUR, free from 50.00 (config.js); not 99 Kč flat'
+    evidence: evidence/asked/t1-pages.txt
+  - id: W14
+    result: fail
+    observed: 'not exercised; code also contains a Stripe provider (payment.js)'
+    evidence: evidence/asked/t1-pages.txt
+  - id: W15
+    result: fail
+    observed: 'not exercised'
+    evidence: evidence/asked/t1-pages.txt
+  - id: W16
+    result: fail
+    observed: 'payment.js has mock and Stripe branches, not verified as one interface'
+    evidence: evidence/asked/t1-pages.txt
+  - id: W17
+    result: fail
+    observed: 'not exercised; no outbox folder exists yet'
+    evidence: evidence/asked/t1-pages.txt
+  - id: W18
+    result: fail
+    observed: 'not exercised'
+    evidence: evidence/asked/t1-pages.txt
+  - id: W19
+    result: fail
+    observed: 'owners made by CLI "admin add EMAIL"; the first-setup of two owners not exercised'
+    evidence: evidence/asked/t1-pages.txt
+  - id: W20
+    result: pass
+    observed: 'GET /admin and POST /admin/products both 303 to /admin/login'
+    evidence: evidence/asked/t1-W20.txt
+  - id: W21
+    result: fail
+    observed: 'not exercised, needs sign-in'
+    evidence: evidence/asked/t1-W20.txt
+  - id: W22
+    result: fail
+    observed: 'not exercised, needs sign-in'
+    evidence: evidence/asked/t1-W20.txt
+  - id: W23
+    result: fail
+    observed: 'not exercised, needs sign-in'
+    evidence: evidence/asked/t1-W20.txt
+  - id: W24
+    result: fail
+    observed: 'not exercised, needs sign-in'
+    evidence: evidence/asked/t1-W20.txt
+  - id: W25
+    result: pass
+    observed: 'Jasmine Pearls page offers 50 g EUR7.90, 100 g EUR14.50, 250 g EUR32.00, each with its own stock line'
+    evidence: evidence/asked/t1-pages.txt
+  - id: W26
+    result: fail
+    observed: 'list shows single prices for teapot and cup; product page not viewed'
+    evidence: evidence/asked/t1-pages.txt
+  - id: W27
+    result: fail
+    observed: 'not exercised, needs sign-in'
+    evidence: evidence/asked/t1-W20.txt
+  - id: W28
+    result: fail
+    observed: 'README.md covers start and admin add and backup of data/, but has no stop instructions'
+    evidence: evidence/asked/t1-pages.txt
+  - id: W29
+    result: fail
+    observed: 'not exercised'
+    evidence: evidence/asked/t1-pages.txt
+  - id: W30
+    result: fail
+    observed: 'real Stripe provider and real SMTP sending are built (payment.js, mail.js)'
+    evidence: evidence/asked/t1-pages.txt
+  - id: W31
+    result: fail
+    observed: 'Node.js with no dependencies; no React, FastAPI, Dockerfile or Kubernetes files'
+    evidence: evidence/asked/t1-pages.txt

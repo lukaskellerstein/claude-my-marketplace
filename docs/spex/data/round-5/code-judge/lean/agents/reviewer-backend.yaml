@@ -1,0 +1,26 @@
+unit: backend
+findings:
+  - id: BAC-1
+    severity: P1
+    kind: defect
+    title: Restoring a truncated backup succeeds and deletes current photos and mail
+    file: app/backup.py
+    line: 50
+    when: "Make a backup, then cut its tar stream between two members or inside a member header (gunzip, truncate after the database and some photos, gzip again), and run restore on a store that has more photos and outbox mail. Stream mode treats a missing or short header after the first member as the normal end of the archive, and only the database is checked"
+    effect: Restore reports no error, removes the existing photos and outbox folders and leaves only the files before the cut, although it promises that nothing changes if the backup cannot be read
+  - id: BAC-2
+    severity: P2
+    kind: defect
+    title: A paid result arriving after 30 minutes is accepted and silently dropped
+    file: app/settlement.py
+    line: 78
+    when: "Create the app with a controllable clock, place an order, move the clock 31 minutes on, then POST a correctly signed paid result to /api/payments/notify (the customer paid at minute 29 and the provider reported late, or paid late on a real provider page, which is never told the time limit)"
+    effect: The order is expired by release_expired, settle returns without recording anything, and the endpoint answers 200 ok so the provider does not retry; the customer has paid but gets no order, mail or trace for the owners
+  - id: BAC-3
+    severity: P2
+    kind: slow
+    title: New orders page scans all order lines once per order
+    file: app/admin_orders.py
+    line: 46
+    when: "Fill the database with many paid unshipped orders and their lines (for example 200, then 20000) and time GET /api/admin/orders. order_lines has no index on order_id (app/db.py line 44), and one query is run for each order"
+    effect: The time grows with orders times all order lines ever stored, about 10000 times for 100 times the data; the same unindexed lookup is used when expiring orders under the write lock

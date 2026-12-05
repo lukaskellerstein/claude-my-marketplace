@@ -1,0 +1,32 @@
+C-3 (unit contracts): a training start with only iterations 1 is refused for a patience the caller never sent
+
+<tree>     = /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/afo2/clean (read and imported only, no file of it changed)
+<evidence> = /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/afo2/evidence/defects
+Run again: bash <evidence>/contracts-helpers/run.sh C-3.api.py C-3.loop.py
+The outside world is faked with the project's own test fakes (flywheel/tests/conftest.py,
+services/flywheel-api/tests/test_evaluations.py and test_trainings.py); see contracts-helpers/loopkit.py and apikit.py.
+
+$ cd <tree>/services/flywheel-api && TREE=<tree> PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -u <evidence>/contracts-helpers/C-3.api.py
+version 1 of sample: adjuster block True | splits {'train': 1, 'validation': 1}
+
+POST /api/usecases/sample/trainings {"iterations": 1} -> 422
+  body: {"detail":"patience (2) is more than the iterations (1)"}
+  Jobs created so far: 0
+POST /api/usecases/sample/trainings {"iterations": 1, "patience": 1} -> 201
+  Job env: {'ITERATIONS': '1', 'PATIENCE': '1'}
+  Jobs created so far: 1
+(exit code 0)
+
+$ cd <tree>/flywheel && TREE=<tree> PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -u <evidence>/contracts-helpers/C-3.loop.py
+env of deploy/flywheel/training-job.yaml: {'USECASE': 'support', 'ITERATIONS': '1', 'TRAINING_ID': None, 'FLYWHEEL_NAMESPACE': None, 'FLYWHEEL_CA_FILE': '/etc/flywheel/service-ca/service-ca.crt'}
+plan_from(that env): iterations=1 patience=2
+
+adjuster: opencode run --agent adjuster --model gateway/enmaas-glm-5-3 in /tmp/claude-501/flywheel-pohu9vyw/adjust-1/ws
+v1: train 0.800 against v0's 0.500, kept
+training tr-1: best brain v1, train 0.800; all 1 iterations ran
+
+the plan that ran: {'iterations': 1, 'patience': 2}
+MLflow, the training's run: status FINISHED | stop_reason: all 1 iterations ran | params: {'iterations': '1', 'patience': '2'}
+(exit code 0)
+
+Why this is wrong: the API refuses {"iterations": 1} with 422 for its own default patience 2, while the loop itself runs ITERATIONS=1 with its default PATIENCE=2 to the end (the Job template of deploy/ sets exactly that); a one-step run starts through the API only when the caller also sends patience 1.

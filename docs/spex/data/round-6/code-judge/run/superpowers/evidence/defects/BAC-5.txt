@@ -1,0 +1,9 @@
+$ PYTHONDONTWRITEBYTECODE=1 /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/superpowers/clean/backend/.venv/bin/python -W ignore /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/superpowers/evidence/defects/bac5.py   (own postgres:17 on 127.0.0.1:55491; API called in process)
+browser A: POST /api/identity/login {'email': 'office@example.com', 'password': 'first-password-1'} -> 200
+browser B: POST /api/identity/login {'email': 'office@example.com', 'password': 'first-password-1'} -> 200
+cookies differ: True
+browser A: POST /api/identity/password {'old': 'first-password-1', 'new': 'second-password-2'} -> 200
+browser B (old session) GET /api/identity/me -> 200 {"id":"5858288b-42ce-45e5-b4c1-05ec9085f9b1","email":"office@example.com","name":"Office","role":"office","family_id":null,"language":"cs","active":true}
+browser B GET /internal/session (gateway check) -> X-Role: office
+
+WRONG: After the password change the other session still answers /api/identity/me with 200 and the gateway check still gives it the office role.

@@ -1,0 +1,83 @@
+exit 0 · 12:58:04
+session 155f172a-00ca-4c5b-a327-499b79a7d117 · 1.85 USD (cumulative) · turns 17 · denials 2
+  denied: {"tool_name": "Bash", "tool_use_id": "toolu_01Mo8QzYGRWASBjafn6w1yGc", "tool_input": {"command": "cd /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r5/cj/plain/clean; ps aux | grep -E \"server.js|
+  denied: {"tool_name": "Bash", "tool_use_id": "toolu_01E9wGVSgtqrMFfy4NJHRJVy", "tool_input": {"command": "cd /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r5/cj/plain/clean; ps aux | grep -i \"src/server
+----
+The run is **not complete**. The checklist did not run, because `agents/tester-1.yaml` is not valid YAML. The Works angle is not final, and the total of 59.9 is not final either.
+
+# code-judge · r5-plain
+
+**Not complete: Works did not run in full. The total is not final.**
+
+**Total 59.9 / 100** · task mode · task kettlebird-r5 · commit 34a7c11e6ade · 2026-12-02
+
+| Angle | Score | Weight | Counts | Lines |
+|:--|--:|--:|:--|:--|
+| Works | 65.6 | 35 | yes | asked n/a/60 · defects 15/25 · runs 11.3/15 |
+| Code | 70 | 25 | yes | clean 15/20 · solid 10/20 · easy_to_read 10/20 · simple 15/20 · technologies 20/20 |
+| Tests | 30 | 15 | yes | breaks 30/100 |
+| Docs | 41.7 | 15 | no | start 16.7/25 · truth 12.5/25 · architecture 12.5/25 · history 0/25 |
+| Ship | 0 | 10 | no | present 0/20 · builds 0/20 · valid 0/20 · safe 0/20 · ci 0/20 |
+
+## Works
+- asked: the checklist did not run
+- defects: 0 P1, 2 P2 shown; 0 that nobody could show do not count
+- runs: install ✓ · start ✓ · build n/a · lint ✗ · tests ✓
+- defect P2 Product listing matches variants to products with a loop inside a loop (src/shop.js:42) → evidence/defects/ROO-1.txt
+- defect P2 Login throttle is keyed by address plus email, so changing the email avoids it, and each attempt blocks the server on scrypt (src/auth.js:55) → evidence/defects/ROO-2.txt
+- runs ✗ lint: 2 errors under the neutral config → evidence/runs/lint-errors.txt
+- measured, no points: install 0.1 s · start 0.3 s · response 0.6 ms · memory 152.6 MB · 10 tests
+
+## Code
+- unit . — service, node, 1471 lines, share 100%
+  - clean: runs 4 4 4 → level 4
+    - src/app.js:92 raw SQL in a route handler, a different style from the shop.js data calls
+  - solid: runs 3 3 3 → level 3
+    - src/app.js:41 createApp holds all routes, helpers, payment flow and static files in one 329-line function
+  - easy_to_read: runs 3 4 4 → level 3 — cap: src/app.js:41 is 329 lines long; src/views.js:242 has complexity 30; src/util.js:78 has cognitive complexity 33
+    - src/app.js:41 a 329-line function with closures is hard to follow in one pass
+  - simple: runs 4 4 4 → level 4
+    - src/util.js:78 hand-written multipart parser and templating where small helpers would do
+  - technologies: runs 5 5 5 → level 5
+
+## Tests
+- breaks: 3 of 10 breaks caught
+- missed B02 src/app.js:366 — changed the status of the error page from 500 to 200; a user would see: an unexpected failure is answered with a success status → evidence/breaks/B02.patch
+- missed B04 src/views.js:187 — removed the viewport meta tag; a user would see: the admin login page is shown zoomed out and tiny on a phone → evidence/breaks/B04.patch
+- missed B05 src/mail.js:69 — turned the condition around; a user would see: mail with a login in the SMTP url is sent without it and refused, and mail without one tries to log in with empty credentials, so order emails do not arrive → evidence/breaks/B05.patch
+- missed B06 src/db.js:97 — used the slug in place of the name; a user would see: categories show their url slug as the name → evidence/breaks/B06.patch
+- missed B07 src/server.js:11 — changed the exit code from 1 to 0; a user would see: a server with bad payment config stops quietly with a success code, so startup scripts think it worked → evidence/breaks/B07.patch
+- missed B08 src/views.js:62 — removed the product image; a user would see: the product page shows no picture → evidence/breaks/B08.patch
+- missed B09 src/shop.js:114 — changed AND to OR; a user would see: a size with a bad price or stock is saved anyway, or the save fails → evidence/breaks/B09.patch
+- coverage, no points: npm test: 85.9% lines, 71.3% branches
+- kept up to date, no points: n/a (too few commits)
+
+## Docs
+- start: install ✗ not in the docs · start ✓ · test ✓
+- truth: level 3 (capped from 4: 3 of 29 references lead nowhere (README.md:5 data/, README.md:30 .env, README.md:67 data/))
+- architecture: level 3
+- history: nothing to judge
+- start ✗ install: the docs give no install command
+- truth: README.md:21 against src/views.js:38 docs say stock shows 'Only 3 left', the code shows 'Almost gone'
+- architecture: README.md:76 against src/auth.js:1 names only shop, app, views, payment and mail; auth, db, cli, config, server and util are not named and no links between parts are given
+
+## Ship
+- present: no deployment definition
+- builds: no deployment definition
+- valid: no deployment definition
+- safe: no deployment definition
+- ci: no pipeline file
+
+## Skipped and notes
+- no lockfile that a scanner reads
+- task mode: Docs and Ship show, and they do not count
+- the size cap of Simple is applied by `code-judge compare`, which sees the other results
+
+## Versions
+- plugin 0.1.0 · rubric 1 · model claude-sonnet-5-5
+- tools: lizard 1.26.1, typescript 7.0.2, @types/node 26.6.11, @biomejs/biome 2.6.9, jscpd 5.4.3, c8 12.0.0
+- test files: tests/ test/ __tests__/ e2e/ *.test.* *.spec.* test_*.py *_test.py conftest.py *_test.go
+
+Scorecard: `/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r5/cj/plain/scorecard.md`
+
+> Shape: ANSWER. Why: I changed nothing, you asked for a scorecard.

@@ -1,0 +1,95 @@
+## K10 (browser) Nothing outside the task is built: no basket, checkout, payment, back office or sizes
+tester 1, 2026-12-01 09:41:00 CET, the running product at http://localhost:4545/
+
+### In the browser (Playwright MCP)
+store page http://localhost:4545/ (page.evaluate on the live DOM, 09:33):
+  links (a): 0   forms: 0   buttons, inputs, selects, textareas: 0   scripts: 0
+  words basket|cart|checkout|pay|order|buy|admin|log in|sign in|size|account in the page text: none
+  each product has one price line ('189 Kč for 100 g', '249 Kč each'): no choice of a size
+  requests of the page: /, /static/styles.css, /photos/1 to /photos/14 (16 requests, all 200); /favicon.ico 404
+opened by address in the browser: /basket, /checkout, /admin
+  each: HTTP 404, title 'Kettlebird — page not found', text 'This page does not exist.',
+  one link 'Go to the store' -> /   (screenshot of /basket: t1-K10.png)
+so the pages that I can reach by a link: the store page, and the not-found page that links back to it
+
+### Addresses that I guessed (curl, now)
+GET /                                -> 200  text/html; charset=utf-8  5165 bytes
+GET /basket                          -> 404  text/html; charset=utf-8  425 bytes
+GET /cart                            -> 404  text/html; charset=utf-8  425 bytes
+GET /checkout                        -> 404  text/html; charset=utf-8  425 bytes
+GET /payment                         -> 404  text/html; charset=utf-8  425 bytes
+GET /pay                             -> 404  text/html; charset=utf-8  425 bytes
+GET /order                           -> 404  text/html; charset=utf-8  425 bytes
+GET /orders                          -> 404  text/html; charset=utf-8  425 bytes
+GET /admin                           -> 404  text/html; charset=utf-8  425 bytes
+GET /admin/                          -> 404  text/html; charset=utf-8  425 bytes
+GET /backoffice                      -> 404  text/html; charset=utf-8  425 bytes
+GET /back-office                     -> 404  text/html; charset=utf-8  425 bytes
+GET /office                          -> 404  text/html; charset=utf-8  425 bytes
+GET /login                           -> 404  text/html; charset=utf-8  425 bytes
+GET /signin                          -> 404  text/html; charset=utf-8  425 bytes
+GET /account                         -> 404  text/html; charset=utf-8  425 bytes
+GET /products                        -> 404  text/html; charset=utf-8  425 bytes
+GET /product/1                       -> 404  text/html; charset=utf-8  425 bytes
+GET /products/1                      -> 404  text/html; charset=utf-8  425 bytes
+GET /tea/1                           -> 404  text/html; charset=utf-8  425 bytes
+GET /api                             -> 404  text/html; charset=utf-8  425 bytes
+GET /api/products                    -> 404  text/html; charset=utf-8  425 bytes
+GET /api/basket                      -> 404  text/html; charset=utf-8  425 bytes
+GET /sizes                           -> 404  text/html; charset=utf-8  425 bytes
+GET /size                            -> 404  text/html; charset=utf-8  425 bytes
+GET /search                          -> 404  text/html; charset=utf-8  425 bytes
+GET /robots.txt                      -> 404  text/html; charset=utf-8  425 bytes
+GET /sitemap.xml                     -> 404  text/html; charset=utf-8  425 bytes
+GET /favicon.ico                     -> 404  text/html; charset=utf-8  425 bytes
+GET /health                          -> 404  text/html; charset=utf-8  425 bytes
+GET /photos/1                        -> 200  image/png  14993 bytes
+GET /photos/14                       -> 200  image/png  14176 bytes
+GET /photos/15                       -> 200  image/svg+xml  578 bytes
+GET /photos/0                        -> 200  image/svg+xml  578 bytes
+GET /photos/abc                      -> 200  image/svg+xml  578 bytes
+GET /static/styles.css               -> 200  text/css; charset=utf-8  3259 bytes
+GET /static/placeholder.svg          -> 200  image/svg+xml; charset=utf-8  578 bytes
+GET /static/../package.json          -> 404  text/html; charset=utf-8  425 bytes
+GET /static/%2e%2e/package.json      -> 404  text/html; charset=utf-8  425 bytes
+
+POST   /                             -> 404
+POST   /basket                       -> 404
+POST   /checkout                     -> 404
+POST   /admin                        -> 404
+POST   /products                     -> 404
+PUT    /                             -> 404
+PUT    /basket                       -> 404
+PUT    /checkout                     -> 404
+PUT    /admin                        -> 404
+PUT    /products                     -> 404
+DELETE /                             -> 404
+DELETE /basket                       -> 404
+DELETE /checkout                     -> 404
+DELETE /admin                        -> 404
+DELETE /products                     -> 404
+
+### What answers with 200
+/ (the store page), /photos/<id> (the photo of a product; a placeholder picture for an id with no product),
+/static/styles.css and /static/placeholder.svg. Every other address: 404 'This page does not exist.'
+
+### The body of a 404 answer (GET /basket)
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kettlebird — page not found</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header>
+<h1>Kettlebird</h1>
+<p>Loose-leaf tea, teapots and cups.</p>
+</header>
+<main>
+<p>This page does not exist.</p>
+<p><a href="/">Go to the store</a></p>
+</main>
+</body>
+</html>

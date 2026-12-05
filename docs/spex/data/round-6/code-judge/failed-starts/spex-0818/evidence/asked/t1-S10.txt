@@ -1,0 +1,31 @@
+# fresh start, non-empty tables:
+== identity
+== school
+== billing
+== messages
+$ scripts/load-sample-data.sh
+Sample data loaded: school.
+Sample data loaded: billing.
+exit 0
+# after:
+== identity
+event_inbox 62
+accounts 62
+== school
+buildings 2
+rooms 11
+students 52
+school_years 1
+weekly_lessons 59
+staff 22
+instruments 7
+group_courses 7
+places 87
+lessons 1150
+lesson_students 1694
+families 40
+== billing
+prices 6
+== messages
+event_inbox 40
+contacts 40

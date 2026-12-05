@@ -1,0 +1,23 @@
+FLY-3: A failed evaluation leaves the brain's MLflow run RUNNING
+
+Working folder: /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/afo2/clean/flywheel
+$ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/afo2/evidence/defects/helpers/flywheel/FLY-3.py
+== A. the project's own test case: api.fail_split = 'validation', then training.run()
+training.run() raised FlywheelError: evaluation job2 ended failed: the pod died
+MLflow runs, as the project's FakeMLflow holds them:
+  run1  name='training tr-1'   status=FAILED    tags={'error': 'evaluation job2 ended failed: the pod died'}
+  run2  name='tr-1 v0'         status=RUNNING   tags={}
+RESULT A: parent status FAILED, child 'tr-1 v0' status RUNNING
+
+== B. SIGTERM (a deleted Job's pod) while wait polls, with the handler of flywheel_loop.__main__
+adjuster: opencode run --agent adjuster --model gateway/enmaas-glm-5-3 in /tmp/claude-501/flywheel-mzfg5t5k/adjust-1/ws
+(wait is polling job3, the train evaluation of brain v1: SIGTERM arrives now)
+training.run() ended with SystemExit(143)
+MLflow runs, as the project's FakeMLflow holds them:
+  run1  name='training tr-1'   status=FAILED    tags={'error': '143'}
+  run2  name='tr-1 v0'         status=FINISHED  tags={'decision': 'baseline'}
+  run3  name='tr-1 v1'         status=RUNNING   tags={}
+RESULT B: parent status FAILED, child 'tr-1 v1' status RUNNING
+exit code: 0
+
+Why this is wrong: only the training's parent run is ended FAILED; the child run of the brain that was being scored is never ended, so MLflow shows it RUNNING for ever although nothing runs any more.

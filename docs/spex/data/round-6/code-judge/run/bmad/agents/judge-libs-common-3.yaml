@@ -1,0 +1,25 @@
+unit: libs/common
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: songthrush_common/events.py, line: 109, why: "clear_stream repeats the NATS connect and close block of delete_stream with the same options" }
+      - { file: songthrush_common/testing.py, line: 71, why: "the OutboxMessage row to Envelope mapping is a copy of the one at outbox.py line 102" }
+      - { file: songthrush_common/db.py, line: 30, why: "only this module declares __all__, and it re-exports Mapped from SQLAlchemy, unlike the style of the other modules" }
+  solid:
+    level: 4
+    reasons:
+      - { file: songthrush_common/outbox.py, line: 76, why: "the outbox transport module also holds the family export and erasure rules, including the shape of data.families[]" }
+      - { file: songthrush_common/app.py, line: 48, why: "the app factory module also holds the database query and the marker of the backup tool for unfinished restores" }
+      - { file: songthrush_common/app.py, line: 66, why: "create_app also sets up logging, checks subscriptions, runs the lifespan and defines the health endpoint" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: songthrush_common/events.py, line: 62, why: "the predicate parameter is named goes, which needs the docstring to be understood" }
+      - { file: songthrush_common/worker.py, line: 106, why: "_running reads as a yes or no check but also raises ConnectionError when the connection is lost" }
+      - { file: songthrush_common/erasure.py, line: 37, why: "erased reads as a pure question but also takes an advisory lock held for the transaction" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: songthrush_common/worker.py, line: 44, why: "the FastAPI service runs NATS on its own thread with a second event loop, then hops back to threads, instead of a task in the lifespan loop" }

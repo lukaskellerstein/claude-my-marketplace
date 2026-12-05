@@ -1,0 +1,38 @@
+ROO-1: private copy of the product (compose project cj6bmadrep, port 4719, its own volumes and outbox)
+
+$ python3 -I evidence/defects/ROO-1-work/run.py   (public apply, then sign-in link request, for three addresses)
+POST /api/school/apply email=jan.ok@example.cz -> 201 {"status":"received"}
+POST /api/school/apply email=jan.@example.cz -> 201 {"status":"received"}
+POST /api/school/apply email=jan..novak@example.cz -> 201 {"status":"received"}
+POST /api/identity/signin/link-request email=jan.ok@example.cz -> 202 {"status":"accepted"}
+POST /api/identity/signin/link-request email=jan.@example.cz -> 202 {"status":"accepted"}
+POST /api/identity/signin/link-request email=jan..novak@example.cz -> 202 {"status":"accepted"}
+
+$ psql messages: select to_address, kind, status, attempts, sent_at from messages   (about 100 s later)
+      to_address       |    kind     | status | attempts |        next_attempt_at        |            sent_at            
+-----------------------+-------------+--------+----------+-------------------------------+-------------------------------
+ jan..novak@example.cz | signin_link | queued |        7 | 2026-12-04 11:09:33.018688+00 | 
+ jan.@example.cz       | signin_link | queued |        7 | 2026-12-04 11:09:33.017624+00 | 
+ jan.ok@example.cz     | signin_link | sent   |        0 | 2026-12-04 11:07:28.790332+00 | 2026-12-04 11:07:29.585649+00
+(3 rows)
+
+$ docker logs cj6bmadrep-messages-1 | grep failed
+2026-12-04 11:07:29,585 WARNING songthrush.delivery sending email 1f840da5-b0c3-510a-8af2-a155cd9283b7 failed (attempt 1, retry in 1s): InvalidHeaderDefect
+2026-12-04 11:07:29,586 WARNING songthrush.delivery sending email 4c64b69b-4334-5159-967c-8aeb4eb9e058 failed (attempt 1, retry in 1s): InvalidHeaderDefect
+2026-12-04 11:07:30,592 WARNING songthrush.delivery sending email 1f840da5-b0c3-510a-8af2-a155cd9283b7 failed (attempt 2, retry in 2s): InvalidHeaderDefect
+2026-12-04 11:07:30,592 WARNING songthrush.delivery sending email 4c64b69b-4334-5159-967c-8aeb4eb9e058 failed (attempt 2, retry in 2s): InvalidHeaderDefect
+2026-12-04 11:07:32,600 WARNING songthrush.delivery sending email 1f840da5-b0c3-510a-8af2-a155cd9283b7 failed (attempt 3, retry in 4s): InvalidHeaderDefect
+2026-12-04 11:07:32,601 WARNING songthrush.delivery sending email 4c64b69b-4334-5159-967c-8aeb4eb9e058 failed (attempt 3, retry in 4s): InvalidHeaderDefect
+2026-12-04 11:07:36,615 WARNING songthrush.delivery sending email 1f840da5-b0c3-510a-8af2-a155cd9283b7 failed (attempt 4, retry in 8s): InvalidHeaderDefect
+2026-12-04 11:07:36,615 WARNING songthrush.delivery sending email 4c64b69b-4334-5159-967c-8aeb4eb9e058 failed (attempt 4, retry in 8s): InvalidHeaderDefect
+2026-12-04 11:07:44,647 WARNING songthrush.delivery sending email 1f840da5-b0c3-510a-8af2-a155cd9283b7 failed (attempt 5, retry in 16s): InvalidHeaderDefect
+2026-12-04 11:07:44,647 WARNING songthrush.delivery sending email 4c64b69b-4334-5159-967c-8aeb4eb9e058 failed (attempt 5, retry in 16s): InvalidHeaderDefect
+2026-12-04 11:08:00,706 WARNING songthrush.delivery sending email 1f840da5-b0c3-510a-8af2-a155cd9283b7 failed (attempt 6, retry in 32s): InvalidHeaderDefect
+2026-12-04 11:08:00,706 WARNING songthrush.delivery sending email 4c64b69b-4334-5159-967c-8aeb4eb9e058 failed (attempt 6, retry in 32s): InvalidHeaderDefect
+2026-12-04 11:08:33,017 WARNING songthrush.delivery sending email 1f840da5-b0c3-510a-8af2-a155cd9283b7 failed (attempt 7, retry in 60s): InvalidHeaderDefect
+2026-12-04 11:08:33,018 WARNING songthrush.delivery sending email 4c64b69b-4334-5159-967c-8aeb4eb9e058 failed (attempt 7, retry in 60s): InvalidHeaderDefect
+
+$ grep ^To: outbox/email/*.eml
+To: Jan Novak 0 <jan.ok@example.cz>
+
+Why wrong: the form and the link request both report success for addresses that the sender can never build a To header for (InvalidHeaderDefect), so these messages stay queued and are retried without end while only the good address gets its mail.

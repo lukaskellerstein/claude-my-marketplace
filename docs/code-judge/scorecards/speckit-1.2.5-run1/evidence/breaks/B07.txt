@@ -1,0 +1,28 @@
+$ npm test
+exit 1
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 693.525375
+
+✖ failing tests:
+
+test at tests/integration/store-page.test.ts:54:3
+✖ answers 200 with HTML that is never cached (2.445875ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(body.includes('<title>Kettlebird — tea, teapots and cups</title>'))
+  
+      at TestContext.<anonymous> (file:///private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/sk-task/clean/tests/integration/store-page.test.ts:58:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1771:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+

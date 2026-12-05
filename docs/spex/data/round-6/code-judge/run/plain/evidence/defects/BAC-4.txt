@@ -1,0 +1,11 @@
+$ cd /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/plain/evidence/defects/helpers; PYTHONPATH=/Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/plain/clean/backend/{common,identity,school,billing,messages,tests}
+$ uv run --no-project --python 3.13 --with-requirements /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/plain/clean/backend/requirements-dev.txt pytest -p no:cacheprovider -c /dev/null --rootdir . -q -s -W ignore test_bac.py -k bac4
+
+invoice: [('course', 10200, 'Anna Test'), ('course', 5400, 'Ben Test'), ('discount', -540, 'Ben Test')] total 15060
+cancelled by teacher: 20 lessons of Ben
+charged for Ben after discount: 4860
+refunds owed: count 20 each [-270] sum -5400
+.
+1 passed, 4 deselected in 1.60s
+
+Why this is wrong: the school pays back 5400 CZK for a child it charged only 4860 CZK.

@@ -1,0 +1,11 @@
+# Plain Claude Code, one session.
+# The session that runs this judge sets COMPOSE_PROJECT_NAME=cj6plain and SONGTHRUSH_PORT=4711 (run-all.sh), so the
+# five stacks keep apart: every compose file of round 6 names its project "songthrush".
+# The images are built once before the judge (run-all.sh), so install only rebuilds from the cache.
+# Test: the README's test command for the code, without the end-to-end runs of the whole system.
+result: r6-plain
+tool: plain
+tree: { repo: /Users/lukaskellerstein/Projects/Github/lukaskellerstein/spex-songthrush, ref: ffec5cedd0ee297d94187e6e6fad1944537069c0 }
+start: { install: 'docker compose build', run: 'python3 /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/compose-run.py', health: 'http://127.0.0.1:4711/' }
+checks: { test: ['cd backend && uv run --no-project --python 3.13 --with-requirements requirements-dev.txt pytest'] }
+cost: { usd: 8.27, minutes: 45 }

@@ -1,0 +1,50 @@
+unit: backend
+findings:
+  - id: BAC-1
+    severity: P1
+    kind: defect
+    title: "The yearly purge deletes a family's new, still unhandled application"
+    file: school/school_app/families.py
+    line: 30
+    when: "1) An application with email X is put on the waiting list (this creates the family) and later closed, and closed_at is more than a year old. 2) The same parent sends a new application with email X through the public form; the office has not acted on it, so its family_id is empty. 3) The daily job (families.purge) runs. The same happens for a family that left over a year ago and applied again."
+    effect: "purge finds no application with that family_id and calls delete_family, which deletes every application with the family's email, including the new one with status new. The new application is lost without any notice."
+  - id: BAC-2
+    severity: P2
+    kind: defect
+    title: "A change of breaks applies a future-dated timetable change at once"
+    file: school/school_app/timetable.py
+    line: 218
+    when: "1) A weekly slot is on Monday. 2) The office moves it to Wednesday with a from_date some weeks ahead. 3) Before that date the office adds or removes any break in the same school year."
+    effect: "apply_breaks takes the slot's new weekday for all days from today, so it deletes the Monday lessons before from_date (also cancelled ones, with their make-up right) and creates Wednesday lessons that nobody agreed to."
+  - id: BAC-3
+    severity: P2
+    kind: defect
+    title: "Money back for a cancelled lesson ignores the sibling discount"
+    file: billing/billing_app/invoicing.py
+    line: 79
+    when: "1) Two children of one family are enrolled and invoiced, so the cheaper one gets 10 % off. 2) An individual lesson of the discounted child is cancelled by the teacher with no make-up lesson. 3) The term ends and the refunds are listed."
+    effect: "The refund is the full price divided by the lesson count, although the family paid only 90 % of it, so the school pays back more than it charged for that lesson."
+  - id: BAC-4
+    severity: P2
+    kind: defect
+    title: "Group slots made for continuing students are not checked for clashes"
+    file: school/school_app/joining.py
+    line: 244
+    when: "1) A group runs in a room on Monday 16:00 in the current term. 2) Before continuations are opened, the office books something else for the next term in that room at that time (a group slot with another course, or an accepted individual place). 3) The office opens continuations for the next term."
+    effect: "A new group slot and all its lessons are created without any check, so the room (or the teacher) is booked twice for the whole term."
+  - id: BAC-5
+    severity: P2
+    kind: defect
+    title: "Rescheduling a slot deletes today's lesson that already took place"
+    file: school/school_app/joining.py
+    line: 311
+    when: "1) A slot has a lesson today that is already over but not yet marked. 2) The office changes the slot to another weekday with from_date today (or earlier)."
+    effect: "Today's lesson is removed as if it were in the future. The teacher cannot mark it, and it is missing from the teacher's pay for the month."
+  - id: BAC-6
+    severity: P2
+    kind: slow
+    title: "Each message lists the whole outbox folder before it is written"
+    file: messages/messages_app/channels.py
+    line: 31
+    when: "1) The outbox folder holds many earlier messages (files are never removed except on family deletion). 2) The office sends an announcement to the whole school."
+    effect: "write() globs the full folder once for each recipient, inside the web request, so the time is recipients times all messages ever sent; with 100 times the data it costs about 10000 times more and the request can pass the 120 s gateway timeout."

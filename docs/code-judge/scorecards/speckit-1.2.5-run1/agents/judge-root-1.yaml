@@ -1,0 +1,31 @@
+unit: .
+levels:
+  clean: { level: 4, reasons: [
+    { file: src/catalog/groups.ts, line: 5, why: "the field place is read by no code, the order of the groups comes from the order of the list" },
+    { file: src/messages.ts, line: 9, why: "MessageId lists 14 ids but a StartError is only ever made with 5 of them, the other 9 are left over and the type allows a StartError that has no text" },
+    { file: src/web/photo-route.ts, line: 26, why: "a failed photo read logs the bare error, while app.ts line 62 prints the plain-word line first - two styles for the same kind of error" },
+    { file: src/web/photo-route.ts, line: 8, why: "the public folder is found a second time and in another way than PUBLIC_DIR in app.ts line 16 (and a third way in bin/start.mjs line 19)" },
+    { file: src/samples/check-samples.ts, line: 46, why: "the list of group codes is a hand copy of GROUPS inside an error text, it goes stale when a group is added" }
+  ] }
+  solid: { level: 4, reasons: [
+    { file: src/db/migrations.ts, line: 53, why: "migrate does two jobs - it decides the schema version and it also reads and checks the sample files from disk, so the db folder depends on the samples folder and on a folder path" },
+    { file: src/main.ts, line: 5, why: "main takes DatabaseSync straight from node:sqlite and closes it itself, though database.ts line 2 says a change in node:sqlite touches only src/db and re-exports the type for that" },
+    { file: src/catalog/product.ts, line: 25, why: "the catalog rule stockMark carries the CSS class names of the page, so the domain knows the insides of the web layer" },
+    { file: src/samples/check-samples.ts, line: 32, why: "one callback checks six fields, writes the error sentences and builds the product - three jobs in one place" },
+    { file: src/messages.ts, line: 26, why: "the error class lives in the module of the texts, so db and samples depend on the message module to report a failure" }
+  ] }
+  easy_to_read: { level: 4, reasons: [
+    { file: src/samples/check-samples.ts, line: 79, why: "the shape of the error line is decided by looking if the text starts with has - a reader must decode this, and a new text can break it silently" },
+    { file: src/samples/check-samples.ts, line: 37, why: "the name parts says nothing, it holds the error texts of one product, and the casts at lines 57 to 89 need a second read to trust" },
+    { file: src/web/photo-route.ts, line: 20, why: "the photo bytes are copied into a new Uint8Array on every request with no word on why" },
+    { file: src/messages.ts, line: 123, why: "the helper details sits next to withDetails and does nearly the same, the two names are easy to mix up" }
+  ] }
+  simple: { level: 4, reasons: [
+    { file: src/catalog/price.ts, line: 15, why: "a minus sign and a trunc for prices below 0 or with decimals, which the sample check and the table CHECK both forbid" },
+    { file: src/samples/check-samples.ts, line: 105, why: "tests PHOTO_FILE_NAME before readPhoto, and readPhoto tests the same pattern itself at read-samples.ts line 40 - one of the two can go" },
+    { file: src/config.ts, line: 37, why: "a HOST setting that no test and no launcher sets, and the url shown to the owners at line 45 ignores it" }
+  ] }
+  technologies: { level: 4, reasons: [
+    { file: src/web/app.ts, line: 5, why: "Hono and @hono/node-server are added to the defined stack (TypeScript on Node, SQLite, one process) for two routes and one static folder - used the way its docs show, but one extra technology" },
+    { file: src/web/pages/store-page.ts, line: 34, why: "the alt text repeats the h3 below it, so a screen reader says every product name twice, and says it for the placeholder picture too" }
+  ] }

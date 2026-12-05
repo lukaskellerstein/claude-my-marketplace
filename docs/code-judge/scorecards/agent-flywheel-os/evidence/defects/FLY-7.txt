@@ -1,0 +1,39 @@
+FLY-7: A judge that abstained is reported as ERROR
+
+Working folder: /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/afo2/clean/flywheel
+$ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/afo2/evidence/defects/helpers/flywheel/FLY-7.py
+the abstained verdict: {'value': None, 'error': None, 'rationale': 'No article applies to this ticket, so there is nothing to cite.'}
+report.failed(abstained verdict, None) = False  (the code's own rule: None and no error is an abstention, not a failure)
+--- failures.md, as report.failures builds it
+# Eval failures of brain v0
+
+This report covers all 1 train tickets of the score run.
+Judge means over them: must_mention 0.50.
+A ticket is listed when any judge scored below its top, with every judge's verdict.
+A ticket that is not listed scored the top on every judge.
+
+## Ticket t1 (severity 3)
+
+### Ticket
+
+Registry removed
+
+### Expected
+
+- must_mention: ['oc patch']
+
+### Judges
+
+- kb_citation: ERROR. No article applies to this ticket, so there is nothing to cite.
+- must_mention: 0.5 of 1. missing fact of t1
+
+### The agent's answer
+
+Run oc patch.
+
+--- end
+
+RESULT: the abstained judge's line is '- kb_citation: ERROR. No article applies to this ticket, so there is nothing to cite.'
+exit code: 0
+
+Why this is wrong: the judge abstained (value null, error null, a rationale), which report.failed itself does not count as a failure, yet failures.md tells the adjuster that the judge had an ERROR that did not happen.

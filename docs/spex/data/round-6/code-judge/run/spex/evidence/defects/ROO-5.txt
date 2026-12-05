@@ -1,0 +1,13 @@
+$ cd /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/spex/evidence/defects/work && PYTHONDONTWRITEBYTECODE=1 /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/spex/clean/backend/.venv/bin/python -m pytest -p no:cacheprovider --rootdir . -c /dev/null --timeout=120 -s -q -W ignore test_roo.py -k test_roo5
+(script: work/test_roo.py)
+
+cancelled 1
+add Anna to the group: 200 {"year":2030,"term":1,"weekday":0,"start":"16:00","teacher_id":"5be96c33-3359-4b5b-87e0-780969ad51d5","room_id":1,"instrument_id":null,"length_minutes":null,"group_id":1,"id":1,"end":"17:00","students
+lesson 2030-09-09 cancelled_teacher rows (student, mark): [(1, None), (3, 'cancelled_teacher'), (4, 'cancelled_teacher')] anna = 1
+close September: 422 {"detail":"unmarked"}
+emails to novak@example.com []
+emails to smith@example.com ['Lesson cancelled', 'Lesson cancelled']
+.
+1 passed, 5 deselected in 0.78s
+
+WRONG: the new group student has an unmarked row on a cancelled lesson, so closing September is refused as unmarked, and that parent got no cancellation email.

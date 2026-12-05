@@ -1,0 +1,18 @@
+unit: web
+findings:
+  - id: WEB-1
+    severity: P2
+    kind: defect
+    title: Saving a lesson note blanks the lesson list and drops what is being typed next
+    file: web/src/ui.tsx
+    line: 40
+    when: "A teacher opens Lekce with a lesson that has two or more students (a group), types a note for student A, clicks the note field of student B and starts typing at once (slow the API, for example with network throttling, to see it clearly). Leaving field A saves it, MarkRow calls reload, and useLoad sets data to null before fetching again."
+    effect: "The whole list is replaced by the loading text and every row is mounted again: the text typed for student B is lost without any message, the focus is gone and further keystrokes go nowhere. A click on B's mark dropdown made right after typing a note is lost the same way."
+  - id: WEB-2
+    severity: P2
+    kind: defect
+    title: The school numbers page leaves out older unpaid invoices after 300 invoices
+    file: web/src/pages/office/other.tsx
+    line: 48
+    when: "There are more than 300 invoices and one of the oldest ones is still unpaid. The director opens Čísla školy. The page filters unpaid rows out of GET billing/invoices, which returns only the 300 newest by number (backend/st_billing/api.py, query.limit(300))."
+    effect: "The card says N invoices are unpaid with the full sum (from billing/overview), but the table below omits the older, most overdue ones, so the rows do not add up and those debtors are not shown."

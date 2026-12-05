@@ -1,0 +1,115 @@
+{
+  "status": "done",
+  "results": [
+    {
+      "id": "B01",
+      "file": "src/fake-payment.ts",
+      "line": 56,
+      "status": "no-break",
+      "note": "the breaker wrote no break for this place"
+    },
+    {
+      "id": "B02",
+      "file": "src/checkout-page.ts",
+      "line": 31,
+      "change": "skipped the call that writes the label text",
+      "user_sees": "the terms tick on the checkout page has no text, so the buyer does not see what they accept",
+      "status": "caught",
+      "by": ".: npm test",
+      "evidence": "evidence/breaks/B02.patch"
+    },
+    {
+      "id": "B03",
+      "file": "src/product-form.ts",
+      "line": 59,
+      "change": "removed the error from the guard and returned early with no photo",
+      "user_sees": "uploading a file that is not a JPEG, PNG or WebP saves the product without the photo and shows no error",
+      "status": "caught",
+      "by": ".: npm test",
+      "evidence": "evidence/breaks/B03.patch"
+    },
+    {
+      "id": "B04",
+      "file": "src/backup.ts",
+      "line": 23,
+      "change": "changed the file name constant",
+      "user_sees": "the downloaded backup file ends in .db instead of .sqlite",
+      "status": "caught",
+      "by": ".: npm test",
+      "evidence": "evidence/breaks/B04.patch"
+    },
+    {
+      "id": "B05",
+      "file": "src/admin.ts",
+      "line": 171,
+      "change": "turned the condition around",
+      "user_sees": "after sign-in every back office page shows the form expired page, and saving a form does not save",
+      "status": "caught",
+      "by": ".: npm test",
+      "evidence": "evidence/breaks/B05.patch"
+    },
+    {
+      "id": "B06",
+      "file": "src/admin-pages.ts",
+      "line": 157,
+      "change": "changed the name of the kind field",
+      "user_sees": "saving any product in the back office fails with an unknown kind error",
+      "status": "caught",
+      "by": ".: npm test",
+      "evidence": "evidence/breaks/B06.patch"
+    },
+    {
+      "id": "B07",
+      "file": "src/products.ts",
+      "line": 123,
+      "change": "turned the condition around",
+      "user_sees": "the sizes of a tea are never saved, so a new tea shows no sizes in the store and changed size prices or stock do not change",
+      "status": "caught",
+      "by": ".: npm test",
+      "evidence": "evidence/breaks/B07.patch"
+    },
+    {
+      "id": "B08",
+      "file": "src/settings.ts",
+      "line": 48,
+      "change": "changed the start value of the free-shipping limit",
+      "user_sees": "a new store charges shipping on every order, even over 1000 Kc, and shows no free-shipping rule",
+      "status": "caught",
+      "by": ".: npm test",
+      "evidence": "evidence/breaks/B08.patch"
+    },
+    {
+      "id": "B09",
+      "file": "src/db.ts",
+      "line": 26,
+      "change": "skipped the schema step that adds the shipped date",
+      "user_sees": "the back office order list and order pages fail with a server error, and an order cannot be marked as shipped",
+      "status": "caught",
+      "by": ".: npm test",
+      "evidence": "evidence/breaks/B09.patch"
+    },
+    {
+      "id": "B10",
+      "file": "src/basket.ts",
+      "line": 67,
+      "change": "turned the condition around",
+      "user_sees": "adding a tea size to the basket puts a different size in the basket (50 g adds 100 g, 100 g and 250 g add 50 g)",
+      "status": "caught",
+      "by": ".: npm test",
+      "evidence": "evidence/breaks/B10.patch"
+    },
+    {
+      "id": "S01",
+      "file": "src/basket-page.ts",
+      "line": 57,
+      "change": "skipped the size header",
+      "user_sees": "the basket table has no Size header, so the price header sits over the size column and the headers do not match the columns",
+      "status": "missed",
+      "evidence": "evidence/breaks/S01.patch"
+    }
+  ],
+  "caught": 9,
+  "valid": 10,
+  "red": [],
+  "redCounted": []
+}

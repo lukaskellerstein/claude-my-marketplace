@@ -1,0 +1,35 @@
+FINDING SER-1
+
+COMMAND
+cd <run folder>/evidence/defects && UNIT=<run folder>/clean/services/flywheel-api PYTHONDONTWRITEBYTECODE=1 $UNIT/.venv/bin/python -B SER-1.py 3 4 5 6
+(the helper script is SER-1.py, beside this file; the tree was not changed)
+
+OUTPUT
+the task file with 3 levels:
+  a: &a [x, x, x, x, x, x, x, x, x, x]
+  b: &b [*a, *a, *a, *a, *a, *a, *a, *a, *a, *a]
+  c: &c [*b, *b, *b, *b, *b, *b, *b, *b, *b, *b]
+
+{"levels": 3, "task_file_bytes": 267, "check_s": 0.001, "import_files_s": 0.003, "result": "created", "peak_rss_mb": 52.0}
+{"levels": 4, "task_file_bytes": 316, "check_s": 0.001, "import_files_s": 0.004, "result": "created", "peak_rss_mb": 52.2}
+{"levels": 5, "task_file_bytes": 365, "check_s": 0.002, "import_files_s": 0.018, "result": "created", "peak_rss_mb": 54.9}
+{"levels": 6, "task_file_bytes": 414, "check_s": 0.002, "import_files_s": 0.125, "result": "created", "peak_rss_mb": 83.7}
+
+$ ... SER-1.py 7
+{"levels": 7, "task_file_bytes": 463, "check_s": 0.002, "import_files_s": 1.3, "result": "created", "peak_rss_mb": 337.2}
+
+$ ... SER-1.py route 5 6 7     (POST /api/usecases/sample/imports, the upload is a .tar.gz of the sample)
+{"levels": 5, "task_file_bytes": 365, "upload_bytes": 1427, "http_status": 201, "request_s": 0.034, "peak_rss_mb": 75.4}
+{"levels": 6, "task_file_bytes": 414, "upload_bytes": 1436, "http_status": 201, "request_s": 0.146, "peak_rss_mb": 104.2}
+{"levels": 7, "task_file_bytes": 463, "upload_bytes": 1446, "http_status": 201, "request_s": 1.401, "peak_rss_mb": 358.8}
+
+$ CAP_MB=1024 ... SER-1.py route 8 9     (the script stops the process when its peak memory passes 1024 MB)
+{"levels": 8, "stopped_by_this_script": "peak memory passed 1024 MB after 4.8 s, the import had not ended"}
+{"levels": 9, "stopped_by_this_script": "peak memory passed 1024 MB after 4.7 s, the import had not ended"}
+
+The task file grows by 49 bytes a level: 512 bytes at 8 levels, 561 at 9.
+For scale, the memory limit of the API's pod in <tree>/deploy/flywheel-api/deployment.yaml is 1Gi.
+Not seen: an import of 8 or 9 levels to its end, and a pod killed for memory (no cluster was used).
+
+WHY THIS IS WRONG
+A task file of under 600 bytes (an upload of about 1.4 KB) passes check() in 2 ms, and then one import costs ten times the time and the memory with each level: 0.125 s and 84 MB at six levels, 1.3 s and 337 MB at seven. At eight and at nine levels the process passed 1 GiB after 5 s and had not answered.

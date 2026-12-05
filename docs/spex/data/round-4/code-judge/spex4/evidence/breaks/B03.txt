@@ -1,0 +1,28 @@
+$ npm test
+exit 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1495.357709
+
+✖ failing tests:
+
+test at test/admin-photo.test.ts:114:1
+✖ a file that is not JPEG, PNG or WebP shows a message and saves nothing (123.640292ms)
+  AssertionError [ERR_ASSERTION]: /admin/products a.gif
+  
+  303 !== 422
+  
+      at TestContext.<anonymous> (file:///private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/spex4/clean/test/admin-photo.test.ts:128:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 303,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+

@@ -1,0 +1,307 @@
+{
+  "label": "speckit-1.2.5-run1",
+  "total": 81.3,
+  "partial": [],
+  "mode": "task",
+  "task": "kettlebird-001",
+  "tool": "speckit-1.2.5",
+  "cost": {
+    "usd": 15.88,
+    "minutes": 51
+  },
+  "weights": {
+    "works": 35,
+    "code": 25,
+    "tests": 15,
+    "docs": 15,
+    "ship": 10
+  },
+  "angles": {
+    "works": {
+      "score": 85.7,
+      "counts": true,
+      "lines": {
+        "asked": {
+          "points": 55.71,
+          "max": 60,
+          "note": "13 of 14 items pass"
+        },
+        "defects": {
+          "points": 15,
+          "max": 25,
+          "note": "0 P1, 2 P2 shown; 0 findings that nobody could show do not count"
+        },
+        "runs": {
+          "points": 15,
+          "max": 15,
+          "note": "install ✓ · start ✓ · build ✓ · lint ✓ · tests ✓"
+        }
+      }
+    },
+    "code": {
+      "score": 70,
+      "counts": true,
+      "lines": {
+        "clean": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "solid": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "easy_to_read": {
+          "points": 10,
+          "max": 20,
+          "note": "level 3 (capped from 4)"
+        },
+        "simple": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "technologies": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        }
+      }
+    },
+    "tests": {
+      "score": 90,
+      "counts": true,
+      "lines": {
+        "breaks": {
+          "points": 90,
+          "max": 100,
+          "note": "9 of 10 breaks caught"
+        }
+      }
+    },
+    "docs": {
+      "score": 87.5,
+      "counts": false,
+      "lines": {
+        "start": {
+          "points": 25,
+          "max": 25,
+          "note": "install ✓ · start ✓ · test ✓"
+        },
+        "truth": {
+          "points": 25,
+          "max": 25,
+          "note": "level 5"
+        },
+        "architecture": {
+          "points": 18.75,
+          "max": 25,
+          "note": "level 4"
+        },
+        "history": {
+          "points": 18.75,
+          "max": 25,
+          "note": "level 4"
+        }
+      }
+    },
+    "ship": {
+      "score": 0,
+      "counts": false,
+      "lines": {
+        "present": {
+          "points": 0,
+          "max": 20,
+          "note": "no deployment definition"
+        },
+        "builds": {
+          "points": 0,
+          "max": 20,
+          "note": "no deployment definition"
+        },
+        "valid": {
+          "points": 0,
+          "max": 20,
+          "note": "no deployment definition"
+        },
+        "safe": {
+          "points": 0,
+          "max": 20,
+          "note": "no deployment definition"
+        },
+        "ci": {
+          "points": 0,
+          "max": 20,
+          "note": "no pipeline file"
+        }
+      }
+    }
+  },
+  "code": {
+    "codeLines": 771,
+    "units": {
+      ".": {
+        "share": 1,
+        "kind": "ui",
+        "adapter": "node",
+        "codeLines": 771,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/catalog/groups.ts:5 the field place is read by no code, the order of the groups comes from the order of the list",
+              "src/messages.ts:9 MessageId lists 14 ids but a StartError is only ever made with 5 of them, the other 9 are left over and the type allows a StartError that has no text",
+              "src/web/photo-route.ts:26 a failed photo read logs the bare error, while app.ts line 62 prints the plain-word line first - two styles for the same kind of error",
+              "src/web/photo-route.ts:8 the public folder is found a second time and in another way than PUBLIC_DIR in app.ts line 16 (and a third way in bin/start.mjs line 19)",
+              "src/samples/check-samples.ts:46 the list of group codes is a hand copy of GROUPS inside an error text, it goes stale when a group is added",
+              "src/catalog/groups.ts:5 the field place is in every group and no code reads it; the order of the list already gives the place"
+            ]
+          },
+          "solid": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/db/migrations.ts:53 migrate does two jobs - it decides the schema version and it also reads and checks the sample files from disk, so the db folder depends on the samples folder and on a folder path",
+              "src/main.ts:5 main takes DatabaseSync straight from node:sqlite and closes it itself, though database.ts line 2 says a change in node:sqlite touches only src/db and re-exports the type for that",
+              "src/catalog/product.ts:25 the catalog rule stockMark carries the CSS class names of the page, so the domain knows the insides of the web layer",
+              "src/samples/check-samples.ts:32 one callback checks six fields, writes the error sentences and builds the product - three jobs in one place",
+              "src/messages.ts:26 the error class lives in the module of the texts, so db and samples depend on the message module to report a failure",
+              "src/db/migrations.ts:53 migrate does two jobs: the schema version, and reading and checking the sample files; so the db folder depends on the samples folder"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": 3,
+            "capWhy": [
+              "src/samples/check-samples.ts:32 has complexity 26",
+              "src/samples/check-samples.ts:32 has cognitive complexity 42"
+            ],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "src/samples/check-samples.ts:79 the shape of the error line is decided by looking if the text starts with has - a reader must decode this, and a new text can break it silently",
+              "src/samples/check-samples.ts:37 the name parts says nothing, it holds the error texts of one product, and the casts at lines 57 to 89 need a second read to trust",
+              "src/web/photo-route.ts:20 the photo bytes are copied into a new Uint8Array on every request with no word on why",
+              "src/messages.ts:123 the helper details sits next to withDetails and does nearly the same, the two names are easy to mix up",
+              "src/samples/check-samples.ts:79 the form of the error sentence depends on whether the text starts with the word has; the reader must find that the wording of lines 41 to 63 steers this",
+              "src/samples/check-samples.ts:32 one callback of 60 lines checks six fields, writes the sentences and builds the product; the names parts and start (line 77) say little"
+            ]
+          },
+          "simple": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/catalog/price.ts:15 a minus sign and a trunc for prices below 0 or with decimals, which the sample check and the table CHECK both forbid",
+              "src/samples/check-samples.ts:105 tests PHOTO_FILE_NAME before readPhoto, and readPhoto tests the same pattern itself at read-samples.ts line 40 - one of the two can go",
+              "src/config.ts:37 a HOST setting that no test and no launcher sets, and the url shown to the owners at line 45 ignores it",
+              "src/main.ts:54 the stopping flag can never be true here: stop runs in one go and ends with process.exit(0), so the guard can be removed",
+              "src/catalog/price.ts:15 a sign, Math.abs and Math.trunc for prices below 0 or with decimals, which the sample checks and the schema both forbid",
+              "src/config.ts:30 the env parameter of readConfig: no caller passes it"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              4,
+              5,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/web/app.ts:5 Hono and @hono/node-server are added to the defined stack (TypeScript on Node, SQLite, one process) for two routes and one static folder - used the way its docs show, but one extra technology",
+              "src/web/pages/store-page.ts:34 the alt text repeats the h3 below it, so a screen reader says every product name twice, and says it for the placeholder picture too",
+              "src/web/app.ts:5 Hono, a web framework that the defined stack does not name, for three routes; it and its Node adapter are the only runtime packages, and the only reason the store needs an install step",
+              "bin/start.mjs:19 decodeURIComponent on URL.pathname to get a folder path; the Node docs give fileURLToPath for this, as src/web/app.ts line 16 does",
+              "src/web/pages/store-page.ts:34 the alt repeats the h3 next to it, so a screen reader says each product name twice, and the placeholder picture gets the product name as alt too"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "detail": {
+    "works": [
+      "asked ✗ K13 A port that is in use gives a clear message and an exit code that is not 0 — It holds for the store two times on port 4750: the second one printed \"The store cannot start, because another program already uses http://localhost:4750. …\" and ended with exit code 1 (the same through the launcher, and when another program listens on 127.0.0.1). It does not hold when another progr … → evidence/asked/t1-K13.txt",
+      "defect P2 The launcher never repairs a packages folder that a cut-off first install left behind (Start Kettlebird.command:22) → evidence/defects/ROO-1.txt",
+      "defect P2 A program on the IPv6 side of the port is not seen, so the store says it runs but localhost shows the other program (src/config.ts:45) → evidence/defects/ROO-2.txt",
+      "measured, no points: install 0.7 s · start 0.3 s · response 0.6 ms · memory 111.9 MB · 18 tests"
+    ],
+    "code": [
+      "unit . — ui, node, 771 lines, share 100%",
+      "  clean: runs 4 4 4 → level 4",
+      "    src/catalog/groups.ts:5 the field place is read by no code, the order of the groups comes from the order of the list",
+      "  solid: runs 4 4 4 → level 4",
+      "    src/db/migrations.ts:53 migrate does two jobs - it decides the schema version and it also reads and checks the sample files from disk, so the db folder depends on the samples folder and on a folder path",
+      "  easy_to_read: runs 4 4 4 → level 3 — cap: src/samples/check-samples.ts:32 has complexity 26; src/samples/check-samples.ts:32 has cognitive complexity 42",
+      "    src/samples/check-samples.ts:79 the shape of the error line is decided by looking if the text starts with has - a reader must decode this, and a new text can break it silently",
+      "  simple: runs 4 4 4 → level 4",
+      "    src/catalog/price.ts:15 a minus sign and a trunc for prices below 0 or with decimals, which the sample check and the table CHECK both forbid",
+      "  technologies: runs 4 5 4 → level 4",
+      "    src/web/app.ts:5 Hono and @hono/node-server are added to the defined stack (TypeScript on Node, SQLite, one process) for two routes and one static folder - used the way its docs show, but one extra technology"
+    ],
+    "tests": [
+      "missed B01 src/samples/read-samples.ts:44 — changed a constant, a photo file that cannot be read gives empty bytes in place of nothing; a user would see: when a sample names a photo file that is missing, the start message says the photo \"is not a JPEG, PNG, or WebP image\", not that it \"is not in samples/photos\" → evidence/breaks/B01.patch",
+      "coverage, no points: npm test: 97.3% lines, 91.6% branches; npx playwright test --project=chromium-360 --project=chromium-1280: 100% lines, 66.7% branches",
+      "kept up to date, no points: n/a (too few commits)"
+    ],
+    "docs": [
+      "architecture: specs/001-store-catalog/plan.md:155 against tests/fixtures/sample-sets.ts:1 the tree names fixed folders tests/fixtures/samples-*/ and the code has none; this helper writes each sample set to a temp folder (only a note in tasks.md line 434 says so)",
+      "history: specs/001-store-catalog/contracts/operator.md:26 against Start Kettlebird.command:35 the contract of the launcher says only to run node bin/start.mjs; the launcher runs it in the background and passes INT, TERM and HUP on with traps, and no record tells of this"
+    ],
+    "ship": []
+  },
+  "versions": {
+    "plugin": "0.1.0",
+    "rubric": 1,
+    "model": "claude-fable-5-2",
+    "commit": "84bfa8d669048955786f7e38ce4ba65936c2b3ab",
+    "date": "2026-12-01",
+    "tools": {
+      "lizard": "1.26.1",
+      "typescript": "7.0.2",
+      "@types/node": "26.6.11",
+      "@biomejs/biome": "2.6.9",
+      "jscpd": "5.4.3",
+      "c8": "12.0.0"
+    }
+  },
+  "notes": [
+    "48 lines named a tool or an id of a tool; the blind copy hides the name",
+    "task mode: Docs and Ship show, and they do not count",
+    "the size cap of Simple is applied by `code-judge compare`, which sees the other results"
+  ]
+}

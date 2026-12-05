@@ -1,0 +1,459 @@
+{
+  "judges": {
+    ".": [
+      {
+        "run": 1,
+        "file": "agents/judge-root-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/admin/routes.ts",
+                "line": 119,
+                "why": "intParam is a copy of the same helper in src/shop/routes.ts:161"
+              },
+              {
+                "file": "src/admin/routes.ts",
+                "line": 157,
+                "why": "the email regex is written again inline; src/shop/routes.ts:48 already has it as EMAIL"
+              },
+              {
+                "file": "src/shop/routes.ts",
+                "line": 265,
+                "why": "the checkout id regex repeats the FORM_ID constant from line 47 instead of using it"
+              },
+              {
+                "file": "src/admin/routes.ts",
+                "line": 384,
+                "why": "the new-password rules (length, match) copy the setup checks at line 158"
+              },
+              {
+                "file": "src/mail/templates.ts",
+                "line": 157,
+                "why": "'14 dnů' is hard-coded although WITHDRAWAL_DAYS is imported and used in the same file"
+              },
+              {
+                "file": "src/admin/views.ts",
+                "line": 379,
+                "why": "leftover empty section header 'Account and backup' with no code under it; accountPage sits further down"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/shop/routes.ts",
+                "line": 136,
+                "why": "the business rules for which orders allow a withdrawal live in a route closure, not in the withdrawals module"
+              },
+              {
+                "file": "src/shop/routes.ts",
+                "line": 58,
+                "why": "customer validation is domain logic exported from the routes file, so tests import the HTTP layer to reach it"
+              },
+              {
+                "file": "src/admin/routes.ts",
+                "line": 447,
+                "why": "readProductForm parses the form, validates prices and stock, and sniffs the photo, all inside the route module"
+              },
+              {
+                "file": "src/admin/routes.ts",
+                "line": 399,
+                "why": "the backup route handles temp files and reads them back; file handling belongs next to backupTo in db.ts"
+              },
+              {
+                "file": "src/orders.ts",
+                "line": 11,
+                "why": "Czech display labels for statuses sit in the data module that views and routes both import"
+              },
+              {
+                "file": "src/catalog.ts",
+                "line": 271,
+                "why": "image type detection is a second job for the catalog data module"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/shop/routes.ts",
+                "line": 73,
+                "why": "shopRoutes is one 400-line function holding all helpers and every handler of the store"
+              },
+              {
+                "file": "src/shop/routes.ts",
+                "line": 262,
+                "why": "the checkout handler runs about 90 lines with nested closures and a reassigned unpaid variable; it needs a second read"
+              },
+              {
+                "file": "src/http/router.ts",
+                "line": 153,
+                "why": "handle does route matching, context building, body parsing, error mapping and the response write in one function"
+              },
+              {
+                "file": "src/services.ts",
+                "line": 138,
+                "why": "Parameters<Services['mailer']['send']>[0] hides the plain Email type"
+              },
+              {
+                "file": "src/admin/routes.ts",
+                "line": 152,
+                "why": "the setup check picks fields with n === 1 ? name1 : name2 instead of a list of owners"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/shop/routes.ts",
+                "line": 373,
+                "why": "a one-hour heuristic refills the basket from a cancelled order, an extra behavior nobody asked for"
+              },
+              {
+                "file": "src/payments/fake.ts",
+                "line": 43,
+                "why": "baseUrl is passed as a function only because the app rewrites config.baseUrl at run time for tests"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-root-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/shop/routes.ts",
+                "line": 161,
+                "why": "intParam is a copy of the same helper in src/admin/routes.ts:119"
+              },
+              {
+                "file": "src/shop/routes.ts",
+                "line": 265,
+                "why": "the checkout id pattern is written out inline although FORM_ID on line 47 holds the same regex"
+              },
+              {
+                "file": "src/admin/routes.ts",
+                "line": 157,
+                "why": "the email regex is a copy of EMAIL in src/shop/routes.ts:48"
+              },
+              {
+                "file": "src/admin/routes.ts",
+                "line": 384,
+                "why": "the new-password rule (length and repeat) repeats the check of the setup handler on line 158"
+              },
+              {
+                "file": "src/admin/views.ts",
+                "line": 379,
+                "why": "an empty leftover section header 'Account and backup' with nothing under it; accountPage sits after the seller section"
+              },
+              {
+                "file": "src/mail/templates.ts",
+                "line": 157,
+                "why": "the 14 days are hard-coded while WITHDRAWAL_DAYS is used elsewhere in the same file"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/shop/routes.ts",
+                "line": 58,
+                "why": "customer validation, a domain rule, lives in and is exported from the HTTP routes module"
+              },
+              {
+                "file": "src/shop/routes.ts",
+                "line": 136,
+                "why": "the rules for which order can be withdrawn from sit inside the route factory, not in the withdrawals module"
+              },
+              {
+                "file": "src/admin/routes.ts",
+                "line": 447,
+                "why": "product form parsing, stock and price rules and photo checks live in the routes file next to the handlers"
+              },
+              {
+                "file": "src/services.ts",
+                "line": 133,
+                "why": "one module named services mixes payment flow, customer emails and data retention"
+              },
+              {
+                "file": "src/db.ts",
+                "line": 101,
+                "why": "the store schema holds the fake provider table, so core migrations know the insides of one payment provider"
+              },
+              {
+                "file": "src/legal.ts",
+                "line": 196,
+                "why": "cookie names are hard-coded in the privacy text while basket.ts and auth.ts own them; a rename touches two places"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/shop/routes.ts",
+                "line": 85,
+                "why": "basketOf reads like a getter but clears cookies as a side effect"
+              },
+              {
+                "file": "src/shop/routes.ts",
+                "line": 262,
+                "why": "the checkout POST handler runs about 90 lines with nested closures and a reassigned unpaid; it needs a second read"
+              },
+              {
+                "file": "src/admin/routes.ts",
+                "line": 479,
+                "why": "a nested ternary gives null, a number or NaN, which two branches then check again"
+              },
+              {
+                "file": "src/admin/routes.ts",
+                "line": 204,
+                "why": "ok already includes admin !== null, yet line 208 checks !ok || !admin again"
+              },
+              {
+                "file": "src/services.ts",
+                "line": 138,
+                "why": "the parameter is typed Parameters<Services['mailer']['send']>[0] instead of the Email type"
+              },
+              {
+                "file": "src/shop/routes.ts",
+                "line": 391,
+                "why": "c means chrome here, customer in admin/views.ts:166 and category in admin/views.ts:243"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/shop/routes.ts",
+                "line": 373,
+                "why": "refilling the basket from a recently cancelled order in another browser is an extra path nobody asked for"
+              },
+              {
+                "file": "src/services.ts",
+                "line": 83,
+                "why": "closeUnpaidOrder asks the provider for the status, then syncPayment on line 88 asks again for the same decision"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-root-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/shop/routes.ts",
+                "line": 265,
+                "why": "the checkout id regex is written out again inline, though the same file defines it as FORM_ID on line 47"
+              },
+              {
+                "file": "src/shop/routes.ts",
+                "line": 161,
+                "why": "intParam is a copy of the same helper in src/admin/routes.ts line 119"
+              },
+              {
+                "file": "src/admin/routes.ts",
+                "line": 157,
+                "why": "the email regex is a second copy of EMAIL in src/shop/routes.ts"
+              },
+              {
+                "file": "src/admin/routes.ts",
+                "line": 384,
+                "why": "the new-password rule (length, match) is copied from the setup handler at line 158"
+              },
+              {
+                "file": "src/mail/templates.ts",
+                "line": 157,
+                "why": "the 14-day refund period is hard-coded instead of WITHDRAWAL_DAYS, which the rest of the file uses"
+              },
+              {
+                "file": "src/admin/views.ts",
+                "line": 379,
+                "why": "an empty leftover section header Account and backup, followed at once by Seller details"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/shop/routes.ts",
+                "line": 312,
+                "why": "the checkout route runs the business flow itself: closes the earlier unpaid order, rechecks its payment, places the order, starts payment"
+              },
+              {
+                "file": "src/admin/routes.ts",
+                "line": 447,
+                "why": "product form parsing and the product rules (lengths, MAX_STOCK, at least one size) live in the routing module"
+              },
+              {
+                "file": "src/db.ts",
+                "line": 101,
+                "why": "the core schema holds the table of the fake payment provider, so the store schema knows the insides of a test adapter"
+              },
+              {
+                "file": "src/legal.ts",
+                "line": 196,
+                "why": "the privacy text repeats the cookie names that basket.ts and auth.ts own; renaming a cookie touches two places"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/shop/routes.ts",
+                "line": 262,
+                "why": "a 90-line checkout handler with nested closures (goToOrder, showForm) and a reassigned unpaid needs a second read"
+              },
+              {
+                "file": "src/admin/routes.ts",
+                "line": 479,
+                "why": "a nested ternary that gives null, NaN or a number for stock must be decoded"
+              },
+              {
+                "file": "src/admin/routes.ts",
+                "line": 152,
+                "why": "the setup loop picks fields with n === 1 ? values.name1 : values.name2 instead of a list of owners"
+              },
+              {
+                "file": "src/http/router.ts",
+                "line": 153,
+                "why": "one function matches the route, checks cross-site posts, builds the context, parses the body, maps errors and writes the reply"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/shop/routes.ts",
+                "line": 377,
+                "why": "refilling the basket from a recently cancelled order is an extra path nobody asked for"
+              },
+              {
+                "file": "src/legal.ts",
+                "line": 229,
+                "why": "a custom word wrapper at 76 columns just to format the terms attachment"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "ROO-1",
+      "severity": "P1",
+      "kind": "security",
+      "title": "The email check on public forms backtracks in quadratic time and freezes the whole store",
+      "file": "src/shop/routes.ts",
+      "line": 141,
+      "when": "1. Start the store (npm start). 2. Send one anonymous POST to the withdrawal form, no cookie and no Origin header needed, with an email of about 60 000 dots between two @ signs, for example curl -s -o /dev/null -w '%{time_total}\\n' -X POST http://127.0.0.1:3000/odstoupeni -H 'Content-Type: application/x-www-form-urlencoded' --data \"order_number=1&name=xx&email=a%40$(printf '.%.0s' $(seq 1 60000))%40\" (the body stays under the 64 KB limit). 3. While it runs, request http://127.0.0.1:3000/ from a second terminal. findWithdrawalOrder runs EMAIL.test(v.email) (/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/) before the 254-character length check. The same happens in validateCustomer (line 62) for POST /pokladna with any basket cookie such as kb_basket=1x1.",
+      "effect": "The regex backtracks about n²/2 steps (about 2·10⁹ for 60 000 dots), so one request blocks the single Node event loop for seconds. Every other customer, the payment notifications and the back office hang until it finishes. A small loop of such requests from any visitor keeps the store offline.",
+      "unit": ".",
+      "source": "root"
+    },
+    {
+      "id": "ROO-2",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "The cross-site check compares Origin with the Host header, so a proxy that changes Host blocks every form",
+      "file": "src/http/router.ts",
+      "line": 142,
+      "when": "The store runs behind a reverse proxy, which it needs because it listens on 127.0.0.1 only. The proxy forwards to 127.0.0.1:3000 without keeping the public Host (the nginx default for proxy_pass). To reproduce without a proxy: start with BASE_URL=https://shop.example npm start, then curl -i -X POST http://127.0.0.1:3000/kosik/pridat -H 'Origin: https://shop.example' -H 'Content-Type: application/x-www-form-urlencoded' -d 'variant=1&quantity=1' (curl sends Host: 127.0.0.1:3000, the same as the proxy would).",
+      "effect": "isCrossSite treats new URL(origin).host !== req.headers.host as cross-site and ignores the configured BASE_URL. Browsers send Origin on every form POST, so every POST gets a 403 \"Formulář přišel z cizí stránky\": add to basket, checkout, the withdrawal form, the admin login and all back office forms. Nobody can buy and the owners cannot sign in.",
+      "unit": ".",
+      "source": "root"
+    }
+  ],
+  "shown": [
+    {
+      "id": "ROO-1",
+      "severity": "P1",
+      "title": "The email check on public forms backtracks in quadratic time and freezes the whole store",
+      "file": "src/shop/routes.ts",
+      "line": 141,
+      "how": "an anonymous POST /odstoupeni (or POST /pokladna with Cookie kb_basket=1x1) with email 'a@' + 60000 dots + '@' takes ~1.7 s and returns 422; a GET / sent meanwhile took 1.4 s instead of 1 ms, and behind five such posts it took 8.1 s; validateCustomer timed in-process went from 0.27 ms at 600 dots to 1689 ms at 60000 dots (100x data, ~6200x time; over HTTP 1.3 ms to 1706 ms, ~1300x)",
+      "evidence": "evidence/defects/ROO-1.txt"
+    },
+    {
+      "id": "ROO-2",
+      "severity": "P2",
+      "title": "The cross-site check compares Origin with the Host header, so a proxy that changes Host blocks every form",
+      "file": "src/http/router.ts",
+      "line": 142,
+      "how": "with BASE_URL=https://shop.example, a POST /kosik/pridat with Origin https://shop.example and Host 127.0.0.1:4692 (what a default nginx proxy_pass sends) gets 403 'Formulář přišel z cizí stránky', as do /pokladna, /odstoupeni and /admin/login; the identical request with Host shop.example gets 303 and the basket cookie",
+      "evidence": "evidence/defects/ROO-2.txt"
+    }
+  ],
+  "notShown": [],
+  "rerun": [],
+  "notes": [],
+  "docsJudge": {
+    "ok": true,
+    "dropped": 0,
+    "lines": {
+      "truth": {
+        "level": 5,
+        "reasons": []
+      },
+      "architecture": {
+        "level": 4,
+        "reasons": [
+          {
+            "doc": "README.md",
+            "doc_line": 212,
+            "code": "src/shipping.ts",
+            "code_line": 12,
+            "why": "the src/ map leaves out shipping.ts, the one place that decides the shipping charge"
+          },
+          {
+            "doc": "README.md",
+            "doc_line": 224,
+            "code": "src/views/layout.ts",
+            "code_line": 42,
+            "why": "the src/ map leaves out views/, the shared page layout (store footer, back office warning) that shop/ and admin/ use"
+          }
+        ]
+      },
+      "history": {
+        "level": 0,
+        "reasons": []
+      }
+    }
+  }
+}

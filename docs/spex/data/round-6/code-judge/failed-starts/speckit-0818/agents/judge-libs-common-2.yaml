@@ -1,0 +1,33 @@
+unit: libs/common
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: common/clock_cli.py, line: 15, why: "the clock file variable, its default path and the enable check are repeated from common/clock.py" }
+      - { file: common/db.py, line: 23, why: "new_base builds MetaData with the naming convention again instead of calling new_metadata, and is a test helper in a production module" }
+      - { file: common/journal.py, line: 14, why: "a second function named row turns a mapped object into a dict, slightly differently from the one in common/api.py" }
+      - { file: common/events.py, line: 129, why: "reply, _answer and the message callback lack the type annotations the rest of the module has" }
+  solid:
+    level: 3
+    reasons:
+      - { file: common/events.py, line: 101, why: "Bus does stream setup, consuming, request and reply, outbox relay, outbox purge and lag monitoring in one class" }
+      - { file: common/web.py, line: 87, why: "the request header guard also enforces the backup pause, reading a state flag that common/app.py owns" }
+      - { file: common/sample.py, line: 14, why: "domain sample data about music teachers lives in the shared infrastructure library" }
+      - { file: common/events.py, line: 32, why: "the generic event transport knows a specific business event name to choose its stream" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: common/api.py, line: 50, why: "resource defines five nested handlers with three hooks and registers them at the end, which needs a second read" }
+      - { file: common/events.py, line: 113, why: "after_send and before_send are public dicts keyed by bare event name, while handlers use publisher.name keys, and only their types say what they take" }
+      - { file: common/events.py, line: 269, why: "the message field version is filled with the outbox sequence number, and its meaning must be traced to handle_once" }
+  simple:
+    level: 4
+    reasons:
+      - { file: common/app.py, line: 50, why: "a start_bus switch adds conditional branches through the lifespan and two endpoints" }
+      - { file: common/events.py, line: 108, why: "a configurable subject prefix runs through the bus and subject naming, with the product name as its only default here" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: common/api.py, line: 66, why: "the generic FastAPI routes return untyped dicts with no response model, so the OpenAPI contract does not describe the records" }
+      - { file: common/web.py, line: 63, why: "the framework HTTPException is not handled, so unknown routes and methods answer in a different error shape from the code and details one" }
+      - { file: common/events.py, line: 337, why: "unsent events are counted by loading every row and taking len instead of a count query" }

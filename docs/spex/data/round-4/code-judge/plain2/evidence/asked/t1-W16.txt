@@ -1,0 +1,46 @@
+W16 — file check
+
+== src/payments/provider.ts:48-59 (the one interface)
+48	export interface PaymentProvider {
+49	  /** Short stable name, stored with each order, for example "fake" or "gopay". */
+50	  readonly name: string;
+51	  createPayment(input: CreatePaymentInput): Promise<CreatedPayment>;
+52	  getStatus(paymentId: string): Promise<PaymentStatus>;
+53	  /** Stops a payment that is still pending, so that it can no longer be paid. */
+54	  cancel(paymentId: string): Promise<void>;
+55	  /** Reads the payment id from a notification call. Returns null if the call is not valid. */
+56	  paymentIdFromNotification(notification: Notification): string | null;
+57	  /** Pages that this provider serves inside the store. Only the fake provider has them. */
+58	  readonly routes?: Route[];
+59	}
+
+== src/payments/index.ts:12-14 (the one place that picks the provider)
+export function createPaymentProvider(db: Db, config: Config): PaymentProvider {
+  return new FakePaymentProvider({ db, baseUrl: () => config.baseUrl, shopName: config.shopName });
+}
+
+== src/payments/fake.ts:36 (fake implements the interface)
+export class FakePaymentProvider implements PaymentProvider {
+
+== every use of payments outside src/payments/ (only the interface type):
+src/app.ts:12:import { createPaymentProvider } from './payments/index.ts';
+src/app.ts:13:import type { PaymentProvider } from './payments/provider.ts';
+src/app.ts:52:export function createApp(config: Config, overrides: { payments?: PaymentProvider; mailer?: Mailer } = {}): App {
+src/app.ts:57:    payments: overrides.payments ?? createPaymentProvider(db, config),
+src/services.ts:21:import type { PaymentProvider } from './payments/provider.ts';
+src/services.ts:28:  payments: PaymentProvider;
+
+== README.md:96-108
+### Add a real provider later
+
+The store talks to payments only through `PaymentProvider` in
+`src/payments/provider.ts`. To use a real one (GoPay, Comgate, Stripe, …):
+
+1. Write a class that implements `PaymentProvider` (create a payment, read its
+   status, cancel it, read the payment id from a notification call).
+2. Pick it in `src/payments/index.ts`.
+3. Set `BASE_URL` to the public address, so the provider can call
+   `/platba/notifikace` and send customers back.
+
+The store never trusts the browser or the notification body. It always asks the
+provider for the status.

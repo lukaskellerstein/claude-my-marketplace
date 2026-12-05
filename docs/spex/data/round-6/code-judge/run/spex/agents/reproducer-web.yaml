@@ -1,0 +1,16 @@
+findings:
+  - id: WEB-1
+    shown: true
+    severity: P2
+    how: opening /signin?lang=en#token=... with no stored language and signing in shows English screens; after one reload the same screens are Czech and nothing was stored
+    evidence: evidence/defects/WEB-1.txt
+  - id: WEB-2
+    shown: true
+    severity: P2
+    how: after loading a bank file that pays the invoice, the Payments screen still shows the deposit as "nezaplaceno" with no new deposits request, while the server and a reload say paid
+    evidence: evidence/defects/WEB-2.txt
+  - id: WEB-3
+    shown: true
+    severity: P2
+    how: after a "number taken" instrument error, a rent refused with 409 already_rented leaves only the old "number taken" alert on the page
+    evidence: evidence/defects/WEB-3.txt

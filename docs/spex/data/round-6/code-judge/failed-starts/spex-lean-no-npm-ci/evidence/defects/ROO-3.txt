@@ -1,0 +1,8 @@
+$ PYTHONDONTWRITEBYTECODE=1 clean/backend/.venv/bin/python -B -W ignore evidence/defects/helpers/roo3.py  (the tree's own code, four services as in clean/backend/tests/world.py)
+draft: [('term', 'draft', None, 7800, [('course', 7800)])]
+place: ended end_date 2026-08-18 ; lessons left: 0
+draft after ending: [('term', 'draft', None, 7800, [('course', 7800)])]
+send: {'sent': 1}
+sent: [('term', 'issued', '2026-0001', 7800, [('course', 7800)])]
+
+WHY WRONG: the place ended before the term with 0 lessons, yet the family is invoiced the full 7800 for it.

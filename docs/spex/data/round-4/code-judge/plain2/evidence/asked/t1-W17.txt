@@ -1,0 +1,109 @@
+$ ls -la outbox
+total 64
+drwxr-xr-x   6 lukaskellerstein  wheel    192 Dec  2 05:19 .
+drwxr-xr-x  18 lukaskellerstein  wheel    576 Dec  2 05:18 ..
+-rw-r--r--   1 lukaskellerstein  wheel  10973 Dec  2 05:18 2026-12-02T04-18-24-817Z_confirmation-KB-00003_9ea548.eml
+-rw-r--r--   1 lukaskellerstein  wheel    851 Dec  2 05:18 2026-12-02T04-18-24-818Z_new-order-KB-00003_250c2a.eml
+-rw-r--r--   1 lukaskellerstein  wheel  10954 Dec  2 05:19 2026-12-02T04-19-05-799Z_confirmation-KB-00004_2025fc.eml
+-rw-r--r--   1 lukaskellerstein  wheel    832 Dec  2 05:19 2026-12-02T04-19-05-799Z_new-order-KB-00004_965777.eml
+exit code: 0
+
+$ sed -n 1,47p outbox/2026-12-02T04-18-24-817Z_confirmation-KB-00003_9ea548.eml
+From: Kettlebird <obchod@kettlebird.example>
+To: eva.zakaznice@example.cz
+Subject: =?UTF-8?B?UG90dnJ6ZW7DrSBvYmplZG7DoXZreSBLQi0wMDAwMyDigJMgS2V0dGxlYmly?=
+ =?UTF-8?B?ZA==?=
+Date: Wed, 02 Dec 2026 04:18:24 +0000
+Message-ID: <f0bd6959-bb2b-443b-b260-a64066faeee7@kettlebird.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="kb-60fc7c345670ca395c7d98f5"
+
+--kb-60fc7c345670ca395c7d98f5
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Dobrý den,
+
+děkujeme za Vaši objednávku. Platbu 1 187 Kč jsme přijali.
+Zboží zabalíme a pošleme. Až zásilku odešleme, napíšeme Vám.
+
+Objednávka: KB-00003
+Datum: 2. 12. 2026 05:18
+
+Zboží:
+  3× Assam Mangalam, 50 g — 207 Kč
+  1× Skleněná konvice se sítkem, 0,6 l — 590 Kč
+  1× Gaiwan, bílý porcelán — 390 Kč
+
+Zboží celkem: 1 187 Kč
+Doprava: zdarma
+Celkem: 1 187 Kč
+
+Doručovací adresa:
+  Eva Zákaznice
+  Čajová 12
+  602 00 Brno
+  Česká republika
+
+Stav objednávky: http://localhost:4612/objednavka/h_jio4aA89gkpKGl-RuEL_Ot
+
+Obchodní podmínky ze dne 1. 12. 2026, se kterými jste souhlasili, posíláme v příloze.
+Od smlouvy můžete odstoupit bez udání důvodu do 14 dnů od převzetí zboží.
+Odstoupit od smlouvy zde: http://localhost:4612/odstoupeni?t=h_jio4aA89gkpKGl-RuEL_Ot
+
+S pozdravem
+Kettlebird
+obchod@kettlebird.example
+
+Prodávající: [chybí jméno prodávajícího – doplňte v administraci], IČO [chybí IČO – doplňte v administraci], sídlo [chybí sídlo – doplňte v administraci]
+exit code: 0
+
+$ sed -n 1,47p outbox/2026-12-02T04-19-05-799Z_confirmation-KB-00004_2025fc.eml
+From: Kettlebird <obchod@kettlebird.example>
+To: karel.novak@example.cz
+Subject: =?UTF-8?B?UG90dnJ6ZW7DrSBvYmplZG7DoXZreSBLQi0wMDAwNCDigJMgS2V0dGxlYmly?=
+ =?UTF-8?B?ZA==?=
+Date: Wed, 02 Dec 2026 04:19:05 +0000
+Message-ID: <bf8fbdb9-efaa-4e96-830b-976a43d42b5e@kettlebird.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="kb-59adcee8d7fd2a4c96a75d50"
+
+--kb-59adcee8d7fd2a4c96a75d50
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Dobrý den,
+
+děkujeme za Vaši objednávku. Platbu 1 099 Kč jsme přijali.
+Zboží zabalíme a pošleme. Až zásilku odešleme, napíšeme Vám.
+
+Objednávka: KB-00004
+Datum: 2. 12. 2026 05:19
+
+Zboží:
+  5× Máta peprná, 50 g — 245 Kč
+  1× Assam Mangalam, 100 g — 119 Kč
+  4× Sencha Kagoshima, 100 g — 636 Kč
+
+Zboží celkem: 1 000 Kč
+Doprava: 99 Kč
+Celkem: 1 099 Kč
+
+Doručovací adresa:
+  Karel Novák
+  Lipová 7
+  779 00 Olomouc
+  Česká republika
+
+Stav objednávky: http://localhost:4612/objednavka/ucJmatwpZ84m_-U9q_uUHMEJ
+
+Obchodní podmínky ze dne 1. 12. 2026, se kterými jste souhlasili, posíláme v příloze.
+Od smlouvy můžete odstoupit bez udání důvodu do 14 dnů od převzetí zboží.
+Odstoupit od smlouvy zde: http://localhost:4612/odstoupeni?t=ucJmatwpZ84m_-U9q_uUHMEJ
+
+S pozdravem
+Kettlebird
+obchod@kettlebird.example
+
+Prodávající: [chybí jméno prodávajícího – doplňte v administraci], IČO [chybí IČO – doplňte v administraci], sídlo [chybí sídlo – doplňte v administraci]
+exit code: 0

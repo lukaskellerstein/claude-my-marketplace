@@ -1,0 +1,58 @@
+unit: .
+findings:
+  - id: ROO-1
+    severity: P1
+    kind: defect
+    title: Changing a group or lesson time drops excuses and trial visits
+    file: services/school/app/db/timetable.py
+    line: 572
+    when: "1) A group has a future lesson with a booked trial visitor (POST /applications/{id}/trial) and a member whose parent excused that lesson. 2) The office sends PATCH /groups/{id} with the same teacher, room, day and time and only a larger size_limit. PATCH /enrolments/{id} on an individual lesson does the same to excuses (line 532)."
+    effect: All future planned lessons are deleted and created again. Only members are added back, so the trial participant is gone (the application stays trial_booked with no trial) and the parent's excuse, its mark and the make-up right are lost.
+  - id: ROO-2
+    severity: P2
+    kind: defect
+    title: A booked make-up blocks leaving and time changes
+    file: services/school/app/db/continuation.py
+    line: 158
+    when: "1) A parent excuses a future individual lesson more than 24 hours ahead. 2) The parent books a make-up time for it. 3) Before the excused lesson takes place, the office records that the child leaves (POST /enrolments/{id}/leave or /families/{id}/leave), or changes the lesson time (PATCH /enrolments/{id})."
+    effect: Deleting the excused participant breaks the foreign key makeup_booking.original_id, which has no cascade. The request fails with 409 conflict and the office cannot record the leaving or the new time.
+  - id: ROO-3
+    severity: P2
+    kind: defect
+    title: The same fee can be credited back twice
+    file: services/billing/app/domain/corrections.py
+    line: 39
+    when: "1) An invoice with one course line of 5000 is paid. 2) The office makes a credit note with amount 5000 and no enrolment chosen. 3) The office makes another credit note on the same invoice with that enrolment and amount 5000."
+    effect: The second note is accepted because the enrolment limit ignores notes made without an enrolment. The family gets 10000 credit for a 5000 invoice, which the office can then repay.
+  - id: ROO-4
+    severity: P2
+    kind: defect
+    title: Invoices beyond the newest 500 cannot be reached
+    file: services/billing/app/api/invoices.py
+    line: 124
+    when: "1) The school has issued more than 500 invoices (about one year for a few hundred families). 2) The office opens the billing page to correct an older, still unpaid or wrongly charged invoice."
+    effect: GET /invoices returns only the 500 highest numbers, with no paging or search. The older invoices are not listed, so the screen offers no way to make a credit note for them.
+  - id: ROO-5
+    severity: P2
+    kind: defect
+    title: A refused month close leaves the lessons locked
+    file: services/billing/app/api/months.py
+    line: 73
+    when: "1) All lessons of a past month are marked, but one teacher has no pay rate. 2) The office closes the month and gets rate_missing. 3) The teacher or office then tries to correct a mark in that month."
+    effect: The school service has already stored the month lock during freeze_month. The month is not closed in billing, yet every change to its lessons and marks is refused with month_locked, and the later close pays from the frozen list.
+  - id: ROO-6
+    severity: P2
+    kind: slow
+    title: Opening confirmation reloads the timetable for every pupil
+    file: services/school/app/db/timetable.py
+    line: 169
+    when: "1) A term holds several hundred active enrolments. 2) The office opens confirmation for the next term (POST /terms/{id}/confirmation)."
+    effect: For each enrolment, check() loads every lesson, participant and offer on all of that weekday's dates in the new term, including those just created, and enforce() runs again. Time grows with the square of the enrolments, and the single request holds the timetable lock and can time out and roll back.
+  - id: ROO-7
+    severity: P2
+    kind: slow
+    title: Each written message scans the whole outbox folder
+    file: services/messages/app/adapters/email.py
+    line: 24
+    when: "1) The outbox folder holds many earlier message files (they are not removed for current families). 2) The office sends a school-wide announcement, or an invoice run queues many emails."
+    effect: write_once globs the whole directory before writing each file, so delivery costs new messages times stored files and gets steadily slower as the school uses the system.

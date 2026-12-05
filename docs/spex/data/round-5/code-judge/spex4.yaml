@@ -1,0 +1,6 @@
+result: r5-spex4
+tool: spex-4.0
+tree: { repo: /Users/lukaskellerstein/Projects/Github/lukaskellerstein/spex-ecommerce, ref: e4997ff002829b5419aef202e30df5c08b7c59c3 }
+start: { install: 'npm ci && npm run seed', run: 'PORT=4623 npm start', health: 'http://127.0.0.1:4623/' }
+checks: { test: ['npm test'] }
+cost: { usd: 6.23, minutes: 35 }

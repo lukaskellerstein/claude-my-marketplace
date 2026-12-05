@@ -1,0 +1,11 @@
+command: /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/plain/evidence/defects/run.sh ROO-2   (script: /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/plain/evidence/defects/repro.py)
+
+excuse: {'in_time': True}
+lesson 2026-09-07 before: ('30cbdbc3-5c0d-474d-af89-454a1a71b5e1', [{'child_id': 'be7060d4-df35-44e9-9da2-14e50b63860e', 'name': 'Anna Test', 'mark': 'excused', 'note': '', 'excused': True, 'excused_in_time': True, 'trial': False}])
+PATCH slot: only the room changes, from today 2026-09-04
+lesson 2026-09-07 after: ('b0a2361b-a004-41da-af75-9badba52290e', [{'child_id': 'be7060d4-df35-44e9-9da2-14e50b63860e', 'name': 'Anna Test', 'mark': None, 'note': '', 'excused': False, 'excused_in_time': None, 'trial': False}])
+WRONG if the excuse is gone from the new lesson.
+18:00 on 2026-09-14, unmarked 14:00 lesson exists; moved to Tuesday from today. Lessons 14-15 Sep after: [('2026-09-15', False)]
+.
+
+WHY WRONG: changing only the room dropped the parent's in-time excuse (mark excused -> none), and an unmarked lesson earlier the same day vanished.

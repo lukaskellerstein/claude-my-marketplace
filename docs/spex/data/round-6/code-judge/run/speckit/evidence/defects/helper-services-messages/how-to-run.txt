@@ -1,0 +1,4 @@
+Throw-away PostgreSQL:
+  podman run -d --rm --name cj-repro-svcmsg-pg -e POSTGRES_PASSWORD=test --tmpfs /var/lib/postgresql -p 127.0.0.1:57631:5432 docker.io/library/postgres:18-alpine
+Python env (in this folder): uv export --frozen --no-hashes --all-packages --no-emit-workspace -o req.txt (from clean/); uv venv -p 3.13 venv; uv pip install -p venv/bin/python -r req.txt
+Run from this folder: PYTHONPATH=<run>/clean/libs/common TEST_PG_PORT=57631 PYTHONDONTWRITEBYTECODE=1 venv/bin/python ser1.py | ser2.py | ser3.py <N>

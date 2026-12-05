@@ -1,0 +1,29 @@
+ROO-2  isCrossSite compares Origin with the Host header and ignores BASE_URL (src/http/router.ts:142)
+Setup: private copy of the store, cwd=clean, PORT=4692 BASE_URL=https://shop.example DATA_DIR=<evidence>/work/data2 OUTBOX_DIR=<evidence>/work/out2 node src/main.ts
+A reverse proxy with nginx defaults (proxy_pass http://127.0.0.1:4692) forwards Host: 127.0.0.1:4692, which is what curl sends here; the browser sends Origin: https://shop.example.
+
+== A. Add to basket, as forwarded by the proxy ==
+$ curl -i -X POST http://127.0.0.1:4692/kosik/pridat -H 'Origin: https://shop.example' -H 'Content-Type: application/x-www-form-urlencoded' -d 'variant=1&quantity=1'
+HTTP/1.1 403 Forbidden
+Formulář přišel z cizí stránky. Otevřete prosím obchod přímo a zkuste to znovu.
+
+== B. Control: the identical request, only Host kept as shop.example ==
+$ curl -i -X POST http://127.0.0.1:4692/kosik/pridat -H 'Host: shop.example' -H 'Origin: https://shop.example' -H 'Content-Type: application/x-www-form-urlencoded' -d 'variant=1&quantity=1'
+HTTP/1.1 303 See Other
+Location: /kosik?zprava=pridano
+Set-Cookie: kb_basket=1x1; Path=/; HttpOnly; SameSite=Lax; Max-Age=2592000
+
+== C. Other forms through the same proxy (Origin https://shop.example, Host 127.0.0.1:4692) ==
+$ curl -i -X POST http://127.0.0.1:4692/pokladna -H 'Origin: https://shop.example' -H 'Cookie: kb_basket=1x1' -d 'name=Jan+Novak&email=jan%40example.cz&street=Ulice+1&city=Praha&postal_code=11000'
+HTTP/1.1 403 Forbidden
+Formulář přišel z cizí stránky. Otevřete prosím obchod přímo a zkuste to znovu.
+
+$ curl -i -X POST http://127.0.0.1:4692/odstoupeni -H 'Origin: https://shop.example' -H 'X-None: 1' -d 'order_number=1&name=Jan+Novak&email=jan%40example.cz'
+HTTP/1.1 403 Forbidden
+Formulář přišel z cizí stránky. Otevřete prosím obchod přímo a zkuste to znovu.
+
+$ curl -i -X POST http://127.0.0.1:4692/admin/login -H 'Origin: https://shop.example' -H 'X-None: 1' -d 'email=owner%40example.cz&password=x'
+HTTP/1.1 403 Forbidden
+Formulář přišel z cizí stránky. Otevřete prosím obchod přímo a zkuste to znovu.
+
+WHY WRONG: the request comes from the store's own configured address (BASE_URL=https://shop.example), yet every form POST (basket, checkout, withdrawal, admin login) is refused with 403 'Formulář přišel z cizí stránky' only because the proxy rewrote Host; the identical request with Host: shop.example is accepted (303), so behind a default reverse proxy nobody can buy and the owners cannot sign in.

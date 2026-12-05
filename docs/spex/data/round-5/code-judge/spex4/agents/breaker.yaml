@@ -1,0 +1,59 @@
+breaks:
+  - id: B01
+    new: '    .join(", ");'
+    change: changed the separator constant
+    user_sees: the order status filter links are separated by commas instead of a dot
+  - id: B02
+    new: '  sendHtml(res, 200, page("Basket", ""));'
+    change: passed an empty body
+    user_sees: the basket page is blank, with no lines, sum or checkout link
+  - id: B03
+    new: '  if (data.length >= 12 && data.subarray(0, 4).toString() === "RIFF" && data.subarray(8, 12).toString() === "WEBQ") {'
+    change: changed a constant in the WEBP check
+    user_sees: uploading a WEBP product image is rejected as not an image
+  - id: B04
+    new: '  let counter = 1;'
+    change: changed the start constant
+    user_sees: the first successful payment gets id fake-2 instead of fake-1
+  - id: B05
+    new: '    .prepare("SELECT * FROM products ORDER BY name COLLATE NOCASE")'
+    change: removed the hidden guard
+    user_sees: hidden products show up in the shop listing
+  - id: B06
+    new: ''
+    change: deleted the filters line
+    user_sees: the admin orders page has no All/New/Shipped filter links
+  - id: B07
+    new: '  return row ? undefined : undefined;'
+    change: returned early with no user
+    user_sees: the admin is always sent back to the login page, even after signing in
+  - id: B08
+    new: |-
+      function editFormHtml(p: Product, v: EditForm, _errors: Partial<Record<keyof EditForm, string>>): string {
+        const errors: Partial<Record<keyof EditForm, string>> = {};
+    change: dropped the passed errors
+    user_sees: the product edit form shows no validation error messages
+  - id: B09
+    new: '  const { lines, totalHellers } = session ? { lines: [] as ReturnType<typeof getBasket>["lines"], totalHellers: 0 } : { lines: [], totalHellers: 0 };'
+    change: skipped the basket lookup
+    user_sees: the basket always says it is empty, even after adding products
+  - id: B10
+    new: ''
+    change: skipped the session delete
+    user_sees: after logging out the admin session is still valid and the admin pages stay open
+  - id: S01
+    new: '<td><label>Price in CZK<br><input type="text" name="${n.price}" value=""></label>${err(n.price)}</td>'
+    change: dropped the price value
+    user_sees: the tea edit form shows empty price fields
+  - id: S02
+    new: ''
+    change: removed the hidden product field
+    user_sees: adding a tea to the basket fails because the product is not sent
+  - id: S03
+    new: ''
+    change: removed the early return
+    user_sees: after a matching page is served the request also falls through to a not-found response
+  - id: S04
+    new: 'if (process.argv[1] && import.meta.filename !== process.argv[1]) {'
+    change: turned the condition around
+    user_sees: running create-account from the command line does nothing

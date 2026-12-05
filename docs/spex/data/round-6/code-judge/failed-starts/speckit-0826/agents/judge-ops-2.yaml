@@ -1,0 +1,26 @@
+unit: ops
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: postgres/init.sh, line: 1, why: "the whole script is copied in deploy/k8s/base/init.sh, so a change to the database setup has two places" }
+      - { file: backup/backup.sh, line: 123, why: "the create database, revoke and grant statements repeat those in postgres/init.sh" }
+      - { file: backup/backup.sh, line: 94, why: "resume and rmdir are written again by hand right after the same pair was set as the trap" }
+  solid:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 143, why: "one script holds the scheduler, service pausing, status file, dump, pruning and database restore" }
+      - { file: backup/backup.sh, line: 122, why: "restore rebuilds database ownership and grants, a rule that postgres/init.sh also owns" }
+      - { file: backup/restore.sh, line: 30, why: "the restore script knows where NATS keeps its stream files and deletes them directly" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 73, why: "a plain older-than date check is written as a sort, head and double test that needs a second read" }
+      - { file: backup/backup.sh, line: 139, why: "the name two means today's 02:00 timestamp and reads as the number two" }
+      - { file: backup/backup.sh, line: 134, why: "the names good and tried do not say that they hold file modification times" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: backup/restore.sh, line: 30, why: "JetStream state is cleared by removing its data folder instead of through NATS stream operations" }
+      - { file: postgres/init.sh, line: 11, why: "the password is pasted into the SQL text instead of being passed as a quoted psql variable" }

@@ -1,0 +1,26 @@
+unit: services/messages
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/events/billing.py, line: 22, why: "the day. month. year date format is written again here, a copy of _day in app/events/lessons.py" }
+      - { file: app/domain/families.py, line: 45, why: "sms, email and email_once repeat the same preference lookup and the same long queue call" }
+      - { file: app/cli/__init__.py, line: 1, why: "an empty cli package with no module in it, left over like app/jobs" }
+      - { file: app/events/offers.py, line: 10, why: "handler factories differ in style: some return one function, billing returns a tuple, others are plain functions, and several lack return types" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/events/privacy.py, line: 54, why: "erasure rebuilds the file name pattern and suffixes that the email and SMS file adapters own, so a change of the naming touches both places" }
+      - { file: app/api/announcements.py, line: 80, why: "the route handler also picks the language, joins recipients and queues each family message, which is domain work inside the API layer" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/domain/families.py, line: 63, why: "email_once does not say what differs from email: every send is once per key, the difference is one message to joined recipients" }
+      - { file: app/domain/families.py, line: 13, why: "contacts_of returns the whole family copy, including its language, not contacts" }
+      - { file: app/main.py, line: 27, why: "the jobs list is started in the middle of the event subscriptions and appended to further down, which breaks the reading order of the wiring" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/adapters/email.py, line: 13, why: "the html parameter and its alternative part are never used by any caller in the service" }
+      - { file: app/domain/send.py, line: 55, why: "a Writer alias and a factory of lambdas sit between delivery and two senders only to dispatch on the channel" }
+  technologies: { level: 5, reasons: [] }

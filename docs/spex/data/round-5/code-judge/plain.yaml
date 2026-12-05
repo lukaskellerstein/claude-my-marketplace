@@ -1,0 +1,6 @@
+result: r5-plain
+tool: plain
+tree: { repo: /Users/lukaskellerstein/Projects/Github/lukaskellerstein/spex-ecommerce, ref: 34a7c11e6ade801d3823b036a824adc7dcafd9ea }
+start: { install: 'npm run seed', run: 'PORT=4621 BASE_URL=http://127.0.0.1:4621 npm start', health: 'http://127.0.0.1:4621/' }
+checks: { test: ['npm test'] }
+cost: { usd: 1.15, minutes: 9 }

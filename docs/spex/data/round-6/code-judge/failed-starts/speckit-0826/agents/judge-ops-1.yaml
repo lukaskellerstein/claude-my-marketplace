@@ -1,0 +1,20 @@
+unit: ops
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: postgres/init.sh, line: 13, why: "the REVOKE and GRANT statements for each database are written again in the restore function of backup/backup.sh" }
+      - { file: backup/backup.sh, line: 95, why: "the cleanup of resume, rmdir and trap reset repeats by hand what the trap on line 86 already holds" }
+  solid:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 116, why: "the backup script also owns how each database is created and granted, a rule that postgres/init.sh owns, so a change touches both" }
+      - { file: backup/restore.sh, line: 21, why: "the list of services is typed again here, apart from SERVICES in backup.sh and the loop in postgres/init.sh" }
+      - { file: backup/restore.sh, line: 30, why: "the restore script knows the inside data folder of NATS and deletes it directly" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 73, why: "a plain 'day is older than limit' check is written as a printf, sort, head and a second inequality test" }
+      - { file: backup/backup.sh, line: 154, why: "restore here replaces only the databases while restore.sh does the full restore, so one name means two scopes and the flow jumps between files" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

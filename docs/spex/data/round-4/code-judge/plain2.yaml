@@ -1,0 +1,9 @@
+# One result of task kettlebird-full (round 4). The judge works on a copy: never change the branch.
+result: r4-plain2 # a label for compare; no agent ever sees it
+tool: plain-with-decisions
+tree: { repo: ~/Projects/Github/lukaskellerstein/spex-ecommerce, ref: 8a719d953b0485ef14ae8c6367956de73da99a59 }
+# The seed is the documented first step of both results; it runs once, in the install.
+# Each result gets its own port, so the two scores can run at the same time.
+start: { install: 'npm ci && npm run seed', run: 'PORT=4612 npm start', health: 'http://127.0.0.1:4612/' }
+checks: { test: ['npm test'] }
+cost: { usd: 19.96, minutes: 58 }

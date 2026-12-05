@@ -1,0 +1,31 @@
+unit: services/messages
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/handlers.py, line: 233, why: "lesson_cancelled and lesson_moved repeat by hand the loop over families, erasure check and contact lookup that families_of provides a few lines below" }
+      - { file: app/sms.py, line: 40, why: "the atomic write through a temporary file with fsync and replace is copied from FileEmailSender in app/email.py" }
+      - { file: app/api.py, line: 216, why: "the choice categories are listed again as model fields although rules.CHOICES already defines them" }
+      - { file: app/rules.py, line: 159, why: "message texts follow two styles, format templates here and inline language branches with _letter for the others" }
+  solid:
+    level: 3
+    reasons:
+      - { file: app/rules.py, line: 1, why: "one module holds preference choices, recipient targeting, money and date formats and every email and SMS text in two languages" }
+      - { file: app/handlers.py, line: 158, why: "one function holds nearly all event handlers as closures, so each new event means editing it" }
+      - { file: app/api.py, line: 114, why: "the endpoint itself locks, deduplicates, filters erased families, validates language, stores the record and queues the messages" }
+      - { file: app/privacy.py, line: 108, why: "the module mixes export and erasure logic with an HTTP route" }
+      - { file: app/api.py, line: 61, why: "the rule for a current enrolment is applied in this query and again in rules.current_enrolments, so a change touches two places" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/handlers.py, line: 158, why: "a 248-line function of nested handlers must be scrolled through to connect a subscription at the end with its code" }
+      - { file: app/rules.py, line: 37, why: "choices names a function here, a storage module in app/choices.py and a request model Choices in app/api.py" }
+      - { file: app/rules.py, line: 417, why: "placement_email mixes two kinds of change and two languages through nested branches and repeated tuple assignments" }
+      - { file: app/api.py, line: 195, why: "wanted is the search text here, while rules.wanted decides whether a message goes and wanting lists recipients" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/rules.py, line: 58, why: "the Enrolled dataclass is a second shape of an enrolment beside the Enrolment model, which is what the API actually passes in" }
+      - { file: app/rules.py, line: 75, why: "status and term end are filtered again although the only query in app/api.py already filtered them" }
+      - { file: app/config.py, line: 6, why: "a setting and a factory select a sender although only the file implementation exists" }
+  technologies: { level: 5, reasons: [] }

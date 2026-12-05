@@ -1,0 +1,35 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/shop/routes.ts, line: 161, why: "intParam is a copy of the same helper in src/admin/routes.ts:119" }
+      - { file: src/shop/routes.ts, line: 265, why: "the checkout id pattern is written out inline although FORM_ID on line 47 holds the same regex" }
+      - { file: src/admin/routes.ts, line: 157, why: "the email regex is a copy of EMAIL in src/shop/routes.ts:48" }
+      - { file: src/admin/routes.ts, line: 384, why: "the new-password rule (length and repeat) repeats the check of the setup handler on line 158" }
+      - { file: src/admin/views.ts, line: 379, why: "an empty leftover section header 'Account and backup' with nothing under it; accountPage sits after the seller section" }
+      - { file: src/mail/templates.ts, line: 157, why: "the 14 days are hard-coded while WITHDRAWAL_DAYS is used elsewhere in the same file" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/shop/routes.ts, line: 58, why: "customer validation, a domain rule, lives in and is exported from the HTTP routes module" }
+      - { file: src/shop/routes.ts, line: 136, why: "the rules for which order can be withdrawn from sit inside the route factory, not in the withdrawals module" }
+      - { file: src/admin/routes.ts, line: 447, why: "product form parsing, stock and price rules and photo checks live in the routes file next to the handlers" }
+      - { file: src/services.ts, line: 133, why: "one module named services mixes payment flow, customer emails and data retention" }
+      - { file: src/db.ts, line: 101, why: "the store schema holds the fake provider table, so core migrations know the insides of one payment provider" }
+      - { file: src/legal.ts, line: 196, why: "cookie names are hard-coded in the privacy text while basket.ts and auth.ts own them; a rename touches two places" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/shop/routes.ts, line: 85, why: "basketOf reads like a getter but clears cookies as a side effect" }
+      - { file: src/shop/routes.ts, line: 262, why: "the checkout POST handler runs about 90 lines with nested closures and a reassigned unpaid; it needs a second read" }
+      - { file: src/admin/routes.ts, line: 479, why: "a nested ternary gives null, a number or NaN, which two branches then check again" }
+      - { file: src/admin/routes.ts, line: 204, why: "ok already includes admin !== null, yet line 208 checks !ok || !admin again" }
+      - { file: src/services.ts, line: 138, why: "the parameter is typed Parameters<Services['mailer']['send']>[0] instead of the Email type" }
+      - { file: src/shop/routes.ts, line: 391, why: "c means chrome here, customer in admin/views.ts:166 and category in admin/views.ts:243" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/shop/routes.ts, line: 373, why: "refilling the basket from a recently cancelled order in another browser is an extra path nobody asked for" }
+      - { file: src/services.ts, line: 83, why: "closeUnpaidOrder asks the provider for the status, then syncPayment on line 88 asks again for the same decision" }
+  technologies: { level: 5, reasons: [] }

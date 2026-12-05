@@ -1,0 +1,28 @@
+unit: ops
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: seed/school.py, line: 171, why: "the poll loop with a 120 second deadline is written again in seed/identity.py and seed/billing.py" }
+      - { file: seed/billing.py, line: 21, why: "the teacher count 22 is repeated here and in school.py, apart from the teacher list in identity.py that really sets it" }
+      - { file: backup/backup.py, line: 758, why: "the loop that logs unread erased families is a copy of the one in make_backup" }
+  solid:
+    level: 3
+    reasons:
+      - { file: backup/backup.py, line: 1, why: "one module of almost 800 lines holds postgres calls, file handling, the erasure ledger, scheduling, health, restore and the command line" }
+      - { file: backup/backup.py, line: 68, why: "the backup tool knows the erasure tables and queries of all four services, so a schema change there must be repeated here" }
+      - { file: backup/backup.py, line: 573, why: "restore edits the outbox, sessions and signin_links tables and an identity event type, which are insides of the services" }
+      - { file: seed/school.py, line: 24, why: "the sample data depends on the internal api, rules and timetable modules of the school service" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: seed/school.py, line: 334, why: "a fake ApiError teacher_busy is raised only to make the planner skip a slot the script does not want" }
+      - { file: seed/school.py, line: 350, why: "attend decodes prefixes such as wait:, new: and g: and mixes the course name, the state and the offer in one function" }
+      - { file: seed/school.py, line: 260, why: "teacher days and buildings come from unnamed modulo arithmetic that must be worked out by hand" }
+      - { file: backup/backup.py, line: 412, why: "retention picks the backups to keep through a loop over a tuple of two lambdas with a nested search and break" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: seed/school.py, line: 184, why: "FastAPI route functions are called directly as a library, with sessions and principals passed by hand around dependency injection" }
+      - { file: backup/backup.py, line: 532, why: "SQL for psql is built by string interpolation with hand-made quoting instead of bound parameters" }

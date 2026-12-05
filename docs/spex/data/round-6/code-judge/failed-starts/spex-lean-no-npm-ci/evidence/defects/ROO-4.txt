@@ -1,0 +1,9 @@
+$ python -B helpers/roo4.py <places>   (POST /reenrolment, SQLite, in process; 45 individual places per teacher and room)
+places=5 teachers/rooms=1 POST /reenrolment: 0.05 s, 554 SQL queries, answers=5 conflicts=0
+places=20 teachers/rooms=1 POST /reenrolment: 0.16 s, 2201 SQL queries, answers=20 conflicts=0   (three runs, all 0.16 s)
+places=500 teachers/rooms=12 POST /reenrolment: 12.18 s, 108541 SQL queries, answers=500 conflicts=0
+places=2000 teachers/rooms=45 POST /reenrolment: 168.17 s, 1140745 SQL queries, answers=2000 conflicts=0   (one run)
+
+100x the data (20 -> 2000): 1050x the time, just over the 1000x line. 5 -> 500 gave only 244x.
+At 500 places the request took 12 s on SQLite, under the 60 s nginx default; a gateway timeout was NOT seen at a few hundred places (PostgreSQL was not timed). Hence P2, not P1.
+WHY WRONG: one request runs over a million queries at 2000 places and its time grows far faster than the number of places.

@@ -1,0 +1,11 @@
+$ cd evidence/defects/helpers && node web.mjs web3   (built app at http://127.0.0.1:4714, /api answered by the script)
+shown after 3 presses: 200
+-- 100 new messages queued (Msg 601..700); store now 700
+press 1: shown=200 button visible=true enabled=true last request offset=200 -> Msg 500..Msg 451
+press 2: shown=200 button visible=true enabled=true last request offset=200 -> Msg 500..Msg 451
+press 3: shown=200 button visible=true enabled=true last request offset=200 -> Msg 500..Msg 451
+press 4: shown=200 button visible=true enabled=true last request offset=200 -> Msg 500..Msg 451
+press 5: shown=200 button visible=true enabled=true last request offset=200 -> Msg 500..Msg 451
+oldest shown: Msg 401, Oznámení školy | oldest in store: Msg 1
+
+Why this is wrong: after 100 new messages every press asks offset=200, gets only already listed messages, shows nothing new, and the button stays, while Msg 1..400 are older and never reachable. The mocked server copies services/messages/app/api.py:194-210 (newest first, offset, PAGE=50, more).

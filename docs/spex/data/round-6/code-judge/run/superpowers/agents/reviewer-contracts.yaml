@@ -1,0 +1,10 @@
+unit: .
+findings:
+  - id: C-1
+    severity: P2
+    kind: defect
+    title: School never tells messages about places awaiting confirmation
+    file: backend/st_school/joining.py
+    line: 383
+    when: "a family has an accepted place in the second term; the office opens re-enrolment for the next school year; the family has not yet confirmed (confirm_by still ahead); the old term has ended (for example July or August); the office sends a bulk message to the whole school, that teacher or that course from /api/messages/bulk"
+    effect: "the family gets no message and is not counted: messages selects statuses active and awaiting (st_messages/service.py:62), but school publishes enrolment.saved only on accept, confirm, end and change of an active place, so messages never receives an awaiting enrolment"

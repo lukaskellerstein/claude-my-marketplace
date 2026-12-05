@@ -1,0 +1,31 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: kettlebird/office.py, line: 52, why: "the query for the lines of an order and its mapping to OrderLine are copied from orders.py _load, and confirmation.py runs the same query again" }
+      - { file: kettlebird/office_products.py, line: 34, why: "the tea sizes are written again as a Literal, also in orders.py and samples.py, although db.py has TEA_SIZES_G" }
+      - { file: kettlebird/office_products.py, line: 50, why: "the list of product kinds repeats KINDS from db.py" }
+      - { file: kettlebird/orders.py, line: 288, why: "the cutoff for unpaid orders is computed with the same expression as in _expire" }
+      - { file: kettlebird/office.py, line: 103, why: "errors come in two shapes: a text detail here, a reason object in orders.py and office_products.py" }
+  solid:
+    level: 3
+    reasons:
+      - { file: kettlebird/owners.py, line: 19, why: "sign-in depends on the orders module for the email pattern, the strict base model and the clock" }
+      - { file: kettlebird/office_products.py, line: 22, why: "product editing imports its base model and text rule from the orders module" }
+      - { file: kettlebird/orders.py, line: 326, why: "one module holds shared validation, pricing, order storage, expiry, payment settlement, mail sending and the HTTP routes" }
+      - { file: kettlebird/office_products.py, line: 160, why: "photo saving and the SQL helpers raise HTTP errors, so storage work is tied to the web layer" }
+      - { file: kettlebird/confirmation.py, line: 10, why: "the email builder reads the order tables itself and so knows the storage that orders.py owns" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: kettlebird/orders.py, line: 161, why: "_price returns the quote together with a parallel list of variant ids that the caller must zip back by position" }
+      - { file: kettlebird/orders.py, line: 312, why: "the status is read inside the paid branch only to log a late payment, mixed into the state change with no word on it" }
+      - { file: kettlebird/db.py, line: 152, why: "the schema version is written inside the version 4 step only, which is easy to miss when a next step is added" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: kettlebird/office_products.py, line: 53, why: "the photo travels as base64 inside JSON and is decoded and size checked by hand, where FastAPI offers file uploads" }
+      - { file: kettlebird/orders.py, line: 140, why: "the order status is a plain str in the response model, so the published contract does not name the fixed set of statuses" }
+      - { file: kettlebird/orders.py, line: 213, why: "the 409 and 502 answers are raised with differing detail shapes and are not declared on the routes, so the OpenAPI contract omits them" }

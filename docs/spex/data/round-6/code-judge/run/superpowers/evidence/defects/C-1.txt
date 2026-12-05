@@ -1,0 +1,19 @@
+Command (throwaway postgres:17-alpine on 127.0.0.1:55471; tree not changed):
+  cd evidence/defects && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=<clean/backend>:<clean/backend/tests> <clean/backend/.venv>/bin/python C-1.py
+Script: evidence/defects/C-1.py (real school functions, real outbox events fed to the real messages handlers, real POST /api/messages/bulk; the clock is frozen, staff login is overridden).
+
+Output:
+open_reenrolment: {'asked': 1, 'failed': []}
+20 Jun 2027 (old term running): POST /api/messages/bulk {'audience': 'school'} -> 200 {'families': 1}
+20 Jun 2027 (old term running): POST /api/messages/bulk {'audience': 'teacher', 'id': 't-anna'} -> 200 {'families': 1}
+20 Jun 2027 (old term running): POST /api/messages/bulk {'audience': 'course', 'id': '83c63041-b2f4-4fb5-9ea9-a39c3c25bb4c'} -> 200 {'families': 1}
+school enrolments: [('active', 'None', False), ('awaiting', '2027-08-15', True)]
+messages enrolments: [('active', False)]
+10 Jul 2027 (unconfirmed, confirm_by 15 Aug): POST /api/messages/bulk {'audience': 'school'} -> 200 {'families': 0}
+10 Jul 2027 (unconfirmed, confirm_by 15 Aug): POST /api/messages/bulk {'audience': 'teacher', 'id': 't-anna'} -> 200 {'families': 0}
+10 Jul 2027 (unconfirmed, confirm_by 15 Aug): POST /api/messages/bulk {'audience': 'course', 'id': '83c63041-b2f4-4fb5-9ea9-a39c3c25bb4c'} -> 200 {'families': 0}
+control, after confirm: POST /api/messages/bulk {'audience': 'school'} -> 200 {'families': 1}
+control, after confirm: POST /api/messages/bulk {'audience': 'teacher', 'id': 't-anna'} -> 200 {'families': 1}
+control, after confirm: POST /api/messages/bulk {'audience': 'course', 'id': '83c63041-b2f4-4fb5-9ea9-a39c3c25bb4c'} -> 200 {'families': 1}
+
+Why wrong: school holds an 'awaiting' place (confirm_by 15 Aug still ahead) but messages never got it, so on 10 July a bulk message to the school, teacher or course reaches 0 families, while the same family is reached (1) after it confirms.

@@ -1,0 +1,42 @@
+$ npm test
+exit 0
+  ✔ any other error gives unexpected with details (0.036875ms)
+✔ describeStartError (research R12) (0.4235ms)
+▶ buildStorePage
+  ✔ puts the groups in the order of FR-002, whatever the input order (0.686209ms)
+  ✔ leaves out a group with no products (FR-015) (0.097583ms)
+  ✔ no products at all gives no groups (0.07275ms)
+  ✔ sorts names with the English collator (FR-004, research R9) (0.090708ms)
+  ✔ sorts numbers in names by value (0.07375ms)
+  ✔ equal names keep the order of their id (0.057042ms)
+✔ buildStorePage (1.578459ms)
+▶ formatPrice (FR-007, research R8)
+  ✔ writes whole korunas the Czech way, with no-break spaces (1.177875ms)
+  ✔ has no decimals and no CZK (0.182166ms)
+✔ formatPrice (FR-007, research R8) (1.903125ms)
+▶ unit text (FR-006)
+  ✔ a tea price is for one 100 g pack (0.108708ms)
+  ✔ a teapot or cup price is for one item (contracts/store-page.md → Price text) (0.104292ms)
+✔ unit text (FR-006) (0.376916ms)
+▶ stockMark (FR-008)
+  ✔ a stock of 0 is out of stock (0.441667ms)
+  ✔ a stock of 1 or more is in stock (0.06425ms)
+✔ stockMark (FR-008) (0.84275ms)
+▶ shipped samples
+  ✔ pass the sample check with no errors (1.114125ms)
+  ✔ have at least 2 products in each tea group (0.083125ms)
+  ✔ have at least 2 teapots and cups (FR-021) (0.037291ms)
+  ✔ give every product a photo and a short text (0.045625ms)
+  ✔ keep every photo file under 200 KB (research R7) (0.148708ms)
+  ✔ have at least 1 product out of stock (FR-021) (0.035125ms)
+  ✔ have special characters in a name or a text (0.049667ms)
+  ✔ name every photo file in CREDITS.md (0.237209ms)
+✔ shipped samples (2.550708ms)
+ℹ tests 123
+ℹ suites 29
+ℹ pass 123
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 656.798792

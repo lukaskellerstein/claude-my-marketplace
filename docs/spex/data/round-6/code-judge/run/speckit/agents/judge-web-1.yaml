@@ -1,0 +1,39 @@
+unit: web
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: src/components/Crud.tsx, line: 42, why: "the actions prop is never passed by any caller, so it is left over" }
+      - { file: src/features/office/timetable/Timetable.tsx, line: 22, why: "the rows to id and name pairs helper is written again here, as in Setup, Applications and Offers" }
+      - { file: scripts/gen-api.sh, line: 9, why: "generates API types that no source file imports; all response types are written by hand" }
+      - { file: src/features/office/concerts/Concerts.tsx, line: 68, why: "a cast of concerts.error to ApiError that ErrorText does not need, a leftover" }
+      - { file: src/features/parent/privacy/Privacy.tsx, line: 13, why: "the optimistic checkbox with rollback is copied from Preferences, comment included" }
+      - { file: src/features/office/applications/Applications.tsx, line: 53, why: "the term option label is built the same way again as in Timetable useOptions" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/features/office/timetable/Timetable.tsx, line: 49, why: "one component handles week view, moving, new lessons, groups, joining, day cancelling and enrolments" }
+      - { file: src/features/office/setup/Setup.tsx, line: 12, why: "the shared useWeekdays hook lives in the Setup feature, so Timetable and Applications depend on it" }
+      - { file: src/features/office/setup/Setup.tsx, line: 113, why: "one file holds five separate pages, and Families has its own full form logic among the Crud screens" }
+      - { file: src/features/parent/invoices/Invoices.tsx, line: 5, why: "a parent feature imports its types from inside the office billing feature" }
+      - { file: src/features/auth/Accounts.tsx, line: 6, why: "features import the Me type from the App shell, which itself depends on them through pages" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: src/app/App.tsx, line: 55, why: "loading, home by role and sign-in are packed into nested ternaries on one line" }
+      - { file: src/components/Crud.tsx, line: 15, why: "nested ternaries decide between empty string, null and value and need a second read" }
+      - { file: src/features/office/billing/Billing.tsx, line: 105, why: "one very long line holds the action list, confirm dialog, mutation and button markup" }
+      - { file: src/features/office/billing/Billing.tsx, line: 11, why: "the component names Run, and Correct at line 44, do not say they are the invoice run and correction forms" }
+      - { file: src/features/office/setup/Setup.tsx, line: 117, why: "the name round for a counter that only resets forms says little" }
+      - { file: src/features/office/timetable/Timetable.tsx, line: 81, why: "a whole cancel-days flow with range and fallback logic is compressed into one line" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/components/Crud.tsx, line: 35, why: "an actions option that no screen asks for" }
+      - { file: scripts/gen-api.sh, line: 6, why: "a type generation step and its dependency whose output the app never uses" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/features/parent/preferences/Preferences.tsx, line: 12, why: "rollback is done by a catch and rethrow inside the mutation function instead of the library's onError" }
+      - { file: src/features/office/home/Home.tsx, line: 12, why: "four useQuery hooks are listed by hand and matched to service names by index, not by useQueries over the list" }
+      - { file: src/features/office/concerts/Concerts.tsx, line: 49, why: "form values are forced through unknown into the item type, which drops TypeScript checking" }

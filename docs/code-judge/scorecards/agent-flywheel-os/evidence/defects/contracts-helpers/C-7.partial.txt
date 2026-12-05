@@ -1,0 +1,10 @@
+C-7 (unit contracts), NOT shown. The part a local run reaches:
+
+$ cd <tree>/services/flywheel-api && TREE=<tree> PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -u <evidence>/contracts-helpers/C-7.api.py
+POST /api/agents (runner.type opencode) -> 201
+POST /api/usecases/sample/evaluations {"agent": "opencode"} -> 201
+the EvalHub job: provider_id = agent-eval-harness | parameters.runner = {"type": "opencode", "env": {"OPENAI_API_KEY": "gateway-takes-no-key"}, "pricing": {"enmaas-glm-5-3": {"input_per_mtok": 0, "output_per_mtok": 0}, "enmaas-gpt-5-mini": {"input_per_mtok": 0.25, "output_per_mtok": 2.0}}}
+(exit code 0)
+
+The finding's wrong behavior is that the evaluation's pod has no opencode CLI, so no task's agent starts.
+That needs the pod's image on a cluster; it was not seen here.

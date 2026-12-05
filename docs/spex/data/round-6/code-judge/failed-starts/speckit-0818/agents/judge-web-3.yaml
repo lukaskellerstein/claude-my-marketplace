@@ -1,0 +1,37 @@
+unit: web
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: src/features/office/timetable/Timetable.tsx, line: 22, why: "the id and name to option pairs helper is written again here, as in Setup.tsx, Applications.tsx and Offers.tsx" }
+      - { file: src/features/office/applications/Applications.tsx, line: 31, why: "dates are formatted with the sv-SE locale trick while components/lessons.tsx has its own iso() for the same job" }
+      - { file: scripts/gen-api.sh, line: 9, why: "generates API types that no source file imports; every screen declares its types by hand" }
+      - { file: src/features/office/concerts/Concerts.tsx, line: 68, why: "a leftover cast of concerts.error to ApiError that ErrorText does not need, since it takes unknown" }
+      - { file: src/features/office/continuation/Continuation.tsx, line: 7, why: "domain types such as Enrolment, Term and Named are redeclared in many feature files with differing fields" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/features/office/timetable/Timetable.tsx, line: 7, why: "the shared useWeekdays hook lives in the Setup page, so other features depend on that page" }
+      - { file: src/features/office/setup/Setup.tsx, line: 113, why: "one file holds buildings, years, courses, teachers and also the whole family and student editing screen" }
+      - { file: src/features/office/timetable/Timetable.tsx, line: 49, why: "one component does week view, moving, cancelling, new lessons, groups, joining and the enrolment list" }
+      - { file: src/features/office/billing/Billing.tsx, line: 115, why: "invoice run, correction, bank statement sorting, unpaid and repayments all sit in one file and screen" }
+      - { file: src/features/parent/invoices/Invoices.tsx, line: 5, why: "a parent feature imports its types from inside the office billing feature" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: src/components/Crud.tsx, line: 15, why: "nested ternaries decide in one line what an empty value becomes" }
+      - { file: src/components/Crud.tsx, line: 74, why: "a long chain of nested ternaries builds the prefilled value" }
+      - { file: src/app/App.tsx, line: 55, why: "loading, role home, welcome and sign-in are chosen in one nested ternary inside a route" }
+      - { file: src/features/office/billing/Billing.tsx, line: 105, why: "buttons, translation, confirm and mutation are packed into one very long line" }
+      - { file: src/features/office/setup/Setup.tsx, line: 117, why: "the name round does not say that it is a counter used to reset forms" }
+      - { file: src/features/office/billing/Billing.tsx, line: 32, why: "list items, line label rules and amounts are all inline in one table cell expression" }
+  simple:
+    level: 4
+    reasons:
+      - { file: scripts/gen-api.sh, line: 6, why: "a type generation step and its dev dependency that the application does not use" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/app/App.tsx, line: 32, why: "the effect reads me but lists only me?.role and me?.language as dependencies, against the React hooks rules" }
+      - { file: src/features/parent/preferences/Preferences.tsx, line: 12, why: "rollback is done with a catch and rethrow inside the mutation function instead of the onError option of TanStack Query" }
+      - { file: src/features/office/concerts/Concerts.tsx, line: 49, why: "form values are forced into the item type through unknown, which gives up TypeScript checking" }

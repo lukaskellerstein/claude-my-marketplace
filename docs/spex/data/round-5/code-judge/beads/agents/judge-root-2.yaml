@@ -1,0 +1,27 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/mail.js, line: 74, why: "void ROOT exists only to silence an unused import" }
+      - { file: src/store.js, line: 72, why: "import placed in the middle of the file after the code" }
+      - { file: src/server.js, line: 152, why: "adminPage takes a ctx parameter it never uses" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/server.js, line: 204, why: "saveProduct does validation, image saving and variant SQL inside the route file" }
+      - { file: src/server.js, line: 44, why: "route handlers run raw SQL instead of going through store or orders" }
+      - { file: src/store.js, line: 3, why: "catalog module imports cookie signing from the web toolkit" }
+      - { file: src/server.js, line: 146, why: "login throttling and admin session logic sit in the routes file" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/server.js, line: 106, why: "order page handler builds HTML, verifies payment and clears cookie in one function" }
+      - { file: src/mail.js, line: 35, why: "SMTP state machine with callbacks and a reassigned socket needs a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/payment.js, line: 53, why: "provider lookup with silent fallback to test is extra indirection for two providers" }
+  technologies:
+    level: 5
+    reasons: []

@@ -1,0 +1,66 @@
+unit: services/flywheel-api
+findings:
+  - id: SER-1
+    severity: P1
+    kind: security
+    title: A task file with nested YAML aliases makes an import use up all memory
+    file: flywheel_api/versions.py
+    line: 50
+    when: "Take the sample use case and add to the input of one tasks/*.yaml a chain of anchors, each a list of ten aliases of the one before: 'a: &a [x, x, x, x, x, x, x, x, x, x]', 'b: &b [*a, *a, *a, *a, *a, *a, *a, *a, *a, *a]', 'c: &c [*b, ... ten times]', and so on to nine levels (under 1 KB). Import it with POST /api/usecases/{name}/imports or Registry.import_files. Try six, seven and eight levels first and time each."
+    effect: "yaml.safe_load keeps the aliases as shared lists and check() passes, but _canonical copies every list out in full before json.dumps. Each level costs ten times the time and memory: seven levels take seconds and hundreds of MB, nine levels are 10^9 items. The import never answers and the process runs out of memory, so one small upload stops the API for every caller."
+  - id: SER-2
+    severity: P1
+    kind: security
+    title: A cached summary and task detail reach a caller whom MLflow refuses
+    file: flywheel_api/evaluations.py
+    line: 271
+    when: "A job has ended and has its MLflow run. Caller A, whose token MLflow accepts, calls GET /api/usecases/{name}/evaluations/{id} and GET /api/usecases/{name}/evaluations/{id}/tasks/{task}. Then caller B, whose token EvalHub accepts but MLflow answers with 403 (let the MLflow fake raise RemoteError(403, ...) for B's token), calls the same two routes."
+    effect: "B gets every task's verdicts and rationales, the agent's answer files, its steps and its cost from the _summaries and _tasks caches. MLflow is never asked with B's token. Without A's earlier call the same requests give B no tasks and MLflow's 403 as the reason. So the caller's MLflow rights are skipped for everything that another caller has read."
+  - id: SER-3
+    severity: P2
+    kind: defect
+    title: A file name with a space or a non-ASCII letter crashes the read from MLflow
+    file: flywheel_api/runfiles.py
+    line: 40
+    when: "With the real Remote, not a fake, call Remote('MLflow', 'http://127.0.0.1:9').raw('GET', '/api/2.0/mlflow-artifacts/artifacts/1/r/artifacts/run/cases/t1/output/final report.md', 'tok'), and the same with a file named 'résumé.md'. This is the call that RunFiles.read makes when an agent leaves such a file in an outputs folder of eval.yaml and someone opens GET /api/usecases/{name}/evaluations/{id}/tasks/{task}, or when a brain holds such a path and someone opens GET /api/usecases/{name}/trainings/{id}/brains/{n} or starts an evaluation with that brain."
+    effect: "The path goes into the URL unquoted. http.client raises InvalidURL for the space and UnicodeEncodeError for the non-ASCII letter. Remote.raw catches only HTTPError and OSError, so neither becomes a RemoteError and the route answers 500 every time: the task's answer, steps and cost cannot be read at all."
+  - id: SER-4
+    severity: P2
+    kind: defect
+    title: An eval.yaml whose runner is not a mapping is imported and then every read of the version fails
+    file: flywheel_api/registry.py
+    line: 72
+    when: "Append the line 'runner: codex' (a string, not a mapping with type) to the sample's eval.yaml and import it: the answer is 201. Then call GET /api/usecases/{name}/versions/1, or POST /api/usecases/{name}/evaluations with any body and a Bearer token."
+    effect: "The import checks only the judges of eval.yaml. (config.get('runner') or {}).get('type') then raises AttributeError on the string. The version page answers 500, and so does every evaluation start (through _recipe, which calls registry.version) and every training start of that version. A version has no delete, so it stays broken. 'models: gpt' fails the same way one line below."
+  - id: SER-5
+    severity: P2
+    kind: defect
+    title: An import cut off between version.json and usecase.json blocks the use case for good
+    file: flywheel_api/registry.py
+    line: 150
+    when: "Wrap the FileStore so that put raises once when the key ends with '/usecase.json' (an S3 error or a killed pod between the last two puts of _write). Call Registry.import_files('sample', files, source): it fails. Then call it again on the plain store, with the same files or with changed ones."
+    effect: "version.json of the new version exists but usecase.json does not name it. Every later import picks the same number, finds version.json in _clear_unfinished and raises RuntimeError: the answer is 500 each time, also when it was the first import of that name. No route repairs it; someone must delete the object in the bucket by hand."
+  - id: SER-6
+    severity: P2
+    kind: slow
+    title: A long tool input without spaces freezes the API on the task page
+    file: flywheel_api/exchange.py
+    line: 97
+    when: "Call steps_of([{'type': 'assistant', 'tools': [{'name': 'Bash', 'id': 't', 'input': {'command': '/a' * n}}]}], 't1') with n = 2000 and then n = 20000 (40 KB), and time both. In the API the same happens for a task whose events.json holds such an input (a base64 blob of some hundred KB inside a command is enough) on GET /api/usecases/{name}/evaluations/{id}/tasks/{task}."
+    effect: "Both re.sub calls in _relative start at every slash and let the lazy non-space part run to the end of the text, and this happens before the input is cut to 400 characters. Ten times the length costs about a hundred times the time: 4 KB is a fraction of a second, 40 KB many seconds, some hundred KB minutes. The re module holds the GIL, so no other request is answered in that time, /healthz included."
+  - id: SER-7
+    severity: P2
+    kind: defect
+    title: An agent whose env has a variable such as MAX_THINKING_TOKENS is refused as holding a key
+    file: flywheel_api/agents.py
+    line: 61
+    when: "Call Agents(store, gateway).add(...) or POST /api/agents with {'name': 'cc2', 'title': 'CC', 'runner': {'type': 'claude-code', 'env': {'MAX_THINKING_TOKENS': '8000'}}, 'brain': {'instructions_file': 'CLAUDE.md'}, 'models': ['enmaas-glm-5-3'], 'default_model': 'enmaas-glm-5-3'}. The same with CLAUDE_CODE_MAX_OUTPUT_TOKENS."
+    effect: "SECRET_NAME looks for KEY, TOKEN, SECRET or PASSWORD anywhere in the name, so a token limit counts as a key. The answer is 422 and says the variable names a key and its value must be 'gateway-takes-no-key'. An agent cannot be added with such a setting in runner.env."
+  - id: SER-8
+    severity: P2
+    kind: defect
+    title: A UTF-8 answer file over 64 KiB is shown as not text when the cut falls inside a character
+    file: flywheel_api/exchange.py
+    line: 62
+    when: "Call answer_file('output/answer.md', ('a' + 'é' * 40000).encode()). The data is 80,001 bytes of valid UTF-8, and the cut at 65,536 bytes ends on the first half of an 'é'."
+    effect: "The first 64 KiB are cut by bytes and then decoded strictly, so the half character raises UnicodeDecodeError. The result has text None and truncated False, and the task page shows no answer for a file that is plain text. A large answer with accents or CJK text hits this by chance."

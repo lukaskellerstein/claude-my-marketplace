@@ -1,0 +1,15 @@
+services:
+  web: {image: "sha256:25f4954666aa1035033cef3f8a707ce38ffd0545390df5ec8420391deaca5de4", pull_policy: never}
+  identity:
+    image: "sha256:76f5e1c66932bca0f5f212c9b1884a7f727a583602f45b7886ca465499af1043"
+    pull_policy: never
+  school:
+    image: "sha256:76f5e1c66932bca0f5f212c9b1884a7f727a583602f45b7886ca465499af1043"
+    pull_policy: never
+  billing:
+    image: "sha256:76f5e1c66932bca0f5f212c9b1884a7f727a583602f45b7886ca465499af1043"
+    pull_policy: never
+  messages:
+    image: "sha256:76f5e1c66932bca0f5f212c9b1884a7f727a583602f45b7886ca465499af1043"
+    pull_policy: never
+    volumes: ["/Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/spex-lean/evidence/defects/_web/outbox:/outbox"]

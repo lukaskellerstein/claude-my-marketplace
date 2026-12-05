@@ -1,0 +1,26 @@
+unit: .
+findings:
+  - id: C-1
+    severity: P1
+    kind: defect
+    title: The web form sends the term number as text and the school rejects it
+    file: web/src/features/office/setup/Setup.tsx
+    line: 55
+    when: "sign in as office, open /setup/years, add a school year, then add a term (choose year, number 1, first and last day) and save; the field is a select, so Crud sends number as the string \"1\", while TermIn.number in services/school/app/api/setup.py is Literal[1, 2], which does not convert strings"
+    effect: the school answers 400 invalid_input (number), so no term can be created or edited in the UI, and nothing that needs a term can be set up
+  - id: C-2
+    severity: P1
+    kind: defect
+    title: The parent confirmation page reads /terms, which refuses parents
+    file: web/src/features/parent/confirmation/Confirmation.tsx
+    line: 12
+    when: "the office opens confirmation for the next term; a parent signs in and opens /confirmation; the page calls GET /api/school/terms, which in services/school/app/api/setup.py allows only office and teacher (the default of resource)"
+    effect: the call answers 403 and no error is shown; the term column is empty and the confirm-by date is missing from the text, so the parent does not learn the deadline before the held place lapses
+  - id: C-3
+    severity: P2
+    kind: defect
+    title: The concert preview has no room, but the web shows one
+    file: web/src/features/office/concerts/Concerts.tsx
+    line: 29
+    when: "plan a draft concert in the hall at a time when a lesson is planned in that room, then press confirm; POST /concerts/{id}/preview returns lessons built by describe() in services/school/app/db/cancellations.py, which has no room field"
+    effect: every lesson in the confirmation dialog ends with \"undefined\" where the room name should be

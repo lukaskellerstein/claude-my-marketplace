@@ -1,0 +1,45 @@
+unit: services/flywheel-api
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: flywheel_api/agents.py, line: 128, why: "check_name repeats the check that the model's own validator dns_label made at line 89, so this line can never refuse" }
+      - { file: flywheel_api/agents.py, line: 129, why: "the timestamp expression is a copy of registry.py line 108, and the JSON dump at line 133 is a copy of registry.py line 194" }
+      - { file: flywheel_api/agents.py, line: 153, why: "the join of pydantic's errors into one text is a copy of the one in app.py line 242" }
+      - { file: flywheel_api/evaluations.py, line: 72, why: "the pattern of a training id is written here and again as TRAINING_ID in trainings.py line 27" }
+      - { file: flywheel_api/usecase.py, line: 84, why: "a comment about a check that is not in the code yet, left as a note in the function" }
+      - { file: flywheel_api/app.py, line: 161, why: "a body that fails this model answers detail as FastAPI's list, while every handler from line 255 on answers detail as a text, so the API has two error shapes" }
+  solid:
+    level: 3
+    reasons:
+      - { file: flywheel_api/evaluations.py, line: 94, why: "the class Evaluations builds the EvalHub job, picks the agent and the model, hashes the brain and the recipe, reads MLflow files and keeps five caches, which is several jobs in one class" }
+      - { file: flywheel_api/trainings.py, line: 66, why: "Trainings reaches through Evaluations and Agents to the gateway, and takes registry and mlflow out of Evaluations at lines 48 and 49, so it knows the insides of another class" }
+      - { file: flywheel_api/trainings.py, line: 56, why: "a class of the domain raises FastAPI's HTTPException, so the rule depends on the web framework, while every other error comes from problems.py" }
+      - { file: flywheel_api/launcher.py, line: 81, why: "the Kubernetes module also shapes the API's training row, with the same keys as _training in trainings.py line 162, so a new field touches two files" }
+      - { file: flywheel_api/app.py, line: 139, why: "the route computes used_by itself and reads agents.gateway, which is logic of the domain inside the HTTP layer" }
+      - { file: flywheel_api/registry.py, line: 72, why: "the registry reads runner.type and models.skill out of eval.yaml, which evaluations.py reads again at lines 314 and 325, so the shape of eval.yaml is known in several modules" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: flywheel_api/evaluations.py, line: 395, why: "the name _split reads as if it made a split, but the function only checks its argument and returns it unchanged" }
+      - { file: flywheel_api/problems.py, line: 56, why: "Unavailable with status 503 is a subclass of BadRequest, as are Unauthorized and Conflict, so the name BadRequest misleads" }
+      - { file: flywheel_api/trainings.py, line: 115, why: "the loop variable name is the report's file here, while name is the use case in the rest of this method" }
+      - { file: flywheel_api/evaluations.py, line: 252, why: "_read returns three values and two callers take only the first with an index at lines 130 and 158, and the name does not say what is read" }
+      - { file: flywheel_api/results.py, line: 20, why: "summary means the row of an EvalHub job here, while summary_yaml and SUMMARY mean the harness's file, so one word names two things" }
+      - { file: flywheel_api/agents.py, line: 66, why: "a second class named Brain, with another meaning than Brain in usecase.py line 43, and a second _Strict that is not strict" }
+  simple:
+    level: 4
+    reasons:
+      - { file: flywheel_api/app.py, line: 72, why: "the field hf, its validator and the 501 branch at line 225 serve an import source that does not exist yet" }
+      - { file: flywheel_api/app.py, line: 93, why: "agents may be None, but __main__.py line 33 always gives one, so this branch exists only for tests" }
+      - { file: flywheel_api/app.py, line: 87, why: "allow_file_urls goes through four functions down to sources.py, and only the tests set it" }
+      - { file: flywheel_api/remote.py, line: 47, why: "the parameter timeout is set by no caller in the code of the unit" }
+      - { file: flywheel_api/evaluations.py, line: 78, why: "the parameter size is never given, and three of the five caches at lines 102 to 106 hold values of the same version key" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: flywheel_api/app.py, line: 154, why: "the body is a plain dict that agents.py line 121 validates by hand, where FastAPI's docs declare the pydantic model as the parameter, so the generated contract shows a free object" }
+      - { file: flywheel_api/app.py, line: 108, why: "the routes return dict and list of dict with no response model, so FastAPI's generated contract says nothing about the answers" }
+      - { file: flywheel_api/app.py, line: 46, why: "imports from starlette here and at line 47, which is not a direct dependency, and usecase.py line 19 does the same with pydantic_core" }
+      - { file: flywheel_api/agents.py, line: 52, why: "a Literal built from a tuple variable needs a type ignore, which is not how typing and pydantic show a Literal" }
+      - { file: flywheel_api/sources.py, line: 143, why: "the git command line tool runs through subprocess, a technology outside the declared stack that the image must ship" }

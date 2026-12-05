@@ -1,0 +1,30 @@
+unit: frontend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/OfficeOrders.tsx, line: 139, why: "the list of order lines with quantity, unit price and line total is a copy of the one in OrderPage.tsx" }
+      - { file: src/OfficeProducts.tsx, line: 386, why: "the message state, sending flag and refuse helper are repeated from DetailsForm" }
+      - { file: src/OfficeSignIn.tsx, line: 6, why: "the same FAILED text is declared again, as in OfficeProducts.tsx, and written inline in ProductPage.tsx" }
+      - { file: src/quote.tsx, line: 79, why: "the 'Unavailable product' fallback is written again although lineName a few lines above holds it" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/OfficeProducts.tsx, line: 246, why: "one 478-line module holds the API types and calls, the list, the new product page and the edit forms" }
+      - { file: src/OfficeOrders.tsx, line: 33, why: "the shared back office navigation and sign-out live inside the orders page module, so the products pages depend on it" }
+      - { file: src/CheckoutPage.tsx, line: 81, why: "one component does field validation, the order request, reading of each server status and all the markup" }
+      - { file: src/OfficeOrders.tsx, line: 104, why: "the redirect to sign-in on 401 is handled again here, apart from the same rule in api.ts and OfficeProducts.tsx" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/CheckoutPage.tsx, line: 60, why: "a 146-line component with six state values, a submit handler and a nested render function needs a second read" }
+      - { file: src/OfficeProducts.tsx, line: 381, why: "the name 'of' for a label suffix such as ' of 50 g' says little" }
+      - { file: src/quote.tsx, line: 22, why: "the lines are packed into a JSON key and parsed back inside the effect, which a reader has to decode" }
+      - { file: src/OfficeProducts.tsx, line: 71, why: "a module-level helper named only 'value' does not say that it reads a form field" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/OfficeProducts.tsx, line: 69, why: "form fields are read through elements.namedItem with type casts, while OfficeSignIn.tsx uses FormData" }
+      - { file: src/CheckoutPage.tsx, line: 188, why: "the terms error is not tied to its checkbox with aria-invalid or aria-describedby and has no alert role, so a screen reader may miss it" }
+      - { file: src/CheckoutPage.tsx, line: 124, why: "the page body is built by a nested function with early returns rather than by a component" }

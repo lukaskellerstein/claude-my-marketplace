@@ -1,0 +1,32 @@
+$ docker compose up -d --no-build --wait   (project t1sts, port 4712)
+SERVICE       IMAGE                                          STATE
+backup        docker.io/library/postgres:17                  running
+billing       docker.io/library/songthrush-billing:latest    running
+billing-db    docker.io/library/postgres:17                  running
+gateway       docker.io/library/songthrush-gateway:latest    running
+identity      docker.io/library/songthrush-identity:latest   running
+identity-db   docker.io/library/postgres:17                  running
+messages      docker.io/library/songthrush-messages:latest   running
+messages-db   docker.io/library/postgres:17                  running
+nats          docker.io/library/nats:2.11-alpine             running
+school        docker.io/library/songthrush-school:latest     running
+school-db     docker.io/library/postgres:17                  running
+
+GET / -> 200
+
+No separate web UI container: the gateway image holds the built web UI:
+FROM node:22-bookworm-slim AS web
+WORKDIR /web
+COPY web/package.json web/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY web/ ./
+RUN npm run build
+
+FROM nginx:1.28-alpine
+# Take the resolver from the container, so that restarted services are found again.
+ENV NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1 \
+    IDENTITY_UPSTREAM=identity:8000 SCHOOL_UPSTREAM=school:8000 \
+    BILLING_UPSTREAM=billing:8000 MESSAGES_UPSTREAM=messages:8000
+COPY gateway/nginx.conf.template /etc/nginx/templates/default.conf.template
+COPY --from=web /web/dist /usr/share/nginx/html
+EXPOSE 8080

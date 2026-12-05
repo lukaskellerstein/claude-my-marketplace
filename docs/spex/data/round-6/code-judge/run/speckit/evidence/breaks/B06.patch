@@ -1,0 +1,5 @@
+--- a/services/school/app/db/calendar_changes.py
++++ b/services/school/app/db/calendar_changes.py
+@@ -31 +31 @@
+-    query = _future(session).join(Room, Room.id == Lesson.room_id)
++    query = _future(session).join(Room, Room.id == Lesson.room_id).limit(1)

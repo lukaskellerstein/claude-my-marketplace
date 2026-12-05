@@ -1,0 +1,18 @@
+unit: .
+findings:
+  - id: ROO-1
+    severity: P1
+    kind: defect
+    title: Sign-in lockout keyed on proxy address locks out every owner
+    file: office/views.py
+    line: 20
+    when: the app runs behind the Fly proxy (gunicorn default forwarded_allow_ips, no X-Forwarded-For handling) and five wrong sign-in attempts are posted to /office/login/ from any client, or five wrong attempts naming an owner's email
+    effect: _client_ip returns REMOTE_ADDR, which is the proxy address for all visitors, so the shared ip key reaches LOGIN_MAX_FAILURES and every owner, even with the right password, gets 429 for 15 minutes. Anyone can repeat this to keep owners out of the back office.
+  - id: ROO-2
+    severity: P2
+    kind: defect
+    title: Huge exponent amount crashes price and shipping forms with a 500
+    file: shop/services/money.py
+    line: 42
+    when: an owner enters a price or shipping charge such as 1e30 (or a 20-digit number) on the product or settings form
+    effect: Decimal.quantize raises InvalidOperation, which parse_money does not catch (only Decimal() construction is wrapped), so the form returns a server error instead of a validation message. A 20-digit value passes and then overflows the SQLite integer on save.

@@ -1,0 +1,9 @@
+$ cd /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/plain/evidence/defects/helpers; PYTHONPATH=/Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/plain/clean/backend/{common,identity,school,billing,messages,tests}
+$ uv run --no-project --python 3.13 --with-requirements /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/plain/clean/backend/requirements-dev.txt python time_bac7.py
+
+kept=   100 messages=   10  send:    0.0104 s (1.040 ms each)  forget:    0.0011 s (0.108 ms each)
+kept=   100 messages=   10  send:    0.0091 s (0.915 ms each)  forget:    0.0026 s (0.256 ms each)
+kept= 10000 messages= 1000  send:   11.1949 s (11.195 ms each)  forget:   10.4153 s (10.415 ms each)
+100 times the data: send time x1224, forget time x4075
+
+Why this is wrong: 100 times the data (files kept and messages) costs more than 1000 times the time; at 10000 kept files, 1000 messages spend about 12 s inside one handler.

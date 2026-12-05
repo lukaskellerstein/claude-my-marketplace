@@ -1,0 +1,23 @@
+Address(addr_spec='jan..novak@example.com') raises InvalidHeaderDefect: local-part is not dot-atom, quoted-string, or obs-local-part
+Address(addr_spec='jan.@example.com') raises InvalidHeaderDefect: local-part is not dot-atom, quoted-string, or obs-local-part
+Address(addr_spec='jiří@example.com') raises NonASCIILocalPartDefect: local-part contains non-ASCII characters)
+Address(addr_spec='jan.novak@example.com') ok
+sending email e1d7f44f-55b0-5c88-bba1-0ce8cb971770 failed (attempt 1, retry in 1s): InvalidHeaderDefect
+sending email a861b344-b269-532d-ba33-0efd572d240a failed (attempt 1, retry in 1s): InvalidHeaderDefect
+sending email 99463751-769b-5b5b-825e-42c334c5ca4b failed (attempt 1, retry in 1s): NonASCIILocalPartDefect
+sending email e1d7f44f-55b0-5c88-bba1-0ce8cb971770 failed (attempt 2, retry in 2s): InvalidHeaderDefect
+sending email a861b344-b269-532d-ba33-0efd572d240a failed (attempt 2, retry in 2s): InvalidHeaderDefect
+sending email 99463751-769b-5b5b-825e-42c334c5ca4b failed (attempt 2, retry in 2s): NonASCIILocalPartDefect
+sending email e1d7f44f-55b0-5c88-bba1-0ce8cb971770 failed (attempt 3, retry in 4s): InvalidHeaderDefect
+sending email a861b344-b269-532d-ba33-0efd572d240a failed (attempt 3, retry in 4s): InvalidHeaderDefect
+sending email 99463751-769b-5b5b-825e-42c334c5ca4b failed (attempt 3, retry in 4s): NonASCIILocalPartDefect
+sending email e1d7f44f-55b0-5c88-bba1-0ce8cb971770 failed (attempt 100, retry in 60s): InvalidHeaderDefect
+sending email a861b344-b269-532d-ba33-0efd572d240a failed (attempt 100, retry in 60s): InvalidHeaderDefect
+sending email 99463751-769b-5b5b-825e-42c334c5ca4b failed (attempt 100, retry in 60s): NonASCIILocalPartDefect
+'jan..novak@example.com': status=queued attempts=100 sent_at=None
+'jan.@example.com': status=queued attempts=100 sent_at=None
+'jan.novak@example.com': status=sent attempts=0 sent_at=2026-12-04 11:07:23.827245+00:00
+'jiří@example.com': status=queued attempts=100 sent_at=None
+retry_delay for attempts 7, 100, 100000: 60 60 60
+email files written: 1
+['To: Jan Novak <jan.novak@example.com>']

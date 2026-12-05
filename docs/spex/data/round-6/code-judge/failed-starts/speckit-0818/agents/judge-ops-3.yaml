@@ -1,0 +1,25 @@
+unit: ops
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: postgres/init.sh, line: 12, why: "the create, revoke and grant statements for each database are written again in the restore function of backup/backup.sh" }
+      - { file: postgres/init.sh, line: 5, why: "the whole script is copied line for line into deploy/k8s/base/init.sh" }
+      - { file: backup/backup.sh, line: 155, why: "the usage message leaves out the prune command that the header and the case list offer" }
+  solid:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 116, why: "one script holds scheduling, pausing the services over HTTP, status reporting, copying, pruning and restoring, and restore also knows how each database and its grants are set up" }
+      - { file: backup/restore.sh, line: 30, why: "the restore script knows where NATS keeps its JetStream files and deletes that folder directly" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 73, why: "a plain older-than-limit date check is built from printf, sort, head and a second inequality test and needs a second read" }
+      - { file: backup/backup.sh, line: 139, why: "the name two stands for the time stamp of 02:00 today and does not say so" }
+      - { file: backup/backup.sh, line: 19, why: "the check named complete both looks for a marker file called complete and checks every dump, so the name needs the body to be understood" }
+  simple:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 153, why: "a separate prune command is offered although every backup already prunes" }
+      - { file: backup/backup.sh, line: 95, why: "the lock removal and resume are written by hand and the trap is then cleared, repeating what the trap on line 86 already does" }
+  technologies: { level: 5, reasons: [] }

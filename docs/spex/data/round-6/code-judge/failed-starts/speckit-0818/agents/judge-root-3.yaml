@@ -1,0 +1,16 @@
+unit: .
+levels:
+  clean: { level: 5, reasons: [] }
+  solid: { level: 5, reasons: [] }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: deploy/k8s/base/init.sh, line: 10, why: "the password is looked up through eval on a built variable name, which needs a second read" }
+      - { file: deploy/k8s/base/init.sh, line: 5, why: "a shell function named psql shadows the real command, so later calls hide the added flags" }
+      - { file: deploy/k8s/base/init.sh, line: 2, why: "the comment points to research ids R12 and R11 that mean nothing from this file" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: deploy/k8s/base/init.sh, line: 11, why: "the password is pasted into the SQL string instead of passed as a quoted psql variable, so a quote in it breaks the statement" }
+      - { file: deploy/k8s/base/init.sh, line: 7, why: "the backup password is interpolated into SQL with no quoting by psql" }

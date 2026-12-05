@@ -1,0 +1,30 @@
+unit: services/messages
+findings:
+  - id: SER-1
+    severity: P2
+    kind: defect
+    title: Two parents whose addresses differ only in punctuation get one email file
+    file: services/messages/app/adapters/email.py
+    line: 19
+    when: >-
+      a family has the contacts jan_novak@example.com and jan-novak@example.com (or jan+novak@);
+      publish school.family_changed with both, then billing.invoice_issued for the family, and run
+      the deliver job; safe_key gives both message keys the same file name and write_once returns
+      early for the second one
+    effect: >-
+      only the first parent's email is written to the outbox; the second message is marked
+      "written" although it was never sent, so the office sees no failure
+  - id: SER-2
+    severity: P2
+    kind: slow
+    title: Every send scans the whole outbox, so delivery time grows with the square of the messages
+    file: services/messages/app/adapters/email.py
+    line: 26
+    when: >-
+      queue N messages (for example 200, then 20000) with different keys and run deliver_pending
+      until none is pending; time it. write_once globs the whole email or sms folder before each
+      write, and files are only removed when a family is erased (privacy._remove globs the same way
+      once for each message)
+    effect: >-
+      each send costs a directory listing of all messages ever written; 100 times the messages cost
+      far more than 100 times the time, and delivery and sign-in emails slow down as history grows

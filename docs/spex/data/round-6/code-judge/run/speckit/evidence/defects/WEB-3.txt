@@ -1,0 +1,9 @@
+Command: Playwright browser_run_code_unsafe with evidence/defects/web-probe.js. Real web UI at http://127.0.0.1:4723/; the /api calls of that one tab are answered by stubs in the script (no shared data changed).
+Entered first 2027-02-01, last 2027-06-28 (148 days); the stub lists one lesson each Monday of the days it receives.
+POST /teachers/te1/cancel-days confirm=false: 100 days, 2027-02-01 .. 2027-05-11
+POST /teachers/te1/cancel-days confirm=true:  100 days, 2027-02-01 .. 2027-05-11
+Confirm dialog: "Zrušit tyto hodiny? (15)", last line 2027-05-10 15:00
+Alerts or notices on the page afterwards: none
+The real server was not called; it limits days to 100 (services/school/app/api/cancellations.py:21).
+Screenshot: WEB-3.png
+Why wrong: days 2027-05-12 .. 2027-06-28 are never sent, so their lessons stay planned and nothing says so.

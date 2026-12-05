@@ -1,0 +1,390 @@
+ Image cj6bmad-nats Building 
+ Image cj6bmad-web Building 
+ Image cj6bmad-messages Building 
+ Image cj6bmad-backup Building 
+ Image cj6bmad-gateway Building 
+ Image cj6bmad-identity Building 
+ Image cj6bmad-school Building 
+ Image cj6bmad-billing Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 4.68kB done
+#1 DONE 0.0s
+
+#2 [gateway internal] load build definition from Dockerfile
+#2 transferring dockerfile: 639B done
+#2 DONE 0.0s
+
+#3 [identity internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.04kB done
+#3 DONE 0.0s
+
+#4 [messages internal] load build definition from Dockerfile
+#4 transferring dockerfile: 1.24kB done
+#4 DONE 0.0s
+
+#5 [backup internal] load build definition from Dockerfile
+#5 transferring dockerfile: 843B done
+#5 DONE 0.0s
+
+#6 [web internal] load build definition from Dockerfile
+#6 transferring dockerfile: 586B done
+#6 DONE 0.0s
+
+#7 [school internal] load build definition from Dockerfile
+#7 transferring dockerfile: 1.03kB done
+#7 DONE 0.0s
+
+#8 [nats internal] load build definition from Dockerfile
+#8 transferring dockerfile: 323B done
+#8 DONE 0.0s
+
+#9 [billing internal] load build definition from Dockerfile
+#9 transferring dockerfile: 1.04kB done
+#9 DONE 0.0s
+
+#10 [billing internal] load metadata for docker.io/library/python:3.13-slim
+#10 DONE 0.2s
+
+#11 [web internal] load metadata for docker.io/library/node:24-alpine
+#11 DONE 0.2s
+
+#12 [gateway internal] load .dockerignore
+#12 transferring context: 190B done
+#12 DONE 0.0s
+
+#13 [gateway internal] load metadata for docker.io/nginxinc/nginx-unprivileged:1.30-alpine
+#13 DONE 0.2s
+
+#14 [billing internal] load build context
+#14 transferring context: 197.04kB 0.0s done
+#14 DONE 0.0s
+
+#15 [billing base 1/8] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#15 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 0.0s done
+#15 DONE 0.0s
+
+#16 [messages internal] load build context
+#16 transferring context: 76.74kB done
+#16 DONE 0.0s
+
+#17 [gateway runtime 1/3] FROM docker.io/nginxinc/nginx-unprivileged:1.30-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03
+#17 resolve docker.io/nginxinc/nginx-unprivileged:1.30-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03 0.0s done
+#17 DONE 0.0s
+
+#18 [web deps 1/4] FROM docker.io/library/node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c
+#18 resolve docker.io/library/node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c 0.0s done
+#18 DONE 0.0s
+
+#19 [gateway internal] load build context
+#19 transferring context: 5.19kB done
+#19 DONE 0.0s
+
+#20 [backup internal] load build context
+#20 transferring context: 30.38kB done
+#20 DONE 0.0s
+
+#21 [identity internal] load build context
+#21 transferring context: 39.53kB done
+#21 DONE 0.0s
+
+#22 [school internal] load build context
+#22 transferring context: 399.06kB 0.0s done
+#22 DONE 0.0s
+
+#23 [backup base 3/5] WORKDIR /srv
+#23 CACHED
+
+#24 [backup base 2/5] RUN apt-get update     && apt-get install -y --no-install-recommends postgresql-client-17 tzdata     && rm -rf /var/lib/apt/lists/*
+#24 CACHED
+
+#25 [backup base 4/5] COPY ops/backup/backup.py ./
+#25 CACHED
+
+#26 [backup base 5/5] RUN useradd --system --uid 10001 app
+#26 CACHED
+
+#27 [backup runtime 1/1] COPY ops/backup/entrypoint.sh /usr/local/bin/entrypoint.sh
+#27 CACHED
+
+#28 [gateway 2/4] RUN rm /etc/nginx/conf.d/default.conf
+#28 CACHED
+
+#29 [gateway 3/4] COPY gateway/nginx.conf gateway/api.conf /etc/nginx/
+#29 CACHED
+
+#30 [gateway 4/4] COPY gateway/templates/ /etc/nginx/templates/
+#30 CACHED
+
+#31 [web internal] load build context
+#31 transferring context: 6.24kB done
+#31 DONE 0.0s
+
+#32 [school base 7/8] RUN pip install -c /build/constraints.txt /build/common /build/service
+#32 CACHED
+
+#33 [school base 8/8] RUN useradd --system --uid 10001 app
+#33 CACHED
+
+#34 [school base 5/8] COPY libs/common/songthrush_common /build/common/songthrush_common
+#34 CACHED
+
+#35 [school base 4/8] COPY libs/common/pyproject.toml /build/common/
+#35 CACHED
+
+#36 [school base 3/8] COPY constraints.txt /build/
+#36 CACHED
+
+#37 [school base 6/8] COPY services/school/pyproject.toml /build/service/
+#37 CACHED
+
+#38 [school runtime 1/2] COPY services/school/app ./app
+#38 CACHED
+
+#39 [school runtime 2/2] COPY services/school/migrations ./migrations
+#39 CACHED
+
+#40 [billing base 6/8] COPY services/billing/pyproject.toml /build/service/
+#40 CACHED
+
+#41 [billing base 7/8] RUN pip install -c /build/constraints.txt /build/common /build/service
+#41 CACHED
+
+#42 [billing base 5/8] COPY libs/common/songthrush_common /build/common/songthrush_common
+#42 CACHED
+
+#43 [billing base 4/8] COPY libs/common/pyproject.toml /build/common/
+#43 CACHED
+
+#44 [billing base 8/8] RUN useradd --system --uid 10001 app
+#44 CACHED
+
+#45 [billing base 3/8] COPY constraints.txt /build/
+#45 CACHED
+
+#46 [billing runtime 1/2] COPY services/billing/app ./app
+#46 CACHED
+
+#47 [billing runtime 2/2] COPY services/billing/migrations ./migrations
+#47 CACHED
+
+#48 [messages base 5/8] COPY libs/common/songthrush_common /build/common/songthrush_common
+#48 CACHED
+
+#49 [messages runtime 1/3] COPY services/messages/app ./app
+#49 CACHED
+
+#50 [messages base 4/8] COPY libs/common/pyproject.toml /build/common/
+#50 CACHED
+
+#51 [messages base 8/8] RUN useradd --system --uid 10001 app
+#51 CACHED
+
+#52 [messages base 3/8] COPY constraints.txt /build/
+#52 CACHED
+
+#53 [messages base 7/8] RUN pip install -c /build/constraints.txt /build/common /build/service
+#53 CACHED
+
+#54 [messages runtime 2/3] COPY services/messages/migrations ./migrations
+#54 CACHED
+
+#55 [messages base 6/8] COPY services/messages/pyproject.toml /build/service/
+#55 CACHED
+
+#56 [identity base 3/8] COPY constraints.txt /build/
+#56 CACHED
+
+#57 [identity runtime 1/2] COPY services/identity/app ./app
+#57 CACHED
+
+#58 [identity base 7/8] RUN pip install -c /build/constraints.txt /build/common /build/service
+#58 CACHED
+
+#59 [identity base 4/8] COPY libs/common/pyproject.toml /build/common/
+#59 CACHED
+
+#60 [identity base 5/8] COPY libs/common/songthrush_common /build/common/songthrush_common
+#60 CACHED
+
+#61 [identity base 8/8] RUN useradd --system --uid 10001 app
+#61 CACHED
+
+#62 [identity base 6/8] COPY services/identity/pyproject.toml /build/service/
+#62 CACHED
+
+#63 [messages base 2/8] WORKDIR /srv
+#63 CACHED
+
+#64 [identity runtime 2/2] COPY services/identity/migrations ./migrations
+#64 CACHED
+
+#65 [web build 2/2] RUN npm run build
+#65 CACHED
+
+#66 [web deps 2/4] WORKDIR /web
+#66 CACHED
+
+#67 [web deps 4/4] RUN npm ci --no-audit --no-fund
+#67 CACHED
+
+#68 [web deps 3/4] COPY web/package.json web/package-lock.json ./
+#68 CACHED
+
+#69 [web runtime 2/3] COPY web/nginx.conf /etc/nginx/conf.d/default.conf
+#69 CACHED
+
+#70 [web build 1/2] COPY web/ ./
+#70 CACHED
+
+#71 [web runtime 3/3] COPY --from=build /web/dist /usr/share/nginx/html
+#71 CACHED
+
+#72 [messages runtime 3/3] COPY services/messages/entrypoint.sh /usr/local/bin/entrypoint.sh
+#72 CACHED
+
+#73 [billing] exporting to docker image format
+#73 exporting layers done
+#73 exporting manifest sha256:bad731a09d75afb0fb4124f17b10ad1dc578d44690a3a3795439d77e46d29082 0.0s done
+#73 exporting config sha256:0c5a8f913f0011814f7ea6dc99aabe7bbc7c9147ed371ce91024425c52a884b6
+#73 ...
+
+#12 [nats internal] load .dockerignore
+#12 transferring context: 190B done
+#12 DONE 0.0s
+
+#74 [nats internal] load metadata for docker.io/library/nats:2.15-alpine
+#74 DONE 0.4s
+
+#75 [nats 1/3] FROM docker.io/library/nats:2.15-alpine@sha256:558394a23dd3c36f2d3a64b51865fd09908010e80a542cea5e75c2af543ed62a
+#75 resolve docker.io/library/nats:2.15-alpine@sha256:558394a23dd3c36f2d3a64b51865fd09908010e80a542cea5e75c2af543ed62a 0.0s done
+#75 DONE 0.0s
+
+#76 [nats internal] load build context
+#76 transferring context: 91B 0.0s done
+#76 DONE 0.0s
+
+#73 [billing] exporting to docker image format
+#73 exporting config sha256:0c5a8f913f0011814f7ea6dc99aabe7bbc7c9147ed371ce91024425c52a884b6 0.0s done
+#73 sending tarball
+#73 ...
+
+#77 [nats 2/3] COPY ops/nats/nats.conf /etc/nats/nats.conf
+#77 CACHED
+
+#78 [nats 3/3] RUN mkdir -p /data && chown 1000:1000 /data
+#78 CACHED
+
+#79 [nats] exporting to docker image format
+#79 exporting layers done
+#79 exporting manifest sha256:c192b594fae0986f466eefaf1da048f2e2046c7cb2c766fcb531a284effab4e4 done
+#79 exporting config sha256:8311653ebc77c8a4a87f9e41d01494d878c8971616ec4c4ccb3f70728a63dcbb done
+#79 sending tarball 1.0s done
+#79 DONE 1.0s
+
+#80 importing to docker
+#80 DONE 0.0s
+
+#81 [nats] resolving provenance for metadata file
+#81 DONE 0.0s
+
+#82 [messages] exporting to docker image format
+#82 exporting layers done
+#82 exporting manifest sha256:e49b9d35771e4c67660255ebafbefc085dc76837ae5d49bcdeb472090cce8aed 0.0s done
+#82 exporting config sha256:3cebca395e7cf122ec3574e40a4420961a9c057ab8b1d074b8045f8618ad48a9 0.0s done
+#82 ...
+
+#83 importing to docker
+#83 DONE 0.0s
+
+#84 [gateway] exporting to docker image format
+#84 exporting layers done
+#84 exporting manifest sha256:6ea4c231807ef4f1fd38c786b112729e5d6dd66c79b6f08390603b0140408276 done
+#84 exporting config sha256:344a1dd4d5918029af949b6936fa7674c7cd93d80b207dea3054bd891fce951a done
+#84 sending tarball 1.9s done
+#84 DONE 1.9s
+
+#85 importing to docker
+#85 DONE 0.0s
+
+#86 [web] exporting to docker image format
+#86 exporting layers done
+#86 exporting manifest sha256:5a5fef077542e1f206d17aed78d35dc793a1d745e32acaf3f65118dcdf13f2d8 0.0s done
+#86 exporting config sha256:05f8cd427abeb1113eafd9a8ac8d8e381628f0e37e4eb376b2de696329f1c707 0.0s done
+#86 sending tarball 2.1s done
+#86 DONE 2.1s
+
+#87 [gateway] resolving provenance for metadata file
+#87 DONE 0.0s
+
+#88 [web] resolving provenance for metadata file
+#88 DONE 0.0s
+
+#89 [identity] exporting to docker image format
+#89 exporting layers done
+#89 exporting manifest sha256:aa83186b5b85424085a47b9bee4f635e02b8d43b1702f3abb714ced15e64d006 0.0s done
+#89 exporting config sha256:e93ae2f853ff9ee6e9e2fa606bfc5d866094ceb213fee693fddcd34830242800 0.0s done
+#89 ...
+
+#90 [backup] exporting to docker image format
+#90 exporting layers done
+#90 exporting manifest sha256:819c77c337331a4c52e28906cf47d3ed663d071c12b31a80cb3115fbd52e7d14 done
+#90 exporting config sha256:b1669c1e973e5ff50822e205181e2180b444faedfa3f937696b360d5d10a80df done
+#90 sending tarball 3.6s done
+#90 DONE 3.6s
+
+#91 importing to docker
+#91 DONE 0.0s
+
+#92 [backup] resolving provenance for metadata file
+#92 DONE 0.0s
+
+#93 [school] exporting to docker image format
+#93 exporting layers done
+#93 exporting manifest sha256:a244bbfe45735868dbc408986b1c1434a62c4a5a81dda3b780f818d26a887e9b 0.0s done
+#93 exporting config sha256:1b8897710a857c3eb5961c795faa07d0df0060e382c97046d137b9e39d882fdc 0.0s done
+#93 sending tarball 3.8s done
+#93 DONE 3.9s
+
+#73 [billing] exporting to docker image format
+#73 sending tarball 3.8s done
+#73 DONE 3.9s
+
+#89 [identity] exporting to docker image format
+#89 sending tarball 3.8s done
+#89 DONE 3.9s
+
+#82 [messages] exporting to docker image format
+#82 sending tarball 3.8s done
+#82 DONE 3.9s
+
+#94 importing to docker
+#94 DONE 0.0s
+
+#95 importing to docker
+#95 DONE 0.0s
+
+#96 importing to docker
+#96 DONE 0.0s
+
+#97 importing to docker
+#97 DONE 0.0s
+
+#98 [billing] resolving provenance for metadata file
+#98 DONE 0.0s
+
+#99 [school] resolving provenance for metadata file
+#99 DONE 0.0s
+
+#100 [identity] resolving provenance for metadata file
+#100 DONE 0.0s
+
+#101 [messages] resolving provenance for metadata file
+#101 DONE 0.0s
+ Image cj6bmad-identity Built 
+ Image cj6bmad-web Built 
+ Image cj6bmad-billing Built 
+ Image cj6bmad-nats Built 
+ Image cj6bmad-backup Built 
+ Image cj6bmad-messages Built 
+ Image cj6bmad-gateway Built 
+ Image cj6bmad-school Built 

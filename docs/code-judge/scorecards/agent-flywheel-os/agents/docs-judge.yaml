@@ -1,0 +1,23 @@
+commands:
+  install: null
+  start: null
+  test: null
+lines:
+  truth:
+    level: 3
+    reasons:
+      - { doc: README.md, doc_line: 18, code: specs/flywheel.roadmap.md, code_line: 2, why: "the README names the roadmap standalone with 13 steps and the command spex roadmap standalone; the only roadmap is flywheel, with 24 step folders" }
+      - { doc: README.md, doc_line: 36, code: usecases/smoke/eval.yaml, code_line: 74, why: "one deterministic judge in the README; eval.yaml has two, must_mention and short" }
+      - { doc: README.md, doc_line: 39, code: deploy/gateway/config/litellm.yaml, code_line: 115, why: "every route on EnMaaS in the README; the gateway's config still routes three unsloth aliases to the laptop's local engine" }
+      - { doc: docs/my-specs/03-standalone.md, doc_line: 88, code: services/flywheel-api/flywheel_api/evaluations.py, code_line: 116, why: "the tags brain_hash and recipe are listed under what this repo does not record yet; every evaluation start writes both" }
+  architecture:
+    level: 4
+    reasons:
+      - { doc: docs/my-specs/01-initial-implementation.md, doc_line: 226, code: flywheel/flywheel_loop/api.py, code_line: 37, why: "the diagram has the controller create Score Jobs that start the EvalHub jobs; the loop asks the flywheel API for each evaluation, and the API creates the EvalHub job" }
+      - { doc: docs/my-specs/01-initial-implementation.md, doc_line: 221, code: flywheel/flywheel_loop/adjust.py, code_line: 144, why: "the diagram shows Adjust Jobs; the Adjust step is an OpenCode process inside the loop's own pod" }
+  history:
+    level: 4
+    reasons:
+      - { doc: specs/003-import-checks/spec.md, doc_line: 37, code: services/flywheel-api/flywheel_api/usecase.py, code_line: 84, why: "the JSON Schema check of every task is marked built in the API; the API has only a comment that says the check joins there" }
+      - { doc: specs/010-benchmark-runs/spec.md, doc_line: 41, code: services/flywheel-api/flywheel_api/evaluations.py, code_line: 370, why: "the tag usecase_hash is marked built on evaluations; an evaluation's run gets usecase, usecase_version, split and agent, and only the loop's training runs carry usecase_hash" }
+      - { doc: specs/006-llm-judge/spec.md, doc_line: 14, code: usecases/support/eval.yaml, code_line: 108, why: "quality is called support's sixth judge; support has six judges without it, and short is the sixth" }

@@ -1,0 +1,57 @@
+C-1 (unit contracts): a training run for the agent claude-code writes its brain as AGENTS.md and .agents/skills/
+
+<tree>     = /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/afo2/clean (read and imported only, no file of it changed)
+<evidence> = /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/afo2/evidence/defects
+Run again: bash <evidence>/contracts-helpers/run.sh C-1.loop.py C-1.api.py
+The outside world is faked with the project's own test fakes (flywheel/tests/conftest.py,
+services/flywheel-api/tests/test_evaluations.py and test_trainings.py); see contracts-helpers/loopkit.py and apikit.py.
+
+$ cd <tree>/flywheel && TREE=<tree> PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -u <evidence>/contracts-helpers/C-1.loop.py
+agent record deploy/flywheel-api/agents/claude-code.json, brain: {"instructions_file": "CLAUDE.md", "skills_folder": ".claude/skills/", "trainable": true}
+
+adjuster: opencode run --agent adjuster --model gateway/enmaas-glm-5-3 in /tmp/claude-501/flywheel-jt5qzpdw/adjust-1/ws
+v1: train 0.800 against v0's 0.500, kept
+training tr-1: best brain v1, train 0.800; all 1 iterations ran
+
+the plan's agent: claude-code
+the adjuster's task (adjuster/task.md), first sentence(s):
+  Adjust step 1: improve a support agent. `brain/` holds brain v0, the best brain so far. A case is a ticket here. The brain is `brain/AGENTS.md` and up to 1 skills.
+
+files the adjuster wrote into brain/, and whether brain.is_brain_file takes them:
+  AGENTS.md                                True
+  .agents/skills/cite-kb/SKILL.md          True
+  CLAUDE.md                                False
+  .claude/skills/cite-kb/SKILL.md          False
+
+what the loop uploaded to MLflow under brain/ of brain v1's run:
+  brain/.agents/skills/cite-kb/SKILL.md
+  brain/AGENTS.md
+what the loop uploaded as the best brain, under brain/ of the training's run:
+  brain/.agents/skills/cite-kb/SKILL.md
+  brain/AGENTS.md
+
+the evaluations the loop started (split, agent, brain):
+  train       claude-code  None
+  validation  claude-code  None
+  train       claude-code  runs:/run3/brain
+  validation  claude-code  runs:/run3/brain
+
+best: brain v1, files ['.agents/skills/cite-kb/SKILL.md', 'AGENTS.md']
+is any uploaded brain file at the agent's own places ['CLAUDE.md', '.claude/skills/']? False
+(exit code 0)
+
+$ cd <tree>/services/flywheel-api && TREE=<tree> PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -u <evidence>/contracts-helpers/C-1.api.py
+GET /api/agents/claude-code -> brain: {"instructions_file": "CLAUDE.md", "skills_folder": ".claude/skills/", "trainable": true}
+POST /api/usecases/sample/trainings {"agent": "claude-code"} -> 201
+the training Job's env: {"TRAINING_ID": null, "FLYWHEEL_NAMESPACE": null, "FLYWHEEL_CA_FILE": "/etc/flywheel/service-ca/service-ca.crt", "USECASE": "sample", "USECASE_VERSION": "1", "ITERATIONS": "3", "PATIENCE": "2", "AGENT": "claude-code", "MODEL": "enmaas-glm-5-3", "ADJUSTER_MODEL": "enmaas-glm-5-3"}
+does the Job's env name CLAUDE.md or .claude/skills/ anywhere? False
+
+POST /api/usecases/sample/evaluations {"agent": "claude-code", "split": "train", "brain": "runs:/run3/brain", "training": "training-t0000"} -> 201
+the EvalHub job: parameters.runner.type = claude-code
+the EvalHub job: parameters.brain       = runs:/run3/brain
+the files of that MLflow folder (what the adapter is given as the brain):
+  brain/.agents/skills/cite-kb/SKILL.md
+  brain/AGENTS.md
+(exit code 0)
+
+Why this is wrong: the agent record of claude-code says its brain is CLAUDE.md and .claude/skills/ (trainable true), but the training Job gets only AGENT=claude-code, the adjuster is told the brain is brain/AGENTS.md, the loop drops the CLAUDE.md and .claude/skills/ files and uploads only brain/AGENTS.md and brain/.agents/skills/, and the evaluation job for runner.type claude-code gets that folder unchanged as parameters.brain. Not seen here (it needs the cluster's adapter and Claude Code itself): that Claude Code then loads nothing of it and scores like the bare agent.

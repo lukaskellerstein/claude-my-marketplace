@@ -1,0 +1,28 @@
+2026-12-04 11:45:23,882 INFO httpx HTTP Request: PUT http://testserver/school-details "HTTP/1.1 200 OK"
+2026-12-04 11:45:23,896 INFO httpx HTTP Request: PUT http://testserver/prices "HTTP/1.1 200 OK"
+2026-12-04 11:45:23,906 INFO httpx HTTP Request: PUT http://testserver/prices "HTTP/1.1 200 OK"
+2026-12-04 11:45:23,960 INFO httpx HTTP Request: POST http://testserver/invoice-runs "HTTP/1.1 200 OK"
+2026-12-04 11:45:23,972 INFO httpx HTTP Request: GET http://testserver/invoices "HTTP/1.1 200 OK"
+2026-12-04 11:45:23,996 INFO httpx HTTP Request: POST http://testserver/statements "HTTP/1.1 201 Created"
+2026-12-04 11:45:24,016 INFO httpx HTTP Request: POST http://testserver/invoices/d3d52884-773d-40b8-85a5-7e57b766c694/credit-notes "HTTP/1.1 201 Created"
+2026-12-04 11:45:24,023 INFO httpx HTTP Request: GET http://testserver/families/3a8bc3f4-2457-46e7-b59d-fde819d15770/credit "HTTP/1.1 200 OK"
+2026-12-04 11:45:24,219 INFO httpx HTTP Request: POST http://testserver/families/3a8bc3f4-2457-46e7-b59d-fde819d15770/repayments "HTTP/1.1 201 Created"
+2026-12-04 11:45:24,226 INFO httpx HTTP Request: GET http://testserver/families/3a8bc3f4-2457-46e7-b59d-fde819d15770/credit "HTTP/1.1 200 OK"
+2026-12-04 11:45:24,232 INFO httpx HTTP Request: GET http://testserver/money-to-repay "HTTP/1.1 200 OK"
+2026-12-04 11:45:24,796 INFO httpx HTTP Request: GET http://testserver/families/3a8bc3f4-2457-46e7-b59d-fde819d15770/credit "HTTP/1.1 200 OK"
+2026-12-04 11:45:24,802 INFO httpx HTTP Request: GET http://testserver/money-to-repay "HTTP/1.1 200 OK"
+2026-12-04 11:45:24,813 INFO httpx HTTP Request: POST http://testserver/families/3a8bc3f4-2457-46e7-b59d-fde819d15770/repayments "HTTP/1.1 201 Created"
+2026-12-04 11:45:24,819 INFO httpx HTTP Request: GET http://testserver/families/3a8bc3f4-2457-46e7-b59d-fde819d15770/credit "HTTP/1.1 200 OK"
+POST /invoices/d3d52884-773d-40b8-85a5-7e57b766c694/credit-notes {'amount': 1000, 'reason': 'r'} -> 201 {"number":"D2026-0001","additional_invoice":null}
+before backup:
+  credit balance=1000 entries=[(1000, 'correction')]
+backup taken (pg_dump)
+POST /families/3a8bc3f4-2457-46e7-b59d-fde819d15770/repayments {'amount': 1000, 'note': 'cash'} -> 201 {"balance":0}
+  credit balance=0 entries=[(1000, 'correction'), (-1000, 'repaid')]
+money-to-repay: []
+backup restored; now journal.apply (what `songthrush restore` runs)
+journal.apply -> {'invoice': 0, 'credit_note': 0, 'month': 0}
+  credit balance=1000 entries=[(1000, 'correction')]
+money-to-repay: [{'family_id': '3a8bc3f4-2457-46e7-b59d-fde819d15770', 'family': 'Rodič', 'amount': 1000, 'left_on': None}]
+POST /families/3a8bc3f4-2457-46e7-b59d-fde819d15770/repayments {'amount': 1000, 'note': 'paid a second time'} -> 201 {"balance":0}
+  credit balance=0 entries=[(1000, 'correction'), (-1000, 'repaid')]

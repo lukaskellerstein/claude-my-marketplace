@@ -1,0 +1,12 @@
+commands:
+  install: { cmd: npm install, file: README.md, line: 29 }
+  start: { cmd: npm start, file: README.md, line: 31, url: 'http://localhost:3000' }
+  test: { cmd: npm run check, file: README.md, line: 208 }
+lines:
+  truth: { level: 5, reasons: [] }
+  architecture:
+    level: 4
+    reasons:
+      - { doc: README.md, doc_line: 212, code: src/shipping.ts, code_line: 12, why: "the src/ map leaves out shipping.ts, the one place that decides the shipping charge" }
+      - { doc: README.md, doc_line: 224, code: src/views/layout.ts, code_line: 42, why: "the src/ map leaves out views/, the shared page layout (store footer, back office warning) that shop/ and admin/ use" }
+  history: { level: 0, reasons: [] }

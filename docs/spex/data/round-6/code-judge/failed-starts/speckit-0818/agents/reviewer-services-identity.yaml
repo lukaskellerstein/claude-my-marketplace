@@ -1,0 +1,18 @@
+unit: services/identity
+findings:
+  - id: SER-1
+    severity: P2
+    kind: security
+    title: Parallel sign-in requests get past the wrong-password delay
+    file: services/identity/app/api/auth.py
+    line: 113
+    when: "send many POST /sign-in/password requests for one staff email at the same moment (for example 15 in parallel, each with another password and the X-Requested-With header)"
+    effect: "each request counts the failures before any other has committed its own, so far more than 5 passwords are checked and none gets 429; the same burst works again each time a delay ends"
+  - id: SER-2
+    severity: P2
+    kind: defect
+    title: A parent's chosen language is undone by any family change
+    file: services/identity/app/events/families.py
+    line: 38
+    when: "a parent of a family with language cs signs in and clicks English (PATCH /me); then the office edits one of the family's students, or any other change publishes school.family_changed; the parent reloads the page"
+    effect: "identity overwrites account.language with the family's old language, so the web UI goes back to Czech"

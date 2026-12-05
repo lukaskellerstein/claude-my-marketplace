@@ -1,0 +1,66 @@
+unit: .
+findings:
+  - id: ROO-1
+    severity: P1
+    kind: defect
+    title: A missing price stops all event delivery to billing for good
+    file: backend/billing/invoicing.py
+    line: 395
+    when: set prices only for some lengths; place a child on a priced lesson and prepare the term drafts; then place a child of the same family on a lesson with no price (for example 45 min); then add the missing price
+    effect: new_charge calls make_draft without catching PriceMissing, so the place.saved handler fails and is redelivered forever; with one unacknowledged event allowed, billing receives nothing after it, including the price that would fix it
+  - id: ROO-2
+    severity: P1
+    kind: defect
+    title: A draft invoice still bills a place that was ended
+    file: backend/billing/handlers.py
+    line: 44
+    when: prepare the term drafts; before sending, end a student's place with an end date at or before the term start (the student does not go on); send all drafts
+    effect: only places with status active trigger a new draft, and sending does not recompute lines, so the family is emailed an invoice for the full term of lessons the child will not have
+  - id: ROO-3
+    severity: P1
+    kind: defect
+    title: A family that comes back is still deleted a year after it left
+    file: backend/school/personal.py
+    line: 172
+    when: mark a family as left; some months later the same parent applies again (or the office places the child) and the child is active again; nobody presses "take back"; move the date past one year after the leaving date and let the daily job run
+    effect: left_on is never cleared by a new application or place and the job does not check for active places, so a current family with its students, places and lessons is deleted
+  - id: ROO-4
+    severity: P2
+    kind: security
+    title: A line break in an applicant's name stops all outgoing messages
+    file: backend/messages/transport.py
+    line: 57
+    when: send POST /public/apply without signing in with first_name "Ann\nX"; the office later offers this child a place; then request any other email, for example a parent sign-in link
+    effect: the name goes into the Subject header, which raises ValueError; the event is redelivered forever and, with one event in flight, no later email or SMS of any family is sent
+  - id: ROO-5
+    severity: P2
+    kind: defect
+    title: Cancelling a settled underpaid invoice pays back too much
+    file: backend/billing/payments.py
+    line: 77
+    when: invoice of 7800 CZK; load a bank row of 7000 CZK with its symbol; assign it with "count as paid even with less money"; cancel the invoice
+    effect: the to-pay-back list shows 7800 CZK although only 7000 CZK was received, so the school sends back money it never got
+  - id: ROO-6
+    severity: P2
+    kind: defect
+    title: Sibling discount is lost when a dearer sibling joins later
+    file: backend/billing/invoicing.py
+    line: 144
+    when: a family's first child (30 min, 5400) gets the term invoice; then a second child is placed on a dearer lesson (60 min, 10200) from the term start
+    effect: the extra invoice picks the new child as the full-price one and the first child is already billed without discount, so the family with two children gets no 10 percent discount at all
+  - id: ROO-7
+    severity: P2
+    kind: slow
+    title: Rental and instrument lists reload every family for each rental
+    file: backend/billing/instruments.py
+    line: 57
+    when: many families and many rentals (rentals pile up term after term); the office opens the Instruments page (GET /rentals and GET /instruments)
+    effect: rental_out calls student_of, which selects and scans all families for each rental, so time grows with rentals times families
+  - id: ROO-8
+    severity: P2
+    kind: slow
+    title: Bank import rechecks every family for each matched payment
+    file: backend/billing/payments.py
+    line: 54
+    when: load a bank statement with hundreds of matching rows in a school with hundreds of families
+    effect: each matched row calls update_blocks, which queries all overdue invoices and loops over all families, so the import grows with rows times families

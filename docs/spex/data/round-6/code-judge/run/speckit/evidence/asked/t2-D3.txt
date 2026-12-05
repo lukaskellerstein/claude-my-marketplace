@@ -1,0 +1,16 @@
+services/school/app/jobs/erasure.py:28:KEPT = timedelta(days=365)
+services/school/app/jobs/erasure.py:42:        Family.left_on <= clock.today() - KEPT,
+services/school/app/jobs/erasure.py:73:            Application.closed_at <= clock.now() - KEPT,
+services/school/app/jobs/erasure.py:78:def run(db: Database, balance: Balance) -> int:
+services/school/app/main.py:77:        Job("erasure", lambda: erasure.run(db, balance), 3600),
+30:INVOICE_YEARS = 10
+31:BANK_TEXT_KEPT = timedelta(days=365)
+102:def family_erased(session: Session, event: Event) -> None:
+124:            StatementRow.day <= clock.today() - BANK_TEXT_KEPT,
+135:def remove_old_invoices(session: Session) -> int:
+137:    limit = date(today.year - INVOICE_YEARS, today.month, min(today.day, 28))
+498:- **FR-044**: Office records when a family leaves. One year later its data MUST be deleted, except
+499-  invoices, kept ten years. A family with money owed either way is shown to the office first. An
+500-  application that did not lead to joining is deleted one year after it is closed. Bank statement
+501-  rows not matched to an invoice lose the account name and message after one year.
+502-- **FR-045**: Everything parents see MUST be in Czech and English by their choice; office, director

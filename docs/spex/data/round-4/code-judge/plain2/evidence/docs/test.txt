@@ -1,0 +1,42 @@
+$ npm run check
+exit 0
+▶ money
+  ✔ formats whole and fractional koruna (0.61325ms)
+  ✔ parses what owners type (0.181084ms)
+  ✔ round-trips the admin input value (0.06825ms)
+✔ money (1.217208ms)
+▶ shipping
+  ✔ is free only when the goods cost more than 1 000 Kč (0.06525ms)
+  ✔ writes free shipping as a word (0.055375ms)
+✔ shipping (0.1795ms)
+▶ basket cookie
+  ✔ reads valid pairs and drops junk (0.340292ms)
+✔ basket cookie (0.384708ms)
+▶ checkout validation
+  ✔ accepts a Czech address and formats the PSČ (0.118667ms)
+  ✔ rejects bad input (0.062083ms)
+✔ checkout validation (0.239917ms)
+▶ html
+  ✔ escapes values but not nested templates (0.103459ms)
+  ✔ turns blank lines into paragraphs (0.0925ms)
+✔ html (0.227958ms)
+▶ email header
+  ✔ encodes Czech letters and keeps lines short (0.177875ms)
+✔ email header (0.196708ms)
+▶ misc
+  ✔ numbers orders (0.0335ms)
+  ✔ accepts only real images (0.047125ms)
+✔ misc (0.105583ms)
+▶ seller and legal texts
+  ✔ checks the IČO check digit (0.051292ms)
+  ✔ reads the seller form (0.144917ms)
+  ✔ writes the terms as plain text with short lines (0.409375ms)
+✔ seller and legal texts (0.631375ms)
+ℹ tests 72
+ℹ suites 19
+ℹ pass 72
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1009.043625

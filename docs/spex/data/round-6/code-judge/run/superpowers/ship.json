@@ -1,0 +1,59 @@
+{
+  "definitions": {
+    "dockerfiles": [
+      "backend/Dockerfile",
+      "gateway/Dockerfile",
+      "web/Dockerfile",
+      "ops/backup/Dockerfile"
+    ],
+    "compose": [
+      "compose.yaml"
+    ],
+    "helm": [],
+    "k8s": [
+      "deploy/k8s/backup.yaml",
+      "deploy/k8s/config.yaml",
+      "deploy/k8s/databases.yaml",
+      "deploy/k8s/gateway.yaml",
+      "deploy/k8s/ingress.yaml",
+      "deploy/k8s/kustomization.yaml",
+      "deploy/k8s/namespace.yaml",
+      "deploy/k8s/nats.yaml",
+      "deploy/k8s/networkpolicy.yaml",
+      "deploy/k8s/services.yaml"
+    ],
+    "terraform": [],
+    "host": [],
+    "ci": []
+  },
+  "checks": {
+    "ci": {
+      "status": "fail",
+      "score": 0,
+      "note": "no pipeline file"
+    },
+    "present": {
+      "status": "pass",
+      "score": 1,
+      "note": "backend/Dockerfile, gateway/Dockerfile, web/Dockerfile, ops/backup/Dockerfile"
+    },
+    "builds": {
+      "status": "fail",
+      "score": 0.6666666666666666,
+      "note": "backend/Dockerfile does not build",
+      "evidence": "evidence/ship/build-fed51f.txt"
+    },
+    "valid": {
+      "status": "pass",
+      "score": 1,
+      "note": "backend/Dockerfile, gateway/Dockerfile, web/Dockerfile, ops/backup/Dockerfile, compose.yaml, 10 manifests pass"
+    },
+    "safe": {
+      "status": "fail",
+      "score": 0.3333333333333333,
+      "note": "missing: no secret, not root (compose.yaml:17, compose.yaml:57, compose.yaml:65)"
+    }
+  },
+  "engine": "docker",
+  "skipped": []
+}

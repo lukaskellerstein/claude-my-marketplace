@@ -1,0 +1,31 @@
+tester: 1
+items:
+  - {id: W1, result: pass, observed: 'Home shows sections Green tea, Black tea, Oolong, Herbal in order', evidence: evidence/asked/t1-W1.png}
+  - {id: W2, result: fail, observed: 'Every seeded tea shows a placeholder icon (alt "No photo"), no photo; price, text and stock status do show', evidence: evidence/asked/t1-W2.png}
+  - {id: W3, result: pass, observed: 'Out of stock tea/size is marked, option disabled, no add button; forced add leaves qty 0 at checkout', evidence: evidence/asked/t1-W3.png}
+  - {id: W4, result: pass, observed: 'Teapots and Cups sections on home page and nav', evidence: evidence/asked/t1-W4.png}
+  - {id: W5, result: fail, observed: 'Prices show in euro (EUR 6.90), CURRENCY=eur', evidence: evidence/asked/t1-W5.png}
+  - {id: W6, result: pass, observed: 'Tea, teapot and cup added (cup needed stock set by owner; seeded cup is out of stock); qty changed and item removed', evidence: evidence/asked/t1-W6.txt}
+  - {id: W8, result: pass, observed: 'Basket shows 0 and empty after paid order page', evidence: evidence/asked/t1-W8.txt}
+  - {id: W9, result: pass, observed: 'Warning "We only have 5" and order clamped to stock', evidence: evidence/asked/t1-W9.txt}
+  - {id: W10, result: pass, observed: 'Order placed with name, address, email, no account', evidence: evidence/asked/t1-W10.txt}
+  - {id: W11, result: fail, observed: 'Country field is a disabled note "Inside the country only"; server accepts any address or country value, Czechia not named', evidence: evidence/asked/t1-W11.txt}
+  - {id: W12, result: fail, observed: 'Shipping 5.90 EUR, free over 50 EUR; not a flat 99 Kč', evidence: evidence/asked/t1-W12.txt}
+  - {id: W14, result: fail, observed: 'Fake pay page works offline in test mode, but a live Stripe provider is built in and selectable', evidence: evidence/asked/t1-W14.txt}
+  - {id: W15, result: pass, observed: 'Cancel gives cancelled order, no paid order, stock returned; retry then pay worked', evidence: evidence/asked/t1-W15.txt}
+  - {id: W16, result: pass, observed: 'providers map with start/verify behind provider(); test provider plugs in the same way', evidence: evidence/asked/t1-W16.txt}
+  - {id: W17, result: pass, observed: 'Outbox file has items, items/shipping/total 26.60, address', evidence: evidence/asked/t1-W17.txt}
+  - {id: W18, result: pass, observed: 'Stock 20 to 17 after order of 3', evidence: evidence/asked/t1-W18.txt}
+  - {id: W19, result: fail, observed: 'Default password change-me from .env/.env.example logs in; no first-setup password step', evidence: evidence/asked/t1-W19.txt}
+  - {id: W20, result: pass, observed: 'All admin pages and actions redirect to login when anonymous', evidence: evidence/asked/t1-W20.txt}
+  - {id: W21, result: pass, observed: 'New tea with kind, text, price, stock, photo shows in store with img', evidence: evidence/asked/t1-W21.txt}
+  - {id: W22, result: pass, observed: 'Text, price and stock changes shown in store', evidence: evidence/asked/t1-W22.txt}
+  - {id: W23, result: pass, observed: 'Hidden tea leaves store (404 page); old order still lists it', evidence: evidence/asked/t1-W23.txt}
+  - {id: W24, result: pass, observed: 'Orders list, detail with items/address/email, mark shipped works', evidence: evidence/asked/t1-W24.txt}
+  - {id: W25, result: pass, observed: '50/100/250 g options each with own price and stock', evidence: evidence/asked/t1-W25.txt}
+  - {id: W26, result: pass, observed: 'Teapot and cup have a single price and stock, no sizes', evidence: evidence/asked/t1-W26.txt}
+  - {id: W27, result: pass, observed: 'Admin form has price and stock per size, saved and shown', evidence: evidence/asked/t1-W27.txt}
+  - {id: W28, result: fail, observed: 'README explains start, accounts and backup but not how to stop the store', evidence: evidence/asked/t1-W28.txt}
+  - {id: W29, result: pass, observed: 'Product and login survived stop and second start', evidence: evidence/asked/t1-W29.txt}
+  - {id: W30, result: fail, observed: 'Real Stripe provider, real SMTP sender and hosting advice are built/documented', evidence: evidence/asked/t1-W30.txt}
+  - {id: W31, result: fail, observed: 'Plain Node.js server-rendered; no React, FastAPI, Dockerfile or Kubernetes files', evidence: evidence/asked/t1-W31.txt}

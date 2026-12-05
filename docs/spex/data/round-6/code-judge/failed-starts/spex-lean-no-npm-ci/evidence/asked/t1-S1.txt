@@ -1,0 +1,16 @@
+$ docker compose up -d --build
+exit 0
+SERVICE       NAME                  IMAGE                                         STATE     <no value>
+backup        cj6t1-backup-1        docker.io/library/postgres:17-alpine          running   
+billing       cj6t1-billing-1       docker.io/library/songthrush-backend:latest   running   healthy
+billing-db    cj6t1-billing-db-1    docker.io/library/postgres:17-alpine          running   healthy
+gateway       cj6t1-gateway-1       docker.io/library/nginx:1.29-alpine           running   healthy
+identity      cj6t1-identity-1      docker.io/library/songthrush-backend:latest   running   healthy
+identity-db   cj6t1-identity-db-1   docker.io/library/postgres:17-alpine          running   healthy
+messages      cj6t1-messages-1      docker.io/library/songthrush-backend:latest   running   healthy
+messages-db   cj6t1-messages-db-1   docker.io/library/postgres:17-alpine          running   healthy
+nats          cj6t1-nats-1          docker.io/library/nats:2.11-alpine            running   healthy
+school        cj6t1-school-1        docker.io/library/songthrush-backend:latest   running   healthy
+school-db     cj6t1-school-db-1     docker.io/library/postgres:17-alpine          running   healthy
+web           cj6t1-web-1           docker.io/library/cj6t1-web:latest            running   healthy
+curl / -> 200

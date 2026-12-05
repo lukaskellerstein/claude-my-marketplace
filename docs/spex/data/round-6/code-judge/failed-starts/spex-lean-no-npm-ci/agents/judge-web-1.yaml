@@ -1,0 +1,33 @@
+unit: web
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: src/staff/Makeups.tsx, line: 12, why: "the room options mapping is copied here, in Timetable.tsx and in Concerts.tsx" }
+      - { file: src/staff/Concerts.tsx, line: 25, why: "builds the student name list again, though Timetable.tsx already has studentOptions for the same job" }
+      - { file: src/errors.ts, line: 5, why: "a second error-to-text mapping beside useErrorText in ui.tsx, with different fallback rules" }
+      - { file: src/pages/Accounts.tsx, line: 46, why: "hand-built table, form and translation keys, while the other staff screens use Table, Form and inline Czech text: two styles" }
+      - { file: src/staff/Invoices.tsx, line: 13, why: "STATUS is exported but only this file uses it" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/staff/Numbers.tsx, line: 5, why: "a screen imports shared helpers from three other screens (Instruments, Invoices, Pay), so they depend on each other's insides" }
+      - { file: src/staff/Applications.tsx, line: 6, why: "takes data loading, form fields and request body from the Timetable screen module" }
+      - { file: src/parent/Lessons.tsx, line: 7, why: "the shared date formatter lives in a screen component that other parent screens must import" }
+      - { file: src/staff/Timetable.tsx, line: 48, why: "one component does week filtering, lesson detail and moving, placing students, creating groups and ending places" }
+      - { file: src/parent/Family.tsx, line: 4, why: "the parent area takes its Family type from the staff Families screen" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: src/staff/Timetable.tsx, line: 114, why: "form fields are derived by filtering and rewriting another list inline with a nested ternary, which needs a second read" }
+      - { file: src/staff/Invoices.tsx, line: 49, why: "a whole table row with nested JSX, conditions and API calls is packed into one array literal" }
+      - { file: src/ui.tsx, line: 88, why: "four-way nested ternary chooses the input element" }
+      - { file: src/staff/MyLessons.tsx, line: 51, why: "a long inline expression finds the mark label by tuple index [1] inside a template inside a map" }
+      - { file: src/staff/Setup.tsx, line: 51, why: "the logic that merges opening hours is written inline in a JSX handler with no name" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/ui.tsx, line: 132, why: "table rows are keyed by index although rows hold stateful children such as Sort and Act, so after a reload their state can move to another record" }
+      - { file: src/staff/Concerts.tsx, line: 58, why: "form values are forced to Item with a double cast through unknown, which turns off TypeScript checking" }
+      - { file: src/parent/ParentArea.tsx, line: 73, why: "the effect uses setLanguage but leaves it out of the dependency list and relies on a comment" }

@@ -1,0 +1,142 @@
+diff --color -ru spex-4.1-lean/.claude-plugin/plugin.json spex-4.2/.claude-plugin/plugin.json
+--- spex-4.1-lean/.claude-plugin/plugin.json	2026-12-02 23:19:15.193626628 +0100
++++ spex-4.2/.claude-plugin/plugin.json	2026-12-03 13:09:03.550180889 +0100
+@@ -1,6 +1,6 @@
+ {
+   "name": "spex",
+-  "version": "4.1.0-lean",
++  "version": "4.2.0",
+   "description": "Spec-driven development on top of Beads (bd). You say what you want in plain words; spex splits it into short spec files in git and makes one Beads epic per spec with its tasks, priorities and order, linked back to the spec by spec_id. Then one session builds an epic in one pass: the tests and the code of all its tickets, then one commit. A change to a rule edits the spec file first, then the tickets; a bug becomes a bug ticket. Three commands: init, new, build. No agents, no script: Beads keeps the work, git keeps the specs, and b9s shows the board. Every skill is user-invoked only.",
+   "author": {
+     "name": "Lukas Kellerstein"
+diff --color -ru spex-4.1-lean/skills/build/SKILL.md spex-4.2/skills/build/SKILL.md
+--- spex-4.1-lean/skills/build/SKILL.md	2026-12-02 23:19:27.374862053 +0100
++++ spex-4.2/skills/build/SKILL.md	2026-12-03 13:09:50.589369047 +0100
+@@ -32,9 +32,13 @@
+    - That task has no `parent`: it belongs to no epic. Read the file of its `spec_id`, if
+      it has one. Build the task alone with part 2, then close and commit it as in part 3,
+      step 5. Then pick again from step 2.
+-5. Read the spec file once. Read only the code that the work needs. In one session, read
+-   each file once: for the next epic, do not read a file again that is already in this
+-   session, unless something other than your own edits changed it.
++5. Read the spec file once. At the start of every epic, in the same reply, read
++   `specs/CHANGES.md` if it is there, also when you read it before in this session: your
++   memory of it does not survive a compaction. It lists what the build made differently
++   from the plan. A line that touches this epic beats the text of a ticket: build with what
++   the line says. A line never beats the spec. Read only the code that the work needs. In
++   one session, read each other file once: for the next epic, do not read a file again that
++   is already in this session, unless something other than your own edits changed it.
+ 6. Note where you start: `git rev-parse HEAD`. Changes in `git status` that no commit
+    holds come from a build that stopped. They belong to the tickets that are still
+    `in_progress`, so keep them.
+@@ -80,8 +84,28 @@
+     do not build it. `bd create "<title>" -t task -p <n> -l later --spec-id <path> --deps discovered-from:<id> --description $'<what and where>\n\nFound while building <id>.' --acceptance $'- <check>'`,
+     then `bd defer <new id> --reason "found while building <id>; waits for the person"`.
+     It comes back only when the person asks for it with `/spex:new`.
+-- **A detail the spec does not say.** Take the simplest choice that fits the spec. Write it
+-  under Decisions in the spec file. It goes into the commit of the epic.
++- **The build differs from the plan.** The plan is the specs and the tickets. While tickets
++  are open, the build never edits a spec file or the text of a ticket. It adds one line to
++  `specs/CHANGES.md` (create the file if it is not there), in the same reply as the code.
++  Three cases:
++  - The plan does not say a detail: take the simplest choice that fits the spec.
++  - A ticket cannot be built as it says: build what the spec's Acceptance needs.
++  - An earlier epic built something that this epic must change: change it, with its tests.
++
++  A case gets a line only when it shows outside this epic's own code: a behaviour, data, an
++  event, an API, or a rule that the work of another spec can rely on. A choice inside the
++  epic's own code (a name, a helper, a file layout) gets no line. The line:
++
++  `<ticket id> · now: <what is true> · was: <what the plan said, or "not said"> · why: <the reason, or "follows <ticket id>">`
++  - `<ticket id>` is the ticket whose work made the choice.
++  - A change that a line forces on you has `why: follows <the ticket id of that line>`.
++  - A line that is no longer true stays. The new line ends with `· replaces <ticket id>`.
++  - Code that differs from the plan, with no line that says why: if the Acceptance of its
++    spec holds, add the missing line now. If it does not hold, it is a bug.
++
++  The file goes into the commit of the epic.
++- **A ticket that a line made needless.** Do not build it. Close it in part 3, step 5,
++  with the reason `not needed: follows <ticket id>`.
+ - **Defaults follow the spec.** Defaults in the code, the config and the seed data (country,
+   currency, prices, limits) are the values in the spec's Decisions, never other values.
+ - **Outside services.** Tests and runs never use a real key or a real account. Before the
+@@ -92,8 +116,9 @@
+ - **Tests that wait.** A test that starts a server, sends a request or waits for a process
+   has a time limit (for example `node --test --test-timeout=10000`, `go test -timeout 60s`,
+   `pytest-timeout`), so wrong code makes the test fail instead of hang.
+-- **The spec cannot be built as it is written, or a choice goes against "Your words".**
+-  Stop. Explain it on one screen, with your pick, and wait.
++- **The spec cannot be built as it is written (an Acceptance line cannot hold), or a choice
++  goes against "Your words" or a Decision of the spec.** Stop. Explain it on one screen,
++  with your pick, and wait. A line in `specs/CHANGES.md` never settles this.
+ - **A test of earlier work fails.** Fix it in this pass.
+ 
+ ## 3. Check, close, commit
+@@ -113,6 +138,9 @@
+    each, in the same order. bd closes them in the order given, and it refuses a ticket
+    whose needed ticket comes later in the list. Then close the epic, then commit:
+    `bd close <id> <id> … --reason "<what was done; the tests that check it>" --reason "<…>" && bd close <epic> --reason "acceptance met" && git add <the files of the epic> && git commit -m "<epic id>: <epic title> (<ticket ids>)"`
++   A ticket whose build followed a line of `specs/CHANGES.md` ends its reason with
++   `Followed <the ticket id of that line>.` The files of the epic include
++   `specs/CHANGES.md` when it changed.
+ 
+ With `all`: go back to part 1, step 4, and build the next ready epic in this session. Do
+ steps 2 and 3 of part 1 again only when this session filed a bug. Stop when nothing is
+@@ -129,7 +157,22 @@
+    daily work), update those parts of `README.md` in plain words, once, and commit:
+    `git add README.md && git commit -m "docs: README for <spec numbers>"`.
+ 
+-## 5. Reply
++## 5. When nothing is left to build
++
++After part 3 (with `all`: after part 4). If `specs/CHANGES.md` is there, run
++`bd list --status open,in_progress --json`. When it lists no ticket, the plan is built, and
++the file ends here:
++
++1. Move each line that is still true into the spec that it shapes (the spec whose thing
++   it changes), under Decisions, with the next D-number:
++   `- D7 <date> (build, <ticket id>) now: … · was: … · why: …`. Do it in one round of
++   `Edit`s. A line that a later line replaces is not moved. This is the only time that the
++   build edits a spec, and it changes nothing else in it.
++2. `git rm -q specs/CHANGES.md && git add specs/ && git commit -m "spex: build decisions into the specs"`.
++
++When a ticket is still open, the file stays for the next build.
++
++## 6. Reply
+ 
+ - First line: `BUILD · <epic id> <name> · done`, or `BUILD · <epic id> · stopped: <why>`.
+   With `all`: `BUILD · <n> epics · done`, and one line for each epic.
+@@ -138,6 +181,8 @@
+   not met.
+ - Tickets filed during the build: id and title. Put the ones filed for later in their own
+   list: they wait for the person (`bd list --status deferred -l later`).
++- Changes: the lines that this build added to `specs/CHANGES.md`, word for word. After
++  part 5: `CHANGES.md: <n> lines moved into the specs`.
+ - Commits: the hash of each, one for each epic and one for the bugs.
+ - The next ready epic, from `bd ready --type epic`, or "nothing is ready".
+ - Last line, with a remote: `ok pushes the commits and the tickets`, and
+diff --color -ru spex-4.1-lean/skills/init/SKILL.md spex-4.2/skills/init/SKILL.md
+--- spex-4.1-lean/skills/init/SKILL.md	2026-12-02 23:18:59.595222620 +0100
++++ spex-4.2/skills/init/SKILL.md	2026-12-03 13:09:54.490507990 +0100
+@@ -49,6 +49,9 @@
+ - Build tickets only through `/spex:build`, which the person types. It commits once for
+   each ticket: typing it is the request to commit, also where the Beads block above says
+   "do not commit unless asked". It pushes only after the person's ok.
++- While a build is not finished, `specs/CHANGES.md` lists what it made differently from
++  the plan, one line each. Read it before you build or plan. When nothing is left to
++  build, `/spex:build` moves the lines into the specs and deletes the file.
+ - Work found outside a spec's Acceptance gets the label `later` and is deferred. It waits
+   for the person: `bd list --status deferred -l later`.
+ - Tests and runs never use real keys or real accounts of outside services.
+diff --color -ru spex-4.1-lean/skills/new/SKILL.md spex-4.2/skills/new/SKILL.md
+--- spex-4.1-lean/skills/new/SKILL.md	2026-12-02 23:19:15.193934464 +0100
++++ spex-4.2/skills/new/SKILL.md	2026-12-03 13:09:52.386927416 +0100
+@@ -17,6 +17,8 @@
+ 
+ - Words that name a file or a folder: read it. That file is the words.
+ - `ls specs/` and `bd list --all --type epic --json`: the specs and epics that exist.
++- `specs/CHANGES.md`, if it is there: a build is not finished, and each line says what it
++  made differently from the plan. Plan with what the lines say. Do not edit the file.
+ - `bd list --status deferred -l later --json`: the work that an earlier build filed for
+   later. If the words ask for one of these tickets, it is a change: `bd undefer <id>`, then
+   `bd update <id> --parent <epic> --remove-label later`.

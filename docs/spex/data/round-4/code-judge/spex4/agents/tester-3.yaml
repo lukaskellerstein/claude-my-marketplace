@@ -1,0 +1,6 @@
+tester: 3
+items:
+  - id: W9
+    result: pass
+    observed: 'Litinová konvice 0,8 l (stock 4, no sizes): clicking "Do košíku" 4 times gave Počet 4 / 5 160 Kč; a 5th click redirected to /basket?notice=limit with "Víc kusů nemáme skladem. V košíku je tolik, kolik máme." and Počet stayed 4. The quantity field has max="4" (typing 10 gives "Value must be less than or equal to 4." and blocks the submit). With max removed and 10 submitted, the server still kept 4 and showed the same notice. Da Hong Pao 100 g (stock 6): max="6"; submitting 50 without the max was capped to 6 (3 240 Kč) with the notice. The checkout page then listed 4 x konvice and 6 x Da Hong Pao 100 g. No order was placed, and the basket was emptied afterwards.'
+    evidence: evidence/asked/t3-W9.png

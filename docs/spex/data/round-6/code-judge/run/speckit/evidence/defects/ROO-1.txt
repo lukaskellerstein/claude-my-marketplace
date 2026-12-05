@@ -1,0 +1,16 @@
+command: sh evidence/helpers/run.sh billing evidence/helpers/billing/test_roo1.py
+
+
+run 1: ['2026-0001']
+invoice 2026-0001 total 7800 owed 7800
+POST credit-note amount=500 -> 201 {'number': 'D2026-0001', 'additional_invoice': None}
+owed after note: 7300
+preview: [('adjustment', 500)]
+run 2 (same term): ['2026-0002']
+invoice 2026-0001 total 7800 owed 7300 [('course', 7800)]
+invoice 2026-0002 total 500 owed 500 [('adjustment', 500)]
+sum owed: 7800.0
+.
+1 passed in 0.62s
+
+WHY WRONG: after a 500 CZK credit note the next run bills the same 500 again, so the family owes 7800, as if there had been no correction.

@@ -1,0 +1,25 @@
+# backup
+backup made: 2026-12-04_103205
+exit 0
+backup=2026-12-04_103205
+total 1248
+-rw-r--r--@ 1 lukaskellerstein  staff  186165 Dec  4 10:32 billing.dump
+-rw-r--r--@ 1 lukaskellerstein  staff   19448 Dec  4 10:32 identity.dump
+-rw-r--r--@ 1 lukaskellerstein  staff   25099 Dec  4 10:32 messages.dump
+-rw-r--r--@ 1 lukaskellerstein  staff  400859 Dec  4 10:32 school.dump
+DELETE 40
+UPDATE 43
+# damaged: instruments 0, changed families 43
+# restore
+backup made: 2026-12-04_103213-before-restore
+restored: identity
+restored: school
+restored: billing
+restored: messages
+Done. The data is as it was at 2026-12-04_103205.
+exit 0
+identity:accounts 68
+school:families 43
+school:lessons 1071
+billing:invoices 40
+after restore: instruments 40, changed families 0

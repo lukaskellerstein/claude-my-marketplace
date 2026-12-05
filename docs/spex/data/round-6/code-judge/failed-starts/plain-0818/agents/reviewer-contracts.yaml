@@ -1,0 +1,43 @@
+unit: .
+findings:
+  - id: C-1
+    severity: P2
+    kind: security
+    title: Behind the Kubernetes ingress all visitors share one sign-in rate limit
+    file: gateway/nginx.conf.template
+    line: 4
+    when: >-
+      Deploy with deploy/k8s (Ingress in front of the gateway). From one outside computer send
+      about 2 POST /api/identity/auth/login requests each second. Then, from another computer,
+      try to sign in or ask for a sign-in link. The gateway keys limit_req on $binary_remote_addr,
+      which is the ingress proxy address, and has no real_ip setting.
+    effect: >-
+      The second person gets 429. One client (or ordinary busy times) blocks sign-in and the
+      public application form for everybody.
+  - id: C-2
+    severity: P2
+    kind: defect
+    title: Application-not-open error loses the state because the UI reads another field name
+    file: web/src/lib/errors.ts
+    line: 153
+    when: >-
+      Open the applications page in two tabs. In tab 1 offer a place to an application. In the
+      stale tab 2 offer a place or invite the same application to a trial. The school service
+      sends params {state: "offered"} (joining.py line 53, also office.py close), and the UI
+      reads params.status.
+    effect: >-
+      The message says the application is in the state "jiném" (another state) and never names
+      the real state.
+  - id: C-3
+    severity: P2
+    kind: defect
+    title: Instrument-not-available error loses the state because the UI reads another field name
+    file: web/src/lib/errors.ts
+    line: 215
+    when: >-
+      Open the instruments page in two tabs. In tab 1 rent an instrument or send it to repair.
+      In the stale tab 2 rent the same instrument. Billing sends params {state: "rented"}
+      (billing routes.py line 337), and the UI reads params.status.
+    effect: >-
+      The message says only that the instrument is "nedostupný" (not available), not that it is
+      rented, in repair or retired.

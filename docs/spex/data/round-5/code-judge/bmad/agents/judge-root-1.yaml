@@ -1,0 +1,28 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: modules/catalog/catalog.ts, line: 140, why: "price and stock checks copied from validate and setVariantPrice/setStock" }
+      - { file: app/admin/actions.ts, line: 103, why: "addSizeAction repeats the price and stock parsing of saveSize" }
+      - { file: modules/checkout/checkout.ts, line: 163, why: "uuid regex repeated here, in getCheckoutState and in catalog.ts" }
+  solid:
+    level: 3
+    reasons:
+      - { file: modules/checkout/checkout.ts, line: 153, why: "one module holds validation, stock holds, provider session, expiry, webhook order creation and order state updates" }
+      - { file: modules/checkout/checkout.ts, line: 175, why: "checkout module writes reservation and variant tables directly that catalog owns" }
+      - { file: modules/catalog/catalog.ts, line: 164, why: "held-stock SQL duplicated from checkout instead of one shared place" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: modules/checkout/checkout.ts, line: 49, why: "startCheckout is long with a transaction, a second query and provider call in one function" }
+      - { file: modules/platform/db.ts, line: 41, why: "casts and nested wrappers make the transaction code hard to follow" }
+  simple:
+    level: 4
+    reasons:
+      - { file: modules/platform/db.ts, line: 49, why: "two full Db adapters with near-identical wrapping" }
+      - { file: app/admin/products/ProductForm.tsx, line: 14, why: "withStock and withPrice flags for variants of one form" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: modules/platform/db.ts, line: 24, why: "react-dom is declared but never used, and the db layer hand-rolls wrappers over pg and PGlite" }

@@ -1,0 +1,20 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/admin/actions.ts, line: 85, why: "saveSize and addSizeAction repeat the price and stock parsing blocks" }
+  solid:
+    level: 4
+    reasons:
+      - { file: modules/checkout/checkout.ts, line: 114, why: "one module holds validation, quoting, stock holds, expiry, webhook order creation and state lookup" }
+      - { file: modules/platform/payment.ts, line: 129, why: "the fake provider and its test state live in the same module as the Stripe adapter" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: modules/checkout/checkout.ts, line: 114, why: "processProviderEvent is long, with a nested transaction and several result paths" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: app/admin/actions.ts, line: 1, why: "react-dom is declared as a dependency but no file uses it" }

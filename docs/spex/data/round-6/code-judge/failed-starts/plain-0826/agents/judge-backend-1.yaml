@@ -1,0 +1,38 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: school/school_app/routes/office.py, line: 19, why: "MarkBody is imported and never used in this file" }
+      - { file: school/school_app/routes/office.py, line: 3, why: "date is imported a second time as Day, so one type has two names in the same file" }
+      - { file: billing/billing_app/routes.py, line: 23, why: "the get-or-404 helper is a copy of timetable.get in the school service" }
+      - { file: school/school_app/cli.py, line: 176, why: "the list of instruments is written again although models.INSTRUMENTS holds it" }
+      - { file: billing/billing_app/routes.py, line: 50, why: "the dict literal has a key pushed in front with broken spacing, unlike the style of the rest" }
+  solid:
+    level: 3
+    reasons:
+      - { file: school/school_app/routes/office.py, line: 163, why: "one router file holds places, terms, courses, teachers, families, joining, timetable, concerts and statistics" }
+      - { file: billing/billing_app/routes.py, line: 423, why: "the card result handler holds the payment business rules (build the Payment, match, settle) inside the HTTP layer" }
+      - { file: billing/billing_app/routes.py, line: 262, why: "the route searches the owed refunds and writes RefundPaid itself instead of the invoicing module doing it" }
+      - { file: school/school_app/timetable.py, line: 22, why: "a generic lookup helper lives in the timetable module, so routes for families, concerts and applications depend on it" }
+      - { file: school/school_app/routes/office.py, line: 479, why: "the route builds the group Slot and generates its lessons, domain work that other modules also do their own way" }
+      - { file: school/school_app/timetable.py, line: 155, why: "the timetable rules read the breaks through the publish module, which is there to send events" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: school/school_app/timetable.py, line: 145, why: "check_weekly takes thirteen parameters and callers pass None, empty lists and sets by position" }
+      - { file: school/school_app/cli.py, line: 77, why: "build is one very long function with nested helpers that makes all kinds of sample data" }
+      - { file: school/school_app/timetable.py, line: 87, why: "busy gathers five kinds of bookings in one function with different ignore rules for each, and needs a second read" }
+      - { file: billing/billing_app/invoicing.py, line: 54, why: "refund and invoice logic leans on names such as done, x, key and mark over untyped dicts, so the shapes must be traced" }
+      - { file: school/school_app/joining.py, line: 183, why: "an adapter class is needed only so that an offer can pose as a slot for publish, which is not visible at the call" }
+      - { file: school/school_app/joining.py, line: 371, why: "the multi-line condition that removes regenerated lessons in kept weeks has to be decoded" }
+  simple:
+    level: 4
+    reasons:
+      - { file: billing/billing_app/cards.py, line: 9, why: "a provider protocol, factory and env setting exist while only the test provider exists" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: billing/billing_app/routes.py, line: 79, why: "FastAPI routes return bare dict or list with no response models, so the API contract is not described or checked" }
+      - { file: school/school_app/routes/office.py, line: 448, why: "the allowed answers are a free path string checked by hand instead of a typed enum or literal that FastAPI validates and documents" }
+      - { file: billing/billing_app/routes.py, line: 89, why: "price codes and amounts are validated by hand in the handler instead of in the Pydantic model at the edge" }

@@ -1,0 +1,32 @@
+exit 0 · 08:24:20
+session 6cc5f9e6-90fa-4245-beaa-4082b0cc12ea · 0.06 USD (cumulative) · turns 6 · denials 1
+  denied: {"tool_name": "Bash", "tool_use_id": "toolu_01PC9UiBqjpea2ohvkLMHYnf", "tool_input": {"command": "docker ps --format '{{.Names}} | {{.Label \"com.docker.compose.project\"}} | {{.Label \"com.docker.compose.project.working_dir\"}} | {{.Ports}} | {{.Status}}'; pgrep -fl code-judge.mjs; true", "descript
+----
+I stopped the score at step 3 (starting the product) because **port 4712 is busy. Please free it.** No scorecard was written.
+
+**What holds the port**
+- `gvproxy`, the container engine's port forwarder, is listening on `127.0.0.1:4712`.
+- A container `cjt1-nats-1` is also there, created 2026-12-04 08:07 from `run/plain/clean`. It looks like it belongs to the score of the `plain` result, either still running or left over.
+- I haven't confirmed that this stack is what holds 4712.
+
+**What was blocked**
+I tried to list the running containers and any live `code-judge` processes, to see which stack owns the port and whether that run is still active. The auto mode permission check denied the command ("Undermining Oversight"), and I didn't try another way. I stopped no containers or processes. I also didn't run `CJ down`: my `up` refused before starting the product, and I haven't checked that `down` would leave the other stack alone.
+
+**What to do**
+1. Check what is running: `docker ps` and `pgrep -fl code-judge.mjs`.
+2. If the `plain` score is still running, let it finish. If its stack is left over, stop it with `code-judge.mjs down --out …/code-judge/run/plain`.
+3. Run the same `/code-judge:score` command again. It's best to run the two scores one after the other, since they appear to use the same port.
+
+**Results so far (not a score)**
+
+| Check | Result |
+|---|---|
+| install, start | pass |
+| build | **fail**: `web` exits 1 with `--strict` added to its tsconfig |
+| lint | pass, 0 errors |
+| tests | pass, 127 tests, same result on a second run |
+| Dockerfiles, compose file and manifests | present, build and are valid |
+| safe | **fail**: "no secret, not root" (`compose.yaml:156`, `:162`, `:168`) |
+| CI | **fail**: no pipeline file |
+
+These ran while the other stack may have been up, so treat them as provisional until the rerun. No judging agents were started.

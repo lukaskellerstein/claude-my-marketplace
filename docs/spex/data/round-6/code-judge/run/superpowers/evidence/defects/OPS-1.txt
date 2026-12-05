@@ -1,0 +1,32 @@
+Command: bash /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/superpowers/evidence/defects/ops-work/run.sh  (own network and postgres:17 containers; image scripts identical to ops/backup/)
+
+=== OPS-1 ===
+$ backup.sh once
+backup 2026-12-04_113608 done
+  exit=0
+school.dump cut from 438895 to 263337 bytes
+pg_restore --list of the cut file: exit 0
+state before restore:
+  identity-db: tables=bulk,event_outbox,marker marker=NEWER-than-backup
+  school-db: tables=bulk,event_outbox,marker marker=NEWER-than-backup
+  billing-db: tables=bulk,event_outbox,marker marker=NEWER-than-backup
+  messages-db: tables=bulk,event_outbox,marker marker=NEWER-than-backup
+$ restore.sh 2026-12-04_113608
+NOTICE:  drop cascades to 3 other objects
+DETAIL:  drop cascades to table event_outbox
+drop cascades to table marker
+drop cascades to table bulk
+restored identity
+NOTICE:  drop cascades to 3 other objects
+DETAIL:  drop cascades to table event_outbox
+drop cascades to table marker
+drop cascades to table bulk
+pg_restore: error: could not read from input file: end of file
+  exit=1
+state after restore:
+  identity-db: tables=bulk,event_outbox,marker marker=AT-BACKUP
+  school-db: tables=(none) marker=ERROR:  relation "marker" does not exist
+  billing-db: tables=bulk,event_outbox,marker marker=NEWER-than-backup
+  messages-db: tables=bulk,event_outbox,marker marker=NEWER-than-backup
+
+Wrong: a damaged school.dump passes the check, restore.sh fails after replacing identity and leaves school with no tables, billing and messages newer.

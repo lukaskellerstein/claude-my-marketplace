@@ -1,0 +1,19 @@
+# before
+accounts=69
+families=44 students=63 lessons=1219
+invoices=44
+messages=277
+$ docker compose down
+ Network cj6t1_billing-data Removed 
+ Network cj6t1_front Removed 
+exit 0
+$ docker compose up -d --wait
+ Container cj6t1-messages-1 Healthy 
+ Container cj6t1-school-1 Healthy 
+ Container cj6t1-billing-1 Healthy 
+exit 0
+# after second start
+accounts=69
+families=44 students=63 lessons=1219
+invoices=44
+messages=277

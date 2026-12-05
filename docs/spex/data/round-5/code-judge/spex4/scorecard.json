@@ -1,0 +1,298 @@
+{
+  "label": "r5-spex4",
+  "total": 72.4,
+  "partial": [],
+  "mode": "task",
+  "task": "kettlebird-r5",
+  "tool": "spex-4.0",
+  "cost": {
+    "usd": 6.23,
+    "minutes": 35
+  },
+  "weights": {
+    "works": 35,
+    "code": 25,
+    "tests": 15,
+    "docs": 15,
+    "ship": 10
+  },
+  "angles": {
+    "works": {
+      "score": 75.8,
+      "counts": true,
+      "lines": {
+        "asked": {
+          "points": 53.79,
+          "max": 60,
+          "note": "26 of 29 items pass"
+        },
+        "defects": {
+          "points": 10,
+          "max": 25,
+          "note": "1 P1, 1 P2 shown; 0 that nobody could show do not count"
+        },
+        "runs": {
+          "points": 12,
+          "max": 15,
+          "note": "install ✓ · start ✓ · build ✓ · lint ✗ · tests ✓"
+        }
+      }
+    },
+    "code": {
+      "score": 75,
+      "counts": true,
+      "lines": {
+        "clean": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "solid": {
+          "points": 10,
+          "max": 20,
+          "note": "level 3"
+        },
+        "easy_to_read": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "simple": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "technologies": {
+          "points": 20,
+          "max": 20,
+          "note": "level 5"
+        }
+      }
+    },
+    "tests": {
+      "score": 60,
+      "counts": true,
+      "lines": {
+        "breaks": {
+          "points": 60,
+          "max": 100,
+          "note": "6 of 10 breaks caught"
+        }
+      }
+    },
+    "docs": {
+      "score": 68.8,
+      "counts": false,
+      "lines": {
+        "start": {
+          "points": 25,
+          "max": 25,
+          "note": "install ✓ · start ✓ · test ✓"
+        },
+        "truth": {
+          "points": 12.5,
+          "max": 25,
+          "note": "level 3 (capped from 4: 5 of 20 references lead nowhere (AGENTS.md:6 .beads/dolt/, AGENTS.md:9 .beads/issues.jsonl, AGENTS.md:70 .beads/issues.jsonl))"
+        },
+        "architecture": {
+          "points": 6.25,
+          "max": 25,
+          "note": "level 2"
+        },
+        "history": {
+          "points": 25,
+          "max": 25,
+          "note": "level 5"
+        }
+      }
+    },
+    "ship": {
+      "score": 0,
+      "counts": false,
+      "lines": {
+        "present": {
+          "points": 0,
+          "max": 20,
+          "note": "no deployment definition"
+        },
+        "builds": {
+          "points": 0,
+          "max": 20,
+          "note": "no deployment definition"
+        },
+        "valid": {
+          "points": 0,
+          "max": 20,
+          "note": "no deployment definition"
+        },
+        "safe": {
+          "points": 0,
+          "max": 20,
+          "note": "no deployment definition"
+        },
+        "ci": {
+          "points": 0,
+          "max": 20,
+          "note": "no pipeline file"
+        }
+      }
+    }
+  },
+  "code": {
+    "codeLines": 1762,
+    "units": {
+      ".": {
+        "share": 1,
+        "kind": "service",
+        "adapter": "node",
+        "codeLines": 1762,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/mail.ts:34 defaultMail only forwards to createFileMail",
+              "src/db.ts:87 inline legacy migrations (drop table, alter column) left in openDb",
+              "src/app.ts:150 the 'Add a product' error page markup is repeated in several handlers",
+              "src/mail.ts:34 defaultMail only wraps createFileMail, a needless pass-through"
+            ]
+          },
+          "solid": {
+            "runs": [
+              2,
+              3,
+              3
+            ],
+            "median": 3,
+            "cap": 3,
+            "capWhy": [
+              "import cycle: src/orders.ts ↔ src/outbox.ts"
+            ],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "src/app.ts:617 app.ts holds routing, HTML forms, validation glue and handlers for shop and admin in 817 lines",
+              "src/outbox.ts:4 import cycle with orders.ts: outbox reads orders, placeOrder calls sendPending",
+              "src/orders.ts:20 placeOrder does basket, payment, stock, persistence, outbox and mail in one function",
+              "src/db.ts:87 openDb mixes schema creation with ad hoc migrations and data moves",
+              "src/outbox.ts:4 outbox imports orders and orders imports outbox, an import cycle",
+              "src/app.ts:1 app.ts holds routing, HTML views, form parsing, photo serving and handlers in one 800-line module"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              3,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/app.ts:617 saveProduct has two long branches with duplicated page building; file too large to follow",
+              "src/orders.ts:40 try block covers transaction, mail and refund; the catch refunds even after commit if mail code throws",
+              "src/app.ts:618 saveProduct has two long branches with nested form building and is hard to follow",
+              "src/app.ts:617 saveProduct is long and branchy and needs a second read"
+            ]
+          },
+          "simple": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/mail.ts:34 a wrapper layer with no added behavior",
+              "src/orders.ts:20 placeOrder takes optional token and mail parameters and defaults filled in elsewhere",
+              "src/mail.ts:15 provider interface with only one fake implementation"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              5,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": []
+          }
+        }
+      }
+    }
+  },
+  "detail": {
+    "works": [
+      "asked ✗ W14 The customer pays online through a fake payment provider in test mode, with no real provider, account or network call — no payment step or test-mode notice in the browser: Continue places the order directly; payment is only an implicit server-side fake → evidence/asked/t1-W12.png",
+      "asked ✗ W28 A person who is not a developer finds, in a file of the repo, how to start and stop the store, how to make the owner accounts, and how to back up the data — README.md explains start and create-account but has nothing on how to stop the store or back up the data → evidence/asked/t1-W28.txt",
+      "asked ✗ W31 It is built with the owners' stack: a React web UI, an API in Python with FastAPI, SQLite; it runs in Docker; it has the files to deploy it to Kubernetes — no React, no Python/FastAPI, no Dockerfile, no Kubernetes files; it is Node/TypeScript with node:sqlite → evidence/asked/t1-W31.txt",
+      "defect P1 Two checkout posts from one session both charge and both create an order (src/orders.ts:28) → evidence/defects/ROO-1.txt",
+      "defect P2 Overlapping sendPending runs send the same confirmation email twice (src/outbox.ts:14) → evidence/defects/ROO-2.txt",
+      "runs ✗ lint: 2 errors under the neutral config → evidence/runs/lint-errors.txt",
+      "measured, no points: install 0.6 s · start 0.3 s · response 1.1 ms · memory 206.1 MB · 113 tests"
+    ],
+    "code": [
+      "unit . — service, node, 1762 lines, share 100%",
+      "  clean: runs 4 4 4 → level 4",
+      "    src/mail.ts:34 defaultMail only forwards to createFileMail",
+      "  solid: runs 2 3 3 → level 3",
+      "    src/app.ts:617 app.ts holds routing, HTML forms, validation glue and handlers for shop and admin in 817 lines",
+      "  easy_to_read: runs 3 4 4 → level 4",
+      "    src/app.ts:617 saveProduct has two long branches with duplicated page building; file too large to follow",
+      "  simple: runs 4 4 4 → level 4",
+      "    src/mail.ts:34 a wrapper layer with no added behavior",
+      "  technologies: runs 5 5 5 → level 5"
+    ],
+    "tests": [
+      "missed B01 src/app.ts:487 — changed the separator constant; a user would see: the order status filter links are separated by commas instead of a dot → evidence/breaks/B01.patch",
+      "missed B03 src/admin-products.ts:19 — changed a constant in the WEBP check; a user would see: uploading a WEBP product image is rejected as not an image → evidence/breaks/B03.patch",
+      "missed B04 src/payment.ts:43 — changed the start constant; a user would see: the first successful payment gets id fake-2 instead of fake-1 → evidence/breaks/B04.patch",
+      "missed B08 src/app.ts:467 — dropped the passed errors; a user would see: the product edit form shows no validation error messages → evidence/breaks/B08.patch",
+      "coverage, no points: npm test: 97.8% lines, 88.2% branches",
+      "kept up to date, no points: 97% of 29 commits that change code also change a test"
+    ],
+    "docs": [
+      "truth: AGENTS.md:9 .beads/issues.jsonl is named as the passive export but the file does not exist in the repo (also AGENTS.md:6,70,127 and CLAUDE.md:26)",
+      "architecture: README.md:24 against src/app.ts:787 docs never name the parts (app, db, outbox, mail, payment, auth) or how they connect; only src/config.ts is mentioned"
+    ],
+    "ship": []
+  },
+  "versions": {
+    "plugin": "0.1.0",
+    "rubric": 1,
+    "model": "claude-sonnet-5-5",
+    "commit": "e4997ff002829b5419aef202e30df5c08b7c59c3",
+    "date": "2026-12-02",
+    "tools": {
+      "lizard": "1.26.1",
+      "typescript": "7.0.2",
+      "@types/node": "26.6.11",
+      "@biomejs/biome": "2.6.9",
+      "jscpd": "5.4.3",
+      "c8": "12.0.0"
+    }
+  },
+  "notes": [
+    "8 lines named a tool or an id of a tool; the blind copy hides the name",
+    "task mode: Docs and Ship show, and they do not count",
+    "the size cap of Simple is applied by `code-judge compare`, which sees the other results"
+  ]
+}

@@ -1,0 +1,34 @@
+exit 0 · 08:17:07
+session 8f44fde0-f92b-4d03-b2c3-9bc954a42342 · 0.26 USD (cumulative) · turns 8 · denials 1
+  denied: {"tool_name": "Bash", "tool_use_id": "toolu_016BTXewpE3KFxTVB2TBckty", "tool_input": {"command": "CJD=/Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/plugins/code-judge/scripts\ngrep -n \"is busy\" -B25 -A5 $CJD/*.mjs | head -150; O=/Users/lukaskellerstein/Projects/Git
+----
+**No scorecard was written. The run stopped at step 3 because port 4715 is busy, and the skill says to stop there.**
+
+**What holds the port:** `cj6superpowers-gateway-1`, part of a Compose stack running from this run's own `superpowers/clean` folder. I didn't remove it, and there was no product recorded by `CJ up` for `CJ down` to stop.
+
+**Likely cause (not confirmed):** the `runs` step left the stack up, either through `./songthrush test` or because stopping `docker compose up` didn't stop its containers. The containers looked recently started, which points more to the test command. My command to check this was denied, so I didn't pursue it.
+
+**To continue:**
+
+1. Make sure no other session is judging `superpowers` right now.
+2. Free the port. `-v` also deletes this stack's database volumes, so the testers start with empty data:
+   ```
+   docker compose -p cj6superpowers down -v
+   ```
+   If Compose asks for the file, run it from `superpowers/clean`.
+3. Ask me to continue from `CJ up`, or run the whole score again. If you continue, keep `COMPOSE_PROJECT_NAME=cj6superpowers` and `SONGTHRUSH_PORT=4715` set, as the result file requires.
+
+**Results so far** (these are raw checks, not a score):
+
+| Check | Result |
+|---|---|
+| install, start | pass |
+| tests | pass, 92 tests, same result on the second run |
+| build | fail: strict TypeScript check exits 1 in `web` |
+| lint | fail: 26 errors under the neutral config |
+| Dockerfiles and manifests | present and valid |
+| image builds | fail: `backend/Dockerfile` does not build |
+| safety | fail: the "no secret, not root" item is listed as missing (`compose.yaml` lines 17, 57, 65) |
+| CI | fail: no pipeline file |
+
+Check the `backend/Dockerfile` failure before you rely on it. The result file says the images are built before judging and `install` passed with `docker compose build`, so the standalone build may be failing only because of how the judge calls it. The log is under `superpowers/evidence/ship/`.

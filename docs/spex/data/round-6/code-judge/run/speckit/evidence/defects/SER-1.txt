@@ -1,0 +1,14 @@
+command: cd evidence/defects/helper-services-messages && PYTHONPATH=<run>/clean/libs/common TEST_PG_PORT=57631 venv/bin/python ser1.py
+
+A = 4d32ee99-c161-4b0a-844b-31fad943b6b1 
+B = ea2fc905-8265-4d2e-8de4-cd0316e287b1
+before erasing A
+  rows : [('A', 'parent@example.test', 'written'), ('B', 'parent@example.test', 'written')]
+  files: ['2026-12-04_cancelled-eA-4d32ee99-c161-4b0a-844b-31fad943b6b1-parent-example.test.eml', '2026-12-04_cancelled-eB-ea2fc905-8265-4d2e-8de4-cd0316e287b1-parent-example.test.eml']
+  B export messages: 1
+after erasing A
+  rows : []
+  files: []
+  B export messages: 0
+
+Why wrong: erasing family A also deleted family B's message row and outbox file (they only share an email address), so B's history and export are empty.

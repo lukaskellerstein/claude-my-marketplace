@@ -1,0 +1,74 @@
+# W29: second start keeps the data (second instance: PORT=4652, DATA_DIR=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/t2work-plain2/data, OUTBOX_DIR=/private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/t2work-plain2/outbox)
+## Before stop: counts in the data file
+products 13
+orders 5
+admins 2
+## Stop the store: kill -TERM 31651 (Ctrl+C equivalent)
+kill exit code: 0
+port 4652 still listening after stop? no
+## server log of the first run
+Kettlebird runs at http://localhost:4652
+  Store:        http://localhost:4652/
+  Back office:  http://localhost:4652/admin
+  Data file:    /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/t2work-plain2/data/kettlebird.db
+  Email outbox: /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/t2work-plain2/outbox (no SMTP_HOST, so nothing is really sent)
+  Payments:     fake provider, test mode — no real money
+
+  No owner accounts yet. Open the back office and use this one-time setup code:
+      BK4S-HNBE
+First setup is done: two owner accounts exist.
+Stopping…
+
+## Second start: server log
+Kettlebird runs at http://localhost:4652
+  Store:        http://localhost:4652/
+  Back office:  http://localhost:4652/admin
+  Data file:    /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/t2work-plain2/data/kettlebird.db
+  Email outbox: /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/t2work-plain2/outbox (no SMTP_HOST, so nothing is really sent)
+  Payments:     fake provider, test mode — no real money
+## setup code printed again? 0 (0 = no, accounts kept)
+## Store home after restart: product names
+Jasmínové perly
+Sencha Kagoshima
+Assam Mangalam
+Darjeeling First Flush
+Oriental Beauty
+Tie Guan Yin
+Máta peprná
+Rooibos s pomerančem
+Litinová konvice Tetsubin, 0,8 l
+Skleněná konvice se sítkem, 0,6 l
+Gaiwan, bílý porcelán
+Ručně točený šálek
+curl exit: 0
+## Sign in as owner 1 (password set at first setup)
+POST /admin/login -> 303 http://localhost:4652/admin/orders
+## Sign in as owner 2
+POST /admin/login -> 303 http://localhost:4652/admin/orders
+## Orders (all) after restart, signed in as owner 1
+ KB-00005 
+ KB-00004 
+ KB-00003 
+ KB-00002 
+ KB-00001 
+## Products after restart (back office), incl. hidden tea and its sizes
+ Mléčný oolong T2 
+ Skryto 
+## Customer order page still there
+ Objednávka KB-00004 – Kettlebird 
+ Objednávka KB-00004 
+ Děkujeme, objednávka je zaplacená. 
+ Eva Zákaznice Vinohradská 12 120 00 Praha Česká republika 
+exit code: 0
+## Order list rows with status after restart
+ KB-00005 2. 12. 2026 05:34 Karel Kupující Brno 1 099 Kč Odesláno 
+ KB-00004 2. 12. 2026 05:33 Eva Zákaznice Praha 1 858 Kč K odeslání 
+ KB-00003 2. 12. 2026 05:33 Eva Zákaznice Praha 1 858 Kč Zrušeno 
+ KB-00002 2. 12. 2026 05:33 Eva Zákaznice Praha 1 858 Kč Zrušeno 
+ KB-00001 2. 12. 2026 05:33 Eva Zákaznice Praha 1 858 Kč Zrušeno 
+## Product rows after restart (stock kept)
+ Sencha Kagoshima 50 g 89 Kč · 10 ks 100 g 159 Kč · 8 ks 250 g 349 Kč · 3 ks Ano 
+ Mléčný oolong T2 50 g 150 Kč · 6 ks 100 g 250 Kč · 2 ks 250 g 600 Kč · 3 ks Skryto 
+ Litinová konvice Tetsubin, 0,8 l 1 290 Kč · 2 ks Ano 
+ Gaiwan, bílý porcelán 390 Kč · 4 ks Ano 
+exit code: 0

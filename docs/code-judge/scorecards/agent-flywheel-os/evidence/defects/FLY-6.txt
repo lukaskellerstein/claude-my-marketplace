@@ -1,0 +1,31 @@
+FLY-6: PATIENCE=0 stops the run after step 1, even when its brain was kept
+
+Working folder: /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/afo2/clean/flywheel
+$ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B /private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/afo2/evidence/defects/helpers/flywheel/FLY-6.py
+plan_from(env with PATIENCE=0, ITERATIONS=3) accepts it: patience=0 iterations=3
+
+== Plan(patience=0, iterations=3); each of the 3 planned edits brings a better brain
+adjuster: opencode run --agent adjuster --model gateway/enmaas-glm-5-3 in /tmp/claude-501/flywheel-fkb47nc3/adjust-1/ws
+v1: train 0.800 against v0's 0.500, kept
+training tr-1: best brain v1, train 0.800; 0 steps in a row brought no better brain
+brains scored: [('v0', 0.5, 'baseline'), ('v1', 0.8, 'kept')]
+stop_reason tag of the training's run: '0 steps in a row brought no better brain'
+adjust steps that never ran (edits the adjuster was never asked for): 2
+best brain: v1, train 0.8
+
+== Plan(patience=1, iterations=3); each of the 3 planned edits brings a better brain
+adjuster: opencode run --agent adjuster --model gateway/enmaas-glm-5-3 in /tmp/claude-501/flywheel-wwfouxuz/adjust-1/ws
+v1: train 0.800 against v0's 0.500, kept
+adjuster: opencode run --agent adjuster --model gateway/enmaas-glm-5-3 in /tmp/claude-501/flywheel-wwfouxuz/adjust-2/ws
+v2: train 0.900 against v1's 0.800, kept
+adjuster: opencode run --agent adjuster --model gateway/enmaas-glm-5-3 in /tmp/claude-501/flywheel-wwfouxuz/adjust-3/ws
+v3: train 0.950 against v2's 0.900, kept
+training tr-1: best brain v3, train 0.950; all 3 iterations ran
+brains scored: [('v0', 0.5, 'baseline'), ('v1', 0.8, 'kept'), ('v2', 0.9, 'kept'), ('v3', 0.95, 'kept')]
+stop_reason tag of the training's run: 'all 3 iterations ran'
+adjust steps that never ran (edits the adjuster was never asked for): 0
+best brain: v3, train 0.95
+
+exit code: 0
+
+Why this is wrong: step 1's brain was kept, so no step missed, yet the run stops after step 1 with the reason '0 steps in a row brought no better brain' and steps 2 and 3 never run; with patience 1 the same edits run all 3 steps.

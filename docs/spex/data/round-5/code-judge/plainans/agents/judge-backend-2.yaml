@@ -1,0 +1,27 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: kettlebird/payments/fake.py, line: 100, why: "the payment-not-found response is a copy of the one in the page handler" }
+      - { file: kettlebird/catalog.py, line: 92, why: "the wrong_sizes check repeats the one in create" }
+      - { file: kettlebird/auth.py, line: 63, why: "the password length rule is written again after add_owner, as is the email normalisation" }
+  solid:
+    level: 4
+    reasons:
+      - { file: kettlebird/orders.py, line: 64, why: "OrderService does pricing, checkout, payment settlement, expiry, email queuing, listing and shipping" }
+      - { file: kettlebird/orders.py, line: 205, why: "order settlement writes SQL into the mail module's emails table, so the outbox is split between two modules" }
+      - { file: kettlebird/db.py, line: 82, why: "the general schema holds the table of the fake payment provider, so a provider detail lives in the database module" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: kettlebird/orders.py, line: 74, why: "checkout is one long function with replay check, pricing, two inserts, gateway call, rollback and update" }
+      - { file: kettlebird/demo.py, line: 43, why: "the tuple is rebuilt only to test whether the item came from WARES, which needs a second read" }
+      - { file: kettlebird/orders.py, line: 168, why: "restocking is a dense correlated subquery with a numbered parameter and no comment" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: kettlebird/api/admin.py, line: 58, why: "dependencies are declared as default values and not with Annotated as the FastAPI docs show" }
+      - { file: kettlebird/api/shop.py, line: 31, why: "services are pulled untyped from request.app.state in each handler instead of being injected with Depends" }
+      - { file: kettlebird/orders.py, line: 28, why: "results are built as untyped dicts with no Pydantic response models, although Pydantic and FastAPI are the stack" }

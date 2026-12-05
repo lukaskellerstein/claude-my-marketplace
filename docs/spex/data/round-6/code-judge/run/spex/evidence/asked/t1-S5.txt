@@ -1,0 +1,33 @@
+$ kubectl kustomize deploy/k8s
+Namespace songthrush
+ConfigMap gateway
+Service billing
+Service billing-db
+Service gateway
+Service identity
+Service identity-db
+Service messages
+Service messages-db
+Service nats
+Service school
+Service school-db
+Service web
+PersistentVolumeClaim backups
+PersistentVolumeClaim outbox
+Deployment billing
+Deployment gateway
+Deployment identity
+Deployment messages
+Deployment school
+Deployment web
+StatefulSet billing-db
+StatefulSet identity-db
+StatefulSet messages-db
+StatefulSet nats
+StatefulSet school-db
+CronJob backup
+NetworkPolicy billing-db
+NetworkPolicy identity-db
+NetworkPolicy messages-db
+NetworkPolicy school-db
+scheduled jobs: CronJob backup (deploy/k8s/backup.yaml:13); the other jobs run hourly inside the services (common/app.py:29)

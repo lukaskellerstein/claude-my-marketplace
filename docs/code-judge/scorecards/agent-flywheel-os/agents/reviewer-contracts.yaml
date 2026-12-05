@@ -1,0 +1,118 @@
+unit: .
+findings:
+  - id: C-1
+    severity: P1
+    kind: defect
+    title: A Claude Code training run writes a brain that Claude Code never loads
+    file: flywheel/flywheel_loop/brain.py
+    line: 15
+    when: >-
+      POST /api/usecases/support/trainings with {"agent": "claude-code"}, the agent of
+      deploy/flywheel-api/agents/claude-code.json (brain.instructions_file CLAUDE.md,
+      skills_folder .claude/skills/, trainable true). The start (trainings.py 65 to 76)
+      gives the Job only AGENT=claude-code, nothing of the agent's brain block. Run the
+      loop with agent claude-code and look at what it uploads to MLflow: brain/AGENTS.md
+      and brain/.agents/skills/<name>/SKILL.md, the only names brain.py takes, and the
+      evaluation start passes that folder on unchanged as parameters.brain.
+    effect: >-
+      Each evaluation lays AGENTS.md and .agents/ into the task's workspace, where Claude
+      Code reads CLAUDE.md and .claude/skills/. No brain reaches the agent, so every brain
+      scores like the bare agent, the run keeps or reverts on noise, and it ends with a
+      best brain that changes nothing, after paying for every iteration.
+  - id: C-2
+    severity: P2
+    kind: defect
+    title: One failed call to the API ends the whole training run
+    file: flywheel/flywheel_loop/api.py
+    line: 51
+    when: >-
+      A training run waits for an evaluation: wait() polls GET
+      /api/usecases/{name}/evaluations/{id} every 15 s for up to 90 min. Let one poll
+      fail: restart the API pod (its Deployment has strategy Recreate, and each build or
+      rollout restart replaces it), which gives connection refused and HttpError 503, or
+      let EvalHub fail one call, which the API answers with 502. With fakes: an Http whose
+      json raises HttpError(502) once and then answers the completed evaluation.
+    effect: >-
+      Nothing retries. The HttpError leaves wait(), the run ends FAILED on a state that
+      one more poll would have read, the Job has backoffLimit 0, the iterations that were
+      left are lost and the EvalHub jobs it started keep running.
+  - id: C-3
+    severity: P2
+    kind: defect
+    title: A start with only iterations 1 is refused for a patience the caller never sent
+    file: services/flywheel-api/flywheel_api/trainings.py
+    line: 63
+    when: >-
+      POST /api/usecases/{name}/trainings with the body {"iterations": 1}, on a version
+      that has an adjuster block and a train split.
+    effect: >-
+      422 "patience (2) is more than the iterations (1)". The default patience 2 is
+      checked against the caller's 1, while the loop runs ITERATIONS=1 with its own
+      default PATIENCE=2 (deploy/flywheel/training-job.yaml does that). A one-step run
+      cannot be started through the API unless the caller also sends patience 1.
+  - id: C-4
+    severity: P2
+    kind: defect
+    title: The loop crashes when a completed evaluation comes back with tasks null
+    file: flywheel/flywheel_loop/controller.py
+    line: 92
+    when: >-
+      Brain v0 is scored. At the adjust step the loop calls GET
+      /api/usecases/{name}/evaluations/{train job} again. Make the API unable to read
+      run/summary.yaml from MLflow for that one call: an empty cache (after an API
+      restart, or after 512 cached summaries) and one MLflow error. The API then answers
+      state completed with "tasks": null (evaluations.py 176 and 275 to 277). With fakes:
+      an API whose second evaluation() answer has tasks None.
+    effect: >-
+      report.failed_ids loops over None and raises TypeError "'NoneType' object is not
+      iterable", so the training run ends failed. wait() takes the same answer as "not
+      ready yet" and polls again; _adjust does not.
+  - id: C-5
+    severity: P2
+    kind: defect
+    title: A judge named score overwrites the brain's train score in MLflow
+    file: flywheel/flywheel_loop/controller.py
+    line: 216
+    when: >-
+      eval.yaml has a judge with name score (the import asks only for a non-empty, unique
+      name) whose mean differs from the reward. Run a training on it, or call
+      _score_metrics({"train": {"reward": 0.4, "judges": [{"name": "score", "mean":
+      0.9}]}}).
+    effect: >-
+      The metric train/score holds the judge's mean 0.9, not the reward 0.4. GET
+      /api/usecases/{name}/trainings/{id} then shows 0.9 as the brain's train score and as
+      the best, and leaves the judge out of train_judges (trainings.py 199 and 229), while
+      the loop kept or reverted on 0.4.
+  - id: C-6
+    severity: P2
+    kind: defect
+    title: A training run starts for an agent whose record says trainable false
+    file: services/flywheel-api/flywheel_api/trainings.py
+    line: 65
+    when: >-
+      POST /api/agents with a valid agent whose brain is {"instructions_file":
+      "AGENTS.md", "trainable": false}. Then POST /api/usecases/{name}/trainings with
+      {"agent": "<that agent>"} on a version with an adjuster block and a train split.
+    effect: >-
+      201 and a training Job. The start never reads the agent's brain.trainable ("a
+      training run may change it", agents.py 69), and the loop never asks for it, so a
+      brain is trained and paid for on an agent that is marked as not trainable.
+  - id: C-7
+    severity: P2
+    kind: defect
+    title: The API accepts an OpenCode agent, but no evaluation pod has OpenCode
+    file: services/flywheel-api/flywheel_api/agents.py
+    line: 32
+    when: >-
+      POST /api/agents with runner.type "opencode": 201. Then POST
+      /api/usecases/{name}/evaluations with {"agent": "<that agent>"}: the job goes to
+      EvalHub with parameters.runner.type opencode. Its pod is the adapter image on the
+      harness base (deploy/platform/evalhub/provider-agent-eval-harness.yaml line 57,
+      deploy/builds/agent-eval-harness.yaml says "No OpenCode"). Only
+      images/runner/Containerfile line 16 installs opencode, into the image that runs the
+      training Job alone.
+    effect: >-
+      The job's pod has no opencode CLI, so no task's agent starts and the evaluation
+      fails or scores nothing, though the API took both the agent and the start. The
+      comment at agents.py 29 to 31 says the runner image brings OpenCode, but no
+      evaluation runs in that image.

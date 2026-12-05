@@ -1,0 +1,21 @@
+$ PYTHONDONTWRITEBYTECODE=1 clean/backend/.venv/bin/python -B -W ignore evidence/defects/helpers/roo1.py  (the tree's own code, four services as in clean/backend/tests/world.py)
+drafts: {'drafts': 1, 'problems': []}
+Anna invoices: [('term', 'draft', None, 7800, [('course', 7800)])]
+1st delivery -> handler raised PriceMissing: Sbor, 45 min
+redelivery -> handler raised PriceMissing: Sbor, 45 min
+office now sets the price
+retry 1 after price set -> handler raised PriceMissing: Sbor, 45 min
+retry 2 after price set -> handler raised PriceMissing: Sbor, 45 min
+retry 3 after price set -> handler raised PriceMissing: Sbor, 45 min
+billing has choir price: False
+billing has family Newcomer: False
+
+$ docker run -d --rm -p 127.0.0.1::4222 nats:2.11-alpine -js; python helpers/roo1_nats.py nats://127.0.0.1:<port>   (the tree's real NatsBus and run_consumer; container stopped afterwards)
+after 7 s: place.saved attempts = 2
+price set and a new family added, both published to NATS
+after 32 s: place.saved attempts = 7
+billing has choir price: False
+billing has family Newcomer: False
+NATS consumer: ack_pending = 1  waiting undelivered = 22  redelivered = 1
+
+WHY WRONG: one unpriced place makes billing retry the same event about every 5 s with no end; the price.saved that would fix it and every later event are never delivered.

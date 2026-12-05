@@ -1,0 +1,8 @@
+$ cd evidence/defects/helpers && node web.mjs web1   (built app at http://127.0.0.1:4714, /api answered by the script)
+empty (baseline) {"wall_ms":76,"main_thread_ms":41,"heap_MB":2.6,"dom_nodes":329,"options":13}
+small: 30 students, 1 concert x 2 entries {"wall_ms":73,"main_thread_ms":49,"heap_MB":2.8,"dom_nodes":1400,"options":127}
+finding example: 300 students, 10 x 20 {"wall_ms":358,"main_thread_ms":482,"heap_MB":52.6,"dom_nodes":566546,"options":62713}
+100x small: 3000 students, 10 x 20 entries {"wall_ms":4013,"main_thread_ms":6865,"heap_MB":486.6,"dom_nodes":5450846,"options":605413}
+closed <details>: 10 open: 0 options inside closed details: 60600
+
+Why this is wrong: all Edit sections are closed, yet they hold 60600 options (finding example); for 100x students and entries the data-dependent cost (value minus empty-page baseline) grows about 1000x in main-thread time and over 1000x in JS heap, i.e. with students x entries. Raw ratios, baseline included, are lower (about 140x time, 170x heap).

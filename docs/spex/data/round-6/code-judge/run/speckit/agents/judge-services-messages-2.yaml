@@ -1,0 +1,28 @@
+unit: services/messages
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/domain/families.py, line: 63, why: "email, sms and email_once repeat the same queue call with the same preference lookup and only differ in channel and recipient" }
+      - { file: app/events/lessons.py, line: 15, why: "the same day-month-year date format is written again in app/events/billing.py" }
+      - { file: app/jobs/__init__.py, line: 1, why: "an empty jobs package with no module in it, left over like app/cli" }
+      - { file: migrations/versions/messages_core.py, line: 18, why: "the generator comment asking to please adjust was left in the migration" }
+      - { file: app/events/privacy.py, line: 25, why: "reads a family's preferences with its own query that repeats families.choices" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/events/privacy.py, line: 54, why: "the event module knows how the file adapters name and suffix their files, so a change of adapter touches both places" }
+      - { file: app/api/announcements.py, line: 80, why: "the route handler also holds the business work of choosing the language, joining recipients and queuing each email" }
+      - { file: app/events/signin.py, line: 18, why: "builds a Message row and calls the sender itself, a second send path beside the pipeline in app/domain/send.py" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/domain/families.py, line: 63, why: "the name email_once misleads, since every queued key is sent once; the real difference is one message to all addresses" }
+      - { file: app/main.py, line: 27, why: "job setup is interleaved with event registrations, so the wiring needs a second read" }
+      - { file: app/events/privacy.py, line: 25, why: "the local name preferences holds database rows while elsewhere it names the domain module" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/adapters/email.py, line: 42, why: "an html alternative that no caller in the service ever passes" }
+      - { file: app/cli/__init__.py, line: 1, why: "an empty package that serves no behavior" }
+  technologies: { level: 5, reasons: [] }

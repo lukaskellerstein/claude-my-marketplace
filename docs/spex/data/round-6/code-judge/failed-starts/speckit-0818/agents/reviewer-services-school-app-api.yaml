@@ -1,0 +1,66 @@
+unit: services/school/app/api
+findings:
+  - id: SER-1
+    severity: P1
+    kind: defect
+    title: Joining mid-term with no start date books and bills past lessons
+    file: services/school/app/api/timetable.py
+    line: 146
+    when: "during a running term, as office, POST /enrolments (individual or group_id) and leave starts_on empty; the field is optional in the office screen"
+    effect: "starts_on becomes the term's first day (db/timetable.py _start_date): the child is put into lessons that already happened, they appear as unmarked lessons, and enrolment_changed says k = n, so the whole term is charged"
+  - id: SER-2
+    severity: P1
+    kind: defect
+    title: Cancelling a teacher's days overwrites marks of lessons already held
+    file: services/school/app/api/cancellations.py
+    line: 63
+    when: "a teacher holds a lesson today and marks it attended; the office then runs POST /teachers/{id}/cancel-days with today (or a past day) and confirm true, because the teacher went home ill"
+    effect: "the query takes every lesson still in state planned, past ones too; the attended mark becomes cancelled_teacher, so the teacher is not paid for it and the student gets a make-up right for a lesson that took place"
+  - id: SER-3
+    severity: P1
+    kind: defect
+    title: Changing an enrolment's time deletes excuses already sent
+    file: services/school/app/api/timetable.py
+    line: 170
+    when: "a parent excuses a future individual lesson in time (POST /participants/{id}/excuse); the office then changes the weekly time with PATCH /enrolments/{id}"
+    effect: "the future lesson, its participant and its excuse are deleted and recreated unmarked; the excuse and the make-up right it gave are lost without notice"
+  - id: SER-4
+    severity: P2
+    kind: defect
+    title: Booked make-up for a future lesson blocks leaving and time change
+    file: services/school/app/api/privacy.py
+    line: 148
+    when: "a parent excuses a future individual lesson in time and books a make-up for it; before that lesson's date the office records that the family leaves (or POST /enrolments/{id}/leave, or PATCH /enrolments/{id})"
+    effect: "deleting the excused participant breaks the foreign key makeup_booking.original_id; the request always answers 409 conflict and the family cannot be recorded as leaving"
+  - id: SER-5
+    severity: P2
+    kind: defect
+    title: A group with a moved lesson ahead can no longer be changed
+    file: services/school/app/api/timetable.py
+    line: 120
+    when: "cancel one group lesson, move it to a new future date (POST /lessons/{id}/move), then PATCH /groups/{id} (new time, room or only size_limit)"
+    effect: "the replacement lesson is among those deleted while the old lesson's moved_to_id still points at it; the foreign key fails and every change of the group answers 409 until that date passes"
+  - id: SER-6
+    severity: P2
+    kind: defect
+    title: Changing a group silently drops booked trial visits
+    file: services/school/app/api/timetable.py
+    line: 120
+    when: "book a trial visit into a future group lesson (POST /applications/{id}/trial with lesson_id), then PATCH /groups/{id}, even changing only size_limit"
+    effect: "the future lessons are deleted and recreated with members only; the child's trial is gone (trial_lesson_id set to null), the application stays trial_booked and nobody is told"
+  - id: SER-7
+    severity: P2
+    kind: defect
+    title: A moved group lesson includes a child who has left the group
+    file: services/school/app/api/cancellations.py
+    line: 83
+    when: "cancel a future group lesson, then one member leaves (POST /enrolments/{id}/leave), then move the cancelled lesson to a new date"
+    effect: "leave removes only planned lessons, so move copies the cancelled lesson's participants, the leaver among them, into the new lesson; the child is on the attendance list and the parent's timetable again"
+  - id: SER-8
+    severity: P2
+    kind: defect
+    title: An offer can be accepted after the enrolment was ended
+    file: services/school/app/api/applications.py
+    line: 308
+    when: "the office offers a place, then ends it with POST /enrolments/{id}/leave (or records the family as leaving) while it is still offered; the parent then accepts the offer"
+    effect: "the application is still offered, so accept sets the ended enrolment back to active with its lessons deleted and ends_on set; the school shows an active pupil with no lessons and billing is told the enrolment is active"

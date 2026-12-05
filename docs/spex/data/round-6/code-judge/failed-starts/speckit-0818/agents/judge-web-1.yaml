@@ -1,0 +1,39 @@
+unit: web
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: src/components/Crud.tsx, line: 35, why: "the actions prop of Crud is never passed by any caller, so it is dead code" }
+      - { file: scripts/gen-api.sh, line: 9, why: "generates API types into src/api/types, but no source file imports them and every feature writes its types by hand" }
+      - { file: src/features/office/timetable/Timetable.tsx, line: 22, why: "the id-name to option pairs helper is copied here, in Setup, Applications and teacher Offers" }
+      - { file: src/features/office/applications/Applications.tsx, line: 31, why: "formats dates with toLocaleDateString sv-SE while components/lessons.tsx already has iso for the same job" }
+      - { file: src/features/office/concerts/Concerts.tsx, line: 68, why: "a leftover cast of concerts.error to ApiError that ErrorText does not need, since it takes unknown" }
+      - { file: src/features/office/applications/Applications.tsx, line: 18, why: "declares its own Lesson type next to the shared Lesson type in components/lessons.tsx" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/features/office/timetable/Timetable.tsx, line: 49, why: "one component handles the week view, moving, new lessons, new groups, joining, cancelling days and the enrolment list" }
+      - { file: src/features/office/applications/Applications.tsx, line: 22, why: "one component does the application list, trial booking, offers and waiting lists, with six queries" }
+      - { file: src/features/office/timetable/Timetable.tsx, line: 7, why: "imports the shared useWeekdays hook from the Setup page, so one feature depends on another feature's screen file" }
+      - { file: src/features/parent/invoices/Invoices.tsx, line: 5, why: "the parent feature takes the Invoice type from inside the office billing feature" }
+      - { file: src/features/director/prices/Prices.tsx, line: 6, why: "features import the Me type from App, which imports the page list that imports those features" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: src/features/office/billing/Billing.tsx, line: 105, why: "mapping, confirm dialog, translation and mutation for three actions are packed into one very long line" }
+      - { file: src/components/Crud.tsx, line: 74, why: "nested ternaries in one line decide the prefilled value of each field type" }
+      - { file: src/components/Crud.tsx, line: 15, why: "a nested ternary inside a ternary decides between empty string, null and the value" }
+      - { file: src/features/office/applications/Applications.tsx, line: 59, why: "the filter and map of trial lessons are buried in one line inside a field definition" }
+      - { file: src/features/office/setup/Setup.tsx, line: 134, why: "family create and update, contact mapping and student add share one component with names like name2, email2 and round" }
+      - { file: src/features/office/timetable/Timetable.tsx, line: 57, why: "a counter named round, bumped by done, is used as a React key to reset several forms and must be decoded" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/components/Crud.tsx, line: 42, why: "an actions extension point that no caller uses" }
+      - { file: src/features/office/months/Months.tsx, line: 28, why: "builds a new fake ApiError with status 409 only to show the text of the error it already has without details" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: scripts/gen-api.sh, line: 9, why: "the OpenAPI type generation is set up but unused, so the TypeScript types of the API are hand written and unchecked" }
+      - { file: src/features/parent/preferences/Preferences.tsx, line: 12, why: "rolls back optimistic state with a catch and rethrow inside the mutation function instead of the onError of React Query" }
+      - { file: src/features/office/applications/Applications.tsx, line: 41, why: "copies a mutation result into component state from inside the mutation function instead of reading the mutation data" }

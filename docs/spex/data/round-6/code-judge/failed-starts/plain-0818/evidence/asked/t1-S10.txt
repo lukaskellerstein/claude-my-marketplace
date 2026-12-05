@@ -1,0 +1,23 @@
+# fresh start, before sample data
+== identity
+alembic_version|1 
+== school
+alembic_version|1 
+== billing
+alembic_version|1 
+$ ./songthrush sample-data
+2 buildings, 11 rooms, 22 teachers, 40 families and the school year 2026/27 made (49 individual students).
+Sample prices, teachers' rates and 40 instruments made.
+Sample accounts made. Password for all of them (shown only now): tester-password-123
+   reditel@songthrush.example
+   kancelar1@songthrush.example
+   kancelar2@songthrush.example
+   ucitel01@songthrush.example  (a teacher; 22 in all)
+exit=0
+# after
+== identity
+accounts|68 alembic_version|1 outbox|25 processed_events|43 
+== school
+alembic_version|1 applications|5 attendances|1528 availability|118 breaks|5 buildings|2 children|57 enrolments|80 families|43 group_courses|7 lessons|1071 outbox|2539 processed_events|25 rooms|11 slots|56 teachers|22 terms|2 
+== billing
+alembic_version|1 children|57 enrolments|80 families|43 instruments|40 lesson_records|1071 prices|8 processed_events|2539 rates|22 teachers|22 terms|2 

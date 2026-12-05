@@ -1,0 +1,111 @@
+unit: backend
+findings:
+  - id: BAC-1
+    severity: P1
+    kind: defect
+    title: A missing price blocks every billing event for good
+    file: billing/invoicing.py
+    line: 395
+    when: >-
+      A family has a draft invoice for a running or coming term (no issued term invoice yet).
+      The office then gives a child of that family a place whose price group and length has no
+      price. place.saved reaches billing, new_charge calls make_draft without catching
+      PriceMissing (line 408 catches it, line 395 does not). After that, set the missing price.
+    effect: >-
+      The handler raises and the event is delivered again forever. With max_ack_pending=1 no
+      later billing event is processed, including the price.saved that would fix it, so billing
+      stops receiving families, places, prices and lessons. Renting an instrument to such a
+      family also answers 500.
+  - id: BAC-2
+    severity: P1
+    kind: security
+    title: A line break in a public application name stops all messages
+    file: messages/transport.py
+    line: 57
+    when: >-
+      POST /public/apply without sign-in with first_name "Anna\nX" (no rule forbids it). The
+      office then offers that application a place. school sends notify, and messages renders
+      the offer subject "A place for {student}". A broadcast subject with a line break does
+      the same.
+    effect: >-
+      Setting the Subject header raises ValueError, the event is retried forever and, with
+      max_ack_pending=1, no later email or text is sent to anyone, including parents' sign-in
+      links and invoices.
+  - id: BAC-3
+    severity: P1
+    kind: defect
+    title: A returning family marked as left is still deleted a year later
+    file: school/personal.py
+    line: 172
+    when: >-
+      The office marks a family as left. Months later the parent applies again through
+      /public/apply with the same email (or the office adds a place), and the child gets an
+      active place. Nothing clears family.left_on. Run the daily job more than a year after
+      the left date.
+    effect: >-
+      delete_old_families deletes the family with its current students, places, applications
+      and lesson entries, and tells the other services to delete it too, although it is an
+      active customer.
+  - id: BAC-4
+    severity: P1
+    kind: defect
+    title: A place ending later frees its seat at once
+    file: school/timetable.py
+    line: 152
+    when: >-
+      A group is full (or an individual time is taken). The office ends one place with an
+      end_date some weeks ahead (POST /places/{id}/end). Then it adds another student to the
+      same slot_id with a start date before that end_date.
+    effect: >-
+      The place already has status "ended", so places_on ignores it and the join is accepted.
+      Until the end date the group is over its size limit and room capacity, or an individual
+      lesson has two students. calendar_changed likewise leaves the leaving student off
+      lessons it adds before the end date.
+  - id: BAC-5
+    severity: P2
+    kind: defect
+    title: Ending a place leaves the old draft invoice, which is then sent
+    file: billing/handlers.py
+    line: 44
+    when: >-
+      Draft invoices exist for the coming term (made two weeks before it). A student quits and
+      the office ends the place from the term start. Then the office sends the drafts.
+    effect: >-
+      place.saved with status "ended" runs no hook, so the draft is not rebuilt; issue() sends
+      it unchanged and the family is billed the full course the child will not attend.
+  - id: BAC-6
+    severity: P2
+    kind: defect
+    title: Sibling discount is lost when the dearer sibling joins later
+    file: billing/invoicing.py
+    line: 144
+    when: >-
+      Child A has a place costing 4000 and the term invoice is issued. Child B of the same
+      family then gets a place costing 6000, which produces an extra invoice.
+    effect: >-
+      B is chosen as the full-price child, so B's line has no discount, and A's line is already
+      invoiced and skipped. The family gets no sibling discount at all.
+  - id: BAC-7
+    severity: P2
+    kind: defect
+    title: Cancelling an invoice settled short pays back more than was received
+    file: billing/payments.py
+    line: 77
+    when: >-
+      An invoice of 1000 CZK gets a bank row of 900, and the office assigns it with
+      settle=true (the invoice becomes paid). Later the office cancels that invoice.
+    effect: >-
+      was_paid is true, so a pay-back of 1000 CZK is created although only 900 was received.
+  - id: BAC-8
+    severity: P2
+    kind: slow
+    title: Rental and instrument lists load every family once per rental
+    file: billing/instruments.py
+    line: 57
+    when: >-
+      Many families and many rentals; the office opens GET /rentals or GET /instruments.
+      rental_out calls student_of for each rental, which queries all families and loops over
+      their students.
+    effect: >-
+      Work grows with rentals times families, so 100 times the data costs about 10000 times
+      the time and the page becomes very slow.

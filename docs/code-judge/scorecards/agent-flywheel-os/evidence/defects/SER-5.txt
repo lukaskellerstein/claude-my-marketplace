@@ -1,0 +1,35 @@
+FINDING SER-5
+
+COMMAND
+cd <run folder>/evidence/defects && UNIT=<run folder>/clean/services/flywheel-api PYTHONDONTWRITEBYTECODE=1 $UNIT/.venv/bin/python -B SER-5.py
+(the helper script is SER-5.py, beside this file; the tree was not changed)
+
+OUTPUT
+
+A. the first import of the name is cut off
+  the import that is cut off: OSError: the bucket did not answer the put of usecases/sample/usecase.json
+  the store now fails no more. usecase.json: None
+  usecases/sample/versions/1/version.json exists: True
+  the same files again: RuntimeError: usecases/sample/versions/1/ is a version already, but usecase.json does not name it
+  changed files: RuntimeError: usecases/sample/versions/1/ is a version already, but usecase.json does not name it
+  the same files, a third time: RuntimeError: usecases/sample/versions/1/ is a version already, but usecase.json does not name it
+  POST /api/usecases/sample/imports, the same files -> 500  Internal Server Error
+  POST /api/usecases/sample/imports, changed files  -> 500  Internal Server Error
+  GET /api/usecases/sample -> 404
+  GET /api/usecases -> []
+
+B. the second version's import is cut off
+  an import before the fault: created, version 1
+  the import that is cut off: OSError: the bucket did not answer the put of usecases/sample/usecase.json
+  the store now fails no more. usecase.json: names versions [1]
+  usecases/sample/versions/2/version.json exists: True
+  the same files again: RuntimeError: usecases/sample/versions/2/ is a version already, but usecase.json does not name it
+  changed files: RuntimeError: usecases/sample/versions/2/ is a version already, but usecase.json does not name it
+  the same files, a third time: RuntimeError: usecases/sample/versions/2/ is a version already, but usecase.json does not name it
+  POST /api/usecases/sample/imports, the same files -> 500  Internal Server Error
+  POST /api/usecases/sample/imports, changed files  -> 500  Internal Server Error
+  GET /api/usecases/sample -> 200
+  GET /api/usecases -> [{"name":"sample","title":"Product questions","description":"Answers short product questions over a 
+
+WHY THIS IS WRONG
+One failed put of usecase.json leaves version.json behind, and every later import of that name raises RuntimeError and answers 500, with the same files or with changed ones, though the store works again. When it was the first import, the use case answers 404 and can never be imported.

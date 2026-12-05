@@ -1,0 +1,22 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/app.js, line: 74, why: "send_ shadows the injected send; mixed naming style" }
+  solid:
+    level: 2
+    reasons:
+      - { file: src/app.js, line: 65, why: "handle does routing, parsing, cookies, validation, uploads, payments and admin in one function" }
+      - { file: src/app.js, line: 238, why: "file upload storage written inline in the route handler" }
+      - { file: src/app.js, line: 221, why: "product form parsing and variant building done in the HTTP layer" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: src/app.js, line: 65, why: "226-line closure with long if-chain needs a second read" }
+      - { file: src/app.js, line: 74, why: "send_ vs send is a confusing pair of names" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/app.js, line: 124, why: "tryPrice wrapper and repeated basketPage error rendering add convolution" }
+  technologies: { level: 5, reasons: [] }

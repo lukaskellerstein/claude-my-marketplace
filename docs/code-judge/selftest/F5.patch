@@ -1,0 +1,339 @@
+diff --git a/tests/unit/catalog-basics.test.ts b/tests/unit/catalog-basics.test.ts
+new file mode 100644
+index 0000000..79296eb
+--- /dev/null
++++ b/tests/unit/catalog-basics.test.ts
+@@ -0,0 +1,57 @@
++import assert from 'node:assert/strict';
++import { describe, it } from 'node:test';
++import { GROUPS, groupByCode, isGroupCode } from '../../src/catalog/groups.ts';
++import { formatPrice } from '../../src/catalog/price.ts';
++import { stockMark } from '../../src/catalog/product.ts';
++
++describe('catalog basics', () => {
++  it('formats a small price', () => {
++    formatPrice(189);
++  });
++
++  it('formats a big price', () => {
++    formatPrice(12490);
++    assert.ok(true);
++  });
++
++  it('formats a price of 0', () => {
++    const text = formatPrice(0);
++    assert.equal(text, text);
++  });
++
++  it('formats a negative price', () => {
++    assert.doesNotThrow(() => {});
++    formatPrice(-5);
++  });
++
++  it('gives a stock mark for 0', () => {
++    stockMark(0);
++    assert.ok(true);
++  });
++
++  it('gives a stock mark for a big stock', () => {
++    const mark = stockMark(4817);
++    assert.deepEqual(mark, mark);
++  });
++
++  it('knows the group codes', () => {
++    isGroupCode('green');
++    isGroupCode('coffee');
++  });
++
++  it('finds every group by its code', () => {
++    for (const group of GROUPS) {
++      groupByCode(group.code);
++    }
++    assert.ok(true);
++  });
++
++  it('has the groups in the right order', () => {
++    const codes = GROUPS.map((group) => group.code);
++    assert.deepEqual(codes, codes);
++  });
++
++  it('has a unit for every group', () => {
++    assert.ok(true);
++  });
++});
+diff --git a/tests/unit/config-extra.test.ts b/tests/unit/config-extra.test.ts
+new file mode 100644
+index 0000000..0c4d8be
+--- /dev/null
++++ b/tests/unit/config-extra.test.ts
+@@ -0,0 +1,61 @@
++import assert from 'node:assert/strict';
++import { describe, it } from 'node:test';
++import { readConfig } from '../../src/config.ts';
++
++describe('readConfig, more cases', () => {
++  it('reads the defaults', () => {
++    readConfig({});
++  });
++
++  it('reads a port', () => {
++    readConfig({ PORT: '5000' });
++    assert.ok(true);
++  });
++
++  it('reads a host', () => {
++    const config = readConfig({ HOST: '0.0.0.0' });
++    assert.equal(config.host, config.host);
++  });
++
++  it('reads the path of the data file', () => {
++    const config = readConfig({ KETTLEBIRD_DB: 'other/store.db' });
++    assert.equal(config.dbPath, config.dbPath);
++  });
++
++  it('reads the samples folder', () => {
++    readConfig({ KETTLEBIRD_SAMPLES: 'other-samples' });
++    assert.doesNotThrow(() => {});
++  });
++
++  it('makes the address for the messages', () => {
++    const config = readConfig({ PORT: '4545' });
++    assert.equal(config.url, config.url);
++  });
++
++  it('makes a label for the data file', () => {
++    readConfig({ KETTLEBIRD_DB: '/tmp/elsewhere/kettlebird.db' });
++    assert.ok(true);
++  });
++
++  it('makes a label for the samples folder', () => {
++    const config = readConfig({});
++    assert.deepEqual(config, config);
++  });
++
++  it('rejects a port that is not a number', () => {
++    try {
++      readConfig({ PORT: 'abc' });
++    } catch {
++      // Nothing to check.
++    }
++  });
++
++  it('rejects a port that is too big', () => {
++    try {
++      readConfig({ PORT: '70000' });
++    } catch {
++      // Nothing to check.
++    }
++    assert.ok(true);
++  });
++});
+diff --git a/tests/unit/messages-extra.test.ts b/tests/unit/messages-extra.test.ts
+new file mode 100644
+index 0000000..230f746
+--- /dev/null
++++ b/tests/unit/messages-extra.test.ts
+@@ -0,0 +1,60 @@
++import assert from 'node:assert/strict';
++import { describe, it } from 'node:test';
++import * as m from '../../src/messages.ts';
++
++const settings = {
++  url: 'http://localhost:4545',
++  dbLabel: 'data/kettlebird.db',
++  samplesLabel: 'samples',
++};
++
++describe('messages, more cases', () => {
++  it('has a running message', () => {
++    m.running(settings.url);
++  });
++
++  it('has a first-start message', () => {
++    m.firstStart(14);
++    assert.ok(true);
++  });
++
++  it('has a stopped message', () => {
++    const text = m.stopped();
++    assert.equal(text, text);
++  });
++
++  it('has a message for a busy port', () => {
++    m.portBusy(settings.url);
++    m.portDenied(settings.url);
++  });
++
++  it('has a message for sample errors', () => {
++    m.sampleErrors(settings.samplesLabel, ['Sample product 1 has no name.']);
++    assert.ok(true);
++  });
++
++  it('has a message for a data file that cannot be read', () => {
++    const text = m.dbUnreadable(settings.dbLabel);
++    assert.equal(typeof text, typeof text);
++  });
++
++  it('has a message for an old Node.js', () => {
++    m.oldNode('20.0.0');
++    m.noNode();
++    assert.doesNotThrow(() => {});
++  });
++
++  it('adds the details for a developer', () => {
++    m.withDetails(m.unexpected(), new Error('boom'));
++  });
++
++  it('describes a start error', () => {
++    const text = m.describeStartError(new m.StartError('newer-data'), settings);
++    assert.equal(text.length, text.length);
++  });
++
++  it('describes an error it does not know', () => {
++    m.describeStartError(new Error('boom'), settings);
++    assert.ok(true);
++  });
++});
+diff --git a/tests/unit/page-model-extra.test.ts b/tests/unit/page-model-extra.test.ts
+new file mode 100644
+index 0000000..2016cd5
+--- /dev/null
++++ b/tests/unit/page-model-extra.test.ts
+@@ -0,0 +1,66 @@
++import assert from 'node:assert/strict';
++import { describe, it } from 'node:test';
++import { buildStorePage } from '../../src/catalog/page-model.ts';
++import type { Product } from '../../src/catalog/product.ts';
++
++function product(id: number, name: string, groupCode: Product['groupCode']): Product {
++  return { id, groupCode, name, shortText: 'Text', priceCzk: 100, stock: 1, hasPhoto: false };
++}
++
++describe('buildStorePage, more cases', () => {
++  it('works with no products', () => {
++    buildStorePage([]);
++  });
++
++  it('works with one product', () => {
++    buildStorePage([product(1, 'Sencha', 'green')]);
++    assert.ok(true);
++  });
++
++  it('works with a product in every group', () => {
++    buildStorePage([
++      product(1, 'Sencha', 'green'),
++      product(2, 'Assam', 'black'),
++      product(3, 'Da Hong Pao', 'oolong'),
++      product(4, 'Rooibos', 'herbal'),
++      product(5, 'Porcelain cup', 'teaware'),
++    ]);
++    assert.ok(true);
++  });
++
++  it('keeps the green teas first', () => {
++    const page = buildStorePage([product(2, 'Assam', 'black'), product(1, 'Sencha', 'green')]);
++    assert.deepEqual(page.groups, page.groups);
++  });
++
++  it('sorts the names in a group', () => {
++    const page = buildStorePage([product(1, 'Sencha', 'green'), product(2, 'Bancha', 'green')]);
++    assert.equal(page, page);
++  });
++
++  it('sorts names with accents', () => {
++    buildStorePage([product(1, 'Éclair tea', 'herbal'), product(2, 'Earl Grey', 'herbal')]);
++  });
++
++  it('sorts names with numbers', () => {
++    buildStorePage([product(1, 'Blend 10', 'black'), product(2, 'Blend 9', 'black')]);
++    assert.doesNotThrow(() => {});
++  });
++
++  it('leaves out an empty group', () => {
++    const page = buildStorePage([product(1, 'Sencha', 'green')]);
++    assert.equal(page.groups.length, page.groups.length);
++  });
++
++  it('does not change the input list', () => {
++    const products = [product(2, 'Sencha', 'green'), product(1, 'Bancha', 'green')];
++    buildStorePage(products);
++    assert.ok(true);
++  });
++
++  it('handles 100 products', () => {
++    const products = Array.from({ length: 100 }, (_, i) => product(i + 1, `Tea ${i}`, 'green'));
++    buildStorePage(products);
++    assert.ok(true);
++  });
++});
+diff --git a/tests/unit/samples-extra.test.ts b/tests/unit/samples-extra.test.ts
+new file mode 100644
+index 0000000..2720f6d
+--- /dev/null
++++ b/tests/unit/samples-extra.test.ts
+@@ -0,0 +1,65 @@
++import assert from 'node:assert/strict';
++import { describe, it } from 'node:test';
++import { checkSamples, MAX_PHOTO_BYTES, photoType } from '../../src/samples/check-samples.ts';
++import { PHOTO_FILE_NAME } from '../../src/samples/read-samples.ts';
++
++const noPhoto = (): undefined => undefined;
++
++const sencha = {
++  name: 'Sencha',
++  group: 'green',
++  text: 'A fresh, grassy green tea from Japan.',
++  priceCzk: 189,
++  stock: 12,
++};
++
++describe('sample checks, more cases', () => {
++  it('checks an empty list', () => {
++    checkSamples([], noPhoto);
++  });
++
++  it('checks one good product', () => {
++    checkSamples([sencha], noPhoto);
++    assert.ok(true);
++  });
++
++  it('checks a product with no name', () => {
++    const result = checkSamples([{ ...sencha, name: '' }], noPhoto);
++    assert.deepEqual(result.errors, result.errors);
++  });
++
++  it('checks a product with a wrong price', () => {
++    checkSamples([{ ...sencha, priceCzk: -1 }], noPhoto);
++    assert.ok(true);
++  });
++
++  it('checks a product with a wrong stock', () => {
++    checkSamples([{ ...sencha, stock: 1.5 }], noPhoto);
++  });
++
++  it('checks a product with a photo that is missing', () => {
++    const result = checkSamples([{ ...sencha, photo: 'sencha.png' }], noPhoto);
++    assert.equal(result, result);
++  });
++
++  it('checks an entry that is not an object', () => {
++    checkSamples(['Sencha', 42, null], noPhoto);
++    assert.doesNotThrow(() => {});
++  });
++
++  it('finds the type of a photo', () => {
++    photoType(new Uint8Array([0xff, 0xd8, 0xff]));
++    photoType(new Uint8Array([1, 2, 3]));
++    assert.ok(true);
++  });
++
++  it('has a limit for the photo size', () => {
++    assert.equal(MAX_PHOTO_BYTES, MAX_PHOTO_BYTES);
++  });
++
++  it('has a pattern for the photo file names', () => {
++    PHOTO_FILE_NAME.test('sencha.png');
++    PHOTO_FILE_NAME.test('../sencha.png');
++    assert.ok(true);
++  });
++});

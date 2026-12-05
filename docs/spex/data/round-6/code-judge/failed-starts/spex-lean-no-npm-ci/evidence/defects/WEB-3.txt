@@ -1,0 +1,5 @@
+Command: browser (Playwright), signed-in parent, page.goto of parent pages, and reload.
+goto /parent/lessons  -> ended at /parent (signed-in nav present)
+goto /parent/makeups  -> ended at /parent
+click nav to /parent/invoices, then reload -> before .../parent/invoices, after .../parent, h1 "Our family"
+Why wrong: a signed-in parent cannot reload, bookmark or type a parent page; the requested page is replaced by home. Screenshot: WEB-3.png

@@ -1,0 +1,13 @@
+commands:
+  install: null
+  start: { cmd: npm start, file: README.md, line: 18, url: 'http://localhost:3000' }
+  test: { cmd: npm test, file: README.md, line: 65 }
+lines:
+  truth:
+    level: 5
+    reasons: []
+  architecture:
+    level: 2
+    reasons:
+      - { doc: README.md, doc_line: 20, code: src/server.js, code_line: 1, why: "no doc names the code parts (server, store, orders, payment, mail, db, views, seed) or how they connect" }
+  history: { level: 0, reasons: [] }

@@ -1,0 +1,12 @@
+Command (from evidence/defects/helper, own PostgreSQL 17 on 127.0.0.1:55497, clock frozen in-process, requests through the school service's HTTP app):
+  PYTHONPATH=<clean/backend>:<clean/backend/tests> <clean/backend>/.venv/bin/python repro.py 6
+
+Output:
+clock: 2026-09-08 18:00:00
+POST /api/school/applications/0ef3c860-14e6-4d80-9f31-4109b18d8170/offer-individual {'term_id': 'bba57603-f297-43ff-a882-0bf029568f01', 'teacher_id': 't-anna', 'room_id': '35e7f111-ef8b-4c93-9c58-6e3b8912777a', 'weekday': 1, 'start': '14:00'}
+  -> 200 {}
+accepted at 2026-09-08 18:00:00 | starts 2026-09-08 billable_lessons 19 total 20
+first lesson: 2026-09-08 14:00:00 scheduled started: True
+enrolment.saved sent to billing: {'id': 'b6e608a2-beba-48e0-b210-b1a8d85f6215', 'family_id': '2651f858-92a2-47ed-8ead-3f5903d54aa3', 'student_id': 'e52fcaf6-754c-4e51-aff1-fe3fa0b38325', 'student_name': 'Eliska', 'term_id': 'bba57603-f297-43ff-a882-0bf029568f01', 'year_id': '8f96a0a8-eb5f-4e14-a246-146cb4018fbf', 'course_id': '9c7c3d5b-e7e0-4ac3-9c24-6240371e4749', 'course_name_cs': 'Klavír 45 min', 'course_name_en': 'Piano 45 min', 'price_code': 'individual_45', 'teacher_id': 't-anna', 'total_lessons': 20, 'billable_lessons': 19, 'status': 'active', 'starts': '2026-09-08'}
+
+Why wrong: accepted at 18:00, yet today's 14:00 lesson is scheduled with the child and is among the 19 billable lessons.

@@ -1,0 +1,11 @@
+commands:
+  install: { cmd: npm install, file: README.md, line: 185 }
+  start: { cmd: npm start, file: README.md, line: 30, url: 'http://localhost:3000/' }
+  test: { cmd: npm test, file: README.md, line: 186 }
+lines:
+  truth: { level: 5, reasons: [] }
+  architecture:
+    level: 4
+    reasons:
+      - { doc: README.md, doc_line: 182, code: src/server.ts, code_line: 33, why: "the README names the parts for the owners (store, back office, data file, outbox, test payment), but no doc maps them to the code: the entry points, the payment and mail interfaces that a real provider must implement (src/payment.ts:18, src/mail.ts:13), and the schema steps in src/db.ts:16 appear only in specs and code comments" }
+  history: { level: 5, reasons: [] }

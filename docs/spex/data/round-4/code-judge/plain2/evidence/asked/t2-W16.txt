@@ -1,0 +1,49 @@
+# W16 file check: payment provider interface
+## src/payments/provider.ts lines 48-59
+    48	export interface PaymentProvider {
+    49	  /** Short stable name, stored with each order, for example "fake" or "gopay". */
+    50	  readonly name: string;
+    51	  createPayment(input: CreatePaymentInput): Promise<CreatedPayment>;
+    52	  getStatus(paymentId: string): Promise<PaymentStatus>;
+    53	  /** Stops a payment that is still pending, so that it can no longer be paid. */
+    54	  cancel(paymentId: string): Promise<void>;
+    55	  /** Reads the payment id from a notification call. Returns null if the call is not valid. */
+    56	  paymentIdFromNotification(notification: Notification): string | null;
+    57	  /** Pages that this provider serves inside the store. Only the fake provider has them. */
+    58	  readonly routes?: Route[];
+    59	}
+## src/payments/index.ts lines 12-14
+    12	export function createPaymentProvider(db: Db, config: Config): PaymentProvider {
+    13	  return new FakePaymentProvider({ db, baseUrl: () => config.baseUrl, shopName: config.shopName });
+    14	}
+## src/payments/fake.ts line 36
+export class FakePaymentProvider implements PaymentProvider {
+## Where FakePaymentProvider / fake.ts is referenced in src (should only be payments/index.ts)
+src/payments/index.ts:3:import { FakePaymentProvider } from './fake.ts';
+src/payments/index.ts:13:  return new FakePaymentProvider({ db, baseUrl: () => config.baseUrl, shopName: config.shopName });
+src/payments/fake.ts:36:export class FakePaymentProvider implements PaymentProvider {
+## Where the store uses payments (only through s.payments / PaymentProvider)
+src/app.ts:66:    ...(services.payments.routes ?? []),
+src/services.ts:35:    const payment = await s.payments.createPayment({
+src/services.ts:58:  if (!order.paymentId || order.paymentProvider !== s.payments.name) return order;
+src/services.ts:59:  const status = await s.payments.getStatus(order.paymentId);
+src/services.ts:80:  if (order.paymentId && order.paymentProvider === s.payments.name) {
+src/services.ts:83:      status = await s.payments.getStatus(order.paymentId);
+src/services.ts:91:    await s.payments.cancel(order.paymentId);
+src/shop/routes.ts:332:          paymentProvider: s.payments.name,
+src/shop/routes.ts:461:        const paymentId = s.payments.paymentIdFromNotification({
+src/shop/routes.ts:467:        const order = getOrderByPayment(s.db, s.payments.name, paymentId);
+## any real provider SDK or external payment URL
+(eval):1: no matches found: --include=*.ts
+exit: done
+## any real provider SDK or external payment URL in src (excluding legal texts)
+src/payments/index.ts:10: *   if (process.env.PAYMENT_PROVIDER === 'gopay') return new GoPayProvider({ ... });
+src/payments/provider.ts:7: * The flow is the same for every real provider (GoPay, Comgate, Stripe, …):
+src/payments/provider.ts:49:  /** Short stable name, stored with each order, for example "fake" or "gopay". */
+grep exit: 0
+## services.ts: Services type
+21:import type { PaymentProvider } from './payments/provider.ts';
+28:  payments: PaymentProvider;
+35:    const payment = await s.payments.createPayment({
+58:  if (!order.paymentId || order.paymentProvider !== s.payments.name) return order;
+59:  const status = await s.payments.getStatus(order.paymentId);

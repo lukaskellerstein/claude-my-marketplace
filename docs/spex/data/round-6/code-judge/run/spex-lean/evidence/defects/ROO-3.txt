@@ -1,0 +1,14 @@
+Command (cwd evidence/defects/helpers; python = clean/backend/.venv/bin/python):
+  python -W ignore roo2356.py roo3
+
+Output:
+mark left 2026-03-01: 2026-03-01
+2026-08-18: same parent applies again (201)
+office places Anna in both terms: active active | family left_on is still: 2026-03-01
+2027-02-28 after daily jobs, families: ['Anna', 'Ben', 'Cyril', 'Dan']
+  term 2 lessons of Anna: 21
+2027-03-02 after daily jobs, families: ['Ben', 'Cyril', 'Dan']
+  GET family Anna: {'detail': 'not_found'}
+  GET lessons of the term 2 place: []
+
+Why this is wrong: a family with an active place in the running term was deleted by the daily job because the old left_on date was never cleared.

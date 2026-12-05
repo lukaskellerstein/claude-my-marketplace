@@ -1,0 +1,5 @@
+WEB-3: browser run (Playwright, headless Chromium) against an own copy of the product on http://127.0.0.1:4731 (same images, sample data). Script: stack-web/repro.cjs
+signed in, clicked the nav link: http://127.0.0.1:4731/parent/invoices h1 = Faktury
+after reload: http://127.0.0.1:4731/parent h1 = Naše rodina
+direct open of /parent/lessons -> http://127.0.0.1:4731/parent h1 = Naše rodina
+WHY WRONG: the signed-in parent asked for invoices / lessons and was moved to the start page /parent.

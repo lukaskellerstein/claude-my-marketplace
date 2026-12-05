@@ -1,0 +1,26 @@
+unit: web
+findings:
+  - id: WEB-1
+    severity: P2
+    kind: slow
+    title: Concerts page builds a full student list for every program entry of every upcoming concert
+    file: src/areas/concerts/ConcertsPage.tsx
+    line: 233
+    when: "1) the school has many students (for example 300) 2) several concerts are planned and not started, each with many program entries (for example 10 concerts of 20 entries) 3) the office opens /office/concerts without opening any Edit section"
+    effect: every closed Edit section still mounts a PlanForm whose entries each render all students and teachers as options, so the page holds concerts x entries x students options (about 60000 in the example) and grows with the product of the data
+  - id: WEB-2
+    severity: P2
+    kind: slow
+    title: Bank page renders every unpaid invoice inside every unmatched bank row
+    file: src/areas/billing/BankPage.tsx
+    line: 123
+    when: "1) many invoices are unpaid after a term is invoiced (for example 500) 2) the loaded statements leave many unmatched assignable rows (for example 100) 3) the office opens /office/bank"
+    effect: each unmatched row builds its own select of all unpaid invoices with formatted amounts, so 100 rows x 500 invoices give 50000 options, rebuilt on each reload after any row action, and the page gets slow or freezes
+  - id: WEB-3
+    severity: P2
+    kind: defect
+    title: Older messages button stops working after many new messages arrive
+    file: src/areas/messages/SentLogPage.tsx
+    line: 32
+    when: "1) open /office/sent and press the older button until more messages are shown than one server page holds, for example 200 with pages of 50 2) while the page stays open, a bulk email queues at least one page of new messages, fewer than the number shown (for example 100) 3) press the older button again, and again"
+    effect: the request uses offset = number shown, which now returns only messages already listed; all are filtered out, the offset never advances, and every further press does nothing although older messages exist

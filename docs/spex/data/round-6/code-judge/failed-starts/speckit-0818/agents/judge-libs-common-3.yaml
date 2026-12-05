@@ -1,0 +1,35 @@
+unit: libs/common
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: common/testing.py, line: 34, why: "the Alembic config and upgrade steps are a second copy of migrate() in common/serve.py" }
+      - { file: common/clock_cli.py, line: 15, why: "the clock file variable, its default path and the enable check are repeated from common/clock.py instead of shared" }
+      - { file: common/db.py, line: 24, why: "builds MetaData with the naming convention again although new_metadata() above does exactly that" }
+      - { file: common/events.py, line: 129, why: "reply() and _answer() have no return types while the neighbouring on() is fully typed" }
+  solid:
+    level: 3
+    reasons:
+      - { file: common/events.py, line: 101, why: "Bus does stream setup, consuming, request and reply, outbox relay, purge and lag monitoring in one class" }
+      - { file: common/events.py, line: 220, why: "the messaging layer depends on the HTTP error type from the web module and packs its fields into the RPC reply" }
+      - { file: common/web.py, line: 80, why: "one middleware does both the cross-site request check and the backup pause, two unrelated rules" }
+      - { file: common/sample.py, line: 13, why: "made-up school people and teaching subjects, domain sample data, live in the shared infrastructure library" }
+      - { file: common/testing.py, line: 18, why: "test helpers that create databases ship inside the runtime package of every service" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: common/web.py, line: 84, why: "path.startswith(csrf_exempt or a NUL-string tuple) is a trick that must be decoded to see that nothing is exempt when the tuple is empty" }
+      - { file: common/journal.py, line: 14, why: "a second function named row, beside api.row, that reads columns in a different way; the shared name misleads" }
+      - { file: common/events.py, line: 110, why: "five attributes assigned in one tuple statement" }
+      - { file: common/api.py, line: 50, why: "resource() defines five closures and registers four routes in one long function, so each endpoint needs a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: common/events.py, line: 194, why: "except CancelledError followed by raise does nothing, since except Exception does not catch it; repeated in the consumer, relay and job loops" }
+      - { file: common/app.py, line: 50, why: "a start_bus switch adds branches through the app factory, lifespan and two endpoints besides the production behaviour" }
+      - { file: common/db.py, line: 20, why: "a second base factory kept in production code only for tests" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: common/api.py, line: 66, why: "generated endpoints return untyped dicts with no response model, so the FastAPI contract does not describe the responses" }
+      - { file: common/events.py, line: 337, why: "counts unsent rows by loading all of them and taking len instead of a SQL count" }

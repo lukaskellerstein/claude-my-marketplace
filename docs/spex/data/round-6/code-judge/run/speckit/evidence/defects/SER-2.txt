@@ -1,0 +1,9 @@
+command: cd evidence/defects/helper-services-messages && PYTHONPATH=<run>/clean/libs/common TEST_PG_PORT=57631 venv/bin/python ser2.py
+
+deliver_pending returned 2
+row  : to=jan-novak@example.test state=written key=invoice-2027001-jan-novak@example.test
+row  : to=jan_novak@example.test state=written key=invoice-2027001-jan_novak@example.test
+files: ['2026-12-04_invoice-2027001-jan-novak-example.test.eml']
+['To: jan_novak@example.test']
+
+Why wrong: two contacts, two rows both marked written, but only one .eml exists; jan-novak@example.test never got the invoice and no failure is shown.

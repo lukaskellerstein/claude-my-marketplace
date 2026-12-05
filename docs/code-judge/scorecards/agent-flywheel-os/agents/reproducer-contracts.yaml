@@ -1,0 +1,34 @@
+findings:
+  - id: C-1
+    shown: true
+    severity: P2
+    how: for agent claude-code (its record says CLAUDE.md and .claude/skills/) the loop uploads only brain/AGENTS.md and brain/.agents/skills/cite-kb/SKILL.md, drops the CLAUDE.md and .claude/skills/ files the adjuster wrote, and the EvalHub job for runner claude-code gets that folder as parameters.brain; lowered to P2 because the last step, Claude Code in the pod loading nothing of it, needs the cluster and was not seen
+    evidence: evidence/defects/C-1.txt
+  - id: C-2
+    shown: true
+    severity: P2
+    how: with the loop's real client on a fake Http, one HttpError 502 on the second poll of the train evaluation makes main() exit 1 and the MLflow run FAILED with no brain scored; the next poll would have answered completed, and the same run without the 502 finishes
+    evidence: evidence/defects/C-2.txt
+  - id: C-3
+    shown: true
+    severity: P2
+    how: a training start with only iterations 1 answers 422 "patience (2) is more than the iterations (1)" and creates no Job, with patience 1 beside it 201; the loop's own plan_from on the Job template's env gives iterations 1 and patience 2, and that run finishes
+    evidence: evidence/defects/C-3.txt
+  - id: C-4
+    shown: true
+    severity: P2
+    how: the API answers a completed evaluation with tasks null when one MLflow read fails after a restart (its test fakes); on that answer wait() polls again, but the adjust step raises TypeError 'NoneType' object is not iterable and the MLflow run ends FAILED after brain v0 was scored
+    evidence: evidence/defects/C-4.txt
+  - id: C-5
+    shown: true
+    severity: P2
+    how: _score_metrics with reward 0.4 and a judge named score with mean 0.9 returns train/score 0.9; in a whole run MLflow holds train/score 0.9 for v0 and v1 (rewards 0.5 and 0.4, v1 reverted on 0.4), GET trainings/tr-1 shows train 0.9, best 0.9 and no score in train_judges, and the import takes a judge named score with 201
+    evidence: evidence/defects/C-5.txt
+  - id: C-6
+    shown: true
+    severity: P2
+    how: POST /api/agents with brain trainable false answers 201, then POST /api/usecases/sample/trainings that names this agent answers 201 and creates the training Job with AGENT=frozen-codex
+    evidence: evidence/defects/C-6.txt
+  - id: C-7
+    shown: false
+    how: only on a cluster; locally the API takes the opencode agent and the evaluation start (201, parameters.runner.type opencode), but that the evaluation's pod has no opencode CLI and its tasks fail was not seen

@@ -1,0 +1,28 @@
+$ npm test
+exit 1
+    code: 'ERR_ASSERTION',
+    actual: { loadedSamples: 4 },
+    expected: { loadedSamples: 3 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/process/first-start.test.ts:16:3
+✖ loads the samples once, and never again (146.344416ms)
+  AssertionError [ERR_ASSERTION]: This is the first start. The store now has 4 sample products.
+  The store is running. Open http://localhost:52712 in your browser. To stop the store, close this window or press Control-C.
+  The store has stopped.
+  
+      at TestContext.<anonymous> (file:///private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/34411da1-9cf3-446e-9a1b-e710c506756b/scratchpad/runs/sk-task/clean/tests/process/first-start.test.ts:44:12)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1771:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+

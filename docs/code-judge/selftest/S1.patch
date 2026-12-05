@@ -1,0 +1,12 @@
+diff --git a/Dockerfile b/Dockerfile
+index 6a0121a..dbff651 100644
+--- a/Dockerfile
++++ b/Dockerfile
+@@ -6,6 +6,7 @@ WORKDIR /app
+ # The parts first, so this layer is built again only when they change.
+ COPY package.json package-lock.json ./
+ RUN npm ci --omit=dev
++RUN npm run does-not-exist
+ 
+ COPY bin ./bin
+ COPY src ./src

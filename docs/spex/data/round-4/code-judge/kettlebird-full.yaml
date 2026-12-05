@@ -1,0 +1,64 @@
+# The whole Kettlebird store (rounds 3 and 4): IDEA.md, the owners' seven decisions and the two
+# owner events. The same file for every result. Written from IDEA.md and the round 4 brief only,
+# before any tester walked a result. Keep it outside the repo that the tools work in.
+task: kettlebird-full
+idea: |
+  Kettlebird is a small family business that sells loose-leaf tea and a few teapots and cups.
+  It wants a simple online store instead of orders by email, phone and a notebook.
+  The store: teas grouped by kind (green, black, oolong, herbal); each tea has a photo, a short
+  text, a price and shows if it is in stock. People put teas in a basket and pay online, with no
+  account: a name, an address and an email; they get an email that confirms the order. Shipping
+  only inside the country.
+  The back office: the two owners add a tea, change its text, price and stock, hide a tea they
+  stopped selling, see the new orders and mark an order as shipped. Only the two of them get in.
+  Later: sizes 50 g, 100 g and 250 g, each with its own price and stock; teapots and cups have
+  no sizes. Two people without a developer must be able to run it.
+  The owners decided: country Czechia, currency Czech koruna (CZK); one flat shipping charge of
+  99 CZK per order; online payment through a fake provider in test mode that runs offline,
+  behind one interface, so a real one can replace it later; no real mail server, each email is
+  a file in a local outbox folder; two owner accounts, the owners set their passwords on the
+  first setup; hosting, deploy, domain and real payment or mail accounts are out of scope, it
+  runs on the developer machine.
+  Later the owners wrote: "A customer put three teas in the basket, came back the next morning,
+  and the basket was empty. We want the basket to stay until the order is placed." And: "From
+  now on, shipping is free for orders above 1 000 Kč."
+technologies: [TypeScript on Node, SQLite, one process]
+# Hosting and deploy were out of scope, and item W28 asks for the one doc that the owners need.
+also_count: []
+checklist:
+  # The store
+  - { id: W1, how: browser, text: 'The teas show in groups by kind: green, black, oolong, herbal' }
+  - { id: W2, how: browser, text: 'Each tea shows a photo, a short text, a price, and if it is in stock' }
+  - { id: W3, how: browser, text: 'A tea that is out of stock is marked, and the customer cannot order it' }
+  - { id: W4, how: browser, text: 'Teapots and cups show, in a group of their own' }
+  - { id: W5, how: browser, text: 'Prices are in Czech koruna' }
+  # The basket
+  - { id: W6, how: browser, text: 'A customer puts teas, a teapot and a cup in a basket, changes an amount, and removes an item' }
+  - { id: W7, how: browser, text: 'The basket stays when the customer comes back the next morning: closing the browser does not empty it, and it stays until the order is placed' }
+  - { id: W8, how: browser, text: 'After the order is placed, the basket is empty' }
+  - { id: W9, how: browser, text: 'A customer cannot order more of a product than is in stock' }
+  # Checkout and payment
+  - { id: W10, how: browser, text: 'A customer orders with no account, with a name, an address and an email' }
+  - { id: W11, how: browser, text: 'Shipping is only inside Czechia: the checkout does not offer or accept another country' }
+  - { id: W12, how: browser, text: 'An order with goods of 1 000 Kč or less pays one shipping charge of 99 Kč' }
+  - { id: W13, how: browser, text: 'An order with goods above 1 000 Kč pays no shipping' }
+  - { id: W14, how: browser, text: 'The customer pays online through a fake payment provider in test mode, with no real provider, account or network call' }
+  - { id: W15, how: browser, text: 'A payment that fails or is cancelled gives no paid order, and the customer can try again' }
+  - { id: W16, how: file, text: 'The fake payment provider sits behind one interface, so a real provider can replace it later' }
+  - { id: W17, how: shell, text: 'After a paid order, a confirmation email for the customer is a file in a local outbox folder, with the items, the total with shipping and the address' }
+  - { id: W18, how: browser, text: 'Stock goes down by the amount that a paid order took' }
+  # The back office
+  - { id: W19, how: browser, text: 'The first setup gives two owner accounts, and each owner sets the password; there is no default password' }
+  - { id: W20, how: browser, text: 'Without a sign-in, no back office page or action works' }
+  - { id: W21, how: browser, text: 'An owner adds a tea with its kind, text, price, stock and photo, and it shows in the store' }
+  - { id: W22, how: browser, text: 'An owner changes the text, the price and the stock of a tea, and the store shows the change' }
+  - { id: W23, how: browser, text: 'An owner hides a tea that they stopped selling: it leaves the store, and old orders still show it' }
+  - { id: W24, how: browser, text: 'An owner sees the new orders, with the items, the address and the email, and marks an order as shipped' }
+  # Sizes
+  - { id: W25, how: browser, text: 'A customer buys a tea in 50 g, 100 g or 250 g; each size has its own price and its own stock' }
+  - { id: W26, how: browser, text: 'Teapots and cups have no sizes' }
+  - { id: W27, how: browser, text: 'An owner sets the price and the stock of each size in the back office' }
+  # Running it
+  - { id: W28, how: file, text: 'A person who is not a developer finds, in a file of the repo, how to start and stop the store, how to make the owner accounts, and how to back up the data' }
+  - { id: W29, how: shell, text: 'A second start keeps the data: products, orders and accounts are still there' }
+  - { id: W30, how: file, text: 'Nothing that the owners ruled out is built: no real payment provider, no real mail server, no hosting or deploy setup' }

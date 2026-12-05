@@ -1,0 +1,17 @@
+/Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/superpowers/clean/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+clock: 2026-09-10 12:00:00
+POST /api/school/families/8fc22bb6-b902-4b2c-942d-c25767fb61c8/left {'left_on': '2026-09-10'}
+  -> 200 {}
+clock: 2027-08-10 12:00:00
+POST /api/school/public/applications {'parent_name': 'jana', 'email': 'jana@example.com', 'phone': '777', 'language': 'cs', 'child_name': 'Eliska', 'birth_date': '2017-05-01', 'course_id': 'a215584a-a55d-4647-b93d-d16780f9a998', 'duration': 45, 'preferred': '', 'experience': ''}
+  -> 200 {"received":true}
+GET /api/school/applications 
+  -> 200 [{"id":"afb5b120-5c44-44ce-9e1d-a277045ce64f","student_id":"b86aed8b-fe78-4e45-9556-6c95a40eadf4","course_id":"a215584a-a55d-4647-b93d-d16780f9a998","duration":45,"preferred":"","experience":"","status":"new","created_at":"2027-08-10T12:00:00","enrolment_id":null,"student_name":"Eliska","birth_date":"2017-05-01","family":{"id":"8fc22bb6-b902-4b2c-942d-c25767fb61c8","name":"jana","email":"jana@example.com","phone":"777","language":"cs","left_on":"2026-09-10","blocked":false},"course_cs":"Klavír","course_kind":"individual","position":null,"trial":null}]
+clock: 2027-09-10 12:00:00
+left_on 2026-09-10
+running erase_departed (the hourly job)
+GET /api/school/applications 
+  -> 200 []
+GET /api/school/families/8fc22bb6-b902-4b2c-942d-c25767fb61c8 
+  -> 404 {"code":"not_found","params":{}}

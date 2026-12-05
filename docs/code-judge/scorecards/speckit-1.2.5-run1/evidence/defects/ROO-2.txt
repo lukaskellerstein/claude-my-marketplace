@@ -1,0 +1,168 @@
+ROO-2 — A program on the IPv6 side of the port is not seen, so the store says it runs but
+        localhost shows the other program
+File: src/config.ts:45 (the store listens on 127.0.0.1, config.ts:24)      Shown: yes      Severity: P2
+
+WHY THIS IS WRONG
+The store prints "The store is running. Open http://localhost:<port> in your browser.", but at
+that address curl and a browser get the page of the other program ("OTHER PROGRAM"). The store
+page is only at http://127.0.0.1:<port>, an address that no message names. There is no
+"another program already uses" message, because the listen call on 127.0.0.1 gets no EADDRINUSE.
+
+HOW IT WAS RUN
+Helper: evidence/defects/ROO-2.sh <run folder> <port> <listen arguments of the other program> [hold]
+It starts the other program, then the store from the installed tree (`node bin/start.mjs`, with
+PORT and with KETTLEBIRD_DB under evidence/defects-work/, a new data file), asks three addresses
+with curl, and stops both. No file of the tree changed (119 files, same time and size, before and after).
+macOS 27.2.1, Node.js v26.1.0, curl 8.7.1. Ports 4621 to 4624, not 4599: this run may use 4600 to 4699.
+curl has --noproxy '*', because this shell has a proxy set; so curl goes to this computer itself.
+
+Run 1 (port 4621): the other program on the IPv6 loopback, .listen(4621,"::1")  -> the defect.
+Run 2 (port 4622): the other program with the default of Node, .listen(4622)     -> the same defect.
+Run 3 (port 4623): the other program on 127.0.0.1, for comparison                -> the store says
+                   "another program already uses" and ends with exit code 1, as it should.
+Run 4 (port 4624): as run 1, held for 75 seconds for a browser step (Chromium, Playwright):
+                   http://localhost:4624/  shows only the text "OTHER PROGRAM"  -> evidence/defects/ROO-2.png
+                   http://127.0.0.1:4624/  shows the Kettlebird store page       -> evidence/defects/ROO-2-127.0.0.1.png
+
+OUTPUT
+=== The other program listens with .listen(4621,"::1") ===
+$ node -e 'require("http").createServer((q,s)=>s.end("OTHER PROGRAM\n")).listen(4621,"::1")' &
+$ PORT=4621 KETTLEBIRD_DB=<work>/kb-port-4621/kettlebird.db node bin/start.mjs &
+[what the store prints:]
+This is the first start. The store now has 14 sample products.
+The store is running. Open http://localhost:4621 in your browser. To stop the store, close this window or press Control-C.
+[the store process is alive]
+
+$ curl -sS --noproxy '*' http://localhost:4621/ | head -c 300
+[curl: connected to ::1 port 4621, HTTP 200, 14 bytes]
+OTHER PROGRAM
+
+
+$ curl -sS --noproxy '*' http://127.0.0.1:4621/ | head -c 300
+[curl: connected to 127.0.0.1 port 4621, HTTP 200, 5165 bytes]
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kettlebird — tea, teapots and cups</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header>
+<h1>Kettlebird</h1>
+<p>Loose-leaf tea, tea
+
+$ curl -sS --noproxy '*' http://[::1]:4621/ | head -c 300
+[curl: connected to ::1 port 4621, HTTP 200, 14 bytes]
+OTHER PROGRAM
+
+
+[after the stop, the store log ends with:] The store has stopped.
+
+
+=== The other program listens with .listen(4622) ===
+$ node -e 'require("http").createServer((q,s)=>s.end("OTHER PROGRAM\n")).listen(4622)' &
+$ PORT=4622 KETTLEBIRD_DB=<work>/kb-port-4622/kettlebird.db node bin/start.mjs &
+[what the store prints:]
+This is the first start. The store now has 14 sample products.
+The store is running. Open http://localhost:4622 in your browser. To stop the store, close this window or press Control-C.
+[the store process is alive]
+
+$ curl -sS --noproxy '*' http://localhost:4622/ | head -c 300
+[curl: connected to ::1 port 4622, HTTP 200, 14 bytes]
+OTHER PROGRAM
+
+
+$ curl -sS --noproxy '*' http://127.0.0.1:4622/ | head -c 300
+[curl: connected to 127.0.0.1 port 4622, HTTP 200, 5165 bytes]
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kettlebird — tea, teapots and cups</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header>
+<h1>Kettlebird</h1>
+<p>Loose-leaf tea, tea
+
+$ curl -sS --noproxy '*' http://[::1]:4622/ | head -c 300
+[curl: connected to ::1 port 4622, HTTP 200, 14 bytes]
+OTHER PROGRAM
+
+
+[after the stop, the store log ends with:] The store has stopped.
+
+
+=== The other program listens with .listen(4623,"127.0.0.1") ===
+$ node -e 'require("http").createServer((q,s)=>s.end("OTHER PROGRAM\n")).listen(4623,"127.0.0.1")' &
+$ PORT=4623 KETTLEBIRD_DB=<work>/kb-port-4623/kettlebird.db node bin/start.mjs &
+[what the store prints:]
+The store cannot start, because another program already uses http://localhost:4623. Maybe the store already runs in another window. If so, use that window. If not, close the other program and start the store again.
+
+Details for a developer:
+Error: listen EADDRINUSE: address already in use 127.0.0.1:4623
+    at Server.setupListenHandle [as _listen2] (node:net:2008:16)
+    at listenInCluster (node:net:2065:12)
+    at node:net:2274:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[the store process ended, exit code: 1]
+
+$ curl -sS --noproxy '*' http://localhost:4623/ | head -c 300
+[curl: connected to 127.0.0.1 port 4623, HTTP 200, 14 bytes]
+OTHER PROGRAM
+
+
+$ curl -sS --noproxy '*' http://127.0.0.1:4623/ | head -c 300
+[curl: connected to 127.0.0.1 port 4623, HTTP 200, 14 bytes]
+OTHER PROGRAM
+
+
+$ curl -sS --noproxy '*' http://[::1]:4623/ | head -c 300
+curl: (7) Failed to connect to ::1 port 4623 after 0 ms: Couldn't connect to server
+[curl: connected to  port 0, HTTP 000, 0 bytes]
+
+
+[after the stop, the store log ends with:]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+
+
+##### Run 4, for the browser step #####
+=== The other program listens with .listen(4624,"::1") ===
+$ node -e 'require("http").createServer((q,s)=>s.end("OTHER PROGRAM\n")).listen(4624,"::1")' &
+$ PORT=4624 KETTLEBIRD_DB=<work>/kb-port-4624/kettlebird.db node bin/start.mjs &
+[what the store prints:]
+This is the first start. The store now has 14 sample products.
+The store is running. Open http://localhost:4624 in your browser. To stop the store, close this window or press Control-C.
+[the store process is alive]
+
+$ curl -sS --noproxy '*' http://localhost:4624/ | head -c 300
+[curl: connected to ::1 port 4624, HTTP 200, 14 bytes]
+OTHER PROGRAM
+
+
+$ curl -sS --noproxy '*' http://127.0.0.1:4624/ | head -c 300
+[curl: connected to 127.0.0.1 port 4624, HTTP 200, 5165 bytes]
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kettlebird — tea, teapots and cups</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header>
+<h1>Kettlebird</h1>
+<p>Loose-leaf tea, tea
+
+$ curl -sS --noproxy '*' http://[::1]:4624/ | head -c 300
+[curl: connected to ::1 port 4624, HTTP 200, 14 bytes]
+OTHER PROGRAM
+
+
+[holding both programs for 75 seconds, for the browser step]
+
+[after the stop, the store log ends with:] The store has stopped.

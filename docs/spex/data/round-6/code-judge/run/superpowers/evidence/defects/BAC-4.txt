@@ -1,0 +1,12 @@
+$ PYTHONDONTWRITEBYTECODE=1 /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/superpowers/clean/backend/.venv/bin/python -W ignore /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/superpowers/evidence/defects/bac4.py    (POST /api/billing/bank-import; own postgres:17)
+families=20 overdue invoices=40 rows=20: 200 matched 20   0.054 / 0.110 / 0.087 s (best 0.054)
+families=2000 overdue invoices=4000 rows=2000: 200 matched 2000   46.759 s
+data x100: time x873  (below the 1000x line: the fixed cost of a request dominates the small size)
+
+$ ... /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/superpowers/evidence/defects/bac4b.py    (same script, sizes 40 and 4000)
+families=40 overdue invoices=80 rows=40: 200 matched 40   0.115 / 0.115 / 0.104 s (best 0.104)
+families=4000 overdue invoices=8000 rows=4000: 200 matched 4000   175.094 s
+data x100: time x1679  (0.104 s -> 175.1 s)
+
+WRONG: 100 times the data costs 1679 times the time (and 2000 to 4000 rows, 3.7 times longer for 2 times the data): one import request runs for minutes while holding the billing lock, because update_blocks runs once per matched row over all families and overdue invoices.
+Note: these sizes are far above the school's stated size (about 280 students).

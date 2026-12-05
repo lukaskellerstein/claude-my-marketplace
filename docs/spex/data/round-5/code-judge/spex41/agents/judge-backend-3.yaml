@@ -1,0 +1,31 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: kettlebird/office_products.py, line: 50, why: "the list of product kinds is written again although db.py already defines KINDS" }
+      - { file: kettlebird/orders.py, line: 46, why: "the tea sizes are a second literal copy of TEA_SIZES_G, repeated again in office_products.py and samples.py" }
+      - { file: kettlebird/office.py, line: 51, why: "the order lines query and mapping copy the one in orders.py _load, and confirmation.py repeats the query" }
+      - { file: kettlebird/orders.py, line: 288, why: "the payment cutoff expression is a copy of the one in _expire" }
+      - { file: kettlebird/office_products.py, line: 226, why: "errors use a reason object here while other routes send a plain string as detail, so the API has no single error shape" }
+  solid:
+    level: 3
+    reasons:
+      - { file: kettlebird/orders.py, line: 38, why: "the orders module also holds the shared base model, text and email rules and clock that owners, office and office_products import" }
+      - { file: kettlebird/owners.py, line: 19, why: "sign-in depends on the orders module only to get generic validation and time helpers" }
+      - { file: kettlebird/orders.py, line: 326, why: "one module does input models, pricing, stock, expiry, settlement with email, and the HTTP routes" }
+      - { file: kettlebird/orders.py, line: 213, why: "the order placing rule raises HTTP exceptions, so the domain logic depends on the web layer" }
+      - { file: kettlebird/main.py, line: 59, why: "the app assembly holds the rule for which back office pages need a signed-in owner" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: kettlebird/orders.py, line: 161, why: "_price returns a quote and a parallel list of variant ids that the reader must match up by position" }
+      - { file: kettlebird/office_products.py, line: 132, why: "_load raises a 404 here while _load in orders.py returns None, so the same name behaves differently" }
+      - { file: kettlebird/db.py, line: 152, why: "the final schema version is set inside the step for version below 4, which hides that it applies to the whole upgrade" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: kettlebird/health.py, line: 37, why: "the health route returns an untyped dict while the other JSON routes declare response models, and the 503 is not in the contract" }
+      - { file: kettlebird/orders.py, line: 140, why: "the order status is typed as a plain str, so the API schema does not state the fixed set of statuses" }
+      - { file: kettlebird/orders.py, line: 213, why: "409 refusals with a custom detail object are not declared in the route responses, so the generated contract does not match the code" }

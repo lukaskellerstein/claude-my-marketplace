@@ -1,0 +1,17 @@
+--- group lesson
+clock: 2026-09-01 09:00:00
+POST /api/school/me/lessons/bb317dd9-2dec-4f6d-b05a-467b67348070/excuse 
+  -> 200 {}
+POST /api/school/teachers/t-anna/cancel-days {'first': '2026-09-01', 'last': '2026-09-01'}
+  -> 200 {"cancelled":0}
+lesson 2026-09-01 15:00:00 state scheduled | marks ['not_excused', None] | lesson.cancelled notices sent: 0 | pay_state now: unmarked
+clock: 2026-09-01 17:00:00
+pay_state after the hour, nobody could mark (teacher ill): unmarked
+--- individual lesson
+clock: 2026-09-01 09:00:00
+POST /api/school/me/lessons/0221e131-699a-4888-b430-3dac9d448c60/excuse 
+  -> 200 {}
+POST /api/school/teachers/t-anna/cancel-days {'first': '2026-09-01', 'last': '2026-09-01'}
+  -> 200 {"cancelled":0}
+lesson 2026-09-01 15:00:00 state scheduled | marks ['not_excused'] | lesson.cancelled notices sent: 0 | pay_state now: taught
+make-up entitlements of the family: []

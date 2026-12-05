@@ -1,0 +1,1 @@
+- [spex worktree guard and Bash](spex-worktree-guard-bash.md) — run git commands alone; compound commands with git/cd and long heredocs are refused, use Edit

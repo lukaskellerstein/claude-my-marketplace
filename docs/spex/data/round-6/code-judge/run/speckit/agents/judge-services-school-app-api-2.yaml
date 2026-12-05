@@ -1,0 +1,27 @@
+unit: services/school/app/api
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: setup.py, line: 31, why: "the constant EVERYONE_STAFF is defined and nothing uses it" }
+      - { file: makeup.py, line: 98, why: "the check that a student belongs to the parent's family has its own helper here but is written again inline in privacy, continuation and attendance" }
+      - { file: families.py, line: 85, why: "role dependencies are written inline here while other modules bind office or parent once, so the style is mixed" }
+      - { file: concerts.py, line: 128, why: "the route declares require office again although the router already depends on it" }
+  solid:
+    level: 3
+    reasons:
+      - { file: applications.py, line: 128, why: "one route handler does state change, trial rules, clash checks, term lookup and lesson creation" }
+      - { file: attendance.py, line: 33, why: "the handler holds the marking and cancellation rules, persistence and audit together with HTTP access checks" }
+      - { file: attendance.py, line: 10, why: "one router module depends on another router module for the lesson query" }
+      - { file: privacy.py, line: 45, why: "the router module assembles the family export with its own queries across many tables" }
+      - { file: applications.py, line: 241, why: "the offer release and waiting list lookup are business logic kept in the HTTP layer" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: attendance.py, line: 50, why: "the cancelling condition is a dense pair of set comparisons inside a long handler that needs a second read" }
+      - { file: lessons.py, line: 31, why: "an 82 line function mixes query narrowing by role, people grouping, contacts and output shaping" }
+      - { file: setup.py, line: 1, why: "the name setup.py reads as a packaging script but holds the routes for the school's reference data" }
+      - { file: applications.py, line: 281, why: "the name own does not say that it loads a parent's open offer, and own is also a local list of bookings at line 155" }
+      - { file: privacy.py, line: 94, why: "single letters x and p name the lesson and the participant in the export" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

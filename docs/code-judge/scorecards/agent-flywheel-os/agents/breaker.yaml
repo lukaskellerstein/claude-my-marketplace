@@ -1,0 +1,45 @@
+breaks:
+  - id: B02
+    new: "        if not match:"
+    change: turned the condition around
+    user_sees: 'the adjust step stops with an error when change.md or the last message of the adjuster holds a line that is no Hypothesis or Change line; with only such lines the hypothesis reads "not written"'
+  - id: B03
+    new: "    return value"
+    change: skipped the call to str
+    user_sees: an import of a use case whose task holds a date fails with a server error and makes no version
+  - id: B04
+    new: "                    pass"
+    change: removed the early return for an unchanged import
+    user_sees: 'importing the same files again makes a new version with an empty diff and answers "created", not "unchanged"'
+  - id: B05
+    new: "            if task is None:"
+    change: turned the condition around
+    user_sees: the results page of a task lists no run that scored the task, and it fails with a server error when a run of the version did not score the task
+  - id: B06
+    new: "        return False"
+    change: changed the constant True to False
+    user_sees: the diff of a version lists the task files themselves (tasks.jsonl, tasks/<id>.yaml) among the other files that were added or changed
+  - id: B08
+    new: '    return "."'
+    change: returns the root of the repository in place of the checked path
+    user_sees: 'a git import with a path reads the root of the repository, so the folder asked for is ignored and the source of the version says path "."'
+  - id: B09
+    new: "            pass"
+    change: skipped the call that adds the error line
+    user_sees: the transcript of the adjuster, which the training page shows, leaves out the errors of OpenCode
+  - id: B10
+    new: "def _failed_task(row: Mapping, task: Mapping, words: Mapping, tops: Mapping[str, float], answer: str) -> list[str]:\n    return []"
+    change: returns early, before any line of the task is built
+    user_sees: failures.md, the report that the adjuster reads and the training page shows, lists no failed task, only its header
+  - id: S01
+    new: "        if entry is not None:"
+    change: turned the condition around
+    user_sees: 'a use case that exists answers 404 "no use case"'
+  - id: S02
+    new: "def _per_million(cost_per_token: Any) -> float | None:\n    return None"
+    change: returns early, before the price is computed
+    user_sees: the list of models shows every model without a price, and the runner of an evaluation gets no pricing, so the cost of a run is wrong or empty
+  - id: S03
+    new: '        "version": _tag_number(job.get("tags") or [], "versions"),'
+    change: changed the constant that names the tag
+    user_sees: every evaluation shows no version and no task count, and the results page of a task lists no run

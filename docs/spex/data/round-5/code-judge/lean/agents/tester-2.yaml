@@ -1,0 +1,118 @@
+tester: 2
+items:
+  - id: W1
+    result: pass
+    observed: 'Green tea, Black tea, Oolong tea, Herbal tea headings, each with its teas'
+    evidence: evidence/asked/t2-W1.png
+  - id: W2
+    result: pass
+    observed: 'every tea page had a loaded photo, a text, a price per size and In stock / Out of stock'
+    evidence: evidence/asked/t2-W2.png
+  - id: W3
+    result: pass
+    observed: 'sold-out tea marked Out of stock in the list and per size; Add to basket disabled; API order refused as Sold out'
+    evidence: evidence/asked/t2-W3.png
+  - id: W4
+    result: pass
+    observed: 'Teaware group with Clay Teapot and Porcelain Cup'
+    evidence: evidence/asked/t2-W4.png
+  - id: W5
+    result: pass
+    observed: 'all prices shown as CZK in store, basket, checkout, payment page and email'
+    evidence: evidence/asked/t2-W5.png
+  - id: W6
+    result: pass
+    observed: 'added two tea sizes, another tea, teapot and cup; changed an amount from 1 to 2; removed one line; totals followed'
+    evidence: evidence/asked/t2-W6.png
+  - id: W8
+    result: pass
+    observed: 'after the order was placed and paid the basket said Your basket is empty'
+    evidence: evidence/asked/t2-W8.png
+  - id: W9
+    result: pass
+    observed: 'with 3 in stock a 4th add said Only 3 available; basket amount 9 was held at 3; API order of 4 refused'
+    evidence: evidence/asked/t2-W9.png
+  - id: W10
+    result: pass
+    observed: 'ordered with no account using name, email, street, city, postcode; order became paid'
+    evidence: evidence/asked/t2-W10.png
+  - id: W11
+    result: pass
+    observed: 'no country field, page says We ship only within Czechia, non-Czech-format postcode got 422. The check is the 5-digit format only, so a foreign 5-digit postcode would pass it'
+    evidence: evidence/asked/t2-W11.png
+  - id: W12
+    result: pass
+    observed: 'every basket and checkout showed Shipping 99 CZK once, whatever the number of items; paid totals included it'
+    evidence: evidence/asked/t2-W12.png
+  - id: W14
+    result: pass
+    observed: 'Place order led to a local TEST MODE page with Pay and Make the payment fail; all browser requests went to the local host only'
+    evidence: evidence/asked/t2-W14.png
+  - id: W15
+    result: pass
+    observed: 'failed payment said the order was not accepted, stock returned, order stored as failed, a new order then paid. Weak points: the basket is already empty after a failure, so it must be refilled; there is no cancel button, and going Back from the payment page leaves an unpaid order holding stock and an empty basket'
+    evidence: evidence/asked/t2-W15.png
+  - id: W16
+    result: pass
+    observed: 'PaymentProvider protocol with the fake provider behind it, built in one place'
+    evidence: evidence/asked/t2-W16.txt
+  - id: W17
+    result: pass
+    observed: 'order-3.eml in /data/outbox to the customer with the four item lines, shipping 99.00, total 1671.00 CZK and the address'
+    evidence: evidence/asked/t2-W17.txt
+  - id: W18
+    result: pass
+    observed: 'stock fell by exactly the ordered amounts'
+    evidence: evidence/asked/t2-W18.txt
+  - id: W19
+    result: pass
+    observed: 'first setup needed the setup code (wrong code refused) and created two accounts with chosen passwords; setup then closed (409); guessed default logins got 401. Checked on a second, fresh instance'
+    evidence: evidence/asked/t2-W19.png
+  - id: W20
+    result: pass
+    observed: 'four back office pages showed only Sign in; eight admin API calls got 401; 401 again after sign-out'
+    evidence: evidence/asked/t2-W20.png
+  - id: W21
+    result: pass
+    observed: 'added T2 Sencha (green, text, three prices and stocks, PNG photo); it showed in the Green tea group with photo and text'
+    evidence: evidence/asked/t2-W21.png
+  - id: W22
+    result: pass
+    observed: 'changed Golden Assam text, 100 g price to 155 CZK and stock to 0; the store showed all three'
+    evidence: evidence/asked/t2-W22.png
+  - id: W23
+    result: pass
+    observed: 'hidden T2 Sencha left the store (page says Product not found); the earlier unshipped order still listed it. Note: once an order is marked shipped no back office page shows it'
+    evidence: evidence/asked/t2-W23.png
+  - id: W24
+    result: pass
+    observed: 'New orders showed items, address and email; Mark shipped removed it from the list and set it shipped in the database'
+    evidence: evidence/asked/t2-W24.png
+  - id: W25
+    result: pass
+    observed: 'tea page offers 50 g, 100 g, 250 g with own price and stock state; bought 50 g and 250 g with separate stock counts'
+    evidence: evidence/asked/t2-W25.png
+  - id: W26
+    result: pass
+    observed: 'Clay Teapot and Porcelain Cup show one price and stock, no size choice, in the store and the back office'
+    evidence: evidence/asked/t2-W26.png
+  - id: W27
+    result: pass
+    observed: 'back office form has price and stock per size; saved values were kept on reopening'
+    evidence: evidence/asked/t2-W27.png
+  - id: W28
+    result: pass
+    observed: 'docs/running.md gives start, stop, owner setup, backup and restore'
+    evidence: evidence/asked/t2-W28.txt
+  - id: W29
+    result: pass
+    observed: 'after docker compose down and up of the second instance, products, orders, owners, photos and outbox were the same and both owners signed in'
+    evidence: evidence/asked/t2-W29.txt
+  - id: W30
+    result: pass
+    observed: 'no real payment provider, mail server, hosting or deploy found'
+    evidence: evidence/asked/t2-W30.txt
+  - id: W31
+    result: pass
+    observed: 'React, FastAPI, SQLite, Docker and Kubernetes files are present'
+    evidence: evidence/asked/t2-W31.txt

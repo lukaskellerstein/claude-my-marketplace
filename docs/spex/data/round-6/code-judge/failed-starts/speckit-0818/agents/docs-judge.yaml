@@ -1,0 +1,21 @@
+commands:
+  install: { cmd: 'uv sync && (cd web && npm ci)', file: README.md, line: 94 }
+  start: { cmd: docker compose up -d --build, file: README.md, line: 14, url: 'http://localhost:8080/' }
+  test: { cmd: ./songthrush test, file: README.md, line: 96 }
+lines:
+  truth:
+    level: 3
+    reasons:
+      - { doc: README.md, doc_line: 94, code: e2e/run.sh, code_line: 26, why: "the developer set-up installs only uv and web packages, yet './songthrush test' (line 96, 'everything ... browser journeys') runs npx playwright in e2e/, whose packages and browsers no documented or scripted step installs, so a fresh clone cannot finish the full test run" }
+  architecture:
+    level: 4
+    reasons:
+      - { doc: README.md, doc_line: 83, code: services/school/app/main.py, code_line: 40, why: "the four services are listed together with no job given for each (which one holds timetable, invoices, accounts or messages)" }
+      - { doc: README.md, doc_line: 91, code: libs/common/common/events.py, code_line: 228, why: "only 'tell each other things through NATS' is named; services also ask each other and wait for a reply (month freeze, export, audience, balance)" }
+      - { doc: README.md, doc_line: 85, code: ops/backup/backup.sh, code_line: 35, why: "the backup part is a folder entry only; no doc says it calls the four services to pause and resume them" }
+  history:
+    level: 4
+    reasons:
+      - { doc: specs/001-songthrush-system/contracts/events.md, doc_line: 3, code: libs/common/common/events.py, code_line: 48, why: "subject is documented as songthrush.<service>.<name>.v1, the code puts an event or short lane after the prefix, and requests go to songthrush.rpc.<service>.<name>, not the subjects at lines 37-40" }
+      - { doc: specs/001-songthrush-system/contracts/http-api.md, doc_line: 25, code: services/school/app/api/setup.py, code_line: 184, why: "/teachers/{id}/availability is documented, the code serves /availability" }
+      - { doc: specs/001-songthrush-system/tasks.md, doc_line: 215, why: "tasks marked done name files that do not exist, such as api/makeup_offers.py, api/makeup_bookings.py, jobs/lapse.py, api/export.py and billing api/documents.py" }

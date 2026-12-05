@@ -1,0 +1,30 @@
+unit: services/messages
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/sms.py, line: 39, why: "the stamped name, temporary file, fsync and atomic replace are copied from app/email.py instead of shared" }
+      - { file: app/handlers.py, line: 258, why: "lesson_moved and lesson_cancelled repeat the loop, erased check and contact lookup that families_of at line 274 was written for" }
+      - { file: app/rules.py, line: 486, why: "restored_email repeats the structure and preparation of cancellation_email almost line for line, only the wording differs" }
+      - { file: app/rules.py, line: 189, why: "two styles for texts: format templates in per-language dicts here, if-czech branches with f-strings in the other emails" }
+  solid:
+    level: 3
+    reasons:
+      - { file: app/rules.py, line: 14, why: "one module holds message choices, expiry, bulk targeting, number and date formats and every email and SMS text" }
+      - { file: app/handlers.py, line: 158, why: "one function defines projections wiring, sign-in, lesson and billing handlers, so any new event changes it" }
+      - { file: app/api.py, line: 114, why: "the route does locking, idempotency, recipient filtering, language validation, persistence and queueing itself" }
+      - { file: app/privacy.py, line: 108, why: "the module mixes the export and erasure logic with its own HTTP router, apart from the router in api.py" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: app/handlers.py, line: 158, why: "a 248-line function of nested closures; following one event means scanning from the definition to the list at the end" }
+      - { file: app/handlers.py, line: 16, why: "a module named choices sits beside the function rules.choices, so choices.switched_off, rules.choices and rules.switched_off_in need a second read" }
+      - { file: app/rules.py, line: 1, why: "the name rules says little for a file that is mostly message texts in two languages" }
+      - { file: app/api.py, line: 195, why: "the search term is named wanted, which elsewhere means whether a family wants a message (rules.wanted)" }
+      - { file: app/handlers.py, line: 26, why: "_newer takes the key column name as a string and may add a row to the session, which its name does not tell" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/config.py, line: 6, why: "settings and factories choose a sender although only the file implementation exists for email and SMS" }
+      - { file: app/delivery.py, line: 49, why: "a special message id and a matching address search in privacy.py are kept for older events that did not name the family" }
+  technologies: { level: 5, reasons: [] }

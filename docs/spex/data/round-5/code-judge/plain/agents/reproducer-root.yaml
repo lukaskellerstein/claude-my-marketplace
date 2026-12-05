@@ -1,0 +1,11 @@
+findings:
+  - id: ROO-1
+    shown: true
+    severity: P2
+    how: admin loads stock 10, customer orders 3 (stock 7), admin saves description only; stock becomes 10, and cancelling the order makes it 13
+    evidence: evidence/defects/ROO-1.txt
+  - id: ROO-2
+    shown: true
+    severity: P2
+    how: listProducts took 6 ms for 300 products and 221063 ms for 30000 products (100x data, about 36000x time)
+    evidence: evidence/defects/ROO-2.txt

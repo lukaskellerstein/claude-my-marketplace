@@ -1,0 +1,27 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/views.js, line: 37, why: "ternary with the same result on both sides: ${admin ? '' : ''}" }
+      - { file: src/views.js, line: 108, why: "(sized ? undefined : undefined) is dead logic" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/app.js, line: 65, why: "one 200-line handle does routing, parsing, validation, cookies, uploads and admin rules" }
+      - { file: src/views.js, line: 2, why: "views import money from mailer, a wrong dependency direction" }
+      - { file: src/app.js, line: 215, why: "product form parsing and variant building live in the HTTP handler, not in catalog" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: src/app.js, line: 74, why: "send_ name next to the send mail function is easy to confuse" }
+      - { file: src/app.js, line: 65, why: "an if-chain of route regexes with a shared mutable m is hard to follow" }
+      - { file: src/views.js, line: 9, why: "dense one-line CSS and long template strings" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/app.js, line: 65, why: "hand-rolled router in one giant function adds branching" }
+      - { file: src/views.js, line: 148, why: "inline browser script repeats the tea category list" }
+  technologies:
+    level: 5
+    reasons: []

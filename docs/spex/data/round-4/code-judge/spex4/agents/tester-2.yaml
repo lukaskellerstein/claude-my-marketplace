@@ -1,0 +1,122 @@
+tester: 2
+items:
+  - id: W1
+    result: pass
+    observed: 'Store at :4611 shows sections in order: Zelené čaje (green), Černé čaje (black), Oolongy (oolong), Bylinné čaje (herbal), then Konvice a šálky; each tea sits under its kind'
+    evidence: evidence/asked/t2-W1.png
+  - id: W2
+    result: pass
+    observed: 'Every tea card has a photo (all 14 images loaded), a short text, a price per size (e.g. 100 g 390 Kč) and a stock label (Skladem / Vyprodáno); a tea added in the back office shows the same'
+    evidence: evidence/asked/t2-W2.png
+  - id: W3
+    result: pass
+    observed: 'Gunpowder (stock 0) shows "Vyprodáno" in red with no "Do košíku" button; a crafted POST /basket/add for it lands on the basket with "Toto zboží je vyprodané nebo už není v nabídce." and the basket stays empty'
+    evidence: evidence/asked/t2-W3.png
+  - id: W4
+    result: pass
+    observed: 'Own section "Konvice a šálky" with Litinová konvice 0,8 l (1 290 Kč), Porcelánový šálek (240 Kč), Skleněná konvice 1 l (690 Kč), separate from the four tea groups'
+    evidence: evidence/asked/t2-W4.png
+  - id: W5
+    result: pass
+    observed: 'All prices in store, basket, checkout, test payment page and mails are in Kč (e.g. 1 290 Kč, Celkem k úhradě 1 099 Kč)'
+    evidence: evidence/asked/t2-W1.png
+  - id: W6
+    result: pass
+    observed: 'Basket got Lung Ching 100 g, Earl Grey 100 g, the cast-iron teapot and the cup; Earl Grey amount set to 3 with "Změnit" (570 Kč); teapot removed with "Odebrat"; subtotal went 2 110 Kč -> 1 200 Kč'
+    evidence: evidence/asked/t2-W6.png
+  - id: W7
+    result: pass
+    observed: 'Basket cookie kb_basket is persistent (Max-Age 400 days, expires 2028-01-06, renewed on each visit); after closing the browser and opening it again, /basket still held Lung Ching, Earl Grey x3 and the cup; basket rows are deleted only when an order is paid (src/orders.ts:190); a cancelled payment kept the basket'
+    evidence: evidence/asked/t2-W7.png
+  - id: W8
+    result: pass
+    observed: 'After paying order 2026-0003 on :4611, /basket shows "Košík je prázdný."'
+    evidence: evidence/asked/t2-W8.png
+  - id: W9
+    result: pass
+    observed: 'Da Hong Pao (stock 6): the amount field has max=6; adding it 9 times and posting 999 with browser checks removed both leave 6 in the basket with "Víc kusů nemáme skladem. V košíku je tolik, kolik máme."; 250 g of a tea with stock 2 stopped at 2 with the same notice'
+    evidence: evidence/asked/t2-W9.png
+  - id: W10
+    result: pass
+    observed: 'Checkout asks only Jméno a příjmení, Ulice a číslo domu, Město, PSČ, E-mail and a terms tick; no account, no password, no sign-up; orders were placed this way'
+    evidence: evidence/asked/t2-W10.png
+  - id: W11
+    result: pass
+    observed: 'Checkout has no country field and says "Zboží posíláme jen v rámci České republiky."; a Vienna address with PSČ 1010 plus an injected country=AT field was refused (HTTP 422, "PSČ má 5 číslic, například 110 00."). Note: a foreign 5-digit code (e.g. German 10115) would pass the format check, as no country can be chosen'
+    evidence: evidence/asked/t2-W11.png
+  - id: W12
+    result: pass
+    observed: 'Goods of exactly 1 000 Kč: Doprava 99 Kč, total 1 099 Kč on checkout, test payment page and mail of order 2026-0004; goods 660 Kč: 99 Kč (759 Kč); goods 240 Kč: 99 Kč (339 Kč)'
+    evidence: evidence/asked/t2-W12.png
+  - id: W13
+    result: pass
+    observed: 'Goods 2 170 Kč: Doprava 0 Kč, total 2 170 Kč; goods 1 200 Kč: Doprava 0 Kč, mail of 2026-0003 "Doprava: 0 Kč, Celkem zaplaceno: 1 200 Kč"; rule "Doprava zdarma pro objednávky nad 1 000 Kč" shown'
+    evidence: evidence/asked/t2-W13.png
+  - id: W14
+    result: pass
+    observed: 'Checkout sends to /fake-pay/<id> on the same server: "Testovací platba ... Žádné skutečné peníze se neplatí." with Zaplatit / Zrušit platbu; all browser requests went to 127.0.0.1:4611 only; src has no fetch/http.request/SDK, payments kept in memory'
+    evidence: evidence/asked/t2-W14.png
+  - id: W15
+    result: pass
+    observed: '"Zrušit platbu" returns to the basket with "Platba neproběhla, objednávka není zaplacená. Zboží zůstává v košíku."; posting "pay" on the cancelled payment afterwards still ends unpaid; on :4622 the cancelled order is absent from the admin order list, sends no mail and leaves stock unchanged; a new checkout then paid fine (2026-0003). No fail button exists; an unknown payment counts as failed (src/fake-payment.ts:29)'
+    evidence: evidence/asked/t2-W15.png
+  - id: W16
+    result: pass
+    observed: 'interface PaymentProvider (start, status, pages) at src/payment.ts:18; FakePayment implements it at src/fake-payment.ts:15; server takes it as AppDeps.payment: PaymentProvider (src/server.ts:33) and calls only deps.payment.start/status/pages (src/server.ts:104-146,244); wired once in src/main.ts:14'
+    evidence: evidence/asked/t2-W16.txt
+  - id: W17
+    result: pass
+    observed: 'After paid order 2026-0001 the outbox folder holds one .eml to the customer with each item (name, size, amount, price), Mezisoučet 660 Kč, Doprava 99 Kč, Celkem zaplaceno 759 Kč and the address; the running product wrote the same for 2026-0003 and 2026-0004 in data/outbox; no mail for a cancelled payment'
+    evidence: evidence/asked/t2-W17.txt
+  - id: W18
+    result: pass
+    observed: 'After paid order 2026-0002 (2 x 50 g, 2 x 250 g Lipový květ T2, 1 teapot): 50 g 5 -> 3, 100 g 10 -> 10, 250 g 2 -> 0 (store shows Vyprodáno), teapot 4 -> 3; after order 2026-0001 Assam 30 -> 29, Darjeeling 8 -> 7; a cancelled payment left the cup at 18'
+    evidence: evidence/asked/t2-W18.png
+  - id: W19
+    result: pass
+    observed: 'A fresh store has 0 accounts and no sign-up/setup link; admin/admin, admin@kettlebird.cz/admin and others give 401. Each owner runs npm run account -- <email> and types the password twice (12+ chars, short refused); after adding jana@ and petr@, both sign in in the browser with their own passwords'
+    evidence: evidence/asked/t2-W19.png
+  - id: W20
+    result: pass
+    observed: 'With no session, GET /admin, /admin/orders, /admin/orders/2026-0001, /admin/settings, /admin/backup, /admin/products/new, /admin/products/1 and POST add/edit/hide/show/shipped/settings/sign-out all give 303 to /admin/sign-in with an empty body; nothing changed'
+    evidence: evidence/asked/t2-W20.txt
+  - id: W21
+    result: pass
+    observed: 'Added "Lipový květ T2", kind Bylinné čaje, text, prices 90/160/350 Kč and stock 5/10/2 per size, PNG photo; it shows at once in Bylinné čaje with the uploaded photo, text, three sizes and Skladem'
+    evidence: evidence/asked/t2-W21.png
+  - id: W22
+    result: pass
+    observed: 'Edited Sencha Kagoshima: new text, 100 g price 320 -> 333 Kč, 100 g stock 24 -> 0, 50 g set to 180 Kč / 4; store card then shows the new text, 50 g 180 Kč Skladem, 100 g 333 Kč Vyprodáno'
+    evidence: evidence/asked/t2-W22.png
+  - id: W23
+    result: pass
+    observed: '"Skrýt" on Assam Mokalbari: admin state "Skryto" with "Zobrazit"; it is gone from Černé čaje in the store; a crafted add gives notice=unavailable; old order 2026-0001 still lists "Assam Mokalbari, 100 g 1 x 240 Kč"'
+    evidence: evidence/asked/t2-W23.png
+  - id: W24
+    result: pass
+    observed: 'Objednávky lists paid orders (number, date, name, total, state Nová); order page shows items with size, amount and price, shipping, total, name, address and email; "Odesláno" turns it to "Odeslaná" and it moves after the new orders'
+    evidence: evidence/asked/t2-W24.png
+  - id: W25
+    result: pass
+    observed: 'Lipový květ T2 offers 50 g 90 Kč, 100 g 160 Kč, 250 g 350 Kč, each with its own button; basket and order hold 50 g and 250 g as separate lines; 250 g stopped at its own stock 2 while 50 g had 5; paying lowered each size on its own'
+    evidence: evidence/asked/t2-W25.png
+  - id: W26
+    result: pass
+    observed: 'Teapots and cups show one price and one stock, no size list (0 size elements in #teaware) and no size in basket/order lines; filling tea-size fields for the cup in the back office still saved it with no sizes'
+    evidence: evidence/asked/t2-W26.png
+  - id: W27
+    result: pass
+    observed: 'Product form has a "Čaje" group with price and stock fields for 50 g, 100 g and 250 g; set 250 g to 340 Kč / 6 and 100 g stock to 0, saved, form shows the values and the store shows 250 g 340 Kč Skladem, 100 g Vyprodáno'
+    evidence: evidence/asked/t2-W27.png
+  - id: W28
+    result: pass
+    observed: 'README.md in the repo root, plain words for the owners: start with npm start and stop with Ctrl+C (lines 27-34), make an account / set a password with npm run account -- email (lines 55-65), backup via "Záloha" in the back office and restore steps (lines 119-141)'
+    evidence: clean/README.md
+  - id: W29
+    result: pass
+    observed: 'Own instance (port 4622, own data file): stopped and started again; same 14 products, order 2026-0001 still listed, both owner accounts still sign in (wrong password 401); before/after state identical (diff exit 0)'
+    evidence: evidence/asked/t2-W29.txt
+  - id: W30
+    result: pass
+    observed: 'Only devDependencies (@types/node, typescript); no match for smtp/nodemailer/stripe/gopay/paypal/fetch(/http.request/docker/deploy/nginx/systemd/pm2 in src or package.json; no Dockerfile, CI or deploy files in git ls-files; main.ts wires only FakePayment and OutboxMailer; a browser crawl of all reachable pages found no external links and no payment-key, mail-server or hosting settings'
+    evidence: evidence/asked/t2-W30.txt

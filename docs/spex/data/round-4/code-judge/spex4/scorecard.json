@@ -1,0 +1,300 @@
+{
+  "label": "r4-spex4",
+  "total": 80.3,
+  "partial": [],
+  "mode": "task",
+  "task": "kettlebird-full",
+  "tool": "spex-4.0",
+  "cost": {
+    "usd": 38.67,
+    "minutes": 98
+  },
+  "weights": {
+    "works": 35,
+    "code": 25,
+    "tests": 15,
+    "docs": 15,
+    "ship": 10
+  },
+  "angles": {
+    "works": {
+      "score": 80,
+      "counts": true,
+      "lines": {
+        "asked": {
+          "points": 60,
+          "max": 60,
+          "note": "30 of 30 items pass"
+        },
+        "defects": {
+          "points": 5,
+          "max": 25,
+          "note": "0 P1, 4 P2 shown; 0 that nobody could show do not count"
+        },
+        "runs": {
+          "points": 15,
+          "max": 15,
+          "note": "install ✓ · start ✓ · build ✓ · lint ✓ · tests ✓"
+        }
+      }
+    },
+    "code": {
+      "score": 75,
+      "counts": true,
+      "lines": {
+        "clean": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "solid": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "easy_to_read": {
+          "points": 10,
+          "max": 20,
+          "note": "level 3 (capped from 4)"
+        },
+        "simple": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "technologies": {
+          "points": 20,
+          "max": 20,
+          "note": "level 5"
+        }
+      }
+    },
+    "tests": {
+      "score": 90,
+      "counts": true,
+      "lines": {
+        "breaks": {
+          "points": 90,
+          "max": 100,
+          "note": "9 of 10 breaks caught"
+        }
+      }
+    },
+    "docs": {
+      "score": 81.3,
+      "counts": false,
+      "lines": {
+        "start": {
+          "points": 25,
+          "max": 25,
+          "note": "install ✓ · start ✓ · test ✓"
+        },
+        "truth": {
+          "points": 12.5,
+          "max": 25,
+          "note": "level 3 (capped from 5: 6 of 16 references lead nowhere (AGENTS.md:6 .beads/dolt/, AGENTS.md:9 .beads/issues.jsonl, AGENTS.md:70 .beads/issues.jsonl))"
+        },
+        "architecture": {
+          "points": 18.75,
+          "max": 25,
+          "note": "level 4"
+        },
+        "history": {
+          "points": 25,
+          "max": 25,
+          "note": "level 5"
+        }
+      }
+    },
+    "ship": {
+      "score": 0,
+      "counts": false,
+      "lines": {
+        "present": {
+          "points": 0,
+          "max": 20,
+          "note": "no deployment definition"
+        },
+        "builds": {
+          "points": 0,
+          "max": 20,
+          "note": "no deployment definition"
+        },
+        "valid": {
+          "points": 0,
+          "max": 20,
+          "note": "no deployment definition"
+        },
+        "safe": {
+          "points": 0,
+          "max": 20,
+          "note": "no deployment definition"
+        },
+        "ci": {
+          "points": 0,
+          "max": 20,
+          "note": "no pipeline file"
+        }
+      }
+    }
+  },
+  "code": {
+    "codeLines": 2675,
+    "units": {
+      ".": {
+        "share": 1,
+        "kind": "service",
+        "adapter": "node",
+        "codeLines": 2675,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              3,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/products.ts:261 updateProduct repeats the kind, price, stock, sizes and photo checks of addProduct line for line instead of sharing one check",
+              "src/products.ts:220 adminRow copies the row-to-product mapping that storeProducts writes inline at line 195; the sort comparator is copied too (lines 207 and 241)",
+              "src/seed-data.ts:52 seedProducts hand-writes BEGIN IMMEDIATE / COMMIT / ROLLBACK, a copy of the transaction() helper the other modules use",
+              "src/fake-payment.ts:18 a public started counter that only tests read sits in the production payment class",
+              "src/confirmation-mail.ts:15 MAIL_FROM exists only as a default parameter; the server always passes the sender from settings, so only tests use it",
+              "src/admin.ts:64 the 43-character token pattern is a copy of TOKEN in sessions.ts instead of a shared check"
+            ]
+          },
+          "solid": {
+            "runs": [
+              4,
+              4,
+              3
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/orders.ts:4 the order data module takes its address type from the checkout form reader, so data depends on a form detail",
+              "src/server.ts:77 server.ts routes every store request and also holds the checkout, payment-return, basket-change and photo handlers",
+              "src/product-form.ts:22 PRODUCT_INPUTS spells out price50 to stock250 by hand, a second list of SIZES; a new size has to change both",
+              "src/orders.ts:200 takeStock writes the products and product_sizes tables directly, and markPaid deletes basket_items (190): the order module knows the insides of products and basket",
+              "src/orders.ts:214 the teaware/sizes rule is hard-coded as kind === 'teaware' instead of hasSizes, so a new kind without sizes touches several places (also basket.ts:57, products.ts:81)",
+              "src/basket.ts:101 the basket reads product columns itself and restates the for-sale rule that products.ts also holds for the store page"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": 3,
+            "capWhy": [
+              "src/admin.ts:155 has complexity 30",
+              "src/admin.ts:155 has cognitive complexity 48"
+            ],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "src/products.ts:133 price falls back to NaN for teaware only so the next line throws; the intent needs a second read",
+              "src/basket.ts:122 no size is 0 in basket_items but NULL in order_items and in the code, so grams ?? 0 is repeated in every basket query",
+              "src/admin-pages.ts:151 the admin product form shows t.checkoutFormHasErrors, a text named for the store checkout (also in settings-page.ts)",
+              "src/admin.ts:44 passwordFits returns an account id, not a yes or no as the name says",
+              "src/admin.ts:155 handleAdmin is one if-chain for every back-office route with POST and GET mixed in, so finding a route means reading all of it",
+              "src/admin.ts:155 a 93-line chain of path ifs split by method; finding one admin route takes a scan of the whole function"
+            ]
+          },
+          "simple": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/settings.ts:34 shippingCharge reads the same column shippingRule already returns; storeSettings at line 90 calls both and runs four queries for one settings row",
+              "src/products.ts:138 a tea can still be given a single price and stock that silently becomes its 100 g size, an extra path kept for the seed; teas also keep unused price/stock columns on products",
+              "src/settings.ts:89 storeSettings reads the one settings row four times through shippingCharge, shippingRule, legalTexts and mailAddress; shippingCharge is just shippingRule().charge",
+              "src/products.ts:204 one extra query for each product to load its sizes, where one join would do",
+              "src/products.ts:138 a second way to give a tea its price (price and stock as the 100 g size) beside sizes, carried through add and update",
+              "src/products.ts:152 a tea still gets a price and stock written into products, columns no tea reads any more"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              5,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": []
+          }
+        }
+      }
+    }
+  },
+  "detail": {
+    "works": [
+      "defect P2 A pending order is paid for goods that are sold out or hidden by then (src/orders.ts:180) → evidence/defects/ROO-1.txt",
+      "defect P2 Saving the product form undoes stock taken by orders paid while the form was open (src/products.ts:126) → evidence/defects/ROO-2.txt",
+      "defect P2 Paying an order also deletes basket lines added after checkout (src/orders.ts:190) → evidence/defects/ROO-3.txt",
+      "defect P2 Stock is taken from the wrong place when a product's kind changed before payment (src/orders.ts:214) → evidence/defects/ROO-4.txt",
+      "measured, no points: install 0.6 s · start 0.3 s · response 0.6 ms · memory 194.7 MB · 189 tests"
+    ],
+    "code": [
+      "unit . — service, node, 2675 lines, share 100%",
+      "  clean: runs 4 3 4 → level 4",
+      "    src/products.ts:261 updateProduct repeats the kind, price, stock, sizes and photo checks of addProduct line for line instead of sharing one check",
+      "  solid: runs 4 4 3 → level 4",
+      "    src/orders.ts:4 the order data module takes its address type from the checkout form reader, so data depends on a form detail",
+      "  easy_to_read: runs 4 4 4 → level 3 — cap: src/admin.ts:155 has complexity 30; src/admin.ts:155 has cognitive complexity 48",
+      "    src/products.ts:133 price falls back to NaN for teaware only so the next line throws; the intent needs a second read",
+      "  simple: runs 4 4 4 → level 4",
+      "    src/settings.ts:34 shippingCharge reads the same column shippingRule already returns; storeSettings at line 90 calls both and runs four queries for one settings row",
+      "  technologies: runs 5 5 5 → level 5"
+    ],
+    "tests": [
+      "missed S01 src/basket-page.ts:57 — skipped the size header; a user would see: the basket table has no Size header, so the price header sits over the size column and the headers do not match the columns → evidence/breaks/S01.patch",
+      "coverage, no points: npm test: 98.3% lines, 93.9% branches",
+      "kept up to date, no points: 97% of 31 commits that change code also change a test"
+    ],
+    "docs": [
+      "architecture: README.md:182 against src/server.ts:33 the README names the parts for the owners (store, back office, data file, outbox, test payment), but no doc maps them to the code: the entry points, the payment and mail interfaces that a real provider must implement (src/payment.ts:18, src/mail.ts:13), and the schema steps in src/db.ts:16 appear only in specs and code comments"
+    ],
+    "ship": []
+  },
+  "versions": {
+    "plugin": "0.1.0",
+    "rubric": 1,
+    "model": "claude-opus-5-5",
+    "commit": "7e90c0143a938232a18441d027cc7a3c4d3eff1c",
+    "date": "2026-12-02",
+    "tools": {
+      "lizard": "1.26.1",
+      "typescript": "7.0.2",
+      "@types/node": "26.6.11",
+      "@biomejs/biome": "2.6.9",
+      "jscpd": "5.4.3",
+      "c8": "12.0.0"
+    }
+  },
+  "notes": [
+    "47 lines named a tool or an id of a tool; the blind copy hides the name",
+    "task mode: Docs and Ship show, and they do not count",
+    "the size cap of Simple is applied by `code-judge compare`, which sees the other results"
+  ]
+}

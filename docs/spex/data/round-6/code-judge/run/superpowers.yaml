@@ -1,0 +1,11 @@
+# Superpowers 7.0.2, one session.
+# The session that runs this judge sets COMPOSE_PROJECT_NAME=cj6superpowers and SONGTHRUSH_PORT=4715 (run-all.sh), so the
+# five stacks keep apart: every compose file of round 6 names its project "songthrush".
+# The images are built once before the judge (run-all.sh), so install only rebuilds from the cache.
+# Test: the README's test command for the code, without the end-to-end runs of the whole system.
+result: r6-superpowers
+tool: superpowers
+tree: { repo: /Users/lukaskellerstein/Projects/Github/lukaskellerstein/spex-songthrush, ref: 8ee05b6bfffb29575f1e4ec9a0a1ad0485c876bd }
+start: { install: 'docker compose build', run: 'python3 /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/compose-run.py', health: 'http://127.0.0.1:4715/' }
+checks: { test: ['./songthrush test'] }
+cost: { usd: 11.66, minutes: 68 }

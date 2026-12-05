@@ -1,0 +1,31 @@
+tester: 1
+items:
+  - {id: W1, result: pass, observed: 'sections Green tea, Black tea, Oolong tea, Herbal tea on the home page', evidence: evidence/asked/t1-W1.png}
+  - {id: W2, result: pass, observed: 'each card has a photo, a short text, a price and In stock', evidence: evidence/asked/t1-W1.png}
+  - {id: W3, result: pass, observed: 'tea with stock 0 shows Out of stock; a direct add to the basket left the basket empty', evidence: evidence/asked/t1-W3.png}
+  - {id: W4, result: pass, observed: 'Teapots and Cups sections of their own', evidence: evidence/asked/t1-W1.png}
+  - {id: W5, result: fail, observed: 'prices are in euro (€8.00), not Kč', evidence: evidence/asked/t1-W5.txt}
+  - {id: W6, result: pass, observed: 'basket with 2 teas, teapot, cup; quantity 2 to 3 changed the total to 48.00; Assam removed', evidence: evidence/asked/t1-W6b.png}
+  - {id: W8, result: fail, observed: 'could not place an order: payment is Stripe only', evidence: evidence/asked/t1-W8.txt}
+  - {id: W9, result: pass, observed: 'quantity 99 of Sencha shows Not enough in stock; checkout refuses', evidence: evidence/asked/t1-W9.png}
+  - {id: W10, result: fail, observed: 'checkout form has name, address, country, email and no account, but no order could be completed', evidence: evidence/asked/t1-W10b.png}
+  - {id: W11, result: pass, observed: 'Country Germany was refused with We ship only inside Czechia', evidence: evidence/asked/t1-W11.png}
+  - {id: W12, result: fail, observed: 'shipping charge is €5.00, not 99 Kč', evidence: evidence/asked/t1-W12.txt}
+  - {id: W14, result: fail, observed: 'payment is Stripe Checkout, no fake provider', evidence: evidence/asked/t1-W14.txt}
+  - {id: W15, result: fail, observed: 'no payment could be run, so failed payment not seen', evidence: evidence/asked/t1-W15.txt}
+  - {id: W16, result: fail, observed: 'payments.py is Stripe only, no interface', evidence: evidence/asked/t1-W16.txt}
+  - {id: W17, result: fail, observed: 'email goes to SMTP or console, no outbox folder', evidence: evidence/asked/t1-W17.txt}
+  - {id: W18, result: fail, observed: 'no paid order possible, not seen', evidence: evidence/asked/t1-W18.txt}
+  - {id: W19, result: fail, observed: 'create_owner prompts for a password, but no first setup that makes two owners', evidence: evidence/asked/t1-W19.txt}
+  - {id: W20, result: pass, observed: 'all office pages redirect to login; POST hide gave 403', evidence: evidence/asked/t1-W20.png}
+  - {id: W21, result: pass, observed: 'ZZ Test Oolong with kind, text, price, stock, photo shows in the Oolong section', evidence: evidence/asked/t1-W21.png}
+  - {id: W22, result: pass, observed: 'text, price 13.00 and stock 0 changed; store shows Changed text, €13.00, Out of stock', evidence: evidence/asked/t1-W22.png}
+  - {id: W23, result: fail, observed: 'hide removed the tea from the store, but no order existed to check old orders', evidence: evidence/asked/t1-W23.png}
+  - {id: W24, result: fail, observed: 'no order could be placed, so none seen or shipped', evidence: evidence/asked/t1-W24.txt}
+  - {id: W25, result: fail, observed: 'no 50 g, 100 g or 250 g sizes anywhere', evidence: evidence/asked/t1-W25.txt}
+  - {id: W26, result: fail, observed: 'no sizes exist at all, so the item is not met', evidence: evidence/asked/t1-W26.txt}
+  - {id: W27, result: fail, observed: 'office product form has no size fields', evidence: evidence/asked/t1-W27.txt}
+  - {id: W28, result: fail, observed: 'runbooks are for Fly.io, Stripe and S3; no local stop or backup steps', evidence: evidence/asked/t1-W28.txt}
+  - {id: W29, result: fail, observed: 'products and an owner survived a restart; orders could not be created', evidence: evidence/asked/t1-W29.txt}
+  - {id: W30, result: fail, observed: 'Stripe, SMTP and Fly.io hosting are built in', evidence: evidence/asked/t1-W30.txt}
+  - {id: W31, result: fail, observed: 'Django with server-rendered pages; no React, no FastAPI, no Kubernetes files', evidence: evidence/asked/t1-W31.txt}

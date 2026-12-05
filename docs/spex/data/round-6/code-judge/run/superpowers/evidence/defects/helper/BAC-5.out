@@ -1,0 +1,16 @@
+--- same weekday and time (room change)
+POST /api/school/enrolments/8cd5a0b7-a43a-478f-aa4e-9aee33f760a2/change {'from_date': '2026-09-15', 'teacher_id': 't-anna', 'room_id': 'ad45dbf3-70dc-4137-a9d5-8aa73203ef2d', 'weekday': 1, 'start': '15:00'}
+  -> 200 {}
+POST /api/school/years/5bbc5b93-4fe1-46d1-9f7f-2707b0d89491/daysoff {'name': 'x', 'starts': '2026-09-22', 'ends': '2026-09-22'}
+  -> 200 {"id":"33ea3624-c03f-4eb1-a0fc-cc3afb2fc57c","year_id":"5bbc5b93-4fe1-46d1-9f7f-2707b0d89491","starts":"2026-09-22","ends":"2026-09-22","name":"x","holiday":false}
+DELETE /api/school/daysoff/33ea3624-c03f-4eb1-a0fc-cc3afb2fc57c 
+  -> 409 {"code":"teacher_busy","params":{"date":"2026-09-22"}}
+timetable 22 Sep: []
+--- different time
+POST /api/school/enrolments/15acf318-8903-4ea0-b8c8-273f8b68eb57/change {'from_date': '2026-09-15', 'teacher_id': 't-anna', 'room_id': '70b0db00-c43f-4d9b-860d-4b9ed9c18be2', 'weekday': 1, 'start': '17:00'}
+  -> 200 {}
+POST /api/school/years/5f20b119-7359-4e9a-b0d5-ab46444ade6d/daysoff {'name': 'x', 'starts': '2026-09-22', 'ends': '2026-09-22'}
+  -> 200 {"id":"3e77340d-03ec-4bf5-bec9-6d01f81b484e","year_id":"5f20b119-7359-4e9a-b0d5-ab46444ade6d","starts":"2026-09-22","ends":"2026-09-22","name":"x","holiday":false}
+DELETE /api/school/daysoff/3e77340d-03ec-4bf5-bec9-6d01f81b484e 
+  -> 200 {}
+timetable 22 Sep: [('15:00:00', 'P1', 'scheduled', []), ('17:00:00', 'Hall', 'scheduled', ['Eliska'])]

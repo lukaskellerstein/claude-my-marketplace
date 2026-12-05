@@ -1,0 +1,42 @@
+$ npm test
+exit 0
+✔ the product list shows the stock of each size (99.300917ms)
+✔ checkout, the order, the mail and the back office order page show the size of each line (286.156916ms)
+✔ a paid order takes the stock of each size on its own (10.429833ms)
+✔ the check before payment works for each size on its own (6.000666ms)
+✔ orders made before the upgrade still show the same lines and totals (104.050083ms)
+✔ the store shows each priced size of a tea, with "Skladem" or "Vyprodáno" (24.293416ms)
+✔ the visitor picks a size; the basket shows the size of each line (19.330125ms)
+✔ a tea needs a priced size, and a teapot or cup takes no size (6.122958ms)
+✔ the basket never holds more of a size than the stock of that size (1.532833ms)
+✔ on upgrade, a tea line in a basket becomes its 100 g size (1.027542ms)
+✔ each tea has the sizes 50 g, 100 g and 250 g; teapots and cups have none (0.736792ms)
+✔ a new tea gets each size with its own price and stock (1.8025ms)
+✔ a size left out has no price and stock 0 (1.099375ms)
+✔ a tea given one price and stock gets them as its 100 g size (0.988583ms)
+✔ a teapot or cup keeps one price and one stock, and no sizes (6.779166ms)
+✔ a size with a wrong price or stock is refused (1.502375ms)
+✔ the upgrade moves the price and stock of each tea to its 100 g size, and loses nothing (7.528292ms)
+✔ the upgrade runs once: a second start changes nothing (9.934208ms)
+✔ the sample teas of the seed have a 100 g size only; teapots and cups have no sizes (1.980041ms)
+✔ deleting a tea deletes its sizes (1.481458ms)
+✔ npm start runs src/main.ts with node, with no build step (0.485792ms)
+✔ the start command serves / with status 200 (110.308667ms)
+✔ the data file path is one setting, with a default under data/ (0.134959ms)
+✔ the data folder is in .gitignore (0.224ms)
+✔ prices show in whole koruny with a space between thousands (0.487958ms)
+✔ groups show in the store order with Czech names, and an empty group does not show (17.509458ms)
+✔ each product shows photo, name, short text, price and stock (7.235583ms)
+✔ a photo URL answers with the stored bytes and content type (7.045833ms)
+✔ a hidden product does not show, and its photo URL answers 404 (5.78725ms)
+✔ product text is escaped in the page (2.546542ms)
+✔ a store with nothing to show says so (2.122917ms)
+✔ all page texts come from one texts file: no Czech text in other source files (1.291917ms)
+ℹ tests 189
+ℹ suites 0
+ℹ pass 189
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1546.773875

@@ -1,0 +1,47 @@
+unit: .
+findings:
+  - id: ROO-1
+    severity: P2
+    kind: defect
+    title: The launcher never repairs a packages folder that a cut-off first install left behind
+    file: Start Kettlebird.command
+    line: 22
+    when: >-
+      1. Take a fresh copy of the store that has no node_modules folder.
+      2. Make the state that a cut-off first-time install leaves: `mkdir node_modules`.
+      (`npm ci --omit=dev` creates node_modules with empty `hono` and `@hono/node-server`
+      folders before it downloads anything. A `kill -9` of npm at that moment, as a forced
+      shutdown or a power loss does, leaves exactly that. A failed download does not: npm
+      then removes the folder.)
+      3. Run `./"Start Kettlebird.command" < /dev/null`.
+      4. Run it again.
+    effect: >-
+      Line 22 only asks if the folder node_modules exists. It does, so the launcher skips
+      `npm ci` and starts the store. The store ends with exit code 1 and the text "The store
+      stopped because of an error it did not expect. Start it again." (details:
+      ERR_MODULE_NOT_FOUND, Cannot find package '@hono/node-server'). Every later start
+      gives the same text, so the owners can never start the store, and "Start it again"
+      never helps. A second window shows the same text when the launcher is started again
+      while the first-time install still runs.
+  - id: ROO-2
+    severity: P2
+    kind: defect
+    title: A program on the IPv6 side of the port is not seen, so the store says it runs but localhost shows the other program
+    file: src/config.ts
+    line: 45
+    when: >-
+      On macOS, with the packages installed (`npm ci --omit=dev`):
+      1. Start another program on the port, on the IPv6 loopback:
+      `node -e 'require("http").createServer((q,s)=>s.end("OTHER PROGRAM\n")).listen(4599,"::1")'`
+      (plain `.listen(4599)`, the default of Node, gives the same result on macOS).
+      2. In a second shell, start the store on that port with a new data file:
+      `PORT=4599 KETTLEBIRD_DB="$TMPDIR/kb-port/kettlebird.db" node bin/start.mjs`.
+      3. Open the address that the store prints: `curl http://localhost:4599/`.
+      4. Compare with `curl http://127.0.0.1:4599/`.
+    effect: >-
+      The store listens only on 127.0.0.1 (line 24), but every message names
+      http://localhost:<port> (line 45). The listen call gets no EADDRINUSE, so there is no
+      "another program already uses" message. The store prints "The store is running. Open
+      http://localhost:4599 in your browser." But localhost goes to ::1 first, so step 3
+      answers "OTHER PROGRAM", not the store page. Only step 4 shows the store. The owner
+      follows the message and sees another program.

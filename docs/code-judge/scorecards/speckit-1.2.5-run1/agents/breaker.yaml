@@ -1,0 +1,57 @@
+breaks:
+  - id: B01
+    new: "        return new Uint8Array();"
+    change: changed a constant, a photo file that cannot be read gives empty bytes in place of nothing
+    user_sees: "when a sample names a photo file that is missing, the start message says the photo \"is not a JPEG, PNG, or WebP image\", not that it \"is not in samples/photos\""
+  - id: B02
+    new: "  return { mimeType, bytes: bytes.subarray(1) };"
+    change: moved the start of the photo bytes by one
+    user_sees: every sample photo is saved without its first byte, so the store page shows a broken picture for each product with a photo
+  - id: B03
+    new: ""
+    change: skipped the call that reports a price that is not a whole number
+    user_sees: "a sample with a price like 12.5 does not get the plain line \"the price must be a whole number of korunas.\"; the first start stops with the \"error it did not expect\" message"
+  - id: B04
+    new: "  return { loadedSamples: products.length + 1 };"
+    change: moved the count by one
+    user_sees: the first-start line names one sample product more than the store has
+  - id: B05
+    new: "        return dbNotWritable(settings.dbLabel);"
+    change: skipped the call that adds the details
+    user_sees: "when the store cannot write to its data file, the window shows the plain message without \"Details for a developer:\" and the technical error"
+  - id: B06
+    new: "    const start = `Sample product ${index}${hasName ? ` (\"${name}\")` : ''}`;"
+    change: moved the product number by one
+    user_sees: "the lines with sample errors count the products from 0, so an error in the first product reads \"Sample product 0\" and each line names the product before the wrong one"
+  - id: B07
+    new: "  return renderLayout({ title: 'Kettlebird', main: html`${main}` });"
+    change: changed a constant, the page title
+    user_sees: "the browser tab of the store page reads \"Kettlebird\", not \"Kettlebird — tea, teapots and cups\""
+  - id: B08
+    new: ""
+    change: removed the guard for a sample with no name
+    user_sees: "a sample with no name does not get the plain line \"Sample product N has no name.\"; the first start stops with the \"error it did not expect\" message"
+  - id: B09
+    new: "  return `The store now has ${n} sample products.`;"
+    change: changed a constant, the text of the first-start line
+    user_sees: "the first-start line does not say \"This is the first start.\""
+  - id: B10
+    new: "  return `The store cannot start, because it cannot open its data file ${db}. If you just put back a copy, check that the copy is complete and has the name store.db. If that does not help, ask your developer.`;"
+    change: changed a constant, the file name in the message
+    user_sees: "when the data file cannot be opened, the message tells the owner to name the copy store.db, a name the store does not read"
+  - id: S01
+    new: ""
+    change: skipped the call that starts the store
+    user_sees: the start command ends at once with no message, and the store page does not open in the browser
+  - id: S02
+    new: "  const portText = DEFAULTS.PORT;"
+    change: removed the read of the PORT setting
+    user_sees: "with PORT=5000 set, the store still runs at http://localhost:4545 and the running line names that address"
+  - id: S03
+    new: "  if (!(error instanceof StartError)) return withDetails(unexpected(), error);\n  {"
+    change: turned the condition around into an early return for every error that is not a start error
+    user_sees: "when another program already uses the port, the window shows the \"error it did not expect\" message, not the plain message about the busy address"
+  - id: S04
+    new: ""
+    change: skipped the call that begins the transaction
+    user_sees: "the first start saves the samples and then stops with the \"error it did not expect\" message, and the store does not run"

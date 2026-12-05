@@ -1,0 +1,1362 @@
+ Container cj6plain-nats-1 Running 
+ Container cj6plain-billing-1 Running 
+ Container cj6plain-messages-1 Running 
+ Container cj6plain-identity-db-1 Running 
+ Container cj6plain-backup-1 Running 
+ Container cj6plain-messages-db-1 Running 
+ Container cj6plain-school-1 Running 
+ Container cj6plain-billing-db-1 Running 
+ Container cj6plain-school-db-1 Running 
+ Container cj6plain-identity-1 Running 
+Attaching to backup-1, billing-1, billing-db-1, gateway-1, identity-1, identity-db-1, init-1, messages-1, messages-db-1, nats-1, school-1, school-db-1
+backup-1  | backup made: 2026-12-04_080507
+ Container cj6plain-init-1 Starting 
+ Container cj6plain-init-1 Started 
+ Container cj6plain-nats-1 Waiting 
+ Container cj6plain-billing-db-1 Waiting 
+ Container cj6plain-init-1 Waiting 
+ Container cj6plain-init-1 Waiting 
+ Container cj6plain-nats-1 Waiting 
+ Container cj6plain-identity-db-1 Waiting 
+ Container cj6plain-messages-db-1 Waiting 
+ Container cj6plain-init-1 Waiting 
+ Container cj6plain-nats-1 Waiting 
+ Container cj6plain-nats-1 Waiting 
+ Container cj6plain-school-db-1 Waiting 
+ Container cj6plain-init-1 Waiting 
+[Kinit-1 exited with code 0
+ Container cj6plain-init-1 Exited 
+ Container cj6plain-billing-db-1 Healthy 
+ Container cj6plain-nats-1 Healthy 
+ Container cj6plain-school-db-1 Healthy 
+ Container cj6plain-identity-db-1 Healthy 
+ Container cj6plain-init-1 Exited 
+ Container cj6plain-messages-db-1 Healthy 
+ Container cj6plain-nats-1 Healthy 
+ Container cj6plain-init-1 Exited 
+ Container cj6plain-nats-1 Healthy 
+ Container cj6plain-init-1 Exited 
+ Container cj6plain-nats-1 Healthy 
+ Container cj6plain-school-1 Waiting 
+ Container cj6plain-billing-1 Waiting 
+ Container cj6plain-messages-1 Waiting 
+ Container cj6plain-messages-1 Waiting 
+ Container cj6plain-identity-1 Waiting 
+ Container cj6plain-identity-1 Waiting 
+ Container cj6plain-school-1 Waiting 
+ Container cj6plain-billing-1 Waiting 
+school-1  | INFO:     127.0.0.1:49510 - "GET /health HTTP/1.1" 200 OK
+identity-1  | INFO:     127.0.0.1:49526 - "GET /health HTTP/1.1" 200 OK
+ Container cj6plain-messages-1 Healthy 
+ Container cj6plain-identity-1 Healthy 
+ Container cj6plain-billing-1 Healthy 
+ Container cj6plain-messages-1 Healthy 
+ Container cj6plain-identity-1 Healthy 
+ Container cj6plain-school-1 Healthy 
+ Container cj6plain-billing-1 Healthy 
+ Container cj6plain-gateway-1 Starting 
+ Container cj6plain-school-1 Healthy 
+gateway-1   | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+gateway-1   | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+gateway-1   | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+gateway-1   | 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+gateway-1   | 10-listen-on-ipv6-by-default.sh: info: /etc/nginx/conf.d/default.conf differs from the packaged version
+gateway-1   | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+gateway-1   | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+ Container cj6plain-gateway-1 Started 
+gateway-1   | 20-envsubst-on-templates.sh: Running envsubst on /etc/nginx/templates/default.conf.template to /etc/nginx/conf.d/default.conf
+gateway-1   | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+gateway-1   | /docker-entrypoint.sh: Configuration complete; ready for start up
+gateway-1   | 2026/12/04 07:05:17 [notice] 1#1: using the "epoll" event method
+gateway-1   | 2026/12/04 07:05:17 [notice] 1#1: nginx/1.28.3
+gateway-1   | 2026/12/04 07:05:17 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0) 
+gateway-1   | 2026/12/04 07:05:17 [notice] 1#1: OS: Linux 7.1.3-200.fc44.aarch64
+gateway-1   | 2026/12/04 07:05:17 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1048576:1048576
+gateway-1   | 2026/12/04 07:05:17 [notice] 1#1: start worker processes
+gateway-1   | 2026/12/04 07:05:17 [notice] 1#1: start worker process 31
+gateway-1   | 2026/12/04 07:05:17 [notice] 1#1: start worker process 32
+gateway-1   | 2026/12/04 07:05:17 [notice] 1#1: start worker process 33
+gateway-1   | 2026/12/04 07:05:17 [notice] 1#1: start worker process 34
+gateway-1   | 2026/12/04 07:05:17 [notice] 1#1: start worker process 35
+gateway-1   | 2026/12/04 07:05:17 [notice] 1#1: start worker process 36
+gateway-1   | 2026/12/04 07:05:17 [notice] 1#1: start worker process 37
+gateway-1   | 2026/12/04 07:05:17 [notice] 1#1: start worker process 38
+gateway-1   | 2026/12/04 07:05:17 [notice] 1#1: start worker process 39
+gateway-1   | 2026/12/04 07:05:17 [notice] 1#1: start worker process 40
+gateway-1   | 2026/12/04 07:05:17 [notice] 1#1: start worker process 41
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:05:17 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1  | INFO:     127.0.0.1:49528 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:49532 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 192.168.127.1 - - [04/Dec/2026:07:05:17 +0000] "GET / HTTP/1.1" 200 431 "-" "node" "-"
+[Kbackup-1 exited with code 137
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:05:23 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1  | INFO:     127.0.0.1:49544 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:49552 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:49548 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:49560 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:05:28 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1   | INFO:     127.0.0.1:56974 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:56976 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:56980 - "GET /health HTTP/1.1" 200 OK
+identity-1  | INFO:     127.0.0.1:56988 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:05:34 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1  | INFO:     127.0.0.1:57002 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:57014 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:57026 - "GET /health HTTP/1.1" 200 OK
+identity-1  | INFO:     127.0.0.1:57036 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:05:40 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1  | INFO:     127.0.0.1:48188 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:48202 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:48214 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:48230 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:05:45 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1   | INFO:     127.0.0.1:58904 - "GET /health HTTP/1.1" 200 OK
+identity-1  | INFO:     127.0.0.1:58900 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:58912 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:58922 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:05:51 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+gateway-1   | 192.168.127.1 - - [04/Dec/2026:07:05:51 +0000] "GET / HTTP/1.1" 200 431 "-" "curl/8.7.1" "-"
+messages-1  | INFO:     127.0.0.1:58934 - "GET /health HTTP/1.1" 200 OK
+identity-1  | INFO:     127.0.0.1:58950 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:58952 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:58960 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:05:57 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1   | INFO:     127.0.0.1:41316 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:41332 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:41338 - "GET /health HTTP/1.1" 200 OK
+identity-1  | INFO:     127.0.0.1:41354 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:06:03 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1  | INFO:     127.0.0.1:41360 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:41366 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:41370 - "GET /health HTTP/1.1" 200 OK
+identity-1  | INFO:     127.0.0.1:41374 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:06:09 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1   | INFO:     127.0.0.1:50240 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:50250 - "GET /health HTTP/1.1" 200 OK
+identity-1  | INFO:     127.0.0.1:50254 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:50262 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:06:15 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1  | INFO:     127.0.0.1:50272 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:50276 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:50292 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:50296 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:06:21 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1  | INFO:     127.0.0.1:60858 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:60868 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:60876 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:60890 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:06:27 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1  | INFO:     127.0.0.1:46954 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:46964 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:46976 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:46992 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:06:32 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1    | INFO:     127.0.0.1:47044 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:47060 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:47062 - "GET /health HTTP/1.1" 200 OK
+identity-1  | INFO:     127.0.0.1:47066 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:06:38 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1  | INFO:     127.0.0.1:50504 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:50514 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:50530 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:50538 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:06:43 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1  | INFO:     127.0.0.1:50580 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:50584 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:50594 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:50604 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:06:49 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1   | INFO:     127.0.0.1:57508 - "GET /health HTTP/1.1" 200 OK
+identity-1  | INFO:     127.0.0.1:57520 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:57522 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:57532 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:06:55 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1  | INFO:     127.0.0.1:57586 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:57594 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:57604 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:57620 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:07:01 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1  | INFO:     127.0.0.1:51088 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:51096 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:51108 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:51116 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:07:07 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1  | INFO:     127.0.0.1:44152 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:44156 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:44166 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:44170 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:07:12 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1  | INFO:     127.0.0.1:44224 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:44226 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:44242 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:44250 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:07:18 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1  | INFO:     127.0.0.1:39316 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:39326 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:39332 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:39344 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:07:24 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1  | INFO:     127.0.0.1:39380 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:39422 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:39438 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:39444 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:07:29 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1  | INFO:     127.0.0.1:50594 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:50608 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:50616 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:50630 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:07:35 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1   | INFO:     127.0.0.1:60824 - "GET /health HTTP/1.1" 200 OK
+identity-1  | INFO:     127.0.0.1:60844 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:60850 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:60868 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:07:40 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1  | INFO:     127.0.0.1:60872 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:60886 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:60898 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:60916 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:07:46 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1  | INFO:     127.0.0.1:37704 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:37710 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:37732 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:37756 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:07:52 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1  | INFO:     127.0.0.1:37770 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:37784 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:37792 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:37798 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:07:58 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1  | INFO:     127.0.0.1:41800 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:41832 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:41836 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:41838 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:08:04 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1  | INFO:     127.0.0.1:53230 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:53238 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:53242 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:53256 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:08:10 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1  | INFO:     127.0.0.1:53264 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:53294 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:53308 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:53324 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:08:16 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1  | INFO:     127.0.0.1:49066 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:49068 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:49094 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:49102 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:08:22 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1  | INFO:     127.0.0.1:49114 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:49144 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:49148 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:49164 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:08:28 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1   | INFO:     127.0.0.1:37652 - "GET /health HTTP/1.1" 200 OK
+identity-1  | INFO:     127.0.0.1:37714 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:37726 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:37740 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:08:34 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1  | INFO:     127.0.0.1:32936 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:32956 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:32968 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:32974 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:08:39 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1  | INFO:     127.0.0.1:33050 - "GET /health HTTP/1.1" 200 OK
+identity-1  | INFO:     127.0.0.1:33056 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:33076 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:33104 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:08:44 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1  | INFO:     127.0.0.1:51976 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:51984 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:51996 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:52020 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:08:49 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1  | INFO:     127.0.0.1:52050 - "GET /health HTTP/1.1" 200 OK
+identity-1  | INFO:     127.0.0.1:52064 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:52080 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:52104 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:08:55 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1  | INFO:     127.0.0.1:54632 - "GET /health HTTP/1.1" 200 OK
+identity-1  | INFO:     127.0.0.1:54642 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:54672 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:54686 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:09:00 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1  | INFO:     127.0.0.1:54798 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:54812 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:54852 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:54854 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:09:06 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1  | INFO:     127.0.0.1:57660 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:57694 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:57708 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:57712 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:09:11 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1  | INFO:     127.0.0.1:57896 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:57922 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:57910 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:57932 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:09:17 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1  | INFO:     127.0.0.1:58194 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:58198 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:58210 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:58226 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:09:22 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1  | INFO:     127.0.0.1:56188 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:56214 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:56256 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:56264 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:09:27 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:09:33 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1   | INFO:     127.0.0.1:56388 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:56428 - "GET /health HTTP/1.1" 200 OK
+identity-1  | INFO:     127.0.0.1:56434 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:56448 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:09:39 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1  | INFO:     127.0.0.1:59570 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:59562 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:59592 - "GET /health HTTP/1.1" 200 OK
+messages-1  | INFO:     127.0.0.1:59608 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:09:45 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1  | INFO:     127.0.0.1:59810 - "GET /health HTTP/1.1" 200 OK
+identity-1  | INFO:     127.0.0.1:59824 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:59854 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:59838 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:09:50 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1  | INFO:     127.0.0.1:51250 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:51262 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:51266 - "GET /health HTTP/1.1" 200 OK
+identity-1  | INFO:     127.0.0.1:51276 - "GET /health HTTP/1.1" 200 OK
+gateway-1   | 127.0.0.1 - - [04/Dec/2026:07:09:55 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1  | INFO:     127.0.0.1:34196 - "GET /health HTTP/1.1" 200 OK
+billing-1   | INFO:     127.0.0.1:34228 - "GET /health HTTP/1.1" 200 OK
+identity-1  | INFO:     127.0.0.1:34234 - "GET /health HTTP/1.1" 200 OK
+school-1    | INFO:     127.0.0.1:34270 - "GET /health HTTP/1.1" 200 OK
+billing-db-1   | 2026-12-04 07:09:58.420 UTC [60] LOG:  checkpoint starting: time
+messages-db-1  | 2026-12-04 07:09:58.420 UTC [59] LOG:  checkpoint starting: time
+school-db-1    | 2026-12-04 07:09:58.421 UTC [58] LOG:  checkpoint starting: time
+identity-db-1  | 2026-12-04 07:09:58.421 UTC [59] LOG:  checkpoint starting: time
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:10:01 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:34460 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:34488 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:34502 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:34510 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:10:06 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:60046 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:60058 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:60086 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:60104 - "GET /health HTTP/1.1" 200 OK
+messages-db-1  | 2026-12-04 07:10:09.570 UTC [59] LOG:  checkpoint complete: wrote 114 buffers (0.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=11.138 s, sync=0.007 s, total=11.151 s; sync files=77, longest=0.001 s, average=0.001 s; distance=550 kB, estimate=550 kB; lsn=0/199F300, redo lsn=0/199F270
+identity-db-1  | 2026-12-04 07:10:10.193 UTC [59] LOG:  checkpoint complete: wrote 120 buffers (0.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=11.751 s, sync=0.015 s, total=11.772 s; sync files=75, longest=0.003 s, average=0.001 s; distance=530 kB, estimate=530 kB; lsn=0/199A570, redo lsn=0/199A4E0
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:10:11 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:60254 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:60268 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:60312 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:60322 - "GET /health HTTP/1.1" 200 OK
+billing-db-1   | 2026-12-04 07:10:15.413 UTC [60] LOG:  checkpoint complete: wrote 170 buffers (1.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=16.975 s, sync=0.014 s, total=16.994 s; sync files=144, longest=0.002 s, average=0.001 s; distance=885 kB, estimate=885 kB; lsn=0/19F2E70, redo lsn=0/19F2DE0
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:10:18 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-db-1    | 2026-12-04 07:10:18.897 UTC [58] LOG:  checkpoint complete: wrote 204 buffers (1.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=20.455 s, sync=0.019 s, total=20.476 s; sync files=183, longest=0.004 s, average=0.001 s; distance=1246 kB, estimate=1246 kB; lsn=0/1A4D4C0, redo lsn=0/1A4D430
+messages-1     | INFO:     127.0.0.1:34690 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:34726 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:34732 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:34758 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:10:23 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:53584 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:53592 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:53610 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:53672 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:10:29 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:53892 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:53918 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:53924 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:53978 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:10:34 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:38780 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:38812 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:38844 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:38854 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:10:39 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:39102 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:39138 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:39148 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:39172 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:10:45 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:46288 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:46342 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:46362 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:46378 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:10:50 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:46582 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:46610 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:52918 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:52930 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:10:57 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:53070 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:53170 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:53186 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:53212 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:11:03 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:57896 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:57954 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:57960 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:57966 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:11:08 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:58100 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:58128 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:58142 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:58210 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:11:14 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:49226 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:49262 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:49284 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:49318 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:11:19 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:49432 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:11:24 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:49472 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:49480 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:49496 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:40516 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:11:30 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:40618 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:40628 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:40644 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:40748 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:11:35 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:48710 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:48712 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:48732 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:11:41 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:48918 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:48940 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:48950 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:48968 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:11:47 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:56410 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:56434 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:56450 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:56488 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:11:52 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:56606 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:56626 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:56632 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:56648 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:11:58 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:59440 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:59452 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:59486 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:59500 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:12:04 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:59638 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:59644 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:59658 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:59702 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:12:09 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:55732 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:55802 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:55806 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:55836 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:12:14 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:56020 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:56054 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:56078 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:56092 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:12:19 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:35236 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:35262 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:35278 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:35300 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:12:25 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:48670 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:48716 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:48798 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:48806 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:12:31 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:48954 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:48966 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:48988 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:49020 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:12:38 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:38818 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:38848 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:38858 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:38870 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:12:43 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:44774 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:44778 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:44798 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:44824 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:12:48 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:45032 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:45048 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:45050 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:45072 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:12:53 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:36302 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:36320 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:36336 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:36416 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:12:59 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:36706 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:36794 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:36810 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:13:04 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:36904 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:38534 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:38548 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:13:09 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:38568 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:38622 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:13:15 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:38762 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:38774 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:38782 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:38812 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:13:20 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:39494 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:39496 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:39544 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:39574 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:13:27 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:51254 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:51298 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:51338 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:51362 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:13:33 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:51500 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:51538 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:51554 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:51568 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:13:39 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:56268 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:56284 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:56382 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:56404 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:13:45 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:47536 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:47548 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:47578 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:47592 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:13:51 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:47754 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:47790 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:47840 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:47880 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:13:57 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:54554 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:54576 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:54616 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:54630 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:14:03 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:47092 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:47104 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:47108 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:47132 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:14:08 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:47300 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:47302 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:47346 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:47356 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:14:14 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:35076 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:35080 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:35114 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:35134 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:14:20 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:35302 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:35336 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:35396 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:35430 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:14:27 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:33006 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:33032 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:33070 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:33088 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:14:32 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:54336 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:54322 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:54376 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:54402 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:14:39 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:54610 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:54624 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:54680 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:54694 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:14:45 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:37984 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:37996 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:38022 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:38026 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:14:51 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:38304 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:38318 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:38330 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:38360 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:14:56 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:56082 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:56096 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:56150 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:56152 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:15:02 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:56308 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:56324 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:56388 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:52614 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:15:08 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:52810 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:52812 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:52826 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:52846 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:15:13 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:38416 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:38442 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:38478 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:15:19 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:38554 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:38722 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:15:25 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:38734 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:38754 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:60932 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:32808 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:15:30 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:32826 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:32872 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:32978 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:32998 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:15:35 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:42946 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:42972 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:42978 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:15:41 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:43110 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:43136 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:43282 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:43370 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:15:46 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:40590 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:40602 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:40690 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:40772 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:15:52 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:40878 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:40932 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:41046 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:40112 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:15:57 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:40212 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:40230 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:40274 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:40414 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:16:02 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:40466 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:40482 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:40628 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:16:08 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:36450 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:36670 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:36672 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:36690 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:16:13 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:36804 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:56080 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:56108 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:56122 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:16:18 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:56158 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:56418 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:56424 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:56454 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:16:24 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:56580 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:51568 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:51574 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:51608 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:16:29 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:51630 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:16:34 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:51852 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:51884 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:51898 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:39168 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:16:39 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:39356 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:39384 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:39400 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:39474 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:39676 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:39696 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:16:45 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:39768 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:33262 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:16:52 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:33478 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:33488 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:33506 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:33526 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:16:57 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:34666 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:34692 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:34714 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:34744 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:17:03 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:34960 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:34978 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:35022 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:35072 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:17:08 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:37192 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:37202 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:37272 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:37302 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:17:14 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:37500 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:37538 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:37566 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:37582 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:42964 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:17:20 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:43012 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:43038 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:43050 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:17:26 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:40930 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:40988 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:41002 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:41018 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:17:32 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:41330 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:41350 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:41368 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:41400 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:17:38 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:53606 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:53638 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:53718 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:53774 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:17:44 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:53960 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:53978 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:54022 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:54072 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:17:49 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:51794 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:51822 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:51900 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:51956 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [04/Dec/2026:07:17:54 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-db-1  | 2026-12-04 07:17:54.672 UTC [1] LOG:  received fast shutdown request
+identity-db-1  | 2026-12-04 07:17:54.673 UTC [1] LOG:  aborting any active transactions
+identity-db-1  | 2026-12-04 07:17:54.673 UTC [71] FATAL:  terminating connection due to administrator command
+identity-db-1  | 2026-12-04 07:17:54.673 UTC [70] FATAL:  terminating connection due to administrator command
+identity-db-1  | 2026-12-04 07:17:54.675 UTC [1] LOG:  background worker "logical replication launcher" (PID 64) exited with exit code 1
+identity-db-1  | 2026-12-04 07:17:54.676 UTC [59] LOG:  shutting down
+identity-db-1  | 2026-12-04 07:17:54.677 UTC [59] LOG:  checkpoint starting: shutdown immediate
+identity-db-1  | 2026-12-04 07:17:54.680 UTC [59] LOG:  checkpoint complete: wrote 0 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.004 s; sync files=0, longest=0.000 s, average=0.000 s; distance=0 kB, estimate=477 kB; lsn=0/199A620, redo lsn=0/199A620
+identity-db-1  | 2026-12-04 07:17:54.682 UTC [1] LOG:  database system is shut down
+identity-1     | 2026-12-04 08:17:54,687 events ERROR publishing failed; trying again
+identity-1     | Traceback (most recent call last):
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 1402, in _checkout
+identity-1     |     raise exc.InvalidatePoolError()
+identity-1     | sqlalchemy.exc.InvalidatePoolError: ()
+identity-1     | 
+identity-1     | During handling of the above exception, another exception occurred:
+identity-1     | 
+identity-1     | Traceback (most recent call last):
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 154, in __init__
+identity-1     |     self._dbapi_connection = engine.raw_connection()
+identity-1     |                              ~~~~~~~~~~~~~~~~~~~~~^^
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 3303, in raw_connection
+identity-1     |     return self.pool.connect()
+identity-1     |            ~~~~~~~~~~~~~~~~~^^
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 460, in connect
+identity-1     |     return _ConnectionFairy._checkout(self)
+identity-1     |            ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 1436, in _checkout
+identity-1     |     with util.safe_reraise():
+identity-1     |          ~~~~~~~~~~~~~~~~~^^
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+identity-1     |     raise exc_value.with_traceback(exc_tb)
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 1433, in _checkout
+identity-1     |     fairy._connection_record.get_connection()
+identity-1     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 879, in get_connection
+identity-1     |     self.__connect()
+identity-1     |     ~~~~~~~~~~~~~~^^
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 947, in __connect
+identity-1     |     with util.safe_reraise():
+identity-1     |          ~~~~~~~~~~~~~~~~~^^
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+identity-1     |     raise exc_value.with_traceback(exc_tb)
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 943, in __connect
+identity-1     |     self.dbapi_connection = connection = pool._invoke_creator(self)
+identity-1     |                                          ~~~~~~~~~~~~~~~~~~~~^^^^^^
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/create.py", line 645, in connect
+identity-1     |     return dialect.connect(*cargs_tup, **cparams)
+identity-1     |            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 869, in connect
+identity-1     |     return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+identity-1     |            ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/psycopg/connection.py", line 126, in connect
+identity-1     |     raise last_ex.with_traceback(None)
+identity-1     | psycopg.OperationalError: connection failed: connection to server at "10.89.24.4", port 5432 failed: Connection refused
+identity-1     | 	Is the server running on that host and accepting TCP/IP connections?
+identity-1     | 
+identity-1     | The above exception was the direct cause of the following exception:
+identity-1     | 
+identity-1     | Traceback (most recent call last):
+identity-1     |   File "/srv/st_common/events.py", line 114, in _publisher
+identity-1     |     rows = await asyncio.to_thread(_pending)
+identity-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/usr/local/lib/python3.13/asyncio/threads.py", line 26, in to_thread
+identity-1     |     return await loop.run_in_executor(None, func_call)
+identity-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/usr/local/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+identity-1     |     result = self.fn(*self.args, **self.kwargs)
+identity-1     |   File "/srv/st_common/events.py", line 63, in _pending
+identity-1     |     return db.execute(
+identity-1     |            ~~~~~~~~~~^
+identity-1     |         select(outbox.c.seq, outbox.c.event_id, outbox.c.type, outbox.c.data)
+identity-1     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |         .where(outbox.c.published_at.is_(None)).order_by(outbox.c.seq).limit(100)
+identity-1     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |     ).all()
+identity-1     |     ^
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 2555, in execute
+identity-1     |     return self._execute_internal(
+identity-1     |            ~~~~~~~~~~~~~~~~~~~~~~^
+identity-1     |         statement,
+identity-1     |         ^^^^^^^^^^
+identity-1     |     ...<4 lines>...
+identity-1     |         _add_event=_add_event,
+identity-1     |         ^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |     )
+identity-1     |     ^
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 2432, in _execute_internal
+identity-1     |     conn = self._connection_for_bind(bind)
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 2255, in _connection_for_bind
+identity-1     |     return trans._connection_for_bind(engine, execution_options)
+identity-1     |            ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction._connection_for_bind>", line 2, in _connection_for_bind
+identity-1     |     return target(fn, self, bind, execution_options)
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+identity-1     |     ret_value = fn(self, *arg, **kw)
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 1282, in _connection_for_bind
+identity-1     |     conn = bind.connect()
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 3279, in connect
+identity-1     |     return self._connection_cls(self)
+identity-1     |            ~~~~~~~~~~~~~~~~~~~~^^^^^^
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 156, in __init__
+identity-1     |     Connection._handle_dbapi_exception_noconnection(
+identity-1     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+identity-1     |         err, dialect, engine
+identity-1     |         ^^^^^^^^^^^^^^^^^^^^
+identity-1     |     )
+identity-1     |     ^
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 2436, in _handle_dbapi_exception_noconnection
+identity-1     |     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 154, in __init__
+identity-1     |     self._dbapi_connection = engine.raw_connection()
+identity-1     |                              ~~~~~~~~~~~~~~~~~~~~~^^
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 3303, in raw_connection
+identity-1     |     return self.pool.connect()
+identity-1     |            ~~~~~~~~~~~~~~~~~^^
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 460, in connect
+identity-1     |     return _ConnectionFairy._checkout(self)
+identity-1     |            ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 1436, in _checkout
+identity-1     |     with util.safe_reraise():
+identity-1     |          ~~~~~~~~~~~~~~~~~^^
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+identity-1     |     raise exc_value.with_traceback(exc_tb)
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 1433, in _checkout
+identity-1     |     fairy._connection_record.get_connection()
+identity-1     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 879, in get_connection
+identity-1     |     self.__connect()
+identity-1     |     ~~~~~~~~~~~~~~^^
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 947, in __connect
+identity-1     |     with util.safe_reraise():
+identity-1     |          ~~~~~~~~~~~~~~~~~^^
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+identity-1     |     raise exc_value.with_traceback(exc_tb)
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 943, in __connect
+identity-1     |     self.dbapi_connection = connection = pool._invoke_creator(self)
+identity-1     |                                          ~~~~~~~~~~~~~~~~~~~~^^^^^^
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/create.py", line 645, in connect
+identity-1     |     return dialect.connect(*cargs_tup, **cparams)
+identity-1     |            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 869, in connect
+identity-1     |     return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+identity-1     |            ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/psycopg/connection.py", line 126, in connect
+identity-1     |     raise last_ex.with_traceback(None)
+identity-1     | sqlalchemy.exc.OperationalError: (psycopg.OperationalError) connection failed: connection to server at "10.89.24.4", port 5432 failed: Connection refused
+identity-1     | 	Is the server running on that host and accepting TCP/IP connections?
+identity-1     | (Background on this error at: https://sqlalche.me/e/21/e3q8)
+[Kidentity-db-1 exited with code 0
+messages-db-1  | 2026-12-04 07:17:54.821 UTC [1] LOG:  received fast shutdown request
+messages-db-1  | 2026-12-04 07:17:54.822 UTC [1] LOG:  aborting any active transactions
+messages-db-1  | 2026-12-04 07:17:54.822 UTC [71] FATAL:  terminating connection due to administrator command
+messages-db-1  | 2026-12-04 07:17:54.822 UTC [70] FATAL:  terminating connection due to administrator command
+messages-db-1  | 2026-12-04 07:17:54.823 UTC [1] LOG:  background worker "logical replication launcher" (PID 64) exited with exit code 1
+messages-db-1  | 2026-12-04 07:17:54.824 UTC [59] LOG:  shutting down
+messages-db-1  | 2026-12-04 07:17:54.824 UTC [59] LOG:  checkpoint starting: shutdown immediate
+messages-db-1  | 2026-12-04 07:17:54.827 UTC [59] LOG:  checkpoint complete: wrote 0 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.004 s; sync files=0, longest=0.000 s, average=0.000 s; distance=0 kB, estimate=495 kB; lsn=0/199F3B0, redo lsn=0/199F3B0
+messages-db-1  | 2026-12-04 07:17:54.830 UTC [1] LOG:  database system is shut down
+nats-1         | [1] 2026/12/04 07:17:54.916046 [INF] Trapped "terminated" signal
+nats-1         | [1] 2026/12/04 07:17:54.966899 [INF] Initiating Shutdown...
+nats-1         | [1] 2026/12/04 07:17:54.966915 [INF] Initiating JetStream Shutdown...
+nats-1         | [1] 2026/12/04 07:17:54.967042 [INF] JetStream Shutdown
+nats-1         | [1] 2026/12/04 07:17:54.967244 [INF] Server Exiting..
+identity-1     | 2026-12-04 08:17:54,967 nats.aio.client ERROR nats: encountered error
+identity-1     | nats.errors.UnexpectedEOF: nats: unexpected EOF
+school-1       | 2026-12-04 08:17:54,967 nats.aio.client ERROR nats: encountered error
+school-1       | nats.errors.UnexpectedEOF: nats: unexpected EOF
+messages-1     | 2026-12-04 08:17:54,967 nats.aio.client ERROR nats: encountered error
+messages-1     | nats.errors.UnexpectedEOF: nats: unexpected EOF
+billing-1      | 2026-12-04 08:17:54,968 nats.aio.client ERROR nats: encountered error
+billing-1      | nats.errors.UnexpectedEOF: nats: unexpected EOF
+identity-1     | 2026-12-04 08:17:54,969 nats.aio.client ERROR nats: encountered error
+identity-1     | Traceback (most recent call last):
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/nats/aio/client.py", line 1608, in _select_next_server
+identity-1     |     await self._connect_to_server(s)
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/nats/aio/client.py", line 1577, in _connect_to_server
+identity-1     |     await self._transport.connect(
+identity-1     |     ...<3 lines>...
+identity-1     |     )
+identity-1     |   File "/usr/local/lib/python3.13/site-packages/nats/aio/transport.py", line 117, in connect
+identity-1     |     r, w = await asyncio.wait_for(
+identity-1     |            ^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |     ...<6 lines>...
+identity-1     |     )
+identity-1     |     ^
+identity-1     |   File "/usr/local/lib/python3.13/asyncio/tasks.py", line 514, in wait_for
+identity-1     |     return await fut
+identity-1     |            ^^^^^^^^^
+identity-1     |   File "/usr/local/lib/python3.13/asyncio/streams.py", line 48, in open_connection
+identity-1     |     transport, _ = await loop.create_connection(
+identity-1     |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |         lambda: protocol, host, port, **kwds)
+identity-1     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/usr/local/lib/python3.13/asyncio/base_events.py", line 1172, in create_connection
+identity-1     |     raise exceptions[0]
+identity-1     |   File "/usr/local/lib/python3.13/asyncio/base_events.py", line 1147, in create_connection
+identity-1     |     sock = await self._connect_sock(
+identity-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |         exceptions, addrinfo, laddr_infos)
+identity-1     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/usr/local/lib/python3.13/asyncio/base_events.py", line 1046, in _connect_sock
+identity-1     |     await self.sock_connect(sock, address)
+identity-1     |   File "/usr/local/lib/python3.13/asyncio/selector_events.py", line 643, in sock_connect
+identity-1     |     return await fut
+identity-1     |            ^^^^^^^^^
+identity-1     |   File "/usr/local/lib/python3.13/asyncio/selector_events.py", line 683, in _sock_connect_cb
+identity-1     |     raise OSError(err, f'Connect call failed {address}')
+identity-1     | ConnectionRefusedError: [Errno 111] Connect call failed ('10.89.22.7', 4222)
+messages-1     | 2026-12-04 08:17:54,969 nats.aio.client ERROR nats: encountered error
+school-1       | 2026-12-04 08:17:54,969 nats.aio.client ERROR nats: encountered error
+school-1       | Traceback (most recent call last):
+school-1       |   File "/usr/local/lib/python3.13/site-packages/nats/aio/client.py", line 1608, in _select_next_server
+school-1       |     await self._connect_to_server(s)
+school-1       |   File "/usr/local/lib/python3.13/site-packages/nats/aio/client.py", line 1577, in _connect_to_server
+school-1       |     await self._transport.connect(
+billing-1      | 2026-12-04 08:17:54,970 nats.aio.client ERROR nats: encountered error
+billing-1      | Traceback (most recent call last):
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/nats/aio/client.py", line 1608, in _select_next_server
+billing-1      |     await self._connect_to_server(s)
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/nats/aio/client.py", line 1577, in _connect_to_server
+billing-1      |     await self._transport.connect(
+billing-1      |     ...<3 lines>...
+billing-1      |     )
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/nats/aio/transport.py", line 117, in connect
+billing-1      |     r, w = await asyncio.wait_for(
+billing-1      |            ^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |     ...<6 lines>...
+billing-1      |     )
+billing-1      |     ^
+messages-1     | Traceback (most recent call last):
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/nats/aio/client.py", line 1608, in _select_next_server
+messages-1     |     await self._connect_to_server(s)
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/nats/aio/client.py", line 1577, in _connect_to_server
+messages-1     |     await self._transport.connect(
+messages-1     |     ...<3 lines>...
+messages-1     |     )
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/nats/aio/transport.py", line 117, in connect
+messages-1     |     r, w = await asyncio.wait_for(
+messages-1     |            ^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |     ...<6 lines>...
+messages-1     |     )
+messages-1     |     ^
+messages-1     |   File "/usr/local/lib/python3.13/asyncio/tasks.py", line 514, in wait_for
+messages-1     |     return await fut
+messages-1     |            ^^^^^^^^^
+school-1       |     ...<3 lines>...
+school-1       |     )
+school-1       |   File "/usr/local/lib/python3.13/site-packages/nats/aio/transport.py", line 117, in connect
+school-1       |     r, w = await asyncio.wait_for(
+school-1       |            ^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |     ...<6 lines>...
+school-1       |     )
+school-1       |     ^
+messages-1     |   File "/usr/local/lib/python3.13/asyncio/streams.py", line 48, in open_connection
+messages-1     |     transport, _ = await loop.create_connection(
+messages-1     |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |         lambda: protocol, host, port, **kwds)
+messages-1     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/usr/local/lib/python3.13/asyncio/tasks.py", line 514, in wait_for
+billing-1      |     return await fut
+billing-1      |            ^^^^^^^^^
+billing-1      |   File "/usr/local/lib/python3.13/asyncio/streams.py", line 48, in open_connection
+billing-1      |     transport, _ = await loop.create_connection(
+billing-1      |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |         lambda: protocol, host, port, **kwds)
+billing-1      |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/usr/local/lib/python3.13/asyncio/base_events.py", line 1172, in create_connection
+billing-1      |     raise exceptions[0]
+billing-1      |   File "/usr/local/lib/python3.13/asyncio/base_events.py", line 1147, in create_connection
+school-1       |   File "/usr/local/lib/python3.13/asyncio/tasks.py", line 514, in wait_for
+school-1       |     return await fut
+school-1       |            ^^^^^^^^^
+messages-1     |   File "/usr/local/lib/python3.13/asyncio/base_events.py", line 1172, in create_connection
+messages-1     |     raise exceptions[0]
+messages-1     |   File "/usr/local/lib/python3.13/asyncio/base_events.py", line 1147, in create_connection
+messages-1     |     sock = await self._connect_sock(
+messages-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |     sock = await self._connect_sock(
+billing-1      |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |         exceptions, addrinfo, laddr_infos)
+billing-1      |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/usr/local/lib/python3.13/asyncio/base_events.py", line 1046, in _connect_sock
+billing-1      |     await self.sock_connect(sock, address)
+billing-1      |   File "/usr/local/lib/python3.13/asyncio/selector_events.py", line 643, in sock_connect
+billing-1      |     return await fut
+messages-1     |         exceptions, addrinfo, laddr_infos)
+messages-1     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/usr/local/lib/python3.13/asyncio/base_events.py", line 1046, in _connect_sock
+messages-1     |     await self.sock_connect(sock, address)
+messages-1     |   File "/usr/local/lib/python3.13/asyncio/selector_events.py", line 643, in sock_connect
+messages-1     |     return await fut
+messages-1     |            ^^^^^^^^^
+messages-1     |   File "/usr/local/lib/python3.13/asyncio/selector_events.py", line 683, in _sock_connect_cb
+messages-1     |     raise OSError(err, f'Connect call failed {address}')
+messages-1     | ConnectionRefusedError: [Errno 111] Connect call failed ('10.89.22.7', 4222)
+billing-1      |            ^^^^^^^^^
+billing-1      |   File "/usr/local/lib/python3.13/asyncio/selector_events.py", line 683, in _sock_connect_cb
+billing-1      |     raise OSError(err, f'Connect call failed {address}')
+billing-1      | ConnectionRefusedError: [Errno 111] Connect call failed ('10.89.22.7', 4222)
+school-1       |   File "/usr/local/lib/python3.13/asyncio/streams.py", line 48, in open_connection
+school-1       |     transport, _ = await loop.create_connection(
+school-1       |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |         lambda: protocol, host, port, **kwds)
+school-1       |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/usr/local/lib/python3.13/asyncio/base_events.py", line 1172, in create_connection
+school-1       |     raise exceptions[0]
+school-1       |   File "/usr/local/lib/python3.13/asyncio/base_events.py", line 1147, in create_connection
+school-1       |     sock = await self._connect_sock(
+school-1       |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |         exceptions, addrinfo, laddr_infos)
+school-1       |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/usr/local/lib/python3.13/asyncio/base_events.py", line 1046, in _connect_sock
+school-1       |     await self.sock_connect(sock, address)
+school-1       |   File "/usr/local/lib/python3.13/asyncio/selector_events.py", line 643, in sock_connect
+school-1       |     return await fut
+school-1       |            ^^^^^^^^^
+school-1       |   File "/usr/local/lib/python3.13/asyncio/selector_events.py", line 683, in _sock_connect_cb
+school-1       |     raise OSError(err, f'Connect call failed {address}')
+school-1       | ConnectionRefusedError: [Errno 111] Connect call failed ('10.89.22.7', 4222)
+messages-1     | 2026-12-04 08:17:55,006 events ERROR publishing failed; trying again
+messages-1     | Traceback (most recent call last):
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 1402, in _checkout
+messages-1     |     raise exc.InvalidatePoolError()
+messages-1     | sqlalchemy.exc.InvalidatePoolError: ()
+messages-1     | 
+messages-1     | During handling of the above exception, another exception occurred:
+messages-1     | 
+messages-1     | Traceback (most recent call last):
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 154, in __init__
+messages-1     |     self._dbapi_connection = engine.raw_connection()
+messages-1     |                              ~~~~~~~~~~~~~~~~~~~~~^^
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 3303, in raw_connection
+messages-1     |     return self.pool.connect()
+messages-1     |            ~~~~~~~~~~~~~~~~~^^
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 460, in connect
+messages-1     |     return _ConnectionFairy._checkout(self)
+messages-1     |            ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 1436, in _checkout
+messages-1     |     with util.safe_reraise():
+messages-1     |          ~~~~~~~~~~~~~~~~~^^
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+messages-1     |     raise exc_value.with_traceback(exc_tb)
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 1433, in _checkout
+messages-1     |     fairy._connection_record.get_connection()
+messages-1     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 879, in get_connection
+messages-1     |     self.__connect()
+messages-1     |     ~~~~~~~~~~~~~~^^
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 947, in __connect
+messages-1     |     with util.safe_reraise():
+messages-1     |          ~~~~~~~~~~~~~~~~~^^
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+messages-1     |     raise exc_value.with_traceback(exc_tb)
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 943, in __connect
+messages-1     |     self.dbapi_connection = connection = pool._invoke_creator(self)
+messages-1     |                                          ~~~~~~~~~~~~~~~~~~~~^^^^^^
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/create.py", line 645, in connect
+messages-1     |     return dialect.connect(*cargs_tup, **cparams)
+messages-1     |            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 869, in connect
+messages-1     |     return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+messages-1     |            ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/psycopg/connection.py", line 100, in connect
+messages-1     |     attempts = conninfo_attempts(params)
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/psycopg/_conninfo_attempts.py", line 55, in conninfo_attempts
+messages-1     |     raise last_exc
+messages-1     | psycopg.OperationalError: failed to resolve host 'messages-db': [Errno -2] Name or service not known
+messages-1     | 
+messages-1     | The above exception was the direct cause of the following exception:
+messages-1     | 
+messages-1     | Traceback (most recent call last):
+messages-1     |   File "/srv/st_common/events.py", line 114, in _publisher
+messages-1     |     rows = await asyncio.to_thread(_pending)
+messages-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/usr/local/lib/python3.13/asyncio/threads.py", line 26, in to_thread
+messages-1     |     return await loop.run_in_executor(None, func_call)
+messages-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/usr/local/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+messages-1     |     result = self.fn(*self.args, **self.kwargs)
+messages-1     |   File "/srv/st_common/events.py", line 63, in _pending
+messages-1     |     return db.execute(
+messages-1     |            ~~~~~~~~~~^
+messages-1     |         select(outbox.c.seq, outbox.c.event_id, outbox.c.type, outbox.c.data)
+messages-1     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |         .where(outbox.c.published_at.is_(None)).order_by(outbox.c.seq).limit(100)
+messages-1     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |     ).all()
+messages-1     |     ^
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 2555, in execute
+messages-1     |     return self._execute_internal(
+messages-1     |            ~~~~~~~~~~~~~~~~~~~~~~^
+messages-1     |         statement,
+messages-1     |         ^^^^^^^^^^
+messages-1     |     ...<4 lines>...
+messages-1     |         _add_event=_add_event,
+messages-1     |         ^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |     )
+messages-1     |     ^
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 2432, in _execute_internal
+messages-1     |     conn = self._connection_for_bind(bind)
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 2255, in _connection_for_bind
+messages-1     |     return trans._connection_for_bind(engine, execution_options)
+messages-1     |            ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction._connection_for_bind>", line 2, in _connection_for_bind
+messages-1     |     return target(fn, self, bind, execution_options)
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+messages-1     |     ret_value = fn(self, *arg, **kw)
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 1282, in _connection_for_bind
+messages-1     |     conn = bind.connect()
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 3279, in connect
+messages-1     |     return self._connection_cls(self)
+messages-1     |            ~~~~~~~~~~~~~~~~~~~~^^^^^^
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 156, in __init__
+messages-1     |     Connection._handle_dbapi_exception_noconnection(
+messages-1     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+messages-1     |         err, dialect, engine
+messages-1     |         ^^^^^^^^^^^^^^^^^^^^
+messages-1     |     )
+messages-1     |     ^
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 2436, in _handle_dbapi_exception_noconnection
+messages-1     |     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 154, in __init__
+messages-1     |     self._dbapi_connection = engine.raw_connection()
+messages-1     |                              ~~~~~~~~~~~~~~~~~~~~~^^
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 3303, in raw_connection
+messages-1     |     return self.pool.connect()
+messages-1     |            ~~~~~~~~~~~~~~~~~^^
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 460, in connect
+messages-1     |     return _ConnectionFairy._checkout(self)
+messages-1     |            ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 1436, in _checkout
+messages-1     |     with util.safe_reraise():
+messages-1     |          ~~~~~~~~~~~~~~~~~^^
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+messages-1     |     raise exc_value.with_traceback(exc_tb)
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 1433, in _checkout
+messages-1     |     fairy._connection_record.get_connection()
+messages-1     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 879, in get_connection
+messages-1     |     self.__connect()
+messages-1     |     ~~~~~~~~~~~~~~^^
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 947, in __connect
+messages-1     |     with util.safe_reraise():
+messages-1     |          ~~~~~~~~~~~~~~~~~^^
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+messages-1     |     raise exc_value.with_traceback(exc_tb)
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 943, in __connect
+messages-1     |     self.dbapi_connection = connection = pool._invoke_creator(self)
+messages-1     |                                          ~~~~~~~~~~~~~~~~~~~~^^^^^^
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/create.py", line 645, in connect
+messages-1     |     return dialect.connect(*cargs_tup, **cparams)
+messages-1     |            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 869, in connect
+messages-1     |     return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+messages-1     |            ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/psycopg/connection.py", line 100, in connect
+messages-1     |     attempts = conninfo_attempts(params)
+messages-1     |   File "/usr/local/lib/python3.13/site-packages/psycopg/_conninfo_attempts.py", line 55, in conninfo_attempts
+messages-1     |     raise last_exc
+messages-1     | sqlalchemy.exc.OperationalError: (psycopg.OperationalError) failed to resolve host 'messages-db': [Errno -2] Name or service not known
+messages-1     | (Background on this error at: https://sqlalche.me/e/21/e3q8)
+billing-db-1   | 2026-12-04 07:17:55.038 UTC [1] LOG:  received fast shutdown request
+billing-db-1   | 2026-12-04 07:17:55.039 UTC [1] LOG:  aborting any active transactions
+billing-db-1   | 2026-12-04 07:17:55.039 UTC [72] FATAL:  terminating connection due to administrator command
+billing-db-1   | 2026-12-04 07:17:55.039 UTC [71] FATAL:  terminating connection due to administrator command
+billing-db-1   | 2026-12-04 07:17:55.040 UTC [1] LOG:  background worker "logical replication launcher" (PID 65) exited with exit code 1
+billing-db-1   | 2026-12-04 07:17:55.041 UTC [60] LOG:  shutting down
+billing-db-1   | 2026-12-04 07:17:55.041 UTC [60] LOG:  checkpoint starting: shutdown immediate
+billing-db-1   | 2026-12-04 07:17:55.044 UTC [60] LOG:  checkpoint complete: wrote 0 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.004 s; sync files=0, longest=0.000 s, average=0.000 s; distance=0 kB, estimate=796 kB; lsn=0/19F2F20, redo lsn=0/19F2F20
+billing-db-1   | 2026-12-04 07:17:55.047 UTC [1] LOG:  database system is shut down
+[Kmessages-db-1 exited with code 0
+[Knats-1 exited with code 0
+billing-1      | 2026-12-04 08:17:55,092 events ERROR publishing failed; trying again
+billing-1      | Traceback (most recent call last):
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 1402, in _checkout
+billing-1      |     raise exc.InvalidatePoolError()
+billing-1      | sqlalchemy.exc.InvalidatePoolError: ()
+billing-1      | 
+billing-1      | During handling of the above exception, another exception occurred:
+billing-1      | 
+billing-1      | Traceback (most recent call last):
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 154, in __init__
+billing-1      |     self._dbapi_connection = engine.raw_connection()
+billing-1      |                              ~~~~~~~~~~~~~~~~~~~~~^^
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 3303, in raw_connection
+billing-1      |     return self.pool.connect()
+billing-1      |            ~~~~~~~~~~~~~~~~~^^
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 460, in connect
+billing-1      |     return _ConnectionFairy._checkout(self)
+billing-1      |            ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 1436, in _checkout
+billing-1      |     with util.safe_reraise():
+billing-1      |          ~~~~~~~~~~~~~~~~~^^
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+billing-1      |     raise exc_value.with_traceback(exc_tb)
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 1433, in _checkout
+billing-1      |     fairy._connection_record.get_connection()
+billing-1      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 879, in get_connection
+billing-1      |     self.__connect()
+billing-1      |     ~~~~~~~~~~~~~~^^
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 947, in __connect
+billing-1      |     with util.safe_reraise():
+billing-1      |          ~~~~~~~~~~~~~~~~~^^
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+billing-1      |     raise exc_value.with_traceback(exc_tb)
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 943, in __connect
+billing-1      |     self.dbapi_connection = connection = pool._invoke_creator(self)
+billing-1      |                                          ~~~~~~~~~~~~~~~~~~~~^^^^^^
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/create.py", line 645, in connect
+billing-1      |     return dialect.connect(*cargs_tup, **cparams)
+billing-1      |            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 869, in connect
+billing-1      |     return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+billing-1      |            ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/psycopg/connection.py", line 100, in connect
+billing-1      |     attempts = conninfo_attempts(params)
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/psycopg/_conninfo_attempts.py", line 55, in conninfo_attempts
+billing-1      |     raise last_exc
+billing-1      | psycopg.OperationalError: failed to resolve host 'billing-db': [Errno -2] Name or service not known
+billing-1      | 
+billing-1      | The above exception was the direct cause of the following exception:
+billing-1      | 
+billing-1      | Traceback (most recent call last):
+billing-1      |   File "/srv/st_common/events.py", line 114, in _publisher
+billing-1      |     rows = await asyncio.to_thread(_pending)
+billing-1      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/usr/local/lib/python3.13/asyncio/threads.py", line 26, in to_thread
+billing-1      |     return await loop.run_in_executor(None, func_call)
+billing-1      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/usr/local/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+billing-1      |     result = self.fn(*self.args, **self.kwargs)
+billing-1      |   File "/srv/st_common/events.py", line 63, in _pending
+billing-1      |     return db.execute(
+billing-1      |            ~~~~~~~~~~^
+billing-1      |         select(outbox.c.seq, outbox.c.event_id, outbox.c.type, outbox.c.data)
+billing-1      |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |         .where(outbox.c.published_at.is_(None)).order_by(outbox.c.seq).limit(100)
+billing-1      |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |     ).all()
+billing-1      |     ^
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 2555, in execute
+billing-1      |     return self._execute_internal(
+billing-1      |            ~~~~~~~~~~~~~~~~~~~~~~^
+billing-1      |         statement,
+billing-1      |         ^^^^^^^^^^
+billing-1      |     ...<4 lines>...
+billing-1      |         _add_event=_add_event,
+billing-1      |         ^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |     )
+billing-1      |     ^
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 2432, in _execute_internal
+billing-1      |     conn = self._connection_for_bind(bind)
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 2255, in _connection_for_bind
+billing-1      |     return trans._connection_for_bind(engine, execution_options)
+billing-1      |            ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction._connection_for_bind>", line 2, in _connection_for_bind
+billing-1      |     return target(fn, self, bind, execution_options)
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+billing-1      |     ret_value = fn(self, *arg, **kw)
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 1282, in _connection_for_bind
+billing-1      |     conn = bind.connect()
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 3279, in connect
+billing-1      |     return self._connection_cls(self)
+billing-1      |            ~~~~~~~~~~~~~~~~~~~~^^^^^^
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 156, in __init__
+billing-1      |     Connection._handle_dbapi_exception_noconnection(
+billing-1      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+billing-1      |         err, dialect, engine
+billing-1      |         ^^^^^^^^^^^^^^^^^^^^
+billing-1      |     )
+billing-1      |     ^
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 2436, in _handle_dbapi_exception_noconnection
+billing-1      |     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 154, in __init__
+billing-1      |     self._dbapi_connection = engine.raw_connection()
+billing-1      |                              ~~~~~~~~~~~~~~~~~~~~~^^
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 3303, in raw_connection
+billing-1      |     return self.pool.connect()
+billing-1      |            ~~~~~~~~~~~~~~~~~^^
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 460, in connect
+billing-1      |     return _ConnectionFairy._checkout(self)
+billing-1      |            ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 1436, in _checkout
+billing-1      |     with util.safe_reraise():
+billing-1      |          ~~~~~~~~~~~~~~~~~^^
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+billing-1      |     raise exc_value.with_traceback(exc_tb)
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 1433, in _checkout
+billing-1      |     fairy._connection_record.get_connection()
+billing-1      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 879, in get_connection
+billing-1      |     self.__connect()
+billing-1      |     ~~~~~~~~~~~~~~^^
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 947, in __connect
+billing-1      |     with util.safe_reraise():
+billing-1      |          ~~~~~~~~~~~~~~~~~^^
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+billing-1      |     raise exc_value.with_traceback(exc_tb)
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 943, in __connect
+billing-1      |     self.dbapi_connection = connection = pool._invoke_creator(self)
+billing-1      |                                          ~~~~~~~~~~~~~~~~~~~~^^^^^^
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/create.py", line 645, in connect
+billing-1      |     return dialect.connect(*cargs_tup, **cparams)
+billing-1      |            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 869, in connect
+billing-1      |     return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+billing-1      |            ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/psycopg/connection.py", line 100, in connect
+billing-1      |     attempts = conninfo_attempts(params)
+billing-1      |   File "/usr/local/lib/python3.13/site-packages/psycopg/_conninfo_attempts.py", line 55, in conninfo_attempts
+billing-1      |     raise last_exc
+billing-1      | sqlalchemy.exc.OperationalError: (psycopg.OperationalError) failed to resolve host 'billing-db': [Errno -2] Name or service not known
+billing-1      | (Background on this error at: https://sqlalche.me/e/21/e3q8)
+Error response from daemon: no container with ID 65219e9991d74ba2b82152334c682d8dc6bfbab59245c5115465f4a3a6e8b2a4 found in database: no such container

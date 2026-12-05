@@ -1,0 +1,31 @@
+unit: frontend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/pages/CheckoutPage.tsx, line: 36, why: "builds a JSON POST by hand, as basket.ts also does, although sendJson in pages/admin/send.ts does the same job" }
+      - { file: src/pages/admin/ProductList.tsx, line: 11, why: "repeats inline the error handler already defined as fail two lines above" }
+      - { file: src/pages/admin/ProductForm.tsx, line: 6, why: "the list of product kinds is kept a second time, apart from KIND_TITLES in FrontPage.tsx" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/pages/admin/send.ts, line: 21, why: "a request helper module also holds the admin domain types, so it has two jobs" }
+      - { file: src/basket.ts, line: 74, why: "the basket store also does the HTTP quote request and writes the customer message in addOne" }
+      - { file: src/quote.tsx, line: 23, why: "one module holds both the data hook and the Totals view" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/pages/admin/send.ts, line: 15, why: "the file name send does not suggest that Entry and AdminProduct are defined here" }
+      - { file: src/pages/BasketPage.tsx, line: 29, why: "a map that adds a title is chained into a second map inside the JSX and needs a second read" }
+      - { file: src/pages/admin/ProductForm.tsx, line: 108, why: "the variable name of for a label suffix says little" }
+      - { file: src/pages/admin/ProductForm.tsx, line: 56, why: "single letter e stands for a saved entry here and for a DOM event further down" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/pages/admin/send.ts, line: 11, why: "postJson only forwards to sendJson with a fixed method, a second helper for one job" }
+      - { file: src/pages/BasketPage.tsx, line: 29, why: "an extra pass over the lines only to add a title that could be computed in the one render map" }
+      - { file: src/api.ts, line: 26, why: "ApiError carries a status that no source file reads" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/pages/admin/ProductForm.tsx, line: 158, why: "the fetch in the effect has no cleanup or stale-response guard, unlike useApi and unlike the React docs pattern" }

@@ -1,0 +1,15 @@
+unit: .
+levels:
+  clean: { level: 5, reasons: [] }
+  solid: { level: 5, reasons: [] }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: deploy/k8s/base/init.sh, line: 10, why: "the password is looked up through eval and an escaped variable name built from upper, which needs a second read" }
+      - { file: deploy/k8s/base/init.sh, line: 5, why: "a shell function named psql shadows the psql command, so later calls look plain but carry hidden flags" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: deploy/k8s/base/init.sh, line: 11, why: "the password is pasted into the SQL string instead of using psql variable quoting, so a quote in a password breaks the statement" }
+      - { file: deploy/k8s/base/init.sh, line: 7, why: "the backup password is interpolated straight into CREATE ROLE without SQL quoting through psql variables" }

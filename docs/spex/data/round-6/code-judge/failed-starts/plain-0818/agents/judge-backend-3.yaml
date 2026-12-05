@@ -1,0 +1,31 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: school/school_app/routes/office.py, line: 11, why: "User is imported and never used in this module" }
+      - { file: school/school_app/routes/office.py, line: 19, why: "MarkBody is imported and never used in this module" }
+      - { file: school/school_app/routes/office.py, line: 3, why: "date is imported a second time as Day, so one module uses two names for the same type" }
+      - { file: billing/billing_app/routes.py, line: 23, why: "the get-or-not-found helper is a copy of the one in school timetable.py instead of shared code" }
+  solid:
+    level: 3
+    reasons:
+      - { file: school/school_app/routes/office.py, line: 22, why: "one router module holds places, terms, teachers, families, joining, timetable, concerts and statistics" }
+      - { file: billing/billing_app/routes.py, line: 423, why: "the route handler holds the card payment rules: session state, payment creation, matching and settling" }
+      - { file: billing/billing_app/routes.py, line: 359, why: "rental and deposit rules live in route handlers, mixed with prices, pay, invoices and parent endpoints in one file" }
+      - { file: school/school_app/timetable.py, line: 22, why: "the generic load-by-id helper sits in the timetable domain module, so unrelated routes depend on timetable to read a family or a concert" }
+      - { file: school/school_app/routes/office.py, line: 385, why: "the waiting-list handler queries slots and computes free group places itself instead of leaving it to joining" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: school/school_app/cli.py, line: 77, why: "build is one very long function with nested helpers and deep loops that creates all kinds of sample data" }
+      - { file: school/school_app/joining.py, line: 20, why: "an Application is named app throughout, which reads as the web application in a FastAPI service" }
+      - { file: billing/billing_app/invoicing.py, line: 54, why: "dense set comprehensions over rows named x, with done, charged and made_up, need a second read" }
+      - { file: school/school_app/timetable.py, line: 87, why: "busy gathers five kinds of reservation in one long function with different ignore rules for each" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: school/school_app/routes/office.py, line: 366, why: "answers are hand-built dicts with no Pydantic response models, so the FastAPI contract does not describe what is returned" }
+      - { file: school/school_app/routes/office.py, line: 32, why: "validation failures leave in FastAPI's default error shape while domain errors use code and params, so the API has two error shapes" }
+      - { file: school/school_app/joining.py, line: 8, why: "domain modules raise AppError, an HTTPException subclass, which ties business rules to the HTTP framework" }

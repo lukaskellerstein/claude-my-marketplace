@@ -1,0 +1,13 @@
+$ cd /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/spex/evidence/defects/work && PYTHONDONTWRITEBYTECODE=1 /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/spex/clean/backend/.venv/bin/python -m pytest -p no:cacheprovider --rootdir . -c /dev/null --timeout=120 -s -q -W ignore test_roo.py -k test_roo3
+(script: work/test_roo.py)
+
+mark attended 200
+before planned {1: ('attended', '')}
+office cancels that day: lessons cancelled = 1
+after cancelled_teacher {1: ('cancelled_teacher', '')}
+ event songthrush.message.requested lesson_cancelled {'student': 'novak 0', 'course': 'Housle', 'date': '2030-09-02', 'time': '15:00'}
+ event songthrush.message.requested lesson_cancelled_sms {'student': 'novak 0', 'course': 'Housle', 'date': '2030-09-02', 'time': '15:00'}
+.
+1 passed, 5 deselected in 0.63s
+
+WRONG: a lesson marked attended became cancelled_teacher, and cancellation email and text were queued for a lesson that was given.

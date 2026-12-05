@@ -1,0 +1,34 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: school/joining.py, line: 146, why: "the HH:MM formatting is written out by hand again, here and in other modules, although school/times.py has text()" }
+      - { file: school/setup_api.py, line: 37, why: "INDIVIDUAL_MINUTES is a constant, but joining, makeups and timetable repeat the literal (30, 45, 60)" }
+      - { file: school/timetable_api.py, line: 194, why: "the query for held places in my_lessons is nearly a copy of held_lesson_ids just above it" }
+  solid:
+    level: 3
+    reasons:
+      - { file: school/joining.py, line: 34, why: "domain logic imports make_place, slot_out and a hook list from the HTTP module timetable_api" }
+      - { file: school/attendance.py, line: 37, why: "untyped global hook lists are filled by other modules at import time, so behavior depends on who was imported" }
+      - { file: billing/invoicing.py, line: 36, why: "ON_CANCEL is a mutable list that payments fills as an import side effect to complete cancel()" }
+      - { file: school/joining.py, line: 66, why: "the apply route does validation, family matching, student creation and application creation in one function" }
+      - { file: school/timetable.py, line: 276, why: "the timetable module also builds the billing event payload with course pricing fields and lesson counts" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: school/concerts.py, line: 168, why: "start is silently set again because model_dump turned it into text; no comment says why the line is there" }
+      - { file: school/timetable.py, line: 368, why: "calendar_changed nests loops over terms, slots, lessons and places with mixed removal, creation and announcing" }
+      - { file: school/timetable_api.py, line: 99, why: "the local name found_ shadows in meaning the imported helper found and says nothing about slots" }
+      - { file: billing/invoicing.py, line: 144, why: "full_price holds the id of the student who pays in full, but the name reads like an amount" }
+  simple:
+    level: 4
+    reasons:
+      - { file: school/timetable.py, line: 35, why: "a registry of booking callbacks with a single user, concerts, where a direct check would do" }
+      - { file: billing/handlers.py, line: 13, why: "a hook list with one subscriber adds indirection between a saved place and the extra invoice" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: school/setup_api.py, line: 64, why: "routes return dict[str, Any] with no response models, so the OpenAPI contract does not describe the data" }
+      - { file: school/joining.py, line: 230, why: "TrialIn.minutes has no bounds in the Pydantic model, so zero or negative lengths pass the edge" }
+      - { file: billing/invoice_api.py, line: 35, why: "the status filter is a free string instead of a Literal, so a wrong value is accepted silently" }

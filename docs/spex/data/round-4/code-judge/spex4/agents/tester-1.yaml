@@ -1,0 +1,122 @@
+tester: 1
+items:
+  - id: W1
+    result: pass
+    observed: 'store page at 127.0.0.1:4611 has the h2 groups Zelené čaje (Gunpowder, Lung Ching, Sencha Kagoshima), Černé čaje (Assam Mokalbari, Darjeeling First Flush, Earl Grey), Oolongy (Da Hong Pao, Tie Guan Yin), Bylinné čaje (Heřmánek, Máta peprná, Rooibos)'
+    evidence: evidence/asked/t1-W1.png
+  - id: W2
+    result: pass
+    observed: 'all 14 cards have an image that loaded (naturalWidth > 0), a short text, a price (for example Lung Ching: 100 g 390 Kč) and a stock label Skladem or Vyprodáno'
+    evidence: evidence/asked/t1-W2.png
+  - id: W3
+    result: pass
+    observed: 'Gunpowder shows 100 g 160 Kč Vyprodáno in red and has no Do košíku button; a forged POST /basket/add product=3 size=100 lands on /basket?notice=unavailable with Toto zboží je vyprodané nebo už není v nabídce. Košík je prázdný.'
+    evidence: evidence/asked/t1-W3.png
+  - id: W4
+    result: pass
+    observed: 'own group Konvice a šálky with Litinová konvice 0,8 l 1 290 Kč, Porcelánový šálek 240 Kč, Skleněná konvice 1 l 690 Kč'
+    evidence: evidence/asked/t1-W4.png
+  - id: W5
+    result: pass
+    observed: 'every price on store, basket, checkout, payment page and mail is in Kč (for example 1 290 Kč, Celkem k úhradě 1 099 Kč); no other currency sign on the store page'
+    evidence: evidence/asked/t1-W5.png
+  - id: W6
+    result: pass
+    observed: 'basket with Lung Ching 100 g, Sencha Kagoshima 100 g, Litinová konvice 0,8 l and Porcelánový šálek (2 240 Kč); Lung Ching amount 1 -> 2 with Změnit (780 Kč, subtotal 2 630 Kč); Odebrat on the teapot removed it (subtotal 1 340 Kč)'
+    evidence: evidence/asked/t1-W6.png
+  - id: W7
+    result: pass
+    observed: 'basket cookie kb_basket is persistent (Max-Age 400 days, expires 2028-01-06), basket items live in the data file with no time limit; a fresh browser context that got only the persistent cookies (as after closing the browser) shows the same basket Lung Ching x2, Sencha, Porcelánový šálek'
+    evidence: evidence/asked/t1-W7.png
+  - id: W8
+    result: pass
+    observed: 'after paid order 2026-0001, /basket says Košík je prázdný.'
+    evidence: evidence/asked/t1-W8.png
+  - id: W9
+    result: fail
+    observed: 'the basket caps the amount (Sencha 9999 -> 24, notice Víc kusů nemáme skladem), but payment does not check stock: two customers each put the 4 Litinová konvice in stock in a basket, both reached the payment page, both paid; orders 2026-0002 and 2026-0003 are both paid, 8 teapots sold with 4 in stock, stock clamps to 0. Also 2 x Earl Grey 250 g paid after the owner set that stock to 1. src/orders.ts:200-214 takeStock uses max(stock - ?, 0) with no check'
+    evidence: evidence/asked/t1-W9.txt
+  - id: W10
+    result: pass
+    observed: 'checkout asks only Jméno a příjmení, Ulice a číslo domu, Město, PSČ, E-mail and terms consent; no sign-in or account; order 2026-0001 paid for Eva Nováková, Korunní 12, 120 00 Praha 2'
+    evidence: evidence/asked/t1-W10.png
+  - id: W11
+    result: pass
+    observed: 'no country field, the form says Zboží posíláme jen v rámci České republiky.; a UK address SW1A 2AA with an injected country=GB is refused with 422 and PSČ má 5 číslic; order records have no country. Note: a German address 80331 München, Deutschland passed the 5-digit check to the payment page (cancelled)'
+    evidence: evidence/asked/t1-W11.png
+  - id: W12
+    result: pass
+    observed: 'Skleněná konvice 690 + Earl Grey 190 + Máta peprná 120 = Mezisoučet 1 000 Kč, Doprava 99 Kč, Celkem k úhradě 1 099 Kč; payment page 1 099 Kč; paid order 2026-0001 subtotal 1000 shipping 99 total 1099'
+    evidence: evidence/asked/t1-W12.png
+  - id: W13
+    result: pass
+    observed: 'Lung Ching 390 + Tie Guan Yin 360 + Rooibos 150 + Heřmánek 110 = Mezisoučet 1 010 Kč, Doprava 0 Kč, Celkem 1 010 Kč; payment page 1 010 Kč; paid as 2026-0002'
+    evidence: evidence/asked/t1-W13.png
+  - id: W14
+    result: pass
+    observed: 'checkout leads to /fake-pay/<id> Testovací platba, Toto je zkušební platební brána. Žádné skutečné peníze se neplatí., buttons Zaplatit and Zrušit platbu; all 182 browser requests went to 127.0.0.1:4611; no account or key asked'
+    evidence: evidence/asked/t1-W14.png
+  - id: W15
+    result: pass
+    observed: 'Zrušit platbu -> /basket?notice=unpaid Platba neproběhla, objednávka není zaplacená. Zboží zůstává v košíku., order stored as cancelled, the old payment link cannot be paid; a payment lost by a restart gives 404 on Zaplatit, no new paid order, basket kept; both times a new checkout paid fine (2026-0001 on 4611, 2026-0005 on the second instance)'
+    evidence: evidence/asked/t1-W15.png
+  - id: W16
+    result: pass
+    observed: 'interface PaymentProvider (name, start, status, pages) in src/payment.ts:18-27; FakePayment implements it in src/fake-payment.ts:15; server takes payment: PaymentProvider (src/server.ts:33) and uses only payment.name/start/status/pages; only src/main.ts:14 creates new FakePayment()'
+    evidence: clean/src/payment.ts:18
+  - id: W17
+    result: pass
+    observed: 'data/outbox/2026-12-02T04-17-38-616Z-MJtKSDm97Od1.eml To: eva.novakova@example.cz, lists Skleněná konvice 1 l, Earl Grey 100 g, Máta peprná 100 g, Mezisoučet 1 000 Kč, Doprava 99 Kč, Celkem zaplaceno 1 099 Kč, address Eva Nováková, Korunní 12, 120 00 Praha 2; exit 0'
+    evidence: evidence/asked/t1-W17.txt
+  - id: W18
+    result: pass
+    observed: 'order 2026-0004 of Earl Grey 100 g x3 and Porcelánový šálek x2: back office stock Earl Grey 100 g 25 -> 22 (50 g and 250 g unchanged), Porcelánový šálek 18 -> 16; earlier Earl Grey 50 g 5 -> 3 and Skleněná konvice 7 -> 5 after order 2026-0001'
+    evidence: evidence/asked/t1-W18.png
+  - id: W19
+    result: pass
+    observed: 'no account and no default password exist (0 accounts in a fresh data file and in the running product); first setup is in the terminal: npm run account -- <email> asks the password twice, hidden, 12+ characters, refuses a password in the command; two accounts jana@ and petr@ made, each signs in in the browser with only her or his own password; admin@kettlebird.cz/admin and the other owner password are refused. No setup page in the browser'
+    evidence: evidence/asked/t1-W19.txt
+  - id: W20
+    result: pass
+    observed: 'without sign-in every GET under /admin (orders, order page, products, new, settings, backup) goes to /admin/sign-in, and POSTs hide, shipped, settings, new product, edit product all go to /admin/sign-in; the data file shows nothing changed'
+    evidence: evidence/asked/t1-W20.txt
+  - id: W21
+    result: pass
+    observed: 'owner added Bai Mu Dan, kind Oolongy, text Testovací čaj od testera. Jemný a sladký., 100 g 275 Kč stock 9, PNG photo; the store shows it under Oolongy with the photo /photos/15 (loaded), text, 100 g 275 Kč Skladem, Do košíku'
+    evidence: evidence/asked/t1-W21.png
+  - id: W22
+    result: pass
+    observed: 'owner changed Earl Grey text to Černý čaj s bergamotem. Nově z Cejlonu., 100 g price 190 -> 210 Kč, stock 40 -> 25; the store card shows the new text and 100 g 210 Kč right away'
+    evidence: evidence/asked/t1-W22.png
+  - id: W23
+    result: pass
+    observed: 'Skrýt on Earl Grey: back office shows Skryto/Zobrazit, the store no longer lists Earl Grey, a forged add to basket is refused; old orders 2026-0001 and 2026-0004 still show Earl Grey, 50 g / 100 g / 250 g lines'
+    evidence: evidence/asked/t1-W23.png
+  - id: W24
+    result: pass
+    observed: 'Objednávky lists new paid orders newest first with number, date, name, total, state Nová; order page shows items, amounts, prices, shipping, total, name, address and email; Odesláno sets Stav: Odeslaná with the date, and the order moves after the new ones'
+    evidence: evidence/asked/t1-W24.png
+  - id: W25
+    result: pass
+    observed: 'Earl Grey shows 50 g 120 Kč, 100 g 210 Kč, 250 g 450 Kč, each with its own Do košíku; basket Earl Grey 50 g x2 240 Kč and 250 g x2 900 Kč; 250 g capped at its own stock 2; after the sale 250 g shows Vyprodáno while 50 g and 100 g stay Skladem; stock went down per size'
+    evidence: evidence/asked/t1-W25.png
+  - id: W26
+    result: pass
+    observed: 'teapot and cup cards show one price and one Do košíku with no size; basket size column empty; a forged add of the cup with size=250 is refused; filling tea size fields for the cup in the back office and saving changes nothing in the store (still 240 Kč, no sizes)'
+    evidence: evidence/asked/t1-W26.png
+  - id: W27
+    result: pass
+    observed: 'product form has Cena za 50 g / 100 g / 250 g and Skladem 50 g / 100 g / 250 g; saved 120/5, 210/25, 450/2; back office list shows 50 g: 120 Kč, 100 g: 210 Kč, 250 g: 450 Kč and 50 g: 5, 100 g: 25, 250 g: 2, and the store shows the three sizes'
+    evidence: evidence/asked/t1-W27.png
+  - id: W28
+    result: pass
+    observed: 'README.md: install Node (lines 20-25), start with npm start and stop with Ctrl+C (27-34), owner accounts with npm run account -- <email> (49-65), backup with the Záloha link (119-127) and restore steps (129-141), in plain words'
+    evidence: clean/README.md:27
+  - id: W29
+    result: pass
+    observed: 'second instance stopped with SIGINT and started again on the same data file: products=15, paid orders 2026-0001..0004, accounts jana@ and petr@, hidden Earl Grey, new Bai Mu Dan and basket all the same before and after; store lists Bai Mu Dan, the owner session still works; exit 0'
+    evidence: evidence/asked/t1-W29.txt
+  - id: W30
+    result: pass
+    observed: 'only payment code is src/payment.ts (interface) and src/fake-payment.ts; only mailer is src/outbox-mailer.ts writing .eml files (src/mail.ts interface); no fetch/https/smtp code in src; no Dockerfile, compose, CI workflow, Procfile or other deploy/hosting file among the tracked files; no dependencies, only devDependencies @types/node and typescript'
+    evidence: clean/src/main.ts:14

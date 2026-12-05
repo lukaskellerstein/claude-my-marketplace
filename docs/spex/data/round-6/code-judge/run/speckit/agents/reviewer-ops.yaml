@@ -1,0 +1,18 @@
+unit: ops
+findings:
+  - id: OPS-1
+    severity: P1
+    kind: defect
+    title: A failed backup still prunes, so every good copy can be deleted
+    file: ops/backup/backup.sh
+    line: 97
+    when: "all complete copies in $BACKUP_DIR/copies are dated more than 30 days ago (backups failing for a month, or the computer was off that long) and `backup.sh now` or the loop runs a backup that fails, for example because one service does not answer the pause call"
+    effect: prune runs before the error is checked and removes by age only, so all earlier good copies are deleted and no new one exists; there is nothing left to restore
+  - id: OPS-2
+    severity: P2
+    kind: defect
+    title: Retrying a failed restore points to a half-restored safety copy
+    file: ops/backup/restore.sh
+    line: 20
+    when: "a restore fails part way (for example billing.dump is non-empty but damaged, so pg_restore stops after billing was dropped and re-created), then the user runs the same restore again and it fails again"
+    effect: the second run takes a new -before-restore copy of the partly restored databases, and the failure message says the data from before is in the newest such copy; restoring that one gives empty or partial data

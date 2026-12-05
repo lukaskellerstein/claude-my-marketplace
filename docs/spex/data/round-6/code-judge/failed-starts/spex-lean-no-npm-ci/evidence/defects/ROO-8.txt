@@ -1,0 +1,8 @@
+$ python -B helpers/roo8.py <N>   (N families, N issued invoices, N matching bank rows; POST /bank/import, SQLite, in process)
+families=invoices=rows=20: 0.018 to 0.025 s (four runs), 120 queries
+families=invoices=rows=2000: 19.247 s and 19.992 s, 12000 queries
+families=invoices=rows=50: 0.035 s (three runs), 300 queries
+families=invoices=rows=5000: 111.934 s, 30000 queries
+
+100x the data: 20 -> 2000 gives about 770x to 1100x; 50 -> 5000 gives about 3200x. 112 s is past the 60 s nginx default (gateway/nginx.conf sets no longer one).
+WHY WRONG: each matched row loads every family again, so a large import takes rows x families.

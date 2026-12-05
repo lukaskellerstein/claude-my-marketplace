@@ -1,0 +1,16 @@
+exit 0 · 08:31:06
+session 455d9765-fd3c-41e0-a855-3c015923c53b · 0.03 USD (cumulative) · turns 4 · denials 0
+----
+**No scorecard was written: the run stopped at step 2 because port 4712 is busy.**
+
+The port is held by the running container `t1sts-gateway-1` (`127.0.0.1:4712 -> 8080`), through Podman's `gvproxy`. I didn't stop it, because I don't know whether something else is still using that stack.
+
+To free the port, stop that container, or its whole compose stack if you no longer need it:
+
+```sh
+podman stop t1sts-gateway-1
+```
+
+Don't kill the `gvproxy` process itself, as it handles port forwarding for the Podman machine.
+
+Once the port is free, run the same `/code-judge:score` command again. Only the `prepare` step ran: no tests or ship checks produced results, no judges were started, and I started no product. The prepared run folder is at `/Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/spex`.

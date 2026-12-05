@@ -1,0 +1,16 @@
+findings:
+  - id: WEB-1
+    shown: true
+    severity: P2
+    how: "closed Edit sections hold 60600 options (300 students, 10 concerts x 20 entries; 52.6 MB heap, 0.5 s main thread). 30 students/2 entries vs 3000/200: main thread 49 vs 6865 ms, heap 2.8 vs 486.6 MB (empty page 41 ms, 2.6 MB), so over 1000x in heap only after subtracting the empty page; raw about 170x"
+    evidence: evidence/defects/WEB-1.txt
+  - id: WEB-2
+    shown: true
+    severity: P2
+    how: "500 unpaid x 100 unmatched rows give 50100 options (0.6 s main thread, 61 MB). 30 invoices/6 rows vs 3000/600: main thread 43 vs 34118 ms, heap 2.9 vs 2058 MB; over 1000x after subtracting the empty page (35 ms, 2.6 MB), raw about 700-800x"
+    evidence: evidence/defects/WEB-2.txt
+  - id: WEB-3
+    shown: true
+    severity: P2
+    how: "with 200 messages shown, 100 new ones queued: every press of the older button requests offset=200, gets only listed messages, shows nothing, button stays; 400 older messages unreachable (API mocked as the server pages)"
+    evidence: evidence/defects/WEB-3.txt

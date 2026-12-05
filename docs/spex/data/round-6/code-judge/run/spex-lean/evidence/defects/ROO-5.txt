@@ -1,0 +1,12 @@
+Command (cwd evidence/defects/helpers; python = clean/backend/.venv/bin/python):
+  python -W ignore roo2356.py roo5
+
+Output:
+invoice 2026-0001 7800 issued
+bank import 7000 CZK: {'paid': 0, 'to_sort': 1, 'seen_before': 0}
+open row: 7000.0 wrong_amount
+assign settle=true: paid received 7000
+cancel: cancelled
+to-pay-back list: [(7800, 'Zaplacená a stornovaná faktura 2026-0001')]
+
+Why this is wrong: only 7000 CZK was received, but cancelling lists 7800 CZK to be paid back.

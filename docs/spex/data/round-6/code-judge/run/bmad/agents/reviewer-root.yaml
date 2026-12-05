@@ -1,0 +1,17 @@
+unit: .
+findings:
+  - id: ROO-1
+    severity: P2
+    kind: defect
+    title: Accepted addresses with a stray dot can never be emailed
+    file: services/messages/app/email.py
+    line: 48
+    when: >-
+      Apply on the public form (or have the office add a family) with an address such as
+      jan.@example.cz or jan..novak@example.cz. The check in services/school/app/rules.py:220
+      accepts it. Then cause any message to that family (trial invitation, invoice, or a
+      sign-in link request) and let the send job run.
+    effect: >-
+      The form reports success, but building the To header with Address(addr_spec=...) raises
+      on every attempt. The message stays queued and is retried for ever, so the family gets
+      no invitation, invoice, reminder or sign-in link, and nobody is told the address is bad.

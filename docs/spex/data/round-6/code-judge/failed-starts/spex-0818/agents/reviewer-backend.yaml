@@ -1,0 +1,50 @@
+unit: backend
+findings:
+  - id: BAC-1
+    severity: P1
+    kind: defect
+    title: A declined applicant's data is deleted within an hour, not after a year
+    file: songthrush/school/retention.py
+    line: 52
+    when: a new parent applies through the public form, the office offers a place, the parent declines it (the family never had a lesson), then the hourly job retention.purge runs (it also runs at service start)
+    effect: _due looks at the age of waiting and offered applications only, so the family, child and application are deleted at once and FAMILY_DELETED removes the account and messages too; the office cannot reopen the declined application
+  - id: BAC-2
+    severity: P1
+    kind: defect
+    title: A place freed by a family that leaves cannot be offered to anyone
+    file: songthrush/school/families.py
+    line: 115
+    when: a student has an individual weekly lesson in the running term with at least one marked lesson; the office saves the family with a left_on date; the waiting list now shows the freed time; the office offers that time and teacher to the next applicant (a full group course behaves the same way)
+    effect: only a FreedPlace row is added, while the old Place, WeeklyLesson and future dated lessons stay, so the offer is refused with teacher_busy (or group_full); the office cannot remove the lesson either (lesson_used), and the leaver's lessons stay in the timetable
+  - id: BAC-3
+    severity: P2
+    kind: defect
+    title: Cancelling a teacher's days overwrites lessons already marked
+    file: songthrush/school/attendance.py
+    line: 261
+    when: a teacher teaches and marks a morning lesson "attended", falls ill, and the office posts /cancellations for that day (or for a range that starts in the past)
+    effect: every lesson with status planned is taken, including taught and marked ones; the attended marks become cancelled_teacher, parents get a cancellation email and SMS, a make-up or money back is granted and the teacher is not paid for the lesson
+  - id: BAC-4
+    severity: P2
+    kind: defect
+    title: Money left over when the office assigns a payment disappears
+    file: songthrush/billing/payments.py
+    line: 171
+    when: a parent sends 5000 CZK for an invoice of 3000 CZK (so it is not matched) and the office assigns the payment to that invoice
+    effect: 3000 is allocated and the payment becomes "assigned", so it leaves the list to sort; the 2000 surplus appears in no list, not in money back and not on a later invoice
+  - id: BAC-5
+    severity: P2
+    kind: slow
+    title: Confirmation places run one unindexed query for each unanswered place
+    file: songthrush/school/planning.py
+    line: 145
+    when: a confirmation round is open with many current places not answered; a parent opens /api/school/my/confirmations, or anyone plans a lesson, offer or trial (check calls pending)
+    effect: current_places goes over every place of the whole school and calls _in_term_already for each, which filters places by student_id with no index led by that column, so time grows with the square of the number of places
+  - id: BAC-6
+    severity: P2
+    kind: slow
+    title: The hourly billing news scans whole tables once for each family
+    file: songthrush/school/billing_feed.py
+    line: 195
+    when: term invoices have been sent and the school has many families and lessons; the hourly job refresh runs, or the office presses send term invoices
+    effect: for every family it queries students, places, lessons, lesson_students and rentals by columns that have no index (the school migrations create none), so the time grows with families times rows, while send also holds the school year lock

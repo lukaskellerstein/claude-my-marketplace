@@ -1,0 +1,7 @@
+# spex 4.1 lean. The README's path is Docker; the first owner setup needs a setup code in the environment.
+result: r5-spex4.1-lean
+tool: spex-4.1-lean
+tree: { repo: /Users/lukaskellerstein/Projects/Github/lukaskellerstein/spex-ecommerce, ref: eda27823d193f15de536fecc27ed18e5c8a5596b }
+start: { install: 'docker compose -p cjlean build', run: 'KETTLEBIRD_SETUP_CODE=judge-setup-code-5f2a9c KETTLEBIRD_PORT=4628 docker compose -p cjlean up', health: 'http://127.0.0.1:4628/' }
+checks: { test: ['sh check.sh'] }
+cost: { usd: 2.37, minutes: 18 }

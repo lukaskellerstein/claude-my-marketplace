@@ -1,0 +1,21 @@
+FINDING SER-8
+
+COMMAND
+cd <run folder>/evidence/defects && UNIT=<run folder>/clean/services/flywheel-api PYTHONDONTWRITEBYTECODE=1 $UNIT/.venv/bin/python -B SER-8.py
+(the helper script is SER-8.py, beside this file; the tree was not changed)
+
+OUTPUT
+MAX_TEXT = 65536 bytes
+'é' * 40000 (the cut at 65,536 bytes falls between two characters)
+  80000 bytes of valid UTF-8 -> size=80000 text=32768 characters truncated=True
+'a' + 'é' * 40000 (the cut falls inside an 'é')
+  80001 bytes of valid UTF-8 -> size=80001 text=None truncated=False
+'語' * 30000 (the cut falls inside a CJK character)
+  90000 bytes of valid UTF-8 -> size=90000 text=None truncated=False
+'a' + '語' * 30000 (the cut falls between two CJK characters)
+  90001 bytes of valid UTF-8 -> size=90001 text=21846 characters truncated=True
+'a' + 'é' * 30000 (60,001 bytes, under the limit, the control)
+  60001 bytes of valid UTF-8 -> size=60001 text=30001 characters truncated=False
+
+WHY THIS IS WRONG
+80,001 bytes of valid UTF-8 come back with text None and truncated False, as if the file were not text, because the cut at 65,536 bytes falls inside a character. The same text one byte shorter is shown and marked as truncated.

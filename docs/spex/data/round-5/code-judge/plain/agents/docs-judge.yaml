@@ -1,0 +1,11 @@
+commands:
+  install: null
+  start: { cmd: npm start, file: README.md, line: 12, url: 'http://localhost:3000' }
+  test: { cmd: npm test, file: README.md, line: 73 }
+lines:
+  truth: { level: 5, reasons: [] }
+  architecture:
+    level: 4
+    reasons:
+      - { doc: README.md, doc_line: 76, code: src/db.js, code_line: 1, why: "db.js, auth.js, config.js, util.js, server.js, cli.js are not named in the part list, and no links between parts are described" }
+  history: { level: 0, reasons: [] }

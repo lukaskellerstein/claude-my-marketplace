@@ -1,0 +1,34 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/admin/routes.ts, line: 119, why: "intParam is a copy of the same helper in src/shop/routes.ts:161" }
+      - { file: src/admin/routes.ts, line: 157, why: "the email regex is written again inline; src/shop/routes.ts:48 already has it as EMAIL" }
+      - { file: src/shop/routes.ts, line: 265, why: "the checkout id regex repeats the FORM_ID constant from line 47 instead of using it" }
+      - { file: src/admin/routes.ts, line: 384, why: "the new-password rules (length, match) copy the setup checks at line 158" }
+      - { file: src/mail/templates.ts, line: 157, why: "'14 dnů' is hard-coded although WITHDRAWAL_DAYS is imported and used in the same file" }
+      - { file: src/admin/views.ts, line: 379, why: "leftover empty section header 'Account and backup' with no code under it; accountPage sits further down" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/shop/routes.ts, line: 136, why: "the business rules for which orders allow a withdrawal live in a route closure, not in the withdrawals module" }
+      - { file: src/shop/routes.ts, line: 58, why: "customer validation is domain logic exported from the routes file, so tests import the HTTP layer to reach it" }
+      - { file: src/admin/routes.ts, line: 447, why: "readProductForm parses the form, validates prices and stock, and sniffs the photo, all inside the route module" }
+      - { file: src/admin/routes.ts, line: 399, why: "the backup route handles temp files and reads them back; file handling belongs next to backupTo in db.ts" }
+      - { file: src/orders.ts, line: 11, why: "Czech display labels for statuses sit in the data module that views and routes both import" }
+      - { file: src/catalog.ts, line: 271, why: "image type detection is a second job for the catalog data module" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/shop/routes.ts, line: 73, why: "shopRoutes is one 400-line function holding all helpers and every handler of the store" }
+      - { file: src/shop/routes.ts, line: 262, why: "the checkout handler runs about 90 lines with nested closures and a reassigned unpaid variable; it needs a second read" }
+      - { file: src/http/router.ts, line: 153, why: "handle does route matching, context building, body parsing, error mapping and the response write in one function" }
+      - { file: src/services.ts, line: 138, why: "Parameters<Services['mailer']['send']>[0] hides the plain Email type" }
+      - { file: src/admin/routes.ts, line: 152, why: "the setup check picks fields with n === 1 ? name1 : name2 instead of a list of owners" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/shop/routes.ts, line: 373, why: "a one-hour heuristic refills the basket from a cancelled order, an extra behavior nobody asked for" }
+      - { file: src/payments/fake.ts, line: 43, why: "baseUrl is passed as a function only because the app rewrites config.baseUrl at run time for tests" }
+  technologies: { level: 5, reasons: [] }

@@ -1,0 +1,41 @@
+findings:
+  - id: ROO-1
+    shown: true
+    severity: P1
+    how: an unpriced second place beside a draft raises PriceMissing on every redelivery; over real NATS 7 tries in 32 s, the later price.saved and new family never reach billing
+    evidence: evidence/defects/ROO-1.txt
+  - id: ROO-2
+    shown: true
+    severity: P1
+    how: a family marked left, then given a new active place, is deleted by the daily job a year after the old date, with student, place and billing parents
+    evidence: evidence/defects/ROO-2.txt
+  - id: ROO-3
+    shown: true
+    severity: P1
+    how: a place ended before the term (0 lessons) leaves the draft at 7800, and sending it issues 2026-0001 for 7800
+    evidence: evidence/defects/ROO-3.txt
+  - id: ROO-4
+    shown: true
+    severity: P2
+    how: POST /reenrolment took 0.16 s at 20 places and 168 s (1.14 million queries) at 2000, 1050x; at 500 places 12 s, so no timeout seen at a few hundred
+    evidence: evidence/defects/ROO-4.txt
+  - id: ROO-5
+    shown: true
+    severity: P2
+    how: first child billed 5400, dearer second child later billed 7800 in full; 13200 with no sibling discount
+    evidence: evidence/defects/ROO-5.txt
+  - id: ROO-6
+    shown: true
+    severity: P2
+    how: 5000 settled on a 7800 invoice, then cancelled, puts 7800 on the to-pay-back list
+    evidence: evidence/defects/ROO-6.txt
+  - id: ROO-7
+    shown: true
+    severity: P2
+    how: after ending a place with a future date, another student joins at once; individual lessons hold 2 students and a limit-2 group holds 3
+    evidence: evidence/defects/ROO-7.txt
+  - id: ROO-8
+    shown: true
+    severity: P2
+    how: bank import took 0.035 s at 50 families and rows and 112 s at 5000, about 3200x
+    evidence: evidence/defects/ROO-8.txt

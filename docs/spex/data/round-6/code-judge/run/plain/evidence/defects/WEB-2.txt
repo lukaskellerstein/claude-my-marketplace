@@ -1,0 +1,27 @@
+Own copy (compose project cj6reproweb, port 4737, sample data). Script: web2-work/setup.py, all through the product's API:
+office asks about continuing with deadline 2027-01-29 (first run, `asked: 80`) while the family rodina01 has two
+enrolments; then a further child is applied, offered a place and accepted in the current term; office asks again with
+deadline 2026-12-10 (`asked: 1`).
+
+First ask:
+1. ask (late deadline, only the first enrolment exists) (200, {'asked': 80})
+Second run output:
+200
+verify (200, {'id': 'b1affaee-aee4-47dd-b31f-6d93faa8dfba', 'role': 'parent', 'name': 'Petr Novák', 'family_id': '647e3dd1-998a-4f0f-bd14-3912b290a6e4', 'language': 'cs'})
+terms 2026-09-01 2027-01-31 2027-02-01
+enrolments before: [('cf0423', 1), ('79e6e0', 1)]
+apply (200, {'received': True})
+offer {'id': '8646cd4c-8be5-49a7-a619-4e4da49fa5b2'}
+accept (200, {})
+2. ask again (earlier deadline) (200, {'asked': 1})
+portal continuations, in API order:
+   Jan Novák 2027-01-29 open=True
+   Sofie Novák 2027-01-29 open=True
+   Druhe Dite 2026-12-10 open=True
+
+Browser, parent portal /portal (WEB-2.png):
+  "Potvrďte prosím do 29. 1. 2027, zda pokračujete v dalším pololetí."  (please confirm by 29 Jan 2027)
+/portal/offers (WEB-2-offers.png):
+  Jan Novák: answer by 29. 1. 2027; Sofie Novák: 29. 1. 2027; Druhe Dite: answer by 10. 12. 2026
+
+Why wrong: the home banner names 29 Jan 2027 although one place expires after 10 Dec 2026.

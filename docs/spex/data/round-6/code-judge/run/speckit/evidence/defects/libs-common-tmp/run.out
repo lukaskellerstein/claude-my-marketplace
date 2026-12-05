@@ -1,0 +1,71 @@
+## LIB-1: public application with U+0000 in child_name
+POST /public/applications -> 500 Internal Server Error
+## LIB-2: move the main building's Monday opening hours to another weekday
+Traceback (most recent call last):
+  File "/Users/lukaskellerstein/.cache/uv/archive-v0/_7XpdpIe5E8GgUZx/lib/python3.13/site-packages/httpx/_transports/default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "/Users/lukaskellerstein/.cache/uv/archive-v0/_7XpdpIe5E8GgUZx/lib/python3.13/site-packages/httpx/_transports/default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File "/Users/lukaskellerstein/.cache/uv/archive-v0/_7XpdpIe5E8GgUZx/lib/python3.13/site-packages/httpcore/_sync/connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "/Users/lukaskellerstein/.cache/uv/archive-v0/_7XpdpIe5E8GgUZx/lib/python3.13/site-packages/httpcore/_sync/connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+        pool_request.request
+    )
+  File "/Users/lukaskellerstein/.cache/uv/archive-v0/_7XpdpIe5E8GgUZx/lib/python3.13/site-packages/httpcore/_sync/connection.py", line 103, in handle_request
+    return self._connection.handle_request(request)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/lukaskellerstein/.cache/uv/archive-v0/_7XpdpIe5E8GgUZx/lib/python3.13/site-packages/httpcore/_sync/http11.py", line 136, in handle_request
+    raise exc
+  File "/Users/lukaskellerstein/.cache/uv/archive-v0/_7XpdpIe5E8GgUZx/lib/python3.13/site-packages/httpcore/_sync/http11.py", line 106, in handle_request
+    ) = self._receive_response_headers(**kwargs)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/lukaskellerstein/.cache/uv/archive-v0/_7XpdpIe5E8GgUZx/lib/python3.13/site-packages/httpcore/_sync/http11.py", line 177, in _receive_response_headers
+    event = self._receive_event(timeout=timeout)
+  File "/Users/lukaskellerstein/.cache/uv/archive-v0/_7XpdpIe5E8GgUZx/lib/python3.13/site-packages/httpcore/_sync/http11.py", line 231, in _receive_event
+    raise RemoteProtocolError(msg)
+httpcore.RemoteProtocolError: Server disconnected without sending a response.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/speckit/evidence/defects/libs-common-tmp/run.py", line 36, in <module>
+    sunday = next(h for h in hours() if h["weekday"] == 6)
+                             ~~~~~^^
+  File "/Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/speckit/evidence/defects/libs-common-tmp/run.py", line 35, in hours
+    return [h for h in c.get("/opening-hours").json() if h["building_id"] == s.main]
+                       ~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/speckit/evidence/defects/libs-common-tmp/run.py", line 17, in get
+    def get(self, path, **kw): return self.req("GET", path, **kw)
+                                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/speckit/evidence/defects/libs-common-tmp/run.py", line 15, in req
+    return self.c.request(m, path, **kw)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/lukaskellerstein/.cache/uv/archive-v0/_7XpdpIe5E8GgUZx/lib/python3.13/site-packages/httpx/_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lukaskellerstein/.cache/uv/archive-v0/_7XpdpIe5E8GgUZx/lib/python3.13/site-packages/httpx/_client.py", line 914, in send
+    response = self._send_handling_auth(
+        request,
+    ...<2 lines>...
+        history=[],
+    )
+  File "/Users/lukaskellerstein/.cache/uv/archive-v0/_7XpdpIe5E8GgUZx/lib/python3.13/site-packages/httpx/_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+        request,
+        follow_redirects=follow_redirects,
+        history=history,
+    )
+  File "/Users/lukaskellerstein/.cache/uv/archive-v0/_7XpdpIe5E8GgUZx/lib/python3.13/site-packages/httpx/_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "/Users/lukaskellerstein/.cache/uv/archive-v0/_7XpdpIe5E8GgUZx/lib/python3.13/site-packages/httpx/_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "/Users/lukaskellerstein/.cache/uv/archive-v0/_7XpdpIe5E8GgUZx/lib/python3.13/site-packages/httpx/_transports/default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/lukaskellerstein/.local/share/uv/python/cpython-3.13.13-macos-aarch64-none/lib/python3.13/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/lukaskellerstein/.cache/uv/archive-v0/_7XpdpIe5E8GgUZx/lib/python3.13/site-packages/httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.RemoteProtocolError: Server disconnected without sending a response.

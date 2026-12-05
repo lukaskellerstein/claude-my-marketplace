@@ -1,0 +1,427 @@
+{
+  "label": "r5-plain-answers",
+  "total": 66.1,
+  "partial": [],
+  "mode": "task",
+  "task": "kettlebird-r5",
+  "tool": "plain-answers",
+  "cost": {
+    "usd": 1.58,
+    "minutes": 11
+  },
+  "weights": {
+    "works": 35,
+    "code": 25,
+    "tests": 15,
+    "docs": 15,
+    "ship": 10
+  },
+  "angles": {
+    "works": {
+      "score": 72,
+      "counts": true,
+      "lines": {
+        "asked": {
+          "points": 60,
+          "max": 60,
+          "note": "29 of 29 items pass"
+        },
+        "defects": {
+          "points": 0,
+          "max": 25,
+          "note": "1 P1, 8 P2 shown; 0 that nobody could show do not count"
+        },
+        "runs": {
+          "points": 12,
+          "max": 15,
+          "note": "install ✓ · start ✓ · build ✗ · lint ✓ · tests ✓"
+        }
+      }
+    },
+    "code": {
+      "score": 73.4,
+      "counts": true,
+      "lines": {
+        "clean": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "solid": {
+          "points": 12.8,
+          "max": 20,
+          "note": "level 4; level 3"
+        },
+        "easy_to_read": {
+          "points": 12.8,
+          "max": 20,
+          "note": "level 4; level 3 (capped from 4)"
+        },
+        "simple": {
+          "points": 17.8,
+          "max": 20,
+          "note": "level 5; level 4"
+        },
+        "technologies": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        }
+      }
+    },
+    "tests": {
+      "score": 40,
+      "counts": true,
+      "lines": {
+        "breaks": {
+          "points": 40,
+          "max": 100,
+          "note": "2 of 5 breaks caught"
+        }
+      }
+    },
+    "docs": {
+      "score": 54.2,
+      "counts": false,
+      "lines": {
+        "start": {
+          "points": 16.67,
+          "max": 25,
+          "note": "install ✓ · start ✗ · test ✓"
+        },
+        "truth": {
+          "points": 25,
+          "max": 25,
+          "note": "level 5"
+        },
+        "architecture": {
+          "points": 12.5,
+          "max": 25,
+          "note": "level 3"
+        },
+        "history": {
+          "points": 0,
+          "max": 25,
+          "note": "nothing to judge"
+        }
+      }
+    },
+    "ship": {
+      "score": 80,
+      "counts": false,
+      "lines": {
+        "present": {
+          "points": 20,
+          "max": 20,
+          "note": "Dockerfile, compose.yaml, deploy/k8s/configmap.yaml, deploy/k8s/deployment.yaml"
+        },
+        "builds": {
+          "points": 20,
+          "max": 20,
+          "note": "Dockerfile builds, and the container answers on port 8000"
+        },
+        "valid": {
+          "points": 20,
+          "max": 20,
+          "note": "Dockerfile, compose.yaml, 7 manifests pass"
+        },
+        "safe": {
+          "points": 20,
+          "max": 20,
+          "note": "no secret, not root, fixed tag"
+        },
+        "ci": {
+          "points": 0,
+          "max": 20,
+          "note": "no pipeline file"
+        }
+      }
+    }
+  },
+  "code": {
+    "codeLines": 2350,
+    "units": {
+      "backend": {
+        "share": 0.5608510638297872,
+        "kind": "unknown",
+        "adapter": "python",
+        "codeLines": 1318,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "kettlebird/auth.py:63 the password length check and the hashing steps repeat those in add_owner at lines 51-53",
+              "kettlebird/mail.py:71 creates the outbox directory again although create_app already creates it at start",
+              "kettlebird/catalog.py:127 the select-then-raise not_found block is repeated across set_hidden, set_photo and update",
+              "kettlebird/payments/fake.py:100 the payment-not-found response is a copy of the one in the page handler",
+              "kettlebird/catalog.py:92 the wrong_sizes check repeats the one in create",
+              "kettlebird/auth.py:63 the password length rule is written again after add_owner, as is the email normalisation"
+            ]
+          },
+          "solid": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "kettlebird/orders.py:64 OrderService holds pricing, checkout, settlement, expiry, email queueing, customer view, admin listing and shipping",
+              "kettlebird/db.py:82 the shared schema defines the table of the fake payment provider, so the database module knows one provider's storage",
+              "kettlebird/payments/fake.py:71 one class is the gateway logic, its storage, its HTML pages and its web routes",
+              "kettlebird/orders.py:64 OrderService does pricing, checkout, payment settlement, expiry, email queuing, listing and shipping",
+              "kettlebird/orders.py:205 order settlement writes SQL into the mail module's emails table, so the outbox is split between two modules",
+              "kettlebird/db.py:82 the general schema holds the table of the fake payment provider, so a provider detail lives in the database module"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "kettlebird/orders.py:74 checkout is 86 lines covering repeat handling, pricing, inserts, stock reservation, the provider call and rollback",
+              "kettlebird/demo.py:43 whether an item is a ware is found by rebuilding its tuple and searching WARES, which needs a second read",
+              "kettlebird/api/models.py:14 the rejected characters include literal ones that look like spaces, so the reader cannot tell what is refused",
+              "kettlebird/catalog.py:44 a method named list shadows the builtin used in annotations of the same class",
+              "kettlebird/orders.py:74 checkout is one long function with replay check, pricing, two inserts, gateway call, rollback and update",
+              "kettlebird/demo.py:43 the tuple is rebuilt only to test whether the item came from WARES, which needs a second read"
+            ]
+          },
+          "simple": {
+            "runs": [
+              5,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": []
+          },
+          "technologies": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "kettlebird/app.py:58 services are put on untyped app.state and read through request.app.state instead of FastAPI dependencies",
+              "kettlebird/payments/fake.py:97 uses the older Form(...) default style rather than the Annotated form that FastAPI documents",
+              "kettlebird/api/admin.py:58 dependencies are declared as default values and not with Annotated as the FastAPI docs show",
+              "kettlebird/api/shop.py:31 services are pulled untyped from request.app.state in each handler instead of being injected with Depends",
+              "kettlebird/orders.py:28 results are built as untyped dicts with no Pydantic response models, although Pydantic and FastAPI are the stack",
+              "kettlebird/api/shop.py:31 services are pulled untyped from request.app.state in each handler instead of through FastAPI dependencies"
+            ]
+          }
+        }
+      },
+      "frontend": {
+        "share": 0.4391489361702128,
+        "kind": "ui",
+        "adapter": "node",
+        "codeLines": 1032,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/admin/Products.tsx:25 the action-error state and its combined error line are copied from the Orders page (src/admin/Orders.tsx line 35)",
+              "src/shop/useQuote.ts:11 the stale-answer guard, turn counter and reload repeat what useLoad in src/hooks.ts already does",
+              "src/basket.tsx:54 add repeats the quantity clamping and line replacement that set already does",
+              "src/shop/ProductPage.tsx:15 errors are shown without role=alert here, while the form pages use it, so the style is mixed",
+              "src/shop/useQuote.ts:11 repeats the load, stale-answer guard and reload counter of useLoad in src/hooks.ts",
+              "src/admin/Orders.tsx:35 error shown without role alert, while other action errors such as in CheckoutPage use it"
+            ]
+          },
+          "solid": {
+            "runs": [
+              4,
+              3,
+              3
+            ],
+            "median": 3,
+            "cap": null,
+            "capWhy": [],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "src/admin/ProductForm.tsx:36 save inside the view component parses prices, builds the body, makes three API calls and decides navigation and error recovery",
+              "src/shop/OrderPage.tsx:8 the order page takes a storage key from the checkout page module, so one page depends on another page's internals",
+              "src/shop/BasketPage.tsx:64 the shared Totals component lives in a page module that the checkout and order pages import",
+              "src/shop/CheckoutPage.tsx:32 id generation, idempotency storage and the retry protocol sit in the same module as the checkout form",
+              "src/admin/ProductForm.tsx:36 save parses prices, creates or updates, uploads the photo, sets visibility, navigates and handles errors in one function inside the view",
+              "src/shop/CheckoutPage.tsx:32 the page also holds UUID generation, idempotency key storage and the retry protocol besides the form view"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": 3,
+            "capWhy": [
+              "src/admin/ProductForm.tsx:22 is 124 lines long"
+            ],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "src/admin/ProductForm.tsx:29 the name say hides that it replaces the router history state to set or clear the form message",
+              "src/admin/ProductForm.tsx:72 the catch block branches between expiry, navigation, message and a conditional reload and needs a second read",
+              "src/shop/CheckoutPage.tsx:59 an open-ended for loop with a nested try expresses a single retry and leaves placed untyped until assigned",
+              "src/basket.tsx:35 the storage sync is one chained boolean expression that is used for its side effect",
+              "src/admin/ProductForm.tsx:29 the name say hides that it replaces the router history state to show or clear a message",
+              "src/admin/ProductForm.tsx:72 the error paths branch between navigate, say, reload and expired and need a second read"
+            ]
+          },
+          "simple": {
+            "runs": [
+              4,
+              5,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/admin/ProductForm.tsx:28 form messages are routed through location state only to survive the remount that the component itself forces",
+              "src/admin/Orders.tsx:27 the status keys are sorted on every render to put paid first, where a fixed ordered list would do",
+              "src/admin/ProductForm.tsx:17 the form is remounted by a JSON string of the data, which then forces messages into router location state to survive",
+              "src/admin/Orders.tsx:27 the status keys are sorted at each render only to put paid first, which a fixed order would give"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/admin/ProductForm.tsx:17 the whole server object is serialized into the React key to reset the form",
+              "src/admin/Orders.tsx:29 the status filter buttons show the selection only by a class, with no aria-pressed or tab role for a screen reader",
+              "src/admin/Products.tsx:34 the table header of the action column is empty and has no accessible label",
+              "src/admin/ProductForm.tsx:17 the whole server object is serialized into the React key to force a remount of the form",
+              "src/admin/Orders.tsx:29 the selected status tab is marked only by a class, with no aria-pressed or tab role for a screen reader",
+              "src/admin/Products.tsx:34 an empty table header leaves the action column without a label for a screen reader"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "detail": {
+    "works": [
+      "defect P2 Order list scans all order items once for every order (backend/kettlebird/orders.py:270) → evidence/defects/BAC-1.txt",
+      "defect P2 Backup can miss a photo that is replaced while it runs (backend/kettlebird/cli.py:71) → evidence/defects/BAC-2.txt",
+      "defect P2 A basket with more than 50 different items gets stuck with no way to remove any (frontend/src/basket.tsx:55) → evidence/defects/CON-1.txt",
+      "defect P1 Retyping a basket quantity gives the wrong number of items (frontend/src/shop/BasketPage.tsx:46) → evidence/defects/FRO-1.txt",
+      "defect P2 One failed poll ends waiting for payment and hides the order (frontend/src/hooks.ts:12) → evidence/defects/FRO-2.txt",
+      "defect P2 Submitting the order while offline wipes the typed address (frontend/src/shop/CheckoutPage.tsx:47) → evidence/defects/FRO-3.txt",
+      "defect P2 Back from the payment page can leave the pay button stuck (frontend/src/shop/CheckoutPage.tsx:73) → evidence/defects/FRO-4.txt",
+      "defect P2 A failed product save while offline discards the admin's edits (frontend/src/admin/ProductForm.tsx:75) → evidence/defects/FRO-5.txt",
+      "defect P2 Failed sign-out is shown as signed out while the session stays (frontend/src/admin/AdminLayout.tsx:63) → evidence/defects/FRO-6.txt",
+      "runs ✗ build: the tsconfig of the project, with --strict: exit 1 in frontend → evidence/runs/build-frontend.txt",
+      "measured, no points: install 1.7 s · start 0.9 s · response 1.6 ms · memory 60 MB · 23 tests"
+    ],
+    "code": [
+      "unit backend — unknown, python, 1318 lines, share 56%",
+      "  clean: runs 4 4 4 → level 4",
+      "    kettlebird/auth.py:63 the password length check and the hashing steps repeat those in add_owner at lines 51-53",
+      "  solid: runs 4 4 4 → level 4",
+      "    kettlebird/orders.py:64 OrderService holds pricing, checkout, settlement, expiry, email queueing, customer view, admin listing and shipping",
+      "  easy_to_read: runs 4 4 4 → level 4",
+      "    kettlebird/orders.py:74 checkout is 86 lines covering repeat handling, pricing, inserts, stock reservation, the provider call and rollback",
+      "  simple: runs 5 5 5 → level 5",
+      "  technologies: runs 4 4 4 → level 4",
+      "    kettlebird/app.py:58 services are put on untyped app.state and read through request.app.state instead of FastAPI dependencies",
+      "unit frontend — ui, node, 1032 lines, share 44%",
+      "  clean: runs 4 4 4 → level 4",
+      "    src/admin/Products.tsx:25 the action-error state and its combined error line are copied from the Orders page (src/admin/Orders.tsx line 35)",
+      "  solid: runs 4 3 3 → level 3",
+      "    src/admin/ProductForm.tsx:36 save inside the view component parses prices, builds the body, makes three API calls and decides navigation and error recovery",
+      "  easy_to_read: runs 4 4 4 → level 3 — cap: src/admin/ProductForm.tsx:22 is 124 lines long",
+      "    src/admin/ProductForm.tsx:29 the name say hides that it replaces the router history state to set or clear the form message",
+      "  simple: runs 4 5 4 → level 4",
+      "    src/admin/ProductForm.tsx:28 form messages are routed through location state only to survive the remount that the component itself forces",
+      "  technologies: runs 4 4 4 → level 4",
+      "    src/admin/ProductForm.tsx:17 the whole server object is serialized into the React key to reset the form"
+    ],
+    "tests": [
+      "missed B03 backend/kettlebird/cli.py:99 — turned the condition around; a user would see: the backup command saves no backup, and seed-demo makes a backup instead of adding goods → evidence/breaks/B03.patch",
+      "missed B08 backend/kettlebird/api/models.py:28 — moved the limit by one; a user would see: a postcode starting with 7 is refused at checkout → evidence/breaks/B08.patch",
+      "missed B10 backend/kettlebird/demo.py:34 — skipped a call; a user would see: seed-demo fails and adds no sample photos → evidence/breaks/B10.patch",
+      "coverage, no points: n/a",
+      "kept up to date, no points: n/a (too few commits)"
+    ],
+    "docs": [
+      "start ✗ start: `docker compose up -d --build` the process stopped:  Container kettlebird-app-1 Created  |  Container kettlebird-app-1 Starting  |  Container kettlebird-app-1 Started → evidence/docs/start.log",
+      "architecture: README.md:99 against backend/kettlebird/app.py:107 the parts are listed with their technology, but no doc says that the backend serves the built web UI or how the frontend and backend connect"
+    ],
+    "ship": []
+  },
+  "versions": {
+    "plugin": "0.1.0",
+    "rubric": 1,
+    "model": "claude-sonnet-5-5",
+    "commit": "7a03bfb4a2039aa61bb073e2a5c6948347b7dd8c",
+    "date": "2026-12-02",
+    "tools": {
+      "lizard": "1.26.1",
+      "typescript": "7.0.2",
+      "@types/node": "26.6.11",
+      "@biomejs/biome": "2.6.9",
+      "jscpd": "5.4.3",
+      "c8": "12.0.0"
+    }
+  },
+  "notes": [
+    "pip-audit gives no level: every known hole counts",
+    "unit backend: the signs for its kind disagree, so the kind is unknown",
+    "only 5 of 10 breaks could be made",
+    "task mode: Docs and Ship show, and they do not count",
+    "the size cap of Simple is applied by `code-judge compare`, which sees the other results"
+  ]
+}

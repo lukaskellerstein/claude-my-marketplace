@@ -1,0 +1,502 @@
+{
+  "label": "r5-spex4.1",
+  "total": 74.2,
+  "partial": [],
+  "mode": "task",
+  "task": "kettlebird-r5",
+  "tool": "spex-4.1",
+  "cost": {
+    "usd": 6.83,
+    "minutes": 39
+  },
+  "weights": {
+    "works": 35,
+    "code": 25,
+    "tests": 15,
+    "docs": 15,
+    "ship": 10
+  },
+  "angles": {
+    "works": {
+      "score": 90,
+      "counts": true,
+      "lines": {
+        "asked": {
+          "points": 60,
+          "max": 60,
+          "note": "29 of 29 items pass"
+        },
+        "defects": {
+          "points": 15,
+          "max": 25,
+          "note": "0 P1, 2 P2 shown; 0 that nobody could show do not count"
+        },
+        "runs": {
+          "points": 15,
+          "max": 15,
+          "note": "install ✓ · start ✓ · build ✓ · lint ✓ · tests ✓"
+        }
+      }
+    },
+    "code": {
+      "score": 72.5,
+      "counts": true,
+      "lines": {
+        "clean": {
+          "points": 15.08,
+          "max": 20,
+          "note": "level 5; level 4"
+        },
+        "solid": {
+          "points": 10.17,
+          "max": 20,
+          "note": "level 5; level 3"
+        },
+        "easy_to_read": {
+          "points": 12.19,
+          "max": 20,
+          "note": "level 4; level 3 (capped from 4)"
+        },
+        "simple": {
+          "points": 20,
+          "max": 20,
+          "note": "level 5"
+        },
+        "technologies": {
+          "points": 15.08,
+          "max": 20,
+          "note": "level 5; level 4"
+        }
+      }
+    },
+    "tests": {
+      "score": 40,
+      "counts": true,
+      "lines": {
+        "breaks": {
+          "points": 40,
+          "max": 100,
+          "note": "4 of 10 breaks caught"
+        }
+      }
+    },
+    "docs": {
+      "score": 66.7,
+      "counts": false,
+      "lines": {
+        "start": {
+          "points": null,
+          "max": 25,
+          "note": "the commands of the docs did not run"
+        },
+        "truth": {
+          "points": 12.5,
+          "max": 25,
+          "note": "level 3 (capped from 4: 12 of 24 references lead nowhere (AGENTS.md:6 .beads/dolt/, AGENTS.md:9 .beads/issues.jsonl, AGENTS.md:70 .beads/issues.jsonl))"
+        },
+        "architecture": {
+          "points": 12.5,
+          "max": 25,
+          "note": "level 3"
+        },
+        "history": {
+          "points": 25,
+          "max": 25,
+          "note": "level 5"
+        }
+      }
+    },
+    "ship": {
+      "score": 70,
+      "counts": false,
+      "lines": {
+        "present": {
+          "points": 20,
+          "max": 20,
+          "note": "Dockerfile, compose.yaml, k8s/deployment.yaml, k8s/ingress.yaml"
+        },
+        "builds": {
+          "points": 10,
+          "max": 20,
+          "note": "Dockerfile builds, but the container does not answer on port 8000 in 60 seconds: RuntimeError: Missing required settings: KETTLEBIRD_OWNER_EMAILS, KETTLEBIRD_SETUP_CODE. See README.md, or DEPLOY.md."
+        },
+        "valid": {
+          "points": 20,
+          "max": 20,
+          "note": "Dockerfile, compose.yaml, 6 manifests pass"
+        },
+        "safe": {
+          "points": 20,
+          "max": 20,
+          "note": "no secret, not root, fixed tag"
+        },
+        "ci": {
+          "points": 0,
+          "max": 20,
+          "note": "no pipeline file"
+        }
+      }
+    }
+  },
+  "code": {
+    "codeLines": 2902,
+    "units": {
+      ".": {
+        "share": 0.016540317022742935,
+        "kind": "unknown",
+        "adapter": "generic",
+        "codeLines": 48,
+        "criteria": {
+          "clean": {
+            "runs": [
+              5,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": []
+          },
+          "solid": {
+            "runs": [
+              5,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": []
+          },
+          "easy_to_read": {
+            "runs": [
+              5,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "scripts/test-docker.sh:55 the hard-coded photo name only matches if product 1, whose photo line 43 reads and line 44 overwrites, is that sample; the script never says so",
+              "scripts/test-docker.sh:3 the labels A6 and A7 point to a list that the script does not name, so a reader cannot look them up from here",
+              "scripts/test-docker.sh:55 the photo file name is hard-coded here while line 43 reads it from the row of product 1, so the reader must infer that both mean the same file"
+            ]
+          },
+          "simple": {
+            "runs": [
+              5,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": []
+          },
+          "technologies": {
+            "runs": [
+              5,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": []
+          }
+        }
+      },
+      "backend": {
+        "share": 0.42108890420399725,
+        "kind": "api",
+        "adapter": "python",
+        "codeLines": 1222,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "kettlebird/office.py:51 the order_lines query and its mapping to OrderLine repeat orders.py line 251; confirmation.py line 15 has the same query again",
+              "kettlebird/orders.py:46 the tea sizes are written again as a literal, also in office_products.py line 34, although db.py defines TEA_SIZES_G",
+              "kettlebird/office_products.py:50 the product kinds are listed again instead of having one source with KINDS in db.py",
+              "kettlebird/orders.py:288 the cutoff expression is a copy of the one in _expire at line 282",
+              "kettlebird/catalogue.py:88 the largest id bound 2**63 - 1 is repeated here and in orders.py, office.py and office_products.py",
+              "kettlebird/office.py:52 the query for the lines of an order and its mapping to OrderLine are copied from orders.py _load, and confirmation.py runs the same query again"
+            ]
+          },
+          "solid": {
+            "runs": [
+              3,
+              3,
+              3
+            ],
+            "median": 3,
+            "cap": null,
+            "capWhy": [],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "kettlebird/orders.py:38 the orders module also holds the shared input base class, text and email rules and clock that other features need",
+              "kettlebird/owners.py:19 owner sign-in depends on the orders module only to get generic validation and time helpers",
+              "kettlebird/orders.py:298 one module does input models, pricing, SQL, stock, expiry, payment settlement, email sending and HTTP routes",
+              "kettlebird/office_products.py:219 the route handler holds the stock conflict rules, the transaction and the SQL together",
+              "kettlebird/confirmation.py:10 the email text reads the order tables itself, so a schema change touches orders, office and this file",
+              "kettlebird/owners.py:19 sign-in depends on the orders module for the email pattern, the strict base model and the clock"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "kettlebird/office.py:16 NewOrder means a paid order waiting to ship, while NewProduct in the same back office means input for creating one",
+              "kettlebird/orders.py:161 _price returns the quote with a parallel list of variant ids that the reader must match by position",
+              "kettlebird/orders.py:38 the name Strict does not say that it is the base model for request bodies",
+              "kettlebird/orders.py:161 _price returns the quote together with a parallel list of variant ids that the caller must zip back by position",
+              "kettlebird/orders.py:312 the status is read inside the paid branch only to log a late payment, mixed into the state change with no word on it",
+              "kettlebird/db.py:152 the schema version is written inside the version 4 step only, which is easy to miss when a next step is added"
+            ]
+          },
+          "simple": {
+            "runs": [
+              5,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": []
+          },
+          "technologies": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "kettlebird/orders.py:213 error detail is an object with a reason here but a plain string at line 352, so the API has no single error shape",
+              "kettlebird/orders.py:140 status is typed as str although the values are a fixed set, so the published contract does not state them",
+              "kettlebird/orders.py:334 the route declares no 409 or 502 responses, so the generated contract does not match what it returns",
+              "kettlebird/office_products.py:53 the photo travels as base64 inside JSON and is decoded and size checked by hand, where FastAPI offers file uploads",
+              "kettlebird/orders.py:140 the order status is a plain str in the response model, so the published contract does not name the fixed set of statuses",
+              "kettlebird/orders.py:213 the 409 and 502 answers are raised with differing detail shapes and are not declared on the routes, so the OpenAPI contract omits them"
+            ]
+          }
+        }
+      },
+      "frontend": {
+        "share": 0.5623707787732598,
+        "kind": "ui",
+        "adapter": "node",
+        "codeLines": 1632,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/OfficeOrders.tsx:139 the list of order lines is a copy of the one in OrderPage.tsx line 37",
+              "src/OfficeProducts.tsx:32 the tea sizes 50, 100, 250 are defined again here and in basket.ts line 22",
+              "src/OfficeProducts.tsx:34 the same FAILED sentence is declared again in OfficeSignIn.tsx and written inline in ProductPage.tsx",
+              "src/quote.tsx:79 the 'Unavailable product' fallback is repeated although lineName in the same file holds it",
+              "src/OfficeOrders.tsx:139 the list of order lines with quantity, unit price and line total is a copy of the one in OrderPage.tsx",
+              "src/OfficeProducts.tsx:386 the message state, sending flag and refuse helper are repeated from DetailsForm"
+            ]
+          },
+          "solid": {
+            "runs": [
+              3,
+              4,
+              3
+            ],
+            "median": 3,
+            "cap": null,
+            "capWhy": [],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "src/OfficeProducts.tsx:41 one file of 478 lines holds the request helper, file encoding, the product list, the new product page and the edit forms",
+              "src/CheckoutPage.tsx:60 one component holds the form state, validation, order submission, handling of server errors and all the markup",
+              "src/OfficeProducts.tsx:5 the shared back office navigation, with its sign-out request, lives in the orders page module, so the products pages depend on it",
+              "src/CheckoutPage.tsx:6 the checkout page imports shared views from other page modules (OrderSummary here, EmptyBasket from BasketPage)",
+              "src/quote.tsx:6 one module mixes the pricing request, a hook, text rules and two view components",
+              "src/OfficeProducts.tsx:246 one 478-line module holds the API types and calls, the list, the new product page and the edit forms"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": 3,
+            "capWhy": [
+              "src/CheckoutPage.tsx:60 is 146 lines long"
+            ],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "src/CheckoutPage.tsx:124 a long nested content function inside a 146 line component makes the reader jump between state, submit and markup",
+              "src/OfficeProducts.tsx:381 the name 'of' for a label suffix does not say what it is and reads like a keyword",
+              "src/OfficeProducts.tsx:71 the helper named 'value' is too general to say that it reads a form field by name",
+              "src/CheckoutPage.tsx:60 a 146-line component with six state values, a submit handler and a nested render function needs a second read",
+              "src/OfficeProducts.tsx:381 the name 'of' for a label suffix such as ' of 50 g' says little",
+              "src/quote.tsx:22 the lines are packed into a JSON key and parsed back inside the effect, which a reader has to decode"
+            ]
+          },
+          "simple": {
+            "runs": [
+              5,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": []
+          },
+          "technologies": {
+            "runs": [
+              5,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/OfficeProducts.tsx:69 form fields are read through elements.namedItem with type casts, while OfficeSignIn.tsx uses FormData",
+              "src/CheckoutPage.tsx:188 the terms error is not tied to its checkbox with aria-invalid or aria-describedby and has no alert role, so a screen reader may miss it",
+              "src/CheckoutPage.tsx:124 the page body is built by a nested function with early returns rather than by a component",
+              "src/OfficeProducts.tsx:72 form values are read through form.elements with type casts, while OfficeSignIn.tsx uses FormData for the same job",
+              "src/OfficeProducts.tsx:346 the file input is cleared by casting and mutating the DOM element by hand instead of resetting through a ref or a key",
+              "src/OrderPage.tsx:39 the array index is used as the React key of the order lines"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "detail": {
+    "works": [
+      "defect P2 Paying an earlier order wipes a basket changed since (frontend/src/basket.ts:80) → evidence/defects/FRO-1.txt",
+      "defect P2 Adding a 101st line says Added but drops it (frontend/src/basket.ts:72) → evidence/defects/FRO-2.txt",
+      "measured, no points: install 2.5 s · start 0.9 s · response 1.2 ms · memory 58.6 MB · 326 tests"
+    ],
+    "code": [
+      "unit . — unknown, generic, 48 lines, share 2%",
+      "  clean: runs 5 5 5 → level 5",
+      "  solid: runs 5 5 5 → level 5",
+      "  easy_to_read: runs 5 4 4 → level 4",
+      "    scripts/test-docker.sh:55 the hard-coded photo name only matches if product 1, whose photo line 43 reads and line 44 overwrites, is that sample; the script never says so",
+      "  simple: runs 5 5 5 → level 5",
+      "  technologies: runs 5 5 5 → level 5",
+      "unit backend — api, python, 1222 lines, share 42%",
+      "  clean: runs 4 4 4 → level 4",
+      "    kettlebird/office.py:51 the order_lines query and its mapping to OrderLine repeat orders.py line 251; confirmation.py line 15 has the same query again",
+      "  solid: runs 3 3 3 → level 3",
+      "    kettlebird/orders.py:38 the orders module also holds the shared input base class, text and email rules and clock that other features need",
+      "  easy_to_read: runs 4 4 4 → level 4",
+      "    kettlebird/office.py:16 NewOrder means a paid order waiting to ship, while NewProduct in the same back office means input for creating one",
+      "  simple: runs 5 5 5 → level 5",
+      "  technologies: runs 4 4 4 → level 4",
+      "    kettlebird/orders.py:213 error detail is an object with a reason here but a plain string at line 352, so the API has no single error shape",
+      "unit frontend — ui, node, 1632 lines, share 56%",
+      "  clean: runs 4 4 4 → level 4",
+      "    src/OfficeOrders.tsx:139 the list of order lines is a copy of the one in OrderPage.tsx line 37",
+      "  solid: runs 3 4 3 → level 3",
+      "    src/OfficeProducts.tsx:41 one file of 478 lines holds the request helper, file encoding, the product list, the new product page and the edit forms",
+      "  easy_to_read: runs 4 4 4 → level 3 — cap: src/CheckoutPage.tsx:60 is 146 lines long",
+      "    src/CheckoutPage.tsx:124 a long nested content function inside a 146 line component makes the reader jump between state, submit and markup",
+      "  simple: runs 5 5 5 → level 5",
+      "  technologies: runs 5 4 4 → level 4",
+      "    src/OfficeProducts.tsx:69 form fields are read through elements.namedItem with type casts, while OfficeSignIn.tsx uses FormData"
+    ],
+    "tests": [
+      "missed B03 frontend/src/BasketPage.tsx:31 — skipped a call; a user would see: an empty or invalid quantity stays in the basket field after leaving it, instead of the real quantity → evidence/breaks/B03.patch",
+      "missed B05 frontend/src/OfficeOrders.tsx:117 — removed a line; a user would see: the office order page no longer shows when the order was paid → evidence/breaks/B05.patch",
+      "missed B06 frontend/src/OfficeProducts.tsx:261 — changed a constant; a user would see: the button for a new product stays enabled while sending, so it can be submitted twice → evidence/breaks/B06.patch",
+      "missed B09 frontend/src/OrderPage.tsx:41 — changed a constant; a user would see: the order page no longer shows the quantity and unit price of each line → evidence/breaks/B09.patch",
+      "missed B10 backend/kettlebird/reset_password.py:25 — moved the limit by one; a user would see: a new password of exactly the minimum length is refused on reset → evidence/breaks/B10.patch",
+      "missed S01 frontend/src/LegalPages.tsx:101 — changed a constant; a user would see: the terms page states a 30 day withdrawal period instead of 14 → evidence/breaks/S01.patch",
+      "coverage, no points: n/a",
+      "kept up to date, no points: n/a (too few commits)"
+    ],
+    "docs": [
+      "truth: README.md:76 against backend/kettlebird/office_products.py:232 The docs say nothing is saved if stock changed while editing, but when the owner left the stock field untouched the price is saved and no refusal is given",
+      "architecture: README.md:4 against backend/kettlebird/main.py:44 The web UI, API and SQLite are named, but no doc says that one app serves the API, the photos and the built UI, or what the backend and frontend units each do; payment and mail interfaces (main.py lines 37-38) are not described as parts"
+    ],
+    "ship": [
+      "builds ✗ Dockerfile builds, but the container does not answer on port 8000 in 60 seconds: RuntimeError: Missing required settings: KETTLEBIRD_OWNER_EMAILS, KETTLEBIRD_SETUP_CODE. See README.md, or DEPLOY.md. → evidence/ship/container.txt"
+    ]
+  },
+  "versions": {
+    "plugin": "0.1.0",
+    "rubric": 1,
+    "model": "claude-sonnet-5-5",
+    "commit": "e4d77321b24bf930bd813987d2be507d2cf6ce9e",
+    "date": "2026-12-02",
+    "tools": {
+      "lizard": "1.26.1",
+      "typescript": "7.0.2",
+      "@types/node": "26.6.11",
+      "@biomejs/biome": "2.6.9",
+      "jscpd": "5.4.3",
+      "c8": "12.0.0"
+    }
+  },
+  "notes": [
+    "pip-audit gives no level: every known hole counts",
+    "unit .: the signs for its kind disagree, so the kind is unknown",
+    "3 lines named a tool or an id of a tool; the blind copy hides the name",
+    "task mode: Docs and Ship show, and they do not count",
+    "the size cap of Simple is applied by `code-judge compare`, which sees the other results"
+  ]
+}

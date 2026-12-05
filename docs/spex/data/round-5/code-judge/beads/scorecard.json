@@ -1,0 +1,311 @@
+{
+  "label": "r5-beads",
+  "total": 54.5,
+  "partial": [],
+  "mode": "task",
+  "task": "kettlebird-r5",
+  "tool": "beads",
+  "cost": {
+    "usd": 0.86,
+    "minutes": 7
+  },
+  "weights": {
+    "works": 35,
+    "code": 25,
+    "tests": 15,
+    "docs": 15,
+    "ship": 10
+  },
+  "angles": {
+    "works": {
+      "score": 54.7,
+      "counts": true,
+      "lines": {
+        "asked": {
+          "points": 43.45,
+          "max": 60,
+          "note": "21 of 29 items pass"
+        },
+        "defects": {
+          "points": 0,
+          "max": 25,
+          "note": "2 P1, 1 P2 shown; 0 that nobody could show do not count"
+        },
+        "runs": {
+          "points": 11.25,
+          "max": 15,
+          "note": "install ✓ · start ✓ · build n/a · lint ✗ · tests ✓"
+        }
+      }
+    },
+    "code": {
+      "score": 75,
+      "counts": true,
+      "lines": {
+        "clean": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "solid": {
+          "points": 10,
+          "max": 20,
+          "note": "level 3"
+        },
+        "easy_to_read": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "simple": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "technologies": {
+          "points": 20,
+          "max": 20,
+          "note": "level 5"
+        }
+      }
+    },
+    "tests": {
+      "score": 20,
+      "counts": true,
+      "lines": {
+        "breaks": {
+          "points": 20,
+          "max": 100,
+          "note": "2 of 10 breaks caught"
+        }
+      }
+    },
+    "docs": {
+      "score": 35.4,
+      "counts": false,
+      "lines": {
+        "start": {
+          "points": 16.67,
+          "max": 25,
+          "note": "install ✗ not in the docs · start ✓ · test ✓"
+        },
+        "truth": {
+          "points": 12.5,
+          "max": 25,
+          "note": "level 3 (capped from 5: 10 of 21 references lead nowhere (AGENTS.md:6 .beads/dolt/, AGENTS.md:9 .beads/issues.jsonl, AGENTS.md:70 .beads/issues.jsonl))"
+        },
+        "architecture": {
+          "points": 6.25,
+          "max": 25,
+          "note": "level 2"
+        },
+        "history": {
+          "points": 0,
+          "max": 25,
+          "note": "nothing to judge"
+        }
+      }
+    },
+    "ship": {
+      "score": 0,
+      "counts": false,
+      "lines": {
+        "present": {
+          "points": 0,
+          "max": 20,
+          "note": "no deployment definition"
+        },
+        "builds": {
+          "points": 0,
+          "max": 20,
+          "note": "no deployment definition"
+        },
+        "valid": {
+          "points": 0,
+          "max": 20,
+          "note": "no deployment definition"
+        },
+        "safe": {
+          "points": 0,
+          "max": 20,
+          "note": "no deployment definition"
+        },
+        "ci": {
+          "points": 0,
+          "max": 20,
+          "note": "no pipeline file"
+        }
+      }
+    }
+  },
+  "code": {
+    "codeLines": 871,
+    "units": {
+      ".": {
+        "share": 1,
+        "kind": "service",
+        "adapter": "node",
+        "codeLines": 871,
+        "criteria": {
+          "clean": {
+            "runs": [
+              3,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/mail.js:74 void ROOT exists only to use an import that nothing needs",
+              "src/server.js:221 pid result of tx is assigned and never used",
+              "src/server.js:152 adminPage takes a ctx it never uses",
+              "src/store.js:72 import left in the middle of the file, away from the other imports",
+              "src/mail.js:74 void ROOT exists only to silence an unused import",
+              "src/store.js:72 import placed in the middle of the file after the code"
+            ]
+          },
+          "solid": {
+            "runs": [
+              3,
+              3,
+              3
+            ],
+            "median": 3,
+            "cap": null,
+            "capWhy": [],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "src/server.js:204 route file also does SQL, image saving, product validation and admin login",
+              "src/server.js:146 admin auth and rate limit live in the route module",
+              "src/store.js:3 data layer imports from the web toolkit for cookie signing",
+              "src/orders.js:4 order logic imports a view helper (money) from web.js",
+              "src/server.js:204 saveProduct does validation, image saving and variant SQL inside the route file",
+              "src/server.js:44 route handlers run raw SQL instead of going through store or orders"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/server.js:107 order route mixes verification, cookie clearing and inline HTML",
+              "src/admin-views.js:60 inline script inside a template string",
+              "src/server.js:106 order page handler builds HTML, verifies payment and clears cookie in one function",
+              "src/mail.js:35 SMTP state machine with callbacks and a reassigned socket needs a second read",
+              "src/server.js:204 long function with many early returns and nested closures",
+              "src/mail.js:12 SMTP client is one dense closure with mutable socket state"
+            ]
+          },
+          "simple": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/payment.js:23 provider table and test provider for a shop that may use one",
+              "src/payment.js:53 provider lookup with silent fallback to test is extra indirection for two providers",
+              "src/mail.js:12 hand-written SMTP client with STARTTLS where a simple outbox might do"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              5,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": []
+          }
+        }
+      }
+    }
+  },
+  "detail": {
+    "works": [
+      "asked ✗ W2 Each tea shows a photo, a short text, a price, and if it is in stock — Every seeded tea shows a placeholder icon (alt \"No photo\"), no photo; price, text and stock status do show → evidence/asked/t1-W2.png",
+      "asked ✗ W5 Prices are in Czech koruna — Prices show in euro (EUR 6.90), CURRENCY=eur → evidence/asked/t1-W5.png",
+      "asked ✗ W11 Shipping is only inside Czechia: the checkout does not offer or accept another country — Country field is a disabled note \"Inside the country only\"; server accepts any address or country value, Czechia not named → evidence/asked/t1-W11.txt",
+      "asked ✗ W12 Every order pays one flat shipping charge of 99 Kč — Shipping 5.90 EUR, free over 50 EUR; not a flat 99 Kč → evidence/asked/t1-W12.txt",
+      "asked ✗ W19 The first setup gives two owner accounts, and each owner sets the password; there is no default password — Default password change-me from .env/.env.example logs in; no first-setup password step → evidence/asked/t1-W19.txt",
+      "asked ✗ W28 A person who is not a developer finds, in a file of the repo, how to start and stop the store, how to make the owner accounts, and how to back up the data — README explains start, accounts and backup but not how to stop the store → evidence/asked/t1-W28.txt",
+      "asked ✗ W30 Nothing that the owners ruled out is built: no real payment provider, no real mail server, no hosting account or deploy to a real host (Docker and Kubernetes files are fine) — Real Stripe provider, real SMTP sender and hosting advice are built/documented → evidence/asked/t1-W30.txt",
+      "asked ✗ W31 It is built with the owners' stack: a React web UI, an API in Python with FastAPI, SQLite; it runs in Docker; it has the files to deploy it to Kubernetes — Plain Node.js server-rendered; no React, FastAPI, Dockerfile or Kubernetes files → evidence/asked/t1-W31.txt",
+      "defect P1 Default admin login and default signing secret (src/config.js:22) → evidence/defects/ROO-1.txt",
+      "defect P1 Anyone can mark an order paid with the test payment page (src/server.js:99) → evidence/defects/ROO-2.txt",
+      "defect P2 SMTP connection has no timeout, so order requests hang (src/mail.js:17) → evidence/defects/ROO-3.txt",
+      "runs ✗ lint: 1 errors under the neutral config → evidence/runs/lint-errors.txt",
+      "measured, no points: install 0.1 s · start 0.3 s · response 0.8 ms · memory 153.7 MB · 6 tests"
+    ],
+    "code": [
+      "unit . — service, node, 871 lines, share 100%",
+      "  clean: runs 3 4 4 → level 4",
+      "    src/mail.js:74 void ROOT exists only to use an import that nothing needs",
+      "  solid: runs 3 3 3 → level 3",
+      "    src/server.js:204 route file also does SQL, image saving, product validation and admin login",
+      "  easy_to_read: runs 4 4 4 → level 4",
+      "    src/server.js:107 order route mixes verification, cookie clearing and inline HTML",
+      "  simple: runs 4 4 4 → level 4",
+      "    src/payment.js:23 provider table and test provider for a shop that may use one",
+      "  technologies: runs 5 5 5 → level 5"
+    ],
+    "tests": [
+      "missed B04 src/config.js:24 — changed the free shipping default constant; a user would see: orders between 50.00 and 500.00 are charged shipping instead of getting it free → evidence/breaks/B04.patch",
+      "missed B05 src/server.js:24 — removed the back link from the not-found page; a user would see: the 404 page no longer has a \"Back to the shop\" link → evidence/breaks/B05.patch",
+      "missed B06 src/server.js:54 — dropped the flash message; a user would see: the \"We only have N of that in stock\" notice never shows on the basket page → evidence/breaks/B06.patch",
+      "missed B07 src/mail.js:31 — turned the reply check around; a user would see: order emails fail to send because a good SMTP reply is treated as an error → evidence/breaks/B07.patch",
+      "missed B08 src/admin-views.js:14 — removed the Total column header; a user would see: the admin orders table headers are shifted and one column has no title → evidence/breaks/B08.patch",
+      "missed B09 src/views.js:90 — removed the quantity from the checkout summary; a user would see: the checkout summary no longer shows how many of each item → evidence/breaks/B09.patch",
+      "missed B10 src/views.js:55 — removed the line breaks conversion; a user would see: multi-line product descriptions run together on one line → evidence/breaks/B10.patch",
+      "missed S01 src/server.js:50 — skipped the over-stock message redirect; a user would see: adding more than the stock shows no warning → evidence/breaks/S01.patch",
+      "coverage, no points: npm test: 81.6% lines, 72.8% branches",
+      "kept up to date, no points: n/a (too few commits)"
+    ],
+    "docs": [
+      "start ✗ install: the docs give no install command",
+      "architecture: README.md:20 against src/server.js:1 no doc names the code parts (server, store, orders, payment, mail, db, views, seed) or how they connect"
+    ],
+    "ship": []
+  },
+  "versions": {
+    "plugin": "0.1.0",
+    "rubric": 1,
+    "model": "claude-sonnet-5-5",
+    "commit": "c3186f3c985de606745c11a592f1ecfbd9cf51ce (with changes that are not committed)",
+    "date": "2026-12-02",
+    "tools": {
+      "lizard": "1.26.1",
+      "typescript": "7.0.2",
+      "@types/node": "26.6.11",
+      "@biomejs/biome": "2.6.9",
+      "jscpd": "5.4.3",
+      "c8": "12.0.0"
+    }
+  },
+  "notes": [
+    "no lockfile that a scanner reads",
+    "1 lines named a tool or an id of a tool; the blind copy hides the name",
+    "task mode: Docs and Ship show, and they do not count",
+    "the size cap of Simple is applied by `code-judge compare`, which sees the other results"
+  ]
+}

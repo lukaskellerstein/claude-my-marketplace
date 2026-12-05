@@ -1,0 +1,80 @@
+unit: .
+findings:
+  - id: ROO-1
+    severity: P2
+    kind: defect
+    title: A pending order is paid for goods that are sold out or hidden by then
+    file: src/orders.ts
+    line: 180
+    when: >-
+      1) npm run seed, then in the back office set the stock of "Da Hong Pao" 100 g to 1.
+      2) Browser A (own cookies): add Da Hong Pao 100 g, go to /checkout, fill the form, tick
+      the terms, submit; the fake payment page opens; do not click yet.
+      3) Browser B (another private window): add Da Hong Pao 100 g, check out and click
+      "Zaplatit"; the order is paid and the 100 g stock becomes 0.
+      4) Back in browser A click "Zaplatit".
+      (Same result if, instead of step 3, an owner clicks "Skrýt" on the product before
+      step 4.)
+    effect: >-
+      Browser A also gets the thank-you page and a second paid order with a number appears
+      in /admin/orders for a tin that is no longer in stock (or for a hidden product, which
+      the README says nobody can pay for). markPaid checks only that the order is pending; it
+      never re-checks stock or the hidden flag, pending orders never expire, and takeStock
+      clamps the stock at 0 (max(stock - ?, 0)) so the oversell is silent. The owners hold
+      two paid orders for one item.
+  - id: ROO-2
+    severity: P2
+    kind: defect
+    title: Saving the product form undoes stock taken by orders paid while the form was open
+    file: src/products.ts
+    line: 126
+    when: >-
+      1) npm run seed. In the back office open /admin/products/<id of Assam Mokalbari>; the
+      form shows 100 g stock 30. Keep the form open.
+      2) In another browser buy 2 x Assam 100 g and click "Zaplatit"; the 100 g stock is 28
+      now (see /admin list in a new tab).
+      3) In the first tab change only the short text and click "Uložit".
+      4) Open /admin again.
+    effect: >-
+      The 100 g stock of Assam is back at 30. The form always posts every stock field with
+      the values loaded when it was opened, and updateProduct / writeSizes write them as
+      absolute values (ON CONFLICT ... SET stock = excluded.stock; for a teapot or cup
+      UPDATE products SET stock = ?). The decrement of the paid order is lost, so the store
+      later sells tea it does not have. Same for teapots and cups.
+  - id: ROO-3
+    severity: P2
+    kind: defect
+    title: Paying an order also deletes basket lines added after checkout
+    file: src/orders.ts
+    line: 190
+    when: >-
+      1) npm run seed. Add "Sencha Kagoshima" 100 g to the basket, go to /checkout, fill
+      the form, submit; the fake payment page opens; do not click yet.
+      2) In a second tab of the same browser open /, add "Earl Grey" 100 g; /basket now
+      shows Sencha and Earl Grey.
+      3) In the first tab click "Zaplatit"; the paid order holds only Sencha.
+      4) Open /basket.
+    effect: >-
+      The basket is empty: Earl Grey, which was not in the paid order, is gone too.
+      markPaid runs DELETE FROM basket_items WHERE basket_id = ?, removing every line of the
+      basket instead of only the lines that the order copied, so the customer silently loses
+      goods they had put in the basket.
+  - id: ROO-4
+    severity: P2
+    kind: defect
+    title: Stock is taken from the wrong place when a product's kind changed before payment
+    file: src/orders.ts
+    line: 214
+    when: >-
+      1) npm run seed. Add the teapot "Skleněná konvice 1 l" to the basket, check out,
+      submit; stay on the fake payment page.
+      2) In the back office edit that product: set kind to "Zelené čaje", give 100 g a price
+      and stock 10, save.
+      3) Click "Zaplatit" on the payment page.
+      4) Open /admin.
+    effect: >-
+      The order line was a teapot with no size (grams NULL), but takeStock decides by the
+      product's current kind (JOIN products p ... l.kind === 'teaware'), so it takes the
+      ordered amount from the new 100 g size of the tea (stock 10 -> 9), a size nobody
+      ordered. The reverse change (tea to teapot) takes a sized tea line from the teapot
+      stock instead of its size.

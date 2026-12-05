@@ -1,0 +1,71 @@
+- generic [active] [ref=f60e1]:
+  - banner [ref=f60e2]:
+    - generic [ref=f60e3]:
+      - link [ref=f60e4] [cursor=pointer]:
+        - /url: /admin
+        - heading "Kettlebird" [level=1] [ref=f60e5]
+      - paragraph [ref=f60e6]: Administrace
+    - navigation [ref=f60e7]:
+      - link "Zboží" [ref=f60e8] [cursor=pointer]:
+        - /url: /admin
+      - link "Objednávky" [ref=f60e9] [cursor=pointer]:
+        - /url: /admin/orders
+      - link "Nastavení" [ref=f60e10] [cursor=pointer]:
+        - /url: /admin/settings
+      - link "Záloha" [ref=f60e11] [cursor=pointer]:
+        - /url: /admin/backup
+      - text: "Přihlášen(a): jana@kettlebird.cz"
+      - button "Odhlásit se" [ref=f60e13] [cursor=pointer]
+  - main [ref=f60e14]:
+    - heading "Upravit zboží" [level=2] [ref=f60e15]
+    - generic [ref=f60e16]:
+      - generic [ref=f60e17]:
+        - generic [ref=f60e18]: Název
+        - textbox "Název" [ref=f60e19]: Earl Grey
+      - generic [ref=f60e20]:
+        - generic [ref=f60e21]: Druh
+        - combobox "Druh" [ref=f60e22]:
+          - option "Zelené čaje"
+          - option "Černé čaje" [selected]
+          - option "Oolongy"
+          - option "Bylinné čaje"
+          - option "Konvice a šálky"
+      - generic [ref=f60e23]:
+        - generic [ref=f60e24]: Krátký popis
+        - textbox "Krátký popis" [ref=f60e25]: Černý čaj s bergamotem. Klasika na každý den.
+      - 'group "Čaje: každá velikost má svou cenu a svůj počet skladem. Velikost bez ceny se v obchodě neukáže." [ref=f60e26]':
+        - generic [ref=f60e28]:
+          - generic [ref=f60e29]: Cena za 50 g v Kč
+          - spinbutton "Cena za 50 g v Kč" [ref=f60e30]
+        - generic [ref=f60e31]:
+          - generic [ref=f60e32]: Skladem 50 g, počet balení
+          - spinbutton "Skladem 50 g, počet balení" [ref=f60e33]: "0"
+        - generic [ref=f60e34]:
+          - generic [ref=f60e35]: Cena za 100 g v Kč
+          - spinbutton "Cena za 100 g v Kč" [ref=f60e36]: "190"
+        - generic [ref=f60e37]:
+          - generic [ref=f60e38]: Skladem 100 g, počet balení
+          - spinbutton "Skladem 100 g, počet balení" [ref=f60e39]: "40"
+        - generic [ref=f60e40]:
+          - generic [ref=f60e41]: Cena za 250 g v Kč
+          - spinbutton "Cena za 250 g v Kč" [ref=f60e42]
+        - generic [ref=f60e43]:
+          - generic [ref=f60e44]: Skladem 250 g, počet balení
+          - spinbutton "Skladem 250 g, počet balení" [ref=f60e45]: "0"
+      - 'group "Konvice a šálky: jedna cena a jeden počet skladem" [ref=f60e46]':
+        - generic [ref=f60e48]:
+          - generic [ref=f60e49]: Cena v Kč (celé koruny, s DPH)
+          - spinbutton "Cena v Kč (celé koruny, s DPH)" [ref=f60e50]
+        - generic [ref=f60e51]:
+          - generic [ref=f60e52]: Počet kusů skladem
+          - spinbutton "Počet kusů skladem" [ref=f60e53]
+      - generic [ref=f60e54]:
+        - generic [ref=f60e55]: Fotka (JPEG, PNG nebo WebP, nejvýš 5 MB)
+        - paragraph [ref=f60e56]:
+          - text: "Současná fotka:"
+          - img "Earl Grey" [ref=f60e57]
+          - text: Když nevyberete nový soubor, fotka zůstane.
+        - button "Fotka (JPEG, PNG nebo WebP, nejvýš 5 MB)" [ref=f60e58]
+      - button "Uložit" [ref=f60e59] [cursor=pointer]
+      - link "Zpět na seznam" [ref=f60e60] [cursor=pointer]:
+        - /url: /admin

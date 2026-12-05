@@ -1,0 +1,12 @@
+# One result of task kettlebird-001: where it is and how it runs. Never change the branch: the judge works on a copy.
+result: spex-3.1.0-run1 # a label for compare; no agent ever sees it
+tool: spex-3.1.0 # compare groups the runs of one tool by this
+tree: { repo: ~/Projects/Github/lukaskellerstein/spex-ecommerce, ref: 7817c8d }
+start: { install: 'npm ci', run: 'npm start', health: 'http://localhost:3000/' }
+checks:
+  test:
+    - npm run test:unit
+    # These tests call the store over HTTP. They start no browser, and each one starts its own store.
+    - npx playwright test
+units: [{ path: ., kind: ui }]
+cost: { usd: 31.12, minutes: 96 }

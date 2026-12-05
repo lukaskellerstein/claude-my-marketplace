@@ -1,0 +1,79 @@
+unit: backend
+findings:
+  - id: BAC-1
+    severity: P1
+    kind: defect
+    title: The yearly purge deletes a family's new, still open application
+    file: school/school_app/families.py
+    line: 29
+    when: >-
+      A parent applies and the office puts the application on the waiting list and then closes it (the family and
+      child are made, no enrolment). More than a year later the same email sends a new application from the public
+      form (status new, family_id empty). Then the daily job runs (families.purge). The same happens when a family
+      that left a year ago has applied again and the office has not acted on it yet.
+    effect: >-
+      delete_family removes every Application with that email, so the new open application disappears without a
+      trace and the child is never offered a place.
+  - id: BAC-2
+    severity: P2
+    kind: slow
+    title: Every message written or forgotten scans the whole outbox folder
+    file: messages/messages_app/channels.py
+    line: 34
+    when: >-
+      The email outbox folder holds many files (it only grows) and the office sends an announcement to all families,
+      or an invoice run produces one message per family. Time the request with 100 times the families and files.
+    effect: >-
+      write() globs the whole folder once for each message (forget() does the same for each message of a deleted
+      family), so the cost is messages times files; 100 times the data costs about 10000 times the time, inside the
+      request.
+  - id: BAC-3
+    severity: P2
+    kind: defect
+    title: Changing a weekly time from today deletes today's lesson that already took place
+    file: school/school_app/joining.py
+    line: 354
+    when: >-
+      A slot has a lesson today at an earlier hour that the teacher has not marked yet. After that hour the office
+      changes the slot (PATCH /office/slots/{id}) with from_date today, for example to another weekday or room.
+    effect: >-
+      The lesson that was held is removed from the timetable (it is unmarked, so remove_lessons deletes it); the
+      teacher cannot mark it and it is missing from the teacher's pay for the month.
+  - id: BAC-4
+    severity: P2
+    kind: defect
+    title: A later change of breaks undoes a cancelled lesson kept from a rescheduled slot
+    file: school/school_app/timetable.py
+    line: 219
+    when: >-
+      A teacher cancels a future Monday individual lesson. The office then moves the slot to Tuesday (the cancelled
+      Monday lesson is kept and that week gets no Tuesday lesson). Later the office adds or removes any break of the
+      same school year, not touching that week.
+    effect: >-
+      apply_breaks treats the cancelled Monday lesson as unwanted and deletes it, then generates a normal Tuesday
+      lesson for that week. The cancellation and the family's make-up or money-back right are lost.
+  - id: BAC-5
+    severity: P2
+    kind: defect
+    title: Opening continuations creates group lessons without checking that teacher and room are free
+    file: school/school_app/joining.py
+    line: 301
+    when: >-
+      A group runs in term 1 on Monday 15:00 with teacher T in room R. For term 2 the office has already made an
+      offer (accepted or pending) for an individual place with T, or in R, on Monday 15:00. Then the office opens the
+      continuations for term 2.
+    effect: >-
+      The new group slot and all its lessons are generated with no check_weekly or ensure_free, so the teacher or
+      room is booked twice for the whole term.
+  - id: BAC-6
+    severity: P2
+    kind: defect
+    title: Removing a break puts regular lessons on top of make-up lessons booked in those days
+    file: school/school_app/timetable.py
+    line: 220
+    when: >-
+      A break exists. A teacher offers a free time on a day inside it, at the weekday, hour and room of one of their
+      regular slots, and a parent books it as a make-up lesson. The office then removes the break.
+    effect: >-
+      generate() recreates the regular lesson without any conflict check, so the teacher and room have two lessons
+      at the same time.

@@ -1,0 +1,41 @@
+findings:
+  - id: FLY-1
+    shown: true
+    severity: P2
+    how: "repair_skill and take_adjusted on a new skill with the line 'description: Use when the ticket is about billing: refunds or invoices.' give back 'description: Use for tickets that need the billing procedure.', print nothing, and drop the fields license and allowed-tools; the same description in quotes is kept"
+    evidence: evidence/defects/FLY-1.txt
+  - id: FLY-2
+    shown: true
+    severity: P2
+    how: "FlywheelAPI.wait over the project's Http raises HttpError on one 503 and on one refused connection while the next poll gives state completed; in a training run of 3 iterations one 503 on the first poll of brain v1's evaluation ends the run FAILED, with 2 of 3 adjust steps never run"
+    evidence: evidence/defects/FLY-2.txt
+  - id: FLY-3
+    shown: true
+    severity: P2
+    how: "with api.fail_split = 'validation' training.run() raises and FakeMLflow holds the parent run FAILED and the child run 'tr-1 v0' RUNNING; a SIGTERM while wait polls brain v1's evaluation leaves 'tr-1 v1' RUNNING in the same way"
+    evidence: evidence/defects/FLY-3.txt
+  - id: FLY-4
+    shown: true
+    severity: P2
+    how: "repair_skill on a skill text that starts with an empty line returns a first block with 'description: Use for tickets that need the sev1 procedure.' and the adjuster's own block ('description: Use when production is down.') as body text; without the empty line the text comes back unchanged"
+    evidence: evidence/defects/FLY-4.txt
+  - id: FLY-5
+    shown: true
+    severity: P2
+    how: "with brain v1 kept, a 500 from MLflow on the upload of the best brain to the parent run (and, in a second run, on the last log-batch) makes main() return 1 while the parent run 'training tr-1' stays RUNNING with no error tag and no best_iteration tag"
+    evidence: evidence/defects/FLY-5.txt
+  - id: FLY-6
+    shown: true
+    severity: P2
+    how: "plan_from accepts PATIENCE=0; Plan(patience=0, iterations=3) with three edits that each bring a better brain stops after step 1 (v1 kept) with stop_reason '0 steps in a row brought no better brain' and 2 steps never run; patience=1 with the same edits runs all 3"
+    evidence: evidence/defects/FLY-6.txt
+  - id: FLY-7
+    shown: true
+    severity: P2
+    how: "report.failures for a train task with must_mention at 0.5 and kb_citation abstained (value null, error null, a rationale) prints the line '- kb_citation: ERROR. No article applies to this ticket, so there is nothing to cite.', while report.failed gives False for that verdict"
+    evidence: evidence/defects/FLY-7.txt
+  - id: FLY-8
+    shown: true
+    severity: P2
+    how: "_score_metrics on a train row with reward 0.8 and a judge named score with mean 0.2 returns {'train/score': 0.2}; in a whole training run brain v0's MLflow run shows train/score 0.2 while the parent shows best/train/score 0.8; the API's import check accepts a judge named score"
+    evidence: evidence/defects/FLY-8.txt

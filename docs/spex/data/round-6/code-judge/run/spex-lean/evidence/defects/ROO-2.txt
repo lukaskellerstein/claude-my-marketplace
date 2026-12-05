@@ -1,0 +1,23 @@
+Command (cwd evidence/defects/helpers; python = clean/backend/.venv/bin/python):
+  python -W ignore roo2356.py roo2
+
+Output:
+place Anna 45 min from 2026-09-01: active
+drafts: {'drafts': 1, 'problems': []}
+  [(None, 'term', 'draft', 7800, [('course', 7800)])]
+end place, end_date 2026-09-01 (term start): ended | lessons left on place: 0
+draft after the end: [(None, 'term', 'draft', 7800, [('course', 7800)])]
+send all drafts: {'sent': 1}
+  [('2026-0001', 'term', 'issued', 7800, [('course', 7800)])]
+--- mail ---
+anna@example.test
+Faktura 2026-0001
+Dobrý den,
+
+posíláme fakturu 2026-0001 na 7800 Kč, splatnou 1. 9. 2026.
+Číslo účtu: 000000-0000000000/0000
+Variabilní symbol: 20260001
+
+Kartou ji zaplatíte po přihlášení: http://localhost:8080/parent/invoices
+
+Why this is wrong: the place was ended at the term start and has 0 lessons, yet the family is emailed a 7800 CZK invoice for it.

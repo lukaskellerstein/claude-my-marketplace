@@ -1,0 +1,35 @@
+unit: web
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: src/staff/Concerts.tsx, line: 24, why: "the list of room options is built again here, as in Makeups.tsx and useChoices in Timetable.tsx" }
+      - { file: src/staff/Concerts.tsx, line: 25, why: "builds the student names again although studentOptions in Timetable.tsx does the same" }
+      - { file: src/errors.ts, line: 5, why: "a second mapper from an API error to a text key, beside useErrorText in ui.tsx" }
+      - { file: src/pages/Accounts.tsx, line: 71, why: "form and table written by hand while the other screens use the shared Form and Table" }
+      - { file: src/staff/Setup.tsx, line: 12, why: "staff texts are written inline here, while Login, Accounts and the menu take them from the locale files" }
+      - { file: src/locales/cs.json, line: 47, why: "keys such as common.yes, common.no and parent.signin.wait are used by no code" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/staff/Timetable.tsx, line: 21, why: "a screen file is also the shared module for form data (useChoices, slotBody) that Applications.tsx imports" }
+      - { file: src/staff/Instruments.tsx, line: 12, why: "the Term type and billingTerms live in the instruments screen, and the Invoices and Numbers screens depend on it" }
+      - { file: src/staff/Numbers.tsx, line: 7, why: "imports a date helper from the Pay screen, and czk from the Invoices screen" }
+      - { file: src/parent/Family.tsx, line: 4, why: "the parent area takes its Family type from a staff screen" }
+      - { file: src/parent/Concerts.tsx, line: 4, why: "the shared date hook useDates lives in the Lessons screen, so other parent screens depend on that screen" }
+      - { file: src/staff/Timetable.tsx, line: 48, why: "one component does the week view, lesson moving, student placing, group creation and the list of places" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: src/staff/Payments.tsx, line: 74, why: "a long line packs the row cells, a conditional and an API action together" }
+      - { file: src/staff/Instruments.tsx, line: 65, why: "a whole update request body is written inside a table cell on one very long line" }
+      - { file: src/staff/Invoices.tsx, line: 52, why: "links, status conditions and three API actions are nested inside the row mapping" }
+      - { file: src/staff/Timetable.tsx, line: 114, why: "form fields are made by filtering and rewriting another field list by name, which needs a second read" }
+      - { file: src/ui.tsx, line: 25, why: "the error text tries the parent key first for every screen, with no word on why, and a variable named staff holds a key" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/ui.tsx, line: 132, why: "table rows are keyed by index although rows hold stateful cells and can be removed, so state can move to another row; React docs advise against it" }
+      - { file: src/parent/ParentArea.tsx, line: 73, why: "the effect leaves out setLanguage from its dependencies, against the rules of effects" }
+      - { file: src/staff/Concerts.tsx, line: 58, why: "form values are forced to the domain type with a cast through unknown, which gives up TypeScript checking" }

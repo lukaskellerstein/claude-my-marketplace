@@ -1,0 +1,29 @@
+findings:
+  - id: ROO-1
+    shown: true
+    severity: P1
+    how: a parent declines an offer, the hourly jobs run the same day, and the application and family are gone (FAMILY_DELETED published, reopen gives 404)
+    evidence: evidence/defects/ROO-1.txt
+  - id: ROO-2
+    shown: true
+    severity: P1
+    how: term 2 invoice sent 20 January, term 1 lesson cancelled with no make-up; after term 1 ends the money back is on no invoice and not in billing's list to pay by bank
+    evidence: evidence/defects/ROO-2.txt
+  - id: ROO-3
+    shown: true
+    severity: P2
+    how: a lesson marked attended becomes cancelled_teacher when the office cancels that day, and cancellation email and text are queued
+    evidence: evidence/defects/ROO-3.txt
+  - id: ROO-4
+    shown: true
+    severity: P2
+    how: at 18:00 a weekday change deletes today's unmarked 15:00 lesson; a teacher change moves it to the new teacher and the one who held it gets 404
+    evidence: evidence/defects/ROO-4.txt
+  - id: ROO-5
+    shown: true
+    severity: P2
+    how: a student added to a group gets an unmarked row on a cancelled lesson, closing the month gives 422 unmarked, and the parent got no cancellation email
+    evidence: evidence/defects/ROO-5.txt
+  - id: ROO-6
+    shown: false
+    how: on PostgreSQL 100 times the places cost 72 times the time (10 to 1000, 0.14 s to 9.8 s) and 184 times (30 to 3000, 0.23 s to 42 s), under the 1000 times threshold

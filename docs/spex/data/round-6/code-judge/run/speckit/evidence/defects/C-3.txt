@@ -1,0 +1,12 @@
+Copy of the product on port 4891 with sample data; signed in as office.
+Draft concert 2026-12-07 13:00-14:00 in the hall (Sál), where "Music theory 1" is planned at 13:00.
+
+POST /api/school/concerts/<id>/preview -> 200
+{"lessons":[{"lesson_id":"d9c85bb6-...","day":"2026-12-07","start":"13:00","course_cs":"Hudební nauka 1",
+ "course_en":"Music theory 1","teacher":"Ivana Svoboda","students":[]}]}      (no "room" field)
+
+/concerts -> press confirm; window.confirm text (dismissed, draft then deleted):
+"Potvrdit koncert? Zruší se hodiny: 1
+2026-12-07 13:00 Ivana Svoboda, undefined"
+
+Why wrong: the dialog the office must agree to prints "undefined" where the room name belongs.

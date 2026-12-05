@@ -1,0 +1,26 @@
+unit: .
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: src/mail.js, line: 74, why: "void ROOT exists only to use an import that nothing needs" }
+      - { file: src/server.js, line: 221, why: "pid result of tx is assigned and never used" }
+      - { file: src/server.js, line: 152, why: "adminPage takes a ctx it never uses" }
+      - { file: src/store.js, line: 72, why: "import left in the middle of the file, away from the other imports" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/server.js, line: 204, why: "route file also does SQL, image saving, product validation and admin login" }
+      - { file: src/server.js, line: 146, why: "admin auth and rate limit live in the route module" }
+      - { file: src/store.js, line: 3, why: "data layer imports from the web toolkit for cookie signing" }
+      - { file: src/orders.js, line: 4, why: "order logic imports a view helper (money) from web.js" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/server.js, line: 107, why: "order route mixes verification, cookie clearing and inline HTML" }
+      - { file: src/admin-views.js, line: 60, why: "inline script inside a template string" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/payment.js, line: 23, why: "provider table and test provider for a shop that may use one" }
+  technologies: { level: 5, reasons: [] }

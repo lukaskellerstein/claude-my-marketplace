@@ -1,0 +1,25 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Families.tsx, line: 173, why: "invoice status wording is written a second time as a nested ternary, beside statusBadge in Money.tsx, with different texts" }
+      - { file: src/pages/office/Families.tsx, line: 171, why: "shows the raw term label while the Money.tsx screens format the same field with termLabel" }
+      - { file: src/pages/office/Instruments.tsx, line: 48, why: "the list of rentable instrument kinds is a literal inside the form markup, away from the other code tables" }
+      - { file: src/pages/office/Messages.tsx, line: 86, why: "the recipient count request is made here again, apart from the one in the effect at line 65" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Money.tsx, line: 255, why: "one file holds invoicing, invoice list and detail, bank statement, payments, unpaid and refunds screens" }
+      - { file: src/pages/office/School.tsx, line: 373, why: "one file holds teachers, school year, buildings and rooms, and group courses" }
+      - { file: src/pages/office/Money.tsx, line: 10, why: "a shared data type is imported from the sibling Overview page instead of the types module" }
+      - { file: src/pages/office/Families.tsx, line: 10, why: "the shared MessageLog component lives in the Messages page and is imported from there" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Instruments.tsx, line: 224, why: "the deposit cell is a five-way nested ternary mixing text and a button, which needs a second read" }
+      - { file: src/pages/office/Messages.tsx, line: 157, why: "audienceName is a chain of nested ternaries with lookups inside each branch" }
+      - { file: src/pages/office/Instruments.tsx, line: 154, why: "list rows, rental lookup and three inline forms are nested many levels deep in one component" }
+      - { file: src/pages/office/Money.tsx, line: 39, why: "the preview render callback defines the issue action, selection handling and the table inline" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

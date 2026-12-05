@@ -1,0 +1,82 @@
+$ npm test
+exit 0
+    at async Object.handler (file:///private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/plain2/clean/src/shop/routes.ts:314:13)
+    at async handle (file:///private/tmp/claude-501/-Users-lukaskellerstein-Projects-Github-lukaskellerstein-claude-my-marketplace/87b5110a-215c-4f03-aacc-f8e18946b3b4/scratchpad/r4/cj/plain2/clean/src/http/router.ts:219:15)
+  ✔ refuses a new checkout while the earlier payment cannot be closed (3.150334ms)
+  ✔ fills an empty basket from a failed order (3.733667ms)
+✔ basket until the order is paid (18.335125ms)
+▶ back office: editing and backup
+  ✔ keeps sales that happen while an owner edits the stock (7.0195ms)
+  ✔ adds a delivery correctly while a pending order holds stock (4.298834ms)
+  ✔ refuses a checkout when the price changed after the page was shown (6.421916ms)
+  ✔ hides a product that the owners stopped selling (1.938ms)
+  ✔ refuses to turn a tea into a teapot (0.78125ms)
+  ✔ downloads a backup that is one SQLite file (1.628959ms)
+  ✔ changes a password and signs out other browsers of that owner (177.502708ms)
+  ✔ signs out (1.668083ms)
+✔ back office: editing and backup (201.425458ms)
+▶ legal pages, seller details and withdrawal
+  ✔ warns the owners until the seller details are filled (49.125334ms)
+  ✔ shows the seller and the legal links on every store page (3.373084ms)
+  ✔ takes no order without consent to the terms (3.657042ms)
+  ✔ records the terms version and sends the terms with the confirmation (8.211167ms)
+  ✔ refuses a withdrawal when the email does not match the order (1.847875ms)
+  ✔ refuses a withdrawal from an order that is not paid (3.463708ms)
+  ✔ withdraws in two steps, confirms by email at once, and shows it to the owners (7.650209ms)
+  ✔ clears personal data of unpaid orders after a year, and keeps paid ones (4.957541ms)
+✔ legal pages, seller details and withdrawal (82.49525ms)
+▶ free shipping above 1 000 Kč
+  ✔ charges shipping up to exactly 1 000 Kč and tells how much is missing (2.459042ms)
+  ✔ ships an order above 1 000 Kč for free, and says so everywhere (6.5815ms)
+  ✔ refuses the order when a price change moves it under the limit (1.343917ms)
+✔ free shipping above 1 000 Kč (10.460792ms)
+▶ SMTP mailer
+  ✔ signs in and delivers the message, with dot-stuffing (7.984167ms)
+  ✔ keeps a refused email in the outbox and reports the error (4.003167ms)
+  ✔ does not show the password in an error (0.862ms)
+✔ SMTP mailer (13.40375ms)
+▶ SMTP config
+  ✔ is off without SMTP_HOST (0.179041ms)
+  ✔ uses STARTTLS on port 587 by default (0.343417ms)
+  ✔ refuses unencrypted SMTP to another machine, and a user without a password (0.1175ms)
+✔ SMTP config (0.726917ms)
+▶ money
+  ✔ formats whole and fractional koruna (0.354041ms)
+  ✔ parses what owners type (0.154459ms)
+  ✔ round-trips the admin input value (0.325417ms)
+✔ money (1.204083ms)
+▶ shipping
+  ✔ is free only when the goods cost more than 1 000 Kč (0.0675ms)
+  ✔ writes free shipping as a word (0.066083ms)
+✔ shipping (0.200875ms)
+▶ basket cookie
+  ✔ reads valid pairs and drops junk (0.378708ms)
+✔ basket cookie (0.423917ms)
+▶ checkout validation
+  ✔ accepts a Czech address and formats the PSČ (0.127125ms)
+  ✔ rejects bad input (0.1175ms)
+✔ checkout validation (0.341875ms)
+▶ html
+  ✔ escapes values but not nested templates (0.11075ms)
+  ✔ turns blank lines into paragraphs (0.099292ms)
+✔ html (0.242458ms)
+▶ email header
+  ✔ encodes Czech letters and keeps lines short (0.186333ms)
+✔ email header (0.204959ms)
+▶ misc
+  ✔ numbers orders (0.031209ms)
+  ✔ accepts only real images (0.045833ms)
+✔ misc (0.109042ms)
+▶ seller and legal texts
+  ✔ checks the IČO check digit (0.050416ms)
+  ✔ reads the seller form (0.151333ms)
+  ✔ writes the terms as plain text with short lines (0.451833ms)
+✔ seller and legal texts (0.68025ms)
+ℹ tests 72
+ℹ suites 19
+ℹ pass 72
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1052.227625

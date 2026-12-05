@@ -1,0 +1,36 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: billing/billing_app/routes.py, line: 23, why: "the generic get-or-404 helper is a copy of the one in school/school_app/timetable.py" }
+      - { file: school/school_app/routes/office.py, line: 3, why: "date is imported a second time under the alias Day, only for one model field" }
+      - { file: billing/billing_app/routes.py, line: 50, why: "formatting slip in the dict literal, a missing space between two entries" }
+      - { file: school/school_app/routes/common.py, line: 83, why: "a function-level import of timetable.get, unlike the module imports used everywhere else" }
+  solid:
+    level: 3
+    reasons:
+      - { file: school/school_app/routes/office.py, line: 22, why: "one router module holds schemas and handlers for places, terms, teachers, families, joining, timetable, concerts and statistics" }
+      - { file: billing/billing_app/routes.py, line: 423, why: "the card result handler builds the payment, matches it and settles the invoice inside the HTTP layer" }
+      - { file: billing/billing_app/routes.py, line: 331, why: "rental rules and instrument state changes are written in route handlers, while invoices have their own module" }
+      - { file: school/school_app/routes/office.py, line: 180, why: "timetable.get, a part of the timetable module, is the generic entity lookup for buildings, families, concerts and more" }
+      - { file: common/st_common/db.py, line: 61, why: "the current model base is kept in a mutable global list that the tests also overwrite from outside" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: billing/billing_app/invoicing.py, line: 93, why: "invoice drafts are untyped dicts keyed by strings, with one-letter names such as e and x, so their shape must be traced across functions" }
+      - { file: billing/billing_app/routes.py, line: 30, why: "views name the invoice x and build a long dense literal that needs a second read" }
+      - { file: school/school_app/timetable.py, line: 87, why: "busy gathers five kinds of reservation with different ignore rules in one long function" }
+      - { file: school/school_app/routes/office.py, line: 439, why: "short handler names such as close, end and numbers do not say what they act on" }
+  simple:
+    level: 4
+    reasons:
+      - { file: school/school_app/joining.py, line: 183, why: "an adapter class exists only to pass an offer to one notify call as if it were a lesson" }
+      - { file: common/st_common/db.py, line: 61, why: "a one-element list is used as a holder where a plain module variable would do" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: common/st_common/app.py, line: 67, why: "only IntegrityError is mapped to the code and params shape; request validation errors keep FastAPI's own shape, so the API has two error shapes" }
+      - { file: school/school_app/routes/office.py, line: 166, why: "handlers return bare dict or list with no response models, so FastAPI cannot describe or check the contract" }
+      - { file: billing/billing_app/routes.py, line: 62, why: "prices arrive as a free dict and are checked by hand in the handler instead of by the Pydantic model" }
+      - { file: school/school_app/routes/office.py, line: 447, why: "the answer in the path is a free string compared by hand instead of an enum or Literal type" }
