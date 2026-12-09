@@ -1,0 +1,16 @@
+S2: cross-service imports:
+(end imports; none above = none found)
+-- compose: each db network only reachable by its own service
+35:    networks: [front]
+50:    networks: [front]
+61:    networks: [bus]
+74:    networks: [front, bus, identity-data]
+81:    networks: [identity-data]
+92:    networks: [front, bus, school-data]
+99:    networks: [school-data]
+115:    networks: [front, bus, billing-data]
+122:    networks: [billing-data]
+134:    networks: [front, bus, messages-data]
+143:    networks: [messages-data]
+160:    networks: [identity-data, school-data, billing-data, messages-data]
+167:networks:

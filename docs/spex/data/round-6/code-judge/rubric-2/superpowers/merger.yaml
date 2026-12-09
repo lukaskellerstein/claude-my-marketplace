@@ -1,0 +1,5 @@
+groups:
+  - ids: ["BAC-4@backend-st-school", "BAC-1@backend"]
+    why: both are change_place at joining.py:439 setting every future lesson of the emptied group to removed, so a later join gets no lessons
+  - ids: ["BAC-7@backend-st-school", "BAC-2@backend"]
+    why: both are the slot of an individual place ended mid-term never deactivated because past participants keep participants_of non-empty (joining.py:288)

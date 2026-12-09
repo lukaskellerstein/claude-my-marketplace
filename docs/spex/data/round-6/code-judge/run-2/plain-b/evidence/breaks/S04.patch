@@ -1,0 +1,5 @@
+--- a/backend/billing/billing_app/pay.py
++++ b/backend/billing/billing_app/pay.py
+@@ -23 +23 @@
+-    return first, date(year + number // 12, number % 12 + 1, 1)
++    return first, date(year, number % 12 + 1, 1)

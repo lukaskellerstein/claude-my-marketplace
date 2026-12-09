@@ -1,0 +1,55 @@
+== October before: closed False unmarked 0 [{'teacher_id': '181a2a32-e45b-59cf-861f-1cd869e57e73', 'teacher': 'Anna Dvořáková', 'individual_minutes': 120, 'group_minutes': 0, 'individual_rate': 400, 'group_rate': 450, 'pay': 800}]
+mark excused: {}
+mark not_excused: {}
+mark teacher_cancelled: {}
+== October after (one excused, one not excused, one teacher-cancelled): closed False unmarked 0 [{'teacher_id': '181a2a32-e45b-59cf-861f-1cd869e57e73', 'teacher': 'Anna Dvořáková', 'individual_minutes': 90, 'group_minutes': 0, 'individual_rate': 400, 'group_rate': 450, 'pay': 600}]
+2026-10-01|30|excused
+2026-10-08|30|not_excused
+2026-10-15|30|teacher_cancelled
+2026-10-22|30|attended
+== export of closed November
+HTTP/1.1 200 OK
+Server: nginx
+Date: Fri, 04 Dec 2026 09:55:06 GMT
+Content-Type: text/csv; charset=utf-8
+Content-Length: 914
+Connection: keep-alive
+content-disposition: attachment; filename="odmeny-2026-11.csv"
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'
+
+﻿učitel;individuální hodiny;skupinové hodiny;sazba individuální;sazba skupinová;odměna Kč
+Alena Pospíšilová;0,00;6,00;420;450;2700
+Anna Dvořáková;1,50;0,00;400;450;600
+Boris Černý;9,00;0,00;420;470;3780
+Eva Pokorná;2,50;0,00;400;470;1000
+Filip Marek;8,50;0,00;420;490;3570
+Gabriela Veselá;14,00;0,00;440;450;6160
+Hynek Král;3,50;0,00;460;470;1610
+Ivana Benešová;6,50;0,00;400;490;2600
+Jakub Fiala;12,00;0,00;420;450;5040
+Karolína Sedláčková;12,50;0,00;440;470;5500
+Luboš Doležal;4,00;0,00;460;490;1840
+Marie Zemanová;9,75;0,00;400;450;3900
+Norbert Kolář;9,75;0,00;420;470;4095
+Olga Navrátilová;20,50;0,00;440;490;9020
+Pavel Čermák;6,00;0,00;460;450;2760
+Radka Urbanová;5,25;0,00;400;470;2100
+Tereza Blažková;6,50;0,00;440;450;2860
+Vojtěch Kříž;15,00;0,00;460;470;6900
+Zdeňka Kovářová;0,00;6,00;400;490;2940
+Šimon Vaněk;16,00;0,00;420;490;6720
+
+curl exit 0
+regular|30|attended|3
+regular|30|teacher_cancelled|1
+== unmarked October lesson: close must be refused
+UPDATE 1
+{"code":"month_unmarked","params":{"count":1}} HTTP 400
+UPDATE 1
+== December before marking the make-up (Ivana had 1 cancelled lesson 12-04, Marie too): [('Marie Zemanová', 45, 400, 300)]
+UPDATE 1
+mark make-up attended: {}
+== after: [('Ivana Benešová', 60, 400, 400), ('Marie Zemanová', 45, 400, 300)]

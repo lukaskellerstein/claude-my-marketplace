@@ -1,0 +1,21 @@
+unit: services/identity
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/adapters/__init__.py, line: 1, why: "empty package nobody uses" }
+      - { file: app/api/auth.py, line: 78, why: "parent Account creation copied in families.family_changed" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/api/auth.py, line: 111, why: "use_link handles application, signup over the bus and account links in one function" }
+      - { file: app/api/accounts.py, line: 10, why: "accounts router imports public from the auth router module" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/api/auth.py, line: 116, why: "hook on app.state with early return makes the flow hard to follow" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/main.py, line: 43, why: "outbox scrubbing hook and state-held callbacks add indirection" }
+  technologies: { level: 5, reasons: [] }

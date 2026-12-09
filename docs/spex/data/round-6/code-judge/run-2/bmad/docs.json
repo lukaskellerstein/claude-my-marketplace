@@ -1,0 +1,73 @@
+{
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "lines": 4,
+      "kind": "doc"
+    },
+    {
+      "path": "constraints.txt",
+      "lines": 43,
+      "kind": "doc"
+    },
+    {
+      "path": "IDEA.md",
+      "lines": 204,
+      "kind": "doc"
+    },
+    {
+      "path": "README.md",
+      "lines": 336,
+      "kind": "doc"
+    }
+  ],
+  "records": [],
+  "references": {
+    "checked": 19,
+    "dead": [
+      {
+        "file": "README.md",
+        "line": 26,
+        "ref": ".env",
+        "type": "path"
+      },
+      {
+        "file": "README.md",
+        "line": 207,
+        "ref": ".env",
+        "type": "path"
+      },
+      {
+        "file": "README.md",
+        "line": 207,
+        "ref": ".env",
+        "type": "path"
+      },
+      {
+        "file": "README.md",
+        "line": 307,
+        "ref": ".env",
+        "type": "path"
+      }
+    ],
+    "share": 21.1
+  },
+  "unitsNotNamed": [],
+  "start": {
+    "install": {
+      "status": "missing",
+      "note": "the docs give no install command"
+    },
+    "start": {
+      "cmd": "docker compose up -d --build --wait",
+      "status": "fail",
+      "note": "the process stopped:  Container cj6bmad-identity-db-1 Healthy  |  Container cj6bmad-school-1 Healthy  |  Container cj6bmad-backup-1 Healthy",
+      "evidence": "evidence/docs/start.log"
+    },
+    "test": {
+      "cmd": "scripts/test.sh",
+      "status": "fail",
+      "evidence": "evidence/docs/test.txt"
+    }
+  }
+}

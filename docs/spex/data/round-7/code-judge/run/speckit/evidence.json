@@ -1,0 +1,2230 @@
+{
+  "judges": {
+    ".": [
+      {
+        "run": 1,
+        "file": "agents/judge-root-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/k8s/base/init.sh",
+                "line": 2,
+                "why": "comment refers to research notes R12 and R11 that the reader cannot see"
+              }
+            ]
+          },
+          "solid": {
+            "level": 5,
+            "reasons": []
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/k8s/base/init.sh",
+                "line": 10,
+                "why": "eval with a built variable name is hard to follow"
+              }
+            ]
+          },
+          "simple": {
+            "level": 5,
+            "reasons": []
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-root-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 5,
+            "reasons": []
+          },
+          "solid": {
+            "level": 5,
+            "reasons": []
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/k8s/base/init.sh",
+                "line": 2,
+                "why": "comment points to R12 and R11 research notes the reader cannot see"
+              },
+              {
+                "file": "deploy/k8s/base/init.sh",
+                "line": 10,
+                "why": "eval for indirect variable lookup needs a second read"
+              }
+            ]
+          },
+          "simple": {
+            "level": 5,
+            "reasons": []
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/k8s/base/init.sh",
+                "line": 11,
+                "why": "password is spliced into SQL by string, not quoted safely"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-root-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 5,
+            "reasons": []
+          },
+          "solid": {
+            "level": 5,
+            "reasons": []
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/k8s/base/init.sh",
+                "line": 10,
+                "why": "eval with a built variable name needs a second read"
+              }
+            ]
+          },
+          "simple": {
+            "level": 5,
+            "reasons": []
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      }
+    ],
+    "e2e": [
+      {
+        "run": 1,
+        "file": "agents/judge-e2e-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "perf/run.sh",
+                "line": 7,
+                "why": "the throw-away environment exports are repeated from run.sh and restore/lib.sh"
+              },
+              {
+                "file": "restore/test_restore.sh",
+                "line": 18,
+                "why": "api and parent helpers are near copies of each other"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "restore/test_restore.sh",
+                "line": 1,
+                "why": "one script sets up data, drives parents, backs up, changes and checks restore"
+              },
+              {
+                "file": "restore/test_sample_data.sh",
+                "line": 3,
+                "why": "one file holds two unrelated tests: sample data and backup retention"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "restore/test_sample_data.sh",
+                "line": 21,
+                "why": "eventually_copy name says nothing about waiting for a backup"
+              },
+              {
+                "file": "restore/test_restore.sh",
+                "line": 33,
+                "why": "dense SQL in shell strings with offsets and nested subqueries needs a second read"
+              },
+              {
+                "file": "restore/test_restore.sh",
+                "line": 29,
+                "why": "JSON fields are pulled out with sed regexes"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "restore/test_restore.sh",
+                "line": 102,
+                "why": "fixed sleeps and a long chain of steps make the test heavier than needed"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-e2e-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "restore/test_sample_data.sh",
+                "line": 21,
+                "why": "function eventually_copy is called once and misnamed; a second copy of the env setup lives in perf/run.sh"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "perf/run.sh",
+                "line": 7,
+                "why": "repeats the environment variables that run.sh already sets instead of sharing them"
+              },
+              {
+                "file": "restore/test_sample_data.sh",
+                "line": 20,
+                "why": "one script tests sample data and backup retention, two jobs"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "restore/test_restore.sh",
+                "line": 32,
+                "why": "long SQL and sed/grep pipelines in a 126-line script need a second read"
+              },
+              {
+                "file": "restore/test_restore.sh",
+                "line": 50,
+                "why": "dense token extraction loop inside a command substitution"
+              },
+              {
+                "file": "perf/run.sh",
+                "line": 16,
+                "why": "inline python polling inside a shell until loop"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "restore/test_restore.sh",
+                "line": 102,
+                "why": "fixed sleeps and heavy setup make the scenario larger than needed"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "run.sh",
+                "line": 26,
+                "why": "uses Playwright and shell scripts, outside the listed stack, though reasonable for browser tests"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-e2e-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "restore/test_restore.sh",
+                "line": 43,
+                "why": "parent() repeats the curl call of api() with a cookie jar argument"
+              },
+              {
+                "file": "perf/run.sh",
+                "line": 7,
+                "why": "env exports repeat what e2e/run.sh and lib.sh already set"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "restore/test_restore.sh",
+                "line": 1,
+                "why": "one script does setup, data building, backup, restore and all checks"
+              },
+              {
+                "file": "perf/run.sh",
+                "line": 16,
+                "why": "inline python polling is mixed into the orchestration script"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "restore/test_restore.sh",
+                "line": 33,
+                "why": "dense SQL one-liners and sed JSON parsing need a second read"
+              },
+              {
+                "file": "restore/test_restore.sh",
+                "line": 50,
+                "why": "token extraction pipeline in an until condition is hard to follow"
+              },
+              {
+                "file": "restore/test_sample_data.sh",
+                "line": 21,
+                "why": "eventually_copy name says nothing about waiting for a backup"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "restore/test_restore.sh",
+                "line": 102,
+                "why": "fixed sleeps stand in for conditions"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      }
+    ],
+    "gateway": [],
+    "libs/common": [
+      {
+        "run": 1,
+        "file": "agents/judge-libs-common-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "common/journal.py",
+                "line": 14,
+                "why": "row() near copy of api.row() with a different column rule"
+              },
+              {
+                "file": "common/models.py",
+                "line": 14,
+                "why": "new_id wraps uuid.uuid4 and events.py calls uuid4 directly"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "common/events.py",
+                "line": 101,
+                "why": "Bus does outbox relay, consuming, request and reply, lag and purge in one class"
+              },
+              {
+                "file": "common/web.py",
+                "line": 63,
+                "why": "install mixes error handlers, csrf and backup pause in one guard"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "common/web.py",
+                "line": 84,
+                "why": "csrf_exempt or the null-byte tuple trick needs a second read"
+              },
+              {
+                "file": "common/events.py",
+                "line": 307,
+                "why": "lagging nests several lookups; hard to follow"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "common/api.py",
+                "line": 50,
+                "why": "resource factory with five hooks builds routes inside a closure"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-libs-common-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "common/models.py",
+                "line": 14,
+                "why": "new_id is a thin wrapper over uuid4 and looks unused here"
+              },
+              {
+                "file": "common/api.py",
+                "line": 35,
+                "why": "row duplicates journal.row, which does the same column read"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "common/events.py",
+                "line": 101,
+                "why": "Bus does registration, consuming, RPC, relay, purge and lag reporting"
+              },
+              {
+                "file": "common/sample.py",
+                "line": 13,
+                "why": "sample teacher data sits in the shared lib, not in a service"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "common/events.py",
+                "line": 307,
+                "why": "lagging nests loops and try with NATS internals, needs a second read"
+              },
+              {
+                "file": "common/web.py",
+                "line": 84,
+                "why": "the csrf_exempt or ('\\0',) trick is cryptic"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "common/api.py",
+                "line": 50,
+                "why": "resource factory with many hook options is a generic layer"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-libs-common-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "common/journal.py",
+                "line": 14,
+                "why": "row() repeats api.row() that reads the columns of a mapped object"
+              },
+              {
+                "file": "common/db.py",
+                "line": 16,
+                "why": "new_metadata and new_base both build the same naming-convention metadata"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "common/events.py",
+                "line": 101,
+                "why": "Bus handles outbox relay, consumers, request/reply, lag checks and purge in one class"
+              },
+              {
+                "file": "common/clock_cli.py",
+                "line": 12,
+                "why": "repeats the test-clock env and file path knowledge that clock.py owns"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "common/events.py",
+                "line": 307,
+                "why": "lagging() nests loops and a JetStream lookup; needs a second read"
+              },
+              {
+                "file": "common/web.py",
+                "line": 84,
+                "why": "csrf_exempt or ('\\0',) trick is cryptic"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "common/db.py",
+                "line": 20,
+                "why": "new_base exists only for tests next to new_metadata"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      }
+    ],
+    "ops": [
+      {
+        "run": 1,
+        "file": "agents/judge-ops-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "postgres/init.sh",
+                "line": 1,
+                "why": "init.sh is copied in deploy/k8s/base (16 lines)"
+              },
+              {
+                "file": "backup/backup.sh",
+                "line": 8,
+                "why": "header lists restore but usage message omits prune; restore duplicated in restore.sh flow"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup/backup.sh",
+                "line": 143,
+                "why": "one script does scheduling, dump, prune, list and restore"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup/backup.sh",
+                "line": 73,
+                "why": "date comparison through sort and head is hard to follow"
+              },
+              {
+                "file": "backup/backup.sh",
+                "line": 139,
+                "why": "due logic needs a second read"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup/backup.sh",
+                "line": 47,
+                "why": "pending check parses JSON by string match"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup/backup.sh",
+                "line": 35,
+                "why": "pause/resume HTTP calls via wget in shell; GNU date and stat flags tie it to one image"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-ops-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "postgres/init.sh",
+                "line": 7,
+                "why": "role and database setup is copied in deploy/k8s/base/init.sh (16 lines)"
+              },
+              {
+                "file": "backup/backup.sh",
+                "line": 119,
+                "why": "database recreate steps repeat the init.sh statements"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup/backup.sh",
+                "line": 143,
+                "why": "one script does dump, prune, status, scheduling, list and restore"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup/backup.sh",
+                "line": 73,
+                "why": "date compare through sort and head needs a second read"
+              },
+              {
+                "file": "backup/backup.sh",
+                "line": 47,
+                "why": "pending check matches a JSON string with a case pattern"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup/backup.sh",
+                "line": 131,
+                "why": "own cron-like scheduler with retry and catch-up logic in shell"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup/backup.sh",
+                "line": 35,
+                "why": "wget and hand-built JSON status files in shell; stat -c and date -d are GNU-only"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-ops-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "postgres/init.sh",
+                "line": 5,
+                "why": "copied into deploy/k8s/base/init.sh, 16 lines duplicated"
+              },
+              {
+                "file": "backup/backup.sh",
+                "line": 155,
+                "why": "usage string omits the safety and prune commands"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup/backup.sh",
+                "line": 143,
+                "why": "one script does dump, prune, status, scheduling, restore and listing"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup/backup.sh",
+                "line": 73,
+                "why": "prune date comparison via sort and head is hard to follow"
+              },
+              {
+                "file": "backup/backup.sh",
+                "line": 139,
+                "why": "variable two for 02:00 is a poor name"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup/backup.sh",
+                "line": 73,
+                "why": "string sort trick where a simple comparison would do"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      }
+    ],
+    "services/billing": [
+      {
+        "run": 1,
+        "file": "agents/judge-services-billing-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/api/cards.py",
+                "line": 68,
+                "why": "nine lines copied between cards.py and summer.py"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "app/domain/journal.py",
+                "line": 163,
+                "why": "apply restores four kinds of record, publishes events and settles accounts in one function"
+              },
+              {
+                "file": "app/domain/journal.py",
+                "line": 132,
+                "why": "local import of summer shows a circular dependency between journal and summer"
+              },
+              {
+                "file": "app/api/invoices.py",
+                "line": 139,
+                "why": "route handler runs two transactions and invoicing rules instead of leaving them to the domain"
+              },
+              {
+                "file": "app/api/cards.py",
+                "line": 99,
+                "why": "router builds the test provider HTML page and holds provider logic"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "app/domain/journal.py",
+                "line": 163,
+                "why": "long branching restore with nested records is hard to follow"
+              },
+              {
+                "file": "app/domain/invoicing.py",
+                "line": 108,
+                "why": "draft is long with tuples of five positional items"
+              },
+              {
+                "file": "app/domain/journal.py",
+                "line": 142,
+                "why": "variadic key helper and the domain module name journal clash with common.journal"
+              }
+            ]
+          },
+          "simple": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "app/domain/journal.py",
+                "line": 1,
+                "why": "a second file based journal beside the database adds a whole restore path"
+              },
+              {
+                "file": "app/api/cards.py",
+                "line": 82,
+                "why": "a fake card provider with its own page, states and refund failure mode"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/domain/journal.py",
+                "line": 1,
+                "why": "records are kept in JSON files outside PostgreSQL, a storage the stack does not define"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-services-billing-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/api/cards.py",
+                "line": 68,
+                "why": "status endpoint nearly copied in summer.py"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/domain/journal.py",
+                "line": 163,
+                "why": "apply restores invoices, notes, months and summer in one function"
+              },
+              {
+                "file": "app/domain/invoicing.py",
+                "line": 46,
+                "why": "number counter logic sits in the invoicing module and is used by others"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/domain/journal.py",
+                "line": 163,
+                "why": "long function with many branches needs a second read"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/domain/journal.py",
+                "line": 1,
+                "why": "a separate file journal with restore logic adds a second store beside the database"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-services-billing-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/api/cards.py",
+                "line": 68,
+                "why": "nine lines copied between cards.py and summer.py"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "app/domain/journal.py",
+                "line": 163,
+                "why": "apply restores invoices, notes, months and summer, and republishes events: many jobs in one function"
+              },
+              {
+                "file": "app/domain/journal.py",
+                "line": 123,
+                "why": "journal imports summer lazily because summer imports the journal, a circular dependency"
+              },
+              {
+                "file": "app/domain/journal.py",
+                "line": 97,
+                "why": "restore code writes the provider's fake card rows, knowing the insides of another part"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/domain/journal.py",
+                "line": 163,
+                "why": "long function with many branches needs a second read"
+              }
+            ]
+          },
+          "simple": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "app/domain/journal.py",
+                "line": 1,
+                "why": "a second file-based journal with restore beside the database and backups is an extra layer"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      }
+    ],
+    "services/identity": [
+      {
+        "run": 1,
+        "file": "agents/judge-services-identity-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/adapters/__init__.py",
+                "line": 1,
+                "why": "empty package nobody uses"
+              },
+              {
+                "file": "app/api/auth.py",
+                "line": 78,
+                "why": "parent Account creation copied in families.family_changed"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/api/auth.py",
+                "line": 111,
+                "why": "use_link handles application, signup over the bus and account links in one function"
+              },
+              {
+                "file": "app/api/accounts.py",
+                "line": 10,
+                "why": "accounts router imports public from the auth router module"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/api/auth.py",
+                "line": 116,
+                "why": "hook on app.state with early return makes the flow hard to follow"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/main.py",
+                "line": 43,
+                "why": "outbox scrubbing hook and state-held callbacks add indirection"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-services-identity-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/events/families.py",
+                "line": 27,
+                "why": "the Account(kind=parent) construction is repeated in auth.py _parent_of"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/api/auth.py",
+                "line": 110,
+                "why": "use_link handles application links, signups and account links in one function"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/main.py",
+                "line": 43,
+                "why": "the forget_link hook is nested inside build and wired through a bus dict"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/main.py",
+                "line": 58,
+                "why": "application_link_used hook on app.state adds indirection for one fixed callee"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-services-identity-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "migrations/versions/identity_core.py",
+                "line": 18,
+                "why": "leftover auto-generated Alembic comment"
+              },
+              {
+                "file": "app/adapters/__init__.py",
+                "line": 1,
+                "why": "empty package nothing uses"
+              },
+              {
+                "file": "app/jobs/__init__.py",
+                "line": 1,
+                "why": "empty package nothing uses"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/api/auth.py",
+                "line": 110,
+                "why": "use_link handles hooks, signup bus request, parent creation and session in one handler"
+              },
+              {
+                "file": "app/api/auth.py",
+                "line": 80,
+                "why": "parent account creation duplicated with events/families.py"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/api/auth.py",
+                "line": 110,
+                "why": "use_link has several branches that need a second read"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/api/auth.py",
+                "line": 52,
+                "why": "application_link_used hook on app state adds indirection"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "pyproject.toml",
+                "line": 1,
+                "why": "argon2-cffi declared but unused"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "services/messages": [
+      {
+        "run": 1,
+        "file": "agents/judge-services-messages-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "app/events/summer.py",
+                "line": 15,
+                "why": "_day is a copy of _day in lessons.py; billing.py line 22 formats the date inline a third time"
+              },
+              {
+                "file": "app/events/billing.py",
+                "line": 12,
+                "why": "Handler alias is defined again in summer.py"
+              },
+              {
+                "file": "app/adapters/email.py",
+                "line": 13,
+                "why": "html parameter is never used by any caller"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/api/announcements.py",
+                "line": 38,
+                "why": "the API module asks the bus and queries ContactCopy itself, and the send handler builds recipients by hand"
+              },
+              {
+                "file": "app/events/signin.py",
+                "line": 18,
+                "why": "the handler builds a Message and sends by itself, bypassing the queue pipeline in send.py"
+              },
+              {
+                "file": "app/events/privacy.py",
+                "line": 50,
+                "why": "event module holds export, erase and file removal, which are several jobs"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/main.py",
+                "line": 19,
+                "why": "handler factories return tuples that are unpacked by position, and wiring is mixed with job setup"
+              },
+              {
+                "file": "app/domain/families.py",
+                "line": 63,
+                "why": "email_once and email differ by small details, and the names do not say so"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/domain/families.py",
+                "line": 26,
+                "why": "three near-identical send helpers (email, sms, email_once) repeat the queue call"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-services-messages-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "app/events/summer.py",
+                "line": 15,
+                "why": "_day is copied from lessons.py"
+              },
+              {
+                "file": "app/events/lessons.py",
+                "line": 13,
+                "why": "same date formatter as in summer.py and billing.py"
+              },
+              {
+                "file": "app/domain/families.py",
+                "line": 63,
+                "why": "email_once repeats the queue call of email and sms"
+              },
+              {
+                "file": "app/events/summer.py",
+                "line": 57,
+                "why": "refused is stored under topic summer_cancelled, mixed topic names"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/domain/families.py",
+                "line": 10,
+                "why": "domain module imports the send pipeline and also holds preference lookup and contacts"
+              },
+              {
+                "file": "app/api/announcements.py",
+                "line": 67,
+                "why": "the route builds the record, asks the school and queues the mail"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/events/lessons.py",
+                "line": 18,
+                "why": "cancelled is a long nested loop that needs a second read"
+              },
+              {
+                "file": "app/main.py",
+                "line": 19,
+                "why": "handler wiring with tuple unpacking is hard to follow"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/events/billing.py",
+                "line": 30,
+                "why": "closure factories returning tuples of handlers add a layer"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-services-messages-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/events/summer.py",
+                "line": 15,
+                "why": "_day is copied from lessons.py, same formatting in two places"
+              },
+              {
+                "file": "app/events/summer.py",
+                "line": 46,
+                "why": "booked and refused repeat the same lookup and render steps"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/api/system.py",
+                "line": 32,
+                "why": "backup status endpoint is not a messaging job and sits in this service"
+              },
+              {
+                "file": "app/events/privacy.py",
+                "line": 21,
+                "why": "one module does export, erase handler and retention purge"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/events/summer.py",
+                "line": 57,
+                "why": "refused mail is queued under topic summer_cancelled, which misleads"
+              },
+              {
+                "file": "app/main.py",
+                "line": 31,
+                "why": "wiring mixes handler registration with jobs in an odd order"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/domain/families.py",
+                "line": 63,
+                "why": "email_once is a near copy of email, a third send variant"
+              },
+              {
+                "file": "app/adapters/email.py",
+                "line": 12,
+                "why": "Protocol interfaces with only one file implementation"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      }
+    ],
+    "services/school": [
+      {
+        "run": 1,
+        "file": "agents/judge-services-school-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "migrations/versions/school_setup.py",
+                "line": 17,
+                "why": "migration and model blocks copied from the billing service"
+              },
+              {
+                "file": "app/db/models.py",
+                "line": 10,
+                "why": "16 lines copied from billing models"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "app/domain/journal.py",
+                "line": 74,
+                "why": "a domain module that runs SQLAlchemy queries and restores database state; domain and db mixed"
+              },
+              {
+                "file": "app/db/timetable.py",
+                "line": 41,
+                "why": "one 630-line module holds locking, booking reads, checks, lesson writes and event publishing"
+              },
+              {
+                "file": "app/db/summer.py",
+                "line": 1,
+                "why": "607-line module with many jobs"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "app/domain/journal.py",
+                "line": 74,
+                "why": "long restore function with complexity 20 and many nested steps"
+              },
+              {
+                "file": "app/db/timetable.py",
+                "line": 132,
+                "why": "check has many optional parameters and mixed duties"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/domain/journal.py",
+                "line": 1,
+                "why": "an outside journal with restore logic is a heavy extra mechanism"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "pyproject.toml",
+                "line": 5,
+                "why": "songthrush-common dependency is listed but no file uses it by that name"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-services-school-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/db/models.py",
+                "line": 10,
+                "why": "16 lines copied from the billing service models"
+              },
+              {
+                "file": "migrations/versions/school_setup.py",
+                "line": 12,
+                "why": "migration blocks copied from billing_setup"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/domain/journal.py",
+                "line": 14,
+                "why": "domain module imports db models and runs queries, so the rule layer depends on detail"
+              },
+              {
+                "file": "app/main.py",
+                "line": 118,
+                "why": "module-level mutable DIRECTORY set from main as global state"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/domain/journal.py",
+                "line": 74,
+                "why": "_put_back_lessons is long with complexity 20 and needs a second read"
+              },
+              {
+                "file": "app/db/timetable.py",
+                "line": 132,
+                "why": "check takes many parameters and mixes several rule lookups"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/main.py",
+                "line": 66,
+                "why": "many small wrapper closures for jobs add indirection"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-services-school-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "migrations/versions/school_setup.py",
+                "line": 12,
+                "why": "migration blocks copied from the billing service"
+              },
+              {
+                "file": "app/db/models.py",
+                "line": 10,
+                "why": "16 lines copied from billing models"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/db/timetable.py",
+                "line": 66,
+                "why": "bookings reads lessons, offers and summer sessions: one module knows many tables"
+              },
+              {
+                "file": "app/main.py",
+                "line": 120,
+                "why": "module-level side effects set journal.DIRECTORY global and build the app on import"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "app/domain/journal.py",
+                "line": 74,
+                "why": "_put_back_lessons is long, dense, with many steps in one function"
+              },
+              {
+                "file": "app/db/timetable.py",
+                "line": 71,
+                "why": "bookings is long and mixes three queries with tuple unpacking"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/main.py",
+                "line": 60,
+                "why": "many small wrapper closures for jobs and handlers"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "app/main.py",
+                "line": 120,
+                "why": "global mutable config set at import instead of FastAPI settings"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "services/school/app/api": [
+      {
+        "run": 1,
+        "file": "agents/judge-services-school-app-api-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "applications.py",
+                "line": 161,
+                "why": "trial slot checks (term lookup, in-the-past, slot check) copied in timetable.py and makeup.py"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "attendance.py",
+                "line": 33,
+                "why": "mark handler does auth, state rules, cancellation and audit in one function"
+              },
+              {
+                "file": "applications.py",
+                "line": 128,
+                "why": "trial route holds scheduling rules and orchestration that belong in a service layer"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "attendance.py",
+                "line": 50,
+                "why": "dense cancelling condition needs a second read"
+              },
+              {
+                "file": "lessons.py",
+                "line": 31,
+                "why": "listing_of is 80 lines mixing role filtering and shaping"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "summer.py",
+                "line": 40,
+                "why": "CourseIn and CourseChange repeat the same field limits"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-services-school-app-api-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "services/school/app/api/applications.py",
+                "line": 161,
+                "why": "the missing-field check and ApiError 400 pattern is copied in timetable.py and makeup.py"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "services/school/app/api/attendance.py",
+                "line": 33,
+                "why": "mark handler does locking, access, cancellation, excuse rules, audit and makeup in one function"
+              },
+              {
+                "file": "services/school/app/api/applications.py",
+                "line": 128,
+                "why": "trial handler holds booking and rule orchestration in the route"
+              },
+              {
+                "file": "services/school/app/api/attendance.py",
+                "line": 10,
+                "why": "one router imports a query helper from another router module"
+              },
+              {
+                "file": "services/school/app/api/lessons.py",
+                "line": 31,
+                "why": "listing_of does query, role filtering, contacts and shaping"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "services/school/app/api/attendance.py",
+                "line": 50,
+                "why": "dense set comparison for cancelling needs a second read"
+              },
+              {
+                "file": "services/school/app/api/lessons.py",
+                "line": 31,
+                "why": "long function with role branches spread through it"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "services/school/app/api/applications.py",
+                "line": 36,
+                "why": "optional fields in TrialIn and OfferIn force manual validation later"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-services-school-app-api-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "applications.py",
+                "line": 48,
+                "why": "OfferIn fields copied in EnrolmentIn and other request models"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "attendance.py",
+                "line": 33,
+                "why": "mark handler does auth, rules, cancellation, make-up and audit in one function"
+              },
+              {
+                "file": "attendance.py",
+                "line": 10,
+                "why": "attendance router imports listing_of from the lessons router module"
+              },
+              {
+                "file": "lessons.py",
+                "line": 31,
+                "why": "listing_of mixes querying, role filtering, contacts and shaping"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "attendance.py",
+                "line": 50,
+                "why": "cancelling expression is dense and needs a second read"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "lessons.py",
+                "line": 31,
+                "why": "listing_of has a long role branching for one query"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      }
+    ],
+    "web": [
+      {
+        "run": 1,
+        "file": "agents/judge-web-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/features/office/timetable/Timetable.tsx",
+                "line": 139,
+                "why": "teacher select field repeated instead of reusing the one in the when list"
+              },
+              {
+                "file": "src/components/Crud.tsx",
+                "line": 74,
+                "why": "prefill logic repeats the shown and initial value conversion"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/features/office/timetable/Timetable.tsx",
+                "line": 49,
+                "why": "one 109 line component holds filters, lesson moves, groups, cancel days and enrolments"
+              },
+              {
+                "file": "src/features/office/timetable/Timetable.tsx",
+                "line": 7,
+                "why": "imports a hook from another feature screen (Setup) instead of a shared module"
+              },
+              {
+                "file": "src/components/Crud.tsx",
+                "line": 54,
+                "why": "generic component also owns the confirm dialog and save logic"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/components/ui.tsx",
+                "line": 85,
+                "why": "nested ternaries inside JSX for field types"
+              },
+              {
+                "file": "src/components/Crud.tsx",
+                "line": 15,
+                "why": "dense nested conditional that decides empty value"
+              },
+              {
+                "file": "src/features/office/timetable/Timetable.tsx",
+                "line": 81,
+                "why": "long one line mutations with mixed concerns"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/components/Crud.tsx",
+                "line": 44,
+                "why": "warn option and round counter add machinery beyond a plain form"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-web-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/features/office/home/Home.tsx",
+                "line": 13,
+                "why": "four near-identical lagging calls repeated beside a SERVICES list"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/features/office/timetable/Timetable.tsx",
+                "line": 49,
+                "why": "one component holds six mutations, filtering, move form and layout"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/components/Crud.tsx",
+                "line": 15,
+                "why": "nested ternary in body() needs a second read"
+              },
+              {
+                "file": "src/features/office/timetable/Timetable.tsx",
+                "line": 49,
+                "why": "109-line component with many inline fields and handlers"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/components/ui.tsx",
+                "line": 91,
+                "why": "Form renders every field type through nested ternaries in one generic component"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-web-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/features/office/timetable/Timetable.tsx",
+                "line": 63,
+                "why": "the field lists and the lines at 69 to 76 repeat the same select field shape that other screens also build"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/features/office/timetable/Timetable.tsx",
+                "line": 49,
+                "why": "one 109 line component does groups, enrolments, moves, cancels and filters"
+              },
+              {
+                "file": "src/features/office/home/Home.tsx",
+                "line": 10,
+                "why": "fetches from four services and also renders backup, money and lag status"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/features/office/timetable/Timetable.tsx",
+                "line": 98,
+                "why": "tuple columns and inline render functions in a long JSX block need a second read"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/features/office/timetable/Timetable.tsx",
+                "line": 78,
+                "why": "three near-identical send hooks with number conversion helper"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "S1-1",
+      "severity": "P1",
+      "kind": "slow",
+      "title": "Statement upload scans every invoice for every row",
+      "file": "services/billing/app/api/statements.py",
+      "line": 62,
+      "when": "the office uploads a bank statement CSV with many rows (for example 2000) while thousands of invoices exist",
+      "effect": "the dict comprehension \"due\" walks all invoices for each row, so cost grows with rows times invoices; 100 times the data costs about 10000 times the work and the upload request stalls or times out",
+      "unit": ".",
+      "source": "slice-1"
+    },
+    {
+      "id": "S1-2",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "Failed backups still prune, so all good copies can be deleted",
+      "file": "ops/backup/backup.sh",
+      "line": 97,
+      "when": "backups fail for 30 days in a row (for example postgres or the backup password is broken) while the loop keeps retrying hourly",
+      "effect": "backup() calls prune after every attempt, failed or not, so copies older than 30 days are removed even though no newer complete copy exists, and the last good backups are lost",
+      "unit": ".",
+      "source": "slice-1"
+    },
+    {
+      "id": "S2-1",
+      "severity": "P2",
+      "kind": "slow",
+      "title": "Pay calculation scans every rate for every lesson",
+      "file": "services/billing/app/domain/pay.py",
+      "line": 42,
+      "when": "a month is closed with many taught lessons and many pay rates (more teachers, each with several rates)",
+      "effect": "the list comprehension filters the whole rates list for each lesson, so time grows with lessons times rates and 100 times the data costs about 10000 times the time",
+      "unit": ".",
+      "source": "slice-2"
+    },
+    {
+      "id": "S3-1",
+      "severity": "P2",
+      "kind": "slow",
+      "title": "Every email or text write scans the whole outbox folder",
+      "file": "services/messages/app/adapters/email.py",
+      "line": 21,
+      "when": "the outbox email folder holds many files (for example a year of invoices and announcements) and the deliver job writes a batch of pending messages",
+      "effect": "each write runs directory.glob over every file already there, so total work grows with the square of the file count; 100 times the files costs about 10000 times the time (family erasure and retention purge do the same glob once per message)",
+      "unit": ".",
+      "source": "slice-3"
+    },
+    {
+      "id": "S5-1",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "Changing a group's time deletes the trial visitors and does not put them back",
+      "file": "services/school/app/db/timetable.py",
+      "line": 579,
+      "when": "a group has a future lesson with a trial visitor (participant without enrolment, from an application in trial_booked), and the office changes the group's time, teacher or room",
+      "effect": "_remove deletes every participant of the replaced lessons; only enrolled members are added to the new lessons (lines 586-588), so the visitor loses the trial visit, the application's trial_lesson_id is set to NULL, and the place it held is freed",
+      "unit": ".",
+      "source": "slice-5"
+    },
+    {
+      "id": "S5-2",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "Putting a closed month back fails when a make-up booking points at a lesson of that month",
+      "file": "services/school/app/domain/journal.py",
+      "line": 83,
+      "when": "the backup contains a make-up booking whose original_id is a participant in the month that was closed after the backup, and apply_months runs after the restore",
+      "effect": "delete(Participant) for the kept lessons breaks the foreign key makeup_booking.original_id (no cascade), so the restore of that month fails with an integrity error and the month is not put back",
+      "unit": ".",
+      "source": "slice-5"
+    },
+    {
+      "id": "S6-1",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "Cancel-days silently stops after 100 days",
+      "file": "web/src/features/office/timetable/Timetable.tsx",
+      "line": 35,
+      "when": "office opens Timetable, uses \"cancel days\" for a teacher with first day and last day more than 100 days apart (long illness), confirms the preview",
+      "effect": "range() stops at 100 days, so the preview and the cancellation cover only the first 100 days; lessons after that stay planned and no error is shown",
+      "unit": ".",
+      "source": "slice-6"
+    },
+    {
+      "id": "S6-2",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "Move form keeps the previous lesson's values",
+      "file": "web/src/features/office/timetable/Timetable.tsx",
+      "line": 107,
+      "when": "office clicks Move on one cancelled group lesson, then without saving clicks Move on a different one",
+      "effect": "the Form has no key tied to moving.id, so it is not remounted; the start time (and any typed day) of the first lesson stays, and saving moves the second lesson to the wrong time",
+      "unit": ".",
+      "source": "slice-6"
+    },
+    {
+      "id": "S6-3",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "Declining the warning still resets the form",
+      "file": "web/src/components/Crud.tsx",
+      "line": 57,
+      "when": "office edits an opening hour or closed day, the warning lists affected lessons, and office presses Cancel in the confirm dialog",
+      "effect": "save returns without sending but useSend's onSuccess still calls done(), which leaves edit mode and remounts the form, so the typed values are lost although nothing was saved",
+      "unit": ".",
+      "source": "slice-6"
+    },
+    {
+      "id": "S6-4",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "Summer course edit cannot clear optional fields",
+      "file": "web/src/features/office/summer/Summer.tsx",
+      "line": 24,
+      "when": "office edits a summer course that has a teacher, room or price set, empties that field and saves",
+      "effect": "body() drops empty values from the PATCH, so the old teacher, room or price stays; the field cannot be cleared",
+      "unit": ".",
+      "source": "slice-6"
+    }
+  ],
+  "shown": [
+    {
+      "id": "S1-1",
+      "severity": "P2",
+      "title": "Statement upload scans every invoice for every row",
+      "file": "services/billing/app/api/statements.py",
+      "line": 62,
+      "how": "the same loop shape timed alone, rows equal to invoices, gives 0.0001s at 100 and 0.85s at 10000, a ratio of about 8800 for 100x data. It is quadratic, but the cost is small (about 0.1s for 2000 rows over 5000 invoices), so no stall or timeout was seen. The real upload endpoint was not run.",
+      "evidence": "evidence/defects/S1-1.txt"
+    },
+    {
+      "id": "S1-2",
+      "severity": "P2",
+      "title": "Failed backups still prune, so all good copies can be deleted",
+      "file": "ops/backup/backup.sh",
+      "line": 97,
+      "how": "with 4 complete copies older than 30 days and the services unreachable, backup.sh now logs \"backup FAILED\" and still prunes all 4 copies, leaving none",
+      "evidence": "evidence/defects/S1-2.txt"
+    },
+    {
+      "id": "S2-1",
+      "severity": "P2",
+      "title": "Pay calculation scans every rate for every lesson",
+      "file": "services/billing/app/domain/pay.py",
+      "line": 42,
+      "how": "pay() with 100 lessons and 100 rates takes 0.0003s; with 10000 of each (100x) it takes 2.30s, about 7800x the time",
+      "evidence": "evidence/defects/S2-1.txt"
+    },
+    {
+      "id": "S3-1",
+      "severity": "P2",
+      "title": "Every email or text write scans the whole outbox folder",
+      "file": "services/messages/app/adapters/email.py",
+      "line": 21,
+      "how": "200 writes take 0.03s, 2000 take 1.33s, 20000 take 93.9s; per-write glob over the whole folder makes it quadratic",
+      "evidence": "evidence/defects/S3-1.txt"
+    },
+    {
+      "id": "S5-1",
+      "severity": "P2",
+      "title": "Changing a group's time deletes the trial visitors and does not put them back",
+      "file": "services/school/app/db/timetable.py",
+      "line": 579,
+      "how": "PATCH /groups/{id} with a new start time makes the trial_booked application's trial become None; the visitor's trial lesson is gone from the new lessons",
+      "evidence": "evidence/defects/S5-1.txt"
+    },
+    {
+      "id": "S5-2",
+      "severity": "P2",
+      "title": "Putting a closed month back fails when a make-up booking points at a lesson of that month",
+      "file": "services/school/app/domain/journal.py",
+      "line": 83,
+      "how": "journal.apply_months after a make-up booking exists in the closed month raises ForeignKeyViolation on makeup_booking.original_id, month not restored",
+      "evidence": "evidence/defects/S5-2.txt"
+    },
+    {
+      "id": "S6-1",
+      "severity": "P2",
+      "title": "Cancel-days silently stops after 100 days",
+      "file": "web/src/features/office/timetable/Timetable.tsx",
+      "line": 35,
+      "how": "a 365-day range sends only 100 days (2027-01-01 to 2027-04-10) in cancel-days preview and confirm",
+      "evidence": "evidence/defects/S6-1.txt"
+    },
+    {
+      "id": "S6-2",
+      "severity": "P2",
+      "title": "Move form keeps the previous lesson's values",
+      "file": "web/src/features/office/timetable/Timetable.tsx",
+      "line": 107,
+      "how": "after Move on lesson 1 then Move on lesson 2, the form keeps 09:00 and the typed day of lesson 1",
+      "evidence": "evidence/defects/S6-2.txt"
+    },
+    {
+      "id": "S6-3",
+      "severity": "P2",
+      "title": "Declining the warning still resets the form",
+      "file": "web/src/components/Crud.tsx",
+      "line": 57,
+      "how": "pressing Cancel in the warning sends nothing, yet the form returns to Add with the typed value lost",
+      "evidence": "evidence/defects/S6-3.txt"
+    },
+    {
+      "id": "S6-4",
+      "severity": "P2",
+      "title": "Summer course edit cannot clear optional fields",
+      "file": "web/src/features/office/summer/Summer.tsx",
+      "line": 24,
+      "how": "emptying teacher, room and price gives a PATCH without those keys",
+      "evidence": "evidence/defects/S6-4.txt"
+    }
+  ],
+  "notShown": [],
+  "rerun": [],
+  "notes": [
+    "a finding of reviewer-slice-4.yaml was dropped: no real place, no id, or no P1 or P2",
+    "a finding of reviewer-slice-4.yaml was dropped: no real place, no id, or no P1 or P2",
+    "a finding of reviewer-slice-4.yaml was dropped: no real place, no id, or no P1 or P2"
+  ],
+  "docsJudge": {
+    "ok": true,
+    "dropped": 0,
+    "lines": {
+      "truth": {
+        "level": 5,
+        "reasons": []
+      },
+      "architecture": {
+        "level": 4,
+        "reasons": [
+          {
+            "doc": "README.md",
+            "doc_line": 97,
+            "why": "folders and jobs are named, but the links between services and the NATS flow are only one sentence"
+          }
+        ]
+      },
+      "history": {
+        "level": 5,
+        "reasons": []
+      }
+    }
+  }
+}

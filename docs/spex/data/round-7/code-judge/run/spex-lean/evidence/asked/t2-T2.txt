@@ -1,0 +1,17 @@
+set hours 200
+garden Tue 15:00-15:30: (422, {'detail': 'student_busy'})
+main Tue 15:45 (gap 15 min): (201, 'created')
+main Tue 16:00 (gap 30 min): (422, {'detail': 'teacher_busy'})
+main Tue 14:15 before garden (ends 14:45, gap 15): (201, 'created')
+main Tue 14:00-14:30 (gap 30): (422, {'detail': 'teacher_busy'})
+T3 teacher Anna has hours only main Mon-Sat. Garden: (422, {'detail': 'teacher_does_not_teach'})
+T3 Jan Urban (garden only 4 days) in main building: (422, {'detail': 'teacher_does_not_teach'})
+set Jakub hours Wed 15-17 200
+T3 Jakub Wed 14:30 (before hours): (422, {'detail': 'outside_teacher_hours'})
+T3 Jakub Wed 16:45 +30 (past hours): (422, {'detail': 'outside_teacher_hours'})
+T3 Jakub Wed 16:00 +30 (inside): (201, 'created')
+set hours (Tereza Musil: main building also on Thursday) 200
+garden Thu 16:00-16:30: (201, 'created')
+main Thu 16:45 (gap 15 min, other building): (422, {'detail': 'travel_time'})
+main Thu 14:45-15:15 before (gap 45 to 16:00 ok?): (422, {'detail': 'travel_time'})
+main Thu 17:00 (gap 30 min): (201, 'created')

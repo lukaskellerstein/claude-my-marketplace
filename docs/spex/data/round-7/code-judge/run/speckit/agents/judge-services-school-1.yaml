@@ -1,0 +1,26 @@
+unit: services/school
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: migrations/versions/school_setup.py, line: 17, why: "migration and model blocks copied from the billing service" }
+      - { file: app/db/models.py, line: 10, why: "16 lines copied from billing models" }
+  solid:
+    level: 3
+    reasons:
+      - { file: app/domain/journal.py, line: 74, why: "a domain module that runs SQLAlchemy queries and restores database state; domain and db mixed" }
+      - { file: app/db/timetable.py, line: 41, why: "one 630-line module holds locking, booking reads, checks, lesson writes and event publishing" }
+      - { file: app/db/summer.py, line: 1, why: "607-line module with many jobs" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: app/domain/journal.py, line: 74, why: "long restore function with complexity 20 and many nested steps" }
+      - { file: app/db/timetable.py, line: 132, why: "check has many optional parameters and mixed duties" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/domain/journal.py, line: 1, why: "an outside journal with restore logic is a heavy extra mechanism" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: pyproject.toml, line: 5, why: "songthrush-common dependency is listed but no file uses it by that name" }

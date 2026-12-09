@@ -1,0 +1,7 @@
+Command: pytest -s -k s34 work/tests/test_repro.py (GET /timetable?week_of=2026-09-07 office, GET /my/lessons as teacher t1; SQL statements counted on the engines)
+S3-4 school=20 students: /timetable week: 0.009s, 63 queries, 20 lessons
+S3-4 school=20: teacher t1 /my/lessons 6 weeks: 0.031s, 376 queries, 124 lessons
+S3-4 school=160 students: /timetable week: 0.246s, 642 queries, 160 lessons
+S3-4 school=160: teacher t1 /my/lessons 6 weeks: 0.159s, 772 queries, 256 lessons
+2 passed, 6 deselected, 1 warning in 19.51s
+WHY WRONG: queries grow with each lesson (about 4 per lesson: students, room, course, teacher, building lookups): 20 lessons = 63 queries, 160 lessons = 642 queries; a bigger school or range runs thousands. Linear, but an N+1; wall time still only 0.07s at this size, so severity lowered to P3.

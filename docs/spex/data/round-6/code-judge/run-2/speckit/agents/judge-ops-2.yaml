@@ -1,0 +1,21 @@
+unit: ops
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 122, why: "the create, revoke and grant statements for each database repeat those in postgres/init.sh, so a change to access rights must be made twice" }
+      - { file: postgres/init.sh, line: 8, why: "the list of the four services is written again here instead of shared with SERVICES in backup.sh, and the whole script also has a copy under the Kubernetes files" }
+      - { file: backup/backup.sh, line: 9, why: "this script runs with set -u only while the other scripts use set -eu, so failures are handled in two styles" }
+  solid:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 116, why: "one script holds the scheduler, status file, service pausing, dumping, pruning and the database restore with its role and grant setup" }
+      - { file: backup/restore.sh, line: 30, why: "the restore flow reaches into the NATS storage folder layout and removes it by path" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 73, why: "a plain older-than date check is written as a sort, head and two string tests that need a second read" }
+      - { file: backup/backup.sh, line: 86, why: "resume and lock removal are set in a trap, then repeated by hand and the trap cleared, so the exit path needs a second read" }
+      - { file: backup/backup.sh, line: 19, why: "the name complete is used both for a check function and for the marker file, next to terse names such as call, quiet and due" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

@@ -1,0 +1,21 @@
+findings:
+  - id: S1-1
+    shown: true
+    severity: P2
+    how: 7 anonymous POSTs to /api/identity/link for a known parent left exactly 5 live link tokens and emitted only 5 emails; later requests are silently dropped while the answer stays sent:true
+    evidence: evidence/defects/S1-1.txt
+  - id: S1-2
+    shown: true
+    severity: P2
+    how: anonymous public applications with the email of an existing family attached 9 made-up children to it, then every further application returned 429 too_many_applications
+    evidence: evidence/defects/S1-2.txt
+  - id: S1-3
+    shown: true
+    severity: P1
+    how: a signed-in parent posted /me/invoices/{id}/card then fake-card outcome paid; the 1500 invoice got paid_on set and a matched card payment with no money received
+    evidence: evidence/defects/S1-3.txt
+  - id: S1-4
+    shown: true
+    severity: P2
+    how: bank import of N matched rows with N families took 0.18s at N=50, 2.65s at N=500, 28.9s at N=2000 (4x data gave 10.9x time, 40x data gave 164x); superlinear, but under the 100x/1000x threshold at these sizes
+    evidence: evidence/defects/S1-4.txt

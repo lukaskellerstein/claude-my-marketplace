@@ -1,0 +1,23 @@
+unit: libs/common
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: common/clock.py, line: 35, why: "prague_date is used only by a test, not by any service" }
+  solid:
+    level: 4
+    reasons:
+      - { file: common/events.py, line: 101, why: "Bus does registration, NATS connection, relay, consuming, rpc and lag reporting in one class" }
+      - { file: common/events.py, line: 24, why: "the event layer imports ApiError from the web module, so it depends on HTTP details" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: common/events.py, line: 307, why: "lagging is dense with nested loops and NATS details, needs a second read" }
+      - { file: common/web.py, line: 84, why: "csrf_exempt check uses a sentinel tuple trick that is hard to follow" }
+  simple:
+    level: 4
+    reasons:
+      - { file: common/events.py, line: 113, why: "before_send and after_send hook dicts add extra indirection to the bus" }
+  technologies:
+    level: 5
+    reasons: []

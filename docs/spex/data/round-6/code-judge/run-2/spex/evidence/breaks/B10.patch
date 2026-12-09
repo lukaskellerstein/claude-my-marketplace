@@ -1,0 +1,6 @@
+--- a/backend/songthrush/school/planning.py
++++ b/backend/songthrush/school/planning.py
+@@ -441 +441 @@
+-def _unconfirmed(slot: WeeklyLesson, student_id: int) -> Busy:
++def _unconfirmed(slot: WeeklyLesson, student_id: int) -> Busy:
++    return Busy(slot.teacher_id, 0, slot.start, slot.end, {student_id})

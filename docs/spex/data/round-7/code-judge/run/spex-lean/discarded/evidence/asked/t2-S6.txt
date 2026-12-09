@@ -1,0 +1,74 @@
+grep for real providers / hosts
+backend/messages/transport.py:6:from email.policy import SMTPUTF8
+backend/messages/transport.py:54:        message = EmailMessage(policy=SMTPUTF8)
+backend/tests/school_setup.py:92:             for c in self.courses.values() for b in self.buildings.values()],
+backend/common/web.py:1:"""Small helpers every API uses."""
+backend/school/migrations/school_0006.py:33:    sa.ForeignKeyConstraint(['course_id'], ['courses.id'], ondelete='CASCADE'),
+backend/school/migrations/school_0010.py:44:    sa.ForeignKeyConstraint(['course_id'], ['summer_courses.id'], ondelete='CASCADE'),
+backend/school/models.py:116:    course_id: Mapped[str] = ref("courses.id")
+backend/school/models.py:167:    course_id: Mapped[str] = ref("courses.id")
+backend/school/models.py:195:    course_id: Mapped[str] = ref("courses.id")
+backend/school/models.py:227:    course_id: Mapped[str] = ref("courses.id")
+backend/school/models.py:244:    course_id: Mapped[str] = ref("courses.id")
+backend/school/models.py:267:    course_id: Mapped[str] = ref("courses.id")
+backend/school/models.py:287:    course_id: Mapped[str] = ref("courses.id")
+backend/school/models.py:353:    course_id: Mapped[str] = ref("summer_courses.id")
+backend/school/migrations/school_0008.py:24:    sa.ForeignKeyConstraint(['course_id'], ['courses.id'], ondelete='CASCADE'),
+backend/school/migrations/school_0005.py:18:    sa.ForeignKeyConstraint(['course_id'], ['courses.id'], ondelete='CASCADE'),
+backend/school/migrations/school_0005.py:37:    sa.ForeignKeyConstraint(['course_id'], ['courses.id'], ondelete='CASCADE'),
+backend/school/migrations/school_0002.py:116:    sa.ForeignKeyConstraint(['course_id'], ['courses.id'], ondelete='CASCADE'),
+backend/school/migrations/school_0004.py:22:    sa.ForeignKeyConstraint(['course_id'], ['courses.id'], ondelete='CASCADE'),
+backend/school/migrations/school_0004.py:48:    sa.ForeignKeyConstraint(['course_id'], ['courses.id'], ondelete='CASCADE'),
+-- end grep
+"""How a message leaves the system. Only files for now; a real provider replaces these."""
+
+import os
+from dataclasses import dataclass, field
+from email.message import EmailMessage
+from email.policy import SMTPUTF8
+from pathlib import Path
+from typing import Protocol
+
+SENDER = "Songthrush <skola@songthrush.example>"
+
+
+@dataclass(frozen=True)
+class Attachment:
+    name: str
+    content: bytes
+    mime: str = "application/pdf"
+
+
+@dataclass(frozen=True)
+class Email:
+    id: str
+    to: str
+    subject: str
+    body: str
+"""Card payments behind one interface. A real provider replaces FakeCardProvider."""
+
+from typing import Protocol
+
+
+class CardProvider(Protocol):
+    def start(self, payment_id: str, amount: int) -> str:
+        """Begin a payment of `amount` CZK. Returns the page to send the parent to, or ""."""
+        ...
+
+    def succeeded(self, payment_id: str, answer: str) -> bool:
+        """Did the money go through?"""
+        ...
+
+    def refund(self, payment_id: str, amount: int) -> bool:
+        """Send the money back to the card. The same payment_id never pays back twice."""
+        ...
+
+
+class FakeCardProvider:
+    """Offline test mode: no card, no network. The parent picks how the payment ends."""
+
+    def start(self, payment_id: str, amount: int) -> str:
+        return ""  # no outside page; our own screen shows the two test buttons
+
+ls: .github: No such file or directory
+ls: .gitlab-ci.yml: No such file or directory

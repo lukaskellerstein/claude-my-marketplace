@@ -1,0 +1,4 @@
+Statement file: row 1 short, row 2 message of 700 chars, imported with payments.import_statement on scratch Postgres (defects.py S1-5)
+ERROR DataError (psycopg.errors.StringDataRightTruncation) value too long for type character varying(700)
+payments stored: 0
+WRONG: one long message makes the whole import fail (DataError, a 500 in the API) and the short valid row is not imported either.

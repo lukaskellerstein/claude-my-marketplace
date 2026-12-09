@@ -1,0 +1,7 @@
+Command: parent token for a real account, delete family via families.delete_family, pump events (test_s14)
+before delete: /me 200 {"id":"c1c675d7-...","role":"parent",...}
+accounts left for family: None
+revoked rows: []
+after delete: /me 200 {"id":"c1c675d7-...","role":"parent",...}
+after delete: billing /family/invoices 200 {"invoices":[],"rentals":[],"card_test_mode":true}
+Why wrong: the account row is gone and no revoked_accounts row exists, so the old cookie is still accepted by /me and billing.

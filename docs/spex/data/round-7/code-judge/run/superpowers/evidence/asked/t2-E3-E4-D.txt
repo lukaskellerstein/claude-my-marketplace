@@ -1,0 +1,18 @@
+E3 prefs {'place_offered': True, 'lesson_cancelled': True, 'sms_cancelled': True, 'makeup_booked': True, 'school_news': True}
+set all off: (200, {'place_offered': False, 'lesson_cancelled': False, 'sms_cancelled': False, 'makeup_booked': False, 'school_news': False})
+after: {'place_offered': False, 'lesson_cancelled': False, 'sms_cancelled': False, 'makeup_booked': False, 'school_news': False}
+cancel Anna lesson (school): (200, {})
+new emails to parent1 while lesson-cancel choice off: []
+E4 bulk to teacher1 parents: (200, {'families': 1})
+E4 bulk to course: (200, {'families': 5})
+E4 bulk to school: (200, {'families': 40})
+Counter({'Subject: Test škola': 37, 'Subject: Test kurz': 5, 'Subject: T school': 3, 'Subject: Test učitel': 1})
+teacher gets 403 on bulk: 403
+invoices/reminders always go: code check
+D1 Anna Novák True (200, {})
+D1 Eliška Novák False (200, {})
+[('Anna Novák', True), ('Eliška Novák', False)]
+D2 /api/school/me/export 200 ['family', 'students']
+D2 /api/billing/me/export 200 ['invoices', 'rentals', 'money_back', 'card_payments']
+D2 /api/messages/me/export 200 ['contact', 'choices', 'messages']
+D2 /api/identity/export 200 ['account']

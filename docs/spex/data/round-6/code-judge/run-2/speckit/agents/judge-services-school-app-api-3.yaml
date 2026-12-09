@@ -1,0 +1,32 @@
+unit: services/school/app/api
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: families.py, line: 85, why: "require is written inline here and in other modules, while applications, makeup users and others bind office or parent constants, so two styles are mixed" }
+      - { file: applications.py, line: 163, why: "the lookup of the term that holds a day is copied in makeup.py line 64" }
+      - { file: setup.py, line: 106, why: "two branches build the same Term query, with stray parentheses around the second one" }
+      - { file: attendance.py, line: 43, why: "state is compared with two equality tests joined by or, while the rest of the code uses membership tests" }
+  solid:
+    level: 3
+    reasons:
+      - { file: applications.py, line: 128, why: "the trial route does validation, group rules, clash checks, lesson creation and participant booking inside the HTTP handler" }
+      - { file: applications.py, line: 84, why: "the route module deletes participants and lessons itself, although other persistence rules live in app.db" }
+      - { file: attendance.py, line: 33, why: "the mark handler holds the state transitions of lesson and participant together with authorization and audit" }
+      - { file: reports.py, line: 100, why: "route functions run the queries and aggregate the results themselves" }
+      - { file: privacy.py, line: 13, why: "one route module depends on the presentation function of another route module" }
+      - { file: attendance.py, line: 10, why: "attendance routes depend on the query helper that sits inside the lessons route module" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: applications.py, line: 281, why: "the name own hides that it loads the application and also requires the offered state" }
+      - { file: lessons.py, line: 31, why: "listing_of is one long function that mixes the query, role filtering, excuses, contacts and output shaping" }
+      - { file: setup.py, line: 116, why: "lessons_stay_inside_the_term also checks that terms do not overlap, which the name does not say" }
+      - { file: applications.py, line: 63, why: "a variable named when, typed Any, holds either a group or an enrolment" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: applications.py, line: 106, why: "FastAPI routes return untyped dicts with no response models, so the output contract is not declared the way FastAPI documents it" }
+      - { file: privacy.py, line: 110, why: "the JSON response is serialized by hand with json.dumps and default=str instead of the framework encoder" }
+      - { file: applications.py, line: 58, why: "assert statements guard database lookups in request handling and vanish under optimized Python" }

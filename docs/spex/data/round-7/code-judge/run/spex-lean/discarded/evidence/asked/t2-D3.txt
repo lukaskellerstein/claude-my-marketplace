@@ -1,0 +1,13 @@
+"""The family's data in billing: the download, and deleting it. Invoices stay ten years."""
+
+from datetime import date
+from typing import Any
+
+clean/backend/billing/personal.py:32:KEPT_YEARS = 10
+clean/backend/billing/personal.py:91:def delete_old_invoices(session: Session) -> None:
+clean/backend/billing/personal.py:93:    keep_from = date(clock.today().year - KEPT_YEARS, 1, 1)
+clean/backend/school/personal.py:173:def delete_old_families(session: Session) -> None:
+clean/backend/school/app.py:29:JOBS = [reenrolment.release_unanswered, makeups.money_back_at_term_end,
+clean/backend/school/app.py:36:                          jobs=list(JOBS))
+clean/backend/billing/app.py:11:JOBS = [invoicing.drafts_two_weeks_before, *payments.JOBS, personal.delete_old_invoices,
+clean/backend/billing/app.py:18:    return create_service(settings, bus, routers=ROUTERS, handlers=handlers, jobs=list(JOBS))

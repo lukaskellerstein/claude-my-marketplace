@@ -1,0 +1,28 @@
+$ before: public data on a fresh start
+GET /api/school/courses
+{"code":"not_signed_in","message":"Not signed in","params":{}} [401]
+GET /api/school/public/offer
+{"code":"not_found","message":"Not Found","params":{}} [404]
+GET /api/identity/session
+{"code":"not_found","message":"Not Found","params":{}} [404]
+$ COMPOSE_PROJECT_NAME=cj6bmad scripts/sample-data.sh
+Creating staff accounts...
+Staff sign in with e-mail and password:
+  director:  reditel@example.com
+  office:    kancelar@example.com
+  teachers:  ucitel01@example.com ... ucitel22@example.com
+Password: agGxole5JqiP9V4E
+Adding instruments and teachers' rates...
+Setting up the school, the families and the timetable (about a minute)...
+Waiting for the other services to hear about it...
+
+Sample data loaded: 40 families, 57 places in the timetable.
+Staff sign in with e-mail and password:
+  director:  reditel@example.com
+  office:    kancelar@example.com
+  teachers:  ucitel01@example.com ... ucitel22@example.com
+Password: agGxole5JqiP9V4E
+Parents sign in without a password: on the sign-in page ask for a link for, e.g.,
+rodina01@example.com (Czech) or rodina06@example.com (English); the e-mail with the
+link appears in data/outbox/email/.
+exit=0

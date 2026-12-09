@@ -1,0 +1,23 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: scripts/test.sh, line: 14, why: "the suite names are written again here and in the usage line, although line 10 already holds them in the array all" }
+      - { file: scripts/test.sh, line: 7, why: "this script runs without set -e while the other three scripts use set -euo pipefail, so error handling has two styles" }
+  solid:
+    level: 4
+    reasons:
+      - { file: scripts/restore.sh, line: 48, why: "one script does argument parsing, a process lock with takeover, failure reporting, the restore steps and the operator notice" }
+      - { file: scripts/restore.sh, line: 198, why: "the script depends on the meaning of the backup tool's exit codes 1 and 3, an inner detail of that tool" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: scripts/restore.sh, line: 134, why: "the exit handler depends on the globals stage, saved, rerun, earlier and the marker file, so the failure paths need a second read" }
+      - { file: scripts/restore.sh, line: 229, why: "a command substitution with a line break nested inside a parameter expansion in a heredoc is hard to decode" }
+      - { file: scripts/restore.sh, line: 18, why: "the name tool does not say that it runs the backup container" }
+  simple:
+    level: 4
+    reasons:
+      - { file: scripts/restore.sh, line: 58, why: "a hand-built lock with a second takeover lock, a sleep and repeated holder checks is much machinery for a restore run by hand" }
+  technologies: { level: 5, reasons: [] }

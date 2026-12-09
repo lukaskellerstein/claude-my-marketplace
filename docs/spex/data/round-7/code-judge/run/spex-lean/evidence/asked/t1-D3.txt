@@ -1,0 +1,5 @@
+"""Personal data: what a teacher sees, what a family can download, and deleting it."""
+
+from datetime import date, timedelta
+from typing import Any
+backend/school/personal.py: delete_old_families (daily job): limit = a_year_before(today); families with left_on <= limit are deleted. backend/billing/personal.py: KEPT_YEARS = 10, delete_old_invoices drops invoices issued before Jan 1 of (year-10); family_deleted keeps invoices (only anonymises parents' e-mail).

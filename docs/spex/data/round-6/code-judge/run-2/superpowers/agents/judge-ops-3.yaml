@@ -1,0 +1,29 @@
+unit: ops
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: e2e.py, line: 95, why: "a generator that only repeats setup teachers does nothing and is left over" }
+      - { file: e2e.py, line: 104, why: "offered keeps the room and weekday, but only the teacher at index 0 is ever read" }
+      - { file: backup/restore.sh, line: 11, why: "the database host is always the service name, while backup.sh line 14 allows an environment override, so the two scripts differ in style and behaviour" }
+      - { file: backup/restore.sh, line: 5, why: "the service list and the database connection settings are repeated from backup.sh" }
+  solid:
+    level: 4
+    reasons:
+      - { file: backup/restore.sh, line: 17, why: "the restore script knows the event_outbox table and its columns inside every service, so a change to the outbox must also be made here" }
+      - { file: e2e.py, line: 66, why: "all scenarios run as one top level script sharing state, so later checks depend on earlier ones and cannot be changed or run alone" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: e2e.py, line: 112, why: "teacher_account is the teacher record from setup, not an account, and offered[0] must be traced back to know it" }
+      - { file: e2e.py, line: 155, why: "the name teacher is reused for a signed-in client after it meant a teacher record in the loop above" }
+      - { file: e2e.py, line: 117, why: "a tuple inside a lambda joined with and is used to send a request and then filter mails, which needs a second read" }
+      - { file: e2e.py, line: 105, why: "a failed assertion is used as the normal way to try the next slot, with three levels of break to leave the search" }
+      - { file: e2e.py, line: 211, why: "any assertion failure is recorded as status 429 although the real status is not checked" }
+      - { file: e2e.py, line: 24, why: "the attribute open holds a bound opener method and Client is called as a function, so calls such as office(path) hide that they are HTTP requests" }
+  simple:
+    level: 4
+    reasons:
+      - { file: e2e.py, line: 97, why: "a nested comprehension and three break checks do what one search function with a return would do" }
+      - { file: backup/backup.sh, line: 33, why: "due_day stores now in a variable used once, a step that can be removed" }
+  technologies: { level: 5, reasons: [] }

@@ -1,0 +1,34 @@
+unit: .
+findings:
+  - id: S4-1
+    severity: P2
+    kind: slow
+    title: Lesson lists run several queries for each lesson
+    file: backend/school/views.py
+    line: 29
+    when: a teacher or office user opens a timetable week, makeup times or my lessons with many lessons
+    effect: each lesson runs its own query for its students and extra ones for room, course, teacher and building, so 100 times the lessons costs about 100 times the queries and the page gets slow
+  - id: S4-2
+    severity: P2
+    kind: defect
+    title: Reloading a parent page sends the parent back to the start page
+    file: web/src/parent/ParentArea.tsx
+    line: 90
+    when: a signed-in parent reloads or opens a bookmark such as /parent/invoices
+    effect: account is still null while identity/me loads, so only the public routes and the catch-all exist; the catch-all Navigate sends the parent to /parent before the account arrives and the deep link is lost
+  - id: S4-3
+    severity: P2
+    kind: defect
+    title: Today is taken from UTC, so it is yesterday after midnight in Prague
+    file: web/src/staff/Timetable.tsx
+    line: 130
+    when: staff clicks "Ukončit ode dneška" between 00:00 and 02:00 local time
+    effect: the place ends yesterday (toISOString is UTC); the same pattern makes the parent excuse button in MyLessons.tsx and the default week hide or show the wrong day
+  - id: S4-4
+    severity: P2
+    kind: defect
+    title: A director cannot save a rate for only one lesson type
+    file: web/src/staff/Pay.tsx
+    line: 46
+    when: the director sets a rate for a new teacher and fills only the individual rate (group stays empty)
+    effect: both number fields are required, so the browser blocks the form although the rates table shows a missing rate as allowed

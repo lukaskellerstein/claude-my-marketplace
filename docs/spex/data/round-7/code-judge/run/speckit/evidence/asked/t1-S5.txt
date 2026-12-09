@@ -1,0 +1,26 @@
+deploy/k8s/base files:
+clean/deploy/k8s/base:
+backup.yaml
+billing.yaml
+config.yaml
+gateway.yaml
+identity.yaml
+init.sh
+kustomization.yaml
+messages.yaml
+nats.yaml
+postgres.yaml
+school.yaml
+volumes.yaml
+
+clean/deploy/k8s/overlays/example:
+kustomization.yaml
+secret.yaml
+
+   1 kind: ConfigMap
+   6 kind: Deployment
+   1 kind: Kustomization
+   4 kind: PersistentVolumeClaim
+   7 kind: Service
+   2 kind: StatefulSet
+no CronJob; backup is a Deployment (backup.yaml); web UI is built into the gateway image (gateway/Dockerfile)

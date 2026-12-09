@@ -1,0 +1,6 @@
+command: PYTHONPATH=<backend dirs + tests> /tmp/cjv-plainb/bin/python -m pytest -s -q /Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/plain-b/evidence/defects/test_repro.py (World/School test harness, real routes)
+.S2-2 move accepted to holiday 2026-09-28: {'id': 'c5e2865f-fe67-45f2-838d-cbe3433265be'}
+[('2026-09-28', 'moved')]
+S2-2 messages: [('moved', 'Náhradní termín skupinové lekce: Gita Test')]
+lessons: [('2026-08-25', 'trial', None)] term1 id: 2d28caf2-97d8-45b5-afef-1b2e719c9c9b
+WRONG: cancelled group lesson moved to 2026-09-28 (public holiday) and parents notified: move_group_lesson never checks is_free_day.

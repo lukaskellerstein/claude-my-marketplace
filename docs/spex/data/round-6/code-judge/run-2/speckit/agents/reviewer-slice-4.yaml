@@ -1,0 +1,26 @@
+unit: .
+findings:
+  - id: S4-1
+    severity: P2
+    kind: defect
+    title: Restoring a closed month deletes excuses and can crash on make-up bookings
+    file: services/school/app/domain/journal.py
+    line: 83
+    when: a backup is restored that lacks a month lock, a journal record for that month exists, and a lesson of the month has a participant with an excuse or a make-up booking (original_id) pointing at it
+    effect: deleting the participants cascades to the excuse rows, which the journal never restores, so excuses and in-time status are lost; a participant referenced by makeup_booking.original_id makes the delete fail with a foreign key error and the restore aborts
+  - id: S4-2
+    severity: P2
+    kind: defect
+    title: A removed lesson leaves its make-up booking open with no lesson
+    file: services/school/app/db/calendar_changes.py
+    line: 59
+    when: a closed day or changed opening hours hits a make-up lesson whose enrolment is not yet invoiced
+    effect: the make-up lesson is deleted, makeup_booking.lesson_id becomes NULL but its state stays booked and the offer stays booked; the parent cannot cancel (booking_not_open) and the right is never returned
+  - id: S4-3
+    severity: P2
+    kind: slow
+    title: Opening confirmation reloads every term lesson for each enrolment, so the total grows with the square of the size
+    file: services/school/app/db/continuation.py
+    line: 101
+    when: open_confirmation runs over all active enrolments of the previous term; each enrol_individual calls check, which loads all lessons and participants on all dates of that weekday
+    effect: each enrolment costs time in proportion to the lessons already created, so 100 times the enrolments takes about 10000 times the time, inside one transaction holding the global advisory lock

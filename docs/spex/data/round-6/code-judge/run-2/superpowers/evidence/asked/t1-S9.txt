@@ -1,0 +1,104 @@
+$ ./songthrush backup
+backup 2026-12-04_110820_manual done
+exit 0
+$ ls -R backups
+2026-12-04_104818_nightly-2026-12-04
+2026-12-04_110820_manual
+
+backups/2026-12-04_104818_nightly-2026-12-04:
+billing.dump
+identity.dump
+messages.dump
+school.dump
+
+backups/2026-12-04_110820_manual:
+billing.dump
+identity.dump
+messages.dump
+school.dump
+== damage: delete data in all four databases
+DELETE 23
+DELETE 3298
+DELETE 112
+DELETE 312
+after damage:
+identity:account 46
+school:participant 0
+billing:invoice_line 0
+messages:message 0
+$ ./songthrush restore 2026-12-04_110820_manual --yes
+First, a safety copy of the data as it is now...
+backup 2026-12-04_110836_before-restore done
+NOTICE:  drop cascades to 4 other objects
+DETAIL:  drop cascades to table event_outbox
+drop cascades to table event_processed
+drop cascades to table account
+drop cascades to table token
+restored identity
+NOTICE:  drop cascades to 22 other objects
+DETAIL:  drop cascades to table event_outbox
+drop cascades to table event_processed
+drop cascades to table building
+drop cascades to table school_year
+drop cascades to table course
+drop cascades to table teacher
+drop cascades to table family
+drop cascades to table closed_month
+drop cascades to table opening_hours
+drop cascades to table room
+drop cascades to table term
+drop cascades to table day_off
+drop cascades to table availability
+drop cascades to table student
+drop cascades to table application
+drop cascades to table slot
+drop cascades to table concert
+drop cascades to table enrolment
+drop cascades to table lesson
+drop cascades to table program_item
+drop cascades to table participant
+drop cascades to table free_time
+restored school
+NOTICE:  drop cascades to 17 other objects
+DETAIL:  drop cascades to table event_outbox
+drop cascades to table event_processed
+drop cascades to table family
+drop cascades to table term
+drop cascades to table enrolment
+drop cascades to table lesson_fact
+drop cascades to table price
+drop cascades to table invoice_counter
+drop cascades to table invoice
+drop cascades to table refund
+drop cascades to table payment
+drop cascades to table instrument
+drop cascades to table rate
+drop cascades to table closed_month
+drop cascades to table invoice_line
+drop cascades to table card_session
+drop cascades to table rental
+restored billing
+NOTICE:  drop cascades to 7 other objects
+DETAIL:  drop cascades to table event_outbox
+drop cascades to table event_processed
+drop cascades to table contact
+drop cascades to table preference
+drop cascades to table enrolment
+drop cascades to table term
+drop cascades to table message
+restored messages
+restore finished
+Restored 2026-12-04_110820_manual. Please check invoices and payments made after that backup (README).
+exit 0
+after restore:
+identity:account 69
+school:participant 3298
+billing:invoice_line 112
+messages:message 312
+identity:account 69
+school:family 42
+school:lesson 2414
+school:room 11
+school:enrolment 174
+billing:invoice 44
+web 200

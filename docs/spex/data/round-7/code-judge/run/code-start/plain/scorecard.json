@@ -1,0 +1,511 @@
+{
+  "label": "r7-plain-start",
+  "total": 70.4,
+  "partial": [
+    "works",
+    "tests"
+  ],
+  "mode": "task",
+  "task": "songthrush-r7",
+  "tool": "plain",
+  "cost": {
+    "usd": 3.23,
+    "minutes": 17
+  },
+  "weights": {
+    "works": 35,
+    "code": 25,
+    "tests": 15,
+    "docs": 15,
+    "ship": 10
+  },
+  "angles": {
+    "works": {
+      "score": null,
+      "counts": true,
+      "lines": {
+        "asked": {
+          "points": null,
+          "max": 60,
+          "note": "the checklist did not run"
+        },
+        "defects": {
+          "points": null,
+          "max": 25,
+          "note": "no reviewer ran"
+        },
+        "runs": {
+          "points": null,
+          "max": 15,
+          "note": "`code-judge runs` did not run"
+        }
+      }
+    },
+    "code": {
+      "score": 70.4,
+      "counts": true,
+      "lines": {
+        "clean": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "solid": {
+          "points": 12.72,
+          "max": 20,
+          "note": "level 4; level 3"
+        },
+        "easy_to_read": {
+          "points": 10,
+          "max": 20,
+          "note": "level 3; level 3 (capped from 4)"
+        },
+        "simple": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "technologies": {
+          "points": 17.67,
+          "max": 20,
+          "note": "level 4; level 5"
+        }
+      }
+    },
+    "tests": {
+      "score": null,
+      "counts": true,
+      "lines": {
+        "breaks": {
+          "points": null,
+          "max": 100,
+          "note": "`code-judge breaks` did not run"
+        }
+      }
+    },
+    "docs": {
+      "score": null,
+      "counts": false,
+      "lines": {
+        "start": {
+          "points": null,
+          "max": 25,
+          "note": "the commands of the docs did not run"
+        },
+        "truth": {
+          "points": null,
+          "max": 25,
+          "note": "the docs judge gave no level with evidence"
+        },
+        "architecture": {
+          "points": null,
+          "max": 25,
+          "note": "the docs judge gave no level with evidence"
+        },
+        "history": {
+          "points": null,
+          "max": 25,
+          "note": "the docs judge gave no level with evidence"
+        }
+      }
+    },
+    "ship": {
+      "score": null,
+      "counts": false,
+      "lines": {
+        "present": {
+          "points": null,
+          "max": 20,
+          "note": "`code-judge ship` did not run"
+        },
+        "builds": {
+          "points": null,
+          "max": 20,
+          "note": "`code-judge ship` did not run"
+        },
+        "valid": {
+          "points": null,
+          "max": 20,
+          "note": "`code-judge ship` did not run"
+        },
+        "safe": {
+          "points": null,
+          "max": 20,
+          "note": "`code-judge ship` did not run"
+        },
+        "ci": {
+          "points": null,
+          "max": 20,
+          "note": "`code-judge ship` did not run"
+        }
+      }
+    }
+  },
+  "code": {
+    "codeLines": 12298,
+    "units": {
+      ".": {
+        "share": 0.00861928768905513,
+        "kind": "unknown",
+        "adapter": "generic",
+        "codeLines": 106,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "deploy/backup.sh:78 prune runs again here although backup() already calls prune at line 36",
+              "deploy/backup.sh:78 prune runs every minute in nightly although backup already prunes after each backup",
+              "deploy/backup.sh:69 day is set in nightly without local, unlike the other functions"
+            ]
+          },
+          "solid": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "deploy/backup.sh:83 one script does backup, prune, restore and the nightly scheduler",
+              "deploy/backup.sh:66 nightly mixes scheduling, catch-up marker files and backup calls in one loop",
+              "deploy/restore-k8s.sh:32 restore script also resets NATS storage, a second job beyond restoring databases",
+              "deploy/backup.sh:21 backup also prunes, so one function does two jobs"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              3,
+              3
+            ],
+            "median": 3,
+            "cap": null,
+            "capWhy": [],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "deploy/restore-k8s.sh:12 one very long python one-liner that rewrites the job JSON is hard to follow",
+              "deploy/restore-k8s.sh:12 one very long python one-liner that edits the job JSON is hard to follow",
+              "deploy/backup.sh:18 indirect variable expansion with ${!password} needs a second read",
+              "deploy/backup.sh:69 the 2 hours ago trick and nightly-done marker files hide the schedule logic",
+              "deploy/restore-k8s.sh:12 one long inline python line that rewrites the job JSON is hard to read",
+              "deploy/backup.sh:13 function named on with indirect variable lookup needs a second read"
+            ]
+          },
+          "simple": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "deploy/restore-k8s.sh:11 builds a job by cloning the cronjob and patching its JSON, a roundabout way",
+              "deploy/backup.sh:70 marker-file catch-up scheme is heavier than a plain nightly schedule",
+              "deploy/restore-k8s.sh:11 builds a job from the cronjob by patching JSON in python, a roundabout way"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "deploy/restore-k8s.sh:12 python3 is used inside a shell script for JSON edits, outside the defined stack of scripts",
+              "deploy/restore-k8s.sh:12 python3 embedded in a shell script is an extra tool; kubectl patch or a manifest would do",
+              "deploy/restore-k8s.sh:12 python3 inline in a shell script is an extra tool for JSON editing"
+            ]
+          }
+        }
+      },
+      "backend": {
+        "share": 0.45690356155472434,
+        "kind": "api",
+        "adapter": "python",
+        "codeLines": 5619,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "school/school_app/routes/office.py:3 date imported twice, as date and as Day",
+              "billing/billing_app/routes.py:50 dict literal with odd spacing, deposit_paid crammed in front",
+              "billing/billing_app/routes.py:50 missing space after comma, unlike the rest of the file",
+              "school/school_app/routes/office.py:3 date imported twice, once as Day",
+              "billing/billing_app/routes.py:50 dict starts with a missing space and a different order than the rest",
+              "school/school_app/cli.py:221 status is set to new and the loop variable is then reread through a query"
+            ]
+          },
+          "solid": {
+            "runs": [
+              3,
+              3,
+              3
+            ],
+            "median": 3,
+            "cap": null,
+            "capWhy": [],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "school/school_app/routes/office.py:1 one 669-line router holds places, years, teachers, families, joining, timetable and concerts",
+              "school/school_app/cli.py:77 build does buildings, terms, teachers, slots, families, applications and attendance in one function",
+              "billing/billing_app/routes.py:30 route module also holds view builders and queries for several areas",
+              "school/school_app/routes/office.py:1 one 669 line router holds places, terms, teachers, families, joining, timetable and concerts",
+              "school/school_app/cli.py:77 build does rooms, terms, teachers, groups, families, applications and attendance in one function",
+              "school/school_app/routes/office.py:1 one 669 line router holds places, year, teachers, families, joining, timetable and concerts"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              3,
+              3,
+              3
+            ],
+            "median": 3,
+            "cap": 3,
+            "capWhy": [
+              "school/school_app/migrations/versions/0001_first_schema.py:11 is 332 lines long",
+              "messages/messages_app/templates.py:52 has complexity 40",
+              "school/school_app/cli.py:77 has cognitive complexity 73"
+            ],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "school/school_app/cli.py:77 332-line-class nested closures and deep nesting in build must be read twice",
+              "school/school_app/routes/office.py:90 Trial model with optional fields whose combinations are unclear",
+              "school/school_app/cli.py:77 a long nested function with closures that needs a second read",
+              "school/school_app/cli.py:217 status is passed as new and then handled by a separate waiting check, which is confusing",
+              "school/school_app/cli.py:77 build is a long nested function with closures and many inline choices",
+              "billing/billing_app/routes.py:23 one-letter names x, r, l and a local get helper duplicated per service"
+            ]
+          },
+          "simple": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": 4,
+            "capWhy": [
+              "no file uses nats-py, tzdata"
+            ],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "school/school_app/cli.py:77 elaborate random sample-data generator with a planner class",
+              "school/school_app/cli.py:62 a custom placement planner for sample data only",
+              "school/school_app/cli.py:109 large sample data generator with random placement logic far beyond the plain need"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "school/school_app/cli.py:128 broad except Exception used for control flow",
+              "school/school_app/routes/office.py:64 input is mostly checked at the edge, but fields like kind and duration in GroupBody are plain values checked later",
+              "common/st_common/events.py:16 nats is imported here but the service dependency lists name it unused"
+            ]
+          }
+        }
+      },
+      "web": {
+        "share": 0.5344771507562205,
+        "kind": "ui",
+        "adapter": "node",
+        "codeLines": 6573,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              5,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/pages/office/Money.tsx:100 list key is the array index",
+              "src/pages/office/Money.tsx:1 Money.tsx holds several pages and imports a type from Overview, so a few pieces sit in the wrong place"
+            ]
+          },
+          "solid": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/pages/office/Money.tsx:1 one 523-line module holds invoicing, invoices, bank, payments, unpaid and refunds",
+              "src/pages/office/Money.tsx:41 preview component mixes confirm dialog, posting and selection state",
+              "src/pages/office/Money.tsx:1 one file holds seven pages for invoicing, invoices, bank, payments, unpaid and refunds",
+              "src/App.tsx:57 route table and nav lists live together with the role guard in one file",
+              "src/pages/office/Money.tsx:25 the preview component mixes fetching, selection state, the confirm dialog and rendering, and the file holds seven pages"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": 3,
+            "capWhy": [
+              "src/components/ApplicationForm.tsx:10 is 149 lines long",
+              "src/pages/office/Instruments.tsx:211 has cognitive complexity 26"
+            ],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "src/pages/office/Money.tsx:126 term fallback logic with magic 45 days needs a second read",
+              "src/pages/office/Money.tsx:39 a 75-line render callback with nested handlers inside InvoicePreview",
+              "src/pages/office/Money.tsx:154 nested ternary chain for the status badge",
+              "src/pages/office/Money.tsx:154 nested ternary chain for the status badge needs a second read"
+            ]
+          },
+          "simple": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/lib/errors.ts:22 large bilingual message tables on a staff UI that is Czech only",
+              "src/lib/errors.ts:12 a 300-line two-language message table with helper combinators is heavy",
+              "src/lib/errors.ts:22 a large table of cs and en texts for every backend code is heavy, though needed"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              5,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": []
+          }
+        }
+      }
+    }
+  },
+  "detail": {
+    "works": [],
+    "code": [
+      "unit . — unknown, generic, 106 lines, share 1%",
+      "  clean: runs 4 4 4 → level 4",
+      "    deploy/backup.sh:78 prune runs again here although backup() already calls prune at line 36",
+      "  solid: runs 4 4 4 → level 4",
+      "    deploy/backup.sh:83 one script does backup, prune, restore and the nightly scheduler",
+      "  easy_to_read: runs 4 3 3 → level 3",
+      "    deploy/restore-k8s.sh:12 one very long python one-liner that rewrites the job JSON is hard to follow",
+      "  simple: runs 4 4 4 → level 4",
+      "    deploy/restore-k8s.sh:11 builds a job by cloning the cronjob and patching its JSON, a roundabout way",
+      "  technologies: runs 4 4 4 → level 4",
+      "    deploy/restore-k8s.sh:12 python3 is used inside a shell script for JSON edits, outside the defined stack of scripts",
+      "unit backend — api, python, 5619 lines, share 46%",
+      "  clean: runs 4 4 4 → level 4",
+      "    school/school_app/routes/office.py:3 date imported twice, as date and as Day",
+      "  solid: runs 3 3 3 → level 3",
+      "    school/school_app/routes/office.py:1 one 669-line router holds places, years, teachers, families, joining, timetable and concerts",
+      "  easy_to_read: runs 3 3 3 → level 3",
+      "    school/school_app/cli.py:77 332-line-class nested closures and deep nesting in build must be read twice",
+      "  simple: runs 4 4 4 → level 4",
+      "    school/school_app/cli.py:77 elaborate random sample-data generator with a planner class",
+      "  technologies: runs 4 4 4 → level 4",
+      "    school/school_app/cli.py:128 broad except Exception used for control flow",
+      "unit web — ui, node, 6573 lines, share 53%",
+      "  clean: runs 4 5 4 → level 4",
+      "    src/pages/office/Money.tsx:100 list key is the array index",
+      "  solid: runs 4 4 4 → level 4",
+      "    src/pages/office/Money.tsx:1 one 523-line module holds invoicing, invoices, bank, payments, unpaid and refunds",
+      "  easy_to_read: runs 4 4 4 → level 3 — cap: src/components/ApplicationForm.tsx:10 is 149 lines long; src/pages/office/Instruments.tsx:211 has cognitive complexity 26",
+      "    src/pages/office/Money.tsx:126 term fallback logic with magic 45 days needs a second read",
+      "  simple: runs 4 4 4 → level 4",
+      "    src/lib/errors.ts:22 large bilingual message tables on a staff UI that is Czech only",
+      "  technologies: runs 5 5 5 → level 5"
+    ],
+    "tests": [
+      "coverage, no points: n/a",
+      "kept up to date, no points: n/a (too few commits)"
+    ],
+    "docs": [],
+    "ship": []
+  },
+  "versions": {
+    "plugin": "0.2.0",
+    "rubric": 2,
+    "model": "claude-sonnet-5-5",
+    "commit": "ffec5cedd0ee297d94187e6e6fad1944537069c0",
+    "date": "2026-12-09",
+    "tools": {
+      "lizard": "1.26.1",
+      "typescript": "7.0.2",
+      "@types/node": "26.6.11",
+      "@biomejs/biome": "2.6.9",
+      "jscpd": "5.4.3",
+      "c8": "12.0.0"
+    }
+  },
+  "notes": [
+    "unit .: the signs for its kind disagree, so the kind is unknown",
+    "task mode: Docs and Ship show, and they do not count",
+    "the size cap of Simple is applied by `code-judge compare`, which sees the other results"
+  ]
+}

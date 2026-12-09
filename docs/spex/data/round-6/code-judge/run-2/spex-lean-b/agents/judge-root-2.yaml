@@ -1,0 +1,26 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: scripts/addtexts.py, line: 2, why: "a one-off developer helper that no script or document of the project refers to, so it looks left over" }
+      - { file: scripts/restore.sh, line: 12, why: "the list of the four services is written again here although backup.sh already holds it in SERVICES, and lines 26 and 34 repeat the names once more" }
+      - { file: scripts/sample-data.sh, line: 4, why: "the scripts differ in strictness: set -e here and in check.sh, set -eu in check-k8s.sh and backup.sh, set -euo pipefail in restore.sh" }
+  solid:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 69, why: "the generic database restore also rewrites the outbox table of the services to send events again, so it depends on their internal schema" }
+      - { file: scripts/restore.sh, line: 13, why: "restore.sh relies on the dump file layout of backup.sh, and backup.sh prune in turn relies on the before-restore- name that restore.sh builds" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 15, why: "eval with escaped variable names sets the global host and PGPASSWORD as a side effect, which needs a second read" }
+      - { file: backup/backup.sh, line: 22, why: "the name then_ says little about holding the cutoff time in seconds" }
+      - { file: scripts/addtexts.py, line: 13, why: "a bare split of key, cs and en with no check, so a malformed line fails with only an unpacking error" }
+  simple:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 15, why: "a per-service database host override with eval, while no compose or Kubernetes file sets any of these host variables" }
+      - { file: backup/backup.sh, line: 9, why: "KEEP_DAYS is an option that nothing in the project sets" }
+      - { file: scripts/addtexts.py, line: 9, why: "a separate script to add translation keys that could be edited directly in the two JSON files" }
+  technologies: { level: 5, reasons: [] }

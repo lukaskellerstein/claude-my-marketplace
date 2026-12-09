@@ -1,0 +1,500 @@
+{
+  "label": "r7-spex-lean-start",
+  "total": 68.8,
+  "partial": [
+    "works",
+    "tests"
+  ],
+  "mode": "task",
+  "task": "songthrush-r7",
+  "tool": "spex-lean",
+  "cost": {
+    "usd": 3.76,
+    "minutes": 40
+  },
+  "weights": {
+    "works": 35,
+    "code": 25,
+    "tests": 15,
+    "docs": 15,
+    "ship": 10
+  },
+  "angles": {
+    "works": {
+      "score": null,
+      "counts": true,
+      "lines": {
+        "asked": {
+          "points": null,
+          "max": 60,
+          "note": "the checklist did not run"
+        },
+        "defects": {
+          "points": null,
+          "max": 25,
+          "note": "no reviewer ran"
+        },
+        "runs": {
+          "points": null,
+          "max": 15,
+          "note": "`code-judge runs` did not run"
+        }
+      }
+    },
+    "code": {
+      "score": 68.8,
+      "counts": true,
+      "lines": {
+        "clean": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "solid": {
+          "points": 11.24,
+          "max": 20,
+          "note": "level 4; level 3"
+        },
+        "easy_to_read": {
+          "points": 11.24,
+          "max": 20,
+          "note": "level 4; level 3 (capped from 4)"
+        },
+        "simple": {
+          "points": 15.07,
+          "max": 20,
+          "note": "level 5; level 4"
+        },
+        "technologies": {
+          "points": 16.24,
+          "max": 20,
+          "note": "level 5; level 4"
+        }
+      }
+    },
+    "tests": {
+      "score": null,
+      "counts": true,
+      "lines": {
+        "breaks": {
+          "points": null,
+          "max": 100,
+          "note": "`code-judge breaks` did not run"
+        }
+      }
+    },
+    "docs": {
+      "score": null,
+      "counts": false,
+      "lines": {
+        "start": {
+          "points": null,
+          "max": 25,
+          "note": "the commands of the docs did not run"
+        },
+        "truth": {
+          "points": null,
+          "max": 25,
+          "note": "the docs judge gave no level with evidence"
+        },
+        "architecture": {
+          "points": null,
+          "max": 25,
+          "note": "the docs judge gave no level with evidence"
+        },
+        "history": {
+          "points": null,
+          "max": 25,
+          "note": "the docs judge gave no level with evidence"
+        }
+      }
+    },
+    "ship": {
+      "score": null,
+      "counts": false,
+      "lines": {
+        "present": {
+          "points": null,
+          "max": 20,
+          "note": "`code-judge ship` did not run"
+        },
+        "builds": {
+          "points": null,
+          "max": 20,
+          "note": "`code-judge ship` did not run"
+        },
+        "valid": {
+          "points": null,
+          "max": 20,
+          "note": "`code-judge ship` did not run"
+        },
+        "safe": {
+          "points": null,
+          "max": 20,
+          "note": "`code-judge ship` did not run"
+        },
+        "ci": {
+          "points": null,
+          "max": 20,
+          "note": "`code-judge ship` did not run"
+        }
+      }
+    }
+  },
+  "code": {
+    "codeLines": 9430,
+    "units": {
+      ".": {
+        "share": 0.013149522799575823,
+        "kind": "unknown",
+        "adapter": "generic",
+        "codeLines": 124,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "scripts/restore.sh:12 the service list is repeated here and in backup.sh; the shebangs mix sh and bash",
+              "backup/backup.sh:23 date fallback for GNU and BSD adds portability code in a container script",
+              "scripts/restore.sh:12 the service list is copied from backup.sh line 10"
+            ]
+          },
+          "solid": {
+            "runs": [
+              4,
+              5,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "backup/backup.sh:77 one script does the nightly loop, the dump, the prune and the restore",
+              "backup/backup.sh:55 restore also resets outbox rows, which is a rule of the services inside a backup script"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "backup/backup.sh:15 eval with a built variable name needs a second read",
+              "backup/backup.sh:15 eval-based variable lookup in connect() needs a second read",
+              "backup/backup.sh:69 SQL assembled from split echo lines is hard to follow"
+            ]
+          },
+          "simple": {
+            "runs": [
+              5,
+              4,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": [
+              "backup/backup.sh:29 before-restore prune handling and date fallback add extra paths"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              5,
+              4,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": [
+              "scripts/addtexts.py:1 a developer text tool in Python outside the web stack, stdin pipe format"
+            ]
+          }
+        }
+      },
+      "backend": {
+        "share": 0.752492046659597,
+        "kind": "api",
+        "adapter": "python",
+        "codeLines": 7096,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "school/sample.py:125 load_teachers is a long branchy sample loader",
+              "billing/invoicing.py:9 sqlite dialect import kept next to postgresql for a second database nobody asked for",
+              "billing/invoicing.py:36 ON_CANCEL hook list filled by another module is loose global state",
+              "billing/invoicing.py:36 untyped module-level hook list ON_CANCEL, mutable global"
+            ]
+          },
+          "solid": {
+            "runs": [
+              3,
+              4,
+              3
+            ],
+            "median": 3,
+            "cap": null,
+            "capWhy": [],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "billing/invoicing.py:36 module-level mutable hook list that payments appends to, a hidden two-way dependency between invoicing and payments",
+              "school/timetable.py:368 calendar_changed mixes planning, deleting, creating lessons and announcing places in one function",
+              "billing/invoicing.py:36 invoicing and payments are coupled through a mutable module list",
+              "school/timetable.py:368 calendar_changed mixes lesson planning, deletion, enrolment and event publishing",
+              "school/timetable.py:368 calendar_changed mixes lesson removal, creation, enrolment and publishing in one function",
+              "school/timetable.py:35 EXTRA_BOOKINGS global registry list that other modules mutate; hidden coupling"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              4,
+              3
+            ],
+            "median": 4,
+            "cap": 3,
+            "capWhy": [
+              "billing/migrations/billing_0003.py:10 is 234 lines long",
+              "school/sample.py:125 has complexity 22",
+              "school/timetable.py:368 has cognitive complexity 38"
+            ],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "school/timetable.py:368 deeply nested loop with five levels needs a second read",
+              "school/sample.py:136 nested conditional expression and magic indexes are hard to follow",
+              "school/timetable.py:368 deeply nested loop with many branches",
+              "school/sample.py:125 load_teachers uses index modulo magic numbers and nested conditionals that need a second read",
+              "school/timetable.py:368 deeply nested loops with long conditions"
+            ]
+          },
+          "simple": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": 4,
+            "capWhy": [
+              "no file uses argon2-cffi, fpdf2, nats-py"
+            ],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "billing/invoicing.py:269 branching on database dialect to support sqlite besides PostgreSQL adds a path the task did not ask for",
+              "school/sample.py:125 elaborate sample data generator logic with modular arithmetic",
+              "school/timetable.py:34 Booking callback registry layer for extension nobody needs yet"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "billing/invoicing.py:269 sqlite used as a second database next to the defined PostgreSQL",
+              "billing/invoicing.py:9 sqlite dialect imported though PostgreSQL is the defined database",
+              "billing/invoicing.py:9 imports the sqlite dialect next to postgresql although only PostgreSQL is defined"
+            ]
+          }
+        }
+      },
+      "web": {
+        "share": 0.23435843054082714,
+        "kind": "ui",
+        "adapter": "node",
+        "codeLines": 2210,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/staff/Timetable.tsx:67 staff screens hardcode Czech strings while App and parent screens use t() keys: two styles",
+              "src/errors.ts:5 a second way to map errors to texts next to useErrorText in ui.tsx",
+              "src/staff/Timetable.tsx:138 today's ISO date computed inline again, as in line 51",
+              "src/staff/Timetable.tsx:51 the date slice for today is repeated at line 138; staff text is hardcoded Czech while other text uses t() (two styles)"
+            ]
+          },
+          "solid": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/staff/Timetable.tsx:48 Timetable does week view, lesson detail, placement, groups and slot list in one component",
+              "src/staff/Setup.tsx:51 opening-hours merge logic sits inside an onSubmit in the view",
+              "src/staff/Timetable.tsx:48 one component holds filters, week table, lesson detail and three forms",
+              "src/staff/Timetable.tsx:8 imports LessonDetail from MyLessons, and MyLessons holds shared parts",
+              "src/staff/Timetable.tsx:48 Timetable does week view, lesson detail, move, placing, groups and places; useChoices and slot helpers live in a screen file that others import"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/staff/Timetable.tsx:114 dense inline field filtering and mapping needs a second read",
+              "src/ui.tsx:23 error key lookup through cs.json string keys is indirect",
+              "src/staff/Timetable.tsx:77 dense inline row building and long lines need a second read",
+              "src/staff/Setup.tsx:51 opening-hours merge logic is hidden in an onSubmit callback",
+              "src/staff/Timetable.tsx:114 dense inline field rewriting and nested ternaries are hard to follow",
+              "src/ui.tsx:85 nested ternary choosing the input type in the map"
+            ]
+          },
+          "simple": {
+            "runs": [
+              4,
+              5,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/ui.tsx:25 error text resolved by probing parent. and staff. keys in the locale file",
+              "src/ui.tsx:20 error text lookup probes the raw locale json by key prefix, a roundabout path"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              5,
+              4,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": [
+              "src/staff/pages.tsx:32 staff screens hard-code Czech text while parent screens use the i18n files"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "detail": {
+    "works": [],
+    "code": [
+      "unit . — unknown, generic, 124 lines, share 1%",
+      "  clean: runs 4 4 4 → level 4",
+      "    scripts/restore.sh:12 the service list is repeated here and in backup.sh; the shebangs mix sh and bash",
+      "  solid: runs 4 5 4 → level 4",
+      "    backup/backup.sh:77 one script does the nightly loop, the dump, the prune and the restore",
+      "  easy_to_read: runs 4 4 4 → level 4",
+      "    backup/backup.sh:15 eval with a built variable name needs a second read",
+      "  simple: runs 5 4 5 → level 5",
+      "  technologies: runs 5 4 5 → level 5",
+      "unit backend — api, python, 7096 lines, share 75%",
+      "  clean: runs 4 4 4 → level 4",
+      "    school/sample.py:125 load_teachers is a long branchy sample loader",
+      "  solid: runs 3 4 3 → level 3",
+      "    billing/invoicing.py:36 module-level mutable hook list that payments appends to, a hidden two-way dependency between invoicing and payments",
+      "  easy_to_read: runs 4 4 3 → level 3 — cap: billing/migrations/billing_0003.py:10 is 234 lines long; school/sample.py:125 has complexity 22; school/timetable.py:368 has cognitive complexity 38",
+      "    school/timetable.py:368 deeply nested loop with five levels needs a second read",
+      "  simple: runs 4 4 4 → level 4",
+      "    billing/invoicing.py:269 branching on database dialect to support sqlite besides PostgreSQL adds a path the task did not ask for",
+      "  technologies: runs 4 4 4 → level 4",
+      "    billing/invoicing.py:269 sqlite used as a second database next to the defined PostgreSQL",
+      "unit web — ui, node, 2210 lines, share 23%",
+      "  clean: runs 4 4 4 → level 4",
+      "    src/staff/Timetable.tsx:67 staff screens hardcode Czech strings while App and parent screens use t() keys: two styles",
+      "  solid: runs 4 4 4 → level 4",
+      "    src/staff/Timetable.tsx:48 Timetable does week view, lesson detail, placement, groups and slot list in one component",
+      "  easy_to_read: runs 4 4 4 → level 4",
+      "    src/staff/Timetable.tsx:114 dense inline field filtering and mapping needs a second read",
+      "  simple: runs 4 5 4 → level 4",
+      "    src/ui.tsx:25 error text resolved by probing parent. and staff. keys in the locale file",
+      "  technologies: runs 5 4 5 → level 5"
+    ],
+    "tests": [
+      "coverage, no points: n/a",
+      "kept up to date, no points: 91% of 22 commits that change code also change a test"
+    ],
+    "docs": [],
+    "ship": []
+  },
+  "versions": {
+    "plugin": "0.2.0",
+    "rubric": 2,
+    "model": "claude-sonnet-5-5",
+    "commit": "c688e881a9161e3071d3e6a62e1d12018ce7eab3",
+    "date": "2026-12-09",
+    "tools": {
+      "lizard": "1.26.1",
+      "typescript": "7.0.2",
+      "@types/node": "26.6.11",
+      "@biomejs/biome": "2.6.9",
+      "jscpd": "5.4.3",
+      "c8": "12.0.0"
+    }
+  },
+  "notes": [
+    "unit .: the signs for its kind disagree, so the kind is unknown",
+    "1 lines named a tool or an id of a tool; the blind copy hides the name",
+    "task mode: Docs and Ship show, and they do not count",
+    "the size cap of Simple is applied by `code-judge compare`, which sees the other results"
+  ]
+}

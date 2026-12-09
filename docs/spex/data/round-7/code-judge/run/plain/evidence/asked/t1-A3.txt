@@ -1,0 +1,7 @@
+director creates office account -> (200, {'id': 'f54ab692-545e-4bd4-b13e-28fbb4f3dbc9', 'email': 'kancelar3@songthrush.example', 'name': 'Nová Kancelář', 'role': 'office', 'active': True})
+new office signs in -> {'id': 'f54ab692-545e-4bd4-b13e-28fbb4f3dbc9', 'role': 'office', 'name': 'Nová Kancelář', 'family_id': None, 'language': 'cs'}
+office creates teacher -> (200, {'id': 'e53a2c94-135a-4913-91c5-1234c873d97d', 'email': 'ucitel99@songthrush.example', 'name': 'Nový Učitel', 'role': 'teacher', 'active': True})
+office tries to create office -> (403, {'detail': {'code': 'forbidden', 'params': {}}})
+teacher signs in -> 200
+teacher tries to create -> (403, {'detail': {'code': 'forbidden', 'params': {}}})
+teacher appears in school: True

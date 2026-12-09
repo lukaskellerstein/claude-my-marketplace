@@ -1,0 +1,25 @@
+unit: e2e
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: perf/run.sh, line: 7, why: "the throw-away environment exports are repeated from run.sh and restore/lib.sh" }
+      - { file: restore/test_restore.sh, line: 18, why: "api and parent helpers are near copies of each other" }
+  solid:
+    level: 4
+    reasons:
+      - { file: restore/test_restore.sh, line: 1, why: "one script sets up data, drives parents, backs up, changes and checks restore" }
+      - { file: restore/test_sample_data.sh, line: 3, why: "one file holds two unrelated tests: sample data and backup retention" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: restore/test_sample_data.sh, line: 21, why: "eventually_copy name says nothing about waiting for a backup" }
+      - { file: restore/test_restore.sh, line: 33, why: "dense SQL in shell strings with offsets and nested subqueries needs a second read" }
+      - { file: restore/test_restore.sh, line: 29, why: "JSON fields are pulled out with sed regexes" }
+  simple:
+    level: 4
+    reasons:
+      - { file: restore/test_restore.sh, line: 102, why: "fixed sleeps and a long chain of steps make the test heavier than needed" }
+  technologies:
+    level: 5
+    reasons: []

@@ -1,0 +1,4 @@
+Command: python3 -I t.py <billing dir>; pay() with lessons=rates=100 vs 10000
+(100, 100, 0.0002953329822048545)
+(10000, 10000, 2.2981297080405056)
+(lessons, rates, seconds): 100x data took ~7800x time (0.0003s -> 2.30s). Wrong: each lesson filters every rate, so cost grows as lessons x rates.

@@ -1,0 +1,57 @@
+breaks:
+  - id: B01
+    new: "                child = f\"{FIRST[(n * 2 + k) % len(FIRST)]} {family.name.split()[-1]}\""
+    change: changed a constant (index of the name part)
+    user_sees: sample children carry the parent's first name as their surname
+  - id: B02
+    new: ""
+    change: skipped a call
+    user_sees: deleting a day off reports success but the day off stays in the calendar
+  - id: B03
+    new: "    if item is not None:"
+    change: turned a condition around
+    user_sees: renting an existing instrument fails with not found
+  - id: B04
+    new: "        setup.hours(s, main.id, 5, time(9), time(12))"
+    change: changed a constant
+    user_sees: with sample data the main building closes on Saturday at 12:00 instead of 13:00
+  - id: B05
+    new: "    kind: Mapped[str] = mapped_column(String(9))  # individual | group"
+    change: moved a limit by one
+    user_sees: on a new database an individual course cannot be saved, so creating instrument courses or loading sample data fails
+  - id: B06
+    new: ""
+    change: removed a guard
+    user_sees: a staff member can sign in with a wrong password
+  - id: B07
+    new: "def dispatch(db: Database, handlers: dict, event_id: str, type_: str, payload: dict) -> None:\n    return"
+    change: returned early
+    user_sees: events between services are ignored, so for example sign-in link mails and data synced from other services never arrive
+  - id: B08
+    new: "          <ul>{open.slice(1).map((a: any) => <li key={a.id}>{student(a.student_id)}: {name(a)} — {tr(`status.${a.status}`)}</li>)}</ul>"
+    change: moved a limit by one
+    user_sees: the parent's list of applications misses the first one
+  - id: B09
+    new: ""
+    change: skipped a call
+    user_sees: after importing a bank statement the unmatched and unpaid lists stay old until the page is reloaded
+  - id: B10
+    new: "      <Table head={[\"Datum\", \"Čas\", \"Délka\", \"Učebna\", \"\"]} rows={data.slice(1).map((f) => ["
+    change: moved a limit by one
+    user_sees: the teacher's list of offered free times misses the first one
+  - id: S01
+    new: "    return None"
+    change: returned early
+    user_sees: creating a building fails with an error
+  - id: S02
+    new: "def entitlement(s, p: Participant, lesson: Lesson) -> str | None:\n    return None"
+    change: returned early
+    user_sees: families are never offered a make-up lesson
+  - id: S03
+    new: "    return new[:-1]"
+    change: moved a limit by one
+    user_sees: the last line of a new invoice is missing
+  - id: S04
+    new: "def parse(text: str) -> list[dict]:\n    return []"
+    change: returned early
+    user_sees: importing a bank statement reports no matched or unmatched payments

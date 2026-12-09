@@ -1,0 +1,34 @@
+findings:
+  - id: S1-1
+    shown: true
+    severity: P1
+    how: a visitor POSTs /public/summer/{booking_id}/finish with answer "success" on a held booking, with no card ever entered, and gets status paid (booking listed paid, 3000 CZK)
+    evidence: evidence/defects/S1-1.txt
+  - id: S1-2
+    shown: true
+    severity: P2
+    how: with a draft present, no issued term invoice and the price of a new place missing, the place.saved handler raises PriceMissing; every later flush raises it again, and the price event queued behind it is never applied
+    evidence: evidence/defects/S1-2.txt
+  - id: S1-3
+    shown: true
+    severity: P2
+    how: a PriceMissing from a later credit is swallowed after the extra invoice was added and the first credit attached; an empty draft (total 0) is committed and the 500 CZK credit points at it
+    evidence: evidence/defects/S1-3.txt
+  - id: S1-4
+    shown: true
+    severity: P2
+    how: a bank import of N matching rows with N families takes 0.28 s at N=200 and 20.18 s at N=2000, about 72 times for 10 times the data
+    evidence: evidence/defects/S1-4.txt
+  - id: S1-5
+    shown: true
+    severity: P2
+    how: GET /rentals with N rentals and N families takes 0.30 s at N=200 and 22.03 s at N=2000, about 73 times for 10 times the data
+    evidence: evidence/defects/S1-5.txt
+  - id: S1-6
+    shown: true
+    severity: P2
+    how: an invoice of 7800 CZK settled with a 1000 CZK bank row and then cancelled creates a pay-back of 7800 CZK
+    evidence: evidence/defects/S1-6.txt
+  - id: S1-7
+    shown: false
+    how: needs PostgreSQL; none is installed and the Docker daemon is not running, and SQLite does not enforce the column lengths, so the 500 could not be made to happen

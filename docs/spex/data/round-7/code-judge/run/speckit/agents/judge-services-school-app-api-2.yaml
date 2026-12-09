@@ -1,0 +1,25 @@
+unit: services/school/app/api
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: services/school/app/api/applications.py, line: 161, why: "the missing-field check and ApiError 400 pattern is copied in timetable.py and makeup.py" }
+  solid:
+    level: 3
+    reasons:
+      - { file: services/school/app/api/attendance.py, line: 33, why: "mark handler does locking, access, cancellation, excuse rules, audit and makeup in one function" }
+      - { file: services/school/app/api/applications.py, line: 128, why: "trial handler holds booking and rule orchestration in the route" }
+      - { file: services/school/app/api/attendance.py, line: 10, why: "one router imports a query helper from another router module" }
+      - { file: services/school/app/api/lessons.py, line: 31, why: "listing_of does query, role filtering, contacts and shaping" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: services/school/app/api/attendance.py, line: 50, why: "dense set comparison for cancelling needs a second read" }
+      - { file: services/school/app/api/lessons.py, line: 31, why: "long function with role branches spread through it" }
+  simple:
+    level: 4
+    reasons:
+      - { file: services/school/app/api/applications.py, line: 36, why: "optional fields in TrialIn and OfferIn force manual validation later" }
+  technologies:
+    level: 5
+    reasons: []

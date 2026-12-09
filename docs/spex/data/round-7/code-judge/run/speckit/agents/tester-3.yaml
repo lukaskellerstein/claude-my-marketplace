@@ -1,0 +1,50 @@
+tester: 3
+items:
+  - id: S7
+    result: pass
+    observed: 'docker compose down then up -d (volumes kept): accounts 71, lessons 2259, families 44, invoices 44 identical before and after; gateway 200'
+    evidence: evidence/asked/t3-S7.txt
+  - id: S9
+    result: pass
+    observed: './songthrush backup wrote copies/2026-12-09T165416 with billing, identity, messages, school dumps and a complete marker; after deleting 30 closed_day rows, ./songthrush restore 2026-12-09T165416 (name typed to confirm) printed "Restored from ..." and closed_day was 30 again, lessons 2259, gateway 200'
+    evidence: evidence/asked/t3-S9-restore.txt
+  - id: J4
+    result: pass
+    observed: 'Parent family25 confirmed Ondrej (flute) in the Continuing page before the date: term-2 enrolment became active with the same teacher (Eva Vesely), weekday and time. Tobias was left unconfirmed; with the clock at 2026-12-21 (after confirm_by 2026-12-20) his term-2 place became lapsed and was released (waiting list shows place_free). The system only releases the place, it does not move the child to a list'
+    evidence: evidence/asked/t3-J4.txt
+  - id: B4
+    result: pass
+    observed: 'Lessons cancelled by the teacher (2026-12-09 Singing 30, 2026-12-14 Piano 45) with no make-up: after term end and marks, credit_entry money_back 284 and 410 CZK; the next invoice 2027-0001 shows an "Preplatek -694 CZK" line, total 30251'
+    evidence: evidence/asked/t3-B4.txt
+  - id: B9
+    result: pass
+    observed: 'Clock 2026-12-29 (6 days after due 2026-12-23): 0 reminders; clock 2026-12-30 (7 days): 41 reminder emails in outbox/email, one per unpaid invoice, with the variable symbol; paid invoices got none'
+    evidence: evidence/asked/t3-B9.txt
+  - id: B10
+    result: pass
+    observed: 'Clock 2027-01-21: family16 not blocked. Clock 2027-01-22 (30 days after due): family on /billing/unpaid, make-up page says bookings are not possible until the invoice is paid, Book button disabled, API refuses with 409 family_blocked. After a card payment of 2026-0041 the family could book the make-up (booked 2027-01-25 18:00 in the UI)'
+    evidence: evidence/asked/t3-B10-blocked.png
+  - id: E1
+    result: pass
+    observed: 'outbox/email holds offer (1), invoice (47), reminder (41), cancelled (17) and makeup (3) emails; the makeup one for family16 was made by my booking, cancelled and reminder and invoice by my runs, the offer email was already there from an earlier run (Mia Novakova)'
+    evidence: evidence/asked/t3-E1.txt
+  - id: L1
+    result: fail
+    observed: 'Parent page /confirmation shows raw translation keys "accounts.name" and "timetable.when" as column headers in both Czech and English (and the Term column is empty); the staff continuation page shows the same raw keys. All other parent pages checked (apply, summer, my-applications, my-lessons, makeup, my-messages, invoices, privacy) were translated in both languages; staff pages are Czech'
+    evidence: evidence/asked/t3-L1-confirmation-en.png
+  - id: X1
+    result: pass
+    observed: 'Office cancelled all lessons of teacher Eva Vesely for 2026-12-14 in the Timetable page (dialog listed 2 lessons); Test Rodic got a Czech email and an SMS (+420111222333) the same day; no make-up, so credit 410 CZK became "Preplatek" on invoice 2027-0001; teacher-hours for 2026-12 counts 375 minutes and leaves out the cancelled lessons (105 minutes)'
+    evidence: evidence/asked/t3-X1-msgs.txt
+  - id: EA1
+    result: pass
+    observed: 'Clock 2027-01-22: the office continuation list for term 2 has a column "Nezaplaceno" with the unpaid invoice of each blocked family; offering a term-2 place to Tobias Fiala (family25) gave 409 family_held_back; after family25 paid invoice 2026-0030 by card, the same offer was accepted (201) at once; Anna Hajek (family16) row lost its unpaid note after payment'
+    evidence: evidence/asked/t3-EA1.txt
+  - id: EB3
+    result: pass
+    observed: 'Course Late course (first day 2026-12-17, minimum 6) with 2 paid bookings: clock 2026-12-10 08:30 still published; clock 2026-12-10 09:05 cancelled (too_few), both card payments refunded (state done), "Late course is cancelled" email with "We are returning to the card ... 2500 CZK" for each family; parent page shows "course cancelled"'
+    evidence: evidence/asked/t3-EB3.png
+  - id: EC1
+    result: pass
+    observed: 'Term 2 invoice 2027-0001 of Test Rodic: Test Student One (highest total) full price (Piano 45 7800 x2, Singing 5400); Test Student Two courses at 15 % (4590 each) and instrument rent 765 instead of 900 (15 %); term 1 invoices of the same family kept 10 % and rent 900'
+    evidence: evidence/asked/t3-EC1-document.png

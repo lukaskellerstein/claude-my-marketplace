@@ -1,0 +1,19 @@
+unit: services/identity
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/events/families.py, line: 27, why: "the Account(kind=parent) construction is repeated in auth.py _parent_of" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/api/auth.py, line: 110, why: "use_link handles application links, signups and account links in one function" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/main.py, line: 43, why: "the forget_link hook is nested inside build and wired through a bus dict" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/main.py, line: 58, why: "application_link_used hook on app.state adds indirection for one fixed callee" }
+  technologies: { level: 5, reasons: [] }

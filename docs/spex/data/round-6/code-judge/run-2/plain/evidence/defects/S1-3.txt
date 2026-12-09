@@ -1,0 +1,9 @@
+payments before: 0
+1) good file only: HTTP 200 {"paid":0,"to_sort":1,"already_loaded":0,"outgoing":0} -> payments: 1
+2) good row + one row with 700-char message: server raised DataError: (psycopg.errors.StringDataRightTruncation) value too long for type character varying(700) -> payments: 1
+3) good row + one row with amount 10000000000: server raised DataError: (psycopg.errors.NumericValueOutOfRange) numeric field overflow -> payments: 1
+.
+=============================== warnings summary ===============================
+
+1 passed, 1 warning in 1.06s
+WHY WRONG: on real PostgreSQL one long message or a huge amount raises an uncaught DataError (HTTP 500 in production), and the good row in the same file is not imported (payments stays 1). Ran in-process against an embedded PostgreSQL, since Docker was not running.

@@ -1,0 +1,6 @@
+pay.close(db,'2026-05') then pay.close(db,'2026-5') on scratch Postgres (defects.py S1-6)
+closed 2026-05
+closed 2026-5
+MonthClose keys: ['2026-05', '2026-5']
+view 2026-05 closed? True | view 2026-5 closed? True
+WRONG: the same month is closed twice under two keys; 2026-5 is accepted by bounds() as May.

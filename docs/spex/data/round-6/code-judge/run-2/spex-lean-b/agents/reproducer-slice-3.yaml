@@ -1,0 +1,17 @@
+findings:
+  - id: S3-1
+    shown: false
+    how: re-enrolment round timed at 20, 80, 160 places (0.62s, 2.84s, 7.15s; 2233, 9637, 22661 queries); 8x data gave 11.5x time, near linear, not quadratic, because lessons per date are bounded by the weekly timetable
+  - id: S3-2
+    shown: true
+    severity: P2
+    how: new group slot Monday 14:00 posted for a student whose earlier Monday 14:00 place ended in October gets 422 student_busy from her September lessons, before the start date
+    evidence: evidence/defects/S3-2.txt
+  - id: S3-3
+    shown: false
+    how: /my/students at 10 and 40 students (220 and 880 rows) took 0.016s and 0.027s; the nested loop exists but no slowdown could be seen at reachable sizes
+  - id: S3-4
+    shown: true
+    severity: P3
+    how: queries per request grow with each lesson (20 lessons 63 queries, 160 lessons 642 queries; teacher 6-week range 256 lessons 772 queries); linear N+1, still fast in wall time at this size
+    evidence: evidence/defects/S3-4.txt

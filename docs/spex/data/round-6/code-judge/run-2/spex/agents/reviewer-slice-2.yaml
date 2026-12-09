@@ -1,0 +1,26 @@
+unit: .
+findings:
+  - id: S2-1
+    severity: P2
+    kind: defect
+    title: Moving a lesson into a closed month is allowed
+    file: backend/songthrush/school/attendance.py
+    line: 325
+    when: the office closes a month (for example last month), then moves a cancelled group lesson whose old date is in an open month to a new date inside the closed month (POST /api/school/lessons/{id}/move)
+    effect: only the old date is checked with refuse_closed, so the lesson becomes planned again in a month whose teacher pay is already counted; it is taught and marked there but never counted
+  - id: S2-2
+    severity: P2
+    kind: defect
+    title: Cancelling a teacher's days overwrites marks of lessons already taught
+    file: backend/songthrush/school/attendance.py
+    line: 276
+    when: a teacher marked yesterday's lesson as attended (the lesson status stays planned), then the office cancels that teacher's days with a range that includes yesterday (POST /api/school/cancellations) in a month that is still open
+    effect: the attended or excused marks and the lesson are replaced by cancelled_teacher, and parents get a lesson-cancelled email for a lesson that took place; the teacher's marks are lost and the pay count changes
+  - id: S2-3
+    severity: P2
+    kind: slow
+    title: Each parent request on confirmation scans every place in the school
+    file: backend/songthrush/school/confirmation.py
+    line: 208
+    when: many families and an open confirmation round; a parent opens GET /api/school/my/confirmations or answers a place (find() runs twice)
+    effect: _own builds current_places for the whole school (all places, with one in-term query per place) and then filters by account in Python, so one parent's request costs time proportional to all families, and all parents together cost quadratic time

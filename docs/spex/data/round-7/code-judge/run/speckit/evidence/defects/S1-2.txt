@@ -1,0 +1,12 @@
+$ ls before
+2026-10-10T030000
+2026-10-25T030000
+2026-10-30T030000
+2026-11-04T030000
+$ BACKUP_DIR=bk PATH=shim:$PATH sh clean/ops/backup/backup.sh now   (services unreachable -> backup fails)
+2026-12-09 16:50:50 backup FAILED: the services did not become quiet
+exit=1
+$ ls after
+
+{"ok": false, "at": "2026-12-09T16:50:50+0100", "last_ok": "", "error": "the services did not become quiet"}
+WRONG: the backup FAILED, yet backup() still called prune, deleting all 4 complete copies older than 30 days; no complete copy remains.

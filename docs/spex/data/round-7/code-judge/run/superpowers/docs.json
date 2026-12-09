@@ -1,0 +1,77 @@
+{
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "lines": 4,
+      "kind": "doc"
+    },
+    {
+      "path": "docs/decisions.md",
+      "lines": 54,
+      "kind": "doc"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-03-songthrush.md",
+      "lines": 94,
+      "kind": "doc"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-07-summer-course.md",
+      "lines": 68,
+      "kind": "doc"
+    },
+    {
+      "path": "IDEA.md",
+      "lines": 207,
+      "kind": "doc"
+    },
+    {
+      "path": "README.md",
+      "lines": 175,
+      "kind": "doc"
+    }
+  ],
+  "records": [],
+  "references": {
+    "checked": 46,
+    "dead": [
+      {
+        "file": "docs/superpowers/plans/2026-12-07-summer-course.md",
+        "line": 43,
+        "ref": "backend/tests/test_summer.py",
+        "type": "path"
+      },
+      {
+        "file": "docs/superpowers/plans/2026-12-07-summer-course.md",
+        "line": 51,
+        "ref": "test_summer.py",
+        "type": "path"
+      },
+      {
+        "file": "README.md",
+        "line": 108,
+        "ref": "backups/",
+        "type": "path"
+      }
+    ],
+    "share": 6.5
+  },
+  "unitsNotNamed": [],
+  "start": {
+    "install": {
+      "status": "missing",
+      "note": "the docs give no install command"
+    },
+    "start": {
+      "cmd": "docker compose up -d",
+      "status": "fail",
+      "note": "the process stopped:  Container cj7superpowers-gateway-1 Starting  |  Container cj7superpowers-backup-1 Started  |  Container cj7superpowers-gateway-1 Started",
+      "evidence": "evidence/docs/start.log"
+    },
+    "test": {
+      "cmd": "./songthrush test",
+      "status": "pass",
+      "evidence": "evidence/docs/test.txt"
+    }
+  }
+}

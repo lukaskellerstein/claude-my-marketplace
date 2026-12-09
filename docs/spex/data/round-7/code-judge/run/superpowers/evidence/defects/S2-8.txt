@@ -1,0 +1,13 @@
+command: cd clean/backend && .venv/bin/python -m pytest -s /Users/lukaskellerstein/.cache/spex-bench/round-7/judge/superpowers/evidence/defects/_h/test_repro.py -k S2_8 (real Postgres, repo World fixture, functions called as the API routes call them)
+output:
+open application 4355b72e-f59d-45e1-896c-3f7e4011f24a new left_on 2026-09-10
+family exists: False application exists: False
+E       AssertionError: assert None is not None
+E        +  where None = get(<class 'st_school.models.Application'>, '4355b72e-f59d-45e1-896c-3f7e4011f24a')
+E        +    where get = <sqlalchemy.orm.session.Session object at 0x10de65c40>.get
+E        +      where <sqlalchemy.orm.session.Session object at 0x10de65c40> = <school_world.World object at 0x10de0fef0>.s
+E        +    and   <class 'st_school.models.Application'> = models.Application
+E        +    and   '4355b72e-f59d-45e1-896c-3f7e4011f24a' = <st_school.models.Application object at 0x10df8d0d0>.id
+1 failed, 4 deselected in 0.43s
+
+WHY WRONG: family with an open (new) office application is erased with that application after the year

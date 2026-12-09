@@ -1,0 +1,38 @@
+unit: web
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: src/pages/Invoices.tsx, line: 32, why: "the czech date helper is copied word for word here and in Payments, Numbers, NextTerm and SchoolYears" }
+      - { file: src/pages/Cancellations.tsx, line: 25, why: "the same date formatter appears again as written here and in Concerts, and as day in FreeTimes" }
+      - { file: src/pages/Buildings.tsx, line: 23, why: "a second Building interface, while HoursForm exports another type with the same name" }
+      - { file: package.json, line: 15, why: "the dependency @mantine/hooks is declared but no file uses it" }
+      - { file: src/pages/Accounts.tsx, line: 35, why: "run, error and notice handling repeats what useData and Page already do" }
+      - { file: src/pages/Rentals.tsx, line: 232, why: "very long one-line JSX props, unlike the wrapped style of the other pages" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/pages/Timetable.tsx, line: 7, why: "shared domain types such as Family, Teacher and Building are imported from other screen and form components" }
+      - { file: src/pages/Timetable.tsx, line: 229, why: "LessonForm holds form state, student selection, request body mapping, save, delete and all the layout" }
+      - { file: src/pages/Applications.tsx, line: 49, why: "one component loads six resources, joins lookup lists and renders both waiting lists and applications" }
+      - { file: src/pages/Accounts.tsx, line: 23, why: "the screen does its own loading and mutation state instead of the shared useData hook and Page" }
+      - { file: src/pages/Applications.tsx, line: 79, why: "reloading another list is done by passing an empty action to its run, which depends on how the hook works inside" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/pages/Payments.tsx, line: 67, why: "run with an empty async function means reload, which the reader has to work out from useData" }
+      - { file: src/pages/Rentals.tsx, line: 40, why: "the name years is a function that formats one term as a school year label" }
+      - { file: src/pages/Timetable.tsx, line: 255, why: "course kind and id are packed into a string and split again, and the group flag is derived from it" }
+      - { file: src/pages/Timetable.tsx, line: 62, why: "year and term defaults are built from string date comparisons and chained fallbacks" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/pages/Accounts.tsx, line: 31, why: "a second hand-written load and refresh mechanism that the shared hook could replace" }
+      - { file: src/pages/Prices.tsx, line: 66, why: "PriceForm takes a label prop that has only one possible value and could translate it itself" }
+      - { file: src/pages/Prices.tsx, line: 51, why: "a whole Page is nested inside another Page only to show a subtitle and alerts" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/pages/Concerts.tsx, line: 92, why: "removable form rows are keyed by array index, against the React guidance on keys" }
+      - { file: src/pages/SchoolYears.tsx, line: 105, why: "removable break rows are keyed by array index" }
+      - { file: src/pages/Timetable.tsx, line: 199, why: "translation keys built from strings are cast with as Key, which turns off the type check" }

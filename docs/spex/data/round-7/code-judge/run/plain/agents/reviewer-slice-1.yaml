@@ -1,0 +1,42 @@
+unit: .
+findings:
+  - id: S1-1
+    severity: P2
+    kind: defect
+    title: Payment key built from untruncated fields overflows its column
+    file: backend/billing/billing_app/bank.py
+    line: 45
+    when: a bank statement row has a message (or account name) so long that the whole key passes 700 characters, for example a 700-character message; the file is under 2 MB
+    effect: the key is built from the full strings but the column is String(700), so PostgreSQL raises a data error on insert, the upload fails with a 500 and the whole statement import is rolled back
+  - id: S1-2
+    severity: P2
+    kind: defect
+    title: Month is not normalised, so one month can be closed twice
+    file: backend/billing/billing_app/pay.py
+    line: 17
+    when: the office posts /office/pay/2026-5/close and then /office/pay/2026-05/close (bounds accepts both, MonthClose is keyed by the raw string)
+    effect: two MonthClose rows exist for May; the 2026-05 view shows it as open or closed depending on which string is used, and the second close freezes different rows than the first
+  - id: S1-3
+    severity: P2
+    kind: slow
+    title: One query per invoice for the remaining amount
+    file: backend/billing/billing_app/routes.py
+    line: 37
+    when: the office opens the unpaid list, the invoice list or a family's invoices while many invoices have status issued
+    effect: invoice_view runs a SUM query for each issued invoice (N+1), so a long list needs hundreds of queries for one request. rental_view does the same with deposit_paid for each rental
+  - id: S1-4
+    severity: P2
+    kind: security
+    title: A deleted family's session cookie stays valid
+    file: backend/identity/identity_app/events.py
+    line: 12
+    when: a family is deleted (school.family.deleted); the parent still holds an st_session cookie, valid for 14 days
+    effect: the account row is deleted but no revoked_accounts entry is written (only identity.account.status does that), so /me and the billing parent endpoints keep accepting the token
+  - id: S1-5
+    severity: P2
+    kind: slow
+    title: Daily block check queries every family one at a time
+    file: backend/billing/billing_app/invoicing.py
+    line: 248
+    when: the daily job runs with many families that have invoices
+    effect: update_block flushes, loads the family and runs an overdue query for each family, and the reminder loop calls db.get(Family) for each invoice, so the job costs thousands of queries

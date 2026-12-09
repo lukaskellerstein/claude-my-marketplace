@@ -1,0 +1,24 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: billing/invoicing.py, line: 39, why: "ON_CANCEL is an untyped bare list, unlike the typed hook lists in school/timetable.py" }
+  solid:
+    level: 3
+    reasons:
+      - { file: school/timetable.py, line: 376, why: "calendar_changed rebuilds lessons, places and announcements in one deep function" }
+      - { file: school/timetable.py, line: 103, why: "module-level hook lists that other modules append to at import time hide the dependency direction" }
+      - { file: billing/invoicing.py, line: 141, why: "positive_lines does pricing, discounts, charges and text in one function" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: school/timetable.py, line: 106, why: "check_clashes mixes teacher, travel, room, student and hook checks in one loop with a one_off flag" }
+  simple:
+    level: 4
+    reasons:
+      - { file: school/timetable.py, line: 103, why: "hook registries add indirection between school modules" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: billing/invoicing.py, line: 9, why: "sqlite dialect imported alongside postgresql, though the stack names PostgreSQL only" }

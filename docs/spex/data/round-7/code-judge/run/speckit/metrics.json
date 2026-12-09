@@ -1,0 +1,535 @@
+{
+  "units": {
+    ".": {
+      "files": 1,
+      "codeLines": 12,
+      "testFiles": 0,
+      "testLines": 0,
+      "functions": 0,
+      "maxComplexity": null,
+      "maxLength": null,
+      "maxNesting": null,
+      "maxCognitive": null,
+      "copiedShare": 0,
+      "copies": [],
+      "importCycles": null,
+      "dependencies": [],
+      "unusedDependencies": [],
+      "outsideTechnology": []
+    },
+    "e2e": {
+      "files": 6,
+      "codeLines": 249,
+      "testFiles": 19,
+      "testLines": 1134,
+      "functions": 0,
+      "maxComplexity": null,
+      "maxLength": null,
+      "maxNesting": null,
+      "maxCognitive": {
+        "value": 0,
+        "file": "",
+        "name": "",
+        "line": 0
+      },
+      "copiedShare": 0,
+      "copies": [],
+      "importCycles": [],
+      "dependencies": [],
+      "unusedDependencies": [],
+      "outsideTechnology": []
+    },
+    "gateway": {
+      "files": 0,
+      "codeLines": 0,
+      "testFiles": 0,
+      "testLines": 0,
+      "functions": 0,
+      "maxComplexity": null,
+      "maxLength": null,
+      "maxNesting": null,
+      "maxCognitive": null,
+      "copiedShare": 0,
+      "copies": [],
+      "importCycles": null,
+      "dependencies": [],
+      "unusedDependencies": [],
+      "outsideTechnology": []
+    },
+    "libs/common": {
+      "files": 16,
+      "codeLines": 948,
+      "testFiles": 3,
+      "testLines": 170,
+      "functions": 94,
+      "maxComplexity": {
+        "value": 9,
+        "file": "common/events.py",
+        "name": "_consume",
+        "line": 177
+      },
+      "maxLength": {
+        "value": 64,
+        "file": "common/api.py",
+        "name": "resource",
+        "line": 50
+      },
+      "maxNesting": {
+        "value": 3,
+        "file": "common/web.py",
+        "name": "install.guard",
+        "line": 81
+      },
+      "maxCognitive": {
+        "value": 17,
+        "file": "common/events.py",
+        "name": "Bus::lagging",
+        "line": 307
+      },
+      "copiedShare": 0,
+      "copies": [],
+      "importCycles": null,
+      "dependencies": [
+        "fastapi",
+        "uvicorn",
+        "pydantic",
+        "sqlalchemy",
+        "alembic",
+        "psycopg"
+      ],
+      "unusedDependencies": [],
+      "outsideTechnology": []
+    },
+    "ops": {
+      "files": 5,
+      "codeLines": 192,
+      "testFiles": 0,
+      "testLines": 0,
+      "functions": 0,
+      "maxComplexity": null,
+      "maxLength": null,
+      "maxNesting": null,
+      "maxCognitive": null,
+      "copiedShare": 6.6,
+      "copies": [
+        {
+          "first": "deploy/k8s/base/init.sh:1",
+          "second": "ops/postgres/init.sh:1",
+          "lines": 16
+        }
+      ],
+      "importCycles": null,
+      "dependencies": [],
+      "unusedDependencies": [],
+      "outsideTechnology": []
+    },
+    "services/billing": {
+      "files": 48,
+      "codeLines": 3733,
+      "testFiles": 25,
+      "testLines": 1666,
+      "functions": 180,
+      "maxComplexity": {
+        "value": 17,
+        "file": "app/domain/journal.py",
+        "name": "apply",
+        "line": 163
+      },
+      "maxLength": {
+        "value": 243,
+        "file": "migrations/versions/billing_invoices.py",
+        "name": "upgrade",
+        "line": 17
+      },
+      "maxNesting": {
+        "value": 3,
+        "file": "app/api/invoices.py",
+        "name": "add_credit_note",
+        "line": 140
+      },
+      "maxCognitive": {
+        "value": 29,
+        "file": "app/domain/journal.py",
+        "name": "apply",
+        "line": 163
+      },
+      "copiedShare": 0.2,
+      "copies": [
+        {
+          "first": "services/billing/app/api/cards.py:68",
+          "second": "services/billing/app/api/summer.py:42",
+          "lines": 9
+        }
+      ],
+      "importCycles": null,
+      "dependencies": [
+        "python-multipart"
+      ],
+      "unusedDependencies": [],
+      "outsideTechnology": []
+    },
+    "services/identity": {
+      "files": 24,
+      "codeLines": 782,
+      "testFiles": 5,
+      "testLines": 228,
+      "functions": 43,
+      "maxComplexity": {
+        "value": 10,
+        "file": "app/api/auth.py",
+        "name": "use_link",
+        "line": 111
+      },
+      "maxLength": {
+        "value": 98,
+        "file": "migrations/versions/identity_core.py",
+        "name": "upgrade",
+        "line": 17
+      },
+      "maxNesting": {
+        "value": 2,
+        "file": "app/cli/sample_data.py",
+        "name": "load",
+        "line": 15
+      },
+      "maxCognitive": {
+        "value": 10,
+        "file": "app/api/auth.py",
+        "name": "use_link",
+        "line": 110
+      },
+      "copiedShare": 3.9,
+      "copies": [
+        {
+          "first": "services/billing/migrations/versions/billing_setup.py:19",
+          "second": "services/identity/migrations/versions/identity_core.py:43",
+          "lines": 12
+        },
+        {
+          "first": "services/billing/migrations/versions/billing_setup.py:39",
+          "second": "services/identity/migrations/versions/identity_core.py:61",
+          "lines": 20
+        },
+        {
+          "first": "services/billing/migrations/versions/billing_setup.py:80",
+          "second": "services/identity/migrations/versions/identity_core.py:78",
+          "lines": 9
+        }
+      ],
+      "importCycles": null,
+      "dependencies": [
+        "argon2-cffi"
+      ],
+      "unusedDependencies": [
+        "argon2-cffi"
+      ],
+      "outsideTechnology": []
+    },
+    "services/messages": {
+      "files": 30,
+      "codeLines": 951,
+      "testFiles": 9,
+      "testLines": 321,
+      "functions": 61,
+      "maxComplexity": {
+        "value": 9,
+        "file": "app/events/lessons.py",
+        "name": "cancelled",
+        "line": 18
+      },
+      "maxLength": {
+        "value": 63,
+        "file": "migrations/versions/messages_core.py",
+        "name": "upgrade",
+        "line": 17
+      },
+      "maxNesting": {
+        "value": 3,
+        "file": "app/events/lessons.py",
+        "name": "cancelled",
+        "line": 18
+      },
+      "maxCognitive": {
+        "value": 13,
+        "file": "app/events/lessons.py",
+        "name": "cancelled",
+        "line": 18
+      },
+      "copiedShare": 6.1,
+      "copies": [
+        {
+          "first": "services/billing/app/main.py:21",
+          "second": "services/messages/app/main.py:9",
+          "lines": 8
+        },
+        {
+          "first": "services/billing/migrations/versions/billing_setup.py:12",
+          "second": "services/messages/migrations/versions/messages_core.py:12",
+          "lines": 19
+        },
+        {
+          "first": "services/identity/migrations/versions/identity_core.py:61",
+          "second": "services/messages/migrations/versions/messages_core.py:55",
+          "lines": 25
+        },
+        {
+          "first": "services/messages/app/events/billing.py:1",
+          "second": "services/messages/app/events/summer.py:1",
+          "lines": 15
+        },
+        {
+          "first": "services/messages/app/events/summer.py:27",
+          "second": "services/messages/app/events/summer.py:46",
+          "lines": 6
+        }
+      ],
+      "importCycles": null,
+      "dependencies": [
+        "songthrush-common"
+      ],
+      "unusedDependencies": [
+        "songthrush-common"
+      ],
+      "outsideTechnology": []
+    },
+    "services/school": {
+      "files": 48,
+      "codeLines": 4397,
+      "testFiles": 30,
+      "testLines": 2390,
+      "functions": 197,
+      "maxComplexity": {
+        "value": 20,
+        "file": "app/domain/journal.py",
+        "name": "_put_back_lessons",
+        "line": 74
+      },
+      "maxLength": {
+        "value": 207,
+        "file": "migrations/versions/school_setup.py",
+        "name": "upgrade",
+        "line": 17
+      },
+      "maxNesting": {
+        "value": 4,
+        "file": "app/cli/sample_data.py",
+        "name": "_group",
+        "line": 246
+      },
+      "maxCognitive": {
+        "value": 20,
+        "file": "app/domain/journal.py",
+        "name": "_put_back_lessons",
+        "line": 74
+      },
+      "copiedShare": 1.9,
+      "copies": [
+        {
+          "first": "services/billing/app/db/models.py:12",
+          "second": "services/school/app/db/models.py:10",
+          "lines": 16
+        },
+        {
+          "first": "services/billing/migrations/versions/billing_invoices.py:115",
+          "second": "services/school/migrations/versions/school_setup.py:195",
+          "lines": 6
+        },
+        {
+          "first": "services/billing/migrations/versions/billing_setup.py:12",
+          "second": "services/school/migrations/versions/school_setup.py:12",
+          "lines": 19
+        },
+        {
+          "first": "services/billing/migrations/versions/billing_setup.py:38",
+          "second": "services/school/migrations/versions/school_setup.py:60",
+          "lines": 21
+        },
+        {
+          "first": "services/billing/migrations/versions/billing_setup.py:109",
+          "second": "services/school/migrations/versions/school_setup.py:211",
+          "lines": 6
+        },
+        {
+          "first": "services/identity/migrations/versions/identity_core.py:76",
+          "second": "services/school/migrations/versions/school_setup.py:76",
+          "lines": 11
+        },
+        {
+          "first": "services/messages/app/db/models.py:5",
+          "second": "services/school/app/db/models.py:14",
+          "lines": 15
+        },
+        {
+          "first": "services/school/app/api/families.py:51",
+          "second": "services/school/app/db/publish.py:65",
+          "lines": 6
+        },
+        {
+          "first": "services/school/app/db/models.py:313",
+          "second": "services/school/app/db/models.py:518",
+          "lines": 6
+        },
+        {
+          "first": "services/school/migrations/versions/school_joining.py:23",
+          "second": "services/school/migrations/versions/school_summer.py:129",
+          "lines": 7
+        }
+      ],
+      "importCycles": null,
+      "dependencies": [
+        "songthrush-common"
+      ],
+      "unusedDependencies": [
+        "songthrush-common"
+      ],
+      "outsideTechnology": []
+    },
+    "services/school/app/api": {
+      "files": 15,
+      "codeLines": 1972,
+      "testFiles": 0,
+      "testLines": 0,
+      "functions": 102,
+      "maxComplexity": {
+        "value": 21,
+        "file": "attendance.py",
+        "name": "mark",
+        "line": 33
+      },
+      "maxLength": {
+        "value": 82,
+        "file": "lessons.py",
+        "name": "listing_of",
+        "line": 31
+      },
+      "maxNesting": {
+        "value": 3,
+        "file": "reports.py",
+        "name": "outcomes",
+        "line": 100
+      },
+      "maxCognitive": {
+        "value": 17,
+        "file": "attendance.py",
+        "name": "mark",
+        "line": 32
+      },
+      "copiedShare": 0.6,
+      "copies": [
+        {
+          "first": "services/school/app/api/applications.py:48",
+          "second": "services/school/app/api/timetable.py:51",
+          "lines": 6
+        },
+        {
+          "first": "services/school/app/api/applications.py:162",
+          "second": "services/school/app/api/makeup.py:63",
+          "lines": 7
+        }
+      ],
+      "importCycles": null,
+      "dependencies": [],
+      "unusedDependencies": [],
+      "outsideTechnology": []
+    },
+    "web": {
+      "files": 47,
+      "codeLines": 2600,
+      "testFiles": 1,
+      "testLines": 18,
+      "functions": 642,
+      "maxComplexity": {
+        "value": 17,
+        "file": "src/features/office/home/Home.tsx",
+        "name": "Home",
+        "line": 10
+      },
+      "maxLength": {
+        "value": 109,
+        "file": "src/features/office/timetable/Timetable.tsx",
+        "name": "Timetable",
+        "line": 49
+      },
+      "maxNesting": {
+        "value": 2,
+        "file": "src/features/office/summer/Summer.tsx",
+        "name": "(anonymous)",
+        "line": 44
+      },
+      "maxCognitive": {
+        "value": 14,
+        "file": "src/components/Crud.tsx",
+        "name": "",
+        "line": 12
+      },
+      "copiedShare": 0.6,
+      "copies": [
+        {
+          "first": "web/src/features/office/applications/Applications.tsx:1",
+          "second": "web/src/features/teacher/makeup/Offers.tsx:1",
+          "lines": 6
+        },
+        {
+          "first": "web/src/features/office/billing/Billing.tsx:1",
+          "second": "web/src/features/office/continuation/Continuation.tsx:1",
+          "lines": 6
+        },
+        {
+          "first": "web/src/features/office/unmarked/Unmarked.tsx:10",
+          "second": "web/src/features/teacher/lessons/MyLessons.tsx:33",
+          "lines": 6
+        }
+      ],
+      "importCycles": [],
+      "dependencies": [
+        "@tanstack/react-query",
+        "i18next",
+        "react",
+        "react-dom",
+        "react-i18next",
+        "react-router"
+      ],
+      "unusedDependencies": [],
+      "outsideTechnology": []
+    }
+  },
+  "tools": {
+    "lizard": "1.26.1",
+    "typescript": "7.0.2",
+    "@types/node": "26.6.11",
+    "@biomejs/biome": "2.6.9",
+    "jscpd": "5.4.3",
+    "c8": "12.0.0"
+  },
+  "na": [],
+  "blindLeaks": {
+    "count": 87,
+    "lines": [
+      "e2e/perf/check.spec.ts:1",
+      "e2e/perf/generate.py:1",
+      "e2e/restore/test_sample_data.sh:2",
+      "e2e/restore/test_sample_data.sh:20",
+      "e2e/tests/phone-languages.spec.ts:1",
+      "e2e/tests/us1-setup.spec.ts:1",
+      "e2e/tests/us2-joining.spec.ts:1",
+      "e2e/tests/us3-timetable.spec.ts:1",
+      "e2e/tests/us4-attendance.spec.ts:1",
+      "e2e/tests/us5-makeup.spec.ts:1",
+      "e2e/tests/us6-billing.spec.ts:1",
+      "e2e/tests/us7-messages.spec.ts:1",
+      "e2e/tests/us8-continuation.spec.ts:1",
+      "e2e/tests/us9-access.spec.ts:1",
+      "libs/common/common/auth.py:35",
+      "libs/common/common/sample.py:1",
+      "services/billing/app/api/cards.py:1",
+      "services/billing/app/api/discounts.py:1",
+      "services/billing/app/api/months.py:1",
+      "services/billing/app/api/prices.py:1"
+    ]
+  },
+  "history": {
+    "commits": 14,
+    "withTests": 12,
+    "share": null
+  }
+}

@@ -1,0 +1,3 @@
+Run on a separate stack (project cj6spext2, port 4798, copy of the tree). Calls are the HTTP API the web UI uses.
+compose.yaml: identity-db, school-db, billing-db, messages-db, each on its own network with only its service and backup (compose.yaml:81 onwards).
+Tables per service in backend/songthrush/<service>/models.py do not overlap; each service gets one DATABASE_URL. No service imports another service's modules.

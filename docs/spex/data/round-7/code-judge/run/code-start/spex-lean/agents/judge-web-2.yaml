@@ -1,0 +1,22 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/errors.ts, line: 5, why: "a second way to map errors to texts next to useErrorText in ui.tsx" }
+      - { file: src/staff/Timetable.tsx, line: 138, why: "today's ISO date computed inline again, as in line 51" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/staff/Timetable.tsx, line: 48, why: "one component holds filters, week table, lesson detail and three forms" }
+      - { file: src/staff/Timetable.tsx, line: 8, why: "imports LessonDetail from MyLessons, and MyLessons holds shared parts" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/staff/Timetable.tsx, line: 77, why: "dense inline row building and long lines need a second read" }
+      - { file: src/staff/Setup.tsx, line: 51, why: "opening-hours merge logic is hidden in an onSubmit callback" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/staff/pages.tsx, line: 32, why: "staff screens hard-code Czech text while parent screens use the i18n files" }

@@ -1,0 +1,5 @@
+Run on a separate stack (project cj6spext2, port 4798, copy of the tree). Calls are the HTTP API the web UI uses.
+Events go through NATS (common/events.py). Contracts are only comments next to constants:
+common/auth.py:23 SESSIONS_REVOKED has no fields written;
+common/fields.py:21 BILLING_FACTS has no field list ('see school/billing_feed.py', where the fields are only a dict literal in code);
+common/fields.py:16 MESSAGE_REQUESTED does not say which services send it (identity, school, billing all do).

@@ -1,0 +1,27 @@
+unit: libs/common
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: common/journal.py, line: 14, why: "row() repeats api.row(), which does the same column to dict job" }
+      - { file: common/db.py, line: 16, why: "new_metadata and new_base are two ways to make the same metadata" }
+  solid:
+    level: 3
+    reasons:
+      - { file: common/events.py, line: 101, why: "Bus does outbox relay, consumers, request and reply, purge and lag checks in one class" }
+      - { file: common/events.py, line: 24, why: "the event module depends on the web module for ApiError" }
+      - { file: common/web.py, line: 1, why: "one module holds errors, CSRF guard, backup pause and log redaction" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: common/events.py, line: 307, why: "lagging digs into NATS consumer info and raw messages, needs a second read" }
+      - { file: common/web.py, line: 84, why: "the csrf_exempt or (NUL,) trick is hard to decode" }
+  simple:
+    level: 4
+    reasons:
+      - { file: common/api.py, line: 50, why: "resource() is a generic CRUD factory with five hooks and options" }
+      - { file: common/events.py, line: 112, why: "after_send, before_send hook dicts add indirection to the bus" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: common/testing.py, line: 1, why: "test helpers ship inside the production package" }

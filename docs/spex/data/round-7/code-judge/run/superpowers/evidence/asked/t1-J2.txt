@@ -1,0 +1,10 @@
+## trial
+200 {} 
+## offer (term1, Monday 13:00, starts 2026-12-14)
+409 {"code":"room_busy","params":{"date":"2026-12-14"}} 
+200 {} 
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+    import sys,json;d=json.load(sys.stdin);print([(e['id'],e['status'],e['student_name'],e['course_en'],e['teacher_name'],e['weekday'],e['start'],e['room_name'],e['starts']) for e in d['enrolments']])
+                                                                                                                                                                                       ~^^^^^^^^^^^^^^
+KeyError: 'enrolments'

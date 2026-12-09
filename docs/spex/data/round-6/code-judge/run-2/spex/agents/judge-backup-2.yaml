@@ -1,0 +1,21 @@
+unit: backup
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: schedule.sh, line: 8, why: "the default of BACKUPS is a second copy of the one in databases.sh line 3" }
+      - { file: restore.sh, line: 25, why: "the folder naming pattern is written again here, in another form than in backup.sh line 36 and schedule.sh line 13" }
+  solid:
+    level: 4
+    reasons:
+      - { file: backup.sh, line: 34, why: "the backup script knows the name prefix that restore.sh gives its safety copy and changes its behavior for that caller" }
+      - { file: backup.sh, line: 36, why: "one script both makes the copy and removes old ones, with no separate unit for retention" }
+      - { file: restore.sh, line: 25, why: "restore depends on the folder name format that backup.sh creates, so a change of names touches several scripts" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: schedule.sh, line: 13, why: "set -- rewrites the arguments to expand a glob, so that the next line can test $3 for any existing backup; this needs a second read" }
+      - { file: restore.sh, line: 34, why: "the variable night holds any backup name, including a before-restore safety copy, not only a nightly one" }
+      - { file: databases.sh, line: 9, why: "the function name on does not say that it runs a PostgreSQL command against a database server" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

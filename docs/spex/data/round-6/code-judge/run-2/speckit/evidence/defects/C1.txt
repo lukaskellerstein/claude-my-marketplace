@@ -1,0 +1,7 @@
+Setup: director signed in, sample data loaded, invoice run for term 1 (invoices issued, owed).
+curl -b jar http://127.0.0.1:4723/api/billing/reports/unpaid
+ -> {"invoices":[{"number":"2026-0001","family":"Rodič Jelínek 7", ...}]}   (family is a string)
+Browser: open /overview as director -> page body is empty (innerText ""), console:
+ TypeError: e.family.map is not a function
+Screenshot: C1.png (blank page).
+Why wrong: the API sends family as a joined string, the page calls family.map, the whole Overview crashes.

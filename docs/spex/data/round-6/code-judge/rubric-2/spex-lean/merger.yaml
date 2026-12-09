@@ -1,0 +1,11 @@
+groups:
+  - ids: [BAC-1, ROO-1]
+    why: both are new_charge calling make_draft without catching PriceMissing, so place.saved fails forever and blocks the consumer
+  - ids: [BAC-2, ROO-6]
+    why: both are the sibling discount not computed again when a dearer sibling joins after the term invoice
+  - ids: [BAC-5, ROO-5]
+    why: both are after_cancel of a settled underpaid invoice using invoice.total instead of the amount received
+  - ids: [BAC-8, ROO-7]
+    why: both are rental_out calling student_of, which loads all families once per rental
+  - ids: [CON-2, WEB-1]
+    why: both are the parent Family save sending photo_consent false for a null value

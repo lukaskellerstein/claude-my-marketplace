@@ -1,0 +1,7 @@
+command: /Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/speckit/evidence/helpers/school3/run3.sh /Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/speckit/evidence/helpers/school3/test_s3.py -k s38  (pytest against the school service, throw-away postgres)
+2026-12-06 14:49:49,083 WARNING songthrush integrity error on ck_opening_hours_order
+POST /opening-hours opens 18:00 closes 08:00 -> 409 {"code":"conflict","details":{"constraint":"ck_opening_hours_order"}}
+reports/rooms: [{'building': 'Nová', 'room': 'N1', 'booked_minutes': 0, 'open_minutes': 0}]
+1 passed, 4 deselected in 1.89s
+
+WHY: NOT SHOWN: inverted opening hours are refused by DB constraint ck_opening_hours_order (409); open_minutes stays 0.

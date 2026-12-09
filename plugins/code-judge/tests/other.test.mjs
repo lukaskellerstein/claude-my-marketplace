@@ -57,6 +57,51 @@ test('the checklist: the script decides what it can, two testers decide the rest
   assert.equal(card.angles.ship.counts, false);
 });
 
+test('task mode: the budget of Defects grows with the checklist', () => {
+  const task = join(tempDir('cj-task-'), 'task.yaml');
+  put(task, ['task: t-2', 'checklist:', ...[1, 2, 3, 4].map((n) => `  - { id: A${n}, how: browser, text: item ${n} }`), ''].join('\n'));
+  const out = prepared(join(FIXTURES, 'known-ts'), ['--task', task]);
+  const finding = (id, severity, line) => ({ id, severity, title: `defect ${id}`, file: 'src/a.ts', line });
+  put(join(out, 'agents', 'reviewer-root.yaml'), { unit: '.', findings: [finding('ROO-1', 'P2', 4), finding('ROO-2', 'P1', 2)] });
+  for (const id of ['ROO-1', 'ROO-2']) put(join(out, 'evidence', 'defects', `${id}.txt`), 'a wrong result');
+  put(join(out, 'agents', 'reproducer-root.yaml'), { findings: ['ROO-1', 'ROO-2'].map((id) => ({ id, shown: true, evidence: `evidence/defects/${id}.txt` })) });
+  cj(['check-evidence', '--out', out]);
+  cj(['total', '--out', out]);
+  const line = json(join(out, 'scorecard.json')).angles.works.lines.defects;
+  // One P1 and one P2 are 15 of a budget of 4 items × 4 = 16: 25 × (1 − 15 ÷ 16). The old rule gave 10.
+  assert.equal(line.points, 1.56);
+  assert.match(line.note, /1 P1, 1 P2 shown: 15 of a budget of 16 \(4 for each of 4 items\)/);
+  // One more P2 is over the budget: never under 0.
+  put(join(out, 'agents', 'reviewer-root.yaml'), { unit: '.', findings: [finding('ROO-1', 'P2', 4), finding('ROO-2', 'P1', 2), finding('ROO-3', 'P2', 3)] });
+  put(join(out, 'evidence', 'defects', 'ROO-3.txt'), 'a wrong result');
+  put(join(out, 'agents', 'reproducer-root.yaml'), { findings: ['ROO-1', 'ROO-2', 'ROO-3'].map((id) => ({ id, shown: true, evidence: `evidence/defects/${id}.txt` })) });
+  cj(['check-evidence', '--out', out]);
+  cj(['total', '--out', out]);
+  assert.equal(json(join(out, 'scorecard.json')).angles.works.lines.defects.points, 0);
+});
+
+test('the reviewers read slices of equal size: their number follows the code, not the units', () => {
+  // Three units and little code: one reviewer for all of it, and one for the contracts between the units.
+  const out = prepared(join(FIXTURES, 'three-units'));
+  const plan = cj(['plan', '--out', out]).out;
+  assert.deepEqual([...plan.matchAll(/^code-judge:reviewer \| .* unit=(\S+)$/gm)].map((m) => m[1]), ['slice-1', 'contracts']);
+  const brief = cj(['show', 'reviewer', '--out', out, 'unit=slice-1']).out;
+  assert.match(brief, /You review the code: \d+ lines in \d+ files\./);
+  assert.match(brief, /reviewer-slice-1\.yaml, with `unit: \.`, ids that start with S1-/);
+  // The brief must ask for every defect. "Report only a defect …" made each reviewer stop at one finding.
+  assert.match(brief, /Report every defect that you find in your files/);
+  assert.doesNotMatch(brief, /Report only a defect/);
+  assert.match(cj(['show', 'reviewer', '--out', out, 'unit=web']).err, /no slice web: slice-1/);
+  // 7,000 lines in five files of one folder and a test file: three slices, every file one time, no test.
+  const dir = tempDir('cj-slices-');
+  const body = Array.from({ length: 1400 }, (_, i) => `export const v${i} = ${i};`).join('\n');
+  for (const n of [1, 2, 3, 4, 5]) put(join(dir, 'src', `f${n}.ts`), body);
+  put(join(dir, 'src', 'f1.test.ts'), body);
+  put(join(dir, 'package.json'), '{ "name": "sliced" }');
+  const made = JSON.parse(cj(['slices', dir]).out);
+  assert.deepEqual(made.map((s) => [s.name, s.lines, s.files.map((f) => f.path)]), [['slice-1', 2800, ['src/f1.ts', 'src/f2.ts']], ['slice-2', 1400, ['src/f3.ts']], ['slice-3', 2800, ['src/f4.ts', 'src/f5.ts']]]);
+});
+
 /** A scorecard with a given total and cost, for compare. */
 function card(dir, label, total, usd, minutes, over = {}) {
   const angle = (score, counts = true) => ({ score, counts, lines: {} });

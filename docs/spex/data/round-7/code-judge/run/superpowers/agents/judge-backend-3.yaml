@@ -1,0 +1,21 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: st_billing/api.py, line: 14, why: "LessonFact is imported and never used" }
+      - { file: st_billing/invoicing.py, line: 4, why: "func is imported and never used" }
+  solid:
+    level: 4
+    reasons:
+      - { file: st_billing/invoicing.py, line: 60, why: "pending_lines prices courses, rentals and deposits in one function" }
+      - { file: st_billing/api.py, line: 194, why: "route handlers build views and run queries that belong in a service" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: st_billing/invoicing.py, line: 60, why: "long function with nesting and a rental chain walk needs a second read" }
+  simple: { level: 4, reasons: [ { file: st_billing/invoicing.py, line: 129, why: "refund and discount rules add a heavy invoicing module" } ] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: st_common/app.py, line: 71, why: "openapi_url is switched off, so no contract matches the code" }

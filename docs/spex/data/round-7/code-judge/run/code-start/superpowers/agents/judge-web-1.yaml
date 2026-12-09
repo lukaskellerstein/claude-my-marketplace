@@ -1,0 +1,26 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/pages/office/other.tsx, line: 30, why: "alert() used for feedback while the rest of the app uses the say toast" }
+      - { file: src/pages/office/other.tsx, line: 75, why: "Czech strings hard-coded in pages while parents' pages use i18n: two styles" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/ui.tsx, line: 16, why: "ui.tsx holds context, hooks, form, table and layout pieces in one file" }
+      - { file: src/main.tsx, line: 90, why: "setMe also decides the language policy, mixing session and language rules in Root" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/ui.tsx, line: 81, why: "the null/number conversion rules in Form submit need a second read" }
+      - { file: src/pages/office/other.tsx, line: 43, why: "data typed as any makes the shape of responses unclear" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/ui.tsx, line: 67, why: "Form has a generic field-spec layer with reset, onChange and inline options that add indirection" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/ui.tsx, line: 93, why: "any used for event and values, weakening the TypeScript use" }
+      - { file: src/ui.tsx, line: 122, why: "array index used as React key in tables" }

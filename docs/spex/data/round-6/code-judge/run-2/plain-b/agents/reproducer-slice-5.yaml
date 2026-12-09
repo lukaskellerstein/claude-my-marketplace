@@ -1,0 +1,6 @@
+findings:
+  - id: S5-1
+    shown: true
+    severity: P2
+    how: in a browser, after confirm mismatch then correcting the "new" field so both match, the confirm field keeps validity error "Hesla se neshodují." and checkValidity() stays false (same handler reproduced in a standalone form; product login unavailable)
+    evidence: evidence/defects/S5-1.txt

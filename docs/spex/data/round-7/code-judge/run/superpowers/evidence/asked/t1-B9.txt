@@ -1,0 +1,37 @@
+# simulate time: move due dates into the past in the billing database (test fixture)
+UPDATE 1
+UPDATE 1
+  number   |    due     | paid_on | reminded_on 
+-----------+------------+---------+-------------
+ 2026-0002 | 2026-12-02 |         | 
+ 2026-0003 | 2026-11-08 |         | 
+(2 rows)
+
+ Container cj7superpowers-billing-1 Restarting 
+ Container cj7superpowers-billing-1 Started 
+  number   |    due     | paid_on | reminded_on 
+-----------+------------+---------+-------------
+ 2026-0002 | 2026-12-02 |         | 2026-12-09
+ 2026-0003 | 2026-11-08 |         | 2026-12-09
+(2 rows)
+
+                  id                  |    name     |        email         | language | blocked 
+--------------------------------------+-------------+----------------------+----------+---------
+ 3efe1848-4fea-58a5-bce2-bcefc6fad57e | Blažek Adam | parent28@example.com | cs       | t
+(1 row)
+
+     144
+outbox/email/710f06b3-a44c-40a2-adc8-4013981f1ce1.eml
+outbox/email/7c70a043-0557-4e14-a9da-41c2e0dbdcf4.eml
+To: parent18@example.com
+Subject: Připomínka: faktura 2026-0002
+Content-Type: text/plain; charset=utf-8
+
+Faktura 2026-0002 je po splatnosti (2. 12. 2026). Zbývá 7 800 CZK.
+Účet 000000-0000000000/0000, variabilní symbol 20260002, nebo kartou na http://localhost:4735
+To: parent28@example.com
+Subject: Připomínka: faktura 2026-0003
+Content-Type: text/plain; charset=utf-8
+
+Faktura 2026-0003 je po splatnosti (8. 11. 2026). Zbývá 15 560 CZK.
+Účet 000000-0000000000/0000, variabilní symbol 20260003, nebo kartou na http://localhost:4735

@@ -1,0 +1,24 @@
+unit: services/school
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/db/models.py, line: 10, why: "16 lines copied from the billing service models" }
+      - { file: migrations/versions/school_setup.py, line: 12, why: "migration blocks copied from billing_setup" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/domain/journal.py, line: 14, why: "domain module imports db models and runs queries, so the rule layer depends on detail" }
+      - { file: app/main.py, line: 118, why: "module-level mutable DIRECTORY set from main as global state" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/domain/journal.py, line: 74, why: "_put_back_lessons is long with complexity 20 and needs a second read" }
+      - { file: app/db/timetable.py, line: 132, why: "check takes many parameters and mixes several rule lookups" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/main.py, line: 66, why: "many small wrapper closures for jobs add indirection" }
+  technologies:
+    level: 5
+    reasons: []

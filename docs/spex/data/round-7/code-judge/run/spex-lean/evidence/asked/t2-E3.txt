@@ -1,0 +1,11 @@
+choices: {'offer': True, 'cancellation': True, 'cancellation_sms': True, 'makeup': True, 'reenrolment': True, 'broadcast': True}
+try switch off invoice: (422, {'detail': 'always_sent'})
+try switch off reminder: (422, {'detail': 'always_sent'})
+switch off cancellation, makeup, broadcast, sms: (200, {'offer': True, 'cancellation': False, 'cancellation_sms': False, 'makeup': False, 'reenrolment': True, 'broadcast': False})
+choices now: {'offer': True, 'cancellation': False, 'cancellation_sms': False, 'makeup': False, 'reenrolment': True, 'broadcast': False}
+future lessons (clock 6 Jul 2027): 0
+slots term 2 17
+cancel Testovi lesson 2027-06-16 by school: 200
+re-draft term 2 + send: (200, {'drafts': 3, 'problems': []}) (200, {'sent': 3})
+--- emails to testovi since test start: ['Přihlášení do Songthrush', 'Faktura 2027-0003']
+term-2 invoice numbers: ['2027-0001', '2027-0002', '2027-0003'] ...

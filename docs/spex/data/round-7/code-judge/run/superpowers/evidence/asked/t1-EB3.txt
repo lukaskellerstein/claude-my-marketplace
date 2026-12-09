@@ -1,0 +1,30 @@
+fixture: the date is moved so that the course starts in 5 days (less than a week); then the daily check runs (service restart)
+UPDATE 1
+ Container cj7superpowers-school-1 Started 
+  status   | first_day  
+-----------+------------
+ cancelled | 2026-12-14
+(1 row)
+
+  status  | count | sum  
+----------+-------+------
+ open     |     2 | 5000
+ refunded |     1 | 2500
+(2 rows)
+
+     383
+To: marta.letni@example.com	Subject: Summer course: the place is booked
+To: marta.letni@example.com
+Subject: Summer course: the place is booked
+Content-Type: text/plain; charset=utf-8
+
+Pavel Letni has a place in the summer course from 21 December 2026 to 25 December 2026, every day 9:00–12:00 in the hall. You paid 2 500 CZK by card.
+The course takes place if at least 6 children are booked a week before it starts. If not, we cancel it and the money goes back to your card.
+---
+To: marta.letni@example.com
+Subject: The summer course is cancelled
+Content-Type: text/plain; charset=utf-8
+
+Sorry, the summer course from 14 December 2026 will not take place: fewer than 6 children booked.
+We return 2 500 CZK for the place of Pavel Letni to the card you paid with.
+---

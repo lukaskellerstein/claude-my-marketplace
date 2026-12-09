@@ -1,0 +1,28 @@
+$ ./songthrush test
+exit 1
+  
+  Right contains one more item: ('summer-b1', 3500)
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+  + []
+  - [
+  -     (
+  -         'summer-b1',
+  -         3500,
+  -     ),
+  - ]
+FAILED tests/test_summer_money.py::test_erasing_a_family_keeps_the_money_records_only - AssertionError: assert [] == ['b1']
+  
+  Right contains one more item: 'b1'
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+  + []
+  - [
+  -     'b1',
+  - ]
+FAILED tests/test_summer_money.py::test_a_provider_that_does_not_answer_stops_nothing_and_is_asked_again - KeyError: 'status'
+FAILED tests/test_summer_money.py::test_money_the_provider_has_taken_is_never_dropped - st_common.errors.ApiError: not_found
+FAILED tests/test_summer_money.py::test_emails_for_booking_and_cancelling_always_go[cs-Letn\xed kurz: m\xedsto je rezervovan\xe9-Letn\xed kurz je zru\u0161en-Letn\xed kurz je u\u017e pln\xfd] - ValueError: not enough values to unpack (expected 1, got 0)
+FAILED tests/test_summer_money.py::test_emails_for_booking_and_cancelling_always_go[en-Summer course: the place is booked-The summer course is cancelled-The summer course is full] - ValueError: not enough values to unpack (expected 1, got 0)
+22 failed, 105 passed, 1 warning in 79.74s (0:01:19)
+

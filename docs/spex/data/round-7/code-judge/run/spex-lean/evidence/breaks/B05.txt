@@ -1,0 +1,28 @@
+$ scripts/check.sh
+exit 1
+=================================== FAILURES ===================================
+____________ test_011_a6_sample_data_makes_about_forty_instruments _____________
+
+world = <world.World object at 0x10ec051f0>
+
+    def test_011_a6_sample_data_makes_about_forty_instruments(world):
+        sessions = world.apps["billing"].state.sessions
+        assert sample.load(sessions) and not sample.load(sessions)
+        with sessions() as session:
+            items = session.scalars(select(Instrument)).all()
+>       assert len(items) == 40
+E       assert 36 == 40
+E        +  where 36 = len([<billing.models.Instrument object at 0x112942750>, <billing.models.Instrument object at 0x112979f50>, <billing.models...x112978cd0>, <billing.models.Instrument object at 0x112978ed0>, <billing.models.Instrument object at 0x11297b950>, ...])
+
+tests/test_011_instruments.py:78: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /Users/lukaskellerstein/.cache/spex-bench/round-7/judge/spex-lean/clean/backend/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_011_instruments.py::test_011_a6_sample_data_makes_about_forty_instruments - assert 36 == 40
+ +  where 36 = len([<billing.models.Instrument object at 0x112942750>, <billing.models.Instrument object at 0x112979f50>, <billing.models...x112978cd0>, <billing.models.Instrument object at 0x112978ed0>, <billing.models.Instrument object at 0x11297b950>, ...])
+1 failed, 177 passed, 1 warning in 51.47s
+

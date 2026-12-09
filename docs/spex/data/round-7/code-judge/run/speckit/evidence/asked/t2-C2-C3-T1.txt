@@ -1,0 +1,21 @@
+C2 drums in piano room Klavirni3 => {"code":"needs_drum_room","details":{}}
+C2 piano in room w/o piano Ucebna1 => {"code":"needs_piano","details":{}}
+C3 Mon 12:00 (main opens 13:00) => {"code":"outside_opening_hours","details":{}}
+C3 Mon 19:45 30min (closes 20:00) => {"code":"outside_opening_hours","details":{}}
+C3 Sunday => {"code":"outside_opening_hours","details":{}}
+C3 garden house Friday (closed) => {"code":"outside_opening_hours","details":{}}
+C3 garden house Mon 13:30 (opens 14:00) => {"code":"outside_opening_hours","details":{}}
+OK drums in drum room Mon 15:00 => {"id":"d26bccaa-3c65-4969-a6b6-01b3fbd8c9e1","student_id":"b1cc9a4d-1eda-4a81-8f02-fe585d387b53","course_id":"45489680-0275-5a16-a9e1-bd2f487755e7","term_id":"0fac0cbe-c8ac-5e05-b395-d0cbb4c37de4","group_id":null,"teacher_id":"acc
+T1 same student, same time other room => {"code":"teacher_busy","details":{"clash":"Ivana Svoboda, Bicí, 14.12.2026 15:00"}}
+T1 same room same time other student/teacher => {"code":"needs_piano","details":{}}
+T1 same teacher same time other room other student => {"code":"teacher_busy","details":{"clash":"Ivana Svoboda, Bicí, 14.12.2026 15:00"}}
+T1 same student at same time, other teacher+room => {"code":"student_busy","details":{"clash":"Ivana Svoboda, Bicí, 14.12.2026 15:00"}}
+T1 same room (drum room) same time, other teacher+student => {"code":"room_busy","details":{"clash":"Ivana Svoboda, Bicí, 14.12.2026 15:00"}}
+--- group in too-small room (size_limit 8, room cap 3):
+{"code":"room_too_small","details":{}}
+--- group in room that holds it (Ucebna 1 cap 10):
+{"code":"teacher_busy","details":{"clash":"Martin Procházka, Bicí, 02.09.2026 16:30"}}
+--- T2: teacher with both buildings: 5d0f5232 (main 17:00-17:30 Mon, then garden 17:30)
+main building Mon 17:00 piano30 (Klavirni 3) => {"code":"room_busy","details":{"clash":"Jana Dvořák, Klavírní 3, 14.12.2026 16:30"}}
+garden Mon 17:30 piano30 -> <30 min change => {"code":"outside_availability","details":{}}
+garden Mon 18:00 piano30 -> exactly 30 min => {"code":"outside_availability","details":{}}

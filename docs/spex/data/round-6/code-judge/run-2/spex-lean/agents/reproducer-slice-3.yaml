@@ -1,0 +1,20 @@
+findings:
+  - id: S3-1
+    shown: true
+    severity: P2
+    how: end_place with end_date 2026-10-01 sets status ended at once; a second student then joins the same individual slot and both are on the 2026-09-07 lesson
+    evidence: evidence/defects/S3-1.txt
+  - id: S3-2
+    shown: true
+    severity: P2
+    how: GET /my/students is quadratic; doubling students (10000 to 20000 rows) took 1.7s then 6.7s (3.95x). 100x rows from the smallest size cost about 140x, not 10000x
+    evidence: evidence/defects/S3-2.txt
+  - id: S3-3
+    shown: false
+    how: cost per new weekly time grows only linearly with lessons in the school (100 to 10000 lessons took 0.012s to 0.117s); no quadratic blow-up seen, and only overlapping lessons run the student query
+    evidence: evidence/defects/S3-3.txt
+  - id: S3-4
+    shown: true
+    severity: P2
+    how: POST /places/{id}/end with end_date 2026-01-01 before start_date 2026-10-05 returns an ended place with end before start, and all 17 lessons are removed from the student
+    evidence: evidence/defects/S3-4.txt

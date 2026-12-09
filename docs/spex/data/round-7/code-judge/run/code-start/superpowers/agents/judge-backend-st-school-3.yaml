@@ -1,0 +1,26 @@
+unit: backend/st_school
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: joining.py, line: 4, why: "delete is imported but only s.delete is used, so the import is a leftover" }
+      - { file: joining.py, line: 93, why: "term lookup, outside_term and day_off checks are copied in lessons.py offer_free_time" }
+  solid:
+    level: 3
+    reasons:
+      - { file: joining.py, line: 1, why: "one module holds applying, trials, offers, waiting list, slots and re-enrolment" }
+      - { file: api_office.py, line: 13, why: "office router imports from api_teacher and many modules, and mixes setup, families and more" }
+      - { file: sample.py, line: 26, why: "load does setup, people, scheduling and lesson work in one function" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: sample.py, line: 26, why: "a 122 line function with nesting 6 needs a second read" }
+      - { file: joining.py, line: 18, why: "apply has many keyword arguments and mixes validation, family lookup and creation" }
+      - { file: api_office.py, line: 25, why: "the helper name all_ says little" }
+  simple:
+    level: 4
+    reasons:
+      - { file: joining.py, line: 160, why: "_join, _offered, recount and _start_date add many small steps to follow one enrolment" }
+  technologies:
+    level: 5
+    reasons: []

@@ -1,0 +1,103 @@
+{
+  "status": "done",
+  "results": [
+    {
+      "id": "B01",
+      "file": "backend/st_school/sample.py",
+      "line": 115,
+      "change": "used last word of family name instead of first",
+      "user_sees": "sample students get the parent's first name as surname",
+      "status": "missed",
+      "evidence": "evidence/breaks/B01.patch"
+    },
+    {
+      "id": "B02",
+      "file": "backend/st_school/api_office.py",
+      "line": 120,
+      "change": "removed the call",
+      "user_sees": "deleting a day off answers ok but the day off stays in the calendar",
+      "status": "missed",
+      "evidence": "evidence/breaks/B02.patch"
+    },
+    {
+      "id": "B03",
+      "file": "backend/st_billing/instruments.py",
+      "line": 38,
+      "change": "turned condition around",
+      "user_sees": "every existing instrument gives not found, so it cannot be rented or returned",
+      "status": "caught",
+      "by": ".: ./songthrush test",
+      "evidence": "evidence/breaks/B03.patch"
+    },
+    {
+      "id": "B04",
+      "file": "backend/st_school/sample.py",
+      "line": 38,
+      "change": "changed constant for Saturday closing time",
+      "user_sees": "main building opening hours on Saturday end at 11 instead of 13",
+      "status": "missed",
+      "evidence": "evidence/breaks/B04.patch"
+    },
+    {
+      "id": "B05",
+      "file": "backend/st_school/models.py",
+      "line": 77,
+      "change": "shortened column length",
+      "user_sees": "creating an individual course fails with a database error on value too long",
+      "status": "caught",
+      "by": ".: ./songthrush test",
+      "evidence": "evidence/breaks/B05.patch"
+    },
+    {
+      "id": "B06",
+      "file": "backend/st_identity/service.py",
+      "line": 107,
+      "change": "failed login returns the account instead of refusing",
+      "user_sees": "a wrong password logs the user in",
+      "status": "caught",
+      "by": ".: ./songthrush test",
+      "evidence": "evidence/breaks/B06.patch"
+    },
+    {
+      "id": "B07",
+      "file": "backend/st_common/events.py",
+      "line": 43,
+      "change": "return early",
+      "user_sees": "events are never handled, so no emails or follow-up actions happen",
+      "status": "caught",
+      "by": ".: ./songthrush test",
+      "evidence": "evidence/breaks/B07.patch"
+    },
+    {
+      "id": "B08",
+      "file": "web/src/pages/parent.tsx",
+      "line": 53,
+      "change": "removed status text",
+      "user_sees": "parent's open applications show no status",
+      "status": "missed",
+      "evidence": "evidence/breaks/B08.patch"
+    },
+    {
+      "id": "B09",
+      "file": "web/src/pages/office/money.tsx",
+      "line": 68,
+      "change": "skip reload call",
+      "user_sees": "after a bank import the unmatched and unpaid lists stay stale",
+      "status": "missed",
+      "evidence": "evidence/breaks/B09.patch"
+    },
+    {
+      "id": "B10",
+      "file": "web/src/pages/teacher.tsx",
+      "line": 121,
+      "change": "swapped two column headers",
+      "user_sees": "free times table shows date under Čas and time under Datum",
+      "status": "missed",
+      "evidence": "evidence/breaks/B10.patch"
+    }
+  ],
+  "caught": 4,
+  "valid": 10,
+  "red": [],
+  "redCounted": []
+}

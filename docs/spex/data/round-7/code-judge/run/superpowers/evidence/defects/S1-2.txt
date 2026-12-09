@@ -1,0 +1,6 @@
+Command: pytest evidence/helpers/test_s1.py -k s1_2 (payments.load, N matched rows, N families, one invoice each)
+bank import families=20   matched_rows=20   seconds=0.037  sql_statements=141
+bank import families=200  matched_rows=200  seconds=0.480-0.624 sql_statements=1401
+bank import families=2000 matched_rows=2000 seconds=17.577 sql_statements=14001
+100x data -> ~475x time (10x data -> 13-16x time): grows as N*F. 2000 rows take 17.6 s.
+Why wrong: each matched row runs update_blocks, which reloads and iterates all Family rows.

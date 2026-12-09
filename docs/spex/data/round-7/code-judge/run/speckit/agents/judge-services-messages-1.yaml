@@ -1,0 +1,26 @@
+unit: services/messages
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: app/events/summer.py, line: 15, why: "_day is a copy of _day in lessons.py; billing.py line 22 formats the date inline a third time" }
+      - { file: app/events/billing.py, line: 12, why: "Handler alias is defined again in summer.py" }
+      - { file: app/adapters/email.py, line: 13, why: "html parameter is never used by any caller" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/api/announcements.py, line: 38, why: "the API module asks the bus and queries ContactCopy itself, and the send handler builds recipients by hand" }
+      - { file: app/events/signin.py, line: 18, why: "the handler builds a Message and sends by itself, bypassing the queue pipeline in send.py" }
+      - { file: app/events/privacy.py, line: 50, why: "event module holds export, erase and file removal, which are several jobs" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/main.py, line: 19, why: "handler factories return tuples that are unpacked by position, and wiring is mixed with job setup" }
+      - { file: app/domain/families.py, line: 63, why: "email_once and email differ by small details, and the names do not say so" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/domain/families.py, line: 26, why: "three near-identical send helpers (email, sms, email_once) repeat the queue call" }
+  technologies:
+    level: 5
+    reasons: []

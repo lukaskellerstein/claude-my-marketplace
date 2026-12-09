@@ -1,0 +1,22 @@
+$ docker compose exec backup sh /backup/backup.sh once t2-copy
+Backup made: t2-copy
+total 5744
+drwxr-xr-x@ 6 lukaskellerstein  staff      192 Dec  9 18:16 .
+drwxr-xr-x  4 lukaskellerstein  staff      128 Dec  9 18:16 ..
+-rw-r--r--@ 1 lukaskellerstein  staff  2290274 Dec  9 18:16 billing.dump
+-rw-r--r--@ 1 lukaskellerstein  staff    37057 Dec  9 18:16 identity.dump
+-rw-r--r--@ 1 lukaskellerstein  staff    43241 Dec  9 18:16 messages.dump
+-rw-r--r--@ 1 lukaskellerstein  staff   558319 Dec  9 18:16 school.dump
+families before change: 61
+201
+families after adding one: 62
+$ ./scripts/restore.sh t2-copy
+ Container t2lean-nats-1 Healthy 
+ Container t2lean-billing-db-1 Healthy 
+ Container t2lean-identity-1 Healthy 
+ Container t2lean-messages-1 Healthy 
+ Container t2lean-school-1 Healthy 
+Done. The system holds the data of t2-copy.
+families after restore: 61
+invoices after restore: 47
+accounts after restore: 86

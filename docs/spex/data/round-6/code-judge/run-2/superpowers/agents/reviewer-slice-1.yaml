@@ -1,0 +1,34 @@
+unit: .
+findings:
+  - id: S1-1
+    severity: P2
+    kind: security
+    title: Anyone can lock a parent out of the sign-in link
+    file: backend/st_identity/service.py
+    line: 120
+    when: an anonymous caller posts the email of a known parent to /api/identity/link five times in a row
+    effect: the parent has five live links, so every later request returns with no link sent for 30 minutes, and the caller can repeat it; the parent cannot sign in
+  - id: S1-2
+    severity: P2
+    kind: security
+    title: Public application form puts a child into any family and fills its cap
+    file: backend/st_school/joining.py
+    line: 34
+    when: an anonymous caller posts /api/school/public/applications with the email of an existing family and a made-up child name, ten times
+    effect: the made-up children appear in that family's own page, and at ten open applications the real family gets a 429 too_many_applications on its own form
+  - id: S1-3
+    severity: P1
+    kind: security
+    title: A parent can mark their own invoice paid without paying
+    file: backend/st_billing/cards.py
+    line: 69
+    when: a signed-in parent posts /api/billing/me/invoices/{id}/card, then posts outcome "paid" to /api/billing/fake-card/{session_id}
+    effect: a card payment is recorded and the invoice is settled with no money received; the only provider is this fake one, so every invoice can be cleared this way
+  - id: S1-4
+    severity: P2
+    kind: slow
+    title: Each matched bank row rescans all families and overdue invoices
+    file: backend/st_billing/payments.py
+    line: 85
+    when: a bank file with thousands of rows that match invoices is imported while the school has thousands of families
+    effect: update_blocks loads every overdue invoice and every family for each matched row, so the import time grows with rows times families and 100 times the data costs far more than 1000 times the time

@@ -1,0 +1,29 @@
+unit: .
+findings:
+  - id: S2-1
+    severity: P2
+    kind: defect
+    title: A day off added after a cancellation leaves the cancelled lesson owed as a refund or make-up
+    file: backend/st_school/lessons.py
+    line: 383
+    when: >-
+      A teacher or the office cancels an individual lesson on a Tuesday (state becomes cancelled). The office then adds a
+      day off that covers that Tuesday (apply_days_off). Run refunds after the term ends.
+    effect: >-
+      apply_days_off only walks lessons in state scheduled, so the cancelled lesson is never set to removed. The day off
+      is already left out of billable_lessons by recount, so the family never paid for that date. The lesson still counts
+      as owed: entitlement returns owed, the family can book a make-up, and run_refunds emits refund.due and so credits
+      money for a lesson that was never charged. A cancelled group lesson on that day also stays in the to-move list.
+  - id: S2-2
+    severity: P2
+    kind: defect
+    title: A family marked as left is erased even after it applies again
+    file: backend/st_school/people.py
+    line: 107
+    when: >-
+      The office marks a family as left (left_on is set). Months later it adds a new application for the same family,
+      which is open or on the waiting list and has no enrolment yet. One year after left_on, erase_departed runs.
+    effect: >-
+      When left_on is set, departed_since looks only at running places and ignores open applications, although its
+      docstring says an open application keeps the family. The family, its students and the new application are deleted
+      and a family.erased event is sent. The returning family loses its place on the waiting list.

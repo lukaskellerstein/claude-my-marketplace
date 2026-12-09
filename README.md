@@ -7,7 +7,7 @@
 
 > A curated collection of [Claude Code](https://code.claude.com/docs) plugins for design, development, documentation, media generation, video production, and infrastructure management.
 
-This marketplace bundles **13 plugins** contributing **51 skills**, **25 agents**, **4 commands**, **10 MCP servers**, and **4 LSP servers** — capabilities spanning the software development lifecycle from design direction through implementation, documentation, deployment, and demo video production. Every plugin installs and works on its own; the two that build on others declare it, so their dependencies install automatically.
+This marketplace bundles **13 plugins** contributing **52 skills**, **26 agents**, **4 commands**, **10 MCP servers**, and **4 LSP servers** — capabilities spanning the software development lifecycle from design direction through implementation, documentation, deployment, and demo video production. Every plugin installs and works on its own; the two that build on others declare it, so their dependencies install automatically.
 
 ## Features
 
@@ -29,7 +29,7 @@ This marketplace bundles **13 plugins** contributing **51 skills**, **25 agents*
 | [web-design-plugin](plugins/web-design-plugin) | `v1.6.0` | Brief → working React/Vite site | 4 | 11 |
 | [dev-tools-plugin](plugins/dev-tools-plugin) | `v1.9.0` | Thinking/Q&A, git, code hygiene, deps, docs — all user-invoked | 8 | 1 |
 | [spex](plugins/spex) | `v4.1.0` | Your words → spec files in git + one Beads epic per spec → one session builds an epic in one pass | 3 | — |
-| [code-judge](plugins/code-judge) | `v0.1.0` | A project or a benchmark result → a score from 0 to 100 (Works, Code, Tests, Docs, Ship), with evidence | 3 | 6 |
+| [code-judge](plugins/code-judge) | `v0.2.0` | A project or a benchmark result → a score from 0 to 100 (Works, Code, Tests, Docs, Ship), with evidence | 4 | 7 |
 | [demo-video-plugin](plugins/demo-video-plugin) | `v1.3.0` | Repo → narrated demo video | 9 | 5 |
 | [infra-plugin](plugins/infra-plugin) | `v1.2.0` | K8s, Istio, Helm, Terraform, auth, local clusters | 7 | — |
 | [design-plugin](plugins/design-plugin) | `v1.3.0` | Creative direction and design review | 4 | 1 |
@@ -90,14 +90,14 @@ flowchart LR
 - **Skills (all user-invoked):** init, new, build
 - **Needs:** `bd` 1.3 or later; `b9s` is optional
 
-### [code-judge](plugins/code-judge) `v0.1.0`
+### [code-judge](plugins/code-judge) `v0.2.0`
 
 Scores a project from 0 to 100, from five angles: **Works** (does it do the job, run, and hold no real defect), **Code** (clean, SOLID, easy to read, simple, follows the defined technologies), **Tests** (do the tests notice a break), **Docs** (can a new person trust the docs and the history) and **Ship** (can it run on another machine). One rule holds it together: a script measures everything a script can measure, and an agent judges only what needs judgment, with a fixed rubric, on a copy that hides which tool built the code. Every point an agent takes away names a file and a line, and the script drops a reason with no real place. `/code-judge:score` judges a folder as it is, or one result of a benchmark task (then it also walks the task's checklist in a browser). `/code-judge:compare` puts scorecards of the same task side by side with their cost and says which result wins. `/code-judge:selftest` proves the judge on copies with one planted flaw each. Languages: JavaScript, TypeScript, Python and Go.
 
-Version 0.1 is new: the proof has not run in full, and the weights in [`rubric.yaml`](plugins/code-judge/rubric.yaml) are a first guess. The judge runs the project (install, start, tests, the commands of its docs), so judge only a project that you trust to run. One score in task mode starts about 10 agents. The plugin [README](plugins/code-judge/README.md) is the reference, and the plan with the build status is [`docs/code-judge/plan.md`](docs/code-judge/plan.md).
+Version 0.2 counts defects against a budget that grows with the task's checklist, counts findings with one cause one time, and gives each slice of about 3,000 lines of code its own reviewer; `/code-judge:defects` runs only that part again on a finished run. The Code angle moves between two runs of the judge: the same commit scored up to 14 points apart five days later ([`round-7/RESULTS.md`](docs/spex/data/round-7/RESULTS.md#code-start-against-c)), so read a gap of a few points as no gap. The proof has not run in full, and the weights in [`rubric.yaml`](plugins/code-judge/rubric.yaml) are a first guess. The judge runs the project (install, start, tests, the commands of its docs), so judge only a project that you trust to run. One score in task mode starts about 10 agents. The plugin [README](plugins/code-judge/README.md) is the reference, and the plan with the build status is [`docs/code-judge/plan.md`](docs/code-judge/plan.md).
 
-- **Skills (all user-invoked):** score, compare, selftest
-- **Agents:** judge (the five values of the Code angle, three runs, the median counts), reviewer (real defects, read only), reproducer (shows each defect, or it does not count), breaker (one small break for each seeded place; the script applies it and runs the tests), docs-judge (the docs and the records against the code), tester (the checklist of a task on the running product)
+- **Skills (all user-invoked):** score, compare, selftest, defects
+- **Agents:** judge (the five values of the Code angle, three runs, the median counts), reviewer (real defects, read only), reproducer (shows each defect, or it does not count), breaker (one small break for each seeded place; the script applies it and runs the tests), docs-judge (the docs and the records against the code), tester (the checklist of a task on the running product), merger (joins the shown defects that share one cause)
 - **MCP:** Playwright (npx, headless) — the browser of the `tester` subagent
 
 ### [demo-video-plugin](plugins/demo-video-plugin) `v1.3.0`

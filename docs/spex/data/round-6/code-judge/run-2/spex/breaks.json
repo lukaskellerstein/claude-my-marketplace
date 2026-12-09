@@ -1,0 +1,105 @@
+{
+  "status": "done",
+  "results": [
+    {
+      "id": "B01",
+      "file": "backend/songthrush/school/download.py",
+      "line": 132,
+      "change": "added a limit of one row",
+      "user_sees": "a data download lists only the first instrument rental, even when there are more",
+      "status": "caught",
+      "by": ".: scripts/check.sh --no-docker",
+      "evidence": "evidence/breaks/B01.patch"
+    },
+    {
+      "id": "B02",
+      "file": "backend/songthrush/school/attendance.py",
+      "line": 199,
+      "change": "turned the condition around",
+      "user_sees": "a teacher gets not found when marking attendance for their own lesson",
+      "status": "caught",
+      "by": ".: scripts/check.sh --no-docker",
+      "evidence": "evidence/breaks/B02.patch"
+    },
+    {
+      "id": "B03",
+      "file": "web/src/pages/Page.tsx",
+      "line": 9,
+      "change": "changed a constant",
+      "user_sees": "every page heading shows as a very small heading",
+      "status": "missed",
+      "evidence": "evidence/breaks/B03.patch"
+    },
+    {
+      "id": "B04",
+      "file": "web/src/pages/Buildings.tsx",
+      "line": 45,
+      "change": "changed a constant",
+      "user_sees": "the form for a new room is labelled as a new building",
+      "status": "missed",
+      "evidence": "evidence/breaks/B04.patch"
+    },
+    {
+      "id": "B05",
+      "file": "web/src/pages/Accounts.tsx",
+      "line": 116,
+      "change": "skipped a call",
+      "user_sees": "confirming to close a staff account leaves the account open",
+      "status": "missed",
+      "evidence": "evidence/breaks/B05.patch"
+    },
+    {
+      "id": "B06",
+      "file": "backend/songthrush/billing/payments_api.py",
+      "line": 116,
+      "change": "skipped a call",
+      "user_sees": "a payment that was set aside stays in the list of payments to sort",
+      "status": "caught",
+      "by": ".: scripts/check.sh --no-docker",
+      "evidence": "evidence/breaks/B06.patch"
+    },
+    {
+      "id": "B07",
+      "file": "backend/songthrush/school/makeups.py",
+      "line": 248,
+      "change": "changed the sort order",
+      "user_sees": "the teacher's room choices are sorted by room name instead of by building",
+      "status": "missed",
+      "evidence": "evidence/breaks/B07.patch"
+    },
+    {
+      "id": "B08",
+      "file": "backend/songthrush/school/planning.py",
+      "line": 392,
+      "change": "turned the condition around",
+      "user_sees": "a changed weekly lesson clashes with itself, and clashes with other weekly lessons are not noticed",
+      "status": "caught",
+      "by": ".: scripts/check.sh --no-docker",
+      "evidence": "evidence/breaks/B08.patch"
+    },
+    {
+      "id": "B09",
+      "file": "backend/songthrush/school/rentals.py",
+      "line": 176,
+      "change": "skipped a call",
+      "user_sees": "a new instrument rental is not saved and is gone from the list afterwards",
+      "status": "caught",
+      "by": ".: scripts/check.sh --no-docker",
+      "evidence": "evidence/breaks/B09.patch"
+    },
+    {
+      "id": "B10",
+      "file": "backend/songthrush/school/planning.py",
+      "line": 441,
+      "change": "returned early with a changed constant",
+      "user_sees": "a room held for a place that waits for confirmation can be booked by another lesson",
+      "status": "caught",
+      "by": ".: scripts/check.sh --no-docker",
+      "evidence": "evidence/breaks/B10.patch"
+    }
+  ],
+  "caught": 6,
+  "valid": 10,
+  "red": [],
+  "redCounted": []
+}

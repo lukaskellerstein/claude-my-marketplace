@@ -1,0 +1,6 @@
+# S5-2: test in evidence/helper5/test_s5_2.py; run: helper5/run.sh test_s5_2.py
+E           DETAIL:  Key (id)=(f7de9613-9a94-482a-b0a7-fc08cdebc150) is still referenced from table "makeup_booking".
+E           sqlalchemy.exc.IntegrityError: (psycopg.errors.ForeignKeyViolation) update or delete on table "participant" violates foreign key constraint "fk_makeup_booking_original_id_participant" on table "makeup_booking"
+E           DETAIL:  Key (id)=(f7de9613-9a94-482a-b0a7-fc08cdebc150) is still referenced from table "makeup_booking".
+FAILED ../../../evidence/helper5/test_s5_2.py::test_s5_2 - sqlalchemy.exc.Int...
+WHY WRONG: restoring a month closed after the backup (journal.apply_months) raises a ForeignKeyViolation on makeup_booking.original_id when the month holds a make-up booked participant; the month is not put back.

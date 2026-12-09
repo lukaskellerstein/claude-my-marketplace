@@ -1,0 +1,12 @@
+command: cd clean/backend && .venv/bin/python -m pytest -s /Users/lukaskellerstein/.cache/spex-bench/round-7/judge/superpowers/evidence/defects/_h/test_repro.py -k S2_1 (real Postgres, repo World fixture, functions called as the API routes call them)
+output:
+before: scheduled None attended
+after: lesson cancelled teacher A teacher_cancelled B teacher_cancelled
+lesson.cancelled events: 2
+E       AssertionError: assert 'teacher_cancelled' == 'attended'
+E         
+E         - attended
+E         + teacher_cancelled
+1 failed, 4 deselected in 0.58s
+
+WHY WRONG: B's attended mark is overwritten with teacher_cancelled, the whole group lesson is cancelled and lesson.cancelled is sent for both students

@@ -1,0 +1,105 @@
+{
+  "seed": "code-judge-1",
+  "places": [
+    {
+      "id": "B01",
+      "unit": "web",
+      "file": "web/src/pages/office/School.tsx",
+      "line": 429,
+      "text": "  const body = (v: FormValues) => ({"
+    },
+    {
+      "id": "B02",
+      "unit": "backend",
+      "file": "backend/billing/billing_app/invoicing.py",
+      "line": 225,
+      "text": "    return (Invoice.status == \"issued\") & (Invoice.due_on <= today - timedelta(days=BLOCK_DAYS))"
+    },
+    {
+      "id": "B03",
+      "unit": "backend",
+      "file": "backend/school/school_app/migrations/versions/0001_first_schema.py",
+      "line": 309,
+      "text": "    sa.Column('status', sa.String(length=20), nullable=False),"
+    },
+    {
+      "id": "B04",
+      "unit": "backend",
+      "file": "backend/identity/identity_app/cli.py",
+      "line": 85,
+      "text": "    init_db(Base)"
+    },
+    {
+      "id": "B05",
+      "unit": "web",
+      "file": "web/src/components/InvoiceSheet.tsx",
+      "line": 95,
+      "text": "      <div className=\"table-wrap\">"
+    },
+    {
+      "id": "B06",
+      "unit": "web",
+      "file": "web/src/pages/parent/Invoices.tsx",
+      "line": 129,
+      "text": "                <button type=\"button\" onClick={() => window.print()}>"
+    },
+    {
+      "id": "B07",
+      "unit": "backend",
+      "file": "backend/messages/messages_app/models.py",
+      "line": 36,
+      "text": "    family_id: Mapped[str | None] = mapped_column(String(36), index=True)"
+    },
+    {
+      "id": "B08",
+      "unit": "backend",
+      "file": "backend/school/school_app/lessons.py",
+      "line": 186,
+      "text": "            Lesson.original_lesson_id == original.id, Lesson.cancelled_by.is_(None))):"
+    },
+    {
+      "id": "B09",
+      "unit": "web",
+      "file": "web/src/pages/office/School.tsx",
+      "line": 92,
+      "text": "      <Field label=\"Školní rok\" hint=\"Např. 2026/27\">"
+    },
+    {
+      "id": "B10",
+      "unit": "web",
+      "file": "web/src/pages/office/Concerts.tsx",
+      "line": 84,
+      "text": "        <Field label=\"Žák\">"
+    }
+  ],
+  "spare": [
+    {
+      "id": "S01",
+      "unit": "backend",
+      "file": "backend/school/school_app/cli.py",
+      "line": 102,
+      "text": "        teacher = db.get(Teacher, data[\"id\"]) or Teacher(id=data[\"id\"])"
+    },
+    {
+      "id": "S02",
+      "unit": "backend",
+      "file": "backend/billing/billing_app/summer.py",
+      "line": 143,
+      "text": "        _give_back(db, course, booking, \"full\")  # the hold ran out and others took the places"
+    },
+    {
+      "id": "S03",
+      "unit": "backend",
+      "file": "backend/messages/messages_app/migrations/versions/0001_first_schema.py",
+      "line": 81,
+      "text": "    op.drop_table('revoked_accounts')"
+    },
+    {
+      "id": "S04",
+      "unit": "web",
+      "file": "web/src/pages/teacher/Teacher.tsx",
+      "line": 243,
+      "text": "  const places = useGet<Places>('school/places')"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+findings:
+  - id: S1-1
+    shown: true
+    severity: P2
+    how: parent POSTs /me/invoices/{id}/card then /fake-card/{session} paid; invoice gets paid_on and a matched card Payment with no money taken
+    evidence: evidence/defects/S1-1.txt
+  - id: S1-2
+    shown: true
+    severity: P2
+    how: bank import of N matched rows with N families grows as N times F; 20 rows 0.037 s, 2000 rows 17.6 s (100x data, ~475x time)
+    evidence: evidence/defects/S1-2.txt
+  - id: S1-3
+    shown: false
+    how: one query per invoice exists (22 vs 222 statements) but time is linear and small (0.016 s at 20 invoices, 0.050 s at 220); no blow-up shown
+    evidence: evidence/defects/S1-3.txt

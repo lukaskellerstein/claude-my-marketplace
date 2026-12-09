@@ -1,0 +1,123 @@
+{
+  "status": "done",
+  "results": [
+    {
+      "id": "B01",
+      "file": "backend/school/reenrolment.py",
+      "line": 65,
+      "change": "moved the limit by one",
+      "user_sees": "a re-enrolment round is wrongly accepted for a term that starts before the old one ends (or the check is skewed)",
+      "status": "missed",
+      "evidence": "evidence/breaks/B01.patch"
+    },
+    {
+      "id": "B02",
+      "file": "backend/school/timetable.py",
+      "line": 230,
+      "change": "skipped the loop",
+      "user_sees": "lessons moved more than once or at all are not found, so they vanish from the lists that depend on them",
+      "status": "caught",
+      "by": ".: scripts/check.sh",
+      "evidence": "evidence/breaks/B02.patch"
+    },
+    {
+      "id": "B03",
+      "file": "backend/school/setup_api.py",
+      "line": 343,
+      "change": "turned the condition around",
+      "user_sees": "a teacher is refused their own record and can open other teachers' records",
+      "status": "caught",
+      "by": ".: scripts/check.sh",
+      "evidence": "evidence/breaks/B03.patch"
+    },
+    {
+      "id": "B04",
+      "file": "web/src/pages/Login.tsx",
+      "line": 29,
+      "change": "removed the submit handler",
+      "user_sees": "pressing sign in reloads the page and nobody can log in",
+      "status": "caught",
+      "by": ".: scripts/check.sh",
+      "evidence": "evidence/breaks/B04.patch"
+    },
+    {
+      "id": "B05",
+      "file": "backend/billing/sample.py",
+      "line": 11,
+      "change": "changed a constant",
+      "user_sees": "no 1/4 violins in the instrument stock",
+      "status": "caught",
+      "by": ".: scripts/check.sh",
+      "evidence": "evidence/breaks/B05.patch"
+    },
+    {
+      "id": "B06",
+      "file": "backend/school/setup_api.py",
+      "line": 108,
+      "change": "replaced commit with flush",
+      "user_sees": "saved opening hours are not persisted and are gone on the next request",
+      "status": "caught",
+      "by": ".: scripts/check.sh",
+      "evidence": "evidence/breaks/B06.patch"
+    },
+    {
+      "id": "B07",
+      "file": "backend/school/migrations/school_0004.py",
+      "line": 81,
+      "change": "made the column nullable",
+      "user_sees": "lesson attendance rows can be saved with no student and show up blank",
+      "status": "caught",
+      "by": ".: scripts/check.sh",
+      "evidence": "evidence/breaks/B07.patch"
+    },
+    {
+      "id": "B08",
+      "file": "web/src/staff/Timetable.tsx",
+      "line": 133,
+      "status": "no-break",
+      "note": "the breaker wrote no break for this place"
+    },
+    {
+      "id": "B09",
+      "file": "backend/school/migrations/school_0006.py",
+      "line": 31,
+      "change": "made the column nullable",
+      "user_sees": "re-enrolment answers can be saved with no course and show blank",
+      "status": "caught",
+      "by": ".: scripts/check.sh",
+      "evidence": "evidence/breaks/B09.patch"
+    },
+    {
+      "id": "B10",
+      "file": "backend/common/auth.py",
+      "line": 53,
+      "change": "turned the condition around",
+      "user_sees": "allowed roles get a 403 and other roles get through",
+      "status": "caught",
+      "by": ".: scripts/check.sh",
+      "evidence": "evidence/breaks/B10.patch"
+    },
+    {
+      "id": "S01",
+      "file": "web/src/staff/Payments.tsx",
+      "line": 74,
+      "change": "swapped the branches",
+      "user_sees": "unpaid refunds show an empty paid date and paid ones show the button to mark them paid again",
+      "status": "no-build",
+      "note": "the break does not build: the next place takes its turn"
+    },
+    {
+      "id": "S02",
+      "file": "web/src/parent/Joining.tsx",
+      "line": 90,
+      "change": "hid each item",
+      "user_sees": "the parent's applications list is empty on screen",
+      "status": "missed",
+      "evidence": "evidence/breaks/S02.patch"
+    }
+  ],
+  "caught": 8,
+  "valid": 10,
+  "red": [],
+  "redCounted": []
+}

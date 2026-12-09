@@ -1,0 +1,24 @@
+today 2026-12-04
+set due: alice 2026-0001 = today-8; 2026-0004 = today-6 (control); 2026-0036 = today-31
+UPDATE 1
+UPDATE 1
+UPDATE 1
+reminder mails before:        0
+2026-0001|alice@example.com|2026-11-26|2026-12-04|
+2026-0004|parent28@example.com|2026-11-28||
+2026-0036|parent8@example.com|2026-11-03|2026-12-04|
+== mails naming 2026-0001
+To: alice@example.com | Subject: Reminder: invoice 2026-0001
+To: alice@example.com | Subject: Invoice 2026-0001
+== mails naming 2026-0004
+To: parent28@example.com | Subject: Faktura 2026-0004
+== mails naming 2026-0036
+To: parent8@example.com | Subject: Faktura 2026-0036
+To: parent8@example.com | Subject: Připomínka: faktura 2026-0036
+
+To: alice@example.com
+Subject: Reminder: invoice 2026-0001
+Content-Type: text/plain; charset=utf-8
+
+Invoice 2026-0001 was due on 26 November 2026. 8 956 CZK is still to be paid.
+Account 000000-0000000000/0000, variable symbol 20260001, or by card at http://localhost:4797

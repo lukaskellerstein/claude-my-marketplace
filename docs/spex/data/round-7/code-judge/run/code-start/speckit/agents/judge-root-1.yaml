@@ -1,0 +1,10 @@
+unit: .
+levels:
+  clean: { level: 5, reasons: [] }
+  solid: { level: 5, reasons: [] }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: deploy/k8s/base/init.sh, line: 10, why: "eval with indirect variable name needs a second read" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

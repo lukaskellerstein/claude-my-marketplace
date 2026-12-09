@@ -1,0 +1,53 @@
+breaks:
+  - id: B01
+    new: "      <button disabled={!submit.busy}>{t(\"buildings.save\")}</button>"
+    change: turned a condition around
+    user_sees: the save button of a building's name and opening hours is always greyed out
+  - id: B02
+    new: "        pass"
+    change: skipped a call
+    user_sees: an ended enrolment of a family that has not left keeps its lessons after the end date
+  - id: B03
+    new: "            f\"({who}_id WITH =, {_RANGE} WITH &&)\""
+    change: removed a guard
+    user_sees: a cancelled lesson still blocks its teacher and room, so booking another lesson in that time fails
+  - id: B04
+    new: "  const [user, setUser] = useState<Me | null | undefined>(null);"
+    change: changed a constant
+    user_sees: a signed-in user who reloads a page is first treated as signed out and sees the sign-in screen
+  - id: B05
+    new: "              <input disabled"
+    change: changed a constant
+    user_sees: the closing time of each weekday cannot be edited
+  - id: B06
+    new: "if __name__ != \"__main__\":"
+    change: turned a condition around
+    user_sees: running the seed script does nothing, so there is no demo data
+  - id: B07
+    new: "    return None"
+    change: returned early
+    user_sees: the office excusing a student for a parent has no effect
+  - id: B08
+    new: "  if (invoice.state !== \"paid\") return \"invoice.state.paid\";"
+    change: turned a condition around
+    user_sees: unpaid invoices show as paid and paid ones as unpaid or overdue
+  - id: B09
+    new: "    contact.phone = \"\""
+    change: changed a constant
+    user_sees: a family's phone number is missing in the messages area
+  - id: B10
+    new: "            return {}"
+    change: changed a constant
+    user_sees: closing an already closed month again returns no figures
+  - id: S01
+    new: "    if claims[\"role\"] == SERVICE_ROLE:"
+    change: turned a condition around
+    user_sees: calls between services are refused, so features that need another service fail
+  - id: S02
+    new: "    def taught(day: date) -> bool:\n        return True"
+    change: returned early
+    user_sees: changing the weekly time moves an enrolment's end date even when the day has no teaching
+  - id: S03
+    new: "    if not clock.today() < since <= term.ends_on:"
+    change: moved the limit by one
+    user_sees: a change starting today is refused as an invalid date

@@ -1,0 +1,26 @@
+unit: .
+findings:
+  - id: S1-1
+    severity: P2
+    kind: security
+    title: A deleted family's parent session keeps working
+    file: backend/identity/identity_app/events.py
+    line: 18
+    when: office deletes a family that has a parent signed in (cookie st_session valid up to 14 days), then that browser calls GET /me or GET /family/invoices
+    effect: the account row is deleted but no identity.account.status revoke is recorded in revoked_accounts, so the signed token is still accepted by every service and the erased person keeps access until it expires
+  - id: S1-2
+    severity: P2
+    kind: defect
+    title: A closed month can be closed again under another spelling
+    file: backend/billing/billing_app/pay.py
+    line: 67
+    when: close month 2026-01 via POST /office/pay/2026-01/close, then edit a lesson of January, then POST /office/pay/2026-1/close (or GET /office/pay/2026-1)
+    effect: MonthClose is keyed by the raw string, so "2026-1" is a different key; the month shows as open with new numbers and a second close record with different pay is stored, breaking "a closed month never changes"
+  - id: S1-3
+    severity: P2
+    kind: defect
+    title: One long message or huge amount in a bank file fails the whole import
+    file: backend/billing/billing_app/bank.py
+    line: 45
+    when: upload a bank statement CSV where one row has a message longer than about 650 characters (key is built from the untruncated name and message, column key is String(700)) or an amount of 10000000000 or more (Numeric(12,2))
+    effect: the database raises a data error on insert, not caught as AppError, the request returns 500 and no row of the file is imported, with no hint which line is the cause

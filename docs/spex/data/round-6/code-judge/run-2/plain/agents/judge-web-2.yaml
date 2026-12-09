@@ -1,0 +1,25 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Families.tsx, line: 174, why: "the invoice status wording is written again, apart from statusBadge in Money.tsx, and the two already differ" }
+      - { file: src/pages/office/Instruments.tsx, line: 79, why: "the choice of the running term repeats the same expression as Money.tsx line 128" }
+      - { file: src/pages/teacher/Teacher.tsx, line: 255, why: "the formatting of building opening hours copies the one in School.tsx line 383" }
+      - { file: src/pages/office/Applications.tsx, line: 167, why: "ApplicationCard is exported but only used inside its own file" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Money.tsx, line: 10, why: "the Unpaid data type lives in the Overview page, so one page depends on another page" }
+      - { file: src/pages/office/Families.tsx, line: 10, why: "the shared MessageLog component is taken from the Messages page instead of components" }
+      - { file: src/pages/office/School.tsx, line: 13, why: "one file holds teachers, school year, buildings and rooms, and group courses" }
+      - { file: src/pages/office/Money.tsx, line: 119, why: "one file holds invoicing, invoices, bank import, payments, unpaid and refunds" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Applications.tsx, line: 168, why: "open here includes waiting but not offered, while the open filter at line 260 includes offered but not waiting" }
+      - { file: src/pages/office/Money.tsx, line: 39, why: "the action, selection logic and table are all nested inside one render callback that needs a second read" }
+      - { file: src/pages/office/Instruments.tsx, line: 125, why: "the map named parents goes from child id to family name" }
+      - { file: src/pages/office/Messages.tsx, line: 157, why: "audienceName is a four-way nested ternary that has to be decoded" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

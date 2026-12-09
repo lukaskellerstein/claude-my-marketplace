@@ -1,0 +1,16 @@
+## M3 school cancels individual lesson
+200 {} 
+[('parent13@example.com', ['Sofie Pospíšil', 'Viktorie Pospíšil'])]
+## M7 group lesson cancelled by school
+200 {} 
+to-move: [('2026-12-09', 'Hudební nauka 1', 'cancelled')]
+## move to 2026-12-12? Saturday 10:00
+409 {"code":"room_busy","params":{"date":"2026-12-16"}} 
+to-move after: 1
+2026-12-12 10:00:00 -> 400 {"code":"teacher_unavailable","params":{}} 
+2026-12-17 17:00:00 -> 200 {} 
+2026-12-14 17:00:00 -> 409 {"code":"student_busy","params":{"date":"2026-12-14"}} 
+2026-12-11 15:00:00 -> 200 {} 
+to-move after: 0
+[('2026-12-11', '15:00:00', 'regular', 'scheduled'), ('2026-12-16', '16:00:00', 'regular', 'scheduled')]
+parent13 rights: [('owed', '2026-12-09', 'Singing', 'school')]

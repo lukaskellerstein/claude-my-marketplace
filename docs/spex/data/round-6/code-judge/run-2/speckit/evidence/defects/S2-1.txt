@@ -1,0 +1,10 @@
+# S2-1: repay and invoice issue both spend the same 500 CZK credit
+command: pytest evidence/helpers/billing/test_s21.py (real billing code, own throw-away postgres; session A = repay(500), session B = invoicing.issue for same family, run before A commits)
+
+credit balance before: 500
+A: repay(500) done, uncommitted
+B: invoice issued without waiting for A: 2026-0001 total 7300 lines [('course', 7800), ('credit_used', -500)]
+credit balance after both committed: -500
+.
+1 passed in 0.59s
+WRONG: B was not blocked by A (different counter locks), the invoice took the 500 as credit_used while the 500 was repaid; the credit ledger ends at -500.

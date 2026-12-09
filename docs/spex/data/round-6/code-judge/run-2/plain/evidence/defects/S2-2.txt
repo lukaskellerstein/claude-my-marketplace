@@ -1,0 +1,5 @@
+Command: cd /Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/plain/evidence/defects; ./venv/bin/python -m pytest -c /dev/null --rootdir=/Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/plain/evidence/defects t12.py -k s2_2   (PATCH /office/terms/<term2> with school_year 2026/27, number 1, non-overlapping dates, term 2 has no slots)
+Output:
+PATCH school/office/terms/879c...: 409 {"detail":{"code":"duplicate","params":{}}}
+log: WARNING refused by the database: UNIQUE constraint failed: terms.school_year, terms.number
+Why wrong: change_term lacks the term_exists check of add_term; the office gets the generic code "duplicate" from the database error handler, not the clear "term_exists". It is a 409, not a 500 as claimed, so severity lowered to P3.

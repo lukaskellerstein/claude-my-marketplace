@@ -1,0 +1,10 @@
+before:  identity.accounts=63 school.families=40 school.lessons=1027 school.students=57 billing.invoices=40 billing.instruments=40 
+$ docker compose down && docker compose up -d --wait
+ Network cj6t1_identity-data Removed 
+ Network cj6t1_front Removed 
+exit 0
+ Container cj6t1-school-1 Healthy 
+ Container cj6t1-backup-1 Healthy 
+exit 0
+after:   identity.accounts=63 school.families=40 school.lessons=1027 school.students=57 billing.invoices=40 billing.instruments=40 
+director sign-in after: {"id":"d45f6076-d9c9-4f2d-af82-bd89260e6faf","email":"dir@example.org","name":"Dir","role":"director","active":true,"language":"cs"}

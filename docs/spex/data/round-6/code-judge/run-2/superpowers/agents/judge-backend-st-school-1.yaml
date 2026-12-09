@@ -1,0 +1,38 @@
+unit: backend/st_school
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: people.py, line: 140, why: "a local row() that is a copy of views.row" }
+      - { file: lessons.py, line: 274, why: "lesson lengths written again as a literal although setup.LENGTHS exists" }
+      - { file: views.py, line: 38, why: "the status tuple of joining.HOLDING is repeated as a literal, also in lessons.py" }
+      - { file: joining.py, line: 4, why: "delete is imported and never used" }
+      - { file: api_family.py, line: 11, why: "unused imports such as ApiError here and FreeTime below; more in lessons, people, views and sample" }
+      - { file: models.py, line: 140, why: "the Application.family_id property is used by nothing in the package" }
+  solid:
+    level: 3
+    reasons:
+      - { file: people.py, line: 79, why: "import inside the function hides a circular dependency between people and joining" }
+      - { file: lessons.py, line: 411, why: "lessons calls back into joining, which imports lessons; the dependency is circular" }
+      - { file: calendar.py, line: 89, why: "the school calendar depends upward on lessons, which imports calendar" }
+      - { file: api_office.py, line: 14, why: "one router module imports query and write helpers from another router module, api_teacher" }
+      - { file: joining.py, line: 362, why: "one module holds applications, trials, offers, waiting list, slot creation, re-enrolment and place changes" }
+      - { file: api_office.py, line: 207, why: "route handlers build queries and view data themselves, here with waiting-list positions and trial lookup" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: joining.py, line: 419, why: "change_place is one long function that moves lessons out, picks or creates a slot and adds lessons, with names x, p, e, new, old" }
+      - { file: sample.py, line: 26, why: "load is 122 lines with nested closures and lambdas and very high complexity" }
+      - { file: joining.py, line: 293, why: "_offer_of returns any enrolment in the allowed states, not only an offer, so the name misleads" }
+      - { file: lessons.py, line: 150, why: "the local name people holds participants, while people is also a sibling module of this package" }
+      - { file: joining.py, line: 241, why: "the or_ condition with a bitwise and of is_ and status needs a second read and has no comment" }
+      - { file: lessons.py, line: 161, why: "mixed or and and condition without parentheses decides who is notified" }
+  simple:
+    level: 4
+    reasons:
+      - { file: models.py, line: 140, why: "a model property that looks up the session to give family_id, which no code in the package needs" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: api_office.py, line: 281, why: "a catch-all {action} path with a dict dispatch instead of one declared FastAPI route for each action" }
+      - { file: models.py, line: 143, why: "an ORM model queries through object_session instead of declaring a SQLAlchemy relationship" }

@@ -1,0 +1,31 @@
+unit: libs/common
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: common/clock_cli.py, line: 15, why: "the clock file variable, its default path and the enable flag are repeated from clock.py instead of shared" }
+      - { file: common/db.py, line: 24, why: "new_base builds the MetaData with the naming convention again instead of calling new_metadata" }
+      - { file: common/clock.py, line: 35, why: "prague_date is called only by its own test; no code found in the services uses it" }
+  solid:
+    level: 3
+    reasons:
+      - { file: common/events.py, line: 101, why: "Bus does stream setup, consuming, request and reply, the outbox relay, purging and lag monitoring in one class" }
+      - { file: common/events.py, line: 32, why: "the generic bus knows the name of one identity event to choose its stream" }
+      - { file: common/events.py, line: 113, why: "after_send and before_send are bare dictionaries that services write into from outside, with no registration method" }
+      - { file: common/sample.py, line: 18, why: "made-up school sample people live in the shared infrastructure library" }
+      - { file: common/config.py, line: 30, why: "production settings fall back to the test database server with its test password" }
+      - { file: common/app.py, line: 92, why: "the generic app builder also owns an office-only business endpoint and its role rule" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: common/api.py, line: 50, why: "resource builds four nested endpoints with runtime-typed bodies, hooks and type ignores, so one route is hard to trace" }
+      - { file: common/web.py, line: 84, why: "csrf_exempt falls back to a NUL-character tuple so that startswith matches nothing, a trick that needs decoding" }
+      - { file: common/migrate.py, line: 9, why: "the module migrate holds run for Alembic env.py, while serve.py has a function also called migrate that does something else" }
+      - { file: common/events.py, line: 129, why: "reply registers a handler but reads like sending a reply, and has no return type unlike on" }
+  simple:
+    level: 4
+    reasons:
+      - { file: common/app.py, line: 50, why: "the start_bus switch is a test-only option that adds branches to lifespan and two endpoints" }
+      - { file: common/testing.py, line: 39, why: "fresh_database has two ways to build the schema with optional arguments and a guard between them" }
+      - { file: common/events.py, line: 337, why: "unsent rows are all fetched and counted in Python where a count query would do" }
+  technologies: { level: 5, reasons: [] }

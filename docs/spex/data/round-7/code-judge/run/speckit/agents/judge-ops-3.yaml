@@ -1,0 +1,23 @@
+unit: ops
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: postgres/init.sh, line: 5, why: "copied into deploy/k8s/base/init.sh, 16 lines duplicated" }
+      - { file: backup/backup.sh, line: 155, why: "usage string omits the safety and prune commands" }
+  solid:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 143, why: "one script does dump, prune, status, scheduling, restore and listing" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 73, why: "prune date comparison via sort and head is hard to follow" }
+      - { file: backup/backup.sh, line: 139, why: "variable two for 02:00 is a poor name" }
+  simple:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 73, why: "string sort trick where a simple comparison would do" }
+  technologies:
+    level: 5
+    reasons: []

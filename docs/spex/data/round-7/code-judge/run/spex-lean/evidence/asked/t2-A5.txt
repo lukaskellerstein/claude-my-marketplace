@@ -1,0 +1,61 @@
+## no sign-in
+GET /api/school/students
+{"detail":"Not Found"} [404]
+GET /api/school/families
+{"detail":"not_signed_in"} [401]
+GET /api/billing/invoices
+{"detail":"not_signed_in"} [401]
+GET /api/billing/unpaid
+{"detail":"not_signed_in"} [401]
+GET /api/school/timetable
+{"detail":"not_signed_in"} [401]
+GET /api/messages/outbox
+{"detail":"Not Found"} [404]
+GET /api/school/my/family
+{"detail":"not_signed_in"} [401]
+GET /api/school/numbers/students
+{"detail":"not_signed_in"} [401]
+## wrong password
+{"detail":"wrong_login"} [401]
+## default passwords
+admin [401]
+password [401]
+changeme [401]
+12345678 [401]
+Admin123456 [401]
+## director login
+{"id":"15110664-6645-462a-9b2e-61358cfa31cd","email":"dir@example.org","name":"Dir Ector","role":"director","active":true,"language":"cs"}
+[200]
+## POST unauth
+{"detail":"not_signed_in"} [401]
+{"detail":"not_signed_in"} [401]
+{"detail":"not_signed_in"} [401]
+## pages unauth (SPA)
+## reuse
+## reuse of the same link
+{"detail":"link_not_valid"}
+[401]
+## parent own family
+{"id":"a0a385f2-1bc3-546c-95d1-f1734ffdf1d3","name":"Novák","language":"cs","left_on":null,"blocked":false,"parents":[{"id":"e3cc465c-61c4-4731-b438-500a0c3f421d","family_id":"a0a385f2-1bc3-546c-95d1-f1734ffdf1d3","name":"Rodič Novák","email":"family1@families.example","phone":"+420600000000"}],"## parent -> office endpoints
+/api/school/families
+{"detail":"not_allowed"}
+[403]
+/api/school/families/5b2d34d9-c23b-52be-92e9-c3c26ebf7bd0
+{"detail":"not_allowed"}
+[403]
+/api/billing/invoices
+{"detail":"not_allowed"}
+[403]
+/api/billing/unpaid
+{"detail":"not_allowed"}
+[403]
+/api/school/numbers/students
+{"detail":"not_allowed"}
+[403]
+## my/students
+{"detail":"not_allowed"}
+[403]
+
+## my/invoices
+[]
+[200]

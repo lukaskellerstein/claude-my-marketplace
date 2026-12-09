@@ -21,13 +21,15 @@ and copied code only, and the scorecard says what was skipped.
 |:--|:--|
 | `/code-judge:score [path]` | Judges the project in a folder as it is. All five angles count |
 | `/code-judge:score --task <file> --result <file>` | Judges one result of a benchmark task. It also checks what the task asked. Docs and Ship show, and they count only when the task file asks |
+| `/code-judge:defects --out <run>` | Runs only the defects part of a finished run again: the reviewers, the reproducers and the merger. Every other result stays, so it takes minutes, not an hour. For a run that still has its copies of the code, after a change to how defects are found or counted |
 | `/code-judge:compare <run>…` | Puts scorecards of the same task side by side, with cost and minutes, and says which result wins |
 | `/code-judge:selftest` | Proves the judge on planted flaws, before anyone trusts a score |
 
-**Install** (Claude Code 2.1.275 or later, one step):
+**Install** (the first line adds the marketplace, one time):
 
 ```text
-/plugin install code-judge --marketplace lukaskellerstein/claude-my-marketplace
+/plugin marketplace add lukaskellerstein/claude-my-marketplace
+/plugin install code-judge@claude-my-marketplace
 ```
 
 A score leaves a run folder, `.code-judge/<name>-<time>/`, with `scorecard.md`,
@@ -51,7 +53,7 @@ that the docs give, outside the sandbox. Judge only a project that you trust to 
 
 | Angle | Lines |
 |:--|:--|
-| Works | **Asked** 60 (task mode: passed items ÷ all items). **Defects** 25, minus 10 for each P1 and 5 for each P2 that a second agent could show; a secret in a file that is not a test is one P1, dependencies with a known hole are one P2. **Runs** 15: install, start, typecheck or build, lint, own tests |
+| Works | **Asked** 60 (task mode: passed items ÷ all items). **Defects** 25 × (1 − penalty ÷ budget), never under 0. The penalty is 10 for each P1 and 5 for each P2 that a second agent could show; findings with one cause count one time. The budget is 4 for each item of the checklist in task mode, and 25 in project mode. A secret in a file that is not a test is one P1, dependencies with a known hole are one P2. **Runs** 15: install, start, typecheck or build, lint, own tests |
 | Code | 20 for each value. Three judges give a level from 1 to 5, the median counts, and a metric can cap it: copied code, an import cycle, a long or complex function, a dependency that no file uses |
 | Tests | Caught breaks ÷ 10 × 100. A test command that is red before any break still counts: a break is caught when more tests fail. A flaky test takes 20 away. Coverage and "kept up to date" show, with no points |
 | Docs | 25 each: **Start** (the install, start and test commands of the docs work), **Truth**, **Architecture**, **History** (specs, decision records, changelog) |
@@ -114,6 +116,8 @@ the noise of the tool.
   left with no reason runs one more time.
 - **Three runs, the median counts.** A value where the runs differ by 2 levels is `unstable`.
 - **A finding must be shown.** A defect that no second agent can make visible does not count.
+- **One cause counts one time.** Two reviewers can name one defect at two lines. A last agent,
+  the merger, joins the shown findings that one change of the code repairs.
 - **No reward for size.** No rule reads a count of files, tests, words or definitions.
 
 ## The script
@@ -127,15 +131,22 @@ and `pip-audit` through `uvx`; `typescript`, `biome`, `jscpd` and `c8` in
 `~/.cache/code-judge/`; `gocognit` and `govulncheck` through `go run`; `gitleaks` and
 `kubeconform` from their container images.
 
-## Limits of version 0.1
+## Limits of version 0.2
 
 - The proof (`/code-judge:selftest`) has not run in full. The weights and the limits are a
   first guess. Do not tune a tool against a score before the proof passes.
 - A score is not cheap. The first one in task mode started 10 agents and cost about 20 USD.
   The first one in project mode, on a project with two code units, started 14 agents and
-  cost about 27 USD. Each code unit adds three judges, a reviewer and a reproducer.
-- The Defects line is 0 for most projects of real size: five shown defects of the second
-  level use up its 25 points.
+  cost about 27 USD. Each code unit adds three judges, and each 3,000 lines of code add a
+  reviewer and a reproducer.
+- The Defects line counts what the reviewers found, and that is a sample. Each reviewer
+  reports at most 8 findings. From version 0.2 there is one reviewer for each slice of about
+  3,000 lines, so their number follows the size of the code and not the number of units. A
+  score of version 0.1 had one reviewer for each unit: its defect count does not compare
+  with a count of version 0.2. In task mode the budget grows with the checklist. In project
+  mode it is still 25, so five shown defects of the second level use it up.
+- The "4 for each item" of the Defects budget was set after rounds 5 and 6 of the spex
+  benchmark, with those results in view. It is fixed from round 7 on.
 - Import cycles are measured for TypeScript and JavaScript only.
 - The neutral lint finds no promise that nobody waits for.
 - `pip-audit` and `govulncheck` give no level, so every known hole counts.

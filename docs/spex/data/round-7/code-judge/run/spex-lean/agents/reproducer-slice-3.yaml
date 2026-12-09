@@ -1,0 +1,16 @@
+findings:
+  - id: S3-1
+    shown: true
+    severity: P2
+    how: family marked left, then new place added via POST /places; left_on stays set; job one year later deletes the family (GET /families/{id} gives 404)
+    evidence: evidence/defects/S3-1.txt
+  - id: S3-2
+    shown: true
+    severity: P2
+    how: GET /my/students took 0.02s with 100 students and 46.96s with 10000 (100x data, about 2350x time)
+    evidence: evidence/defects/S3-2.txt
+  - id: S3-3
+    shown: true
+    severity: P2
+    how: hold expires, same child booked again, both summer.paid events delivered; both bookings are paid at 3000 for Anna Summer
+    evidence: evidence/defects/S3-3.txt

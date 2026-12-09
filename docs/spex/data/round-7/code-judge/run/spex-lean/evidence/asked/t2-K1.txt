@@ -1,0 +1,16 @@
+create concert: 201 {'id': 'a1623a9d-a9c8-4df2-b6a8-4a603e19d4da', 'title': 'Jarní koncert 2', 'date': '2027-03-17', 'start': '18:00', 'end': '20:00', 'minutes': 120, 'room_id': '0b5bafab-c7a4-51f8-84ad-615470c9ba54', 'room': 'Sál', 'building': 'Hlavní budova', 'status': 'draft', 'program': [{'student_id': 'f6185488-af
+clashes before confirm: 200 [{"id": "083a7d88-74f5-4abc-adb0-bac0112742a0", "date": "2027-03-17", "start": "19:00", "teacher": "Tereza Musil", "room": "Učebna 2"}]
+03-17|1140|planned|1
+book a lesson into the hall during concert (Sál Wed 18:30): (422, {'detail': 'outside_teacher_hours'})
+confirm: (200, {'id': 'a1623a9d-a9c8-4df2-b6a8-4a603e19d4da', 'title': 'Jarní koncert 2', 'date': '2027-03-17', 'start': '18:00', 'end': '20:00', 'minutes': 120, 'room_id': '0b5bafab-c7a4-51f8-84ad-615470c9ba54', 'room': 'Sál', 'building': 'Hlavní budova', 'status': 'confirmed', 'program': [{'student_id': 'f6185488-af96-4a75-aee3-f55e8f073874', 'student': 'Kid7 Testovi', 'photo_consent': None, 'teacher_id': '8abea5fb-5a7a-5fb0-8724-dd0bf1ea2ec7', 'teacher': 'Tereza Musil', 'piece': 'Sonatina C dur'}, {'student_id': '4115d476-2fb8-441f-a978-d0a7d9c08ec2', 'student': 'Solo Testovi', 'photo_consent': None, 'teacher_id': '991e2ff9-43ae-54fd-ad9b-e78ca8153d9e', 'teacher': 'Anna Fiala', 'piece': 'Menuet'}], 'cancelled': 1})
+03-17|1140|cancelled_school|1
+rights from concert cancellations: school|open|1
+emails: []
+book lesson into hall same evening after confirm: (422, {'detail': 'outside_teacher_hours'})
+--- retry: lesson booking into the hall on a concert evening with a teacher who works Wednesdays (Eliška Černý, from 2027-03-24 so only 17 March is of interest)
+hall Wed 18:30 weekly: 201 {'id': '4de45965-6f9d-4d5a-acc8-1b75ffe4b45d', 'student_id': '57ffcb8e-2ae5-4b8b-85f4-3c4ef9adddb2', 'student': 'Mini Testovi', 'slot_id': '51116829-6219-42ee-96db-7fe9dac69289', 'start_date': '2027-03-15', 'end_date': None, 'status': 'active'}
+one-off make-up time in the hall during the concert: (422, {'detail': 'teacher_busy'})
+make-up rule for the cancelled lesson (right reason school, open): school|open
+lessons in Sál on 2027-03-17 (concert 18:00-20:00): 1110|planned|regular
+lessons in Sál on 2027-03-24 (normal week): 1110|planned
+after the minute job: lessons in Sál on 2027-03-17: 1110|cancelled_school

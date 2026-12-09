@@ -1,0 +1,25 @@
+unit: services/school
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: migrations/versions/school_setup.py, line: 12, why: "migration blocks copied from the billing service" }
+      - { file: app/db/models.py, line: 10, why: "16 lines copied from billing models" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/db/timetable.py, line: 66, why: "bookings reads lessons, offers and summer sessions: one module knows many tables" }
+      - { file: app/main.py, line: 120, why: "module-level side effects set journal.DIRECTORY global and build the app on import" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: app/domain/journal.py, line: 74, why: "_put_back_lessons is long, dense, with many steps in one function" }
+      - { file: app/db/timetable.py, line: 71, why: "bookings is long and mixes three queries with tuple unpacking" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/main.py, line: 60, why: "many small wrapper closures for jobs and handlers" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: app/main.py, line: 120, why: "global mutable config set at import instead of FastAPI settings" }

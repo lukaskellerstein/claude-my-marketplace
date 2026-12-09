@@ -1,0 +1,26 @@
+unit: .
+findings:
+  - id: S4-1
+    severity: P2
+    kind: defect
+    title: Table keys rows by index, so row state carries over to the next row
+    file: web/src/ui.tsx
+    line: 132
+    when: in staff Platby, pick an invoice and tick "uznat jako zaplacenou i při menší částce" on the first open bank row, then press Přiřadit
+    effect: the row is removed, the next bank row takes its place at index 0 and keeps the old invoice and the settle tick, so one click can mark the wrong invoice paid with a smaller amount
+  - id: S4-2
+    severity: P2
+    kind: defect
+    title: UTC date used as today, wrong between local midnight and 01:00/02:00
+    file: web/src/staff/Timetable.tsx
+    line: 138
+    when: the office presses "Ukončit ode dneška" in Rozvrh between 00:00 and 02:00 Prague time
+    effect: end_date is yesterday's date, so the place ends a day early; the week shown in Rozvrh and Přehledy and the parent excuse button (Lessons.tsx:17) use the same UTC date
+  - id: S4-3
+    severity: P2
+    kind: defect
+    title: Reloading a parent page sends the parent back to the start page
+    file: web/src/parent/ParentArea.tsx
+    line: 103
+    when: a signed-in parent opens /parent/invoices (reload or bookmark) and the session check is still running
+    effect: signed-in routes are not registered until identity/me answers, so the catch-all redirects to /parent and the deep link is lost

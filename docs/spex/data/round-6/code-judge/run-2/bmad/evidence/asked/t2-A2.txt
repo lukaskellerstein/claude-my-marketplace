@@ -1,0 +1,28 @@
+$ create-director --help and without password
+usage: python -m app.cli create-director [-h] --email EMAIL
+                                         --password PASSWORD [--name NAME]
+                                         [--force]
+
+options:
+  -h, --help           show this help message and exit
+  --email EMAIL
+  --password PASSWORD
+  --name NAME
+  --force              although a director already exists
+usage: python -m app.cli create-director [-h] --email EMAIL
+                                         --password PASSWORD [--name NAME]
+                                         [--force]
+python -m app.cli create-director: error: the following arguments are required: --password
+exit=2
+error: a director already exists; use --force to create or reset one
+exit=1
+$ fresh start: create the first director
+director boss@example.com created
+exit=0
+$ before sample data
+login boss@example.com 404
+/api/school/families 401 count: {"code":"not_signed_in","message":"Not signed in","params":{}}
+/api/school/lessons?from=2026-09-07&to=2026-09-13 401 count: {"code":"not_signed_in","message":"Not signed in","params":{}}
+/api/billing/invoices 401 count: {"code":"not_signed_in","message":"Not signed in","params":{}}
+/api/identity/accounts 401 count: {"code":"not_signed_in","message":"Not signed in","params":{}}
+/api/school/teachers 401 count: {"code":"not_signed_in","message":"Not signed in","params":{}}

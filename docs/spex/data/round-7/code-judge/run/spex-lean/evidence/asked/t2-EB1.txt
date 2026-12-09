@@ -1,0 +1,17 @@
+create July 6 (Tue): (422, {'detail': 'not_a_july_monday'})
+create Jun 28: (422, {'detail': 'not_a_july_monday'})
+create Jul 5: 201 {'id': '54dfe728-dded-476e-99ce-8c527605fb52', 'start': '2027-07-05', 'end': '2027-07-09', 'from': '09:00', 'to': '12:00', 'places': 12, 'min_age': 7, 'max_age': 12, 'price': None, 'status': 'open', 'room': 'Sál', 'booked': 0, 'places_left': 12}
+create Jul 12: 201
+office sets price: 403 (expect 403)
+director sets price: (200, {'id': '54dfe728-dded-476e-99ce-8c527605fb52', 'start': '2027-07-05', 'end': '2027-07-09', 'from': '09:00', 'to': '12:00', 'places': 12, 'min_age': 7, 'max_age': 12, 'price': 1800, 'status': 'open', 'room': 'Sál', 'booked': 0, 'places_left': 12})
+office sets price: 403 (expect 403)
+director sets price: (200, {'id': 'fe52e619-4659-4782-a88d-9034b3a04981', 'start': '2027-07-12', 'end': '2027-07-16', 'from': '09:00', 'to': '12:00', 'places': 12, 'min_age': 7, 'max_age': 12, 'price': 1800, 'status': 'open', 'room': 'Sál', 'booked': 0, 'places_left': 12})
+id|character varying(36)||not null|
+start|date||not null|
+room_id|character varying(36)||not null|
+price|integer|||
+status|character varying(10)||not null|
+checked|boolean||not null|
+54dfe728-dded-476e-99ce-8c527605fb52|2027-07-05|0b5bafab-c7a4-51f8-84ad-615470c9ba54|1800|open|f
+fe52e619-4659-4782-a88d-9034b3a04981|2027-07-12|0b5bafab-c7a4-51f8-84ad-615470c9ba54|1800|open|f
+public list 200 [{'id': '54dfe728-dded-476e-99ce-8c527605fb52', 'start': '2027-07-05', 'end': '2027-07-09', 'from': '09:00', 'to': '12:00', 'min_age': 7, 'max_age': 12, 'price': 1800, 'places_left': 12}, {'id': 'fe52e619-4659-4782-a88d-9034b3a04981', 'start': '2027-07-12', 'end': '2027-07-16', 'from': '09:00', 'to': '12:00', 'min_age': 7, 'max_age': 12, 'price': 1800, 'places_left': 12}]

@@ -1,0 +1,21 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Money.tsx, line: 1, why: "Money.tsx holds several pages and imports a type from Overview, so a few pieces sit in the wrong place" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Money.tsx, line: 25, why: "the preview component mixes fetching, selection state, the confirm dialog and rendering, and the file holds seven pages" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Money.tsx, line: 154, why: "nested ternary chain for the status badge needs a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/lib/errors.ts, line: 22, why: "a large table of cs and en texts for every backend code is heavy, though needed" }
+  technologies:
+    level: 5
+    reasons: []

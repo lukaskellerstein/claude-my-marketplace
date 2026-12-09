@@ -1,0 +1,20 @@
+$ ./songthrush backup   -> backup 2026-12-09_132843_manual done
+total 856
+drwxr-xr-x@ 6 lukaskellerstein  staff     192 Dec  9 13:28 .
+drwxr-xr-x  4 lukaskellerstein  staff     128 Dec  9 13:28 ..
+-rw-r--r--@ 1 lukaskellerstein  staff   54325 Dec  9 13:28 billing.dump
+-rw-r--r--@ 1 lukaskellerstein  staff   16183 Dec  9 13:28 identity.dump
+-rw-r--r--@ 1 lukaskellerstein  staff   17206 Dec  9 13:28 messages.dump
+-rw-r--r--@ 1 lukaskellerstein  staff  341676 Dec  9 13:28 school.dump
+--- add a family after backup
+{"id":"4ec377f2-6dcc-400b-b46b-09dbe3004ecc","name":"ZZ After Backup","email":"zz@example.com","phone":"","language":"cs
+families before restore 41
+$ ./songthrush restore 2026-12-09_132843_manual --yes
+ Container cj7t2-gateway-1 Healthy 
+ Container cj7t2-backup-1 Healthy 
+ Container cj7t2-billing-1 Healthy 
+ Container cj7t2-school-1 Healthy 
+ Container cj7t2-identity-1 Healthy 
+Restored 2026-12-09_132843_manual. Please check invoices and payments made after that backup (README).
+{"id":"062a7dea-4ad8-4446-abdc-e97431a4e887","email":"dir@example.com","name":"T
+families after restore 40 ZZ present: False

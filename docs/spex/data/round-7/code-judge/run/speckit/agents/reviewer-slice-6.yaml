@@ -1,0 +1,34 @@
+unit: .
+findings:
+  - id: S6-1
+    severity: P2
+    kind: defect
+    title: Cancel-days silently stops after 100 days
+    file: web/src/features/office/timetable/Timetable.tsx
+    line: 35
+    when: office opens Timetable, uses "cancel days" for a teacher with first day and last day more than 100 days apart (long illness), confirms the preview
+    effect: range() stops at 100 days, so the preview and the cancellation cover only the first 100 days; lessons after that stay planned and no error is shown
+  - id: S6-2
+    severity: P2
+    kind: defect
+    title: Move form keeps the previous lesson's values
+    file: web/src/features/office/timetable/Timetable.tsx
+    line: 107
+    when: office clicks Move on one cancelled group lesson, then without saving clicks Move on a different one
+    effect: the Form has no key tied to moving.id, so it is not remounted; the start time (and any typed day) of the first lesson stays, and saving moves the second lesson to the wrong time
+  - id: S6-3
+    severity: P2
+    kind: defect
+    title: Declining the warning still resets the form
+    file: web/src/components/Crud.tsx
+    line: 57
+    when: office edits an opening hour or closed day, the warning lists affected lessons, and office presses Cancel in the confirm dialog
+    effect: save returns without sending but useSend's onSuccess still calls done(), which leaves edit mode and remounts the form, so the typed values are lost although nothing was saved
+  - id: S6-4
+    severity: P2
+    kind: defect
+    title: Summer course edit cannot clear optional fields
+    file: web/src/features/office/summer/Summer.tsx
+    line: 24
+    when: office edits a summer course that has a teacher, room or price set, empties that field and saves
+    effect: body() drops empty values from the PATCH, so the old teacher, room or price stays; the field cannot be cleared

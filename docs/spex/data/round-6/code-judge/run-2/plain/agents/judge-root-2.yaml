@@ -1,0 +1,29 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: deploy/backup.sh, line: 78, why: "prune runs every minute in the loop although backup already calls it at line 36 after each new copy" }
+      - { file: deploy/backup.sh, line: 69, why: "day and the service loop variables are left global while the rest of the script declares its variables local" }
+      - { file: deploy/restore-k8s.sh, line: 36, why: "NATS is emptied by deleting its volume here, while the Compose restore does the same job with st_common.purge_events" }
+  solid:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "the restore script rewrites the inner structure of the backup CronJob's pod spec, so it depends on how that manifest is built" }
+      - { file: deploy/restore-k8s.sh, line: 36, why: "relies on the generated volume claim name of the NATS StatefulSet" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "a whole JSON transformation in a one-line python -c with names j, s and p has to be decoded" }
+      - { file: deploy/backup.sh, line: 13, why: "the function name on says little about running a client against one service's database" }
+      - { file: deploy/backup.sh, line: 70, why: "compgen -G is used to test for one exactly named marker file, which needs a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: deploy/backup.sh, line: 78, why: "the extra prune call in the nightly loop can be removed or can replace the one inside backup" }
+      - { file: deploy/backup.sh, line: 70, why: "a glob lookup where a plain file existence test is enough" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "the Job is made by patching generated JSON with inline Python on the host instead of a declared Job manifest" }
+      - { file: deploy/restore-k8s.sh, line: 36, why: "deletes the StatefulSet's volume claim by hand to clear NATS events instead of purging through NATS" }

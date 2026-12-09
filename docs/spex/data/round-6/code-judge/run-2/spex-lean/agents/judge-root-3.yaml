@@ -1,0 +1,26 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: scripts/addtexts.py, line: 2, why: "a one-off developer helper that no script, README or other file in the project refers to" }
+      - { file: scripts/restore.sh, line: 12, why: "the list of the four services is written again here and on lines 26 and 34, although backup.sh already holds it in SERVICES" }
+      - { file: backup/backup.sh, line: 16, why: "the default database passwords are repeated here although compose.yaml already passes the same defaults to the backup container" }
+  solid:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 69, why: "the backup script knows the services' outbox table and its sent_at column and rewrites it, so a change to event storage must also change this script" }
+      - { file: scripts/restore.sh, line: 32, why: "the restore script depends on where NATS keeps its data inside the container and deletes it directly" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 13, why: "connect does not connect; it sets the globals host and PGPASSWORD, which the callers then use without seeing them assigned" }
+      - { file: backup/backup.sh, line: 15, why: "host and password are looked up through eval with built-up variable names, which needs a second read" }
+      - { file: backup/backup.sh, line: 22, why: "the name then_ says little; it is the cutoff time in seconds" }
+  simple:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 15, why: "a per-service host override that neither Compose nor the Kubernetes files ever set" }
+      - { file: backup/backup.sh, line: 9, why: "KEEP_DAYS is a configurable option that no deployment file sets" }
+      - { file: backup/backup.sh, line: 82, why: "BACKUP_HOUR is a configurable option that no deployment file sets" }
+  technologies: { level: 5, reasons: [] }

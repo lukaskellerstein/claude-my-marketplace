@@ -1,0 +1,13 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: scripts/restore.sh, line: 12, why: "the list of four services is copied from backup.sh" }
+  solid: { level: 5, reasons: [] }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 15, why: "eval with nested variable expansion needs a second read" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

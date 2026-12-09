@@ -1,0 +1,21 @@
+unit: services/school/app/api
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: applications.py, line: 48, why: "OfferIn fields copied in EnrolmentIn and other request models" }
+  solid:
+    level: 3
+    reasons:
+      - { file: attendance.py, line: 33, why: "mark handler does auth, rules, cancellation, make-up and audit in one function" }
+      - { file: attendance.py, line: 10, why: "attendance router imports listing_of from the lessons router module" }
+      - { file: lessons.py, line: 31, why: "listing_of mixes querying, role filtering, contacts and shaping" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: attendance.py, line: 50, why: "cancelling expression is dense and needs a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: lessons.py, line: 31, why: "listing_of has a long role branching for one query" }
+  technologies: { level: 5, reasons: [] }

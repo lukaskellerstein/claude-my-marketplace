@@ -1,0 +1,54 @@
+== before second start
+Wed Dec  9 16:48:26 CET 2026
+school.lessons = 1373
+school.families = 46
+billing.invoices = 43
+identity.accounts = 75
+messages.messages = 277
+max invoice number = 2026-0043
+== docker compose down (volumes kept)
+ Container cj7plain-billing-db-1 Removed 
+ Container cj7plain-messages-db-1 Removed 
+ Container cj7plain-nats-1 Stopped 
+ Container cj7plain-nats-1 Removing 
+ Container cj7plain-nats-1 Removed 
+ Network cj7plain_billing-db-net Removing 
+ Network cj7plain_default Removing 
+ Network cj7plain_messages-db-net Removing 
+ Network cj7plain_identity-db-net Removing 
+ Network cj7plain_school-db-net Removing 
+ Network cj7plain_billing-db-net Removed 
+ Network cj7plain_default Removed 
+ Network cj7plain_school-db-net Removed 
+ Network cj7plain_identity-db-net Removed 
+ Network cj7plain_messages-db-net Removed 
+== docker compose up -d --wait
+ Container cj7plain-billing-1 Waiting 
+ Container cj7plain-init-1 Waiting 
+ Container cj7plain-billing-db-1 Waiting 
+ Container cj7plain-nats-1 Waiting 
+ Container cj7plain-identity-1 Waiting 
+ Container cj7plain-identity-db-1 Waiting 
+ Container cj7plain-backup-1 Waiting 
+ Container cj7plain-messages-db-1 Waiting 
+ Container cj7plain-messages-1 Healthy 
+ Container cj7plain-nats-1 Healthy 
+ Container cj7plain-identity-1 Healthy 
+ Container cj7plain-init-1 Exited 
+ Container cj7plain-billing-1 Healthy 
+ Container cj7plain-billing-db-1 Healthy 
+ Container cj7plain-messages-db-1 Healthy 
+ Container cj7plain-school-db-1 Healthy 
+ Container cj7plain-gateway-1 Healthy 
+ Container cj7plain-identity-db-1 Healthy 
+ Container cj7plain-school-1 Healthy 
+ Container cj7plain-backup-1 Healthy 
+exit 0
+== after second start
+Wed Dec  9 16:48:51 CET 2026
+school.lessons = 1373
+school.families = 46
+billing.invoices = 43
+identity.accounts = 75
+messages.messages = 277
+max invoice number = 2026-0043

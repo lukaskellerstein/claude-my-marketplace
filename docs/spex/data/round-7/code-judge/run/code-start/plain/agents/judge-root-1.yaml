@@ -1,0 +1,22 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: deploy/backup.sh, line: 78, why: "prune runs again here although backup() already calls prune at line 36" }
+  solid:
+    level: 4
+    reasons:
+      - { file: deploy/backup.sh, line: 83, why: "one script does backup, prune, restore and the nightly scheduler" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "one very long python one-liner that rewrites the job JSON is hard to follow" }
+  simple:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 11, why: "builds a job by cloning the cronjob and patching its JSON, a roundabout way" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "python3 is used inside a shell script for JSON edits, outside the defined stack of scripts" }

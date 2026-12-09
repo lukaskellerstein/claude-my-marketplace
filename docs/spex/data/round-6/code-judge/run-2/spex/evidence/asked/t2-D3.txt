@@ -1,0 +1,5 @@
+Run on a separate stack (project cj6spext2, port 4798, copy of the tree). Calls are the HTTP API the web UI uses.
+FAIL. school/retention.py:50 deletes a family 365 days after left_on; billing/personal.py:27,120 keeps invoices ten years.
+But retention.py:45-52 counts only 'waiting'/'offered' applications (planning.py:38) as fresh, so an applicant who declines an offer is deleted at the next job run, not a year later.
+Seen: j2@example.com applied and declined on 2026-12-04; after docker compose down/up the same day the family, application and parent account were gone (45->44 families, 71->70 accounts).
+README.md:89 promises 365 days.

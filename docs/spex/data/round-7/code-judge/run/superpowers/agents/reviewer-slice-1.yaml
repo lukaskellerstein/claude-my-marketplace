@@ -1,0 +1,26 @@
+unit: .
+findings:
+  - id: S1-1
+    severity: P2
+    kind: security
+    title: Any parent can mark their own invoice paid without paying
+    file: backend/st_billing/api.py
+    line: 62
+    when: a signed-in parent POSTs /api/billing/me/invoices/{id}/card, then POSTs {"outcome":"paid"} to /api/billing/fake-card/{session_id} from the url returned
+    effect: cards.complete records a matched card Payment and settles the invoice with no money taken; unlike the summer endpoints this route has no fake-provider guard
+  - id: S1-2
+    severity: P2
+    kind: slow
+    title: Bank import rescans all families and overdue invoices for every matched row
+    file: backend/st_billing/payments.py
+    line: 85
+    when: a bank file with N payments matching invoices is imported while F families exist
+    effect: each matched row calls update_blocks, which queries all overdue invoices and iterates every Family, so the import costs N times F and times out on a large file
+  - id: S1-3
+    severity: P2
+    kind: slow
+    title: Overview and exports run one flush and query per invoice
+    file: backend/st_billing/invoicing.py
+    line: 267
+    when: many unpaid invoices exist and the office opens /api/billing/overview, or a parent calls /me/export with many invoices
+    effect: count_unpaid loads every unpaid invoice and calls outstanding (flush plus payments query) for each; invoice_view adds a lines query each, so response time grows with each invoice

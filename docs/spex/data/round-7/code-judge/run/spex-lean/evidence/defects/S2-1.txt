@@ -1,0 +1,24 @@
+cmd: PYTHONPATH=tests pytest -s evidence/defects/h/test_repro.py -k test_s2_1
+ILL RESPONSE: {'detail': 'month_closed'}
+STATUSES 2026-09-14 week: ['planned']
+F
+=================================== FAILURES ===================================
+__________________________________ test_s2_1 ___________________________________
+
+school = <timetabled.Timetabled object at 0x10c0beba0>
+
+>       assert r.get('detail') != 'month_closed', 'ill-report refused with month_closed; no lesson cancelled'
+E       AssertionError: ill-report refused with month_closed; no lesson cancelled
+E       assert 'month_closed' != 'month_closed'
+E        +  where 'month_closed' = <built-in method get of dict object at 0x10c67bf80>('detail')
+E        +    where <built-in method get of dict object at 0x10c67bf80> = {'detail': 'month_closed'}.get
+
+../../evidence/defects/h/test_repro.py:26: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../../evidence/defects/h/test_repro.py::test_s2_1 - AssertionError: il...
+1 failed, 1 deselected, 1 warning in 0.48s
+WHY WRONG: POST /teachers/t1/ill for 2026-09-14..2026-10-05 returned 422 month_closed; the Sept lessons stay 'planned', so the illness cannot be recorded.

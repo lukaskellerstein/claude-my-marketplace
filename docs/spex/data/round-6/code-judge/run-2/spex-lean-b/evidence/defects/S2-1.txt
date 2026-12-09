@@ -1,0 +1,7 @@
+Command: PYTHONPATH=clean/backend clean/backend/.venv/bin/python -m pytest -s evidence/defects/h/test_s2.py  (test: close 2026-09 with all Sept lessons marked not_excused, then POST /teachers/t1-id/ill {first:2026-09-28,last:2026-10-12})
+test_s2.py OCT before: [('2026-10-05', 'planned'), ('2026-10-07', 'planned')]
+ILL response: {'detail': 'month_closed'}
+OCT after: [('2026-10-05', 'planned'), ('2026-10-07', 'planned')]
+notify events: []
+========================= 1 passed, 1 warning in 2.59s =========================
+WRONG: one back-dated closed-month lesson (2026-09-30) makes the whole request fail with month_closed; the 2026-10-05 and 10-07 lessons stay planned and no family is notified.

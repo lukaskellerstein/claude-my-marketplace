@@ -1,0 +1,4 @@
+Harness: real components from the tree bundled in /Users/lukaskellerstein/.cache/spex-bench/round-7/judge/speckit/evidence/harness-s6 (fetch mocked, requests logged), driven in a browser.
+Steps: Timetable > cancel days, teacher t1, first 2027-01-01, last 2027-12-31, submit.
+Requests sent: POST /api/school/teachers/t1/cancel-days days=100 entries, first 2027-01-01, last 2027-04-10 (confirm false, then confirm true)
+Why wrong: a range of 365 days is cut to 100 days (ends 2027-04-10) with no error; later lessons stay planned.

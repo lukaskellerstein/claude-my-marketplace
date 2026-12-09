@@ -1,0 +1,16 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: scripts/restore.sh, line: 12, why: "the service list is copied from backup.sh line 10" }
+  solid:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 55, why: "restore also resets outbox rows, which is a rule of the services inside a backup script" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 15, why: "eval with a built variable name needs a second read" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

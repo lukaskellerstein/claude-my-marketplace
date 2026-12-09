@@ -1,0 +1,25 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: billing/invoicing.py, line: 36, why: "ON_CANCEL is an untyped list filled in from elsewhere" }
+      - { file: school/timetable.py, line: 31, why: "comment cites spec numbers like (018), which mean nothing in code" }
+  solid:
+    level: 3
+    reasons:
+      - { file: school/timetable.py, line: 29, why: "module-level hook lists (EXTRA_BOOKINGS, HELD_ROOMS) are mutated by other modules, so dependencies run both ways" }
+      - { file: billing/invoicing.py, line: 35, why: "ON_CANCEL is filled by payments while invoicing is used by payments: a hidden circle" }
+      - { file: school/timetable.py, line: 376, why: "calendar_changed does lessons, places and event publishing in one function" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: school/timetable.py, line: 106, why: "check_clashes is long with many branches and needs a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: school/timetable.py, line: 29, why: "plugin hook lists for later specs add indirection for one caller each" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: billing/invoicing.py, line: 8, why: "imports the sqlite dialect, which is not in the defined stack" }

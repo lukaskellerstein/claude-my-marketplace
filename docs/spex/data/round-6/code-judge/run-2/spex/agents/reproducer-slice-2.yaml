@@ -1,0 +1,14 @@
+findings:
+  - id: S2-1
+    shown: false
+    how: a closed month must be over, and move requires the new date to be after now, so a new date inside a closed month is always refused as past; the missing check cannot be reached
+  - id: S2-2
+    shown: true
+    severity: P2
+    how: lesson marked attended, then POST /api/school/cancellations covering that day returns lessons=1 and the mark becomes cancelled_teacher and lesson status cancelled_teacher
+    evidence: evidence/defects/S2-2.txt
+  - id: S2-3
+    shown: true
+    severity: P2
+    how: one parent's GET my/confirmations takes 0.027s with 100 families and 2.85s with 10000 families (about 105x for 100x data, linear per request, though the request returns one place)
+    evidence: evidence/defects/S2-3.txt

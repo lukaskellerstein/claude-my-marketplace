@@ -1,0 +1,28 @@
+unit: services/school/app/api
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: applications.py, line: 163, why: "the lookup of the term holding a day, with its outside_term and in_the_past checks, is repeated in makeup.py" }
+      - { file: continuation.py, line: 38, why: "the parent-owns-the-student check is written again here, as in makeup.py, attendance.py and privacy.py, in slightly different forms" }
+      - { file: families.py, line: 85, why: "role dependencies are written inline here while other modules bind office or parent at module level, so two styles are mixed" }
+      - { file: attendance.py, line: 43, why: "two equality tests joined by or, where the rest of the code uses a membership test on the state" }
+  solid:
+    level: 3
+    reasons:
+      - { file: applications.py, line: 84, why: "the router module deletes participants and trial lessons itself, a persistence and lifecycle job beside HTTP handling" }
+      - { file: attendance.py, line: 33, why: "one handler checks access, detects a teacher cancellation, changes lesson state, writes marks, updates make-up rights and records the audit" }
+      - { file: makeup.py, line: 106, why: "the route builds the make-up rights view with its own queries and eligibility filtering instead of delegating" }
+      - { file: attendance.py, line: 10, why: "one router depends on a query function that lives in another router module" }
+      - { file: reports.py, line: 100, why: "route handlers hold both the SQL and the aggregation rules of the reports" }
+      - { file: concerts.py, line: 135, why: "the concert clash rule is implemented inside the HTTP handler" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: applications.py, line: 281, why: "the name own does not say that it loads the parent's application and requires the offered state" }
+      - { file: concerts.py, line: 140, why: "a duration is used as a bare boolean inside the clash condition, which needs a second read" }
+      - { file: lessons.py, line: 31, why: "listing_of is an 82-line function that mixes role filtering, three queries and response shaping" }
+      - { file: applications.py, line: 63, why: "a variable named when, typed Any, holds either a group or an enrolment" }
+      - { file: attendance.py, line: 50, why: "the cancelling condition is two set comparisons split over three lines and must be decoded" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

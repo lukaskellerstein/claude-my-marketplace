@@ -1,0 +1,5 @@
+--- a/backend/messages/messages_app/models.py
++++ b/backend/messages/messages_app/models.py
+@@ -36 +36 @@
+-    family_id: Mapped[str | None] = mapped_column(String(36), index=True)
++    family_id: Mapped[str | None] = mapped_column(String(36), index=True, unique=True)

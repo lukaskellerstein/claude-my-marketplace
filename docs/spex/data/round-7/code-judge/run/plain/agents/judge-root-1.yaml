@@ -1,0 +1,19 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: deploy/backup.sh, line: 78, why: "prune runs every minute in the loop and again inside backup, a duplicate call" }
+  solid: { level: 5, reasons: [] }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "a long python one-liner that patches the job JSON is hard to follow" }
+      - { file: deploy/backup.sh, line: 70, why: "compgen -G used to test for a file is obscure" }
+  simple:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 11, why: "job built by patching a cronjob through inline python is heavier than needed" }
+  technologies:
+    level: 5
+    reasons: []

@@ -1,0 +1,26 @@
+unit: .
+findings:
+  - id: S2-1
+    severity: P2
+    kind: defect
+    title: Repayment and invoicing can both spend the same family credit
+    file: services/billing/app/domain/corrections.py
+    line: 75
+    when: a family has 500 CZK credit; the office repays 500 while an invoice run for that family issues at the same moment (repay locks the "credit_note" counter, issue locks the "invoice" counter, so they do not wait for each other)
+    effect: both read balance 500, the invoice takes 500 as a credit line and the repayment pays out 500, so the credit ledger ends at -500 and the school pays out money that was also used against the invoice
+  - id: S2-2
+    severity: P2
+    kind: security
+    title: A staff account can be locked out by anyone who knows the email
+    file: services/identity/app/api/auth.py
+    line: 98
+    when: someone posts 5 wrong passwords to /sign-in/password for the director's email, then keeps repeating after each wait
+    effect: the lock check runs before the password is checked, so even the right password is refused with 429 for up to 15 minutes each time; the director can be kept out permanently
+  - id: S2-3
+    severity: P2
+    kind: security
+    title: No limit on sign-in link requests allows email flooding
+    file: services/identity/app/api/auth.py
+    line: 80
+    when: an unauthenticated client posts /sign-in/link in a loop with a parent's email
+    effect: each call stores a SignInLink and queues a new email to that parent, so the parent's mailbox is flooded and the link and outbox tables grow without bound

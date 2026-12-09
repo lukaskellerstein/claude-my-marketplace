@@ -1,0 +1,41 @@
+teacher-12 /my/students 200 5
+{"student_id": "4a108e0f-f533-4678-8894-1d111256caa1", "name": "Viktorie Blažek", "parents": [{"name": "Rodič Blažek", "phone": "+420600000026", "email": "family27@families.example"}], "notes": []}
+students in own lessons 5
+--- teacher forbidden endpoints (expect 403/401)
+GET billing/invoices 403
+GET billing/my/invoices 403
+GET school/families 403
+GET school/applications 403
+GET billing/families 403
+GET billing/unpaid 403
+GET school/numbers/students 403
+GET identity/accounts 403
+GET billing/bank/open 403
+GET school/timetable?week_of=2026-12-14 403
+--- no sign-in
+GET school/families 401
+GET school/my/students 401
+GET billing/invoices 401
+GET billing/my/invoices 401
+GET identity/accounts 401
+GET messages/my/choices 401
+POST school/broadcast 401
+POST billing/bank/import 401
+POST school/places 401
+POST billing/invoices/send 401
+GET billing/pay-backs 401
+GET school/my/data 401
+GET billing/rentals 401
+--- parent (family31) other family / staff endpoints
+enter 200
+GET school/families 403
+GET school/families/2e345b7a-1e6f-464e-9b4d-20456018e539 403
+GET billing/invoices 403
+GET billing/rentals 403
+POST billing/bank/import 403
+GET school/my/students 403
+GET school/numbers/students 403
+GET identity/accounts 403
+family31 invoices []
+other family invoice by id 404
+lessons names ['Anna Vlček', 'Vojtěch Vlček']

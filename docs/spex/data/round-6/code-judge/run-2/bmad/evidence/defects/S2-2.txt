@@ -1,0 +1,5 @@
+Command: python /tmp/s2_repro.py s2-2 2 10 200 1000   (credit_rows on own DB repro_s2)
+Output:
+  S2-2 terms=3 rentals=10 credit_rows: 0.031s
+  S2-2 terms=201 rentals=1000 credit_rows: 5.173s
+Why wrong: 67x terms and 100x rentals give 167x time; credit_rows replans every term and each plan_term rereads all rentals, so the office credits page takes 5 s. (Not 1000x at these sizes; the finding's 10000x is not reached.)

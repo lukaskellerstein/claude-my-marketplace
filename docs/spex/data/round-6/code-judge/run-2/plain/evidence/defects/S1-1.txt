@@ -1,0 +1,11 @@
+identity account id (token sub): 38b6ed79-e01e-4741-9ed8-d520b1a46887
+before delete GET /me: {'id': '38b6ed79-e01e-4741-9ed8-d520b1a46887', 'role': 'parent', 'name': 'Novak', 'family_id': '072d40e6-fe1b-4efa-8455-e4053ce73352', 'language': 'cs'}
+account row still exists: False
+revoked_accounts rows: []
+after delete GET /me -> {'id': '38b6ed79-e01e-4741-9ed8-d520b1a46887', 'role': 'parent', 'name': 'Novak', 'family_id': '072d40e6-fe1b-4efa-8455-e4053ce73352', 'language': 'cs'}
+after delete GET /family/invoices -> {'invoices': [], 'rentals': [], 'card_test_mode': True}
+.
+=============================== warnings summary ===============================
+
+1 passed, 2 deselected, 1 warning in 1.21s
+WHY WRONG: the family's account row is gone and revoked_accounts is empty, so the old parent cookie still gets 200 from /me and /family/invoices after the family was erased.

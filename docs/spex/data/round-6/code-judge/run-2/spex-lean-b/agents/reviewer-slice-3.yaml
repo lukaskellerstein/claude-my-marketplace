@@ -1,0 +1,34 @@
+unit: .
+findings:
+  - id: S3-1
+    severity: P2
+    kind: slow
+    title: Every clash check loads all lessons of the school on those dates, so a re-enrolment round is quadratic
+    file: backend/school/timetable.py
+    line: 119
+    when: office opens a re-enrolment round (POST /reenrolment) for a term with N active places; each place calls join_slot, which calls check_clashes once per lesson of the slot, and each call selects every planned lesson of all teachers and rooms on that date
+    effect: lessons per date grow with N and the number of calls grows with N, so the round costs about N squared; 100 times the students costs about 10000 times the time and one request holds the whole school
+  - id: S3-2
+    severity: P2
+    kind: slow
+    title: A new group time is checked for student clashes on dates before the student starts
+    file: backend/school/timetable_api.py
+    line: 56
+    when: office posts /places with a new group slot and a start_date in mid-term, for a student who had another lesson at the same weekday and time in earlier weeks of the term (now ended)
+    effect: new_slot gets the student id and checks all term dates from term.start, so it fails with student_busy for a past clash that no longer matters and the place cannot be made
+  - id: S3-3
+    severity: P2
+    kind: slow
+    title: Teacher student list scans all rows once per student
+    file: backend/school/personal.py
+    line: 64
+    when: a teacher calls GET /my/students; the notes list of each student is built by looping over every row of all the teacher's lessons
+    effect: students times lesson rows grows quadratically as the teacher's history grows (rows are not limited by date), so the page gets very slow
+  - id: S3-4
+    severity: P2
+    kind: slow
+    title: Lesson list does several queries for each lesson
+    file: backend/school/views.py
+    line: 33
+    when: GET /timetable, /my/lessons or /places/{id}/lessons returns many lessons; one students query is run for every lesson and the row lookups (room, course, teacher, building) add more on a cold session
+    effect: a week or a six-week range of the whole school costs thousands of queries per request

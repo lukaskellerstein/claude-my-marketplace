@@ -1,0 +1,24 @@
+unit: backend/st_school
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: api_family.py, line: 55, why: "an 8-line block copied from line 30 in the same file" }
+      - { file: joining.py, line: 103, why: "term lookup and day checks copied in lessons.py:278" }
+  solid:
+    level: 3
+    reasons:
+      - { file: joining.py, line: 1, why: "one 520-line module holds applying, trials, offers, waiting list, slots and re-enrolment" }
+      - { file: sample.py, line: 26, why: "load builds buildings, rooms, courses, teachers, families and lessons in one function" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: sample.py, line: 26, why: "122-line function with nesting 6 and nested closures needs several reads" }
+      - { file: joining.py, line: 18, why: "short names like s, app, e and wait/apply say little" }
+  simple:
+    level: 4
+    reasons:
+      - { file: sample.py, line: 26, why: "random shuffled placement logic is heavy for sample data" }
+  technologies:
+    level: 5
+    reasons: []

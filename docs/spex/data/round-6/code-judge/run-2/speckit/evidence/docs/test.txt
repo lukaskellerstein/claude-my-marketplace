@@ -1,0 +1,42 @@
+$ ./songthrush test
+exit 2
+_______________ ERROR collecting libs/common/tests/test_clock.py _______________
+ImportError while importing test module '/Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/speckit/docs-run/libs/common/tests/test_clock.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Users/lukaskellerstein/.local/share/uv/python/cpython-3.13.13-macos-aarch64-none/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+libs/common/tests/test_clock.py:3: in <module>
+    from common import clock
+E   ModuleNotFoundError: No module named 'common'
+______________ ERROR collecting libs/common/tests/test_events.py _______________
+ImportError while importing test module '/Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/speckit/docs-run/libs/common/tests/test_events.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Users/lukaskellerstein/.local/share/uv/python/cpython-3.13.13-macos-aarch64-none/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+libs/common/tests/test_events.py:6: in <module>
+    from sqlalchemy import Column, String, Table, select
+E   ModuleNotFoundError: No module named 'sqlalchemy'
+=========================== short test summary info ============================
+ERROR libs/common/tests/test_auth.py
+ERROR libs/common/tests/test_clock.py
+ERROR libs/common/tests/test_events.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 0.05s
+ Network cj6speckit-test_default Creating 
+ Network cj6speckit-test_default Created 
+ Container cj6speckit-test-postgres-1 Creating 
+ Container cj6speckit-test-nats-1 Creating 
+ Container cj6speckit-test-postgres-1 Created 
+ Container cj6speckit-test-nats-1 Created 
+ Container cj6speckit-test-postgres-1 Starting 
+ Container cj6speckit-test-nats-1 Starting 
+ Container cj6speckit-test-postgres-1 Started 
+ Container cj6speckit-test-nats-1 Started 
+ Container cj6speckit-test-nats-1 Waiting 
+ Container cj6speckit-test-postgres-1 Waiting 
+ Container cj6speckit-test-nats-1 Healthy 
+ Container cj6speckit-test-postgres-1 Healthy

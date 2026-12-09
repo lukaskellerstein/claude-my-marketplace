@@ -1,0 +1,26 @@
+findings:
+  - id: S1-1
+    shown: true
+    severity: P2
+    how: a 700-char message gives a 732-char payment key; column is String(700). Shown by key length only; PostgreSQL insert error not run (no PG access)
+    evidence: evidence/defects/S1-1.txt
+  - id: S1-2
+    shown: true
+    severity: P2
+    how: closing 2026-05 then 2026-5 gives two MonthClose rows ['2026-05','2026-5']
+    evidence: evidence/defects/S1-2.txt
+  - id: S1-3
+    shown: true
+    severity: P2
+    how: /office/unpaid needs 14 queries at 10 invoices and 1046 at 1000 (one per invoice); time is linear
+    evidence: evidence/defects/S1-3.txt
+  - id: S1-4
+    shown: true
+    severity: P2
+    how: after family deletion no revoked row is written and the old cookie still gets 200 from /me and billing
+    evidence: evidence/defects/S1-4.txt
+  - id: S1-5
+    shown: true
+    severity: P2
+    how: daily() needs 74 queries at 10 families and 6955 at 1000; time 0.006s to 0.704s, linear
+    evidence: evidence/defects/S1-5.txt

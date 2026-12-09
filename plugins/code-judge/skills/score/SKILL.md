@@ -30,11 +30,13 @@ tests of the project: judge only a project that the person trusts to run.
    time with the same brief, then run `check-evidence` again. One more time only.
 6. A `SHOW:` line names reviewers with findings: start one `code-judge:reproducer` for each
    name, in one message, with `OUT unit=<name>`. Then run `check-evidence` again.
-7. Task mode only: `CJ checklist --out OUT`. A `THIRD TESTER for:` line: start one
+7. A `MERGE:` line: start one `code-judge:merger` with `OUT`. It says which shown findings
+   have one cause. Then run `check-evidence` again: such findings count one time.
+8. Task mode only: `CJ checklist --out OUT`. A `THIRD TESTER for:` line: start one
    `code-judge:tester` with `OUT n=3`, then run `checklist` again.
-8. One Bash call, outside the sandbox. The product must be stopped before it:
+9. One Bash call, outside the sandbox. The product must be stopped before it:
    `CJ down --out OUT; CJ breaks --out OUT && CJ docs --out OUT`.
-9. `CJ total --out OUT`. It writes `scorecard.json` and `scorecard.md`, and prints the
+10. `CJ total --out OUT`. It writes `scorecard.json` and `scorecard.md`, and prints the
    scorecard.
 
 ## Rules

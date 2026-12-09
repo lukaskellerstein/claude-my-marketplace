@@ -1,0 +1,113 @@
+{
+  "status": "done",
+  "results": [
+    {
+      "id": "B01",
+      "file": "backend/school/reenrolment.py",
+      "line": 64,
+      "change": "turned the condition around",
+      "user_sees": "opening a re-enrolment round for a following term is refused with \"terms out of order\"",
+      "status": "caught",
+      "by": ".: scripts/check.sh",
+      "evidence": "evidence/breaks/B01.patch"
+    },
+    {
+      "id": "B02",
+      "file": "backend/school/timetable.py",
+      "line": 222,
+      "change": "followed only one step instead of looping",
+      "user_sees": "for a lesson moved more than once, the latest replacement lesson is missed",
+      "status": "missed",
+      "evidence": "evidence/breaks/B02.patch"
+    },
+    {
+      "id": "B03",
+      "file": "backend/school/setup_api.py",
+      "line": 343,
+      "change": "turned the condition around",
+      "user_sees": "a teacher is refused their own record and can reach other teachers' records",
+      "status": "caught",
+      "by": ".: scripts/check.sh",
+      "evidence": "evidence/breaks/B03.patch"
+    },
+    {
+      "id": "B04",
+      "file": "web/src/pages/Login.tsx",
+      "line": 29,
+      "change": "skipped the call",
+      "user_sees": "pressing the sign-in button on the staff login page does nothing",
+      "status": "missed",
+      "evidence": "evidence/breaks/B04.patch"
+    },
+    {
+      "id": "B05",
+      "file": "backend/billing/sample.py",
+      "line": 11,
+      "change": "changed a constant",
+      "user_sees": "the sample data holds one full-size violin instead of five",
+      "status": "caught",
+      "by": ".: scripts/check.sh",
+      "evidence": "evidence/breaks/B05.patch"
+    },
+    {
+      "id": "B06",
+      "file": "backend/school/setup_api.py",
+      "line": 108,
+      "change": "skipped the commit",
+      "user_sees": "saved opening hours of a building are gone after reloading",
+      "status": "caught",
+      "by": ".: scripts/check.sh",
+      "evidence": "evidence/breaks/B06.patch"
+    },
+    {
+      "id": "B07",
+      "file": "backend/school/migrations/school_0004.py",
+      "line": 81,
+      "change": "changed a constant",
+      "user_sees": "putting a student on a lesson fails with a server error",
+      "status": "caught",
+      "by": ".: scripts/check.sh",
+      "evidence": "evidence/breaks/B07.patch"
+    },
+    {
+      "id": "B08",
+      "file": "web/src/staff/Timetable.tsx",
+      "line": 133,
+      "status": "no-break",
+      "note": "the breaker wrote no break for this place"
+    },
+    {
+      "id": "B09",
+      "file": "backend/school/migrations/school_0006.py",
+      "line": 31,
+      "change": "changed a constant",
+      "user_sees": "opening a re-enrolment round with current places fails with a server error",
+      "status": "caught",
+      "by": ".: scripts/check.sh",
+      "evidence": "evidence/breaks/B09.patch"
+    },
+    {
+      "id": "B10",
+      "file": "backend/common/auth.py",
+      "line": 53,
+      "change": "turned the condition around",
+      "user_sees": "users with the right role are refused and users with the wrong role get in",
+      "status": "caught",
+      "by": ".: scripts/check.sh",
+      "evidence": "evidence/breaks/B10.patch"
+    },
+    {
+      "id": "S01",
+      "file": "web/src/staff/Payments.tsx",
+      "line": 74,
+      "change": "skipped the call",
+      "user_sees": "marking a pay-back as sent from the bank does nothing; it stays unsent",
+      "status": "missed",
+      "evidence": "evidence/breaks/S01.patch"
+    }
+  ],
+  "caught": 7,
+  "valid": 10,
+  "red": [],
+  "redCounted": []
+}

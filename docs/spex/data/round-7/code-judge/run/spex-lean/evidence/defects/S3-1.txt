@@ -1,0 +1,6 @@
+cmd: cd backend; PYTHONPATH=.:tests .venv/bin/pytest -s -q --rootdir=<evidence>/h h/test_s1.py (script in evidence/defects/h/test_s1.py)
+new place created: 2590b665-186f-4f20-8854-1fe7741c734b
+family left_on after new place: 2027-01-31
+GET family after job: 404
+GET lessons of the new active place: 200
+WHY WRONG: after POST /places for a left family, left_on is still 2027-01-31, and the daily job one year later deleted the family (404) although it has a new active place.

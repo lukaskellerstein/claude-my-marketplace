@@ -1,0 +1,4 @@
+$ TZ=Europe/Prague node (Date faked to 2026-12-07 00:30 Prague = 2026-12-06T23:30Z), then: new Date().toISOString().slice(0,10)
+Prague local time: 7. 12. 2026 0:30:00
+code result end_date: 2026-12-06
+Wrong: at 00:30 on 2026-12-07 Prague time, Timetable.tsx:138 sends end_date 2026-12-06 (yesterday), so the place ends a day early.
