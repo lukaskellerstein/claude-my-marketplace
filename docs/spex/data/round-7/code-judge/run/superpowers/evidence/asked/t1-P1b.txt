@@ -1,0 +1,22 @@
+fixture: lesson 6c1cc853-77f9-4e38-abb8-3a9846d5b982 of Nov set unmarked in billing's copy
+UPDATE 1
+# close Nov with an unmarked lesson
+400 {"code":"month_unmarked","params":{"count":1}} 
+UPDATE 1
+# close Nov (all marked)
+200 {} 
+﻿učitel;individuální hodiny;skupinové hodiny;sazba individuální;sazba skupinová;odměna Kč
+Alena Pospíšilová;0,00;6,00;420;450;2700
+Anna Dvořáková;2,00;0,00;400;450;800
+Boris Černý;9,00;0,00;420;470;3780
+Eva Pokorná;2,50;0,00;400;470;1000
+Filip Marek;8,50;0,00;420;490;3570
+Gabriela Veselá;14,00;0,00;440;450;6160
+Hynek Král;3,50;0,00;460;470;1610
+
+# try to change a closed month: office marks a Nov lesson
+400 {"code":"month_closed","params":{}} 
+200 {} 
+closed True
+[{'teacher_id': '181a2a32-e45b-59cf-861f-1cd869e57e73', 'teacher': 'Anna Dvořáková', 'individual_minutes': 120, 'group_minutes': 0, 'individual_rate': 400, 'group_rate': 450, 'pay': 800}]
+200

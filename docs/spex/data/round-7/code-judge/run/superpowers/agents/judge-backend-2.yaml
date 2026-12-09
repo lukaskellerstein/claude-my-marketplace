@@ -1,0 +1,24 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: st_billing/invoicing.py, line: 4, why: "func is imported and not used in this module" }
+  solid:
+    level: 4
+    reasons:
+      - { file: st_identity/api.py, line: 141, why: "route calls service._announce, a private helper, and holds password and token rules that belong in the service" }
+      - { file: st_billing/invoicing.py, line: 60, why: "pending_lines builds course lines, rent lines and deposit lines in one function" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: st_billing/invoicing.py, line: 60, why: "49-line function with complexity 21 needs a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: st_billing/cards.py, line: 11, why: "Protocol plus a fake provider and module global for a provider that does not exist yet" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: st_common/app.py, line: 71, why: "openapi_url is switched off, so the contract is not published by FastAPI" }
+      - { file: st_billing/api.py, line: 57, why: "outcome is a plain str, checked later in the service instead of at the edge" }

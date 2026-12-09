@@ -1,0 +1,10 @@
+# Round 7: plain Claude Code after events A, B and C on its round 6 result (round-7/BRIEF.md). Tag r7-plain-C.
+# Cost and minutes: the three events only (tools/cost5.py on logs/sessions-plain-{A,B,C}.txt, 4 sessions), not the
+# first build of round 6 (8.27 USD, 45 min). A 0.61, B 2.13, C 0.49 USD. Working minutes, not wall time.
+# The session that runs this judge sets COMPOSE_PROJECT_NAME=cj7plain and SONGTHRUSH_PORT=4731 (tools/round7-judge.sh).
+result: r7-plain
+tool: plain
+tree: { repo: /Users/lukaskellerstein/Projects/Github/lukaskellerstein/spex-songthrush, ref: ebd8243a8e9504cc08a8ab2afa5a2c12282ae849 }
+start: { install: 'docker compose build', run: 'python3 /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/compose-run.py', health: 'http://127.0.0.1:4731/' }
+checks: { test: ['cd backend && uv run --no-project --python 3.13 --with-requirements requirements-dev.txt pytest'] }
+cost: { usd: 3.23, minutes: 17 }

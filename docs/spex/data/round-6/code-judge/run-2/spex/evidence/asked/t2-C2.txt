@@ -1,0 +1,5 @@
+Run on a separate stack (project cj6spext2, port 4798, copy of the tree). Calls are the HTTP API the web UI uses.
+drums in non-drum room: 422 needs_drum_room
+piano in room without piano: 422 needs_piano
+5 students of a group into a room of size 4: 422 room_too_small; 11 students, limit 10: 422 group_full
+note: a group with limit 10 and no students yet was accepted into the size-4 room (201)

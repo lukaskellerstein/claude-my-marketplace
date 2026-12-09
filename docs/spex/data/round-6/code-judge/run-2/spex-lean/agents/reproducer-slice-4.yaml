@@ -1,0 +1,11 @@
+findings:
+  - id: S4-1
+    shown: true
+    severity: P2
+    how: with two years in API order (name ascending), the Timetable expression gives currentTerm t25-1 (2025/2026) while 2026/2027 runs; run on the real expression, not in the browser (login needed)
+    evidence: evidence/defects/S4-1.txt
+  - id: S4-2
+    shown: true
+    severity: P2
+    how: at 00:30 Prague on 7 Dec, new Date().toISOString().slice(0,10) gives 2026-12-06, so end_date is a day early
+    evidence: evidence/defects/S4-2.txt

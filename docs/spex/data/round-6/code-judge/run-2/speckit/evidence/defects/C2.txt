@@ -1,0 +1,5 @@
+Browser, signed in as director, /setup/years, Terms form: year 2026/27, number select = 1, dates 2027-09-01..2028-01-31, Uložit.
+Request body: {"school_year_id":"a74c...","number":"1","first_day":"2027-09-01","last_day":"2028-01-31"}
+Response: 400 {"code":"invalid_input","details":{"fields":["number"]}}
+Form shows: "Zkontrolujte vyplněné údaje (number)"
+Why wrong: the select sends "1" as a string, the service wants the integer 1 or 2, so a term can never be saved from the UI.

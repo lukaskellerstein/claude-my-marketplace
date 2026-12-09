@@ -1,0 +1,26 @@
+unit: services/messages
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/domain/families.py, line: 63, why: "email_once, email and sms repeat the same queue call with small changes" }
+      - { file: app/main.py, line: 9, why: "app wiring copied from the billing service" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/events/signin.py, line: 18, why: "builds a Message by hand and writes it, skipping the queue pipeline in domain/send.py" }
+      - { file: app/api/announcements.py, line: 62, why: "the route handler asks the school over the bus, stores and queues mail: domain work sits in the API layer" }
+      - { file: app/adapters/sms.py, line: 6, why: "the sms adapter imports a helper from the email adapter" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/events/lessons.py, line: 18, why: "cancelled mixes loops, line building, same-day split and two sends in one function" }
+      - { file: app/api/messages.py, line: 32, why: "the name ident is vague" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/adapters/email.py, line: 12, why: "Protocol interfaces for a single file based implementation" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: app/api/system.py, line: 34, why: "reads a backup status file from the environment, outside the defined stack" }

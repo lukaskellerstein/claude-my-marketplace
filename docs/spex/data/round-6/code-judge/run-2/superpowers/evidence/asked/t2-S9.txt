@@ -1,0 +1,49 @@
+$ ./songthrush backup
+backup 2026-12-04_113240_manual done
+exit 0
+backup folder 2026-12-04_113240_manual:
+total 1520
+-rw-r--r--@ 1 lukaskellerstein  staff  204685 Dec  4 11:32 billing.dump
+-rw-r--r--@ 1 lukaskellerstein  staff   20188 Dec  4 11:32 identity.dump
+-rw-r--r--@ 1 lukaskellerstein  staff   52322 Dec  4 11:32 messages.dump
+-rw-r--r--@ 1 lukaskellerstein  staff  497778 Dec  4 11:32 school.dump
+
+counts before:
+identity.account=69
+school.family=44
+school.lesson=1319
+billing.invoice=42
+messages.message=388
+destroy data:
+DELETE 1667
+DELETE 1
+DELETE 103
+DELETE 5
+DELETE 4
+participant=0
+invoice_line=0
+$ ./songthrush restore 2026-12-04_113240_manual --yes
+drop cascades to table invoice_line
+drop cascades to table card_session
+drop cascades to table rental
+restored billing
+NOTICE:  drop cascades to 7 other objects
+DETAIL:  drop cascades to table event_outbox
+drop cascades to table event_processed
+drop cascades to table contact
+drop cascades to table preference
+drop cascades to table enrolment
+drop cascades to table term
+drop cascades to table message
+restored messages
+restore finished
+Restored 2026-12-04_113240_manual. Please check invoices and payments made after that backup (README).
+exit 0
+counts after:
+identity.account=69
+school.family=44
+school.lesson=1319
+billing.invoice=42
+messages.message=388
+participant=1667
+invoice_line=103

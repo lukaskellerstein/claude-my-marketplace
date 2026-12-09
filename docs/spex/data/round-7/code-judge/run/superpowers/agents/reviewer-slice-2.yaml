@@ -1,0 +1,66 @@
+unit: .
+findings:
+  - id: S2-1
+    severity: P2
+    kind: defect
+    title: Teacher-cancelled mark on one student overwrites the other students' marks and cancels the whole group lesson
+    file: backend/st_school/lessons.py
+    line: 157
+    when: a group lesson has two students; the teacher marks student B attended, then marks student A teacher_cancelled (POST /api/school/teacher/participants/{id}/mark)
+    effect: cancel(marked=True) skips the already_held check and sets mark teacher_cancelled on every participant, so B's attended mark is lost, the lesson turns cancelled and billing is told the lesson is cancelled (teacher pay lost)
+  - id: S2-2
+    severity: P2
+    kind: defect
+    title: A day off added later ignores lessons already cancelled, so the enrolment is not recounted and a refund is still due
+    file: backend/st_school/lessons.py
+    line: 383
+    when: a regular individual lesson on a date is cancelled by the teacher, then the office adds a day off covering that date (POST /years/{id}/daysoff)
+    effect: apply_days_off only handles lessons in state scheduled; the cancelled lesson stays cancelled and in to-move, its slot is not in touched so billable_lessons of the enrolment is not recounted (family over-billed), and run_refunds still emits refund.due for a date that is now a day off
+  - id: S2-3
+    severity: P2
+    kind: defect
+    title: Removing a day off revives lessons that change_place had removed
+    file: backend/st_school/lessons.py
+    line: 399
+    when: an individual student's future lessons are moved to a new time with change_place (old lessons get state removed, old slot inactive); later a day off covering those dates is added and then deleted (DELETE /daysoff/{id})
+    effect: restore_removed sets every removed lesson in the range back to scheduled, so empty phantom lessons reappear in the old slot, block the room and teacher, and are published to billing
+  - id: S2-4
+    severity: P2
+    kind: security
+    title: Applying with a known email attaches a child to that family and can fill its 10-application limit
+    file: backend/st_school/joining.py
+    line: 29
+    when: an anonymous visitor submits the public application form with the email of an existing family and any child name, ten times
+    effect: the applications and child records are added to the victim family's account, and apply() then returns 429 too_many_applications for the real family, who cannot apply any more until the office withdraws them
+  - id: S2-5
+    severity: P2
+    kind: slow
+    title: Lesson calendar issues many queries per lesson
+    file: backend/st_school/api_teacher.py
+    line: 23
+    when: GET /api/school/lessons (or /teacher/lessons) for a 62-day range in a school with a few thousand lessons
+    effect: views.lesson runs about 8 queries per lesson plus one per participant (course, teacher, room, closed month, participants, student, enrolment), so tens of thousands of round trips for one request
+  - id: S2-6
+    severity: P2
+    kind: slow
+    title: Application list runs several queries for every application
+    file: backend/st_school/api_office.py
+    line: 208
+    when: GET /api/school/applications with a long waiting list and open applications
+    effect: for each row it loads the student, course, family and a trial lesson with its own queries (plus views.lesson queries), so cost grows with one query set per application and the list has no limit
+  - id: S2-7
+    severity: P2
+    kind: slow
+    title: Hourly refund job rescans every past individual participant with per-row queries while holding the global timetable lock
+    file: backend/st_school/lessons.py
+    line: 362
+    when: the school has several years of ended terms; run_refunds runs every hour (and via POST /refunds/run)
+    effect: every participant never refunded (the great majority) is loaded again each run and entitlement() runs several queries for it; the run grows without bound and holds pg_advisory_xact_lock(1), blocking all timetable changes for its duration
+  - id: S2-8
+    severity: P2
+    kind: defect
+    title: An office-made application for a family that left does not clear left_on, so the family can be erased with its open application
+    file: backend/st_school/joining.py
+    line: 52
+    when: a family was marked left more than a year ago; the office adds a new application for it (POST /applications, by_family False), leaving it status new
+    effect: departed_since() returns left_on without looking at open applications when left_on is set, so the hourly erase_departed job deletes the family, child and the new application

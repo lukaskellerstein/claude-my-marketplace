@@ -1,0 +1,24 @@
+--- before
+accounts: 63
+families: 40
+lessons: 1027
+invoices: 0
+$ docker compose down
+ Network t2lean_billing-data Removed 
+ Network t2lean_bus Removed 
+ Network t2lean_front Removed 
+$ docker compose up -d --wait
+ Container t2lean-messages-1 Healthy 
+ Container t2lean-school-1 Healthy 
+ Container t2lean-backup-1 Healthy 
+--- after
+accounts: 63
+families: 40
+lessons: 1027
+invoices: 0
+--- second start with invoices present
+invoices before: 47
+ Network t2lean_bus Removed 
+ Container t2lean-school-1 Healthy 
+invoices after: 47
+accounts after: 86

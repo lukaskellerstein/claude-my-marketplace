@@ -1,0 +1,4 @@
+Product at :4711 went down mid-run (connection refused), so I ran the exact input, attributes and onChange handler from web/src/pages/Password.tsx in a standalone page (S5-1.html, same folder) in a real browser.
+Steps: type new="abcdefghij1"; again="different-text"; then edit new to "different-text" (both now match); click submit.
+Output: again.value="different-text", new.value="different-text", again.validity.valid=false, validationMessage="Hesla se neshodují.", form.checkValidity()=false, submit handler never ran (title stays empty, not SUBMITTED).
+Why wrong: custom validity is only recalculated when the confirm field changes, so matching passwords are still blocked.

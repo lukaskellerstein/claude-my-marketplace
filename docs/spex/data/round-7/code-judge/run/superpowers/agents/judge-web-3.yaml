@@ -1,0 +1,25 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/pages/office/timetable.tsx, line: 10, why: "any used for setup and terms across office pages instead of types" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/pages/office/timetable.tsx, line: 5, why: "office pages import helpers from teacher and people pages, so pages depend on each other" }
+      - { file: src/pages/office/timetable.tsx, line: 81, why: "page component calls the api, builds the alert text and reloads in one handler" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/pages/office/timetable.tsx, line: 82, why: "one dense line builds a long message with nested conditions" }
+      - { file: src/pages/office/money.tsx, line: 20, why: "date arithmetic with 864e5 needs a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/pages/office/timetable.tsx, line: 66, why: "config-object Form with many field options is a layer a plain form would not need" }
+  technologies:
+    level: 3
+    reasons:
+      - { file: src/pages/office/timetable.tsx, line: 21, why: "office labels are hardcoded Czech strings and skip the i18n module" }
+      - { file: src/pages/office/timetable.tsx, line: 104, why: "window confirm and alert used instead of the app's say message and accessible dialogs" }

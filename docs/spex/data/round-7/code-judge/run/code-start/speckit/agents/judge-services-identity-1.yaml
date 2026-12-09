@@ -1,0 +1,24 @@
+unit: services/identity
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/cli/director.py, line: 20, why: "account lookup by kind=staff and email repeated in several modules" }
+      - { file: app/events/families.py, line: 37, why: "tuple assignment style mixed with separate assignment on the next line" }
+  solid:
+    level: 3
+    reasons:
+      - { file: app/api/auth.py, line: 108, why: "route handler holds throttling and credential logic and opens its own transaction" }
+      - { file: app/api/accounts.py, line: 10, why: "imports public from the auth router module; shared serializer lives in a route file" }
+      - { file: app/main.py, line: 42, why: "build wires bus handlers and an outbox hook that reaches into shared.outbox internals" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/api/auth.py, line: 96, why: "use_link hook and application_confirmed branch hidden in app.state, needs a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/events/applications.py, line: 13, why: "closure factories and app.state hook add indirection" }
+  technologies:
+    level: 5
+    reasons: []

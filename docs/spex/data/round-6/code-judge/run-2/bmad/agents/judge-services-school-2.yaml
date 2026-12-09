@@ -1,0 +1,35 @@
+unit: services/school
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/placement.py, line: 677, why: "the group-or-enrolment lesson owner expression is written again here, as in placement.py line 235 and lessons.py lines 614 and 810" }
+      - { file: app/office_api.py, line: 17, why: "the private helper _found is imported across modules, so the underscore naming is not kept" }
+      - { file: app/placement.py, line: 698, why: "formats times with strftime inline as many modules do, although a shared _hhmm helper exists in api.py" }
+  solid:
+    level: 3
+    reasons:
+      - { file: app/joining.py, line: 15, why: "domain code imports private helpers from the HTTP router module api, so dependencies point from rule to detail" }
+      - { file: app/api.py, line: 221, why: "a function-local import of lessons works around a circle between the router module and the domain modules" }
+      - { file: app/privacy.py, line: 191, why: "domain code imports the router module office_api to make a family leave" }
+      - { file: app/office_api.py, line: 623, why: "the rules for a family leaving live inside a route handler, not in a domain module" }
+      - { file: app/lessons.py, line: 748, why: "the lessons module also builds enrolment and term events with translated term names, besides lesson rows, cancelling, marking and month closing" }
+      - { file: app/api.py, line: 1, why: "one router file does school years, breaks, buildings, rooms, courses, prices and teachers" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: app/timetable.py, line: 317, why: "_bookings is about 200 lines with nested helpers and many ignore flags, gathering every kind of occupation in one pass" }
+      - { file: app/timetable.py, line: 603, why: "place takes about twenty parameters whose interplay (group_id, new_group, new_lesson, trial) needs a second read" }
+      - { file: app/lessons.py, line: 593, why: "_add_missing creates lessons, records clashes, notifies and also joins group members, with nested predicates" }
+      - { file: app/placement.py, line: 1, why: "the module named placement changes and ends placements, while timetable.py calls itself the one placement module and holds place()" }
+      - { file: app/placement.py, line: 161, why: "_record unpacks a single keyword argument into a column name and key, which hides what the caller passes" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/timetable.py, line: 623, why: "concerts is a three-state flag whose default is derived from other flags, one more switch on an already wide interface" }
+      - { file: app/placement.py, line: 159, why: "a generic **owner with getattr serves only two fixed owners, group or enrolment" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: app/api.py, line: 254, why: "endpoints return hand-built dicts with no response models, unlike the way FastAPI documents typed responses" }
+      - { file: app/lessons.py, line: 93, why: "rows are built with repeated session.get lookups for each lesson instead of SQLAlchemy relationships or joins" }

@@ -1,0 +1,14 @@
+cmd: PYTHONPATH=tests pytest -s evidence/defects/h/test_repro.py -k test_s2_2
+FAMILIES BEFORE: [('Anna', [{'id': '372ca9d9-cbf6-4208-88a6-28faf1b82af0', 'family_id': '4b7808f4-98dc-44ae-be26-6f2ed3a1465f', 'first_name': 'Anna', 'last_name': 'X', 'birth_date': '2016-03-01', 'photo_consent': None}]), ('Ben', [{'id': '688f08c7-01a1-415b-a081-b1474a4ab4b1', 'family_id': 'c080ab6c-6a2b-486b-a31e-784acd16e508', 'first_name': 'Ben', 'last_name': 'X', 'birth_date': '2015-03-01', 'photo_consent': None}]), ('Cyril', [{'id': 'a5c68247-f16b-4926-83b0-707e903e65b6', 'family_id': '11ca3d35-d5f7-4ba0-b268-fb028207ee73', 'first_name': 'Cyril', 'last_name': 'X', 'birth_date': '2014-03-01', 'photo_consent': None}]), ('Dan', [{'id': '4abe9f1e-ace3-4f3a-9e33-5016edefbfc7', 'family_id': 'd36eb6f3-5ac8-43e6-87e7-2d884705ea80', 'first_name': 'Dan', 'last_name': 'X', 'birth_date': '2008-03-01', 'photo_consent': None}])]
+VICTIM EMAIL: anna@example.test
+APPLY: {'status': 'received'}
+VICTIM FAMILY STUDENTS AFTER: ['Bogus', 'Anna']
+APPLICATIONS: [('Bogus Child', True)]
+family.saved events: 5  parent.invite: [{'email': 'anna@example.test'}]
+.
+=============================== warnings summary ===============================
+.venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 deselected, 1 warning in 0.56s
+WHY WRONG: an anonymous /public/apply with a victim's email (anna@example.test) added invented child 'Bogus' to Anna's family, created an application, announced family.saved and published parent.invite to the victim.

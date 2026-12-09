@@ -1,0 +1,11 @@
+findings:
+  - id: S5-1
+    shown: true
+    severity: P2
+    how: PATCH /groups/{id} with a new start time makes the trial_booked application's trial become None; the visitor's trial lesson is gone from the new lessons
+    evidence: evidence/defects/S5-1.txt
+  - id: S5-2
+    shown: true
+    severity: P2
+    how: journal.apply_months after a make-up booking exists in the closed month raises ForeignKeyViolation on makeup_booking.original_id, month not restored
+    evidence: evidence/defects/S5-2.txt

@@ -1,0 +1,17 @@
+commands:
+  install: null
+  start: { cmd: docker compose up -d, file: README.md, line: 16, url: 'http://localhost:8080' }
+  test: { cmd: ./songthrush test, file: README.md, line: 128 }
+lines:
+  truth:
+    level: 4
+    reasons:
+      - { doc: docs/superpowers/plans/2026-12-03-songthrush.md, doc_line: 37, why: "the plan lists st_school jobs.py and cli.py (and line 38 st_billing jobs.py and cli.py); none of these files exist" }
+      - { doc: docs/superpowers/plans/2026-12-03-songthrush.md, doc_line: 46, code: backend/st_identity/service.py, code_line: 123, why: "signin.link_requested is documented as {email, link}; the code also sends family_id and language" }
+      - { doc: docs/superpowers/plans/2026-12-03-songthrush.md, doc_line: 84, why: "the plan names tests test_billing_*.py; there is a single backend/tests/test_billing.py" }
+  architecture:
+    level: 4
+    reasons:
+      - { doc: docs/superpowers/plans/2026-12-03-songthrush.md, doc_line: 49, code: backend/st_messages/handlers.py, code_line: 62, why: "year.saved is documented as school to billing only; messages consumes it too" }
+      - { doc: docs/superpowers/plans/2026-12-03-songthrush.md, doc_line: 55, code: backend/st_messages/handlers.py, code_line: 64, why: "the event list omits reenrolment.asked and place.lapsed, which school sends to messages" }
+  history: { level: 0, reasons: [] }

@@ -1,0 +1,22 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Money.tsx, line: 100, why: "list key is the array index" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Money.tsx, line: 1, why: "one 523-line module holds invoicing, invoices, bank, payments, unpaid and refunds" }
+      - { file: src/pages/office/Money.tsx, line: 41, why: "preview component mixes confirm dialog, posting and selection state" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Money.tsx, line: 126, why: "term fallback logic with magic 45 days needs a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/lib/errors.ts, line: 22, why: "large bilingual message tables on a staff UI that is Czech only" }
+  technologies:
+    level: 5
+    reasons: []

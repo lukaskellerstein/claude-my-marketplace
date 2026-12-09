@@ -1,0 +1,25 @@
+unit: ops
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: e2e.py, line: 95, why: "needless generator wrapping setup[teachers]" }
+      - { file: backup/restore.sh, line: 5, why: "service list and db user repeated from backup.sh" }
+  solid:
+    level: 4
+    reasons:
+      - { file: backup/restore.sh, line: 11, why: "host rule differs from backup.sh, which honours the env host override" }
+      - { file: e2e.py, line: 66, why: "one top-level script mixes client, helpers and every scenario" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: e2e.py, line: 94, why: "triple nested search loop with repeated break checks is hard to follow" }
+      - { file: e2e.py, line: 117, why: "wait lambda uses a tuple for side effect and a second filter; needs a second read" }
+      - { file: e2e.py, line: 127, why: "wait lambda calls the preview endpoint twice" }
+  simple:
+    level: 4
+    reasons:
+      - { file: e2e.py, line: 156, why: "nested retry loops over offsets and rooms could be one helper" }
+  technologies:
+    level: 5
+    reasons: []

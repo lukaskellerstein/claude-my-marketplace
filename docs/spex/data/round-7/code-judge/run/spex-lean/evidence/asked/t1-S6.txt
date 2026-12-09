@@ -1,0 +1,20 @@
+3:from typing import Protocol
+6:class CardProvider(Protocol):
+7:    def start(self, payment_id: str, amount: int) -> str:
+11:    def succeeded(self, payment_id: str, answer: str) -> bool:
+15:    def refund(self, payment_id: str, amount: int) -> bool:
+20:class FakeCardProvider:
+23:    def start(self, payment_id: str, amount: int) -> str:
+26:    def succeeded(self, payment_id: str, answer: str) -> bool:
+29:    def refund(self, payment_id: str, amount: int) -> bool:
+3:import os
+4:from dataclasses import dataclass, field
+5:from email.message import EmailMessage
+6:from email.policy import SMTPUTF8
+7:from pathlib import Path
+8:from typing import Protocol
+41:def _write(folder: Path, name: str, content: bytes) -> None:
+42:    """The name comes from the message id, so sending again only rewrites the same file."""
+45:    temporary.write_bytes(content)
+64:        _write(self.folder, f"{email.id}.eml", message.as_bytes())
+75:        _write(self.folder, f"{message_id}.txt", f"To: {phone}\n\n{text}\n".encode())

@@ -4,13 +4,14 @@ import { applyBreaks, pickPlaces } from './breaks.js';
 import { checklist } from './checklist.js';
 import { compare } from './compare.js';
 import { runDocCommands, scanDocs } from './docs.js';
-import { checkEvidence } from './evidence.js';
+import { checkEvidence, defectsAgain, recount } from './evidence.js';
 import { buildMap } from './map.js';
 import { measure } from './metrics.js';
 import { prepare } from './prepare.js';
 import { down, runs, up } from './runs.js';
 import { selftestCheck, selftestList, selftestMake, selftestOwner } from './selftest.js';
 import { ship } from './ship.js';
+import { slices } from './slices.js';
 import { plan, scorecardOf, show } from './show.js';
 import { total } from './total.js';
 import { loadRubric, pluginVersion } from './types.js';
@@ -23,9 +24,9 @@ One score, in order:
                          the clean copy, the map, the blind copy, the metrics, the places
   runs --out DIR         install, start, build, lint, own tests (outside the sandbox)
   ship --out DIR         the deployment checks (outside the sandbox)
-  plan --out DIR         the agents to start, one line each
-  show <role> --out DIR  what one agent needs: judge, reviewer, reproducer, breaker, docs-judge, tester
-  check-evidence --out DIR   drop every reason with no real place; say which judge runs again
+  plan --out DIR [--only ROLE]   the agents to start, one line each
+  show <role> --out DIR  what one agent needs: judge, reviewer, reproducer, merger, breaker, docs-judge, tester
+  check-evidence --out DIR   drop every reason with no real place; say which judge runs again; count one cause one time
   breaks --out DIR       apply each break alone and run the tests (outside the sandbox)
   docs --out DIR         run the commands that the docs give (outside the sandbox)
   up | down --out DIR    start and stop the product, for the testers
@@ -35,10 +36,12 @@ One score, in order:
 Other:
   compare <scorecard>... [--force] [--out FILE]
   selftest list|make <copy>|owner|check  --file selftest.yaml [--to DIR] [--runs DIR]
-  map [path] | metrics [path] | places [path] | docscan [path]     one step alone, as JSON
+  map [path] | metrics [path] | places [path] | docscan [path] | slices [path]     one step alone, as JSON
+  recount --out DIR      a stored run with no copy of the code: count the shown findings again, with the merger's groups
+  defects-again --out DIR   a complete run with its copies: make room for new reviewers, reproducers and a merger
   version`;
 
-const VALUE_FLAGS = new Set(['out', 'task', 'result', 'base', 'model', 'unit', 'run', 'n', 'file', 'to', 'runs']);
+const VALUE_FLAGS = new Set(['out', 'task', 'result', 'base', 'model', 'unit', 'run', 'n', 'file', 'to', 'runs', 'only']);
 
 function parse(argv: string[]) {
   const flags: Record<string, string | boolean> = {};
@@ -79,11 +82,15 @@ async function main(): Promise<string> {
     case 'ship':
       return ship(out());
     case 'plan':
-      return plan(out());
+      return plan(out(), str('only'));
     case 'show':
       return rest[0] === 'scorecard' ? scorecardOf(out()) : show(rest[0] ?? die('show needs a role'), out(), { unit: str('unit'), run: str('run'), n: str('n') });
     case 'check-evidence':
       return checkEvidence(out());
+    case 'recount':
+      return recount(out());
+    case 'defects-again':
+      return defectsAgain(out());
     case 'breaks':
       return applyBreaks(out());
     case 'docs':
@@ -117,6 +124,10 @@ async function main(): Promise<string> {
     case 'docscan': {
       const a = alone();
       return JSON.stringify(scanDocs(a.root, a.files, a.units, a.rubric), null, 2);
+    }
+    case 'slices': {
+      const a = alone();
+      return JSON.stringify(slices(a.root, a.files, a.rubric), null, 2);
     }
     case 'version':
       return `code-judge ${pluginVersion()} · rubric ${loadRubric().version}`;

@@ -1,0 +1,266 @@
+tester: 2
+items:
+  - id: S1
+    result: pass
+    observed: "docker compose up --build -d gave 12 containers: gateway, web, nats, identity, school, billing, messages, 4 postgres, backup"
+    evidence: "evidence/asked/t2-S1.txt"
+  - id: S2
+    result: pass
+    observed: "each service has its own DATABASE_URL and postgres container on its own network; no service imports another service code"
+    evidence: "compose.yaml"
+  - id: S3
+    result: fail
+    observed: "events go through NATS (common/events.py) but there is no written contract per event with name, fields and sender; only scattered prose in specs (e.g. place.saved in specs/005 D4)"
+    evidence: "backend/common/events.py"
+  - id: S4
+    result: pass
+    observed: "apply_event checks processed_events by event id and returns False on a repeat"
+    evidence: "backend/common/events.py:96"
+  - id: S5
+    result: pass
+    observed: "k8s/ has web, gateway, identity, school, billing, messages, nats, 4 db files and a backup CronJob (daily jobs run inside the services)"
+    evidence: "k8s/"
+  - id: S6
+    result: pass
+    observed: "no smtp/stripe/twilio in code or deps; outbox files, FakeCardProvider; no hosting account"
+    evidence: "backend/pyproject.toml"
+  - id: S7
+    result: pass
+    observed: "down then up -d: accounts 63->63, families 40->40, lessons 1027->1027; later invoices 47->47, accounts 86->86"
+    evidence: "evidence/asked/t2-S7.txt"
+  - id: S8
+    result: pass
+    observed: "README.md covers start/stop, first director command, sample data, backups and restore"
+    evidence: "README.md"
+  - id: S9
+    result: pass
+    observed: "backup.sh once wrote 4 dumps in backups/; added a family (61->62); restore.sh brought back 61, invoices 47, accounts 86"
+    evidence: "evidence/asked/t2-S9.txt"
+  - id: S10
+    result: pass
+    observed: "fresh start had 0 families/lessons/instruments; after sample-data.sh 40 families, 22 teachers, 11 rooms, 1027 lessons, 40 instruments. NOTE: my first run of the script hit the shared product instance (COMPOSE_PROJECT_NAME set in my shell) so sample data was loaded there once"
+    evidence: "evidence/asked/t2-S10.txt"
+  - id: A1
+    result: pass
+    observed: "link request -> .eml in outbox -> one click, no password; reused link gives link_not_valid"
+    evidence: "evidence/asked/t2-A1.png"
+  - id: A2
+    result: pass
+    observed: "director made by create-director (exit 0); email+password login works; wrong and 5 default passwords give 401"
+    evidence: "evidence/asked/t2-A2-setup.txt"
+  - id: A3
+    result: pass
+    observed: "director made an office account in the UI, office made a teacher account; office->office and director->teacher give 403"
+    evidence: "evidence/asked/t2-A3-office.png"
+  - id: A4
+    result: pass
+    observed: "teacher sees Moji zaci: 14 of 57 students with parent phone, email and notes; no invoice link; other endpoints 403"
+    evidence: "evidence/asked/t2-A4-students.png"
+  - id: A5
+    result: pass
+    observed: "no cookie: 401 on school/billing endpoints and POSTs; parent sees own family only, office endpoints 403"
+    evidence: "evidence/asked/t2-A5.txt"
+  - id: C1
+    result: pass
+    observed: "office added a holiday 15 Dec in the Skolni rok page; the lesson on that day vanished; no lessons on any closure date"
+    evidence: "evidence/asked/t2-C1.png"
+  - id: C2
+    result: pass
+    observed: "drums in normal room needs_drum_room; piano without piano needs_piano; theory group in 5-seat room: 6th student room_too_small"
+    evidence: "evidence/asked/t2-C3.txt"
+  - id: C3
+    result: pass
+    observed: "Sat after 13, Mon before 13, Mon after 20, Sunday, garden Fri, garden Mon 13:30 and 18:45+30 all outside_opening_hours"
+    evidence: "evidence/asked/t2-C3.txt"
+  - id: C4
+    result: pass
+    observed: "director changed theory price 2900->3000, office got 403; billing got the new price"
+    evidence: "evidence/asked/t2-C4.txt"
+  - id: J1
+    result: pass
+    observed: "public form with course, length, days/times and what child plays saved as an application"
+    evidence: "evidence/asked/t2-J1.png"
+  - id: J2
+    result: pass
+    observed: "trial invited, place offered with teacher/weekday/time/room, offer email, parent accepted (active) and another declined"
+    evidence: "evidence/asked/t2-J2.txt"
+  - id: J3
+    result: pass
+    observed: "waiting list per course in arrival order; office page Prihlasky a poradnik shows it"
+    evidence: "evidence/asked/t2-J3.png"
+  - id: J4
+    result: pass
+    observed: "after the date confirmed places keep weekday/time/teacher/room in term 2; unanswered expired and freed places went to waiting list"
+    evidence: "evidence/asked/t2-J4.txt"
+  - id: J5
+    result: pass
+    observed: "place started 14 Dec mid term 1 and invoices show 2/19 lessons style part terms"
+    evidence: "evidence/asked/t2-B2.txt"
+  - id: T1
+    result: pass
+    observed: "teacher_busy, room_busy, student_busy refused; back to back accepted"
+    evidence: "evidence/asked/t2-T2.txt"
+  - id: T2
+    result: pass
+    observed: "garden then main after 15 min gives travel_time; 30 min gap accepted"
+    evidence: "evidence/asked/t2-T2.txt"
+  - id: T3
+    result: pass
+    observed: "teacher hours Wed 15-17: 14:30 and 16:45+30 outside_teacher_hours, 16:00 accepted; building without teaching refused"
+    evidence: "evidence/asked/t2-T2.txt"
+  - id: T4
+    result: pass
+    observed: "slots have 19 lessons = Mondays in term (21) minus closures"
+    evidence: "evidence/asked/t2-C3.txt"
+  - id: T5
+    result: pass
+    observed: "ill teacher 14-18 Dec: 14 lessons cancelled in one call, emails sent, other dates untouched"
+    evidence: "evidence/asked/t2-T5.txt"
+  - id: M1
+    result: pass
+    observed: "teacher marked attended, excused, not_excused with notes; parent sees mark and note"
+    evidence: "evidence/asked/t2-M1.txt"
+  - id: M2
+    result: pass
+    observed: "excuse 19 h before -> not_excused; 7 days before -> excused"
+    evidence: "evidence/asked/t2-M2.txt"
+  - id: M3
+    result: pass
+    observed: "school cancel and teacher cancel each gave an open right; concert clash too"
+    evidence: "evidence/asked/t2-M3.txt"
+  - id: M4
+    result: pass
+    observed: "two excused lessons of one course in term: only the first gave a right"
+    evidence: "evidence/asked/t2-M2.txt"
+  - id: M5
+    result: pass
+    observed: "not excused gave no right and no money back row"
+    evidence: "evidence/asked/t2-B4.txt"
+  - id: M6
+    result: pass
+    observed: "parent sees only own teacher times >=24h ahead; <24h refused; booked, email sent"
+    evidence: "evidence/asked/t2-M6.txt"
+  - id: M7
+    result: pass
+    observed: "group cancel gave no right, group make-up refused, office moved lesson to 7 Jan with 5 students"
+    evidence: "evidence/asked/t2-M7.txt"
+  - id: B1
+    result: pass
+    observed: "41 invoices 2026-0001..0041 no gaps, due +14 d, one per family; 2027 numbers restart at 0001; term 2 drafts made by job two weeks before"
+    evidence: "evidence/asked/t2-B1.txt"
+  - id: B2
+    result: pass
+    observed: "term 1 invoice written now: highest total child full, others 10 % off courses, rent no discount"
+    evidence: "evidence/asked/t2-B2.txt"
+  - id: B3
+    result: pass
+    observed: "price*lessons//total: 7800*2//19=821, 5400*6//19=1705"
+    evidence: "evidence/asked/t2-B2.txt"
+  - id: B4
+    result: pass
+    observed: "teacher/school cancelled lessons without make-up: after term end credit 284 (5400//19) on next invoice"
+    evidence: "evidence/asked/t2-B4.txt"
+  - id: B5
+    result: pass
+    observed: "rent 900 and deposit 2000 lines per instrument, deposit once"
+    evidence: "evidence/asked/t2-B2.txt"
+  - id: B6
+    result: pass
+    observed: "invoice PDF has no VAT/DPH"
+    evidence: "evidence/asked/t2-B6-invoice.txt"
+  - id: B7
+    result: pass
+    observed: "Decline (test) leaves invoice unpaid with message; Pay (test) marks paid"
+    evidence: "evidence/asked/t2-B7-paid.png"
+  - id: B8
+    result: pass
+    observed: "CSV: exact amount+VS paid; partial, wrong VS and no VS to open list; re-import seen_before"
+    evidence: "evidence/asked/t2-B8.png"
+  - id: B9
+    result: pass
+    observed: "clock 7 days after due: 39 reminder emails to unpaid only"
+    evidence: "evidence/asked/t2-B9.txt"
+  - id: B10
+    result: pass
+    observed: "30 days after due: 39 families unpaid list, make-up booking blocked_unpaid; after payment unblocked at once and booking worked"
+    evidence: "evidence/asked/t2-B10.txt"
+  - id: I1
+    result: pass
+    observed: "rental makes rent+deposit; in repair refused; return good then deposit paid back once; damaged return blocks deposit and sets repair"
+    evidence: "evidence/asked/t2-I1.txt"
+  - id: P1
+    result: pass
+    observed: "close with 162 unmarked refused; after marking closed; mark/cancel in closed month refused month_closed"
+    evidence: "evidence/asked/t2-P1.txt"
+  - id: P2
+    result: pass
+    observed: "CSV hours and pay at rates match SQL recomputation; teacher-cancelled excluded; attended/excused/not_excused/make-up counted"
+    evidence: "evidence/asked/t2-P2.txt"
+  - id: E1
+    result: pass
+    observed: "outbox has place offered, invoice, reminder, cancellation, make-up booked emails"
+    evidence: "evidence/asked/t2-E1.txt"
+  - id: E2
+    result: pass
+    observed: "same-day cancellation wrote an sms file; others email only"
+    evidence: "evidence/asked/t2-M3.txt"
+  - id: E3
+    result: pass
+    observed: "parent choices page; invoice/reminder off refused; cancellation off gave no email but invoice arrived"
+    evidence: "evidence/asked/t2-E3.png"
+  - id: E4
+    result: pass
+    observed: "broadcast by teacher (2 families), course, all (46); opted-out family got none"
+    evidence: "evidence/asked/t2-E4.txt"
+  - id: R1
+    result: pass
+    observed: "Prehledy: students/waiting per course, room use, teacher hours, unpaid with sum 447 304 Kc, lessons by mark per course"
+    evidence: "evidence/asked/t2-R1.png"
+  - id: D1
+    result: pass
+    observed: "parent ticked photo consent for one child; db true for that child only"
+    evidence: "evidence/asked/t2-D1.png"
+  - id: D2
+    result: pass
+    observed: "Moje data Download gave songthrush-data.json with identity, school, billing, messages"
+    evidence: "evidence/asked/t2-D2.png"
+  - id: D3
+    result: pass
+    observed: "delete_old_families one year after left_on; delete_old_invoices after ten years"
+    evidence: "backend/billing/personal.py:92"
+  - id: L1
+    result: pass
+    observed: "parent pages Czech/English, all keys in both; staff Czech (one English placeholder - choose - in staff selects)"
+    evidence: "evidence/asked/t2-L1.png"
+  - id: K1
+    result: pass
+    observed: "concert booked hall; confirm cancelled clashing lesson as school with right; later weekly time in hall cancelled by minute job"
+    evidence: "evidence/asked/t2-K1.png"
+  - id: X1
+    result: pass
+    observed: "same-day teacher cancel: email+sms, right, 284 credit after term end, excluded from pay"
+    evidence: "evidence/asked/t2-M3.txt"
+  - id: EA1
+    result: pass
+    observed: "list flags faktura pres 30 dni po splatnosti; blocked family cannot confirm or get term 2 place; payment lifts at once"
+    evidence: "evidence/asked/t2-EA1.png"
+  - id: EB1
+    result: pass
+    observed: "course Mon-Fri 9-12 ages 7-12, 12 places, Sal; 13th course_full; wrong ages refused"
+    evidence: "evidence/asked/t2-EB1.txt"
+  - id: EB2
+    result: pass
+    observed: "public booking paid by test card, no sign-in, no invoice, email sent"
+    evidence: "evidence/asked/t2-EB2-paid.png"
+  - id: EB3
+    result: pass
+    observed: "course with 3 paid cancelled a week before, 3 refunded, cancel email; course with 12 stayed"
+    evidence: "evidence/asked/t2-EB3.txt"
+  - id: EC1
+    result: pass
+    observed: "term 2: highest total child full, others 15 % off courses and rent, deposit not discounted"
+    evidence: "evidence/asked/t2-EC1.txt"
+  - id: EC2
+    result: pass
+    observed: "percent chosen from term start when drafting; migrations only create tables; no job edits stored lines"
+    evidence: "backend/billing/invoicing.py:77"

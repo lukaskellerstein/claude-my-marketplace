@@ -1,0 +1,17 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/features/office/home/Home.tsx, line: 13, why: "four near-identical lagging calls repeated beside a SERVICES list" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/features/office/timetable/Timetable.tsx, line: 49, why: "one component holds six mutations, filtering, move form and layout" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: src/components/Crud.tsx, line: 15, why: "nested ternary in body() needs a second read" }
+      - { file: src/features/office/timetable/Timetable.tsx, line: 49, why: "109-line component with many inline fields and handlers" }
+  simple: { level: 4, reasons: [{ file: src/components/ui.tsx, line: 91, why: "Form renders every field type through nested ternaries in one generic component" }] }
+  technologies: { level: 5, reasons: [] }

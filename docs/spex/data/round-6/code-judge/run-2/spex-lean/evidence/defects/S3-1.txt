@@ -1,0 +1,7 @@
+command: clean/backend/.venv/bin/python h/s1s4.py (in-process World/TestClient from backend/tests)
+== S3-1
+Anna place 460af7d3-f633-4964-b748-d5785c7b9fa1 active slot 9625e43b-16a2-4678-b17b-b0d97da4fc04
+end -> ended 2026-10-01
+Ben joins same individual slot: active 2026-09-01
+{'id': 'c379c7b7-fd8b-4dc1-b400-e638450abfdd', 'date': '2026-09-07', 'start': '14:00', 'end': '14:45', 'minutes': 45, 'kind': 'regular', 'status': 'planned', 'course_cs': 'violin', 'course_en': 'violin', 'course_kind': 'individual', 'teacher_id': 't1-id', 'teacher': 'T1', 'room_id': '13b39792-e2f6-4b95-80cb-a51ceaaf647b', 'room': 'plain', 'building': 'main', 'students': [{'student_id': '0d74742e-aa3d-4c38-a4bf-235a2e14530c', 'name': 'Anna X', 'mark': None, 'note': '', 'excused_at': None}, {'student_id': 'c68970ea-6e08-4ccc-a39e-0637229d3303', 'name': 'Ben X', 'mark': None, 'note': '', 'excused_at': None}]}
+WRONG: Anna's place ends 2026-10-01 but Ben was added from 2026-09-01 to the same individual lesson on 2026-09-07; one individual lesson has two students.

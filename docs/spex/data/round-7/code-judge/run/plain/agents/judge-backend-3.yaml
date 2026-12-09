@@ -1,0 +1,24 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: school/school_app/routes/office.py, line: 3, why: "date imported twice, as date and as Day" }
+      - { file: billing/billing_app/routes.py, line: 25, why: "a get helper copied from school timetable.get instead of shared" }
+  solid:
+    level: 4
+    reasons:
+      - { file: school/school_app/routes/office.py, line: 1, why: "one 700 line router holds places, terms, families, joining, timetable, concerts, summer" }
+      - { file: billing/billing_app/routes.py, line: 32, why: "views and queries live in the route module beside endpoints" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: billing/billing_app/routes.py, line: 52, why: "dense one-line dict views, odd spacing, hard to scan" }
+  simple:
+    level: 4
+    reasons:
+      - { file: school/school_app/routes/office.py, line: 25, why: "many near-identical body models for one screen" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: school/school_app/routes/office.py, line: 5, why: "nats-py is declared but no file uses it" }

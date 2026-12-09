@@ -1,0 +1,21 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/i18n.tsx, line: 10, why: "staff screens hardcode Czech strings while staff.* keys also exist in locale files: two styles for text" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/staff/Timetable.tsx, line: 48, why: "one component holds week view, lesson detail, placement, groups and slot list" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/staff/Timetable.tsx, line: 114, why: "dense inline mapping of fields and long one-line JSX needs a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/ui.tsx, line: 20, why: "error text lookup probes both parent and staff key prefixes in the cs file" }
+  technologies:
+    level: 5
+    reasons: []

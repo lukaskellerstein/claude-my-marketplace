@@ -1,0 +1,88 @@
+{
+  "units": [
+    {
+      "path": ".",
+      "adapter": "generic",
+      "kind": "unknown",
+      "stack": {
+        "language": ".sh",
+        "frameworks": [],
+        "data": [],
+        "dependencies": []
+      },
+      "codeLines": 106,
+      "testLines": 234,
+      "share": 0.008130704916775332
+    },
+    {
+      "path": "backend",
+      "adapter": "python",
+      "kind": "api",
+      "stack": {
+        "language": "Python",
+        "frameworks": [
+          "fastapi"
+        ],
+        "data": [
+          "sqlalchemy",
+          "psycopg"
+        ],
+        "dependencies": [
+          "fastapi",
+          "uvicorn",
+          "sqlalchemy",
+          "psycopg",
+          "alembic",
+          "nats-py",
+          "pyjwt",
+          "python-multipart",
+          "tzdata"
+        ]
+      },
+      "codeLines": 6066,
+      "testLines": 829,
+      "share": 0.4652910945769732
+    },
+    {
+      "path": "gateway",
+      "adapter": "generic",
+      "kind": "infra",
+      "stack": {
+        "language": "unknown",
+        "frameworks": [],
+        "data": [],
+        "dependencies": []
+      },
+      "codeLines": 0,
+      "testLines": 0,
+      "share": 0
+    },
+    {
+      "path": "web",
+      "adapter": "node",
+      "kind": "ui",
+      "stack": {
+        "language": "TypeScript",
+        "frameworks": [
+          "react",
+          "react-dom"
+        ],
+        "data": [],
+        "dependencies": [
+          "react",
+          "react-dom",
+          "react-router-dom",
+          "@types/react",
+          "@types/react-dom",
+          "@vitejs/plugin-react",
+          "typescript",
+          "vite"
+        ],
+        "runtime": "Node >=22.12"
+      },
+      "codeLines": 6865,
+      "testLines": 0,
+      "share": 0.5265782005062515
+    }
+  ]
+}

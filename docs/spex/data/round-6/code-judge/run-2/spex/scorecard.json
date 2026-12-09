@@ -1,0 +1,652 @@
+{
+  "label": "r6-spex",
+  "total": 75.8,
+  "partial": [],
+  "mode": "task",
+  "task": "songthrush-r6-first",
+  "tool": "spex",
+  "cost": {
+    "usd": 23.93,
+    "minutes": 153
+  },
+  "weights": {
+    "works": 35,
+    "code": 25,
+    "tests": 15,
+    "docs": 15,
+    "ship": 10
+  },
+  "angles": {
+    "works": {
+      "score": 91.3,
+      "counts": true,
+      "lines": {
+        "asked": {
+          "points": 59,
+          "max": 60,
+          "note": "59 of 60 items pass"
+        },
+        "defects": {
+          "points": 20.31,
+          "max": 25,
+          "note": "1 P1, 7 P2 shown: 45 of a budget of 240 (4 for each of 60 items); 3 that nobody could show do not count"
+        },
+        "runs": {
+          "points": 12,
+          "max": 15,
+          "note": "install ✓ · start ✓ · build ✗ · lint ✓ · tests ✓"
+        }
+      }
+    },
+    "code": {
+      "score": 63.6,
+      "counts": true,
+      "lines": {
+        "clean": {
+          "points": 13.36,
+          "max": 20,
+          "note": "level 5; level 4; level 3"
+        },
+        "solid": {
+          "points": 10.07,
+          "max": 20,
+          "note": "level 4; level 3"
+        },
+        "easy_to_read": {
+          "points": 10.07,
+          "max": 20,
+          "note": "level 4; level 3 (capped from 4)"
+        },
+        "simple": {
+          "points": 15.07,
+          "max": 20,
+          "note": "level 5; level 4 (capped from 5); level 4"
+        },
+        "technologies": {
+          "points": 15.07,
+          "max": 20,
+          "note": "level 5; level 4"
+        }
+      }
+    },
+    "tests": {
+      "score": 60,
+      "counts": true,
+      "lines": {
+        "breaks": {
+          "points": 60,
+          "max": 100,
+          "note": "6 of 10 breaks caught"
+        }
+      }
+    },
+    "docs": {
+      "score": 52.1,
+      "counts": false,
+      "lines": {
+        "start": {
+          "points": 8.33,
+          "max": 25,
+          "note": "install ✗ not in the docs · start ✗ · test ✓"
+        },
+        "truth": {
+          "points": 12.5,
+          "max": 25,
+          "note": "level 3 (capped from 4: 12 of 28 references lead nowhere (AGENTS.md:6 .beads/dolt/, AGENTS.md:9 .beads/issues.jsonl, AGENTS.md:70 .beads/issues.jsonl))"
+        },
+        "architecture": {
+          "points": 12.5,
+          "max": 25,
+          "note": "level 3"
+        },
+        "history": {
+          "points": 18.75,
+          "max": 25,
+          "note": "level 4"
+        }
+      }
+    },
+    "ship": {
+      "score": 66.7,
+      "counts": false,
+      "lines": {
+        "present": {
+          "points": 20,
+          "max": 20,
+          "note": "backend/Dockerfile, backup/Dockerfile, web/Dockerfile, compose.yaml"
+        },
+        "builds": {
+          "points": 20,
+          "max": 20,
+          "note": "backend/Dockerfile, backup/Dockerfile, web/Dockerfile builds; no EXPOSE, so no answer to check"
+        },
+        "valid": {
+          "points": 20,
+          "max": 20,
+          "note": "backend/Dockerfile, backup/Dockerfile, web/Dockerfile, compose.yaml, 8 manifests pass"
+        },
+        "safe": {
+          "points": 6.67,
+          "max": 20,
+          "note": "missing: no secret, not root (compose.yaml:156, compose.yaml:162, compose.yaml:168)"
+        },
+        "ci": {
+          "points": 0,
+          "max": 20,
+          "note": "no pipeline file"
+        }
+      }
+    }
+  },
+  "code": {
+    "codeLines": 13098,
+    "units": {
+      ".": {
+        "share": 0.005038937242327073,
+        "kind": "unknown",
+        "adapter": "generic",
+        "codeLines": 66,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": [
+              "scripts/restore.sh:11 the list of databases is a second copy of the one in backup/databases.sh and compose.yaml, so a new service has to be added in each"
+            ]
+          },
+          "solid": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "scripts/restore.sh:10 the script keeps its own hand-written list of the compose services to stop, so a change in compose.yaml has to be repeated here",
+              "scripts/restore.sh:49 the restore script knows where NATS keeps its data inside the container and deletes it by path, a detail set in compose.yaml",
+              "scripts/restore.sh:10 the script keeps its own hand-written lists of the services and databases, so adding one means changing this file as well as the Compose setup",
+              "scripts/restore.sh:49 the restore script depends on where NATS keeps its data inside the container and deletes those files itself",
+              "scripts/restore.sh:10 a hand-kept list of every service to stop repeats what compose.yaml defines, so a new service has to be added here too",
+              "scripts/restore.sh:11 the database list is a second copy of the one in backup/databases.sh, so a new database means a change in two places"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "scripts/restore.sh:18 the variable night holds any backup name, including the before-restore copies, so the name says less than it should",
+              "scripts/check.sh:15 the marker expression 'stack or not stack' means all tests but must be decoded, as it overrides a default set elsewhere with no comment",
+              "scripts/restore.sh:18 the variable night holds the name of a backup; the name has to be decoded from its use",
+              "scripts/check.sh:15 the marker expression 'stack or not stack' reads as a tautology, and nothing at that line says it is there to override a default filter",
+              "scripts/restore.sh:18 the variable night holds any backup name, including before-restore copies, so the name needs a second read",
+              "scripts/check.sh:15 the marker expression 'stack or not stack' means all tests, and nothing here says it overrides a default filter"
+            ]
+          },
+          "simple": {
+            "runs": [
+              5,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": []
+          },
+          "technologies": {
+            "runs": [
+              5,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": []
+          }
+        }
+      },
+      "backend": {
+        "share": 0.6526187204153305,
+        "kind": "unknown",
+        "adapter": "python",
+        "codeLines": 8548,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "songthrush/billing/invoicing.py:49 today() and the PRAGUE zone are a second copy of the ones in school/planning.py",
+              "songthrush/school/makeups.py:43 CANCELLED is defined here, again in attendance.py, and with another meaning (a tuple) in billing_feed.py",
+              "songthrush/school/joining.py:208 the room and building name lookup is written again as makeups._place and inside timetable.where",
+              "songthrush/school/joining.py:189 the choice between group course and instrument repeats the same lookup in timetable.where",
+              "songthrush/school/joining.py:5 date is imported twice, as date and as Day, and both names are used in one module (the same in timetable, attendance and models)",
+              "songthrush/school/makeups.py:43 the constant CANCELLED = 'cancelled_teacher' is defined again, as in attendance.py, and billing_feed.py uses the same name for a tuple of two statuses"
+            ]
+          },
+          "solid": {
+            "runs": [
+              3,
+              3,
+              3
+            ],
+            "median": 3,
+            "cap": null,
+            "capWhy": [],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "songthrush/school/planning.py:1 one 790-line module holds time helpers, confirmation rounds, clash rules, concert occupancy, freed places and the generation of dated lessons",
+              "songthrush/school/timetable.py:165 import inside the function to get round a cycle between timetable, concerts and the attendance rules",
+              "songthrush/school/timetable.py:211 a second local import to get round a cycle between timetable, billing_feed and makeups",
+              "songthrush/school/planning.py:75 the timetable rules raise FastAPI HTTPException, so the domain rules depend on the web layer",
+              "songthrush/school/joining.py:452 route handlers hold the business rules and write the offer columns of the application field by field, mixed with HTTP and messaging",
+              "songthrush/school/planning.py:1 one module holds time helpers, clash rules, confirmation holds, concert occupancy, freed places, locking and the sync of dated lessons"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              4,
+              3
+            ],
+            "median": 4,
+            "cap": 3,
+            "capWhy": [
+              "songthrush/school/planning.py:324 is 104 lines long",
+              "songthrush/school/planning.py:324 has complexity 40",
+              "songthrush/school/planning.py:324 has cognitive complexity 34"
+            ],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "songthrush/school/planning.py:324 _check is over 100 lines that validate input, count group places and gather six kinds of busy times in one body",
+              "songthrush/school/planning.py:640 free(db, slot) records a freed place, which reads like releasing something and is close to FreeTime, a different thing",
+              "songthrush/school/planning.py:204 the boolean parameter concerts is reassigned with a new condition before it is passed on, and shares its name with the concerts module",
+              "songthrush/school/planning.py:385 the list foreign is renamed to others halfway through, so one list has two names and meanings",
+              "songthrush/school/timetable.py:337 where() returns course, building and room names as an untyped dict, and callers often use it only for the course",
+              "songthrush/school/planning.py:324 _check is about a hundred lines that validate, count group places and gather six kinds of busy time in one pass"
+            ]
+          },
+          "simple": {
+            "runs": [
+              4,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": 4,
+            "capWhy": [
+              "no file uses nats-py"
+            ],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "songthrush/school/billing_feed.py:230 refresh() only calls tell(db), a layer that adds nothing",
+              "songthrush/school/planning.py:622 check_booking only builds a Busy and passes it to _check_day, one more public function for a single caller"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "songthrush/school/models.py:127 times of day are stored as 5-character strings, not a PostgreSQL time type, and parsed by hand for arithmetic",
+              "songthrush/school/models.py:195 moments are stored as float epoch seconds instead of timestamptz",
+              "songthrush/school/joining.py:218 dependencies are declared as default values with Depends, not the Annotated form that the FastAPI docs recommend",
+              "songthrush/school/planning.py:394 places are queried once for each weekly lesson in a loop instead of one join",
+              "songthrush/school/models.py:199 nullable columns are typed Mapped[date] or Mapped[str] without None, against SQLAlchemy typed mapping, with a comment asking readers to take care",
+              "songthrush/school/models.py:127 times of day are stored as String(5) and parsed by hand instead of using the database Time type"
+            ]
+          }
+        }
+      },
+      "backup": {
+        "share": 0.008321881203237135,
+        "kind": "unknown",
+        "adapter": "generic",
+        "codeLines": 109,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "schedule.sh:8 the default of BACKUPS is written again here, a copy of the one in databases.sh",
+              "restore.sh:38 backup.sh is called through PATH while databases.sh is found by the script's own folder, two ways to reach a sibling file",
+              "schedule.sh:8 the default of BACKUPS is a second copy of the one in databases.sh line 3",
+              "restore.sh:25 the folder naming pattern is written again here, in another form than in backup.sh line 36 and schedule.sh line 13",
+              "schedule.sh:8 the default of BACKUPS is repeated here and in databases.sh",
+              "restore.sh:25 the folder name pattern is written again here, apart from the naming and pruning rules in backup.sh and schedule.sh"
+            ]
+          },
+          "solid": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "backup.sh:34 backup.sh knows the name that restore.sh gives its safety copy and changes what it does by it",
+              "backup.sh:35 one script both makes the copy and applies the retention rule for old folders",
+              "restore.sh:25 the format of folder names is encoded again here, so a change of naming touches restore.sh and backup.sh in several places",
+              "backup.sh:34 the backup script knows the name prefix that restore.sh gives its safety copy and changes its behavior for that caller",
+              "backup.sh:36 one script both makes the copy and removes old ones, with no separate unit for retention",
+              "restore.sh:25 restore depends on the folder name format that backup.sh creates, so a change of names touches several scripts"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "schedule.sh:13 due() rewrites its own positional parameters with a glob so that line 14 can test whether any copy exists, which needs a second read",
+              "restore.sh:34 the name night is used for any backup folder, also a before-restore safety copy or one with a chosen name",
+              "backup.sh:39 the date of a folder is cut out with a prefix removal inside a printf width trick and no comment",
+              "schedule.sh:13 set -- rewrites the arguments to expand a glob, so that the next line can test $3 for any existing backup; this needs a second read",
+              "restore.sh:34 the variable night holds any backup name, including a before-restore safety copy, not only a nightly one",
+              "databases.sh:9 the function name on does not say that it runs a PostgreSQL command against a database server"
+            ]
+          },
+          "simple": {
+            "runs": [
+              5,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": []
+          },
+          "technologies": {
+            "runs": [
+              5,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": []
+          }
+        }
+      },
+      "web": {
+        "share": 0.3340204611391052,
+        "kind": "ui",
+        "adapter": "node",
+        "codeLines": 4375,
+        "criteria": {
+          "clean": {
+            "runs": [
+              3,
+              3,
+              3
+            ],
+            "median": 3,
+            "cap": null,
+            "capWhy": [],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "src/pages/Accounts.tsx:35 repeats the run, error and notice handling that useData already provides, and Page's title and alerts at line 64",
+              "src/pages/Payments.tsx:46 the same czech date formatter is declared again in Invoices, Numbers, NextTerm and SchoolYears, and under the name written in Concerts and Cancellations",
+              "src/pages/Applications.tsx:202 the field() form helper is copied almost word for word into Timetable, Concerts, Cancellations, Accounts, Apply, Families, Courses and Buildings",
+              "src/pages/Cancellations.tsx:23 the Rooms type is declared again as in Concerts, and the same building and room shape is also written inline in Applications and Timetable",
+              "package.json:14 @mantine/hooks is a dependency that no file uses",
+              "src/pages/Rentals.tsx:232 very long one-line JSX props, unlike the wrapped style used in most other pages"
+            ]
+          },
+          "solid": {
+            "runs": [
+              3,
+              3,
+              3
+            ],
+            "median": 3,
+            "cap": null,
+            "capWhy": [],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "src/pages/Concerts.tsx:7 pages import shared domain types from other page and form modules (Family from Families, Building from HoursForm, Teacher from Teachers), so pages depend on each other's insides",
+              "src/pages/Timetable.tsx:229 LessonForm is a 182-line component that holds form state, student selection rules, request mapping, delete confirmation and all the markup",
+              "src/pages/Applications.tsx:77 the page must know how to reload another list by calling run with an empty action, because useData offers no reload",
+              "src/pages/Payments.tsx:48 one component loads five lists, imports the bank file, and renders unsorted payments, unpaid invoices, money back and deposits",
+              "src/pages/Timetable.tsx:229 LessonForm holds form state, student selection, request body building, save, delete and all the markup in one 182 line function",
+              "src/pages/Timetable.tsx:7 shared domain types are taken from other page and form components, so pages depend on each other's insides"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": 3,
+            "capWhy": [
+              "src/pages/Timetable.tsx:229 is 182 lines long"
+            ],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "src/pages/Rentals.tsx:40 a function named years formats a single term's school year label",
+              "src/pages/Rentals.tsx:205 the component name Out does not say it is the return form of a rented instrument",
+              "src/pages/Invoices.tsx:77 reloading the list is written as running an empty action with a success message, which needs a look into useData to understand",
+              "src/pages/Timetable.tsx:255 the course choice is packed into a kind-id string and split apart again, so group and courseId must be decoded",
+              "src/pages/Rentals.tsx:40 a function named years formats one term's school year label",
+              "src/pages/Invoices.tsx:77 reloading is written as running an empty action with a loaded notice, which needs a second read"
+            ]
+          },
+          "simple": {
+            "runs": [
+              5,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": 4,
+            "capWhy": [
+              "no file uses @mantine/hooks"
+            ],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/pages/Accounts.tsx:18 four pieces of state and a fetch effect could be replaced by the existing useData hook",
+              "src/pages/Prices.tsx:63 PriceForm takes a label prop that its one use here fills with the plain save text, and a nested Page serves only as a sub heading",
+              "src/pages/Accounts.tsx:31 a second hand-written load and refresh mechanism that the shared hook could replace",
+              "src/pages/Prices.tsx:66 PriceForm takes a label prop that has only one possible value and could translate it itself",
+              "src/pages/Prices.tsx:51 a whole Page is nested inside another Page only to show a subtitle and alerts"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/pages/Timetable.tsx:199 translation keys built from strings are forced with 'as Key', which switches off the TypeScript check, a cast repeated across many pages",
+              "src/pages/Prices.tsx:51 Page is nested inside Page to show a subsection, giving a second page-level heading of the same order",
+              "src/pages/Concerts.tsx:92 editable and removable program rows are keyed by array index",
+              "src/pages/Concerts.tsx:92 rows that can be removed are keyed by their index, which React docs advise against",
+              "src/pages/SchoolYears.tsx:105 removable break rows use the array index as key",
+              "src/pages/Timetable.tsx:199 translation keys are built from strings and cast with as Key, which switches off the type check on keys"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "detail": {
+    "works": [
+      "asked ✗ S3 The services send events to each other through NATS, and each event has a written contract: its name, its fields and the service that sends it — events go through NATS, but no written contract per event: billing_facts fields exist only in code (billing_feed.py:203), sessions_revoked has no field list, message.requested names no sender → evidence/asked/t1-S3.txt",
+      "defect P2 Sign-in link endpoint has no limit, so anyone can flood a parent with emails (backend/songthrush/identity/api.py:101) → evidence/defects/S1-1.txt",
+      "defect P2 Money above what the chosen invoices ask is lost when the office assigns a payment (backend/songthrush/billing/payments.py:171) → evidence/defects/S1-2.txt",
+      "defect P2 Cancelling a teacher's days overwrites marks of lessons already taught (backend/songthrush/school/attendance.py:276) → evidence/defects/S2-2.txt",
+      "defect P2 Each parent request on confirmation scans every place in the school (backend/songthrush/school/confirmation.py:208) → evidence/defects/S2-3.txt",
+      "defect P1 A family whose only application was just declined is deleted at the next purge (backend/songthrush/school/retention.py:52) → evidence/defects/S3-1.txt",
+      "defect P2 Month hours and closing run one marks query for every lesson (backend/songthrush/school/months.py:73) → evidence/defects/S3-3.txt",
+      "defect P2 Rental lists run several queries for every row and never page (backend/songthrush/school/rentals.py:151) → evidence/defects/S3-4.txt",
+      "defect P2 Closed month stays \"preparing\" when billing is slower than 2 seconds (web/src/pages/TeachersPay.tsx:29) → evidence/defects/S5-1.txt",
+      "runs ✗ build: the tsconfig of the project, with --strict: exit 1 in web → evidence/runs/build-web.txt",
+      "measured, no points: install 3.5 s · start 16 s · response 1.1 ms · memory 15.3 MB · 127 tests"
+    ],
+    "code": [
+      "unit . — unknown, generic, 66 lines, share 1%",
+      "  clean: runs 4 5 5 → level 5",
+      "  solid: runs 4 4 4 → level 4",
+      "    scripts/restore.sh:10 the script keeps its own hand-written list of the compose services to stop, so a change in compose.yaml has to be repeated here",
+      "  easy_to_read: runs 4 4 4 → level 4",
+      "    scripts/restore.sh:18 the variable night holds any backup name, including the before-restore copies, so the name says less than it should",
+      "  simple: runs 5 5 5 → level 5",
+      "  technologies: runs 5 5 5 → level 5",
+      "unit backend — unknown, python, 8548 lines, share 65%",
+      "  clean: runs 4 4 4 → level 4",
+      "    songthrush/billing/invoicing.py:49 today() and the PRAGUE zone are a second copy of the ones in school/planning.py",
+      "  solid: runs 3 3 3 → level 3",
+      "    songthrush/school/planning.py:1 one 790-line module holds time helpers, confirmation rounds, clash rules, concert occupancy, freed places and the generation of dated lessons",
+      "  easy_to_read: runs 4 4 3 → level 3 — cap: songthrush/school/planning.py:324 is 104 lines long; songthrush/school/planning.py:324 has complexity 40; songthrush/school/planning.py:324 has cognitive complexity 34",
+      "    songthrush/school/planning.py:324 _check is over 100 lines that validate input, count group places and gather six kinds of busy times in one body",
+      "  simple: runs 4 5 5 → level 4 — cap: no file uses nats-py",
+      "    songthrush/school/billing_feed.py:230 refresh() only calls tell(db), a layer that adds nothing",
+      "  technologies: runs 4 4 4 → level 4",
+      "    songthrush/school/models.py:127 times of day are stored as 5-character strings, not a PostgreSQL time type, and parsed by hand for arithmetic",
+      "unit backup — unknown, generic, 109 lines, share 1%",
+      "  clean: runs 4 4 4 → level 4",
+      "    schedule.sh:8 the default of BACKUPS is written again here, a copy of the one in databases.sh",
+      "  solid: runs 4 4 4 → level 4",
+      "    backup.sh:34 backup.sh knows the name that restore.sh gives its safety copy and changes what it does by it",
+      "  easy_to_read: runs 4 4 4 → level 4",
+      "    schedule.sh:13 due() rewrites its own positional parameters with a glob so that line 14 can test whether any copy exists, which needs a second read",
+      "  simple: runs 5 5 5 → level 5",
+      "  technologies: runs 5 5 5 → level 5",
+      "unit web — ui, node, 4375 lines, share 33%",
+      "  clean: runs 3 3 3 → level 3",
+      "    src/pages/Accounts.tsx:35 repeats the run, error and notice handling that useData already provides, and Page's title and alerts at line 64",
+      "  solid: runs 3 3 3 → level 3",
+      "    src/pages/Concerts.tsx:7 pages import shared domain types from other page and form modules (Family from Families, Building from HoursForm, Teacher from Teachers), so pages depend on each other's insides",
+      "  easy_to_read: runs 4 4 4 → level 3 — cap: src/pages/Timetable.tsx:229 is 182 lines long",
+      "    src/pages/Rentals.tsx:40 a function named years formats a single term's school year label",
+      "  simple: runs 5 4 4 → level 4",
+      "    src/pages/Accounts.tsx:18 four pieces of state and a fetch effect could be replaced by the existing useData hook",
+      "  technologies: runs 4 4 4 → level 4",
+      "    src/pages/Timetable.tsx:199 translation keys built from strings are forced with 'as Key', which switches off the TypeScript check, a cast repeated across many pages"
+    ],
+    "tests": [
+      "missed B03 web/src/pages/Page.tsx:9 — changed a constant; a user would see: every page heading shows as a very small heading → evidence/breaks/B03.patch",
+      "missed B04 web/src/pages/Buildings.tsx:45 — changed a constant; a user would see: the form for a new room is labelled as a new building → evidence/breaks/B04.patch",
+      "missed B05 web/src/pages/Accounts.tsx:116 — skipped a call; a user would see: confirming to close a staff account leaves the account open → evidence/breaks/B05.patch",
+      "missed B07 backend/songthrush/school/makeups.py:248 — changed the sort order; a user would see: the teacher's room choices are sorted by room name instead of by building → evidence/breaks/B07.patch",
+      "coverage, no points: n/a",
+      "kept up to date, no points: n/a (too few commits)"
+    ],
+    "docs": [
+      "start ✗ install: the docs give no install command",
+      "start ✗ start: `docker compose up --detach --build --wait` the process stopped:  Container cj6spex-school-1 Healthy  |  Container cj6spex-messages-1 Healthy  |  Container cj6spex-backup-1 Healthy → evidence/docs/start.log",
+      "truth: README.md:89 against backend/songthrush/school/retention.py:52 the docs delete a never-joined applicant 365 days after the last application, but only open (waiting or offered) applications are protected by that year, so one whose only application was declined is deleted by the next hourly job and cannot be reopened as README line 163 says",
+      "architecture: README.md:397 against compose.yaml:178 the docs name the folders, one per service with its own database, the web UI and the gateway, but do not list the four services with their jobs and never say that they talk through NATS events (or over HTTP for the data download)",
+      "history: specs/015-personal-data.md:34 against backend/songthrush/school/retention.py:52 D9 and A5 say an applicant who never joined is deleted 365 days after the last application, but one with only a declined application is deleted at the next hourly run"
+    ],
+    "ship": []
+  },
+  "versions": {
+    "plugin": "0.1.0",
+    "rubric": 2,
+    "model": "claude-sonnet-5-5",
+    "commit": "e3c6a92924765673d5180297303d33da877da293",
+    "date": "2026-12-04",
+    "tools": {
+      "lizard": "1.26.1",
+      "typescript": "7.0.2",
+      "@types/node": "26.6.11",
+      "@biomejs/biome": "2.6.9",
+      "jscpd": "5.4.3",
+      "c8": "12.0.0"
+    },
+    "defectsAgain": {
+      "plugin": "0.2.0",
+      "rubric": 2,
+      "date": "2026-12-06"
+    }
+  },
+  "notes": [
+    "pip-audit gives no level: every known hole counts",
+    "unit .: the signs for its kind disagree, so the kind is unknown",
+    "unit backend: the signs for its kind disagree, so the kind is unknown",
+    "unit backup: the signs for its kind disagree, so the kind is unknown",
+    "9 lines named a tool or an id of a tool; the blind copy hides the name",
+    "the reviewers, the reproducers and the merger ran again on 2026-12-06 with plugin 0.2.0 (rubric 2); every other agent result is from 2026-12-04, plugin 0.1.0 (rubric 1)",
+    "task mode: Docs and Ship show, and they do not count",
+    "the size cap of Simple is applied by `code-judge compare`, which sees the other results"
+  ]
+}

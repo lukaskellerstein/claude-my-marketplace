@@ -1,0 +1,120 @@
+$ docker compose exec backup sh /backup/backup.sh once manual-copy
+Backup made: manual-copy
+exit 0
+total 6304
+-rw-r--r--@ 1 lukaskellerstein  staff  2650711 Dec  4 19:33 billing.dump
+-rw-r--r--@ 1 lukaskellerstein  staff    27536 Dec  4 19:33 identity.dump
+-rw-r--r--@ 1 lukaskellerstein  staff    35990 Dec  4 19:33 messages.dump
+-rw-r--r--@ 1 lukaskellerstein  staff   504251 Dec  4 19:33 school.dump
+2026-12-04
+manual-copy
+-- before
+identity.accounts: 68
+school.families: 43
+school.students: 60
+school.lessons: 1232
+billing.invoices: 51
+billing.instruments: 40
+billing.rentals: 7
+messages tables rows|645
+DELETE 1462
+DELETE 12
+ERROR:  relation "lines" does not exist
+LINE 1: delete from lines; delete from bank_rows
+                    ^
+UPDATE 68
+DELETE 323
+lesson_students|0
+ERROR:  relation "lines" does not exist
+LINE 1: select 'lines', count(*) from lines
+                                      ^
+broken names|68
+$ echo yes | ./scripts/restore.sh manual-copy
+ALL data goes back to the copy manual-copy. What was entered after it will be gone.
+Backup made: before-restore-2026-12-04-193320
+NOTICE:  drop cascades to 6 other objects
+DETAIL:  drop cascades to table alembic_version
+drop cascades to table outbox
+drop cascades to table processed_events
+drop cascades to table accounts
+drop cascades to table sessions
+drop cascades to table login_links
+Restored: identity
+NOTICE:  drop cascades to 30 other objects
+DETAIL:  drop cascades to table alembic_version
+drop cascades to table outbox
+drop cascades to table processed_events
+drop cascades to table buildings
+drop cascades to table courses
+drop cascades to table school_years
+drop cascades to table teachers
+drop cascades to table availability
+drop cascades to table closures
+drop cascades to table opening_hours
+drop cascades to table prices
+drop cascades to table rooms
+drop cascades to table teacher_courses
+drop cascades to table terms
+drop cascades to table families
+drop cascades to table parents
+drop cascades to table students
+drop cascades to table slots
+drop cascades to table lessons
+drop cascades to table places
+drop cascades to table lesson_students
+drop cascades to table freed_places
+drop cascades to table applications
+drop cascades to table rounds
+drop cascades to table confirmations
+drop cascades to table closed_months
+drop cascades to table makeup_rights
+drop cascades to table money_back
+drop cascades to table concerts
+drop cascades to table concert_items
+Restored: school
+NOTICE:  drop cascades to 21 other objects
+DETAIL:  drop cascades to table alembic_version
+drop cascades to table outbox
+drop cascades to table processed_events
+drop cascades to table families
+drop cascades to table bank_rows
+drop cascades to table card_payments
+drop cascades to table charges
+drop cascades to table counters
+drop cascades to table credits
+drop cascades to table instruments
+drop cascades to table invoice_lines
+drop cascades to table invoices
+drop cascades to table lessons
+drop cascades to table month_closes
+drop cascades to table pay_backs
+drop cascades to table places
+drop cascades to table prices
+drop cascades to table rates
+drop cascades to table rentals
+drop cascades to table teachers
+drop cascades to table terms
+Restored: billing
+NOTICE:  drop cascades to 6 other objects
+DETAIL:  drop cascades to table alembic_version
+drop cascades to table outbox
+drop cascades to table processed_events
+drop cascades to table messages
+drop cascades to table families
+drop cascades to table choices_off
+Restored: messages
+Done. The system holds the data of manual-copy.
+exit 0
+lesson_students|1462
+ERROR:  relation "lines" does not exist
+LINE 1: select 'lines', count(*) from lines
+                                      ^
+broken names|0
+identity.accounts: 68
+school.families: 43
+school.students: 60
+school.lessons: 1232
+billing.invoices: 51
+billing.instruments: 40
+billing.rentals: 7
+messages tables rows|645

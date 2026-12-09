@@ -1,0 +1,58 @@
+unit: .
+findings:
+  - id: S1-1
+    severity: P1
+    kind: security
+    title: Card payment is always the fake provider, so anyone can mark an invoice paid
+    file: backend/billing/cards.py
+    line: 33
+    when: a parent POSTs /my/card/{payment_id} with answer "success" after starting a card payment (or anyone POSTs /public/summer/{booking_id}/finish with answer "success"); no setting swaps the provider
+    effect: the invoice becomes paid (or the summer booking paid) with no money received; the provider is hard-wired to FakeCardProvider.succeeded, which accepts the text "success"
+  - id: S1-2
+    severity: P2
+    kind: defect
+    title: A missing price in new_charge fails the event forever and blocks all billing events
+    file: backend/billing/invoicing.py
+    line: 416
+    when: a family has a draft but no issued term invoice, the price for one of its places is missing (or arrives later), and a place.saved event for an active place arrives
+    effect: make_draft raises PriceMissing uncaught inside the event handler; the event is nak'd and redelivered every 5 s, and with max_ack_pending=1 no later event (not even the price event) is consumed, so billing stops updating
+  - id: S1-3
+    severity: P2
+    kind: defect
+    title: Half-built extra draft is committed when a price is missing
+    file: backend/billing/invoicing.py
+    line: 429
+    when: a family already has a term invoice, a new place/rental event arrives, and credit_amount raises PriceMissing after the invoice row was added and credits were attached
+    effect: the exception is swallowed and the handler commits an empty draft invoice, with the family's credits pointing to it, so they are hidden from later invoices; the drafts that were dropped are also gone
+  - id: S1-4
+    severity: P2
+    kind: slow
+    title: Every matched bank row rescans all invoices and all families
+    file: backend/billing/payments.py
+    line: 52
+    when: the office imports a bank statement with many matching rows (mark_paid is called for each, and it runs update_blocks)
+    effect: each row runs the overdue query and loops over every family, so import time grows with rows times families (100 times the data costs about 10000 times the work)
+  - id: S1-5
+    severity: P2
+    kind: slow
+    title: Rental list loads every family for each rental
+    file: backend/billing/instruments.py
+    line: 42
+    when: GET /rentals or /instruments with many rentals and families; rental_out calls student_of, which iterates all Family rows and their students
+    effect: cost is rentals times families (plus a query per row), so 100 times the data costs about 10000 times the time
+  - id: S1-6
+    severity: P2
+    kind: defect
+    title: Cancelling an invoice settled for less refunds the full total
+    file: backend/billing/payments.py
+    line: 77
+    when: the office assigns a bank row with settle=true for less than the total, then cancels the invoice
+    effect: was_paid is true, so a pay-back of invoice.total is created, which is more than the money received; the school pays out money it never got
+  - id: S1-7
+    severity: P2
+    kind: defect
+    title: Unbounded text fields overflow their columns and give a 500
+    file: backend/billing/instruments.py
+    line: 25
+    when: on PostgreSQL, the office saves an instrument with size over 10 chars or condition over 200 chars, or returns a rental with a note over 200 chars (ReturnIn.note has no limit and goes into condition and return_note)
+    effect: the database rejects the value (string too long) and the request fails with a server error instead of a validation message

@@ -1,0 +1,42 @@
+unit: .
+findings:
+  - id: S1-1
+    severity: P2
+    kind: defect
+    title: Cancelling a settled short-paid invoice refunds the full total
+    file: backend/billing/payments.py
+    line: 526
+    when: office assigns a bank row of less money than the total to an issued invoice with settle=true (invoice becomes paid), then cancels that invoice
+    effect: after_cancel takes was_paid as true and creates a pay-back of invoice.total, more than the money received, so the school owes and pays out money it never got
+  - id: S1-2
+    severity: P2
+    kind: defect
+    title: Large bank amount overflows the 32-bit amount column
+    file: backend/billing/payments.py
+    line: 603
+    when: a bank file row has an amount between 21474836.48 and 1000000000 (allowed by the 10**9 check), on PostgreSQL
+    effect: amount in hellers does not fit the Integer column of bank_rows, the insert fails and the whole import answers 500
+  - id: S1-3
+    severity: P2
+    kind: defect
+    title: Instrument size, condition and return note have no length limit
+    file: backend/billing/instruments.py
+    line: 31
+    when: office saves an instrument with a size longer than 10 characters or a condition longer than 200, or returns a rental with a note longer than 200 characters, on PostgreSQL
+    effect: the String(10) / String(200) column rejects the value and the request fails with 500 instead of a 422
+  - id: S1-4
+    severity: P2
+    kind: slow
+    title: Every matched bank row walks all families
+    file: backend/billing/payments.py
+    line: 495
+    when: a statement with many rows pays many invoices in one import; mark_paid calls update_blocks for each row
+    effect: update_blocks flushes, queries overdue invoices and loads every family each time, so time grows with rows times families (100 times the data costs about 10000 times the time)
+  - id: S1-5
+    severity: P2
+    kind: slow
+    title: Instrument and rental lists scan all families per row
+    file: backend/billing/instruments.py
+    line: 42
+    when: office opens /instruments or /rentals; each rental calls student_of, which loads every family and scans their students
+    effect: time grows with rentals times families, so 100 times the data costs far more than 1000 times the time

@@ -1,0 +1,14 @@
+invoices 2026-0003 15560 20260003 | 2026-0004 10700 20260004
+date;amount;currency;variable_symbol;account_name;message
+2026-12-09;15560;CZK;20260003;Novak;Skolne
+2026-12-09;10600;CZK;20260004;Other;Castecna
+2026-12-09;777;CZK;99999999;Nobody;Neznama platba
+
+import (200, {'matched': 1, 'unmatched': 2, 'duplicates': 0})
+0003 paid_on 2026-12-09 | 0004 paid_on None outstanding 10700
+Traceback (most recent call last):
+  File "<stdin>", line 11, in <module>
+KeyError: 'variable_symbol'
+unmatched list for the office: [('20260004', '10600.00'), ('99999999', '777.00')] ['id', 'source', 'key', 'date', 'amount', 'currency', 'vs', 'account_name', 'message', 'status', 'invoice_id', 'note']
+import again (same file): (200, {'matched': 0, 'unmatched': 0, 'duplicates': 3})
+unmatched count 2

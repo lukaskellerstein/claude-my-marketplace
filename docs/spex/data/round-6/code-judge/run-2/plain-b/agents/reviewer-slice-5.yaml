@@ -1,0 +1,10 @@
+unit: .
+findings:
+  - id: S5-1
+    severity: P2
+    kind: defect
+    title: Password confirm field stays invalid after the new password is corrected
+    file: web/src/pages/Password.tsx
+    line: 29
+    when: on the password page type a new password, type a different value in "Nové heslo ještě jednou" (the field shows "Hesla se neshodují."), then edit the "Nové heslo" field so both match, and press "Změnit heslo"
+    effect: setCustomValidity runs only on change of the confirm field, so it keeps the old mismatch error; the browser blocks the submit until the user retypes the confirm field

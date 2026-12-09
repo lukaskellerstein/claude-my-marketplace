@@ -1,0 +1,35 @@
+backend/billing/migrations/billing_0003.py:23:    sa.Column('invoice_id', sa.String(length=36), nullable=True),
+backend/billing/migrations/billing_0003.py:30:        batch_op.create_index(batch_op.f('ix_bank_rows_invoice_id'), ['invoice_id'], unique=False)
+backend/billing/migrations/billing_0003.py:34:    sa.Column('invoice_id', sa.String(length=36), nullable=False),
+backend/billing/migrations/billing_0003.py:40:        batch_op.create_index(batch_op.f('ix_card_payments_invoice_id'), ['invoice_id'], unique=False)
+backend/billing/migrations/billing_0003.py:70:    sa.Column('invoice_id', sa.String(length=36), nullable=True),
+backend/billing/migrations/billing_0003.py:76:        batch_op.create_index(batch_op.f('ix_credits_invoice_id'), ['invoice_id'], unique=False)
+backend/billing/migrations/billing_0003.py:88:    op.create_table('invoice_lines',
+backend/billing/migrations/billing_0003.py:90:    sa.Column('invoice_id', sa.String(length=36), nullable=False),
+backend/billing/migrations/billing_0003.py:99:    with op.batch_alter_table('invoice_lines', schema=None) as batch_op:
+backend/billing/migrations/billing_0003.py:100:        batch_op.create_index(batch_op.f('ix_invoice_lines_invoice_id'), ['invoice_id'], unique=False)
+backend/billing/migrations/billing_0003.py:101:        batch_op.create_index(batch_op.f('ix_invoice_lines_source_id'), ['source_id'], unique=False)
+backend/billing/migrations/billing_0003.py:103:    op.create_table('invoices',
+backend/billing/migrations/billing_0003.py:123:    with op.batch_alter_table('invoices', schema=None) as batch_op:
+backend/billing/migrations/billing_0003.py:124:        batch_op.create_index(batch_op.f('ix_invoices_family_id'), ['family_id'], unique=False)
+backend/billing/migrations/billing_0003.py:125:        batch_op.create_index(batch_op.f('ix_invoices_term_id'), ['term_id'], unique=False)
+backend/billing/migrations/billing_0003.py:158:    sa.Column('invoice_id', sa.String(length=36), nullable=True),
+---
+backend/billing/invoicing.py:33:# From this term on: 15 %, and rent is discounted too (spec 012 D14).
+backend/billing/invoicing.py:34:NEW_SIBLING_PERCENT = 15
+backend/billing/invoicing.py:84:def discount_of(amount: int, percent: int = SIBLING_PERCENT) -> int:
+backend/billing/invoicing.py:85:    """The discounted price rounds down, so the discount is what is left over."""
+backend/billing/invoicing.py:168:                "kind": "discount", "source_id": None,
+backend/billing/invoicing.py:169:                "amount": -discount_of(amounts[place.id], percent),
+backend/billing/invoicing.py:171:                "text_en": f"Sibling discount {percent} %, {place.student_name}",
+backend/billing/invoicing.py:183:            # Rent follows the child: a child after the first gets the discount on it too.
+backend/billing/invoicing.py:187:                    "kind": "discount", "source_id": None,
+backend/billing/invoicing.py:188:                    "amount": -discount_of(charge.amount, percent),
+backend/billing/invoicing.py:191:                    "text_en": f"Sibling discount {percent} % on rent, {charge.student_name}",
+
+7b0e78f the tree under judgment
+addtexts.py
+check-k8s.sh
+check.sh
+restore.sh
+sample-data.sh

@@ -1,0 +1,466 @@
+ Image cj7speckit-backup Building 
+ Image cj7speckit-keys Building 
+ Image cj7speckit-messages Building 
+ Image cj7speckit-school Building 
+ Image cj7speckit-identity Building 
+ Image cj7speckit-billing Building 
+ Image cj7speckit-gateway Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 3.81kB done
+#1 DONE 0.0s
+
+#2 [gateway internal] load build definition from Dockerfile
+#2 transferring dockerfile: 424B done
+#2 DONE 0.0s
+
+#3 [billing internal] load build definition from Dockerfile
+#3 transferring dockerfile: 910B done
+#3 DONE 0.0s
+
+#4 [backup internal] load build definition from Dockerfile
+#4 transferring dockerfile: 275B done
+#4 DONE 0.0s
+
+#5 [messages internal] load build definition from Dockerfile
+#5 transferring dockerfile: 914B done
+#5 DONE 0.0s
+
+#6 [keys internal] load build definition from Dockerfile
+#6 transferring dockerfile: 914B done
+#6 DONE 0.1s
+
+#7 [school internal] load build definition from Dockerfile
+#7 transferring dockerfile: 906B done
+#7 DONE 0.1s
+
+#8 [school internal] load metadata for docker.io/library/python:3.13-slim
+#8 ...
+
+#9 [gateway internal] load metadata for docker.io/library/node:24-alpine
+#9 DONE 0.8s
+
+#8 [identity internal] load metadata for docker.io/library/python:3.13-slim
+#8 DONE 0.7s
+
+#10 [backup internal] load metadata for docker.io/library/postgres:18-alpine
+#10 DONE 0.7s
+
+#11 [gateway internal] load metadata for docker.io/library/nginx:stable-alpine
+#11 DONE 0.8s
+
+#12 [billing internal] load .dockerignore
+#12 transferring context: 135B done
+#12 DONE 0.0s
+
+#13 [backup internal] load build context
+#13 transferring context: 5.22kB done
+#13 DONE 0.0s
+
+#14 [backup 1/3] FROM docker.io/library/postgres:18-alpine@sha256:4239b4eefbca93fc6c8acc998198c6fdccfdf74d1c05f4aebf882998bdc01411
+#14 resolve docker.io/library/postgres:18-alpine@sha256:4239b4eefbca93fc6c8acc998198c6fdccfdf74d1c05f4aebf882998bdc01411 0.0s done
+#14 DONE 0.0s
+
+#15 [billing  1/13] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#15 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 0.0s done
+#15 DONE 0.0s
+
+#16 [gateway web 1/6] FROM docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+#16 resolve docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 0.0s done
+#16 DONE 0.0s
+
+#17 [gateway stage-1 1/3] FROM docker.io/library/nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+#17 resolve docker.io/library/nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3 0.0s done
+#17 DONE 0.0s
+
+#18 [billing internal] load build context
+#18 transferring context: 321.06kB 0.0s done
+#18 DONE 0.1s
+
+#19 [school internal] load build context
+#19 transferring context: 428.68kB 0.0s done
+#19 DONE 0.1s
+
+#20 [keys internal] load build context
+#20 transferring context: 190.88kB 0.0s done
+#20 DONE 0.1s
+
+#21 [messages internal] load build context
+#21 transferring context: 199.73kB done
+#21 DONE 0.1s
+
+#22 [backup 2/3] RUN apk add --no-cache tzdata
+#22 CACHED
+
+#23 [backup 3/3] COPY ops/backup/backup.sh /ops/backup.sh
+#23 CACHED
+
+#24 [backup] exporting to docker image format
+#24 exporting layers done
+#24 exporting manifest sha256:1ac873c0b02d2f2d0f13893dce43e240dd2fd8e19dbfac09c1fad8fe5aaef6cd done
+#24 exporting config sha256:f6a6cf608c584fdfc5c6f4691e9efb4d0945225f607ef021ec20f5b6da280fbb
+#24 ...
+
+#25 [gateway internal] load build context
+#25 transferring context: 260.34kB 0.0s done
+#25 DONE 0.0s
+
+#24 [backup] exporting to docker image format
+#24 exporting config sha256:f6a6cf608c584fdfc5c6f4691e9efb4d0945225f607ef021ec20f5b6da280fbb done
+#24 sending tarball
+#24 ...
+
+#26 [identity  2/13] WORKDIR /build
+#26 CACHED
+
+#27 [identity  4/13] COPY pyproject.toml uv.lock ./
+#27 CACHED
+
+#28 [identity  9/13] COPY services/messages/pyproject.toml services/messages/
+#28 CACHED
+
+#29 [identity 10/13] RUN uv export --frozen --package songthrush-identity --no-dev --no-emit-workspace -o /tmp/requirements.txt     && uv pip install --system --no-cache -r /tmp/requirements.txt     && uv pip install --system --no-cache --no-deps ./libs/common
+#29 CACHED
+
+#30 [identity  7/13] COPY services/school/pyproject.toml services/school/
+#30 CACHED
+
+#31 [identity  8/13] COPY services/billing/pyproject.toml services/billing/
+#31 CACHED
+
+#32 [identity  3/13] RUN pip install --no-cache-dir uv
+#32 CACHED
+
+#33 [identity  5/13] COPY libs/common libs/common
+#33 CACHED
+
+#34 [identity  6/13] COPY services/identity/pyproject.toml services/identity/
+#34 CACHED
+
+#35 [identity 11/13] WORKDIR /service
+#35 CACHED
+
+#36 [identity 12/13] COPY services/identity/app app
+#36 CACHED
+
+#28 [keys  9/13] COPY services/messages/pyproject.toml services/messages/
+#28 CACHED
+
+#30 [keys  7/13] COPY services/school/pyproject.toml services/school/
+#30 CACHED
+
+#34 [keys  6/13] COPY services/identity/pyproject.toml services/identity/
+#34 CACHED
+
+#31 [keys  8/13] COPY services/billing/pyproject.toml services/billing/
+#31 CACHED
+
+#36 [keys 12/13] COPY services/identity/app app
+#36 CACHED
+
+#29 [keys 10/13] RUN uv export --frozen --package songthrush-identity --no-dev --no-emit-workspace -o /tmp/requirements.txt     && uv pip install --system --no-cache -r /tmp/requirements.txt     && uv pip install --system --no-cache --no-deps ./libs/common
+#29 CACHED
+
+#27 [keys  4/13] COPY pyproject.toml uv.lock ./
+#27 CACHED
+
+#33 [keys  5/13] COPY libs/common libs/common
+#33 CACHED
+
+#35 [keys 11/13] WORKDIR /service
+#35 CACHED
+
+#37 [identity 13/13] COPY services/identity/migrations migrations
+#37 CACHED
+
+#38 [school 12/13] COPY services/school/app app
+#38 CACHED
+
+#39 [school  8/13] COPY services/billing/pyproject.toml services/billing/
+#39 CACHED
+
+#40 [school 10/13] RUN uv export --frozen --package songthrush-school --no-dev --no-emit-workspace -o /tmp/requirements.txt     && uv pip install --system --no-cache -r /tmp/requirements.txt     && uv pip install --system --no-cache --no-deps ./libs/common
+#40 CACHED
+
+#41 [school  5/13] COPY libs/common libs/common
+#41 CACHED
+
+#42 [school  4/13] COPY pyproject.toml uv.lock ./
+#42 CACHED
+
+#43 [school  7/13] COPY services/school/pyproject.toml services/school/
+#43 CACHED
+
+#44 [school 11/13] WORKDIR /service
+#44 CACHED
+
+#45 [school  6/13] COPY services/identity/pyproject.toml services/identity/
+#45 CACHED
+
+#46 [school  9/13] COPY services/messages/pyproject.toml services/messages/
+#46 CACHED
+
+#47 [school 13/13] COPY services/school/migrations migrations
+#47 CACHED
+
+#48 [gateway web 2/6] WORKDIR /web
+#48 CACHED
+
+#49 [gateway web 6/6] RUN npm run build
+#49 CACHED
+
+#50 [gateway web 4/6] RUN npm ci --no-fund --no-audit
+#50 CACHED
+
+#51 [gateway stage-1 2/3] COPY gateway/nginx.conf /etc/nginx/conf.d/default.conf
+#51 CACHED
+
+#52 [gateway web 3/6] COPY web/package.json web/package-lock.json ./
+#52 CACHED
+
+#53 [gateway web 5/6] COPY web ./
+#53 CACHED
+
+#54 [messages  6/13] COPY services/identity/pyproject.toml services/identity/
+#54 CACHED
+
+#55 [messages 12/13] COPY services/messages/app app
+#55 CACHED
+
+#56 [messages  5/13] COPY libs/common libs/common
+#56 CACHED
+
+#57 [messages  4/13] COPY pyproject.toml uv.lock ./
+#57 CACHED
+
+#58 [messages  8/13] COPY services/billing/pyproject.toml services/billing/
+#58 CACHED
+
+#59 [messages 11/13] WORKDIR /service
+#59 CACHED
+
+#60 [messages  7/13] COPY services/school/pyproject.toml services/school/
+#60 CACHED
+
+#61 [messages 10/13] RUN uv export --frozen --package songthrush-messages --no-dev --no-emit-workspace -o /tmp/requirements.txt     && uv pip install --system --no-cache -r /tmp/requirements.txt     && uv pip install --system --no-cache --no-deps ./libs/common
+#61 CACHED
+
+#62 [messages  9/13] COPY services/messages/pyproject.toml services/messages/
+#62 CACHED
+
+#63 [billing  4/13] COPY pyproject.toml uv.lock ./
+#63 CACHED
+
+#64 [billing  8/13] COPY services/billing/pyproject.toml services/billing/
+#64 CACHED
+
+#65 [billing 10/13] RUN uv export --frozen --package songthrush-billing --no-dev --no-emit-workspace -o /tmp/requirements.txt     && uv pip install --system --no-cache -r /tmp/requirements.txt     && uv pip install --system --no-cache --no-deps ./libs/common
+#65 CACHED
+
+#66 [billing 11/13] WORKDIR /service
+#66 CACHED
+
+#67 [billing  9/13] COPY services/messages/pyproject.toml services/messages/
+#67 CACHED
+
+#68 [billing  5/13] COPY libs/common libs/common
+#68 CACHED
+
+#26 [billing  2/13] WORKDIR /build
+#26 CACHED
+
+#69 [billing  6/13] COPY services/identity/pyproject.toml services/identity/
+#69 CACHED
+
+#70 [billing 12/13] COPY services/billing/app app
+#70 CACHED
+
+#32 [billing  3/13] RUN pip install --no-cache-dir uv
+#32 CACHED
+
+#71 [billing  7/13] COPY services/school/pyproject.toml services/school/
+#71 CACHED
+
+#72 [messages 13/13] COPY services/messages/migrations migrations
+#72 CACHED
+
+#73 [billing 13/13] COPY services/billing/migrations migrations
+#73 CACHED
+
+#74 [gateway stage-1 3/3] COPY --from=web /web/dist /usr/share/nginx/html
+#74 CACHED
+
+#75 [school] exporting to docker image format
+#75 exporting layers done
+#75 exporting manifest sha256:9e43efadc6e480da21f077580e8d9cf14eae8414df654d9110f23e895e861b33 0.0s done
+#75 exporting config sha256:47e95f81e1d198c8a4a09e650f54738ba8bac80054e02feadf02ec070dcae73d 0.0s done
+#75 ...
+
+#76 [gateway] exporting to docker image format
+#76 exporting layers done
+#76 exporting manifest sha256:fe933597c69837a60e4539c2b18cd0698edc663c3a567db0d602ce83bc140de9 0.0s done
+#76 exporting config sha256:4e64f892b97ca360b0e609c4aafe4527d5b2024490ec3a2146f99c1c3d9120c6 0.0s done
+#76 sending tarball 2.3s done
+#76 DONE 2.3s
+
+#77 importing to docker
+#77 DONE 0.0s
+
+#78 [gateway] resolving provenance for metadata file
+#78 DONE 0.0s
+
+#79 [messages] exporting to docker image format
+#79 exporting layers done
+#79 exporting manifest sha256:8b69f51f98a92cd324c5d8a8d7c9f12b5cef6c4bdbb7a03411146344bfca599c 0.0s done
+#79 exporting config sha256:9cfab19c874ec1a006ba17a1a82ad138e63713471528a35266ab4a84210748af 0.0s done
+#79 ...
+
+#80 importing to docker
+#80 DONE 0.0s
+
+#75 [school] exporting to docker image format
+#75 sending tarball 6.0s done
+#75 DONE 6.1s
+
+#79 [messages] exporting to docker image format
+#79 sending tarball 6.0s done
+#79 DONE 6.1s
+
+#81 [keys] exporting to docker image format
+#81 exporting layers done
+#81 exporting manifest sha256:e48cc2d6af8d0d9dba08cc7cd2725270d7aa1b9b2aeb2e3f0bee29b39474ca5f 0.0s done
+#81 exporting config sha256:3810cd4179e7eab4d24a59de84913b63a42d9a26bca0806e2f95eff196a8b044 0.0s done
+#81 sending tarball 6.0s done
+#81 DONE 6.1s
+
+#82 [identity] exporting to docker image format
+#82 exporting layers done
+#82 exporting manifest sha256:ccb82d767e8a9ee023b5a56e7120593e7792c152cc8cfbd29ce265ce2a645c84 0.0s done
+#82 exporting config sha256:fdbb8a339c760f9ca5c85f1db749b8c8de7f9a1b1e254a4bac6f0992e20f7370 0.0s done
+#82 sending tarball 6.0s done
+#82 DONE 6.1s
+
+#83 [billing] exporting to docker image format
+#83 exporting layers done
+#83 exporting manifest sha256:68f084ccb4cb4c52a9139e292b8ae606cd7c79097d4aa98679f3b4123d9ae8cc 0.0s done
+#83 exporting config sha256:445a3cdfed14aa8b13123d1a46a5d425550fbb5bba355e9716a212bd98f29a6d 0.0s done
+#83 sending tarball 6.1s done
+#83 DONE 6.1s
+
+#84 importing to docker
+#84 DONE 0.0s
+
+#24 [backup] exporting to docker image format
+#24 sending tarball 6.4s done
+#24 DONE 6.4s
+
+#85 importing to docker
+#85 DONE 0.0s
+
+#86 importing to docker
+#86 DONE 0.0s
+
+#87 importing to docker
+#87 DONE 0.0s
+
+#88 importing to docker
+#88 DONE 0.0s
+
+#89 [identity] resolving provenance for metadata file
+#89 DONE 0.0s
+
+#90 [school] resolving provenance for metadata file
+#90 DONE 0.0s
+
+#91 [billing] resolving provenance for metadata file
+#91 DONE 0.0s
+
+#92 [messages] resolving provenance for metadata file
+#92 DONE 0.0s
+
+#93 [keys] resolving provenance for metadata file
+#93 DONE 0.0s
+
+#94 [backup] resolving provenance for metadata file
+#94 DONE 0.0s
+ Image cj7speckit-messages Built 
+ Image cj7speckit-school Built 
+ Image cj7speckit-billing Built 
+ Image cj7speckit-gateway Built 
+ Image cj7speckit-backup Built 
+ Image cj7speckit-keys Built 
+ Image cj7speckit-identity Built 
+ Container cj7speckit-nats-1 Running 
+ Container cj7speckit-keys-1 Recreate 
+ Container cj7speckit-postgres-1 Recreate 
+ Container cj7speckit-keys-1 Recreated 
+ Container cj7speckit-postgres-1 Recreated 
+ Container cj7speckit-billing-1 Recreate 
+ Container cj7speckit-identity-1 Recreate 
+ Container cj7speckit-messages-1 Recreate 
+ Container cj7speckit-school-1 Recreate 
+ Container cj7speckit-billing-1 Recreated 
+ Container cj7speckit-identity-1 Recreated 
+ Container cj7speckit-messages-1 Recreated 
+ Container cj7speckit-school-1 Recreated 
+ Container cj7speckit-backup-1 Recreate 
+ Container cj7speckit-gateway-1 Recreate 
+ Container cj7speckit-gateway-1 Recreated 
+ Container cj7speckit-backup-1 Recreated 
+ Container cj7speckit-keys-1 Starting 
+ Container cj7speckit-postgres-1 Starting 
+ Container cj7speckit-keys-1 Started 
+ Container cj7speckit-postgres-1 Started 
+ Container cj7speckit-postgres-1 Waiting 
+ Container cj7speckit-nats-1 Waiting 
+ Container cj7speckit-keys-1 Waiting 
+ Container cj7speckit-keys-1 Waiting 
+ Container cj7speckit-keys-1 Waiting 
+ Container cj7speckit-nats-1 Waiting 
+ Container cj7speckit-keys-1 Waiting 
+ Container cj7speckit-postgres-1 Waiting 
+ Container cj7speckit-postgres-1 Waiting 
+ Container cj7speckit-nats-1 Waiting 
+ Container cj7speckit-postgres-1 Waiting 
+ Container cj7speckit-nats-1 Waiting 
+ Container cj7speckit-nats-1 Healthy 
+ Container cj7speckit-postgres-1 Healthy 
+ Container cj7speckit-nats-1 Healthy 
+ Container cj7speckit-postgres-1 Healthy 
+ Container cj7speckit-nats-1 Healthy 
+ Container cj7speckit-postgres-1 Healthy 
+ Container cj7speckit-nats-1 Healthy 
+ Container cj7speckit-postgres-1 Healthy 
+ Container cj7speckit-keys-1 Exited 
+ Container cj7speckit-school-1 Starting 
+ Container cj7speckit-keys-1 Exited 
+ Container cj7speckit-billing-1 Starting 
+ Container cj7speckit-keys-1 Exited 
+ Container cj7speckit-messages-1 Starting 
+ Container cj7speckit-keys-1 Exited 
+ Container cj7speckit-identity-1 Starting 
+ Container cj7speckit-school-1 Started 
+ Container cj7speckit-billing-1 Started 
+ Container cj7speckit-messages-1 Started 
+ Container cj7speckit-identity-1 Started 
+ Container cj7speckit-school-1 Waiting 
+ Container cj7speckit-billing-1 Waiting 
+ Container cj7speckit-messages-1 Waiting 
+ Container cj7speckit-postgres-1 Waiting 
+ Container cj7speckit-school-1 Waiting 
+ Container cj7speckit-billing-1 Waiting 
+ Container cj7speckit-messages-1 Waiting 
+ Container cj7speckit-identity-1 Waiting 
+ Container cj7speckit-identity-1 Waiting 
+ Container cj7speckit-postgres-1 Healthy 
+ Container cj7speckit-messages-1 Healthy 
+ Container cj7speckit-billing-1 Healthy 
+ Container cj7speckit-school-1 Healthy 
+ Container cj7speckit-identity-1 Healthy 
+ Container cj7speckit-messages-1 Healthy 
+ Container cj7speckit-identity-1 Healthy 
+ Container cj7speckit-billing-1 Healthy 
+ Container cj7speckit-backup-1 Starting 
+ Container cj7speckit-school-1 Healthy 
+ Container cj7speckit-gateway-1 Starting 
+ Container cj7speckit-backup-1 Started 
+ Container cj7speckit-gateway-1 Started 

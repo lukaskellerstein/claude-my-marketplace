@@ -1,0 +1,24 @@
+unit: services/identity
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/domain/security.py, line: 7, why: "argon2 is used here, but the dependency note says argon2-cffi is declared and unused by name; minor mismatch" }
+      - { file: app/main.py, line: 56, why: "private_key is set, then set again at line 60 when it is None" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/api/auth.py, line: 175, why: "the auth router also holds the gateway authorize endpoint, and accounts.py imports public from it" }
+      - { file: app/api/auth.py, line: 108, why: "the password sign-in handler runs throttling, lookup and session start itself instead of a service" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/main.py, line: 42, why: "forget_link is a nested function that reaches into shared.outbox and is wired through after_send" }
+      - { file: app/api/auth.py, line: 96, why: "the application_link_used hook on app.state is an indirect link between the routes and the events" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/main.py, line: 58, why: "the key loading with an optional key and public_key parameters adds paths mostly for tests" }
+  technologies:
+    level: 5
+    reasons: []

@@ -7,6 +7,7 @@ import { scripted } from './checklist.js';
 import type { Checked } from './evidence.js';
 import { unitFiles } from './map.js';
 import type { Metrics } from './metrics.js';
+import { slices } from './slices.js';
 import { type Unit, loadRun } from './types.js';
 import { PLUGIN, die, exists, read, readIf, readJson, slug, walk } from './util.js';
 
@@ -14,26 +15,48 @@ const levelTable = (levels: Record<string, Record<string, string>>) =>
   ['| | Level 5 | Level 3 | Level 1 |', '|:--|:--|:--|:--|', ...Object.entries(levels).map(([name, l]) => `| ${name} | ${l['5']} | ${l['3']} | ${l['1']} |`)].join('\n');
 const CJ = `${PLUGIN}/scripts/code-judge.mjs`;
 
+
 /** The agents that a score needs, one line each: the agent type, then the brief to give it as it is. */
-export function plan(out: string): string {
+export function plan(out: string, only?: string): string {
   const { run, P, rubric } = loadRun(out);
   const units: Unit[] = readJson(P.map).units.filter((u: Unit) => u.codeLines > 0);
   const docs = readJson(P.docs);
   const lines: string[] = ['# wave 1: start all of these in one message', ''];
   for (const unit of units) for (let n = 1; n <= rubric.code.judges; n++) lines.push(`code-judge:judge | ${P.out} unit=${unit.path} run=${n}`);
-  for (const unit of units) lines.push(`code-judge:reviewer | ${P.out} unit=${unit.path}`);
+  // One reviewer for each slice of the code: their number follows the size of the code, not the number of units.
+  for (const slice of slices(P.blind, walk(P.blind, new Set(rubric.ignore)), rubric)) lines.push(`code-judge:reviewer | ${P.out} unit=${slice.name}`);
   if (units.length > 1) lines.push(`code-judge:reviewer | ${P.out} unit=contracts`);
   if (docs.files.length) lines.push(`code-judge:docs-judge | ${P.out}`);
   if (units.some((u) => u.testLines > 0) && readIf(P.runs)?.testCommands?.some((t: any) => t.pass || t.failed > 0)) lines.push(`code-judge:breaker | ${P.out}`);
   const testers = run.mode === 'task' && run.task!.checklist.some((i) => !scripted(i));
   if (testers) lines.push(`code-judge:tester | ${P.out} n=1`);
   if (testers) lines.push('', '# wave 2: alone, after wave 1 (the two testers share one browser)', '', `code-judge:tester | ${P.out} n=2`);
-  lines.push('', '# last wave, after `check-evidence`: one reproducer for each name on its `SHOW:` line', '', `code-judge:reproducer | ${P.out} unit=<name>`);
+  lines.push('', '# after `check-evidence`: one reproducer for each name on its `SHOW:` line', '', `code-judge:reproducer | ${P.out} unit=<name>`);
+  lines.push('', '# last, when `check-evidence` prints `MERGE:`: one merger', '', `code-judge:merger | ${P.out}`);
+  // `--only reviewer`: the skill `defects` starts the reviewers and nothing else of wave 1.
+  if (only) return lines.filter((l) => l.startsWith(`code-judge:${only} | `) && !l.includes('<name>')).join('\n') || die(`the plan has no agent \`${only}\``);
   return lines.join('\n');
 }
 
 export function show(role: string, out: string, opts: { unit?: string; run?: string; n?: string }): string {
   const { run, P, rubric } = loadRun(out);
+  // The merger reads only what the other agents wrote, so it also works on a stored run with no copy of the code.
+  if (role === 'merger') {
+    const checked = readIf<Checked>(P.checked);
+    const shown = checked?.shown ?? [];
+    const result = path.join(P.agents, 'merger.yaml');
+    if (shown.length < 2) return 'Fewer than two shown findings. Write `groups: []` and stop.\n' + `Write your result to: ${result}`;
+    const found = new Map((checked?.findings ?? []).map((f) => [f.id, f]));
+    // Version 0.1 let two reproducers write one evidence file. Such a file can hold the proof of another finding.
+    const shared = (file: string) => shown.filter((s) => s.evidence === file).length > 1;
+    return [
+      `The run folder: ${P.out} — the evidence file of each finding is named below, from this folder`,
+      `Write your result to: ${result}`,
+      '',
+      '## Shown findings',
+      ...shown.map((s) => `- ${s.id} [${s.severity}] ${s.title} — ${s.file}:${s.line}. When: ${found.get(s.id)?.when ?? '?'}. Effect: ${found.get(s.id)?.effect ?? '?'}. Shown by: ${s.how ?? '?'} → ${shared(s.evidence) ? 'no evidence file of its own: decide from this line' : s.evidence}`),
+    ].join('\n');
+  }
   const units: Unit[] = readJson(P.map).units;
   const metrics: Metrics & { blindLeaks?: { count: number } } = readJson(P.metrics);
   const files = walk(P.blind, new Set(rubric.ignore));
@@ -88,12 +111,19 @@ export function show(role: string, out: string, opts: { unit?: string; run?: str
         'Does each unit call what the other offers, with the same paths, field names and errors? Report only a mismatch that gives a wrong result.',
       ].join('\n');
     }
-    if (!unit) die(`no unit ${opts.unit}`);
+    const all = slices(P.blind, files, rubric);
+    const slice = all.find((s) => s.name === opts.unit) ?? die(`no slice ${opts.unit}: ${all.map((s) => s.name).join(', ') || 'the tree has no code'}`);
     return [
-      `You review unit \`${unit.path}\` (${unit.kind}, ${unit.adapter}). Read it here, and only here: ${path.join(P.blind, unit.path)}`,
-      `Write your result to: ${path.join(P.agents, `reviewer-${slug(unit.path)}.yaml`)}, with \`unit: ${unit.path}\` and ids that start with ${slug(unit.path).slice(0, 3).toUpperCase() || 'R'}-.`,
-      technologies,
+      `You review ${all.length > 1 ? `part ${slice.name.slice(6)} of ${all.length} of the code` : 'the code'}: ${slice.lines} lines in ${slice.files.length} files. The tree is here, and you read only here: ${P.blind}`,
+      `Write your result to: ${path.join(P.agents, `reviewer-${slice.name}.yaml`)}, with \`unit: .\`, ids that start with S${slice.name.slice(6)}-, and each file as its path from the root of the tree.`,
+      technologies || `The units of the tree: ${units.map((u) => `\`${u.path}\` (${u.kind}, ${[u.stack.language, ...u.stack.frameworks].filter(Boolean).join(', ') || u.adapter})`).join('; ')}`,
       `A slow path counts when ${rubric.works.slow_data_factor} times the data costs more than ${rubric.works.slow_cost_factor} times the time or the memory.`,
+      // "Report only a defect whose place is in one of your files" stood here first. In the first run with it, each
+      // reviewer reported exactly one finding, where a reviewer of version 0.1 reported 4 on average.
+      'Report every defect that you find in your files, up to your limit. Another reviewer has the other files: leave out a defect whose file and line are not in your list. Read any other file of the tree when you need it to understand yours.',
+      '',
+      '## Your files',
+      ...slice.files.map((f) => `- ${f.path} (${f.lines} lines)`),
     ].join('\n');
   }
 
@@ -169,7 +199,7 @@ export function show(role: string, out: string, opts: { unit?: string; run?: str
       ...items.map((i) => `- ${i.id} (${i.how}) ${i.text}`),
     ].join('\n');
   }
-  return die(`no role ${role}: judge, reviewer, reproducer, breaker, docs-judge or tester`);
+  return die(`no role ${role}: judge, reviewer, reproducer, merger, breaker, docs-judge or tester`);
 }
 
 export const scorecardOf = (out: string) => (exists(path.join(out, 'scorecard.md')) ? read(path.join(out, 'scorecard.md')) : die(`no scorecard in ${out}`));

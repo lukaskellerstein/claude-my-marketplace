@@ -1,0 +1,23 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: deploy/backup.sh, line: 69, why: "day is set in nightly without local, unlike the other functions" }
+  solid:
+    level: 4
+    reasons:
+      - { file: deploy/backup.sh, line: 21, why: "backup also prunes, so one function does two jobs" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "one long inline python line that rewrites the job JSON is hard to read" }
+      - { file: deploy/backup.sh, line: 13, why: "function named on with indirect variable lookup needs a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 11, why: "builds a job from the cronjob by patching JSON in python, a roundabout way" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "python3 inline in a shell script is an extra tool for JSON editing" }

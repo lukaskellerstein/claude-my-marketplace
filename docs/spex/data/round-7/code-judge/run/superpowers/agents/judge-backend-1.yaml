@@ -1,0 +1,16 @@
+unit: backend
+levels:
+  clean: { level: 5, reasons: [] }
+  solid:
+    level: 4
+    reasons:
+      - { file: st_billing/invoicing.py, line: 60, why: "pending_lines does courses, rent, deposit and calls discount in one function" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: st_billing/invoicing.py, line: 60, why: "49-line function with nested loops and a rental chain walk needs a second read" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: st_billing/api.py, line: 53, why: "outcome is a free str, not checked at the edge with an enum or Literal" }

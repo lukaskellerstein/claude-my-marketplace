@@ -1,0 +1,1604 @@
+ Image cj6speckit-identity Building 
+ Image cj6speckit-billing Building 
+ Image cj6speckit-school Building 
+ Image cj6speckit-messages Building 
+ Image cj6speckit-keys Building 
+ Image cj6speckit-gateway Building 
+ Image cj6speckit-backup Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 4.67kB done
+#1 DONE 0.0s
+
+#2 [backup internal] load build definition from Dockerfile
+#2 transferring dockerfile: 275B done
+#2 DONE 0.0s
+
+#3 [keys internal] load build definition from Dockerfile
+#3 transferring dockerfile: 914B done
+#3 DONE 0.0s
+
+#4 [messages internal] load build definition from Dockerfile
+#4 transferring dockerfile: 914B done
+#4 DONE 0.0s
+
+#5 [gateway internal] load build definition from Dockerfile
+#5 transferring dockerfile: 424B done
+#5 DONE 0.0s
+
+#6 [school internal] load build definition from Dockerfile
+#6 transferring dockerfile: 906B done
+#6 DONE 0.0s
+
+#7 [billing internal] load build definition from Dockerfile
+#7 transferring dockerfile: 910B done
+#7 DONE 0.0s
+
+#8 [billing internal] load metadata for docker.io/library/python:3.13-slim
+#8 ...
+
+#9 [gateway internal] load metadata for docker.io/library/node:24-alpine
+#9 DONE 0.6s
+
+#10 [gateway internal] load metadata for docker.io/library/nginx:stable-alpine
+#10 DONE 0.6s
+
+#11 [backup internal] load .dockerignore
+#11 transferring context: 135B done
+#11 DONE 0.0s
+
+#12 [backup internal] load metadata for docker.io/library/postgres:18-alpine
+#12 DONE 0.6s
+
+#13 [gateway web 1/6] FROM docker.io/library/node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c
+#13 resolve docker.io/library/node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c 0.0s done
+#13 DONE 0.0s
+
+#14 [gateway stage-1 1/3] FROM docker.io/library/nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+#14 resolve docker.io/library/nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3 0.0s done
+#14 DONE 0.0s
+
+#15 [backup internal] load build context
+#15 transferring context: 5.22kB done
+#15 DONE 0.0s
+
+#16 [backup 1/3] FROM docker.io/library/postgres:18-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
+#16 resolve docker.io/library/postgres:18-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71 done
+#16 DONE 0.0s
+
+#17 [backup 2/3] RUN apk add --no-cache tzdata
+#17 CACHED
+
+#18 [backup 3/3] COPY ops/backup/backup.sh /ops/backup.sh
+#18 CACHED
+
+#19 [gateway internal] load build context
+#19 transferring context: 223.84kB 0.0s done
+#19 DONE 0.0s
+
+#20 [gateway web 4/6] RUN npm ci --no-fund --no-audit
+#20 CACHED
+
+#21 [gateway stage-1 2/3] COPY gateway/nginx.conf /etc/nginx/conf.d/default.conf
+#21 CACHED
+
+#22 [gateway web 2/6] WORKDIR /web
+#22 CACHED
+
+#23 [gateway web 6/6] RUN npm run build
+#23 CACHED
+
+#24 [gateway web 3/6] COPY web/package.json web/package-lock.json ./
+#24 CACHED
+
+#25 [gateway web 5/6] COPY web ./
+#25 CACHED
+
+#26 [gateway stage-1 3/3] COPY --from=web /web/dist /usr/share/nginx/html
+#26 CACHED
+
+#27 [gateway] exporting to docker image format
+#27 exporting layers done
+#27 exporting manifest sha256:6bb8d7e10bb3e4bd0b702d126ba477fca07caf0b434f631165941daec385e992 0.0s done
+#27 exporting config sha256:48fd7cfe712d9ef3efd13c5230b331a31dbc73fca349a22561c521cd059ec0b9 done
+#27 sending tarball
+#27 ...
+
+#11 [messages internal] load .dockerignore
+#11 transferring context: 135B done
+#11 DONE 0.0s
+
+#8 [billing internal] load metadata for docker.io/library/python:3.13-slim
+#8 DONE 0.8s
+
+#28 [messages  1/13] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#28 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 0.1s done
+#28 DONE 0.1s
+
+#29 [identity internal] load build context
+#29 ...
+
+#30 [messages internal] load build context
+#30 transferring context: 194.34kB 0.1s done
+#30 DONE 0.2s
+
+#31 [messages  2/13] WORKDIR /build
+#31 CACHED
+
+#32 [messages  3/13] RUN pip install --no-cache-dir uv
+#32 CACHED
+
+#33 [messages  4/13] COPY pyproject.toml uv.lock ./
+#33 CACHED
+
+#29 [identity internal] load build context
+#29 transferring context: 188.42kB 0.2s done
+#29 DONE 0.8s
+
+#32 [billing  3/13] RUN pip install --no-cache-dir uv
+#32 CACHED
+
+#31 [billing  2/13] WORKDIR /build
+#31 CACHED
+
+#33 [billing  4/13] COPY pyproject.toml uv.lock ./
+#33 CACHED
+
+#34 [school internal] load build context
+#34 transferring context: 370.30kB 0.3s done
+#34 DONE 0.8s
+
+#35 [billing internal] load build context
+#35 transferring context: 280.22kB 0.3s done
+#35 DONE 0.8s
+
+#36 [backup] exporting to docker image format
+#36 exporting layers done
+#36 exporting manifest sha256:3734be5ea76d7825183e2b0b5ef087fbecfd48fd7ee0ec80a0732f70592b6e67 done
+#36 exporting config sha256:15cacc0c676f6d949720213d891b609ca77a77040ec9fc60867baf9d87ca0018 done
+#36 ...
+
+#31 [school  2/13] WORKDIR /build
+#31 CACHED
+
+#32 [school  3/13] RUN pip install --no-cache-dir uv
+#32 CACHED
+
+#33 [school  4/13] COPY pyproject.toml uv.lock ./
+#33 CACHED
+
+#37 [keys  5/13] COPY libs/common libs/common
+#37 DONE 1.1s
+
+#38 [billing  6/13] COPY services/identity/pyproject.toml services/identity/
+#38 DONE 0.1s
+
+#27 [gateway] exporting to docker image format
+#27 sending tarball 1.6s done
+#27 DONE 1.6s
+
+#39 importing to docker
+#39 DONE 0.0s
+
+#40 [keys  7/13] COPY services/school/pyproject.toml services/school/
+#40 DONE 0.1s
+
+#41 [gateway] resolving provenance for metadata file
+#41 DONE 0.0s
+
+#42 [keys  8/13] COPY services/billing/pyproject.toml services/billing/
+#42 DONE 0.1s
+
+#43 [school  9/13] COPY services/messages/pyproject.toml services/messages/
+#43 DONE 0.0s
+
+#44 [billing  5/13] COPY libs/common libs/common
+#44 CACHED
+
+#45 [billing  8/13] COPY services/billing/pyproject.toml services/billing/
+#45 CACHED
+
+#46 [billing  7/13] COPY services/school/pyproject.toml services/school/
+#46 CACHED
+
+#47 [billing  6/13] COPY services/identity/pyproject.toml services/identity/
+#47 CACHED
+
+#48 [billing  4/13] COPY pyproject.toml uv.lock ./
+#48 CACHED
+
+#49 [billing  9/13] COPY services/messages/pyproject.toml services/messages/
+#49 CACHED
+
+#50 [school  7/13] COPY services/school/pyproject.toml services/school/
+#50 CACHED
+
+#51 [school  9/13] COPY services/messages/pyproject.toml services/messages/
+#51 CACHED
+
+#52 [school  8/13] COPY services/billing/pyproject.toml services/billing/
+#52 CACHED
+
+#53 [school  6/13] COPY services/identity/pyproject.toml services/identity/
+#53 CACHED
+
+#54 [school  4/13] COPY pyproject.toml uv.lock ./
+#54 CACHED
+
+#55 [school  5/13] COPY libs/common libs/common
+#55 CACHED
+
+#56 [identity  5/13] COPY libs/common libs/common
+#56 CACHED
+
+#57 [identity  4/13] COPY pyproject.toml uv.lock ./
+#57 CACHED
+
+#58 [identity  9/13] COPY services/messages/pyproject.toml services/messages/
+#58 CACHED
+
+#59 [identity  7/13] COPY services/school/pyproject.toml services/school/
+#59 CACHED
+
+#60 [identity  8/13] COPY services/billing/pyproject.toml services/billing/
+#60 CACHED
+
+#61 [identity  6/13] COPY services/identity/pyproject.toml services/identity/
+#61 CACHED
+
+#62 [messages 10/13] RUN uv export --frozen --package songthrush-messages --no-dev --no-emit-workspace -o /tmp/requirements.txt     && uv pip install --system --no-cache -r /tmp/requirements.txt     && uv pip install --system --no-cache --no-deps ./libs/common
+#62 0.077 # This file was autogenerated by uv via the following command:
+#62 0.077 #    uv export --frozen --package songthrush-messages --no-dev --no-emit-workspace -o /tmp/requirements.txt
+#62 0.077 alembic==1.20.1 \
+#62 0.077     --hash=sha256:83490def1f723413db5096591f7609ac52544805be93849170088ed04f5a2e0b \
+#62 0.077     --hash=sha256:9970712cfb81ea26c8658d378aaa5b8f6ff9146e5bb111d70497c164016cf598
+#62 0.077     # via songthrush-common
+#62 0.077 annotated-doc==0.0.7 \
+#62 0.077     --hash=sha256:0a30ef8f5322a4173720ae6712dc9a5e58f5a19868f3f167b4b5778db066c2b5 \
+#62 0.077     --hash=sha256:6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6
+#62 0.077     # via fastapi
+#62 0.077 annotated-types==0.8.0 \
+#62 0.077     --hash=sha256:13b2beaad985e05e2d6407ee4c4f35590b11f8d693a258a561055cac8f64cab7 \
+#62 0.077     --hash=sha256:f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0
+#62 0.078     # via pydantic
+#62 0.078 anyio==4.16.0 \
+#62 0.078     --hash=sha256:59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb \
+#62 0.078     --hash=sha256:c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026
+#62 0.078     # via
+#62 0.078     #   fastapi
+#62 0.078     #   starlette
+#62 0.079 cffi==2.1.1 ; platform_python_implementation != 'PyPy' \
+#62 0.079     --hash=sha256:19ee6127ee34de7d83ce3d371ebc5ed91addbdcc39f9ab15ce4eb35a4e534971 \
+#62 0.079     --hash=sha256:1aa5645c30469b09530c4ebca77ebf8f17618293c58f8549cb1a543a50236e7d \
+#62 0.079     --hash=sha256:31348097ff5bbe827ccc41795d4dd099d9f0625e7def00ee653c137a490c2a6c \
+#62 0.079     --hash=sha256:334644fbac4eff73d985a17a91226df55d0f394160c4cfb880e084c8f7161cac \
+#62 0.079     --hash=sha256:63bbfd5ded17c4840ac07cd8f1c21ba9d9708141f840b324f422f41b207e3973 \
+#62 0.079     --hash=sha256:6a8dddef476fab96d066d578fc88526767b836ab5ab21754e1d5bf3879c31c7c \
+#62 0.079     --hash=sha256:9d2055050ea716bd38b7f7f1579c275386646b4894c155a3e2f3cd62ed41b7c6 \
+#62 0.079     --hash=sha256:a2d7755bef5a12ed488f4ef1f1b69ee9191d7396083b755a5d2295f6edb4768b \
+#62 0.079     --hash=sha256:a931079504ecc49efed7744c476a5c343a92fabf66dec2db95edb1b2fdc770e2 \
+#62 0.079     --hash=sha256:aa9511c62d14da7aacc9b4bf51f3f697a621e83b2d6919008243c3aad168eea3 \
+#62 0.079     --hash=sha256:b5bdfd1c873d4e093aabc0ca84c4ca6dbc4f752afb5c86f146d9742580c9da2e \
+#62 0.079     --hash=sha256:dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be \
+#62 0.079     --hash=sha256:e0bcb7e0f677f543555d2adff3bf19c05f66cdb4796e5ff602442ab2fe3c4ef7 \
+#62 0.079     --hash=sha256:f16c709686a78c727bbbf059f92b0bf41c6fc60deec706d2dc19f529175a6125 \
+#62 0.079     --hash=sha256:fcd22650c908d7b7da162bbfaab594a1227a15d1643a98c68b122ac642fa2264
+#62 0.079     # via cryptography
+#62 0.079 click==8.5.1 \
+#62 0.079     --hash=sha256:8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37 \
+#62 0.079     --hash=sha256:9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4
+#62 0.079     # via uvicorn
+#62 0.079 cryptography==51.0.0 \
+#62 0.079     --hash=sha256:007677e0c867b98b5c94e1e907a8414deb35df684af772cffde4b02b78e898ee \
+#62 0.079     --hash=sha256:12a73c2270a45e622c35426c9c9886b4d923e249da38e8236e55d4021e79f5e8 \
+#62 0.079     --hash=sha256:16ac4f6d99bc5d1c5f21c37414b0c2feedc0fc6db8c8121f58a14941b8796e28 \
+#62 0.079     --hash=sha256:22442939a9710f178a80b08f7c16f18528937c9ab4f937a5c71af1fb462a954b \
+#62 0.079     --hash=sha256:25d1c32715cdd1580e981916c7ea59609b3f107796813377b9febfff8d9355cb \
+#62 0.079     --hash=sha256:2ba0ff8bcdc3f3da7440568ae98ebd9ca66047ffc0d9d690b4caf9faa9d8154f \
+#62 0.079     --hash=sha256:30e3a43bc2e8365d9674ad4259ae4d8921f81e8a8e6a8d31b73118a3f4abbe21 \
+#62 0.079     --hash=sha256:328c29e3a8f5666ab36c117292387caa9826444adcc0092404b1e98e37824121 \
+#62 0.079     --hash=sha256:3dd1512019d97b817b7c6f1ca30e9b23ac75c23485057c00388ad5fca9a903a2 \
+#62 0.079     --hash=sha256:4476bb2a35b4d803d91fd0744db900db19860d8cabe3027ba166a2dbef00ef9c \
+#62 0.079     --hash=sha256:46073c86a52cf41af1053805513879cc0d045a50d9e17b10cd59e28a9291360d \
+#62 0.079     --hash=sha256:474dc22c8ebf7eb1c7fa3a5ac64e459e830301de37d63838e03f7c6e488dde68 \
+#62 0.079     --hash=sha256:51e66c9b84f2ad66593037b34b5e1301a1fb91bbb82c0e5c03fa4dd6c8451140 \
+#62 0.079     --hash=sha256:53abe5f651e5413469c7b67dc4ee0a39b856c63474d0600feb7df17dcd786235 \
+#62 0.079     --hash=sha256:625b3525aa9d5d6533d3a4c6d16cbfc2fb399f6eebce03cce4bda4aa23ac6b13 \
+#62 0.079     --hash=sha256:70963ef18bb8e87c1db79ec86f5e15a72a0fd2487f1cb55341f7e5b9a3e81656 \
+#62 0.079     --hash=sha256:71d2dc15b4ed9b29e432fde509cafb03787cfeb04119dc1053e7af1ba6ba85c2 \
+#62 0.079     --hash=sha256:737415559b4dcd89487e84d3bf1960e80c9d5f4a0b7bf565d82cf2658762c499 \
+#62 0.079     --hash=sha256:755418d59e38def1d63670a59bacb7316b51fa061e0213c4d6111779f5a79ec1 \
+#62 0.079     --hash=sha256:7a989952cf8699bd290574e12e0c743b7d3ddafcd30d6d040f22ecad4c16f3bd \
+#62 0.079     --hash=sha256:82514ea9b5e16715c8c1c758170b691ba36ecb4224088b9f6e85acf4f89ca690 \
+#62 0.079     --hash=sha256:85f1a7e52e11eb4c6080862c1e9585b90b55f065abe3e72ac8096fdc74a543a0 \
+#62 0.079     --hash=sha256:8671127e4eee73f3d67b1e64f7f88fd202d127f01d1b6ad76187881095fc427c \
+#62 0.079     --hash=sha256:8f5676bf6cbd9ada7a24bd0e799acd64e806d8555fad50cae351b29ef52a2a43 \
+#62 0.079     --hash=sha256:8fee66fa5555fb4971c199a77ef398e36c4b38c7ecf7307d3034235a49e09d55 \
+#62 0.079     --hash=sha256:929ff8f2db503e280c3bc051deb6c191cd16a37bcf4389f8535ed8e663fca062 \
+#62 0.079     --hash=sha256:9d9e753e740d4435d19fc16411acd4b0d1f5318773b5e4ce03bbf1ce11aa42e3 \
+#62 0.079     --hash=sha256:a1c141af084c6db07111b95bd923e41176888ed190310b2d71d725dd78605e54 \
+#62 0.079     --hash=sha256:aa8b383bce542756f53b30129531061bf235879e8d2b62e916168865a530070e \
+#62 0.079     --hash=sha256:cf3337d021cb846fbe5aee10d215c586bf519990f0a81f014c06eda11d9ffbf7 \
+#62 0.079     --hash=sha256:d377381691102a232e35e8f9a2e43db430e059c62a4b39c747826e630ad694c4 \
+#62 0.079     --hash=sha256:d44b24206285d3dd974b72a46656a2d396bc209695df22146771540ff16ecc10 \
+#62 0.079     --hash=sha256:d517635b914155d942115e8561a6fcabfd3f7e1c729218014d8b48e74d23fbca \
+#62 0.079     --hash=sha256:d9773a19c57126d255a7fa3ca00138e2cc829fbfa3e69b1b268a32bfefa4999b \
+#62 0.079     --hash=sha256:e032d1c25a1be1967c4e6ccf5531a7a59dcba3c2d8ab6070831bd7b59d4d18ef \
+#62 0.079     --hash=sha256:e0de4d4939458eb3e8efac86b398959959930babc6931572792f9ba8e5c5d47d \
+#62 0.079     --hash=sha256:ea66d4ae1199830d75f9a0a53ae019b923d41a8822a3f93949cac46b041f5dfa \
+#62 0.079     --hash=sha256:ec2dae4de10ffb3679e1b3428e9ddb78b6aa9e8212bd2386cc923c117682c989 \
+#62 0.079     --hash=sha256:eef8e1b3a6b787fbc128545cf805d9bdbd6cf5e36eb0a77e64b588843cd4b386 \
+#62 0.079     --hash=sha256:f757462a434cacd8ce84f669b6ff375bf4dcf15588bbba66fa8fd0ddb8b6483d \
+#62 0.079     --hash=sha256:f8434b57c5dcca187a0421e271ebd51ac0df08f463bc8588c91edf289880357b \
+#62 0.079     --hash=sha256:fcaa9b98387a833007393c001d9700111350e923585c791f2bf49d3fe666981c
+#62 0.079     # via songthrush-common
+#62 0.079 fastapi==0.165.0 \
+#62 0.079     --hash=sha256:896f48462042bb4f162147eb8fac7e858753dc1f486765709baf105d70e4fc5b \
+#62 0.079     --hash=sha256:dd94d4128319c1e1d50535ab023ab698f850a4d2822f0e181747b46f4ff3c0ab
+#62 0.079     # via songthrush-common
+#62 0.079 h11==0.16.0 \
+#62 0.079     --hash=sha256:4e35b956cf45792e4caa5885e69fba00bdbc6ffafbfa020300e549b208ee5ff1 \
+#62 0.079     --hash=sha256:63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86
+#62 0.079     # via uvicorn
+#62 0.079 idna==3.20 \
+#62 0.079     --hash=sha256:a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44 \
+#62 0.079     --hash=sha256:ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c
+#62 0.079     # via anyio
+#62 0.079 mako==1.4.3 \
+#62 0.079     --hash=sha256:723296007c870bfd6b3f0c3230dba7198096e5269297ebf5e4eff9e7ffa39d4f \
+#62 0.079     --hash=sha256:cd6537fe88d5fec315c55c2f8529bc4ce7a9a352ad7db3eeaa6a66e2dd4ec37a
+#62 0.079     # via alembic
+#62 0.079 markupsafe==3.0.4 \
+#62 0.079     --hash=sha256:06de8ef6331f6e822c28d577dc8bf43fe398800477c49498f38fc38b67ff33fc \
+#62 0.079     --hash=sha256:18a801868a884f216e784d7d14db2a4077143ce7610440aee2ce8f734e7cfcde \
+#62 0.079     --hash=sha256:1f1f9477e174582b0a1b583d60b66e1f2cf5d3fe12cee985e4aedf44766600e5 \
+#62 0.079     --hash=sha256:2628d3a8cb648ecebb3c5d6b0a1052d400e4d8b7ac0fb786be8d285b50040d17 \
+#62 0.079     --hash=sha256:2d1b7d9308288661f56672b1b157d75fc536714d3638487bbea17b6318a78248 \
+#62 0.079     --hash=sha256:2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6 \
+#62 0.079     --hash=sha256:34bdde374c5932765d7dc685c4a1d191a3207852d67e8e0a9eb6ea85156181f1 \
+#62 0.079     --hash=sha256:434139499bb20b502ed3baa1f169e618f924a97e7a777fea1a49446d80106cf6 \
+#62 0.079     --hash=sha256:5066b244f576f91afc8ee3ba029a89f99d39c79b1853fe9d39bea9f0afbec148 \
+#62 0.079     --hash=sha256:5989cb26b2e1efc6a42216a9f6b5ee495ce5ace2e5b352a9af489976b32d1ee2 \
+#62 0.079     --hash=sha256:672d207103e6b16ca098611b0f9efad6bc00afd47c03d6ef62186495ca677dc0 \
+#62 0.079     --hash=sha256:6bd9e1788e15bfcf6a9082de42e30387e7b85d211ab21e57a939bb8cfaaf8d96 \
+#62 0.079     --hash=sha256:7018d4af1cd272e847aa5917983ab5e83e4f6579f9dbfecd4a79c0ca80b144c2 \
+#62 0.079     --hash=sha256:73e77980c7207854f00fc4e71fb1626868d5740ab4012623d55c7a99ad122a72 \
+#62 0.079     --hash=sha256:7a83aa6e4805df46fed18e989d3d16f86ef60cb50bbc8d9ce3a6be89165fbf6e \
+#62 0.079     --hash=sha256:9e227f3dbe6bde7491cf0a9965d00b88c6b1a4a95d11480ddf88bb96d397c19f \
+#62 0.079     --hash=sha256:a5fcffb37e602b0b3c1638a97746b9b96125caa9bcf6fa41d337a9261de231ee \
+#62 0.079     --hash=sha256:add96447a86d205ab616665d53b2950ee81083757f56e6ea833c8b2917646b46 \
+#62 0.079     --hash=sha256:b8cd1f918b26fd7b1832ece557cc18f2d8747309ff8b3f0ef9d4250c5ad67a39 \
+#62 0.079     --hash=sha256:c90d5b3d4e944e065a301d741b3c1d784f6bd1f503aa68b4967e32b2ba313d85 \
+#62 0.079     --hash=sha256:de8b364c423ef0a4bad9069657d617f9a5d2b2062457a89b1fa16ee199c399c1
+#62 0.079     # via mako
+#62 0.079 nats-py==2.17.0 \
+#62 0.079     --hash=sha256:d231b0915567777e283b3553dbe6b35df450c9ffaba65c8a6ca11e6a622bcc07 \
+#62 0.079     --hash=sha256:fc7d01f68957462220d6bdce310cad1707eeb5fbd369903d84217b18ea341c0e
+#62 0.079     # via songthrush-common
+#62 0.079 opentelemetry-api==1.45.3 \
+#62 0.079     --hash=sha256:3b8b2769fffe5118a310c93639da9c02cbbcfde488866c721b0e7bc0d67a4ab5 \
+#62 0.079     --hash=sha256:7b9fcabfdfda5167446caa86641f085915fc1eb7ea9cbd23038c861f6a3c02bf
+#62 0.079     # via fastapi
+#62 0.079 psycopg==3.3.9 \
+#62 0.079     --hash=sha256:87c1d85c3e0e88e811d3c0b3808f947bd967c6faf34af6cd86fd021f77793d6c \
+#62 0.079     --hash=sha256:d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6
+#62 0.079     # via songthrush-common
+#62 0.079 psycopg-binary==3.3.9 ; implementation_name != 'pypy' \
+#62 0.079     --hash=sha256:13bfe814718c8a1b9b656c0d754962e0027cc3e43630661825fe197babc99320 \
+#62 0.079     --hash=sha256:14666a85aa330058929e4abedd940f754f0e5589efae6366d95c513288856fb5 \
+#62 0.079     --hash=sha256:180e4a99904d7a77f826fbb6dd16834bb3313675d8a6f055e39742fda00c33dc \
+#62 0.079     --hash=sha256:366e2021a785afed9154f83f64793f662348a9ef244fef9779175c0906e8aacc \
+#62 0.079     --hash=sha256:417c3fe0ac2079a82a8c72ba214a65c66c22036a5d2d8c24c77c5708a58938b9 \
+#62 0.079     --hash=sha256:4b44a09bb7c92666aec8a00d5d390ff6f4e573d345ccde0f71b45597511449fb \
+#62 0.079     --hash=sha256:a0ed63b05046bc40d76109d95c757d3eac38488b17c68ae9e8160040d0ed0f89 \
+#62 0.079     --hash=sha256:b98ecad106cd48998517e03aaee56f9d88f8857e043b8e3dbc2aa7facd475db6 \
+#62 0.079     --hash=sha256:e835af41e74176041d2290b167af92b74793b916ca3413598c39b535dd3674a5 \
+#62 0.079     --hash=sha256:eb74f5299501f83f3ad7b8e99405ca451b77c74d65767bac7f46d22c4e9411ae \
+#62 0.079     --hash=sha256:f85821eba1f8c27e080eba955eb9dddaa638f61e363b4f3b2266bd9ec4ff73bd
+#62 0.079     # via psycopg
+#62 0.079 pycparser==3.12 ; implementation_name != 'PyPy' and platform_python_implementation != 'PyPy' \
+#62 0.079     --hash=sha256:a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e \
+#62 0.079     --hash=sha256:f03387877eab82ce01bbdfd0ba7252ee55a90b1c708d5129e2ce915475cf1db6
+#62 0.079     # via cffi
+#62 0.079 pydantic==2.14.4 \
+#62 0.079     --hash=sha256:653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc \
+#62 0.079     --hash=sha256:7c19f1d46f8accf55a4617a6116e1ade64840870f397b846a2c53fb9019414ba
+#62 0.079     # via
+#62 0.079     #   fastapi
+#62 0.079     #   songthrush-common
+#62 0.079 pydantic-core==2.50.5 \
+#62 0.079     --hash=sha256:1793ec63c8f247131aa4dfc8c4da645b9c5872cf26b53ce240f143f59ad116e4 \
+#62 0.079     --hash=sha256:1e740886083ff95530d694e6a3f09ed914bcf92a496d16acd307c6c3484fc36d \
+#62 0.079     --hash=sha256:22f5f0c37251611191a55e801a5150aa21f348fa10eac8eac9fa43c29937a7b1 \
+#62 0.079     --hash=sha256:43917f090dfda561575a72f75814f76a0680964b70d7b44c84e44d217bdeade7 \
+#62 0.079     --hash=sha256:5027c263fbceb821cfb4b385d36d485e19efca1d9adcc4e5bec69c04ca3cdc83 \
+#62 0.079     --hash=sha256:57b79401d870c9df395799c596d81875b647ecf3030129d86659a54f6bfcc0db \
+#62 0.079     --hash=sha256:639a51931869c0594d8723b2f529c547db1aa33dc9571d001dc205d896170c08 \
+#62 0.079     --hash=sha256:8bbe282e79dc71b24ba7be284eacf27c8ddff8f26911e2030a0dd123c6aed326 \
+#62 0.079     --hash=sha256:93ee3b4f9c64fb1c39892413c4196d0a84790a7e0e5d72b463882c432c1ffafe \
+#62 0.079     --hash=sha256:b9348cfd798b8199d34da5258becf2fc8f5e4e7a3b51da30c34b81b996a07b34 \
+#62 0.079     --hash=sha256:c415a8da7c89a3dd32d988a9117bf0a52371769b77b0943bcfd50b281ecefb8d \
+#62 0.079     --hash=sha256:c69eb2e09d2830949e6e8f395d4eb8c714ba083213ccff64932ded681fe69a4e \
+#62 0.079     --hash=sha256:cbec4aad328be58961c738b83fc2c7bd993242d2366f949d914e8c09266dee0e \
+#62 0.079     --hash=sha256:cbfde3ad127786f1dea1a6cd89a5eb824a16203f24743ad2b4e07506f43bc844 \
+#62 0.079     --hash=sha256:d34c0d4dd4a318f2be788a60a972c3a1ed5da0155a7c06d6dd810dc5d60ad704 \
+#62 0.079     --hash=sha256:d7826407ed74ff8e6cc6e6df7ffbf180e9b449ab1516f28eb5f6e2a489bc5129 \
+#62 0.079     --hash=sha256:dac78f91e263c4c9a4d587b9d97b3b5b2561293b33247452cc3cfe5b500e8cfb \
+#62 0.079     --hash=sha256:e5d5d77a9446f44688a5ef420d92c9facac0865ef5565215db54be184ab7906f \
+#62 0.079     --hash=sha256:ea7429e3adb2f2fd81e2d6e8942e5c1cd760a6e6be5b7574d2ee5499b5e19e67
+#62 0.079     # via pydantic
+#62 0.079 sqlalchemy==2.1.9 \
+#62 0.079     --hash=sha256:15fb00f016b72e4e89bff3cd3b71f95012882aa5493c6c8c92a46d40714fa0dc \
+#62 0.079     --hash=sha256:21ac08d200391224caf30d7af1ab613ec9ad3a1e0a26c31a299c7698d6a10160 \
+#62 0.079     --hash=sha256:35c888a3a48addf18475966c06695cf93ae921e5cbf7444cac6fb7f96d86fb9f \
+#62 0.079     --hash=sha256:3c0b5ae779051e98a1d1b614fa8f73c973f7ce65ad6ea2411b916e304da02652 \
+#62 0.079     --hash=sha256:449fed5c2caa3b278cc57499d09db001fb3f28dc7f18affc48142aee4dcc0cdf \
+#62 0.079     --hash=sha256:5aaa251aacbe1e44aa8db5945e9b723df26143910864fce7a3aeb930047bd439 \
+#62 0.079     --hash=sha256:65db26ed0e2b33b2ffdee9ddee217ce909b172f8a2b93d7c4eaa99f7460886b3 \
+#62 0.079     --hash=sha256:6aa5d70f1dcdeb73ef56ea8fd442f997baa4b0cd17f810c0df1d5a28ca96e257 \
+#62 0.079     --hash=sha256:7fa9e073eaabcd9286fd60ec587a9e0d7a2ff10136056df954c50639815785c6 \
+#62 0.079     --hash=sha256:ad7eab72de4b3b6d5b87beb532e28e0fa8272069cb71d68eb43a633c52da76f2 \
+#62 0.079     --hash=sha256:c3f64ba66781c76c22e092188ac138a25b046ddf55bb5bd341722bb5e787f8cd \
+#62 0.079     --hash=sha256:d700a8b2edfb26282a470333d6bc4a454c4acda4d201a3bea7b72fa76c217d28
+#62 0.079     # via
+#62 0.079     #   alembic
+#62 0.079     #   songthrush-common
+#62 0.079 starlette==1.10.0 \
+#62 0.079     --hash=sha256:478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4 \
+#62 0.079     --hash=sha256:b8399098d4c1e3522734f7235dc79b1fc967f96cf139c81e0fa30479e0685f9b
+#62 0.079     # via fastapi
+#62 0.079 typing-extensions==4.16.0 \
+#62 0.079     --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8 \
+#62 0.079     --hash=sha256:dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5
+#62 0.079     # via
+#62 0.079     #   alembic
+#62 0.079     #   anyio
+#62 0.079     #   fastapi
+#62 0.079     #   opentelemetry-api
+#62 0.079     #   pydantic
+#62 0.079     #   pydantic-core
+#62 0.079     #   sqlalchemy
+#62 0.079     #   typing-inspection
+#62 0.079 typing-inspection==0.4.5 \
+#62 0.079     --hash=sha256:7f16c411e7930dc79596d42ab44672a3fe5f60eb34b781a1647e7872363120c7 \
+#62 0.079     --hash=sha256:bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39
+#62 0.079     # via
+#62 0.079     #   fastapi
+#62 0.079     #   pydantic
+#62 0.079 tzdata==2026.6 \
+#62 0.079     --hash=sha256:0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec \
+#62 0.079     --hash=sha256:85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d
+#62 0.079     # via
+#62 0.079     #   psycopg
+#62 0.079     #   songthrush-common
+#62 0.079 uvicorn==0.55.0 \
+#62 0.079     --hash=sha256:b65ae5f0f30cdcbc26a104b93d7d19723aa5f46fec3915a6c247d5795449331c \
+#62 0.079     --hash=sha256:bee604c5af6e15fb0584913c632b222c09db1048c26fc05053203207c4b9e37d
+#62 0.079     # via songthrush-common
+#62 0.272 Using Python 3.13.18 environment at: /usr/local
+#62 ...
+
+#36 [backup] exporting to docker image format
+#36 sending tarball 2.8s done
+#36 DONE 2.8s
+
+#63 importing to docker
+#63 DONE 0.0s
+
+#64 [backup] resolving provenance for metadata file
+#64 DONE 0.0s
+
+#65 [school 10/13] RUN uv export --frozen --package songthrush-school --no-dev --no-emit-workspace -o /tmp/requirements.txt     && uv pip install --system --no-cache -r /tmp/requirements.txt     && uv pip install --system --no-cache --no-deps ./libs/common
+#65 0.077 # This file was autogenerated by uv via the following command:
+#65 0.077 #    uv export --frozen --package songthrush-school --no-dev --no-emit-workspace -o /tmp/requirements.txt
+#65 0.077 alembic==1.20.1 \
+#65 0.077     --hash=sha256:83490def1f723413db5096591f7609ac52544805be93849170088ed04f5a2e0b \
+#65 0.077     --hash=sha256:9970712cfb81ea26c8658d378aaa5b8f6ff9146e5bb111d70497c164016cf598
+#65 0.077     # via songthrush-common
+#65 0.077 annotated-doc==0.0.7 \
+#65 0.077     --hash=sha256:0a30ef8f5322a4173720ae6712dc9a5e58f5a19868f3f167b4b5778db066c2b5 \
+#65 0.077     --hash=sha256:6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6
+#65 0.077     # via fastapi
+#65 0.077 annotated-types==0.8.0 \
+#65 0.077     --hash=sha256:13b2beaad985e05e2d6407ee4c4f35590b11f8d693a258a561055cac8f64cab7 \
+#65 0.077     --hash=sha256:f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0
+#65 0.077     # via pydantic
+#65 0.077 anyio==4.16.0 \
+#65 0.077     --hash=sha256:59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb \
+#65 0.077     --hash=sha256:c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026
+#65 0.077     # via
+#65 0.077     #   fastapi
+#65 0.077     #   starlette
+#65 0.077 cffi==2.1.1 ; platform_python_implementation != 'PyPy' \
+#65 0.077     --hash=sha256:19ee6127ee34de7d83ce3d371ebc5ed91addbdcc39f9ab15ce4eb35a4e534971 \
+#65 0.077     --hash=sha256:1aa5645c30469b09530c4ebca77ebf8f17618293c58f8549cb1a543a50236e7d \
+#65 0.077     --hash=sha256:31348097ff5bbe827ccc41795d4dd099d9f0625e7def00ee653c137a490c2a6c \
+#65 0.077     --hash=sha256:334644fbac4eff73d985a17a91226df55d0f394160c4cfb880e084c8f7161cac \
+#65 0.077     --hash=sha256:63bbfd5ded17c4840ac07cd8f1c21ba9d9708141f840b324f422f41b207e3973 \
+#65 0.077     --hash=sha256:6a8dddef476fab96d066d578fc88526767b836ab5ab21754e1d5bf3879c31c7c \
+#65 0.077     --hash=sha256:9d2055050ea716bd38b7f7f1579c275386646b4894c155a3e2f3cd62ed41b7c6 \
+#65 0.077     --hash=sha256:a2d7755bef5a12ed488f4ef1f1b69ee9191d7396083b755a5d2295f6edb4768b \
+#65 0.077     --hash=sha256:a931079504ecc49efed7744c476a5c343a92fabf66dec2db95edb1b2fdc770e2 \
+#65 0.077     --hash=sha256:aa9511c62d14da7aacc9b4bf51f3f697a621e83b2d6919008243c3aad168eea3 \
+#65 0.077     --hash=sha256:b5bdfd1c873d4e093aabc0ca84c4ca6dbc4f752afb5c86f146d9742580c9da2e \
+#65 0.077     --hash=sha256:dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be \
+#65 0.077     --hash=sha256:e0bcb7e0f677f543555d2adff3bf19c05f66cdb4796e5ff602442ab2fe3c4ef7 \
+#65 0.077     --hash=sha256:f16c709686a78c727bbbf059f92b0bf41c6fc60deec706d2dc19f529175a6125 \
+#65 0.077     --hash=sha256:fcd22650c908d7b7da162bbfaab594a1227a15d1643a98c68b122ac642fa2264
+#65 0.077     # via cryptography
+#65 0.077 click==8.5.1 \
+#65 0.077     --hash=sha256:8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37 \
+#65 0.077     --hash=sha256:9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4
+#65 0.077     # via uvicorn
+#65 0.077 cryptography==51.0.0 \
+#65 0.077     --hash=sha256:007677e0c867b98b5c94e1e907a8414deb35df684af772cffde4b02b78e898ee \
+#65 0.077     --hash=sha256:12a73c2270a45e622c35426c9c9886b4d923e249da38e8236e55d4021e79f5e8 \
+#65 0.077     --hash=sha256:16ac4f6d99bc5d1c5f21c37414b0c2feedc0fc6db8c8121f58a14941b8796e28 \
+#65 0.077     --hash=sha256:22442939a9710f178a80b08f7c16f18528937c9ab4f937a5c71af1fb462a954b \
+#65 0.077     --hash=sha256:25d1c32715cdd1580e981916c7ea59609b3f107796813377b9febfff8d9355cb \
+#65 0.077     --hash=sha256:2ba0ff8bcdc3f3da7440568ae98ebd9ca66047ffc0d9d690b4caf9faa9d8154f \
+#65 0.077     --hash=sha256:30e3a43bc2e8365d9674ad4259ae4d8921f81e8a8e6a8d31b73118a3f4abbe21 \
+#65 0.077     --hash=sha256:328c29e3a8f5666ab36c117292387caa9826444adcc0092404b1e98e37824121 \
+#65 0.077     --hash=sha256:3dd1512019d97b817b7c6f1ca30e9b23ac75c23485057c00388ad5fca9a903a2 \
+#65 0.077     --hash=sha256:4476bb2a35b4d803d91fd0744db900db19860d8cabe3027ba166a2dbef00ef9c \
+#65 0.077     --hash=sha256:46073c86a52cf41af1053805513879cc0d045a50d9e17b10cd59e28a9291360d \
+#65 0.077     --hash=sha256:474dc22c8ebf7eb1c7fa3a5ac64e459e830301de37d63838e03f7c6e488dde68 \
+#65 0.077     --hash=sha256:51e66c9b84f2ad66593037b34b5e1301a1fb91bbb82c0e5c03fa4dd6c8451140 \
+#65 0.077     --hash=sha256:53abe5f651e5413469c7b67dc4ee0a39b856c63474d0600feb7df17dcd786235 \
+#65 0.077     --hash=sha256:625b3525aa9d5d6533d3a4c6d16cbfc2fb399f6eebce03cce4bda4aa23ac6b13 \
+#65 0.077     --hash=sha256:70963ef18bb8e87c1db79ec86f5e15a72a0fd2487f1cb55341f7e5b9a3e81656 \
+#65 0.077     --hash=sha256:71d2dc15b4ed9b29e432fde509cafb03787cfeb04119dc1053e7af1ba6ba85c2 \
+#65 0.077     --hash=sha256:737415559b4dcd89487e84d3bf1960e80c9d5f4a0b7bf565d82cf2658762c499 \
+#65 0.077     --hash=sha256:755418d59e38def1d63670a59bacb7316b51fa061e0213c4d6111779f5a79ec1 \
+#65 0.077     --hash=sha256:7a989952cf8699bd290574e12e0c743b7d3ddafcd30d6d040f22ecad4c16f3bd \
+#65 0.077     --hash=sha256:82514ea9b5e16715c8c1c758170b691ba36ecb4224088b9f6e85acf4f89ca690 \
+#65 0.077     --hash=sha256:85f1a7e52e11eb4c6080862c1e9585b90b55f065abe3e72ac8096fdc74a543a0 \
+#65 0.077     --hash=sha256:8671127e4eee73f3d67b1e64f7f88fd202d127f01d1b6ad76187881095fc427c \
+#65 0.077     --hash=sha256:8f5676bf6cbd9ada7a24bd0e799acd64e806d8555fad50cae351b29ef52a2a43 \
+#65 0.077     --hash=sha256:8fee66fa5555fb4971c199a77ef398e36c4b38c7ecf7307d3034235a49e09d55 \
+#65 0.077     --hash=sha256:929ff8f2db503e280c3bc051deb6c191cd16a37bcf4389f8535ed8e663fca062 \
+#65 0.077     --hash=sha256:9d9e753e740d4435d19fc16411acd4b0d1f5318773b5e4ce03bbf1ce11aa42e3 \
+#65 0.077     --hash=sha256:a1c141af084c6db07111b95bd923e41176888ed190310b2d71d725dd78605e54 \
+#65 0.077     --hash=sha256:aa8b383bce542756f53b30129531061bf235879e8d2b62e916168865a530070e \
+#65 0.077     --hash=sha256:cf3337d021cb846fbe5aee10d215c586bf519990f0a81f014c06eda11d9ffbf7 \
+#65 0.077     --hash=sha256:d377381691102a232e35e8f9a2e43db430e059c62a4b39c747826e630ad694c4 \
+#65 0.077     --hash=sha256:d44b24206285d3dd974b72a46656a2d396bc209695df22146771540ff16ecc10 \
+#65 0.077     --hash=sha256:d517635b914155d942115e8561a6fcabfd3f7e1c729218014d8b48e74d23fbca \
+#65 0.077     --hash=sha256:d9773a19c57126d255a7fa3ca00138e2cc829fbfa3e69b1b268a32bfefa4999b \
+#65 0.077     --hash=sha256:e032d1c25a1be1967c4e6ccf5531a7a59dcba3c2d8ab6070831bd7b59d4d18ef \
+#65 0.077     --hash=sha256:e0de4d4939458eb3e8efac86b398959959930babc6931572792f9ba8e5c5d47d \
+#65 0.077     --hash=sha256:ea66d4ae1199830d75f9a0a53ae019b923d41a8822a3f93949cac46b041f5dfa \
+#65 0.077     --hash=sha256:ec2dae4de10ffb3679e1b3428e9ddb78b6aa9e8212bd2386cc923c117682c989 \
+#65 0.077     --hash=sha256:eef8e1b3a6b787fbc128545cf805d9bdbd6cf5e36eb0a77e64b588843cd4b386 \
+#65 0.077     --hash=sha256:f757462a434cacd8ce84f669b6ff375bf4dcf15588bbba66fa8fd0ddb8b6483d \
+#65 0.077     --hash=sha256:f8434b57c5dcca187a0421e271ebd51ac0df08f463bc8588c91edf289880357b \
+#65 0.077     --hash=sha256:fcaa9b98387a833007393c001d9700111350e923585c791f2bf49d3fe666981c
+#65 0.077     # via songthrush-common
+#65 0.077 fastapi==0.165.0 \
+#65 0.077     --hash=sha256:896f48462042bb4f162147eb8fac7e858753dc1f486765709baf105d70e4fc5b \
+#65 0.077     --hash=sha256:dd94d4128319c1e1d50535ab023ab698f850a4d2822f0e181747b46f4ff3c0ab
+#65 0.077     # via songthrush-common
+#65 0.077 h11==0.16.0 \
+#65 0.077     --hash=sha256:4e35b956cf45792e4caa5885e69fba00bdbc6ffafbfa020300e549b208ee5ff1 \
+#65 0.077     --hash=sha256:63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86
+#65 0.077     # via uvicorn
+#65 0.077 idna==3.20 \
+#65 0.077     --hash=sha256:a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44 \
+#65 0.077     --hash=sha256:ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c
+#65 0.077     # via anyio
+#65 0.077 mako==1.4.3 \
+#65 0.077     --hash=sha256:723296007c870bfd6b3f0c3230dba7198096e5269297ebf5e4eff9e7ffa39d4f \
+#65 0.077     --hash=sha256:cd6537fe88d5fec315c55c2f8529bc4ce7a9a352ad7db3eeaa6a66e2dd4ec37a
+#65 0.077     # via alembic
+#65 0.077 markupsafe==3.0.4 \
+#65 0.077     --hash=sha256:06de8ef6331f6e822c28d577dc8bf43fe398800477c49498f38fc38b67ff33fc \
+#65 0.077     --hash=sha256:18a801868a884f216e784d7d14db2a4077143ce7610440aee2ce8f734e7cfcde \
+#65 0.077     --hash=sha256:1f1f9477e174582b0a1b583d60b66e1f2cf5d3fe12cee985e4aedf44766600e5 \
+#65 0.077     --hash=sha256:2628d3a8cb648ecebb3c5d6b0a1052d400e4d8b7ac0fb786be8d285b50040d17 \
+#65 0.077     --hash=sha256:2d1b7d9308288661f56672b1b157d75fc536714d3638487bbea17b6318a78248 \
+#65 0.077     --hash=sha256:2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6 \
+#65 0.077     --hash=sha256:34bdde374c5932765d7dc685c4a1d191a3207852d67e8e0a9eb6ea85156181f1 \
+#65 0.077     --hash=sha256:434139499bb20b502ed3baa1f169e618f924a97e7a777fea1a49446d80106cf6 \
+#65 0.077     --hash=sha256:5066b244f576f91afc8ee3ba029a89f99d39c79b1853fe9d39bea9f0afbec148 \
+#65 0.077     --hash=sha256:5989cb26b2e1efc6a42216a9f6b5ee495ce5ace2e5b352a9af489976b32d1ee2 \
+#65 0.077     --hash=sha256:672d207103e6b16ca098611b0f9efad6bc00afd47c03d6ef62186495ca677dc0 \
+#65 0.077     --hash=sha256:6bd9e1788e15bfcf6a9082de42e30387e7b85d211ab21e57a939bb8cfaaf8d96 \
+#65 0.077     --hash=sha256:7018d4af1cd272e847aa5917983ab5e83e4f6579f9dbfecd4a79c0ca80b144c2 \
+#65 0.077     --hash=sha256:73e77980c7207854f00fc4e71fb1626868d5740ab4012623d55c7a99ad122a72 \
+#65 0.077     --hash=sha256:7a83aa6e4805df46fed18e989d3d16f86ef60cb50bbc8d9ce3a6be89165fbf6e \
+#65 0.077     --hash=sha256:9e227f3dbe6bde7491cf0a9965d00b88c6b1a4a95d11480ddf88bb96d397c19f \
+#65 0.077     --hash=sha256:a5fcffb37e602b0b3c1638a97746b9b96125caa9bcf6fa41d337a9261de231ee \
+#65 0.077     --hash=sha256:add96447a86d205ab616665d53b2950ee81083757f56e6ea833c8b2917646b46 \
+#65 0.077     --hash=sha256:b8cd1f918b26fd7b1832ece557cc18f2d8747309ff8b3f0ef9d4250c5ad67a39 \
+#65 0.077     --hash=sha256:c90d5b3d4e944e065a301d741b3c1d784f6bd1f503aa68b4967e32b2ba313d85 \
+#65 0.077     --hash=sha256:de8b364c423ef0a4bad9069657d617f9a5d2b2062457a89b1fa16ee199c399c1
+#65 0.077     # via mako
+#65 0.077 nats-py==2.17.0 \
+#65 0.077     --hash=sha256:d231b0915567777e283b3553dbe6b35df450c9ffaba65c8a6ca11e6a622bcc07 \
+#65 0.077     --hash=sha256:fc7d01f68957462220d6bdce310cad1707eeb5fbd369903d84217b18ea341c0e
+#65 0.077     # via songthrush-common
+#65 0.077 opentelemetry-api==1.45.3 \
+#65 0.077     --hash=sha256:3b8b2769fffe5118a310c93639da9c02cbbcfde488866c721b0e7bc0d67a4ab5 \
+#65 0.077     --hash=sha256:7b9fcabfdfda5167446caa86641f085915fc1eb7ea9cbd23038c861f6a3c02bf
+#65 0.077     # via fastapi
+#65 0.077 psycopg==3.3.9 \
+#65 0.077     --hash=sha256:87c1d85c3e0e88e811d3c0b3808f947bd967c6faf34af6cd86fd021f77793d6c \
+#65 0.077     --hash=sha256:d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6
+#65 0.077     # via songthrush-common
+#65 0.077 psycopg-binary==3.3.9 ; implementation_name != 'pypy' \
+#65 0.077     --hash=sha256:13bfe814718c8a1b9b656c0d754962e0027cc3e43630661825fe197babc99320 \
+#65 0.077     --hash=sha256:14666a85aa330058929e4abedd940f754f0e5589efae6366d95c513288856fb5 \
+#65 0.077     --hash=sha256:180e4a99904d7a77f826fbb6dd16834bb3313675d8a6f055e39742fda00c33dc \
+#65 0.077     --hash=sha256:366e2021a785afed9154f83f64793f662348a9ef244fef9779175c0906e8aacc \
+#65 0.077     --hash=sha256:417c3fe0ac2079a82a8c72ba214a65c66c22036a5d2d8c24c77c5708a58938b9 \
+#65 0.077     --hash=sha256:4b44a09bb7c92666aec8a00d5d390ff6f4e573d345ccde0f71b45597511449fb \
+#65 0.077     --hash=sha256:a0ed63b05046bc40d76109d95c757d3eac38488b17c68ae9e8160040d0ed0f89 \
+#65 0.077     --hash=sha256:b98ecad106cd48998517e03aaee56f9d88f8857e043b8e3dbc2aa7facd475db6 \
+#65 0.077     --hash=sha256:e835af41e74176041d2290b167af92b74793b916ca3413598c39b535dd3674a5 \
+#65 0.077     --hash=sha256:eb74f5299501f83f3ad7b8e99405ca451b77c74d65767bac7f46d22c4e9411ae \
+#65 0.077     --hash=sha256:f85821eba1f8c27e080eba955eb9dddaa638f61e363b4f3b2266bd9ec4ff73bd
+#65 0.077     # via psycopg
+#65 0.077 pycparser==3.12 ; implementation_name != 'PyPy' and platform_python_implementation != 'PyPy' \
+#65 0.077     --hash=sha256:a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e \
+#65 0.077     --hash=sha256:f03387877eab82ce01bbdfd0ba7252ee55a90b1c708d5129e2ce915475cf1db6
+#65 0.077     # via cffi
+#65 0.077 pydantic==2.14.4 \
+#65 0.077     --hash=sha256:653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc \
+#65 0.077     --hash=sha256:7c19f1d46f8accf55a4617a6116e1ade64840870f397b846a2c53fb9019414ba
+#65 0.077     # via
+#65 0.077     #   fastapi
+#65 0.077     #   songthrush-common
+#65 0.077 pydantic-core==2.50.5 \
+#65 0.077     --hash=sha256:1793ec63c8f247131aa4dfc8c4da645b9c5872cf26b53ce240f143f59ad116e4 \
+#65 0.077     --hash=sha256:1e740886083ff95530d694e6a3f09ed914bcf92a496d16acd307c6c3484fc36d \
+#65 0.077     --hash=sha256:22f5f0c37251611191a55e801a5150aa21f348fa10eac8eac9fa43c29937a7b1 \
+#65 0.077     --hash=sha256:43917f090dfda561575a72f75814f76a0680964b70d7b44c84e44d217bdeade7 \
+#65 0.077     --hash=sha256:5027c263fbceb821cfb4b385d36d485e19efca1d9adcc4e5bec69c04ca3cdc83 \
+#65 0.077     --hash=sha256:57b79401d870c9df395799c596d81875b647ecf3030129d86659a54f6bfcc0db \
+#65 0.077     --hash=sha256:639a51931869c0594d8723b2f529c547db1aa33dc9571d001dc205d896170c08 \
+#65 0.077     --hash=sha256:8bbe282e79dc71b24ba7be284eacf27c8ddff8f26911e2030a0dd123c6aed326 \
+#65 0.077     --hash=sha256:93ee3b4f9c64fb1c39892413c4196d0a84790a7e0e5d72b463882c432c1ffafe \
+#65 0.077     --hash=sha256:b9348cfd798b8199d34da5258becf2fc8f5e4e7a3b51da30c34b81b996a07b34 \
+#65 0.077     --hash=sha256:c415a8da7c89a3dd32d988a9117bf0a52371769b77b0943bcfd50b281ecefb8d \
+#65 0.077     --hash=sha256:c69eb2e09d2830949e6e8f395d4eb8c714ba083213ccff64932ded681fe69a4e \
+#65 0.077     --hash=sha256:cbec4aad328be58961c738b83fc2c7bd993242d2366f949d914e8c09266dee0e \
+#65 0.077     --hash=sha256:cbfde3ad127786f1dea1a6cd89a5eb824a16203f24743ad2b4e07506f43bc844 \
+#65 0.077     --hash=sha256:d34c0d4dd4a318f2be788a60a972c3a1ed5da0155a7c06d6dd810dc5d60ad704 \
+#65 0.077     --hash=sha256:d7826407ed74ff8e6cc6e6df7ffbf180e9b449ab1516f28eb5f6e2a489bc5129 \
+#65 0.077     --hash=sha256:dac78f91e263c4c9a4d587b9d97b3b5b2561293b33247452cc3cfe5b500e8cfb \
+#65 0.077     --hash=sha256:e5d5d77a9446f44688a5ef420d92c9facac0865ef5565215db54be184ab7906f \
+#65 0.077     --hash=sha256:ea7429e3adb2f2fd81e2d6e8942e5c1cd760a6e6be5b7574d2ee5499b5e19e67
+#65 0.077     # via pydantic
+#65 0.077 sqlalchemy==2.1.9 \
+#65 0.077     --hash=sha256:15fb00f016b72e4e89bff3cd3b71f95012882aa5493c6c8c92a46d40714fa0dc \
+#65 0.077     --hash=sha256:21ac08d200391224caf30d7af1ab613ec9ad3a1e0a26c31a299c7698d6a10160 \
+#65 0.077     --hash=sha256:35c888a3a48addf18475966c06695cf93ae921e5cbf7444cac6fb7f96d86fb9f \
+#65 0.077     --hash=sha256:3c0b5ae779051e98a1d1b614fa8f73c973f7ce65ad6ea2411b916e304da02652 \
+#65 0.077     --hash=sha256:449fed5c2caa3b278cc57499d09db001fb3f28dc7f18affc48142aee4dcc0cdf \
+#65 0.077     --hash=sha256:5aaa251aacbe1e44aa8db5945e9b723df26143910864fce7a3aeb930047bd439 \
+#65 0.077     --hash=sha256:65db26ed0e2b33b2ffdee9ddee217ce909b172f8a2b93d7c4eaa99f7460886b3 \
+#65 0.077     --hash=sha256:6aa5d70f1dcdeb73ef56ea8fd442f997baa4b0cd17f810c0df1d5a28ca96e257 \
+#65 0.077     --hash=sha256:7fa9e073eaabcd9286fd60ec587a9e0d7a2ff10136056df954c50639815785c6 \
+#65 0.077     --hash=sha256:ad7eab72de4b3b6d5b87beb532e28e0fa8272069cb71d68eb43a633c52da76f2 \
+#65 0.077     --hash=sha256:c3f64ba66781c76c22e092188ac138a25b046ddf55bb5bd341722bb5e787f8cd \
+#65 0.077     --hash=sha256:d700a8b2edfb26282a470333d6bc4a454c4acda4d201a3bea7b72fa76c217d28
+#65 0.077     # via
+#65 0.077     #   alembic
+#65 0.077     #   songthrush-common
+#65 0.077 starlette==1.10.0 \
+#65 0.077     --hash=sha256:478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4 \
+#65 0.077     --hash=sha256:b8399098d4c1e3522734f7235dc79b1fc967f96cf139c81e0fa30479e0685f9b
+#65 0.077     # via fastapi
+#65 0.077 typing-extensions==4.16.0 \
+#65 0.077     --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8 \
+#65 0.077     --hash=sha256:dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5
+#65 0.077     # via
+#65 0.077     #   alembic
+#65 0.077     #   anyio
+#65 0.077     #   fastapi
+#65 0.077     #   opentelemetry-api
+#65 0.077     #   pydantic
+#65 0.077     #   pydantic-core
+#65 0.077     #   sqlalchemy
+#65 0.077     #   typing-inspection
+#65 0.077 typing-inspection==0.4.5 \
+#65 0.077     --hash=sha256:7f16c411e7930dc79596d42ab44672a3fe5f60eb34b781a1647e7872363120c7 \
+#65 0.077     --hash=sha256:bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39
+#65 0.077     # via
+#65 0.077     #   fastapi
+#65 0.077     #   pydantic
+#65 0.077 tzdata==2026.6 \
+#65 0.077     --hash=sha256:0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec \
+#65 0.077     --hash=sha256:85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d
+#65 0.077     # via
+#65 0.077     #   psycopg
+#65 0.077     #   songthrush-common
+#65 0.077 uvicorn==0.55.0 \
+#65 0.077     --hash=sha256:b65ae5f0f30cdcbc26a104b93d7d19723aa5f46fec3915a6c247d5795449331c \
+#65 0.077     --hash=sha256:bee604c5af6e15fb0584913c632b222c09db1048c26fc05053203207c4b9e37d
+#65 0.077     # via songthrush-common
+#65 0.242 Using Python 3.13.18 environment at: /usr/local
+#65 0.713 Resolved 25 packages in 468ms
+#65 0.738 Downloading pydantic-core (2.0MiB)
+#65 0.738 Downloading cryptography (4.6MiB)
+#65 0.738 Downloading psycopg-binary (3.9MiB)
+#65 0.738 Downloading sqlalchemy (4.4MiB)
+#65 0.906  Downloaded pydantic-core
+#65 1.005  Downloaded psycopg-binary
+#65 1.007  Downloaded sqlalchemy
+#65 1.012  Downloaded cryptography
+#65 1.012 Prepared 25 packages in 298ms
+#65 1.329 Installed 25 packages in 316ms
+#65 1.329  + alembic==1.20.1
+#65 1.329  + annotated-doc==0.0.7
+#65 1.329  + annotated-types==0.8.0
+#65 1.329  + anyio==4.16.0
+#65 1.329  + cffi==2.1.1
+#65 1.329  + click==8.5.1
+#65 1.329  + cryptography==51.0.0
+#65 1.329  + fastapi==0.165.0
+#65 1.329  + h11==0.16.0
+#65 1.329  + idna==3.20
+#65 1.329  + mako==1.4.3
+#65 1.329  + markupsafe==3.0.4
+#65 1.329  + nats-py==2.17.0
+#65 1.330  + opentelemetry-api==1.45.3
+#65 1.330  + psycopg==3.3.9
+#65 1.330  + psycopg-binary==3.3.9
+#65 1.330  + pycparser==3.12
+#65 1.330  + pydantic==2.14.4
+#65 1.330  + pydantic-core==2.50.5
+#65 1.330  + sqlalchemy==2.1.9
+#65 1.330  + starlette==1.10.0
+#65 1.330  + typing-extensions==4.16.0
+#65 1.330  + typing-inspection==0.4.5
+#65 1.330  + tzdata==2026.6
+#65 1.330  + uvicorn==0.55.0
+#65 1.517 Using Python 3.13.18 environment at: /usr/local
+#65 1.521 Resolved 1 package in 2ms
+#65 1.523    Building songthrush-common @ file:///build/libs/common
+#65 2.810       Built songthrush-common @ file:///build/libs/common
+#65 2.813 Prepared 1 package in 1.29s
+#65 2.823 Installed 1 package in 9ms
+#65 2.823  + songthrush-common==0.1.0 (from file:///build/libs/common)
+#65 DONE 2.9s
+
+#66 [school 11/13] WORKDIR /service
+#66 DONE 0.0s
+
+#62 [messages 10/13] RUN uv export --frozen --package songthrush-messages --no-dev --no-emit-workspace -o /tmp/requirements.txt     && uv pip install --system --no-cache -r /tmp/requirements.txt     && uv pip install --system --no-cache --no-deps ./libs/common
+#62 1.331 Resolved 25 packages in 1.05s
+#62 1.356 Downloading sqlalchemy (4.4MiB)
+#62 1.356 Downloading pydantic-core (2.0MiB)
+#62 1.356 Downloading psycopg-binary (3.9MiB)
+#62 1.356 Downloading cryptography (4.6MiB)
+#62 1.547  Downloaded pydantic-core
+#62 1.648  Downloaded psycopg-binary
+#62 1.663  Downloaded sqlalchemy
+#62 1.670  Downloaded cryptography
+#62 1.671 Prepared 25 packages in 338ms
+#62 2.226 Installed 25 packages in 555ms
+#62 2.226  + alembic==1.20.1
+#62 2.226  + annotated-doc==0.0.7
+#62 2.226  + annotated-types==0.8.0
+#62 2.226  + anyio==4.16.0
+#62 2.226  + cffi==2.1.1
+#62 2.226  + click==8.5.1
+#62 2.226  + cryptography==51.0.0
+#62 2.226  + fastapi==0.165.0
+#62 2.226  + h11==0.16.0
+#62 2.226  + idna==3.20
+#62 2.226  + mako==1.4.3
+#62 2.226  + markupsafe==3.0.4
+#62 2.226  + nats-py==2.17.0
+#62 2.226  + opentelemetry-api==1.45.3
+#62 2.226  + psycopg==3.3.9
+#62 2.226  + psycopg-binary==3.3.9
+#62 2.226  + pycparser==3.12
+#62 2.226  + pydantic==2.14.4
+#62 2.226  + pydantic-core==2.50.5
+#62 2.226  + sqlalchemy==2.1.9
+#62 2.226  + starlette==1.10.0
+#62 2.226  + typing-extensions==4.16.0
+#62 2.226  + typing-inspection==0.4.5
+#62 2.226  + tzdata==2026.6
+#62 2.226  + uvicorn==0.55.0
+#62 2.601 Using Python 3.13.18 environment at: /usr/local
+#62 2.605 Resolved 1 package in 2ms
+#62 2.606    Building songthrush-common @ file:///build/libs/common
+#62 ...
+
+#67 [school 12/13] COPY services/school/app app
+#67 DONE 0.0s
+
+#68 [school 13/13] COPY services/school/migrations migrations
+#68 DONE 0.0s
+
+#69 [school] exporting to docker image format
+#69 ...
+
+#62 [messages 10/13] RUN uv export --frozen --package songthrush-messages --no-dev --no-emit-workspace -o /tmp/requirements.txt     && uv pip install --system --no-cache -r /tmp/requirements.txt     && uv pip install --system --no-cache --no-deps ./libs/common
+#62 3.367       Built songthrush-common @ file:///build/libs/common
+#62 3.370 Prepared 1 package in 764ms
+#62 3.378 Installed 1 package in 8ms
+#62 3.378  + songthrush-common==0.1.0 (from file:///build/libs/common)
+#62 DONE 3.4s
+
+#70 [billing 10/13] RUN uv export --frozen --package songthrush-billing --no-dev --no-emit-workspace -o /tmp/requirements.txt     && uv pip install --system --no-cache -r /tmp/requirements.txt     && uv pip install --system --no-cache --no-deps ./libs/common
+#70 0.077 # This file was autogenerated by uv via the following command:
+#70 0.077 #    uv export --frozen --package songthrush-billing --no-dev --no-emit-workspace -o /tmp/requirements.txt
+#70 0.077 alembic==1.20.1 \
+#70 0.077     --hash=sha256:83490def1f723413db5096591f7609ac52544805be93849170088ed04f5a2e0b \
+#70 0.077     --hash=sha256:9970712cfb81ea26c8658d378aaa5b8f6ff9146e5bb111d70497c164016cf598
+#70 0.077     # via songthrush-common
+#70 0.077 annotated-doc==0.0.7 \
+#70 0.077     --hash=sha256:0a30ef8f5322a4173720ae6712dc9a5e58f5a19868f3f167b4b5778db066c2b5 \
+#70 0.077     --hash=sha256:6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6
+#70 0.077     # via fastapi
+#70 0.077 annotated-types==0.8.0 \
+#70 0.077     --hash=sha256:13b2beaad985e05e2d6407ee4c4f35590b11f8d693a258a561055cac8f64cab7 \
+#70 0.077     --hash=sha256:f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0
+#70 0.077     # via pydantic
+#70 0.077 anyio==4.16.0 \
+#70 0.077     --hash=sha256:59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb \
+#70 0.077     --hash=sha256:c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026
+#70 0.077     # via
+#70 0.077     #   fastapi
+#70 0.077     #   starlette
+#70 0.077 cffi==2.1.1 ; platform_python_implementation != 'PyPy' \
+#70 0.077     --hash=sha256:19ee6127ee34de7d83ce3d371ebc5ed91addbdcc39f9ab15ce4eb35a4e534971 \
+#70 0.077     --hash=sha256:1aa5645c30469b09530c4ebca77ebf8f17618293c58f8549cb1a543a50236e7d \
+#70 0.077     --hash=sha256:31348097ff5bbe827ccc41795d4dd099d9f0625e7def00ee653c137a490c2a6c \
+#70 0.077     --hash=sha256:334644fbac4eff73d985a17a91226df55d0f394160c4cfb880e084c8f7161cac \
+#70 0.077     --hash=sha256:63bbfd5ded17c4840ac07cd8f1c21ba9d9708141f840b324f422f41b207e3973 \
+#70 0.077     --hash=sha256:6a8dddef476fab96d066d578fc88526767b836ab5ab21754e1d5bf3879c31c7c \
+#70 0.077     --hash=sha256:9d2055050ea716bd38b7f7f1579c275386646b4894c155a3e2f3cd62ed41b7c6 \
+#70 0.077     --hash=sha256:a2d7755bef5a12ed488f4ef1f1b69ee9191d7396083b755a5d2295f6edb4768b \
+#70 0.077     --hash=sha256:a931079504ecc49efed7744c476a5c343a92fabf66dec2db95edb1b2fdc770e2 \
+#70 0.077     --hash=sha256:aa9511c62d14da7aacc9b4bf51f3f697a621e83b2d6919008243c3aad168eea3 \
+#70 0.077     --hash=sha256:b5bdfd1c873d4e093aabc0ca84c4ca6dbc4f752afb5c86f146d9742580c9da2e \
+#70 0.077     --hash=sha256:dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be \
+#70 0.077     --hash=sha256:e0bcb7e0f677f543555d2adff3bf19c05f66cdb4796e5ff602442ab2fe3c4ef7 \
+#70 0.077     --hash=sha256:f16c709686a78c727bbbf059f92b0bf41c6fc60deec706d2dc19f529175a6125 \
+#70 0.077     --hash=sha256:fcd22650c908d7b7da162bbfaab594a1227a15d1643a98c68b122ac642fa2264
+#70 0.077     # via cryptography
+#70 0.077 click==8.5.1 \
+#70 0.077     --hash=sha256:8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37 \
+#70 0.077     --hash=sha256:9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4
+#70 0.077     # via uvicorn
+#70 0.077 cryptography==51.0.0 \
+#70 0.077     --hash=sha256:007677e0c867b98b5c94e1e907a8414deb35df684af772cffde4b02b78e898ee \
+#70 0.077     --hash=sha256:12a73c2270a45e622c35426c9c9886b4d923e249da38e8236e55d4021e79f5e8 \
+#70 0.077     --hash=sha256:16ac4f6d99bc5d1c5f21c37414b0c2feedc0fc6db8c8121f58a14941b8796e28 \
+#70 0.077     --hash=sha256:22442939a9710f178a80b08f7c16f18528937c9ab4f937a5c71af1fb462a954b \
+#70 0.077     --hash=sha256:25d1c32715cdd1580e981916c7ea59609b3f107796813377b9febfff8d9355cb \
+#70 0.077     --hash=sha256:2ba0ff8bcdc3f3da7440568ae98ebd9ca66047ffc0d9d690b4caf9faa9d8154f \
+#70 0.077     --hash=sha256:30e3a43bc2e8365d9674ad4259ae4d8921f81e8a8e6a8d31b73118a3f4abbe21 \
+#70 0.077     --hash=sha256:328c29e3a8f5666ab36c117292387caa9826444adcc0092404b1e98e37824121 \
+#70 0.077     --hash=sha256:3dd1512019d97b817b7c6f1ca30e9b23ac75c23485057c00388ad5fca9a903a2 \
+#70 0.077     --hash=sha256:4476bb2a35b4d803d91fd0744db900db19860d8cabe3027ba166a2dbef00ef9c \
+#70 0.077     --hash=sha256:46073c86a52cf41af1053805513879cc0d045a50d9e17b10cd59e28a9291360d \
+#70 0.077     --hash=sha256:474dc22c8ebf7eb1c7fa3a5ac64e459e830301de37d63838e03f7c6e488dde68 \
+#70 0.077     --hash=sha256:51e66c9b84f2ad66593037b34b5e1301a1fb91bbb82c0e5c03fa4dd6c8451140 \
+#70 0.077     --hash=sha256:53abe5f651e5413469c7b67dc4ee0a39b856c63474d0600feb7df17dcd786235 \
+#70 0.077     --hash=sha256:625b3525aa9d5d6533d3a4c6d16cbfc2fb399f6eebce03cce4bda4aa23ac6b13 \
+#70 0.077     --hash=sha256:70963ef18bb8e87c1db79ec86f5e15a72a0fd2487f1cb55341f7e5b9a3e81656 \
+#70 0.077     --hash=sha256:71d2dc15b4ed9b29e432fde509cafb03787cfeb04119dc1053e7af1ba6ba85c2 \
+#70 0.077     --hash=sha256:737415559b4dcd89487e84d3bf1960e80c9d5f4a0b7bf565d82cf2658762c499 \
+#70 0.077     --hash=sha256:755418d59e38def1d63670a59bacb7316b51fa061e0213c4d6111779f5a79ec1 \
+#70 0.077     --hash=sha256:7a989952cf8699bd290574e12e0c743b7d3ddafcd30d6d040f22ecad4c16f3bd \
+#70 0.077     --hash=sha256:82514ea9b5e16715c8c1c758170b691ba36ecb4224088b9f6e85acf4f89ca690 \
+#70 0.077     --hash=sha256:85f1a7e52e11eb4c6080862c1e9585b90b55f065abe3e72ac8096fdc74a543a0 \
+#70 0.077     --hash=sha256:8671127e4eee73f3d67b1e64f7f88fd202d127f01d1b6ad76187881095fc427c \
+#70 0.077     --hash=sha256:8f5676bf6cbd9ada7a24bd0e799acd64e806d8555fad50cae351b29ef52a2a43 \
+#70 0.077     --hash=sha256:8fee66fa5555fb4971c199a77ef398e36c4b38c7ecf7307d3034235a49e09d55 \
+#70 0.077     --hash=sha256:929ff8f2db503e280c3bc051deb6c191cd16a37bcf4389f8535ed8e663fca062 \
+#70 0.077     --hash=sha256:9d9e753e740d4435d19fc16411acd4b0d1f5318773b5e4ce03bbf1ce11aa42e3 \
+#70 0.077     --hash=sha256:a1c141af084c6db07111b95bd923e41176888ed190310b2d71d725dd78605e54 \
+#70 0.077     --hash=sha256:aa8b383bce542756f53b30129531061bf235879e8d2b62e916168865a530070e \
+#70 0.077     --hash=sha256:cf3337d021cb846fbe5aee10d215c586bf519990f0a81f014c06eda11d9ffbf7 \
+#70 0.077     --hash=sha256:d377381691102a232e35e8f9a2e43db430e059c62a4b39c747826e630ad694c4 \
+#70 0.077     --hash=sha256:d44b24206285d3dd974b72a46656a2d396bc209695df22146771540ff16ecc10 \
+#70 0.077     --hash=sha256:d517635b914155d942115e8561a6fcabfd3f7e1c729218014d8b48e74d23fbca \
+#70 0.077     --hash=sha256:d9773a19c57126d255a7fa3ca00138e2cc829fbfa3e69b1b268a32bfefa4999b \
+#70 0.077     --hash=sha256:e032d1c25a1be1967c4e6ccf5531a7a59dcba3c2d8ab6070831bd7b59d4d18ef \
+#70 0.077     --hash=sha256:e0de4d4939458eb3e8efac86b398959959930babc6931572792f9ba8e5c5d47d \
+#70 0.077     --hash=sha256:ea66d4ae1199830d75f9a0a53ae019b923d41a8822a3f93949cac46b041f5dfa \
+#70 0.077     --hash=sha256:ec2dae4de10ffb3679e1b3428e9ddb78b6aa9e8212bd2386cc923c117682c989 \
+#70 0.077     --hash=sha256:eef8e1b3a6b787fbc128545cf805d9bdbd6cf5e36eb0a77e64b588843cd4b386 \
+#70 0.077     --hash=sha256:f757462a434cacd8ce84f669b6ff375bf4dcf15588bbba66fa8fd0ddb8b6483d \
+#70 0.077     --hash=sha256:f8434b57c5dcca187a0421e271ebd51ac0df08f463bc8588c91edf289880357b \
+#70 0.077     --hash=sha256:fcaa9b98387a833007393c001d9700111350e923585c791f2bf49d3fe666981c
+#70 0.077     # via songthrush-common
+#70 0.077 fastapi==0.165.0 \
+#70 0.077     --hash=sha256:896f48462042bb4f162147eb8fac7e858753dc1f486765709baf105d70e4fc5b \
+#70 0.077     --hash=sha256:dd94d4128319c1e1d50535ab023ab698f850a4d2822f0e181747b46f4ff3c0ab
+#70 0.077     # via songthrush-common
+#70 0.077 h11==0.16.0 \
+#70 0.077     --hash=sha256:4e35b956cf45792e4caa5885e69fba00bdbc6ffafbfa020300e549b208ee5ff1 \
+#70 0.077     --hash=sha256:63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86
+#70 0.077     # via uvicorn
+#70 0.077 idna==3.20 \
+#70 0.077     --hash=sha256:a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44 \
+#70 0.077     --hash=sha256:ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c
+#70 0.077     # via anyio
+#70 0.077 mako==1.4.3 \
+#70 0.077     --hash=sha256:723296007c870bfd6b3f0c3230dba7198096e5269297ebf5e4eff9e7ffa39d4f \
+#70 0.077     --hash=sha256:cd6537fe88d5fec315c55c2f8529bc4ce7a9a352ad7db3eeaa6a66e2dd4ec37a
+#70 0.077     # via alembic
+#70 0.077 markupsafe==3.0.4 \
+#70 0.077     --hash=sha256:06de8ef6331f6e822c28d577dc8bf43fe398800477c49498f38fc38b67ff33fc \
+#70 0.077     --hash=sha256:18a801868a884f216e784d7d14db2a4077143ce7610440aee2ce8f734e7cfcde \
+#70 0.077     --hash=sha256:1f1f9477e174582b0a1b583d60b66e1f2cf5d3fe12cee985e4aedf44766600e5 \
+#70 0.077     --hash=sha256:2628d3a8cb648ecebb3c5d6b0a1052d400e4d8b7ac0fb786be8d285b50040d17 \
+#70 0.077     --hash=sha256:2d1b7d9308288661f56672b1b157d75fc536714d3638487bbea17b6318a78248 \
+#70 0.077     --hash=sha256:2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6 \
+#70 0.077     --hash=sha256:34bdde374c5932765d7dc685c4a1d191a3207852d67e8e0a9eb6ea85156181f1 \
+#70 0.077     --hash=sha256:434139499bb20b502ed3baa1f169e618f924a97e7a777fea1a49446d80106cf6 \
+#70 0.077     --hash=sha256:5066b244f576f91afc8ee3ba029a89f99d39c79b1853fe9d39bea9f0afbec148 \
+#70 0.077     --hash=sha256:5989cb26b2e1efc6a42216a9f6b5ee495ce5ace2e5b352a9af489976b32d1ee2 \
+#70 0.077     --hash=sha256:672d207103e6b16ca098611b0f9efad6bc00afd47c03d6ef62186495ca677dc0 \
+#70 0.077     --hash=sha256:6bd9e1788e15bfcf6a9082de42e30387e7b85d211ab21e57a939bb8cfaaf8d96 \
+#70 0.077     --hash=sha256:7018d4af1cd272e847aa5917983ab5e83e4f6579f9dbfecd4a79c0ca80b144c2 \
+#70 0.077     --hash=sha256:73e77980c7207854f00fc4e71fb1626868d5740ab4012623d55c7a99ad122a72 \
+#70 0.077     --hash=sha256:7a83aa6e4805df46fed18e989d3d16f86ef60cb50bbc8d9ce3a6be89165fbf6e \
+#70 0.077     --hash=sha256:9e227f3dbe6bde7491cf0a9965d00b88c6b1a4a95d11480ddf88bb96d397c19f \
+#70 0.077     --hash=sha256:a5fcffb37e602b0b3c1638a97746b9b96125caa9bcf6fa41d337a9261de231ee \
+#70 0.077     --hash=sha256:add96447a86d205ab616665d53b2950ee81083757f56e6ea833c8b2917646b46 \
+#70 0.077     --hash=sha256:b8cd1f918b26fd7b1832ece557cc18f2d8747309ff8b3f0ef9d4250c5ad67a39 \
+#70 0.077     --hash=sha256:c90d5b3d4e944e065a301d741b3c1d784f6bd1f503aa68b4967e32b2ba313d85 \
+#70 0.077     --hash=sha256:de8b364c423ef0a4bad9069657d617f9a5d2b2062457a89b1fa16ee199c399c1
+#70 0.077     # via mako
+#70 0.077 nats-py==2.17.0 \
+#70 0.077     --hash=sha256:d231b0915567777e283b3553dbe6b35df450c9ffaba65c8a6ca11e6a622bcc07 \
+#70 0.077     --hash=sha256:fc7d01f68957462220d6bdce310cad1707eeb5fbd369903d84217b18ea341c0e
+#70 0.077     # via songthrush-common
+#70 0.077 opentelemetry-api==1.45.3 \
+#70 0.077     --hash=sha256:3b8b2769fffe5118a310c93639da9c02cbbcfde488866c721b0e7bc0d67a4ab5 \
+#70 0.077     --hash=sha256:7b9fcabfdfda5167446caa86641f085915fc1eb7ea9cbd23038c861f6a3c02bf
+#70 0.077     # via fastapi
+#70 0.077 psycopg==3.3.9 \
+#70 0.077     --hash=sha256:87c1d85c3e0e88e811d3c0b3808f947bd967c6faf34af6cd86fd021f77793d6c \
+#70 0.077     --hash=sha256:d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6
+#70 0.077     # via songthrush-common
+#70 0.077 psycopg-binary==3.3.9 ; implementation_name != 'pypy' \
+#70 0.077     --hash=sha256:13bfe814718c8a1b9b656c0d754962e0027cc3e43630661825fe197babc99320 \
+#70 0.077     --hash=sha256:14666a85aa330058929e4abedd940f754f0e5589efae6366d95c513288856fb5 \
+#70 0.077     --hash=sha256:180e4a99904d7a77f826fbb6dd16834bb3313675d8a6f055e39742fda00c33dc \
+#70 0.077     --hash=sha256:366e2021a785afed9154f83f64793f662348a9ef244fef9779175c0906e8aacc \
+#70 0.077     --hash=sha256:417c3fe0ac2079a82a8c72ba214a65c66c22036a5d2d8c24c77c5708a58938b9 \
+#70 0.077     --hash=sha256:4b44a09bb7c92666aec8a00d5d390ff6f4e573d345ccde0f71b45597511449fb \
+#70 0.077     --hash=sha256:a0ed63b05046bc40d76109d95c757d3eac38488b17c68ae9e8160040d0ed0f89 \
+#70 0.077     --hash=sha256:b98ecad106cd48998517e03aaee56f9d88f8857e043b8e3dbc2aa7facd475db6 \
+#70 0.077     --hash=sha256:e835af41e74176041d2290b167af92b74793b916ca3413598c39b535dd3674a5 \
+#70 0.077     --hash=sha256:eb74f5299501f83f3ad7b8e99405ca451b77c74d65767bac7f46d22c4e9411ae \
+#70 0.077     --hash=sha256:f85821eba1f8c27e080eba955eb9dddaa638f61e363b4f3b2266bd9ec4ff73bd
+#70 0.077     # via psycopg
+#70 0.077 pycparser==3.12 ; implementation_name != 'PyPy' and platform_python_implementation != 'PyPy' \
+#70 0.077     --hash=sha256:a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e \
+#70 0.077     --hash=sha256:f03387877eab82ce01bbdfd0ba7252ee55a90b1c708d5129e2ce915475cf1db6
+#70 0.077     # via cffi
+#70 0.077 pydantic==2.14.4 \
+#70 0.077     --hash=sha256:653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc \
+#70 0.077     --hash=sha256:7c19f1d46f8accf55a4617a6116e1ade64840870f397b846a2c53fb9019414ba
+#70 0.077     # via
+#70 0.077     #   fastapi
+#70 0.077     #   songthrush-common
+#70 0.077 pydantic-core==2.50.5 \
+#70 0.077     --hash=sha256:1793ec63c8f247131aa4dfc8c4da645b9c5872cf26b53ce240f143f59ad116e4 \
+#70 0.077     --hash=sha256:1e740886083ff95530d694e6a3f09ed914bcf92a496d16acd307c6c3484fc36d \
+#70 0.077     --hash=sha256:22f5f0c37251611191a55e801a5150aa21f348fa10eac8eac9fa43c29937a7b1 \
+#70 0.077     --hash=sha256:43917f090dfda561575a72f75814f76a0680964b70d7b44c84e44d217bdeade7 \
+#70 0.077     --hash=sha256:5027c263fbceb821cfb4b385d36d485e19efca1d9adcc4e5bec69c04ca3cdc83 \
+#70 0.077     --hash=sha256:57b79401d870c9df395799c596d81875b647ecf3030129d86659a54f6bfcc0db \
+#70 0.077     --hash=sha256:639a51931869c0594d8723b2f529c547db1aa33dc9571d001dc205d896170c08 \
+#70 0.077     --hash=sha256:8bbe282e79dc71b24ba7be284eacf27c8ddff8f26911e2030a0dd123c6aed326 \
+#70 0.077     --hash=sha256:93ee3b4f9c64fb1c39892413c4196d0a84790a7e0e5d72b463882c432c1ffafe \
+#70 0.077     --hash=sha256:b9348cfd798b8199d34da5258becf2fc8f5e4e7a3b51da30c34b81b996a07b34 \
+#70 0.077     --hash=sha256:c415a8da7c89a3dd32d988a9117bf0a52371769b77b0943bcfd50b281ecefb8d \
+#70 0.077     --hash=sha256:c69eb2e09d2830949e6e8f395d4eb8c714ba083213ccff64932ded681fe69a4e \
+#70 0.077     --hash=sha256:cbec4aad328be58961c738b83fc2c7bd993242d2366f949d914e8c09266dee0e \
+#70 0.077     --hash=sha256:cbfde3ad127786f1dea1a6cd89a5eb824a16203f24743ad2b4e07506f43bc844 \
+#70 0.077     --hash=sha256:d34c0d4dd4a318f2be788a60a972c3a1ed5da0155a7c06d6dd810dc5d60ad704 \
+#70 0.077     --hash=sha256:d7826407ed74ff8e6cc6e6df7ffbf180e9b449ab1516f28eb5f6e2a489bc5129 \
+#70 0.077     --hash=sha256:dac78f91e263c4c9a4d587b9d97b3b5b2561293b33247452cc3cfe5b500e8cfb \
+#70 0.077     --hash=sha256:e5d5d77a9446f44688a5ef420d92c9facac0865ef5565215db54be184ab7906f \
+#70 0.077     --hash=sha256:ea7429e3adb2f2fd81e2d6e8942e5c1cd760a6e6be5b7574d2ee5499b5e19e67
+#70 0.077     # via pydantic
+#70 0.077 python-multipart==0.0.34 \
+#70 0.077     --hash=sha256:b998ae90ca6e1e363261ce2e0e230281b8af53867b757970abd69ee9edcd843a \
+#70 0.077     --hash=sha256:ebacd224bd686eee2f9aa1066a657affe07435a185834e05e5235e2e59173e91
+#70 0.077     # via songthrush-billing
+#70 0.077 sqlalchemy==2.1.9 \
+#70 0.077     --hash=sha256:15fb00f016b72e4e89bff3cd3b71f95012882aa5493c6c8c92a46d40714fa0dc \
+#70 0.077     --hash=sha256:21ac08d200391224caf30d7af1ab613ec9ad3a1e0a26c31a299c7698d6a10160 \
+#70 0.077     --hash=sha256:35c888a3a48addf18475966c06695cf93ae921e5cbf7444cac6fb7f96d86fb9f \
+#70 0.077     --hash=sha256:3c0b5ae779051e98a1d1b614fa8f73c973f7ce65ad6ea2411b916e304da02652 \
+#70 0.077     --hash=sha256:449fed5c2caa3b278cc57499d09db001fb3f28dc7f18affc48142aee4dcc0cdf \
+#70 0.077     --hash=sha256:5aaa251aacbe1e44aa8db5945e9b723df26143910864fce7a3aeb930047bd439 \
+#70 0.077     --hash=sha256:65db26ed0e2b33b2ffdee9ddee217ce909b172f8a2b93d7c4eaa99f7460886b3 \
+#70 0.077     --hash=sha256:6aa5d70f1dcdeb73ef56ea8fd442f997baa4b0cd17f810c0df1d5a28ca96e257 \
+#70 0.077     --hash=sha256:7fa9e073eaabcd9286fd60ec587a9e0d7a2ff10136056df954c50639815785c6 \
+#70 0.077     --hash=sha256:ad7eab72de4b3b6d5b87beb532e28e0fa8272069cb71d68eb43a633c52da76f2 \
+#70 0.077     --hash=sha256:c3f64ba66781c76c22e092188ac138a25b046ddf55bb5bd341722bb5e787f8cd \
+#70 0.077     --hash=sha256:d700a8b2edfb26282a470333d6bc4a454c4acda4d201a3bea7b72fa76c217d28
+#70 0.077     # via
+#70 0.077     #   alembic
+#70 0.077     #   songthrush-common
+#70 0.077 starlette==1.10.0 \
+#70 0.077     --hash=sha256:478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4 \
+#70 0.077     --hash=sha256:b8399098d4c1e3522734f7235dc79b1fc967f96cf139c81e0fa30479e0685f9b
+#70 0.077     # via fastapi
+#70 0.077 typing-extensions==4.16.0 \
+#70 0.077     --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8 \
+#70 0.077     --hash=sha256:dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5
+#70 0.077     # via
+#70 0.077     #   alembic
+#70 0.077     #   anyio
+#70 0.077     #   fastapi
+#70 0.077     #   opentelemetry-api
+#70 0.077     #   pydantic
+#70 0.077     #   pydantic-core
+#70 0.077     #   sqlalchemy
+#70 0.077     #   typing-inspection
+#70 0.077 typing-inspection==0.4.5 \
+#70 0.077     --hash=sha256:7f16c411e7930dc79596d42ab44672a3fe5f60eb34b781a1647e7872363120c7 \
+#70 0.077     --hash=sha256:bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39
+#70 0.077     # via
+#70 0.077     #   fastapi
+#70 0.077     #   pydantic
+#70 0.077 tzdata==2026.6 \
+#70 0.077     --hash=sha256:0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec \
+#70 0.077     --hash=sha256:85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d
+#70 0.077     # via
+#70 0.077     #   psycopg
+#70 0.077     #   songthrush-common
+#70 0.077 uvicorn==0.55.0 \
+#70 0.077     --hash=sha256:b65ae5f0f30cdcbc26a104b93d7d19723aa5f46fec3915a6c247d5795449331c \
+#70 0.077     --hash=sha256:bee604c5af6e15fb0584913c632b222c09db1048c26fc05053203207c4b9e37d
+#70 0.077     # via songthrush-common
+#70 0.244 Using Python 3.13.18 environment at: /usr/local
+#70 1.704 Resolved 26 packages in 1.45s
+#70 1.725 Downloading sqlalchemy (4.4MiB)
+#70 1.727 Downloading cryptography (4.6MiB)
+#70 1.729 Downloading psycopg-binary (3.9MiB)
+#70 1.731 Downloading pydantic-core (2.0MiB)
+#70 1.858  Downloaded pydantic-core
+#70 1.902  Downloaded sqlalchemy
+#70 1.907  Downloaded psycopg-binary
+#70 1.919  Downloaded cryptography
+#70 1.919 Prepared 26 packages in 215ms
+#70 2.442 Installed 26 packages in 522ms
+#70 2.442  + alembic==1.20.1
+#70 2.442  + annotated-doc==0.0.7
+#70 2.442  + annotated-types==0.8.0
+#70 2.442  + anyio==4.16.0
+#70 2.442  + cffi==2.1.1
+#70 2.442  + click==8.5.1
+#70 2.442  + cryptography==51.0.0
+#70 2.442  + fastapi==0.165.0
+#70 2.442  + h11==0.16.0
+#70 2.442  + idna==3.20
+#70 2.442  + mako==1.4.3
+#70 2.442  + markupsafe==3.0.4
+#70 2.442  + nats-py==2.17.0
+#70 2.442  + opentelemetry-api==1.45.3
+#70 2.442  + psycopg==3.3.9
+#70 2.442  + psycopg-binary==3.3.9
+#70 2.442  + pycparser==3.12
+#70 2.442  + pydantic==2.14.4
+#70 2.442  + pydantic-core==2.50.5
+#70 2.442  + python-multipart==0.0.34
+#70 2.442  + sqlalchemy==2.1.9
+#70 2.442  + starlette==1.10.0
+#70 2.442  + typing-extensions==4.16.0
+#70 2.442  + typing-inspection==0.4.5
+#70 2.442  + tzdata==2026.6
+#70 2.442  + uvicorn==0.55.0
+#70 2.675 Using Python 3.13.18 environment at: /usr/local
+#70 2.678 Resolved 1 package in 1ms
+#70 2.679    Building songthrush-common @ file:///build/libs/common
+#70 3.391       Built songthrush-common @ file:///build/libs/common
+#70 3.393 Prepared 1 package in 714ms
+#70 3.402 Installed 1 package in 8ms
+#70 3.402  + songthrush-common==0.1.0 (from file:///build/libs/common)
+#70 DONE 3.4s
+
+#71 [messages 11/13] WORKDIR /service
+#71 DONE 0.0s
+
+#72 [billing 11/13] WORKDIR /service
+#72 DONE 0.0s
+
+#73 [messages 12/13] COPY services/messages/app app
+#73 DONE 0.0s
+
+#74 [messages 13/13] COPY services/messages/migrations migrations
+#74 DONE 0.0s
+
+#75 [billing 12/13] COPY services/billing/app app
+#75 DONE 0.0s
+
+#76 [billing 13/13] COPY services/billing/migrations migrations
+#76 DONE 0.0s
+
+#77 [billing] exporting to docker image format
+#77 exporting layers
+#77 ...
+
+#78 [keys 10/13] RUN uv export --frozen --package songthrush-identity --no-dev --no-emit-workspace -o /tmp/requirements.txt     && uv pip install --system --no-cache -r /tmp/requirements.txt     && uv pip install --system --no-cache --no-deps ./libs/common
+#78 0.077 # This file was autogenerated by uv via the following command:
+#78 0.077 #    uv export --frozen --package songthrush-identity --no-dev --no-emit-workspace -o /tmp/requirements.txt
+#78 0.077 alembic==1.20.1 \
+#78 0.077     --hash=sha256:83490def1f723413db5096591f7609ac52544805be93849170088ed04f5a2e0b \
+#78 0.077     --hash=sha256:9970712cfb81ea26c8658d378aaa5b8f6ff9146e5bb111d70497c164016cf598
+#78 0.077     # via songthrush-common
+#78 0.077 annotated-doc==0.0.7 \
+#78 0.077     --hash=sha256:0a30ef8f5322a4173720ae6712dc9a5e58f5a19868f3f167b4b5778db066c2b5 \
+#78 0.077     --hash=sha256:6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6
+#78 0.077     # via fastapi
+#78 0.077 annotated-types==0.8.0 \
+#78 0.077     --hash=sha256:13b2beaad985e05e2d6407ee4c4f35590b11f8d693a258a561055cac8f64cab7 \
+#78 0.077     --hash=sha256:f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0
+#78 0.077     # via pydantic
+#78 0.077 anyio==4.16.0 \
+#78 0.077     --hash=sha256:59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb \
+#78 0.077     --hash=sha256:c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026
+#78 0.077     # via
+#78 0.077     #   fastapi
+#78 0.077     #   starlette
+#78 0.077 argon2-cffi==25.1.0 \
+#78 0.077     --hash=sha256:694ae5cc8a42f4c4e2bf2ca0e64e51e23a040c6a517a85074683d3959e1346c1 \
+#78 0.077     --hash=sha256:fdc8b074db390fccb6eb4a3604ae7231f219aa669a2652e0f20e16ba513d5741
+#78 0.077     # via songthrush-identity
+#78 0.077 argon2-cffi-bindings==26.2.0 \
+#78 0.077     --hash=sha256:0605c024d02be0896112f4dc90a896df69464c634ec578ef6b0fe6caf9777e69 \
+#78 0.077     --hash=sha256:128796ea187b2ea2d240ab4c3a9d3d07f638c72bdb3341d4085bba1e95d85907 \
+#78 0.077     --hash=sha256:1a525e093acb8dd2cd85317577271251be1920ad4d1e5a05bffde9c7a53290cd \
+#78 0.077     --hash=sha256:26c35612ae797817c9a94467df2d59d449253bc2a341bd81bcaeedcf2186ce9b \
+#78 0.077     --hash=sha256:2d475baecbcb506e40ab1cb05a84c9cc913a8950061a4045fd0ec0eb54aa7fa2 \
+#78 0.077     --hash=sha256:4fd4e255efdf1156415093db43270da540e3752b9496edf25f34bc64eb0eca60 \
+#78 0.077     --hash=sha256:5ec171ae5e52691b5f111d815cb656a8142bedc1408c3db904d1a11df44604ca \
+#78 0.077     --hash=sha256:6b344daa1aec0fdfb3160eb2ef3f429914777288bff4097fc3e5e1e1e97c642e \
+#78 0.077     --hash=sha256:92629f581248269326aa4cf15974326ae0f3f141ad47e2f34100c5fea7d43083 \
+#78 0.077     --hash=sha256:92d65a0831e78294e19d7297d101eaa871033825ad2aa7cb87af2f706062acd7 \
+#78 0.077     --hash=sha256:9c497363618d80c59533b21538a8475b6c83cd152ecf98e31339847a484b4faa \
+#78 0.077     --hash=sha256:9f9f0215ddc8638b2003f8e8c5b0c378e0e976869c40911ac015f375a60fcca4 \
+#78 0.077     --hash=sha256:a2787a5f57dbf91a6435a896a31b9253b4a2e16063e2e68764d2a9e61b46bf4b \
+#78 0.077     --hash=sha256:b60f1f12567f86a7087b1c4edb2b673a1e396703d3b6137f13b1f6cea8e1473f \
+#78 0.077     --hash=sha256:b995a2d20c1725c92de86be8b0ce6c433b01b562ad3615530c8c04b6d3b6e9fe \
+#78 0.077     --hash=sha256:cad283b6122f69fd8ff30b3c1d982db4947aa9bbb1728908321352fe74013fc7 \
+#78 0.077     --hash=sha256:d1cf917a9917dafc5665d21745b9697d73a0678a82025f4d146976b3b4a0660f \
+#78 0.077     --hash=sha256:d2d4ae065e7cce4b286d3eb7c59128bfd11f8e407863b88629e9d391b864a3df \
+#78 0.077     --hash=sha256:df0374dd11e703522e9606318640d0cd37824264ae32c888d7f0cb4ce7aa00f1 \
+#78 0.077     --hash=sha256:f073ba5029bfc847aac130b251120ed09a4fda3a3c7ac023294710351c080835 \
+#78 0.077     --hash=sha256:f21ab89bb9850f32b9ca038d9961424bb0d3669d579cbbbfed068cffa6fc0643 \
+#78 0.077     --hash=sha256:ff8b35ca2033049f1d0f70c5b046d7dee7d94bbf8c3987b032692ac0d0620c4d
+#78 0.077     # via argon2-cffi
+#78 0.077 cffi==2.1.1 \
+#78 0.077     --hash=sha256:19ee6127ee34de7d83ce3d371ebc5ed91addbdcc39f9ab15ce4eb35a4e534971 \
+#78 0.077     --hash=sha256:1aa5645c30469b09530c4ebca77ebf8f17618293c58f8549cb1a543a50236e7d \
+#78 0.077     --hash=sha256:31348097ff5bbe827ccc41795d4dd099d9f0625e7def00ee653c137a490c2a6c \
+#78 0.077     --hash=sha256:334644fbac4eff73d985a17a91226df55d0f394160c4cfb880e084c8f7161cac \
+#78 0.077     --hash=sha256:63bbfd5ded17c4840ac07cd8f1c21ba9d9708141f840b324f422f41b207e3973 \
+#78 0.077     --hash=sha256:6a8dddef476fab96d066d578fc88526767b836ab5ab21754e1d5bf3879c31c7c \
+#78 0.077     --hash=sha256:9d2055050ea716bd38b7f7f1579c275386646b4894c155a3e2f3cd62ed41b7c6 \
+#78 0.077     --hash=sha256:a2d7755bef5a12ed488f4ef1f1b69ee9191d7396083b755a5d2295f6edb4768b \
+#78 0.077     --hash=sha256:a931079504ecc49efed7744c476a5c343a92fabf66dec2db95edb1b2fdc770e2 \
+#78 0.077     --hash=sha256:aa9511c62d14da7aacc9b4bf51f3f697a621e83b2d6919008243c3aad168eea3 \
+#78 0.077     --hash=sha256:b5bdfd1c873d4e093aabc0ca84c4ca6dbc4f752afb5c86f146d9742580c9da2e \
+#78 0.077     --hash=sha256:dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be \
+#78 0.077     --hash=sha256:e0bcb7e0f677f543555d2adff3bf19c05f66cdb4796e5ff602442ab2fe3c4ef7 \
+#78 0.077     --hash=sha256:f16c709686a78c727bbbf059f92b0bf41c6fc60deec706d2dc19f529175a6125 \
+#78 0.077     --hash=sha256:fcd22650c908d7b7da162bbfaab594a1227a15d1643a98c68b122ac642fa2264
+#78 0.077     # via
+#78 0.077     #   argon2-cffi-bindings
+#78 0.077     #   cryptography
+#78 0.077 click==8.5.1 \
+#78 0.077     --hash=sha256:8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37 \
+#78 0.077     --hash=sha256:9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4
+#78 0.077     # via uvicorn
+#78 0.077 cryptography==51.0.0 \
+#78 0.077     --hash=sha256:007677e0c867b98b5c94e1e907a8414deb35df684af772cffde4b02b78e898ee \
+#78 0.077     --hash=sha256:12a73c2270a45e622c35426c9c9886b4d923e249da38e8236e55d4021e79f5e8 \
+#78 0.077     --hash=sha256:16ac4f6d99bc5d1c5f21c37414b0c2feedc0fc6db8c8121f58a14941b8796e28 \
+#78 0.077     --hash=sha256:22442939a9710f178a80b08f7c16f18528937c9ab4f937a5c71af1fb462a954b \
+#78 0.077     --hash=sha256:25d1c32715cdd1580e981916c7ea59609b3f107796813377b9febfff8d9355cb \
+#78 0.077     --hash=sha256:2ba0ff8bcdc3f3da7440568ae98ebd9ca66047ffc0d9d690b4caf9faa9d8154f \
+#78 0.077     --hash=sha256:30e3a43bc2e8365d9674ad4259ae4d8921f81e8a8e6a8d31b73118a3f4abbe21 \
+#78 0.077     --hash=sha256:328c29e3a8f5666ab36c117292387caa9826444adcc0092404b1e98e37824121 \
+#78 0.077     --hash=sha256:3dd1512019d97b817b7c6f1ca30e9b23ac75c23485057c00388ad5fca9a903a2 \
+#78 0.077     --hash=sha256:4476bb2a35b4d803d91fd0744db900db19860d8cabe3027ba166a2dbef00ef9c \
+#78 0.077     --hash=sha256:46073c86a52cf41af1053805513879cc0d045a50d9e17b10cd59e28a9291360d \
+#78 0.077     --hash=sha256:474dc22c8ebf7eb1c7fa3a5ac64e459e830301de37d63838e03f7c6e488dde68 \
+#78 0.077     --hash=sha256:51e66c9b84f2ad66593037b34b5e1301a1fb91bbb82c0e5c03fa4dd6c8451140 \
+#78 0.077     --hash=sha256:53abe5f651e5413469c7b67dc4ee0a39b856c63474d0600feb7df17dcd786235 \
+#78 0.077     --hash=sha256:625b3525aa9d5d6533d3a4c6d16cbfc2fb399f6eebce03cce4bda4aa23ac6b13 \
+#78 0.077     --hash=sha256:70963ef18bb8e87c1db79ec86f5e15a72a0fd2487f1cb55341f7e5b9a3e81656 \
+#78 0.077     --hash=sha256:71d2dc15b4ed9b29e432fde509cafb03787cfeb04119dc1053e7af1ba6ba85c2 \
+#78 0.077     --hash=sha256:737415559b4dcd89487e84d3bf1960e80c9d5f4a0b7bf565d82cf2658762c499 \
+#78 0.077     --hash=sha256:755418d59e38def1d63670a59bacb7316b51fa061e0213c4d6111779f5a79ec1 \
+#78 0.077     --hash=sha256:7a989952cf8699bd290574e12e0c743b7d3ddafcd30d6d040f22ecad4c16f3bd \
+#78 0.077     --hash=sha256:82514ea9b5e16715c8c1c758170b691ba36ecb4224088b9f6e85acf4f89ca690 \
+#78 0.077     --hash=sha256:85f1a7e52e11eb4c6080862c1e9585b90b55f065abe3e72ac8096fdc74a543a0 \
+#78 0.077     --hash=sha256:8671127e4eee73f3d67b1e64f7f88fd202d127f01d1b6ad76187881095fc427c \
+#78 0.077     --hash=sha256:8f5676bf6cbd9ada7a24bd0e799acd64e806d8555fad50cae351b29ef52a2a43 \
+#78 0.077     --hash=sha256:8fee66fa5555fb4971c199a77ef398e36c4b38c7ecf7307d3034235a49e09d55 \
+#78 0.077     --hash=sha256:929ff8f2db503e280c3bc051deb6c191cd16a37bcf4389f8535ed8e663fca062 \
+#78 0.077     --hash=sha256:9d9e753e740d4435d19fc16411acd4b0d1f5318773b5e4ce03bbf1ce11aa42e3 \
+#78 0.077     --hash=sha256:a1c141af084c6db07111b95bd923e41176888ed190310b2d71d725dd78605e54 \
+#78 0.077     --hash=sha256:aa8b383bce542756f53b30129531061bf235879e8d2b62e916168865a530070e \
+#78 0.077     --hash=sha256:cf3337d021cb846fbe5aee10d215c586bf519990f0a81f014c06eda11d9ffbf7 \
+#78 0.077     --hash=sha256:d377381691102a232e35e8f9a2e43db430e059c62a4b39c747826e630ad694c4 \
+#78 0.077     --hash=sha256:d44b24206285d3dd974b72a46656a2d396bc209695df22146771540ff16ecc10 \
+#78 0.077     --hash=sha256:d517635b914155d942115e8561a6fcabfd3f7e1c729218014d8b48e74d23fbca \
+#78 0.077     --hash=sha256:d9773a19c57126d255a7fa3ca00138e2cc829fbfa3e69b1b268a32bfefa4999b \
+#78 0.077     --hash=sha256:e032d1c25a1be1967c4e6ccf5531a7a59dcba3c2d8ab6070831bd7b59d4d18ef \
+#78 0.077     --hash=sha256:e0de4d4939458eb3e8efac86b398959959930babc6931572792f9ba8e5c5d47d \
+#78 0.077     --hash=sha256:ea66d4ae1199830d75f9a0a53ae019b923d41a8822a3f93949cac46b041f5dfa \
+#78 0.077     --hash=sha256:ec2dae4de10ffb3679e1b3428e9ddb78b6aa9e8212bd2386cc923c117682c989 \
+#78 0.077     --hash=sha256:eef8e1b3a6b787fbc128545cf805d9bdbd6cf5e36eb0a77e64b588843cd4b386 \
+#78 0.077     --hash=sha256:f757462a434cacd8ce84f669b6ff375bf4dcf15588bbba66fa8fd0ddb8b6483d \
+#78 0.077     --hash=sha256:f8434b57c5dcca187a0421e271ebd51ac0df08f463bc8588c91edf289880357b \
+#78 0.077     --hash=sha256:fcaa9b98387a833007393c001d9700111350e923585c791f2bf49d3fe666981c
+#78 0.077     # via songthrush-common
+#78 0.077 fastapi==0.165.0 \
+#78 0.077     --hash=sha256:896f48462042bb4f162147eb8fac7e858753dc1f486765709baf105d70e4fc5b \
+#78 0.077     --hash=sha256:dd94d4128319c1e1d50535ab023ab698f850a4d2822f0e181747b46f4ff3c0ab
+#78 0.077     # via songthrush-common
+#78 0.077 h11==0.16.0 \
+#78 0.077     --hash=sha256:4e35b956cf45792e4caa5885e69fba00bdbc6ffafbfa020300e549b208ee5ff1 \
+#78 0.077     --hash=sha256:63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86
+#78 0.077     # via uvicorn
+#78 0.077 idna==3.20 \
+#78 0.077     --hash=sha256:a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44 \
+#78 0.077     --hash=sha256:ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c
+#78 0.077     # via anyio
+#78 0.077 mako==1.4.3 \
+#78 0.077     --hash=sha256:723296007c870bfd6b3f0c3230dba7198096e5269297ebf5e4eff9e7ffa39d4f \
+#78 0.077     --hash=sha256:cd6537fe88d5fec315c55c2f8529bc4ce7a9a352ad7db3eeaa6a66e2dd4ec37a
+#78 0.077     # via alembic
+#78 0.077 markupsafe==3.0.4 \
+#78 0.077     --hash=sha256:06de8ef6331f6e822c28d577dc8bf43fe398800477c49498f38fc38b67ff33fc \
+#78 0.077     --hash=sha256:18a801868a884f216e784d7d14db2a4077143ce7610440aee2ce8f734e7cfcde \
+#78 0.077     --hash=sha256:1f1f9477e174582b0a1b583d60b66e1f2cf5d3fe12cee985e4aedf44766600e5 \
+#78 0.077     --hash=sha256:2628d3a8cb648ecebb3c5d6b0a1052d400e4d8b7ac0fb786be8d285b50040d17 \
+#78 0.077     --hash=sha256:2d1b7d9308288661f56672b1b157d75fc536714d3638487bbea17b6318a78248 \
+#78 0.077     --hash=sha256:2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6 \
+#78 0.077     --hash=sha256:34bdde374c5932765d7dc685c4a1d191a3207852d67e8e0a9eb6ea85156181f1 \
+#78 0.077     --hash=sha256:434139499bb20b502ed3baa1f169e618f924a97e7a777fea1a49446d80106cf6 \
+#78 0.077     --hash=sha256:5066b244f576f91afc8ee3ba029a89f99d39c79b1853fe9d39bea9f0afbec148 \
+#78 0.077     --hash=sha256:5989cb26b2e1efc6a42216a9f6b5ee495ce5ace2e5b352a9af489976b32d1ee2 \
+#78 0.077     --hash=sha256:672d207103e6b16ca098611b0f9efad6bc00afd47c03d6ef62186495ca677dc0 \
+#78 0.077     --hash=sha256:6bd9e1788e15bfcf6a9082de42e30387e7b85d211ab21e57a939bb8cfaaf8d96 \
+#78 0.077     --hash=sha256:7018d4af1cd272e847aa5917983ab5e83e4f6579f9dbfecd4a79c0ca80b144c2 \
+#78 0.077     --hash=sha256:73e77980c7207854f00fc4e71fb1626868d5740ab4012623d55c7a99ad122a72 \
+#78 0.077     --hash=sha256:7a83aa6e4805df46fed18e989d3d16f86ef60cb50bbc8d9ce3a6be89165fbf6e \
+#78 0.077     --hash=sha256:9e227f3dbe6bde7491cf0a9965d00b88c6b1a4a95d11480ddf88bb96d397c19f \
+#78 0.077     --hash=sha256:a5fcffb37e602b0b3c1638a97746b9b96125caa9bcf6fa41d337a9261de231ee \
+#78 0.077     --hash=sha256:add96447a86d205ab616665d53b2950ee81083757f56e6ea833c8b2917646b46 \
+#78 0.077     --hash=sha256:b8cd1f918b26fd7b1832ece557cc18f2d8747309ff8b3f0ef9d4250c5ad67a39 \
+#78 0.077     --hash=sha256:c90d5b3d4e944e065a301d741b3c1d784f6bd1f503aa68b4967e32b2ba313d85 \
+#78 0.077     --hash=sha256:de8b364c423ef0a4bad9069657d617f9a5d2b2062457a89b1fa16ee199c399c1
+#78 0.077     # via mako
+#78 0.077 nats-py==2.17.0 \
+#78 0.077     --hash=sha256:d231b0915567777e283b3553dbe6b35df450c9ffaba65c8a6ca11e6a622bcc07 \
+#78 0.077     --hash=sha256:fc7d01f68957462220d6bdce310cad1707eeb5fbd369903d84217b18ea341c0e
+#78 0.078     # via songthrush-common
+#78 0.078 opentelemetry-api==1.45.3 \
+#78 0.078     --hash=sha256:3b8b2769fffe5118a310c93639da9c02cbbcfde488866c721b0e7bc0d67a4ab5 \
+#78 0.078     --hash=sha256:7b9fcabfdfda5167446caa86641f085915fc1eb7ea9cbd23038c861f6a3c02bf
+#78 0.078     # via fastapi
+#78 0.078 psycopg==3.3.9 \
+#78 0.078     --hash=sha256:87c1d85c3e0e88e811d3c0b3808f947bd967c6faf34af6cd86fd021f77793d6c \
+#78 0.078     --hash=sha256:d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6
+#78 0.078     # via songthrush-common
+#78 0.078 psycopg-binary==3.3.9 ; implementation_name != 'pypy' \
+#78 0.078     --hash=sha256:13bfe814718c8a1b9b656c0d754962e0027cc3e43630661825fe197babc99320 \
+#78 0.078     --hash=sha256:14666a85aa330058929e4abedd940f754f0e5589efae6366d95c513288856fb5 \
+#78 0.078     --hash=sha256:180e4a99904d7a77f826fbb6dd16834bb3313675d8a6f055e39742fda00c33dc \
+#78 0.078     --hash=sha256:366e2021a785afed9154f83f64793f662348a9ef244fef9779175c0906e8aacc \
+#78 0.078     --hash=sha256:417c3fe0ac2079a82a8c72ba214a65c66c22036a5d2d8c24c77c5708a58938b9 \
+#78 0.078     --hash=sha256:4b44a09bb7c92666aec8a00d5d390ff6f4e573d345ccde0f71b45597511449fb \
+#78 0.078     --hash=sha256:a0ed63b05046bc40d76109d95c757d3eac38488b17c68ae9e8160040d0ed0f89 \
+#78 0.078     --hash=sha256:b98ecad106cd48998517e03aaee56f9d88f8857e043b8e3dbc2aa7facd475db6 \
+#78 0.078     --hash=sha256:e835af41e74176041d2290b167af92b74793b916ca3413598c39b535dd3674a5 \
+#78 0.078     --hash=sha256:eb74f5299501f83f3ad7b8e99405ca451b77c74d65767bac7f46d22c4e9411ae \
+#78 0.078     --hash=sha256:f85821eba1f8c27e080eba955eb9dddaa638f61e363b4f3b2266bd9ec4ff73bd
+#78 0.078     # via psycopg
+#78 0.078 pycparser==3.12 ; implementation_name != 'PyPy' \
+#78 0.078     --hash=sha256:a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e \
+#78 0.078     --hash=sha256:f03387877eab82ce01bbdfd0ba7252ee55a90b1c708d5129e2ce915475cf1db6
+#78 0.078     # via cffi
+#78 0.078 pydantic==2.14.4 \
+#78 0.078     --hash=sha256:653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc \
+#78 0.078     --hash=sha256:7c19f1d46f8accf55a4617a6116e1ade64840870f397b846a2c53fb9019414ba
+#78 0.078     # via
+#78 0.078     #   fastapi
+#78 0.078     #   songthrush-common
+#78 0.078 pydantic-core==2.50.5 \
+#78 0.078     --hash=sha256:1793ec63c8f247131aa4dfc8c4da645b9c5872cf26b53ce240f143f59ad116e4 \
+#78 0.078     --hash=sha256:1e740886083ff95530d694e6a3f09ed914bcf92a496d16acd307c6c3484fc36d \
+#78 0.078     --hash=sha256:22f5f0c37251611191a55e801a5150aa21f348fa10eac8eac9fa43c29937a7b1 \
+#78 0.078     --hash=sha256:43917f090dfda561575a72f75814f76a0680964b70d7b44c84e44d217bdeade7 \
+#78 0.078     --hash=sha256:5027c263fbceb821cfb4b385d36d485e19efca1d9adcc4e5bec69c04ca3cdc83 \
+#78 0.078     --hash=sha256:57b79401d870c9df395799c596d81875b647ecf3030129d86659a54f6bfcc0db \
+#78 0.078     --hash=sha256:639a51931869c0594d8723b2f529c547db1aa33dc9571d001dc205d896170c08 \
+#78 0.078     --hash=sha256:8bbe282e79dc71b24ba7be284eacf27c8ddff8f26911e2030a0dd123c6aed326 \
+#78 0.078     --hash=sha256:93ee3b4f9c64fb1c39892413c4196d0a84790a7e0e5d72b463882c432c1ffafe \
+#78 0.078     --hash=sha256:b9348cfd798b8199d34da5258becf2fc8f5e4e7a3b51da30c34b81b996a07b34 \
+#78 0.078     --hash=sha256:c415a8da7c89a3dd32d988a9117bf0a52371769b77b0943bcfd50b281ecefb8d \
+#78 0.078     --hash=sha256:c69eb2e09d2830949e6e8f395d4eb8c714ba083213ccff64932ded681fe69a4e \
+#78 0.078     --hash=sha256:cbec4aad328be58961c738b83fc2c7bd993242d2366f949d914e8c09266dee0e \
+#78 0.078     --hash=sha256:cbfde3ad127786f1dea1a6cd89a5eb824a16203f24743ad2b4e07506f43bc844 \
+#78 0.078     --hash=sha256:d34c0d4dd4a318f2be788a60a972c3a1ed5da0155a7c06d6dd810dc5d60ad704 \
+#78 0.078     --hash=sha256:d7826407ed74ff8e6cc6e6df7ffbf180e9b449ab1516f28eb5f6e2a489bc5129 \
+#78 0.078     --hash=sha256:dac78f91e263c4c9a4d587b9d97b3b5b2561293b33247452cc3cfe5b500e8cfb \
+#78 0.078     --hash=sha256:e5d5d77a9446f44688a5ef420d92c9facac0865ef5565215db54be184ab7906f \
+#78 0.078     --hash=sha256:ea7429e3adb2f2fd81e2d6e8942e5c1cd760a6e6be5b7574d2ee5499b5e19e67
+#78 0.078     # via pydantic
+#78 0.078 sqlalchemy==2.1.9 \
+#78 0.078     --hash=sha256:15fb00f016b72e4e89bff3cd3b71f95012882aa5493c6c8c92a46d40714fa0dc \
+#78 0.078     --hash=sha256:21ac08d200391224caf30d7af1ab613ec9ad3a1e0a26c31a299c7698d6a10160 \
+#78 0.078     --hash=sha256:35c888a3a48addf18475966c06695cf93ae921e5cbf7444cac6fb7f96d86fb9f \
+#78 0.078     --hash=sha256:3c0b5ae779051e98a1d1b614fa8f73c973f7ce65ad6ea2411b916e304da02652 \
+#78 0.078     --hash=sha256:449fed5c2caa3b278cc57499d09db001fb3f28dc7f18affc48142aee4dcc0cdf \
+#78 0.078     --hash=sha256:5aaa251aacbe1e44aa8db5945e9b723df26143910864fce7a3aeb930047bd439 \
+#78 0.078     --hash=sha256:65db26ed0e2b33b2ffdee9ddee217ce909b172f8a2b93d7c4eaa99f7460886b3 \
+#78 0.078     --hash=sha256:6aa5d70f1dcdeb73ef56ea8fd442f997baa4b0cd17f810c0df1d5a28ca96e257 \
+#78 0.078     --hash=sha256:7fa9e073eaabcd9286fd60ec587a9e0d7a2ff10136056df954c50639815785c6 \
+#78 0.078     --hash=sha256:ad7eab72de4b3b6d5b87beb532e28e0fa8272069cb71d68eb43a633c52da76f2 \
+#78 0.078     --hash=sha256:c3f64ba66781c76c22e092188ac138a25b046ddf55bb5bd341722bb5e787f8cd \
+#78 0.078     --hash=sha256:d700a8b2edfb26282a470333d6bc4a454c4acda4d201a3bea7b72fa76c217d28
+#78 0.078     # via
+#78 0.078     #   alembic
+#78 0.078     #   songthrush-common
+#78 0.078 starlette==1.10.0 \
+#78 0.078     --hash=sha256:478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4 \
+#78 0.078     --hash=sha256:b8399098d4c1e3522734f7235dc79b1fc967f96cf139c81e0fa30479e0685f9b
+#78 0.078     # via fastapi
+#78 0.078 typing-extensions==4.16.0 \
+#78 0.078     --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8 \
+#78 0.078     --hash=sha256:dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5
+#78 0.078     # via
+#78 0.078     #   alembic
+#78 0.078     #   anyio
+#78 0.078     #   fastapi
+#78 0.078     #   opentelemetry-api
+#78 0.078     #   pydantic
+#78 0.078     #   pydantic-core
+#78 0.078     #   sqlalchemy
+#78 0.078     #   typing-inspection
+#78 0.078 typing-inspection==0.4.5 \
+#78 0.078     --hash=sha256:7f16c411e7930dc79596d42ab44672a3fe5f60eb34b781a1647e7872363120c7 \
+#78 0.078     --hash=sha256:bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39
+#78 0.078     # via
+#78 0.078     #   fastapi
+#78 0.078     #   pydantic
+#78 0.078 tzdata==2026.6 \
+#78 0.078     --hash=sha256:0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec \
+#78 0.078     --hash=sha256:85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d
+#78 0.078     # via
+#78 0.078     #   psycopg
+#78 0.078     #   songthrush-common
+#78 0.078 uvicorn==0.55.0 \
+#78 0.078     --hash=sha256:b65ae5f0f30cdcbc26a104b93d7d19723aa5f46fec3915a6c247d5795449331c \
+#78 0.078     --hash=sha256:bee604c5af6e15fb0584913c632b222c09db1048c26fc05053203207c4b9e37d
+#78 0.078     # via songthrush-common
+#78 0.260 Using Python 3.13.18 environment at: /usr/local
+#78 0.898 Resolved 27 packages in 636ms
+#78 0.970 Downloading cryptography (4.6MiB)
+#78 0.972 Downloading sqlalchemy (4.4MiB)
+#78 0.972 Downloading psycopg-binary (3.9MiB)
+#78 0.973 Downloading pydantic-core (2.0MiB)
+#78 2.276  Downloaded pydantic-core
+#78 2.562  Downloaded psycopg-binary
+#78 2.614  Downloaded sqlalchemy
+#78 2.632  Downloaded cryptography
+#78 2.632 Prepared 27 packages in 1.73s
+#78 2.880 Installed 27 packages in 242ms
+#78 2.880  + alembic==1.20.1
+#78 2.880  + annotated-doc==0.0.7
+#78 2.880  + annotated-types==0.8.0
+#78 2.880  + anyio==4.16.0
+#78 2.880  + argon2-cffi==25.1.0
+#78 2.880  + argon2-cffi-bindings==26.2.0
+#78 2.880  + cffi==2.1.1
+#78 2.880  + click==8.5.1
+#78 2.880  + cryptography==51.0.0
+#78 2.880  + fastapi==0.165.0
+#78 2.880  + h11==0.16.0
+#78 2.880  + idna==3.20
+#78 2.880  + mako==1.4.3
+#78 2.880  + markupsafe==3.0.4
+#78 2.880  + nats-py==2.17.0
+#78 2.880  + opentelemetry-api==1.45.3
+#78 2.880  + psycopg==3.3.9
+#78 2.880  + psycopg-binary==3.3.9
+#78 2.880  + pycparser==3.12
+#78 2.880  + pydantic==2.14.4
+#78 2.880  + pydantic-core==2.50.5
+#78 2.880  + sqlalchemy==2.1.9
+#78 2.880  + starlette==1.10.0
+#78 2.880  + typing-extensions==4.16.0
+#78 2.880  + typing-inspection==0.4.5
+#78 2.880  + tzdata==2026.6
+#78 2.880  + uvicorn==0.55.0
+#78 3.029 Using Python 3.13.18 environment at: /usr/local
+#78 3.032 Resolved 1 package in 1ms
+#78 3.034    Building songthrush-common @ file:///build/libs/common
+#78 3.699       Built songthrush-common @ file:///build/libs/common
+#78 3.702 Prepared 1 package in 669ms
+#78 3.707 Installed 1 package in 4ms
+#78 3.707  + songthrush-common==0.1.0 (from file:///build/libs/common)
+#78 DONE 3.7s
+
+#79 [keys 11/13] WORKDIR /service
+#79 DONE 0.0s
+
+#80 [keys 12/13] COPY services/identity/app app
+#80 DONE 0.0s
+
+#81 [keys 13/13] COPY services/identity/migrations migrations
+#81 DONE 0.0s
+
+#82 [keys] exporting to docker image format
+#82 exporting layers 3.3s done
+#82 exporting manifest sha256:f8d72eb87d4fec5a95da019db7dd6895aa9d39df7c8ed945d76001304f853e5c
+#82 exporting manifest sha256:f8d72eb87d4fec5a95da019db7dd6895aa9d39df7c8ed945d76001304f853e5c 0.1s done
+#82 exporting config sha256:e84f6b55072854a6f87549604c107bc0436434d5d7f48533739b1e821b13582d
+#82 exporting config sha256:e84f6b55072854a6f87549604c107bc0436434d5d7f48533739b1e821b13582d 0.1s done
+#82 sending tarball
+#82 ...
+
+#83 importing to docker
+#83 DONE 0.0s
+
+#69 [school] exporting to docker image format
+#69 exporting layers 1.8s done
+#69 exporting manifest sha256:da8186f70a6b678f3c50c035374912a7c235821c5f0bd5fb2c2d0f00d359cadf done
+#69 exporting config sha256:f0a61d2fc3aff61a29a28b73710beb5fb1cbc6cce5c883f13ca2d8c8ee1010eb done
+#69 sending tarball 4.7s done
+#69 DONE 6.5s
+
+#84 [school] resolving provenance for metadata file
+#84 DONE 0.0s
+
+#77 [billing] exporting to docker image format
+#77 exporting layers 2.3s done
+#77 exporting manifest sha256:26796530346d6dc0418b030d2929b58d9e49c08c48583a97ca1d45a7d96bd769 0.1s done
+#77 exporting config sha256:38a6a4e78ee7c6904cfdf3bf12ea6d680645f783300880c503f8aeea35bafcb7 0.0s done
+#77 ...
+
+#85 [messages] exporting to docker image format
+#85 exporting layers 2.2s done
+#85 exporting manifest sha256:70890586f34495927d1564f5bea5f6e0dd21556cbab9b6c92466045bb946179c 0.0s done
+#85 exporting config sha256:19d2da66b2d447e7946dfe774a20c66443c568a159411f30b461fe614e004366 done
+#85 sending tarball 4.1s done
+#85 DONE 6.4s
+
+#86 importing to docker
+#86 DONE 0.0s
+
+#87 [messages] resolving provenance for metadata file
+#87 DONE 0.0s
+
+#88 [identity] exporting to docker image format
+#88 exporting layers 3.3s done
+#88 exporting manifest sha256:2ef1f37af10ac387556890b66c076a6600eb6e4a7c2754e936a4a65bf00e92e4 0.3s done
+#88 exporting config sha256:4cbba5e7a4cd151f9eb45a74c2c49a7a42223122e9d8046a4baa097bdbf022bd 0.0s done
+#88 ...
+
+#89 importing to docker
+#89 DONE 0.0s
+
+#77 [billing] exporting to docker image format
+#77 sending tarball 4.7s done
+#77 DONE 7.1s
+
+#90 [billing] resolving provenance for metadata file
+#90 DONE 0.0s
+
+#82 [keys] exporting to docker image format
+#82 ...
+
+#91 importing to docker
+#91 DONE 0.0s
+
+#88 [identity] exporting to docker image format
+#88 sending tarball 3.6s done
+#88 DONE 7.2s
+
+#82 [keys] exporting to docker image format
+#82 sending tarball 3.6s done
+#82 DONE 7.2s
+
+#92 importing to docker
+#92 DONE 0.0s
+
+#93 [identity] resolving provenance for metadata file
+#93 DONE 0.0s
+
+#94 [keys] resolving provenance for metadata file
+#94 DONE 0.0s
+ Image cj6speckit-backup Built 
+ Image cj6speckit-keys Built 
+ Image cj6speckit-billing Built 
+ Image cj6speckit-identity Built 
+ Image cj6speckit-messages Built 
+ Image cj6speckit-school Built 
+ Image cj6speckit-gateway Built 
+ Container cj6speckit-nats-1 Running 
+ Container cj6speckit-keys-1 Recreate 
+ Container cj6speckit-postgres-1 Recreate 
+ Container cj6speckit-keys-1 Recreated 
+ Container cj6speckit-postgres-1 Recreated 
+ Container cj6speckit-billing-1 Recreate 
+ Container cj6speckit-messages-1 Recreate 
+ Container cj6speckit-school-1 Recreate 
+ Container cj6speckit-identity-1 Recreate 
+ Container cj6speckit-messages-1 Recreated 
+ Container cj6speckit-identity-1 Recreated 
+ Container cj6speckit-billing-1 Recreated 
+ Container cj6speckit-school-1 Recreated 
+ Container cj6speckit-backup-1 Recreate 
+ Container cj6speckit-gateway-1 Recreate 
+ Container cj6speckit-gateway-1 Recreated 
+ Container cj6speckit-backup-1 Recreated 
+ Container cj6speckit-postgres-1 Starting 
+ Container cj6speckit-keys-1 Starting 
+ Container cj6speckit-keys-1 Started 
+ Container cj6speckit-postgres-1 Started 
+ Container cj6speckit-keys-1 Waiting 
+ Container cj6speckit-postgres-1 Waiting 
+ Container cj6speckit-nats-1 Waiting 
+ Container cj6speckit-nats-1 Waiting 
+ Container cj6speckit-postgres-1 Waiting 
+ Container cj6speckit-nats-1 Waiting 
+ Container cj6speckit-keys-1 Waiting 
+ Container cj6speckit-nats-1 Waiting 
+ Container cj6speckit-keys-1 Waiting 
+ Container cj6speckit-keys-1 Waiting 
+ Container cj6speckit-postgres-1 Waiting 
+ Container cj6speckit-postgres-1 Waiting 
+ Container cj6speckit-nats-1 Healthy 
+ Container cj6speckit-postgres-1 Healthy 
+ Container cj6speckit-postgres-1 Healthy 
+ Container cj6speckit-postgres-1 Healthy 
+ Container cj6speckit-nats-1 Healthy 
+ Container cj6speckit-postgres-1 Healthy 
+ Container cj6speckit-nats-1 Healthy 
+ Container cj6speckit-nats-1 Healthy 
+ Container cj6speckit-keys-1 Exited 
+ Container cj6speckit-identity-1 Starting 
+ Container cj6speckit-keys-1 Exited 
+ Container cj6speckit-messages-1 Starting 
+ Container cj6speckit-keys-1 Exited 
+ Container cj6speckit-billing-1 Starting 
+ Container cj6speckit-keys-1 Exited 
+ Container cj6speckit-school-1 Starting 
+ Container cj6speckit-identity-1 Started 
+ Container cj6speckit-messages-1 Started 
+ Container cj6speckit-billing-1 Started 
+ Container cj6speckit-school-1 Started 
+ Container cj6speckit-identity-1 Waiting 
+ Container cj6speckit-school-1 Waiting 
+ Container cj6speckit-billing-1 Waiting 
+ Container cj6speckit-messages-1 Waiting 
+ Container cj6speckit-postgres-1 Waiting 
+ Container cj6speckit-identity-1 Waiting 
+ Container cj6speckit-school-1 Waiting 
+ Container cj6speckit-billing-1 Waiting 
+ Container cj6speckit-messages-1 Waiting 
+ Container cj6speckit-postgres-1 Healthy 
+ Container cj6speckit-identity-1 Healthy 
+ Container cj6speckit-identity-1 Healthy 
+ Container cj6speckit-messages-1 Healthy 
+ Container cj6speckit-billing-1 Healthy 
+ Container cj6speckit-school-1 Healthy 
+ Container cj6speckit-messages-1 Healthy 
+ Container cj6speckit-backup-1 Starting 
+ Container cj6speckit-school-1 Healthy 
+ Container cj6speckit-billing-1 Healthy 
+ Container cj6speckit-gateway-1 Starting 
+ Container cj6speckit-backup-1 Started 
+ Container cj6speckit-gateway-1 Started 

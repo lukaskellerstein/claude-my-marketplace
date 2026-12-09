@@ -1,0 +1,18 @@
+unit: .
+findings:
+  - id: S1-1
+    severity: P1
+    kind: slow
+    title: Statement upload scans every invoice for every row
+    file: services/billing/app/api/statements.py
+    line: 62
+    when: the office uploads a bank statement CSV with many rows (for example 2000) while thousands of invoices exist
+    effect: the dict comprehension "due" walks all invoices for each row, so cost grows with rows times invoices; 100 times the data costs about 10000 times the work and the upload request stalls or times out
+  - id: S1-2
+    severity: P2
+    kind: defect
+    title: Failed backups still prune, so all good copies can be deleted
+    file: ops/backup/backup.sh
+    line: 97
+    when: backups fail for 30 days in a row (for example postgres or the backup password is broken) while the loop keeps retrying hourly
+    effect: backup() calls prune after every attempt, failed or not, so copies older than 30 days are removed even though no newer complete copy exists, and the last good backups are lost

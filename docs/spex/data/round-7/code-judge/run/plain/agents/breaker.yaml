@@ -1,0 +1,57 @@
+breaks:
+  - id: B01
+    new: "  const body = (v: FormValues) => ({ name_cs: v.text('name_cs') }) || ({"
+    change: returned early with only the Czech name
+    user_sees: saving a group course sends only the name, so capacity, age range, kind and active are lost or rejected
+  - id: B02
+    new: "    return (Invoice.status == \"issued\") & (Invoice.due_on <= today + timedelta(days=BLOCK_DAYS))"
+    change: turned the date subtraction into addition
+    user_sees: every issued invoice due within the next 30 days counts as overdue, and invoices 30 days late can be missed
+  - id: B03
+    new: "    sa.Column('status', sa.String(length=20), nullable=True),"
+    change: made the status column nullable
+    user_sees: continuations without a status can be stored, so the continuation list shows rows with no status
+  - id: B04
+    new: ""
+    change: removed the database init call
+    user_sees: the identity CLI commands (create director, reset password, sample data) fail on a fresh database with a missing table error
+  - id: B05
+    new: "      <div className=\"no-print\">"
+    change: replaced the table wrapper class
+    user_sees: the invoice item table is hidden when the invoice is printed and loses its scroll wrapper on narrow screens
+  - id: B06
+    new: "                <button type=\"button\" onClick={() => undefined}>"
+    change: replaced the print call with a no-op
+    user_sees: the Print button on an invoice does nothing
+  - id: B07
+    new: "    family_id: Mapped[str | None] = mapped_column(String(36), index=True, unique=True)"
+    change: made family_id unique on messages
+    user_sees: a second message to the same family fails to save, so parents get only one message
+  - id: B08
+    new: "            Lesson.original_lesson_id == original.id, Lesson.cancelled_by.is_not(None))):"
+    change: turned the cancelled check around
+    user_sees: a cancelled group lesson can be moved again and again, and a lesson already replaced is wrongly reported as not replaced
+  - id: B09
+    new: "      <Field label=\"Školní rok\" hint=\"Např. 2025/26\">"
+    change: changed the year in the hint
+    user_sees: the school year field hint shows 2025/26 instead of 2026/27
+  - id: B10
+    new: "        <Field label=\"Učitel\">"
+    change: changed the field label
+    user_sees: the pupil select in the concert form is labelled Učitel (teacher)
+  - id: S01
+    new: "        teacher = Teacher(id=data[\"id\"])"
+    change: skipped reuse of an existing teacher
+    user_sees: loading sample data twice fails with a duplicate teacher error
+  - id: S02
+    new: "        _give_back(db, course, booking, \"closed\")  # the hold ran out and others took the places"
+    change: changed the give-back reason
+    user_sees: a parent whose hold ran out sees the reason closed instead of full
+  - id: S03
+    new: ""
+    change: removed a drop table from downgrade
+    user_sees: a downgrade leaves the revoked_accounts table behind, and a later upgrade fails because it already exists
+  - id: S04
+    new: "  const places = useGet<Places>('school/teacher/me')"
+    change: pointed the request to a different endpoint
+    user_sees: the teacher availability page shows wrong or no building places

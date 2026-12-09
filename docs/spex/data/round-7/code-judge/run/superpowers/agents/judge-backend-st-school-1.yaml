@@ -1,0 +1,22 @@
+unit: backend/st_school
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: sample.py, line: 4, why: "timedelta imported but never used" }
+      - { file: joining.py, line: 103, why: "block copied in lessons.py" }
+  solid:
+    level: 4
+    reasons:
+      - { file: api_office.py, line: 24, why: "router handler builds queries and views itself instead of delegating" }
+      - { file: sample.py, line: 26, why: "load does setup, scheduling, enrolments and marking in one function" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: sample.py, line: 26, why: "122-line function with nesting 6 needs several reads" }
+      - { file: joining.py, line: 42, why: "keyword-heavy apply and terse names like s, e, kw" }
+  simple:
+    level: 4
+    reasons:
+      - { file: sample.py, line: 150, why: "sample-data loader with a --check mode goes beyond the stated stack" }
+  technologies: { level: 5, reasons: [] }

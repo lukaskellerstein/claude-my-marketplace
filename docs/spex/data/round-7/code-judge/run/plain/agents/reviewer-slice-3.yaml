@@ -1,0 +1,26 @@
+unit: .
+findings:
+  - id: S3-1
+    severity: P2
+    kind: defect
+    title: Application form allows 100-character names but the server refuses more than 99
+    file: web/src/components/ApplicationForm.tsx
+    line: 115
+    when: on /apply, type a first name or last name of exactly 100 characters, fill the other fields and send
+    effect: the browser accepts it, the server answers 422 and the screen only says "check: first name", with no hint about the length
+  - id: S3-2
+    severity: P2
+    kind: defect
+    title: A bad free-time length is answered as "not allowed" (403)
+    file: backend/school/school_app/routes/teacher.py
+    line: 145
+    when: a signed-in teacher posts /teacher/free-times with duration 50
+    effect: the answer is 403 forbidden, so the screen says the teacher has no permission instead of that the length is wrong
+  - id: S3-3
+    severity: P2
+    kind: defect
+    title: Building opening hours are not checked for order or for the weekday key
+    file: backend/school/school_app/routes/office.py
+    line: 48
+    when: the office PATCHes /office/buildings/{id} with hours {"7": ["09:00", "08:00"]} (end before start, and a weekday that does not exist)
+    effect: the value is stored; /office/stats then shows a negative open_minutes and a wrong percent for every room of that building

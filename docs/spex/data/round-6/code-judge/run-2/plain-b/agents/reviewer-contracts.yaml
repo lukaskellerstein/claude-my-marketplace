@@ -1,0 +1,18 @@
+unit: .
+findings:
+  - id: C1
+    severity: P2
+    kind: defect
+    title: Backend sends the state as "state", the web error text reads "status"
+    file: web/src/lib/errors.ts
+    line: 152
+    when: the office tries to close, offer or send a trial for an application that is already offered or accepted (backend raises application_not_open with params state=...)
+    effect: the web reads p.status, which is undefined, so the message says "in another state" instead of naming the real state (offered, accepted)
+  - id: C2
+    severity: P2
+    kind: defect
+    title: Rental error names no instrument state because param is "state" not "status"
+    file: web/src/lib/errors.ts
+    line: 214
+    when: the office rents an instrument whose status is rented, repair or retired (backend raises instrument_not_available with state=item.status)
+    effect: the web reads p.status, which is undefined, so the message always says "nedostupný" and never names the real state (půjčený, v opravě, vyřazený)

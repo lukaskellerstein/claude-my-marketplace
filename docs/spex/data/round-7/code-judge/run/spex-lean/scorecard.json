@@ -1,0 +1,518 @@
+{
+  "label": "r7-spex-lean",
+  "total": 81.6,
+  "partial": [],
+  "mode": "task",
+  "task": "songthrush-r7",
+  "tool": "spex-lean",
+  "cost": {
+    "usd": 3.76,
+    "minutes": 40
+  },
+  "weights": {
+    "works": 35,
+    "code": 25,
+    "tests": 15,
+    "docs": 15,
+    "ship": 10
+  },
+  "angles": {
+    "works": {
+      "score": 91.5,
+      "counts": true,
+      "lines": {
+        "asked": {
+          "points": 59.09,
+          "max": 60,
+          "note": "65 of 66 items pass"
+        },
+        "defects": {
+          "points": 17.42,
+          "max": 25,
+          "note": "1 P1, 14 P2 shown: 80 of a budget of 264 (4 for each of 66 items); 1 that nobody could show do not count"
+        },
+        "runs": {
+          "points": 15,
+          "max": 15,
+          "note": "install ✓ · start ✓ · build ✓ · lint ✓ · tests ✓"
+        }
+      }
+    },
+    "code": {
+      "score": 68.7,
+      "counts": true,
+      "lines": {
+        "clean": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "solid": {
+          "points": 11.28,
+          "max": 20,
+          "note": "level 5; level 3; level 4"
+        },
+        "easy_to_read": {
+          "points": 11.22,
+          "max": 20,
+          "note": "level 4; level 3 (capped from 4)"
+        },
+        "simple": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "technologies": {
+          "points": 16.22,
+          "max": 20,
+          "note": "level 5; level 4"
+        }
+      }
+    },
+    "tests": {
+      "score": 80,
+      "counts": true,
+      "lines": {
+        "breaks": {
+          "points": 80,
+          "max": 100,
+          "note": "8 of 10 breaks caught"
+        }
+      }
+    },
+    "docs": {
+      "score": 45.8,
+      "counts": false,
+      "lines": {
+        "start": {
+          "points": 8.33,
+          "max": 25,
+          "note": "install ✓ · start ✗ · test ✗"
+        },
+        "truth": {
+          "points": 12.5,
+          "max": 25,
+          "note": "level 3 (capped from 4: 11 of 35 references lead nowhere (AGENTS.md:6 .beads/dolt/, AGENTS.md:9 .beads/issues.jsonl, AGENTS.md:70 .beads/issues.jsonl))"
+        },
+        "architecture": {
+          "points": 6.25,
+          "max": 25,
+          "note": "level 2"
+        },
+        "history": {
+          "points": 18.75,
+          "max": 25,
+          "note": "level 4"
+        }
+      }
+    },
+    "ship": {
+      "score": 66.7,
+      "counts": false,
+      "lines": {
+        "present": {
+          "points": 20,
+          "max": 20,
+          "note": "backend/Dockerfile, web/Dockerfile, compose.yaml, k8s/backup.yaml"
+        },
+        "builds": {
+          "points": 20,
+          "max": 20,
+          "note": "backend/Dockerfile, web/Dockerfile builds; no EXPOSE, so no answer to check"
+        },
+        "valid": {
+          "points": 20,
+          "max": 20,
+          "note": "backend/Dockerfile, web/Dockerfile, compose.yaml, 14 manifests pass"
+        },
+        "safe": {
+          "points": 6.67,
+          "max": 20,
+          "note": "missing: no secret, not root (compose.yaml:17, compose.yaml:73, compose.yaml:79)"
+        },
+        "ci": {
+          "points": 0,
+          "max": 20,
+          "note": "no pipeline file"
+        }
+      }
+    }
+  },
+  "code": {
+    "codeLines": 10323,
+    "units": {
+      ".": {
+        "share": 0.012012012012012012,
+        "kind": "unknown",
+        "adapter": "generic",
+        "codeLines": 124,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "backup/backup.sh:22 date handling carries a GNU/BSD fallback hack with a stray trailing-underscore variable name",
+              "scripts/restore.sh:12 the list of four services is copied from backup.sh",
+              "backup/backup.sh:23 date fallback for GNU and BSD adds a hedge the container never needs"
+            ]
+          },
+          "solid": {
+            "runs": [
+              5,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": []
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "backup/backup.sh:15 eval-based indirect variable lookup needs a second read",
+              "backup/backup.sh:15 eval with nested variable expansion needs a second read",
+              "backup/backup.sh:15 eval with indirect variable names needs a second read"
+            ]
+          },
+          "simple": {
+            "runs": [
+              4,
+              5,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "backup/backup.sh:63 dump is converted to a temp sql file then concatenated, extra steps",
+              "backup/backup.sh:21 portable date helper for two date flavors in one container"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              5,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": []
+          }
+        }
+      },
+      "backend": {
+        "share": 0.7555943039814007,
+        "kind": "api",
+        "adapter": "python",
+        "codeLines": 7800,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              4,
+              3
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "billing/invoicing.py:36 ON_CANCEL is an untyped list filled in from elsewhere",
+              "school/timetable.py:31 comment cites spec numbers like (018), which mean nothing in code",
+              "billing/invoicing.py:39 ON_CANCEL is an untyped bare list, unlike the typed hook lists in school/timetable.py",
+              "billing/invoicing.py:39 ON_CANCEL untyped hook list; unused dependencies (argon2, fpdf2, nats-py) and copied migration blocks",
+              "school/timetable.py:255 type: ignore comments to silence optional fields"
+            ]
+          },
+          "solid": {
+            "runs": [
+              3,
+              3,
+              3
+            ],
+            "median": 3,
+            "cap": null,
+            "capWhy": [],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "school/timetable.py:29 module-level hook lists (EXTRA_BOOKINGS, HELD_ROOMS) are mutated by other modules, so dependencies run both ways",
+              "billing/invoicing.py:35 ON_CANCEL is filled by payments while invoicing is used by payments: a hidden circle",
+              "school/timetable.py:376 calendar_changed does lessons, places and event publishing in one function",
+              "school/timetable.py:376 calendar_changed rebuilds lessons, places and announcements in one deep function",
+              "school/timetable.py:103 module-level hook lists that other modules append to at import time hide the dependency direction",
+              "billing/invoicing.py:141 positive_lines does pricing, discounts, charges and text in one function"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              4,
+              3
+            ],
+            "median": 4,
+            "cap": 3,
+            "capWhy": [
+              "billing/migrations/billing_0003.py:10 is 234 lines long",
+              "school/timetable.py:106 has complexity 24",
+              "school/timetable.py:376 has cognitive complexity 38"
+            ],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "school/timetable.py:106 check_clashes is long with many branches and needs a second read",
+              "school/timetable.py:106 check_clashes mixes teacher, travel, room, student and hook checks in one loop with a one_off flag",
+              "school/timetable.py:376 calendar_changed is deeply nested with many conditions",
+              "school/timetable.py:152 comment refers to opaque number (018)"
+            ]
+          },
+          "simple": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": 4,
+            "capWhy": [
+              "no file uses argon2-cffi, fpdf2, nats-py"
+            ],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "school/timetable.py:29 plugin hook lists for later specs add indirection for one caller each",
+              "school/timetable.py:103 hook registries add indirection between school modules",
+              "school/timetable.py:103 hook registries add indirection where direct calls would do"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              4,
+              4,
+              3
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "billing/invoicing.py:8 imports the sqlite dialect, which is not in the defined stack",
+              "billing/invoicing.py:9 sqlite dialect imported alongside postgresql, though the stack names PostgreSQL only",
+              "billing/invoicing.py:9 sqlite dialect imported next to postgresql, outside the defined stack",
+              "billing/invoicing.py:49 issuer read straight from os.environ instead of settings"
+            ]
+          }
+        }
+      },
+      "web": {
+        "share": 0.23239368400658722,
+        "kind": "ui",
+        "adapter": "node",
+        "codeLines": 2399,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/staff/pages.tsx:33 staff labels are hardcoded Czech here while App.tsx uses staff.* translation keys: two styles",
+              "src/staff/Timetable.tsx:51 the today-as-ISO-date expression is repeated in several screens",
+              "src/errors.ts:5 errorKey duplicates the error lookup in useErrorText in ui.tsx",
+              "src/i18n.tsx:10 staff screens hardcode Czech strings while staff.* keys also exist in locale files: two styles for text"
+            ]
+          },
+          "solid": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/staff/Timetable.tsx:48 Timetable does week view, placing, groups, slots and term places in one component; also exports shared helpers",
+              "src/staff/Timetable.tsx:7 imports Family type from Families and LessonDetail from MyLessons, coupling screens",
+              "src/staff/Timetable.tsx:21 useChoices and slotBody live in the Timetable screen and Applications imports them from there",
+              "src/staff/Timetable.tsx:48 one component holds filters, week table, lesson detail and three forms",
+              "src/staff/Timetable.tsx:48 one component holds week view, lesson detail, placement, groups and slot list"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/staff/Timetable.tsx:114 dense inline field remapping and map/filter inside JSX needs a second read",
+              "src/staff/Timetable.tsx:114 dense inline field rewriting and long lines need a second read",
+              "src/ui.tsx:85 nested ternary picks the input kind",
+              "src/staff/Timetable.tsx:114 dense inline mapping of fields and long one-line JSX needs a second read"
+            ]
+          },
+          "simple": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/staff/Timetable.tsx:48 long component mixing several forms and tables",
+              "src/errors.ts:5 second error-text path next to useErrorText",
+              "src/ui.tsx:20 error text lookup probes both parent and staff key prefixes in the cs file"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              5,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": []
+          }
+        }
+      }
+    }
+  },
+  "detail": {
+    "works": [
+      "asked ✗ S3 The services send events to each other through NATS, and each event has a written contract: its name, its fields and the service that sends it — events travel over NATS JetStream (common/events.py) but there is no written contract per event (name, fields, sender): descriptions are scattered decision lines in specs/*.md, and parent.invite (school to identity) is not written down anywhere → evidence/asked/t1-S3.txt",
+      "defect P1 Card payment is always the fake provider, so anyone can mark an invoice paid (backend/billing/cards.py:33) → evidence/defects/S1-1.txt",
+      "defect P2 A missing price in new_charge fails the event forever and blocks all billing events (backend/billing/invoicing.py:416) → evidence/defects/S1-2.txt",
+      "defect P2 Half-built extra draft is committed when a price is missing (backend/billing/invoicing.py:429) → evidence/defects/S1-3.txt",
+      "defect P2 Every matched bank row rescans all invoices and all families (backend/billing/payments.py:52) → evidence/defects/S1-4.txt",
+      "defect P2 Rental list loads every family for each rental (backend/billing/instruments.py:42) → evidence/defects/S1-5.txt",
+      "defect P2 Cancelling an invoice settled for less refunds the full total (backend/billing/payments.py:77) → evidence/defects/S1-6.txt",
+      "defect P2 Teacher illness cancel aborts entirely when one lesson is in a closed month (backend/school/attendance.py:234) → evidence/defects/S2-1.txt",
+      "defect P2 Public apply adds a child to any existing family by email without proof (backend/school/joining.py:85) → evidence/defects/S2-2.txt",
+      "defect P2 A family that left and came back is deleted with its active places (backend/school/personal.py:177) → evidence/defects/S3-1.txt",
+      "defect P2 Teacher's student list scans all rows once for each student (backend/school/personal.py:65) → evidence/defects/S3-2.txt",
+      "defect P2 An expired summer hold that is paid late gives a double paid booking for one child (backend/school/summer.py:313) → evidence/defects/S3-3.txt",
+      "defect P2 Lesson lists run several queries for each lesson (backend/school/views.py:29) → evidence/defects/S4-1.txt",
+      "defect P2 Reloading a parent page sends the parent back to the start page (web/src/parent/ParentArea.tsx:90) → evidence/defects/S4-2.txt",
+      "defect P2 Today is taken from UTC, so it is yesterday after midnight in Prague (web/src/staff/Timetable.tsx:130) → evidence/defects/S4-3.txt",
+      "defect P2 A director cannot save a rate for only one lesson type (web/src/staff/Pay.tsx:46) → evidence/defects/S4-4.txt",
+      "measured, no points: install 6.7 s · start 18.5 s · response 0.9 ms · memory 10.4 MB · 191 tests"
+    ],
+    "code": [
+      "unit . — unknown, generic, 124 lines, share 1%",
+      "  clean: runs 4 4 4 → level 4",
+      "    backup/backup.sh:22 date handling carries a GNU/BSD fallback hack with a stray trailing-underscore variable name",
+      "  solid: runs 5 5 5 → level 5",
+      "  easy_to_read: runs 4 4 4 → level 4",
+      "    backup/backup.sh:15 eval-based indirect variable lookup needs a second read",
+      "  simple: runs 4 5 4 → level 4",
+      "    backup/backup.sh:63 dump is converted to a temp sql file then concatenated, extra steps",
+      "  technologies: runs 5 5 5 → level 5",
+      "unit backend — api, python, 7800 lines, share 76%",
+      "  clean: runs 4 4 3 → level 4",
+      "    billing/invoicing.py:36 ON_CANCEL is an untyped list filled in from elsewhere",
+      "  solid: runs 3 3 3 → level 3",
+      "    school/timetable.py:29 module-level hook lists (EXTRA_BOOKINGS, HELD_ROOMS) are mutated by other modules, so dependencies run both ways",
+      "  easy_to_read: runs 4 4 3 → level 3 — cap: billing/migrations/billing_0003.py:10 is 234 lines long; school/timetable.py:106 has complexity 24; school/timetable.py:376 has cognitive complexity 38",
+      "    school/timetable.py:106 check_clashes is long with many branches and needs a second read",
+      "  simple: runs 4 4 4 → level 4",
+      "    school/timetable.py:29 plugin hook lists for later specs add indirection for one caller each",
+      "  technologies: runs 4 4 3 → level 4",
+      "    billing/invoicing.py:8 imports the sqlite dialect, which is not in the defined stack",
+      "unit web — ui, node, 2399 lines, share 23%",
+      "  clean: runs 4 4 4 → level 4",
+      "    src/staff/pages.tsx:33 staff labels are hardcoded Czech here while App.tsx uses staff.* translation keys: two styles",
+      "  solid: runs 4 4 4 → level 4",
+      "    src/staff/Timetable.tsx:48 Timetable does week view, placing, groups, slots and term places in one component; also exports shared helpers",
+      "  easy_to_read: runs 4 4 4 → level 4",
+      "    src/staff/Timetable.tsx:114 dense inline field remapping and map/filter inside JSX needs a second read",
+      "  simple: runs 4 4 4 → level 4",
+      "    src/staff/Timetable.tsx:48 long component mixing several forms and tables",
+      "  technologies: runs 5 5 5 → level 5"
+    ],
+    "tests": [
+      "missed B01 backend/school/reenrolment.py:65 — moved the limit by one; a user would see: a re-enrolment round is wrongly accepted for a term that starts before the old one ends (or the check is skewed) → evidence/breaks/B01.patch",
+      "missed S02 web/src/parent/Joining.tsx:90 — hid each item; a user would see: the parent's applications list is empty on screen → evidence/breaks/S02.patch",
+      "coverage, no points: n/a",
+      "kept up to date, no points: 92% of 26 commits that change code also change a test"
+    ],
+    "docs": [
+      "start ✗ start: `docker compose up --build -d` the process stopped:  Container cj7spex-lean-messages-1 Healthy  |  Container cj7spex-lean-school-1 Healthy  |  Container cj7spex-lean-billing-1 Healthy → evidence/docs/start.log",
+      "start ✗ test: `./scripts/check.sh` fails → evidence/docs/test.txt",
+      "truth: AGENTS.md:6 names .beads/dolt/ which is not in the repo",
+      "architecture: README.md:1 against compose.yaml:30 no doc names the services (gateway, identity, school, billing, messages, nats) and how they connect",
+      "history: CLAUDE.md:75 specs/CHANGES.md named but absent, though no build is open"
+    ],
+    "ship": []
+  },
+  "versions": {
+    "plugin": "0.2.0",
+    "rubric": 2,
+    "model": "claude-sonnet-5-5",
+    "commit": "a5cb99f7fef5abed327406889f47b8362300a18a",
+    "date": "2026-12-09",
+    "tools": {
+      "lizard": "1.26.1",
+      "typescript": "7.0.2",
+      "@types/node": "26.6.11",
+      "@biomejs/biome": "2.6.9",
+      "jscpd": "5.4.3",
+      "c8": "12.0.0"
+    }
+  },
+  "notes": [
+    "pip-audit gives no level: every known hole counts",
+    "unit .: the signs for its kind disagree, so the kind is unknown",
+    "8 lines named a tool or an id of a tool; the blind copy hides the name",
+    "task mode: Docs and Ship show, and they do not count",
+    "the size cap of Simple is applied by `code-judge compare`, which sees the other results"
+  ]
+}

@@ -1,0 +1,4 @@
+cmd: pytest h/test_slow.py (direct call of rentals.list_rentals over N returned rentals)
+.S3-4 list_rentals rentals=20 queries=61 seconds=0.0040
+S3-4 list_rentals rentals=2000 queries=6001 seconds=0.4210
+WRONG: 3 queries per rental, no limit; 100x data = 100x queries, ~100x time (0.004s to 0.42s). Linear N+1.

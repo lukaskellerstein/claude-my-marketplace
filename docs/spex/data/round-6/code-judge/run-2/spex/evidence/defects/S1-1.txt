@@ -1,0 +1,7 @@
+Command: pytest helper/test_repro.py -k s1_1 (200 POST /api/identity/parent-link, no sign-in, same parent email)
+status codes for 200 unauthenticated requests: {202}
+message requests published: 200
+.
+.venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+
+WHY WRONG: 200 requests all accepted (202), 200 message requests published, i.e. 200 emails to one parent; no limit.

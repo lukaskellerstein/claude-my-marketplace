@@ -1,0 +1,27 @@
+# S1-3: parent marks own invoice paid with the fake card page, no money
+before:
+  number   | total | paid_on 
+-----------+-------+---------
+ 2026-0001 |  1500 | 
+(1 row)
+
+ payments 
+----------
+        0
+(1 row)
+
+POST card -> {"url":"/pay/fake/29f5a116-7575-40cd-b9b4-5707207cdba7"}
+session=29f5a116-7575-40cd-b9b4-5707207cdba7
+POST fake-card outcome paid -> {} HTTP 200
+after:
+  number   | total |  paid_on   
+-----------+-------+------------
+ 2026-0001 |  1500 | 2026-12-06
+(1 row)
+
+ source | amount  | status  | invoice_id 
+--------+---------+---------+------------
+ card   | 1500.00 | matched | inv-test-1
+(1 row)
+
+WRONG: the parent's own request settled a 1500 invoice (paid_on set, payment source=card matched) though no money was received.

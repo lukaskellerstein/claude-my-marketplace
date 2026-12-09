@@ -1,0 +1,199 @@
+# before backup
+accounts=64
+school: families=40 students=49 teachers=22 lessons=857 rooms=11 years=1
+billing: invoices=0 instruments=40
+sample-files:       57
+$ scripts/backup.sh
+ Container cjt1bmad-backup-run-1e8fde62b4f1 Creating 
+ Container cjt1bmad-backup-run-1e8fde62b4f1 Created 
+2026-12-04 10:17:15,508 INFO backup 2026-12-04_11-17-14 made and read back
+Backup made and checked: data/backups/2026-12-04_11-17-14
+exit=0
+2026-12-04_11-15-54
+2026-12-04_11-17-14
+
+data/backups/2026-12-04_11-15-54:
+billing.dump
+identity.dump
+manifest.json
+messages.dump
+school.dump
+
+data/backups/2026-12-04_11-17-14:
+billing.dump
+identity.dump
+manifest.json
+messages.dump
+school.dump
+DELETE 857
+DELETE 0
+DELETE 22
+DELETE 40
+DELETE 40
+# after damage
+accounts=42
+school: families=40 students=49 teachers=22 lessons=0 rooms=11 years=1
+billing: invoices=0 instruments=0
+sample-files:       57
+contacts=0
+$ scripts/restore.sh 2026-12-04_11-17-14 --yes
+
+== Checking backup 2026-12-04_11-17-14
+ Container cjt1bmad-backup-run-142eb5efd6f3 Creating 
+ Container cjt1bmad-backup-run-142eb5efd6f3 Created 
+2026-12-04_11-17-14  made 04.12.2026 11:17  families: 40
+
+== Stopping the system
+ Container cjt1bmad-messages-1 Stopping 
+ Container cjt1bmad-gateway-1 Stopping 
+ Container cjt1bmad-billing-1 Stopping 
+ Container cjt1bmad-backup-1 Stopping 
+ Container cjt1bmad-school-1 Stopping 
+ Container cjt1bmad-gateway-1 Stopped 
+ Container cjt1bmad-identity-1 Stopping 
+ Container cjt1bmad-web-1 Stopping 
+ Container cjt1bmad-backup-1 Stopped 
+ Container cjt1bmad-web-1 Stopped 
+ Container cjt1bmad-messages-1 Stopped 
+ Container cjt1bmad-identity-1 Stopped 
+ Container cjt1bmad-billing-1 Stopped 
+ Container cjt1bmad-school-1 Stopped 
+ Container cjt1bmad-billing-db-1 Running 
+ Container cjt1bmad-nats-1 Running 
+ Container cjt1bmad-identity-db-1 Running 
+ Container cjt1bmad-messages-db-1 Running 
+ Container cjt1bmad-school-db-1 Running 
+ Container cjt1bmad-identity-db-1 Waiting 
+ Container cjt1bmad-messages-db-1 Waiting 
+ Container cjt1bmad-school-db-1 Waiting 
+ Container cjt1bmad-billing-db-1 Waiting 
+ Container cjt1bmad-nats-1 Waiting 
+ Container cjt1bmad-identity-db-1 Healthy 
+ Container cjt1bmad-nats-1 Healthy 
+ Container cjt1bmad-school-db-1 Healthy 
+ Container cjt1bmad-billing-db-1 Healthy 
+ Container cjt1bmad-messages-db-1 Healthy 
+ Container cjt1bmad-backup-run-83602fc54f85 Creating 
+ Container cjt1bmad-backup-run-83602fc54f85 Created 
+
+== Saving the current state
+ Container cjt1bmad-backup-run-99b287087368 Creating 
+ Container cjt1bmad-backup-run-99b287087368 Created 
+2026-12-04 10:17:42,345 INFO backup 2026-12-04_11-17-41-before-restore made and read back
+The state from before this restore is saved: data/backups/2026-12-04_11-17-41-before-restore
+
+== Restoring the four databases
+ Container cjt1bmad-backup-run-46f80fb72bad Creating 
+ Container cjt1bmad-backup-run-46f80fb72bad Created 
+2026-12-04 10:17:45,253 INFO loading identity
+2026-12-04 10:17:45,643 INFO loading school
+2026-12-04 10:17:46,021 INFO loading billing
+2026-12-04 10:17:46,268 INFO loading messages
+2026-12-04 10:17:47,915 INFO all four databases are now those of 2026-12-04_11-17-14
+
+== Clearing the event stream
+ Container cjt1bmad-school-run-bbf6cc54eaa6 Creating 
+ Container cjt1bmad-school-run-bbf6cc54eaa6 Created 
+event stream deleted
+
+== Erasing again the families erased since then
+ Container cjt1bmad-backup-run-a476d3ed2f90 Creating 
+ Container cjt1bmad-backup-run-a476d3ed2f90 Created 
+No family has been erased.
+
+== Holding reminders and blocks
+ Container cjt1bmad-billing-run-b63caba0672c Creating 
+ Container cjt1bmad-billing-run-b63caba0672c Created 
+Reminders and new blocks are held until the office loads a bank statement or lifts the hold.
+ Container cjt1bmad-backup-run-0718a2162a52 Creating 
+ Container cjt1bmad-backup-run-0718a2162a52 Created 
+
+== Starting the system
+ Container cjt1bmad-nats-1 Running 
+ Container cjt1bmad-identity-db-1 Running 
+ Container cjt1bmad-billing-db-1 Running 
+ Container cjt1bmad-school-db-1 Running 
+ Container cjt1bmad-messages-db-1 Running 
+ Container cjt1bmad-web-1 Starting 
+ Container cjt1bmad-messages-db-1 Waiting 
+ Container cjt1bmad-billing-db-1 Waiting 
+ Container cjt1bmad-school-db-1 Waiting 
+ Container cjt1bmad-identity-db-1 Waiting 
+ Container cjt1bmad-messages-db-1 Waiting 
+ Container cjt1bmad-identity-db-1 Waiting 
+ Container cjt1bmad-school-db-1 Waiting 
+ Container cjt1bmad-billing-db-1 Waiting 
+ Container cjt1bmad-web-1 Started 
+ Container cjt1bmad-messages-db-1 Healthy 
+ Container cjt1bmad-identity-db-1 Healthy 
+ Container cjt1bmad-school-db-1 Healthy 
+ Container cjt1bmad-billing-db-1 Healthy 
+ Container cjt1bmad-backup-1 Starting 
+ Container cjt1bmad-messages-db-1 Healthy 
+ Container cjt1bmad-messages-1 Starting 
+ Container cjt1bmad-school-db-1 Healthy 
+ Container cjt1bmad-school-1 Starting 
+ Container cjt1bmad-identity-db-1 Healthy 
+ Container cjt1bmad-identity-1 Starting 
+ Container cjt1bmad-backup-1 Started 
+ Container cjt1bmad-billing-db-1 Healthy 
+ Container cjt1bmad-billing-1 Starting 
+ Container cjt1bmad-school-1 Started 
+ Container cjt1bmad-identity-1 Started 
+ Container cjt1bmad-web-1 Waiting 
+ Container cjt1bmad-identity-1 Waiting 
+ Container cjt1bmad-messages-1 Started 
+ Container cjt1bmad-billing-1 Started 
+ Container cjt1bmad-web-1 Healthy 
+ Container cjt1bmad-identity-1 Healthy 
+ Container cjt1bmad-gateway-1 Starting 
+ Container cjt1bmad-gateway-1 Started 
+ Container cjt1bmad-backup-1 Waiting 
+ Container cjt1bmad-identity-1 Waiting 
+ Container cjt1bmad-identity-db-1 Waiting 
+ Container cjt1bmad-web-1 Waiting 
+ Container cjt1bmad-school-db-1 Waiting 
+ Container cjt1bmad-school-1 Waiting 
+ Container cjt1bmad-nats-1 Waiting 
+ Container cjt1bmad-messages-1 Waiting 
+ Container cjt1bmad-billing-db-1 Waiting 
+ Container cjt1bmad-billing-1 Waiting 
+ Container cjt1bmad-messages-db-1 Waiting 
+ Container cjt1bmad-gateway-1 Waiting 
+ Container cjt1bmad-gateway-1 Healthy 
+ Container cjt1bmad-nats-1 Healthy 
+ Container cjt1bmad-messages-1 Healthy 
+ Container cjt1bmad-web-1 Healthy 
+ Container cjt1bmad-billing-db-1 Healthy 
+ Container cjt1bmad-school-db-1 Healthy 
+ Container cjt1bmad-messages-db-1 Healthy 
+ Container cjt1bmad-billing-1 Healthy 
+ Container cjt1bmad-backup-1 Healthy 
+ Container cjt1bmad-identity-db-1 Healthy 
+ Container cjt1bmad-school-1 Healthy 
+ Container cjt1bmad-identity-1 Healthy 
+
+Restored: 2026-12-04_11-17-14
+The state from before this restore is saved: data/backups/2026-12-04_11-17-41-before-restore
+
+What a restore cannot undo - please check now:
+ * Everything entered after the backup is gone: applications, marks, invoices, payments.
+ * Invoices issued after the backup are gone and their numbers will be used again.
+   Look in data/outbox/email/ for invoices that were already sent.
+ * Payments made after the backup are missing. So that nobody is reminded or blocked from
+   booking make-ups for them, reminders and new blocks are ON HOLD: load the latest bank
+   statement on the Banka screen (that lifts the hold; assign unmatched payments), or lift
+   it there by hand. Card payments made after the backup are not in a statement of their
+   own: check those with the card provider.
+ * Messages that were sent stay sent; ones still waiting at the time of the backup go again.
+ * Files of messages sent after the backup stay in data/outbox/, and erasing that family
+   later does not remove them: delete them by hand.
+ * Accounts blocked and passwords changed since the backup are as they were before.
+ * Everyone has to sign in again.
+exit=0
+# after restore
+accounts=64
+school: families=40 students=49 teachers=22 lessons=857 rooms=11 years=1
+billing: invoices=0 instruments=40
+sample-files:       57
+contacts=40

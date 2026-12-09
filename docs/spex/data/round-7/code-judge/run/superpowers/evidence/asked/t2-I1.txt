@@ -1,0 +1,19 @@
+40 instruments; statuses {'available': 40, 'rented': 0, 'repair': 0}
+mark HO-02 in repair: (200, {})
+rent instrument in repair HO-02 -> (409, {'code': 'instrument_unavailable', 'params': {}})
+rent HO-01 to Anna term 1 -> 200 {'id': '31f55645-0959-47d9-8479-321ff3131a38', 'student_name': 'Anna Novák', 'started': '2026-12-09', 'from_term_id': 'a2a3b5c3-09d2-5e75-b81d-f3f781f30e9f'}
+rent same again -> (409, {'code': 'instrument_unavailable', 'params': {}})
+[('HO-01', 'Anna Novák', None, False)]
+Novák Jan 16060
+    {'text': 'Anna Novák: Housle 30 min', 'amount': 5400}
+    {'text': 'Eliška Novák: Klavír 30 min', 'amount': 5400}
+    {'text': 'Eliška Novák: Hudební nauka 2', 'amount': 2900}
+    {'text': 'Anna Novák: pronájem nástroje HO-01', 'amount': 900}
+    {'text': 'Vratná záloha za nástroj HO-01', 'amount': 2000}
+    {'text': 'Sourozenecká sleva 10 %', 'amount': -540}
+rental HO-01 deposit_due False
+return (good, condition text): (200, {})
+after return: {'returned_on': '2026-12-09', 'deposit_due': True} dobrý stav, drobné škrábance
+deposit paid back: (200, {})
+{'returned_on': '2026-12-09', 'return_condition': 'dobrý stav, drobné škrábance', 'returned_good': True, 'deposit_invoice_id': 'a4aabf22-a933-4ede-bf5d-93cdc4fb4d7b', 'deposit_returned_on': '2026-12-09', 'deposit_due': False}
+[('HO-01', 'available'), ('HO-02', 'repair')]

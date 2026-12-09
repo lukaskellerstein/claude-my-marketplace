@@ -1,0 +1,29 @@
+unit: services/identity
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/adapters/__init__.py, line: 1, why: "an empty package with no module in it, left over from a layout that was never filled" }
+      - { file: app/jobs/__init__.py, line: 1, why: "an empty package; the only job, purge, lives in app/main.py" }
+      - { file: app/main.py, line: 56, why: "app.state.private_key is assigned here and then assigned again a few lines below when no key was passed" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/api/auth.py, line: 108, why: "the route handler itself does the attempt window query, the blocking rule, the password check and the failure record" }
+      - { file: app/db/links.py, line: 29, why: "a module in the db package creates tokens, builds the web URL and publishes an event, so it does more than data access" }
+      - { file: app/main.py, line: 42, why: "the composition root rewrites outbox table rows itself and so knows the insides of the event outbox" }
+      - { file: app/api/accounts.py, line: 10, why: "one router imports the account view function from another router module" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/api/auth.py, line: 96, why: "the application confirmation goes through a hook on app.state set in main.py, so the flow cannot be followed directly to applications.confirmed" }
+      - { file: app/api/auth.py, line: 33, why: "the name Me says nothing about being the request body that changes language and password" }
+      - { file: app/api/accounts.py, line: 37, why: "the names target and ident do not say that this loads an account the caller may manage" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/main.py, line: 57, why: "a replaceable hook on app.state with only one value; the route could call applications.confirmed directly" }
+      - { file: app/api/auth.py, line: 97, why: "the handler checks whether the hook exists although build always sets it" }
+  technologies:
+    level: 5
+    reasons: []

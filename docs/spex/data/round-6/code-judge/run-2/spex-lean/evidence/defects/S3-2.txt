@@ -1,0 +1,5 @@
+command: clean/backend/.venv/bin/python h/s2.py (GET /my/students as teacher; S students x 10 lessons)
+students=10 lessons=10 rows=100 returned=11 time=0.011s
+students=1000 lessons=10 rows=10000 returned=1001 time=1.832s
+students=2000 lessons=10 rows=20000 returned=2001 time=6.666s
+WRONG: doubling students (rows 10000->20000) takes 3.95x the time (1.705s -> 6.738s): quadratic, from the per-student rescan of all rows.

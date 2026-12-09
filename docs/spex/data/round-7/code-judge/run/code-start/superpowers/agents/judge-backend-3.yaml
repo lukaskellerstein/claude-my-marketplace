@@ -1,0 +1,22 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: st_identity/api.py, line: 5, why: "EmailStr is imported and never used" }
+      - { file: st_billing/api.py, line: 13, why: "LessonFact is imported and not used in this file" }
+  solid:
+    level: 4
+    reasons:
+      - { file: st_billing/api.py, line: 172, why: "route handler runs its own queries and builds views, work that belongs in a service module" }
+      - { file: st_billing/invoicing.py, line: 57, why: "pending_lines bills courses, discounts, rentals and deposits in one function" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: st_billing/invoicing.py, line: 57, why: "54-line function with complexity 24 needs a second read" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: st_common/app.py, line: 71, why: "openapi, docs and redoc are switched off, so no machine-readable contract for the API exists" }
+      - { file: st_billing/api.py, line: 56, why: "outcome is a free str and is checked by hand in cards.py instead of a pydantic Literal" }

@@ -1,0 +1,40 @@
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/domain/journal.py:121: in apply_months
+    _put_back_lessons(session, record)
+app/domain/journal.py:83: in _put_back_lessons
+    session.execute(delete(Participant).where(Participant.lesson_id.in_(kept)))
+../../../evidence/helpers/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py:2555: in execute
+    return self._execute_internal(
+../../../evidence/helpers/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py:2445: in _execute_internal
+    compile_state_cls.orm_execute_statement(
+../../../evidence/helpers/venv/lib/python3.13/site-packages/sqlalchemy/orm/bulk_persistence.py:2068: in orm_execute_statement
+    return super().orm_execute_statement(
+../../../evidence/helpers/venv/lib/python3.13/site-packages/sqlalchemy/orm/context.py:357: in orm_execute_statement
+    result = conn.execute(
+../../../evidence/helpers/venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:1494: in execute
+    return meth(
+../../../evidence/helpers/venv/lib/python3.13/site-packages/sqlalchemy/sql/elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+../../../evidence/helpers/venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+../../../evidence/helpers/venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:1868: in _execute_context
+    return self._exec_single_context(
+../../../evidence/helpers/venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+../../../evidence/helpers/venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+../../../evidence/helpers/venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+../../../evidence/helpers/venv/lib/python3.13/site-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+../../../evidence/helpers/venv/lib/python3.13/site-packages/psycopg/cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   sqlalchemy.exc.IntegrityError: (psycopg.errors.ForeignKeyViolation) update or delete on table "participant" violates foreign key constraint "fk_makeup_booking_original_id_participant" on table "makeup_booking"
+E   DETAIL:  Key (id)=(f3dfe091-3cd5-4ebf-b7d6-b131607e488b) is still referenced from table "makeup_booking".
+E   [SQL: DELETE FROM participant WHERE participant.lesson_id IN (%(lesson_id_1_1)s::UUID, %(lesson_id_1_2)s::UUID, %(lesson_id_1_3)s::UUID, %(lesson_id_1_4)s::UUID, %(lesson_id_1_5)s::UUID, %(lesson_id_1_6)s::UUID, %(lesson_id_1_7)s::UUID, %(lesson_id_1_8)s::UUID, %(lesson_id_1_9)s::UUID)]
+E   [parameters: {'lesson_id_1_1': UUID('6423974d-b3e7-4d06-ba36-f01c936750cc'), 'lesson_id_1_2': UUID('5cbb2af0-d17d-478a-9462-ff23ad67aeb8'), 'lesson_id_1_3': UUID('fefbc962-8a84-4bdd-b450-c2b88c840417'), 'lesson_id_1_4': UUID('fbae5f38-47fc-4bb2-9d03-cfb2e4669665'), 'lesson_id_1_5': UUID('acad9e0
+E   (Background on this error at: https://sqlalche.me/e/21/gkpj)
+------------------------------ Captured log call -------------------------------
+=========================== short test summary info ============================
+FAILED ::test_makeup_fk_crash - sqlalchemy.exc.IntegrityError: (psycopg.error...
+1 failed, 1 passed in 1.28s

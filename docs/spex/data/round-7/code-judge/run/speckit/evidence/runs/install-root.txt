@@ -1,0 +1,82 @@
+$ uv sync --all-packages && (cd web && npm ci) && docker compose build
+exit 0
+#82 [keys] exporting to docker image format
+#82 sending tarball 4.0s done
+#82 DONE 7.2s
+
+#88 [identity] exporting to docker image format
+#88 sending tarball 4.0s done
+#88 DONE 7.2s
+
+#92 importing to docker
+#92 DONE 0.0s
+
+#93 [identity] resolving provenance for metadata file
+#93 DONE 0.0s
+
+#94 [keys] resolving provenance for metadata file
+#94 DONE 0.0s
+Using CPython 3.13.13
+Creating virtual environment at: .venv
+Resolved 49 packages in 5ms
+   Building songthrush-common @ file:///Users/lukaskellerstein/.cache/spex-bench/round-7/judge/speckit/clean/libs/common
+      Built songthrush-common @ file:///Users/lukaskellerstein/.cache/spex-bench/round-7/judge/speckit/clean/libs/common
+Prepared 1 package in 562ms
+Installed 43 packages in 69ms
+ + alembic==1.20.1
+ + annotated-doc==0.0.7
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + argon2-cffi==25.1.0
+ + argon2-cffi-bindings==26.2.0
+ + ast-serialize==0.13.1
+ + certifi==2026.11.20
+ + cffi==2.1.1
+ + click==8.5.1
+ + cryptography==51.0.0
+ + fastapi==0.165.0
+ + h11==0.16.0
+ + httpcore==1.0.9
+ + httpx==0.29.0
+ + idna==3.20
+ + iniconfig==2.3.1
+ + librt==0.17.0
+ + mako==1.4.3
+ + markupsafe==3.0.4
+ + mypy==2.4.1
+ + mypy-extensions==1.2.0
+ + nats-py==2.17.0
+ + opentelemetry-api==1.45.3
+ + packaging==26.4
+ + pathspec==1.1.1
+ + pluggy==1.7.0
+ + psycopg==3.3.9
+ + psycopg-binary==3.3.9
+ + pycparser==3.12
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pygments==2.21.0
+ + pytest==9.2.0
+ + python-multipart==0.0.34
+ + ruff==0.17.6
+ + songthrush-common==0.1.0 (from file:///Users/lukaskellerstein/.cache/spex-bench/round-7/judge/speckit/clean/libs/common)
+ + sqlalchemy==2.1.9
+ + starlette==1.10.0
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + tzdata==2026.6
+ + uvicorn==0.55.0
+ Image cj7speckit-backup Building 
+ Image cj7speckit-school Building 
+ Image cj7speckit-messages Building 
+ Image cj7speckit-billing Building 
+ Image cj7speckit-keys Building 
+ Image cj7speckit-gateway Building 
+ Image cj7speckit-identity Building 
+ Image cj7speckit-gateway Built 
+ Image cj7speckit-billing Built 
+ Image cj7speckit-identity Built 
+ Image cj7speckit-keys Built 
+ Image cj7speckit-school Built 
+ Image cj7speckit-backup Built 
+ Image cj7speckit-messages Built

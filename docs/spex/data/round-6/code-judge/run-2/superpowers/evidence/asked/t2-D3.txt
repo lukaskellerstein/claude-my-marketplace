@@ -1,0 +1,26 @@
+116:def erase_departed(s) -> None:
+117-    """One year after a family left, its data goes (invoices are billing's and stay)."""
+118-    today = clock.today()
+119-    for f in list(s.scalars(select(Family))):
+120-        since = departed_since(s, f)
+121-        if since is None:
+122-            continue
+123-        year_later = since.replace(year=since.year + 1, day=min(since.day, 28) if since.month == 2 else since.day)
+124-        if today < year_later:
+125-            continue
+126-        ids = list(s.scalars(select(Student.id).where(Student.family_id == f.id)))
+127-        trial_lessons = list(s.scalars(select(Participant.lesson_id).where(Participant.student_id.in_(ids))))
+128-        s.execute(delete(ProgramItem).where(ProgramItem.student_id.in_(ids)))
+129-        s.execute(delete(Participant).where(Participant.student_id.in_(ids)))
+130-        s.execute(delete(Application).where(Application.student_id.in_(ids)))
+131-        s.execute(delete(Enrolment).where(Enrolment.student_id.in_(ids)))
+132-        s.execute(delete(Student).where(Student.family_id == f.id))
+133-        emit(s, "family.erased", {"id": f.id})
+134-        s.delete(f)
+135-        s.flush()
+136-
+137-
+138-def export(s, family_id: str) -> dict:
+5:JOBS = (joining.lapse_unconfirmed, lessons.run_refunds, people.erase_departed)
+10:    return create_app("school", db, routers, handlers.HANDLERS, JOBS)
+87:    family_name: Mapped[str]  # as it was when issued; kept ten years

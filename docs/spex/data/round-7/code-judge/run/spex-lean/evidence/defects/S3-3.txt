@@ -1,0 +1,3 @@
+cmd: cd backend; PYTHONPATH=.:tests .venv/bin/pytest -s -q --rootdir=<evidence>/h h/test_s3.py
+[(True, False, 'Anna Summer', 'paid', 3000), (False, True, 'Anna Summer', 'paid', 3000)]
+WHY WRONG: two bookings of the same child (Anna Summer) are both 'paid', 3000 each; paid() never checks same_child.

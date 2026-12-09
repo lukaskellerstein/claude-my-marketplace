@@ -1,0 +1,1205 @@
+{
+  "judges": {
+    ".": [
+      {
+        "run": 1,
+        "file": "agents/judge-root-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/backup.sh",
+                "line": 78,
+                "why": "the nightly loop calls prune every pass although a successful backup already calls it at line 36"
+              },
+              {
+                "file": "deploy/backup.sh",
+                "line": 26,
+                "why": "the loop variable service is not declared local here or in restore, unlike the other functions that declare their variables"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 12,
+                "why": "the job helper rewrites the internal structure of the backup CronJob spec (restart policy, command, labels), so it depends on the insides of that manifest"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 12,
+                "why": "a whole JSON rewrite is packed into one long python -c line with one-letter names j, s and p"
+              },
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 16,
+                "why": "the shared failure message says the services are left stopped, which misleads when the job only lists backups and nothing was stopped"
+              },
+              {
+                "file": "deploy/backup.sh",
+                "line": 13,
+                "why": "the function name on does not say that it runs a command with one database's connection settings; it needs its comment"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/backup.sh",
+                "line": 78,
+                "why": "a second pruning path in the nightly loop adds nothing needed beyond the prune after each backup"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 12,
+                "why": "an inline Python program patches the generated Job JSON, an extra tool on the operator's machine where a Job manifest or kubectl's own patching would fit Kubernetes better"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-root-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/backup.sh",
+                "line": 78,
+                "why": "prune runs every minute in the loop although backup already calls it at line 36 after each new copy"
+              },
+              {
+                "file": "deploy/backup.sh",
+                "line": 69,
+                "why": "day and the service loop variables are left global while the rest of the script declares its variables local"
+              },
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 36,
+                "why": "NATS is emptied by deleting its volume here, while the Compose restore does the same job with st_common.purge_events"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 12,
+                "why": "the restore script rewrites the inner structure of the backup CronJob's pod spec, so it depends on how that manifest is built"
+              },
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 36,
+                "why": "relies on the generated volume claim name of the NATS StatefulSet"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 12,
+                "why": "a whole JSON transformation in a one-line python -c with names j, s and p has to be decoded"
+              },
+              {
+                "file": "deploy/backup.sh",
+                "line": 13,
+                "why": "the function name on says little about running a client against one service's database"
+              },
+              {
+                "file": "deploy/backup.sh",
+                "line": 70,
+                "why": "compgen -G is used to test for one exactly named marker file, which needs a second read"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/backup.sh",
+                "line": 78,
+                "why": "the extra prune call in the nightly loop can be removed or can replace the one inside backup"
+              },
+              {
+                "file": "deploy/backup.sh",
+                "line": 70,
+                "why": "a glob lookup where a plain file existence test is enough"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 12,
+                "why": "the Job is made by patching generated JSON with inline Python on the host instead of a declared Job manifest"
+              },
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 36,
+                "why": "deletes the StatefulSet's volume claim by hand to clear NATS events instead of purging through NATS"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-root-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/backup.sh",
+                "line": 78,
+                "why": "nightly calls prune again although every successful backup already calls it at line 36"
+              },
+              {
+                "file": "deploy/backup.sh",
+                "line": 69,
+                "why": "day is left global while the other functions declare their variables local, so the style is mixed"
+              },
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 16,
+                "why": "the shared job helper says the services are left stopped even when only the listing job failed and nothing was stopped"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 11,
+                "why": "the job helper depends on the inside shape of the backup CronJob and rewrites its policy, command and labels"
+              },
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 6,
+                "why": "the list of services is kept here and again as SERVICES in backup.sh, so adding a service touches both"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 12,
+                "why": "a whole Python program that patches the job JSON is packed into one line and needs to be decoded"
+              },
+              {
+                "file": "deploy/backup.sh",
+                "line": 13,
+                "why": "the function name on does not say that it sets the database host, user and password for one service"
+              },
+              {
+                "file": "deploy/backup.sh",
+                "line": 18,
+                "why": "indirect variable expansion with a built name and a default host in one command line needs a second read"
+              },
+              {
+                "file": "deploy/backup.sh",
+                "line": 70,
+                "why": "compgen -G is used to test for one exact marker file, which a reader has to look up"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/backup.sh",
+                "line": 78,
+                "why": "the extra prune in the nightly loop runs every minute and is not needed beside the one after each backup"
+              },
+              {
+                "file": "deploy/backup.sh",
+                "line": 70,
+                "why": "marker files with a glob test and a removal of old markers keep the state of the last backup day in a roundabout way"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 12,
+                "why": "the Kubernetes Job is built by editing dry-run JSON with inline Python instead of a Job manifest, and needs python3 on the operator machine"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "backend": [
+      {
+        "run": 1,
+        "file": "agents/judge-backend-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 23,
+                "why": "a second copy of the get-or-not-found helper that school/school_app/timetable.py already has"
+              },
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 3,
+                "why": "date is imported twice, once as date and once as Day, so two names for one type are mixed in the request models"
+              },
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 50,
+                "why": "a field was squeezed in at the front of the dict with a missing space, unlike the style around it"
+              },
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 16,
+                "why": "the same DB dependency line is repeated in the route modules of several services instead of living beside get_db"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 163,
+                "why": "one router module of 669 lines holds places, terms, teachers, families, joining, timetable, concerts and statistics"
+              },
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 423,
+                "why": "the route handler itself runs the card payment: provider call, payment row, matching and settling"
+              },
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 331,
+                "why": "instrument rental rules and state changes sit in the HTTP handlers, not in a domain module as invoices and payments do"
+              },
+              {
+                "file": "school/school_app/publish.py",
+                "line": 12,
+                "why": "the module that publishes events also owns the breaks query that timetable and joining depend on for their rules"
+              },
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 393,
+                "why": "the waiting-list handler builds the slot query and counts free group places itself"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/school_app/timetable.py",
+                "line": 71,
+                "why": "busy records are built from long positional argument lists with None placeholders, which must be matched to the fields by hand"
+              },
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 396,
+                "why": "the free places expression packs a sum, a term filter by the first slot and an empty fallback into one statement"
+              },
+              {
+                "file": "school/school_app/publish.py",
+                "line": 32,
+                "why": "functions named term, teacher, family and child publish events; the names say nothing about the action"
+              },
+              {
+                "file": "billing/billing_app/invoicing.py",
+                "line": 83,
+                "why": "invoice drafts and lines travel as untyped dicts with string keys through several functions, so their shape must be gathered from every writer"
+              }
+            ]
+          },
+          "simple": {
+            "level": 5,
+            "reasons": []
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 30,
+                "why": "answers are hand-built dicts and handlers return plain dict or list, so FastAPI response models describe no contract"
+              },
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 448,
+                "why": "a fixed set of actions is taken as a free string path parameter and checked by hand instead of an Enum or Literal type"
+              },
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 88,
+                "why": "price codes and amounts are checked by hand in the handler instead of by the Pydantic model at the edge"
+              },
+              {
+                "file": "common/st_common/db.py",
+                "line": 89,
+                "why": "production database code branches on the dialect to serve SQLite, which is not part of the defined stack"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-backend-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 23,
+                "why": "the helper get(db, model, id) is a near copy of the one in school/school_app/timetable.py"
+              },
+              {
+                "file": "school/school_app/cli.py",
+                "line": 176,
+                "why": "the instrument list is typed again although INSTRUMENTS is defined in school/school_app/models.py"
+              },
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 3,
+                "why": "date is imported a second time under the alias Day, only used to avoid a field name clash"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 423,
+                "why": "the card result handler holds the payment matching and settling rules inside the HTTP layer"
+              },
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 359,
+                "why": "rental, return and deposit rules are written directly in the route handlers, not in a domain module"
+              },
+              {
+                "file": "school/school_app/timetable.py",
+                "line": 22,
+                "why": "a generic lookup helper lives in the timetable module, so routes for rooms, families and concerts depend on it"
+              },
+              {
+                "file": "school/school_app/joining.py",
+                "line": 183,
+                "why": "an adapter class fakes the shape of a lesson to satisfy publish.notify, so joining knows its insides"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/school_app/timetable.py",
+                "line": 19,
+                "why": "the advisory lock key is a bare 1, with no name that ties it to the other lock keys"
+              },
+              {
+                "file": "school/school_app/joining.py",
+                "line": 51,
+                "why": "the name _open reads as opening something, but it checks that the application is still open"
+              },
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 44,
+                "why": "dense chained query with a hanging 'is not None' needs a second read"
+              },
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 1,
+                "why": "one router file of over 600 lines covers places, terms, families, joining, timetable, concerts and statistics"
+              }
+            ]
+          },
+          "simple": {
+            "level": 5,
+            "reasons": []
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "common/st_common/app.py",
+                "line": 67,
+                "why": "no handler for request validation errors, so FastAPI's default 422 shape differs from the code and params error shape"
+              },
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 71,
+                "why": "handlers return bare dict or list with no response models, so the FastAPI contract does not describe the answers"
+              },
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 448,
+                "why": "the allowed answer values are a free str path parameter checked by hand instead of an enum or Literal type"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-backend-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 19,
+                "why": "MarkBody is imported and never used in this module"
+              },
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 11,
+                "why": "User is imported and never used in this module"
+              },
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 23,
+                "why": "the get-or-404 helper is a second copy of the one in school/school_app/timetable.py"
+              },
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 3,
+                "why": "date is imported a second time under the alias Day, so one module uses two names for one type"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 166,
+                "why": "one router module of 669 lines holds places, terms, teachers, families, joining, timetable, concerts and statistics"
+              },
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 423,
+                "why": "the route handler holds the card payment rules: session state, payment creation, matching and settling"
+              },
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 331,
+                "why": "rental rules and state changes are written in the HTTP handlers, mixed with views and input models"
+              },
+              {
+                "file": "school/school_app/timetable.py",
+                "line": 22,
+                "why": "a general database lookup helper lives in the timetable rules module, and routes for families and concerts depend on it for that"
+              },
+              {
+                "file": "school/school_app/joining.py",
+                "line": 183,
+                "why": "a stand-in class copies fields of an Offer so that publish can read it, relying on the inner attributes publish expects"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 30,
+                "why": "the invoice view takes a one-letter x and builds many fields in packed lines that need a second read"
+              },
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 385,
+                "why": "the waiting list handler nests a query, a conditional sum over the first term and a dict merge in one block"
+              },
+              {
+                "file": "billing/billing_app/invoicing.py",
+                "line": 153,
+                "why": "the discount lines come from a dense comprehension over two dicts with a sign flip and a sorted set union"
+              },
+              {
+                "file": "school/school_app/joining.py",
+                "line": 232,
+                "why": "an enrolment is named e through the module, and other functions use item for lessons and offers alike"
+              },
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 91,
+                "why": "the field name date shadows the type, so the type is written as the alias Day here only"
+              }
+            ]
+          },
+          "simple": {
+            "level": 5,
+            "reasons": []
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 335,
+                "why": "handlers return bare dict or list with no response models, so FastAPI cannot declare or check the contract"
+              },
+              {
+                "file": "common/st_common/app.py",
+                "line": 67,
+                "why": "only IntegrityError gets the code-and-params shape; request validation errors keep the FastAPI default, so there are two error shapes"
+              },
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 210,
+                "why": "the status query parameter is a free string with no allowed values checked at the edge"
+              },
+              {
+                "file": "common/st_common/db.py",
+                "line": 61,
+                "why": "a one-element list is used as a mutable module global to hold the metadata base"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "gateway": [],
+    "web": [
+      {
+        "run": 1,
+        "file": "agents/judge-web-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/office/Families.tsx",
+                "line": 174,
+                "why": "the invoice status wording is written again as a nested ternary, apart from statusBadge in Money.tsx, and the two texts differ"
+              },
+              {
+                "file": "src/pages/office/Instruments.tsx",
+                "line": 79,
+                "why": "the search for the running billing term repeats the one in Money.tsx Invoicing"
+              },
+              {
+                "file": "src/pages/teacher/Teacher.tsx",
+                "line": 255,
+                "why": "the formatting of building opening hours is a copy of the one in School.tsx PlacesPage"
+              },
+              {
+                "file": "src/pages/office/Instruments.tsx",
+                "line": 75,
+                "why": "the billing term shape is typed inline although Money.tsx declares BillingTerm for the same endpoint"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/pages/office/Money.tsx",
+                "line": 255,
+                "why": "one module holds invoicing, invoice list and detail, bank statement upload, payment matching, unpaid list and refunds"
+              },
+              {
+                "file": "src/pages/office/School.tsx",
+                "line": 284,
+                "why": "one module holds teachers, school year and continuations, buildings and rooms, and group courses"
+              },
+              {
+                "file": "src/pages/office/Families.tsx",
+                "line": 10,
+                "why": "a page imports the shared MessageLog component from another page, Messages"
+              },
+              {
+                "file": "src/pages/office/Money.tsx",
+                "line": 10,
+                "why": "the Unpaid data type is taken from the Overview page and not from the shared types"
+              },
+              {
+                "file": "src/App.tsx",
+                "line": 32,
+                "why": "the parent portal takes PriceList from a public page module, so pages depend on each other"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/office/Applications.tsx",
+                "line": 168,
+                "why": "the name open means new, trial, waiting, declined here, while the open filter at line 260 means new, trial, offered, declined"
+              },
+              {
+                "file": "src/pages/office/Instruments.tsx",
+                "line": 224,
+                "why": "the deposit cell is a chain of four nested conditions that mixes text and an action button"
+              },
+              {
+                "file": "src/pages/office/Money.tsx",
+                "line": 41,
+                "why": "the issue action is defined inside a render callback, so the preview flow is nested several levels deep"
+              },
+              {
+                "file": "src/pages/office/Messages.tsx",
+                "line": 59,
+                "why": "the audience is packed into a string key and split again in the effect, although it already exists as an object"
+              }
+            ]
+          },
+          "simple": {
+            "level": 5,
+            "reasons": []
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-web-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/office/Families.tsx",
+                "line": 174,
+                "why": "the invoice status wording is written again, apart from statusBadge in Money.tsx, and the two already differ"
+              },
+              {
+                "file": "src/pages/office/Instruments.tsx",
+                "line": 79,
+                "why": "the choice of the running term repeats the same expression as Money.tsx line 128"
+              },
+              {
+                "file": "src/pages/teacher/Teacher.tsx",
+                "line": 255,
+                "why": "the formatting of building opening hours copies the one in School.tsx line 383"
+              },
+              {
+                "file": "src/pages/office/Applications.tsx",
+                "line": 167,
+                "why": "ApplicationCard is exported but only used inside its own file"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/office/Money.tsx",
+                "line": 10,
+                "why": "the Unpaid data type lives in the Overview page, so one page depends on another page"
+              },
+              {
+                "file": "src/pages/office/Families.tsx",
+                "line": 10,
+                "why": "the shared MessageLog component is taken from the Messages page instead of components"
+              },
+              {
+                "file": "src/pages/office/School.tsx",
+                "line": 13,
+                "why": "one file holds teachers, school year, buildings and rooms, and group courses"
+              },
+              {
+                "file": "src/pages/office/Money.tsx",
+                "line": 119,
+                "why": "one file holds invoicing, invoices, bank import, payments, unpaid and refunds"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/office/Applications.tsx",
+                "line": 168,
+                "why": "open here includes waiting but not offered, while the open filter at line 260 includes offered but not waiting"
+              },
+              {
+                "file": "src/pages/office/Money.tsx",
+                "line": 39,
+                "why": "the action, selection logic and table are all nested inside one render callback that needs a second read"
+              },
+              {
+                "file": "src/pages/office/Instruments.tsx",
+                "line": 125,
+                "why": "the map named parents goes from child id to family name"
+              },
+              {
+                "file": "src/pages/office/Messages.tsx",
+                "line": 157,
+                "why": "audienceName is a four-way nested ternary that has to be decoded"
+              }
+            ]
+          },
+          "simple": {
+            "level": 5,
+            "reasons": []
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-web-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/office/Families.tsx",
+                "line": 174,
+                "why": "the invoice status to text mapping is written again as a nested ternary, beside statusBadge in Money.tsx"
+              },
+              {
+                "file": "src/pages/office/Instruments.tsx",
+                "line": 79,
+                "why": "the search for the running term copies the one in Money.tsx line 128"
+              },
+              {
+                "file": "src/pages/office/Instruments.tsx",
+                "line": 75,
+                "why": "the billing term shape is declared inline although Money.tsx declares BillingTerm for the same endpoint"
+              },
+              {
+                "file": "src/components/ui.tsx",
+                "line": 199,
+                "why": "Expand passes a close function to its children and no caller uses it"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/office/Money.tsx",
+                "line": 119,
+                "why": "one file holds invoicing, invoice list and detail, bank statement, payments, unpaid invoices and refunds"
+              },
+              {
+                "file": "src/pages/office/School.tsx",
+                "line": 13,
+                "why": "one file holds teachers, school year, breaks, continuations, buildings, rooms and group courses"
+              },
+              {
+                "file": "src/pages/office/Money.tsx",
+                "line": 10,
+                "why": "a page takes its data type from another page, Overview, not from a shared module"
+              },
+              {
+                "file": "src/pages/office/Families.tsx",
+                "line": 10,
+                "why": "a page imports the shared MessageLog component out of another page, Messages"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/office/Money.tsx",
+                "line": 38,
+                "why": "the render callback defines the issue action and the whole preview table inline, so the flow needs a second read"
+              },
+              {
+                "file": "src/pages/office/Instruments.tsx",
+                "line": 226,
+                "why": "the deposit state is a chain of four nested ternaries mixed with a button and its action"
+              },
+              {
+                "file": "src/pages/office/Families.tsx",
+                "line": 174,
+                "why": "a three-level ternary on one long line decides the invoice status text"
+              },
+              {
+                "file": "src/pages/office/Messages.tsx",
+                "line": 59,
+                "why": "audience type and id are packed into a string key and split apart again in the effect"
+              }
+            ]
+          },
+          "simple": {
+            "level": 5,
+            "reasons": []
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "C1",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "Backend sends the state as \"state\", the web error text reads \"status\"",
+      "file": "web/src/lib/errors.ts",
+      "line": 152,
+      "when": "the office tries to close, offer or send a trial for an application that is already offered or accepted (backend raises application_not_open with params state=...)",
+      "effect": "the web reads p.status, which is undefined, so the message says \"in another state\" instead of naming the real state (offered, accepted)",
+      "unit": ".",
+      "source": "contracts"
+    },
+    {
+      "id": "C2",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "Rental error names no instrument state because param is \"state\" not \"status\"",
+      "file": "web/src/lib/errors.ts",
+      "line": 214,
+      "when": "the office rents an instrument whose status is rented, repair or retired (backend raises instrument_not_available with state=item.status)",
+      "effect": "the web reads p.status, which is undefined, so the message always says \"nedostupný\" and never names the real state (půjčený, v opravě, vyřazený)",
+      "unit": ".",
+      "source": "contracts"
+    },
+    {
+      "id": "S1-1",
+      "severity": "P2",
+      "kind": "slow",
+      "title": "Deleting a family scans every lesson record, once per deleted family",
+      "file": "backend/billing/billing_app/events.py",
+      "line": 42,
+      "when": "many school.family.deleted events arrive (for example a clean-up of families that left) while billing holds years of lesson records",
+      "effect": "each event loads every LessonRecord row with its marks JSON into memory, so families deleted times lessons stored grows as a product (100x both costs 10000x) and the single consumer stalls behind it",
+      "unit": ".",
+      "source": "slice-1"
+    },
+    {
+      "id": "S1-2",
+      "severity": "P2",
+      "kind": "slow",
+      "title": "Invoice list and unpaid list run one query per issued invoice",
+      "file": "backend/billing/billing_app/routes.py",
+      "line": 187,
+      "when": "the office opens GET /office/invoices or /office/unpaid when many invoices have status issued",
+      "effect": "invoice_view calls payments.unpaid_remainder, a separate SUM query for each issued invoice, and the invoices list has no limit, so the request does one query per row",
+      "unit": ".",
+      "source": "slice-1"
+    },
+    {
+      "id": "S1-3",
+      "severity": "P2",
+      "kind": "slow",
+      "title": "Instrument list runs a deposit query for every rental ever made",
+      "file": "backend/billing/billing_app/routes.py",
+      "line": 300,
+      "when": "the office opens GET /office/instruments after years of rentals",
+      "effect": "rental_view runs deposit_paid, one query per rental, over all rentals with no limit",
+      "unit": ".",
+      "source": "slice-1"
+    },
+    {
+      "id": "S1-4",
+      "severity": "P2",
+      "kind": "slow",
+      "title": "Daily job runs queries for each family and each old invoice",
+      "file": "backend/billing/billing_app/invoicing.py",
+      "line": 246,
+      "when": "the daily job runs with many families that have invoices",
+      "effect": "update_block does a flush, a Family get and an overdue query for each family, and the reminder and purge loops do a Family get for each invoice, so the job costs several queries per row",
+      "unit": ".",
+      "source": "slice-1"
+    },
+    {
+      "id": "S1-5",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "A long bank message or name makes the whole statement import fail with a server error",
+      "file": "backend/billing/billing_app/bank.py",
+      "line": 45,
+      "when": "upload a statement where one row has a name plus message of about 650 characters or more (the key column is String(700)); name and message are cut to 200 and 300 for storage but the key uses the full text",
+      "effect": "the insert fails with a data-too-long database error, which is not an IntegrityError, so the user gets a 500 and no row of the file is imported",
+      "unit": ".",
+      "source": "slice-1"
+    },
+    {
+      "id": "S1-6",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "A month spelled without the leading zero is a different month",
+      "file": "backend/billing/billing_app/pay.py",
+      "line": 19,
+      "when": "call POST /office/pay/2026-5/close after, or before, closing 2026-05",
+      "effect": "bounds accepts 2026-5, but MonthClose is keyed by the raw string, so the same month can be closed twice with two sets of numbers, and the view for 2026-05 shows live numbers instead of the closed ones",
+      "unit": ".",
+      "source": "slice-1"
+    },
+    {
+      "id": "S2-1",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "Free make-up times can be offered on a public holiday or school break",
+      "file": "backend/school/school_app/lessons.py",
+      "line": 170,
+      "when": "a teacher adds a free time (add_free_time) on 28 September or a day inside a break, with the month open and the hall free",
+      "effect": "only opening hours and clashes are checked, never is_free_day, so parents can book a make-up lesson on a day the school is closed",
+      "unit": ".",
+      "source": "slice-2"
+    },
+    {
+      "id": "S2-2",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "A cancelled group lesson can be moved onto a holiday or break",
+      "file": "backend/school/school_app/lessons.py",
+      "line": 193,
+      "when": "the office moves a cancelled group lesson to a date that is a Czech public holiday or inside a break",
+      "effect": "move_group_lesson never calls is_free_day, so a lesson is created on a closed day and parents are told to come",
+      "unit": ".",
+      "source": "slice-2"
+    },
+    {
+      "id": "S2-3",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "Individual trial lesson accepted on a day between two terms",
+      "file": "backend/school/school_app/joining.py",
+      "line": 75,
+      "when": "the office invites to a trial on a date in the summer gap (after the last term ended, before the next one starts) and no break covers it",
+      "effect": "the term query takes the next term whose end is not before the day without checking start_date, so the lesson is created on a day outside any term, with the wrong term id",
+      "unit": ".",
+      "source": "slice-2"
+    },
+    {
+      "id": "S3-1",
+      "severity": "P2",
+      "kind": "slow",
+      "title": "Teacher's student list reads every enrolment of the whole school",
+      "file": "backend/school/school_app/routes/teacher.py",
+      "line": 152,
+      "when": "any teacher opens \"Moji žáci\" (GET /teacher/students) while the school has many enrolments over the years",
+      "effect": "the query is select(Enrolment) with no teacher, term or date filter; every row is loaded with its joined slot, term, child and room and filtered in Python, so each request costs time and memory for all teachers' enrolments, history included, not for that teacher's students",
+      "unit": ".",
+      "source": "slice-3"
+    },
+    {
+      "id": "S5-1",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "Password confirm field stays invalid after the new password is corrected",
+      "file": "web/src/pages/Password.tsx",
+      "line": 29,
+      "when": "on the password page type a new password, type a different value in \"Nové heslo ještě jednou\" (the field shows \"Hesla se neshodují.\"), then edit the \"Nové heslo\" field so both match, and press \"Změnit heslo\"",
+      "effect": "setCustomValidity runs only on change of the confirm field, so it keeps the old mismatch error; the browser blocks the submit until the user retypes the confirm field",
+      "unit": ".",
+      "source": "slice-5"
+    }
+  ],
+  "shown": [
+    {
+      "id": "C1",
+      "severity": "P2",
+      "title": "Backend sends the state as \"state\", the web error text reads \"status\"",
+      "file": "web/src/lib/errors.ts",
+      "line": 152,
+      "how": "errorText with params {state:\"offered\"} gives \"ve stavu jiném\" / \"in another state\" instead of naming offered",
+      "evidence": "evidence/defects/C1.txt"
+    },
+    {
+      "id": "C2",
+      "severity": "P2",
+      "title": "Rental error names no instrument state because param is \"state\" not \"status\"",
+      "file": "web/src/lib/errors.ts",
+      "line": 214,
+      "how": "errorText with params {state:\"rented\"} gives \"je nedostupný\" instead of the real state",
+      "evidence": "evidence/defects/C2.txt"
+    },
+    {
+      "id": "S1-1",
+      "severity": "P2",
+      "title": "Deleting a family scans every lesson record, once per deleted family",
+      "file": "backend/billing/billing_app/events.py",
+      "line": 42,
+      "how": "each family deleted loads all lesson rows; 10x lessons and 10x families (100x product) took 35x the time (0.028s to 0.979s), queries 35 to 350",
+      "evidence": "evidence/defects/S1-1.txt"
+    },
+    {
+      "id": "S1-2",
+      "severity": "P2",
+      "title": "Invoice list and unpaid list run one query per issued invoice",
+      "file": "backend/billing/billing_app/routes.py",
+      "line": 187,
+      "how": "invoice list with 1000 issued invoices runs 1003 queries, 100 gives 102",
+      "evidence": "evidence/defects/S1-2.txt"
+    },
+    {
+      "id": "S1-3",
+      "severity": "P2",
+      "title": "Instrument list runs a deposit query for every rental ever made",
+      "file": "backend/billing/billing_app/routes.py",
+      "line": 300,
+      "how": "instrument list with 1000 rentals runs 1003 queries, one deposit query per rental",
+      "evidence": "evidence/defects/S1-3.txt"
+    },
+    {
+      "id": "S1-4",
+      "severity": "P2",
+      "title": "Daily job runs queries for each family and each old invoice",
+      "file": "backend/billing/billing_app/invoicing.py",
+      "line": 246,
+      "how": "daily job runs 8 queries per family with an old invoice (4006 queries for 500)",
+      "evidence": "evidence/defects/S1-4.txt"
+    },
+    {
+      "id": "S1-5",
+      "severity": "P2",
+      "title": "A long bank message or name makes the whole statement import fail with a server error",
+      "file": "backend/billing/billing_app/bank.py",
+      "line": 45,
+      "how": "a 700 char message makes import_statement raise DataError value too long varchar(700) and the valid rows are not stored either",
+      "evidence": "evidence/defects/S1-5.txt"
+    },
+    {
+      "id": "S1-6",
+      "severity": "P2",
+      "title": "A month spelled without the leading zero is a different month",
+      "file": "backend/billing/billing_app/pay.py",
+      "line": 19,
+      "how": "closing 2026-05 and then 2026-5 both succeed and give two MonthClose rows for one month",
+      "evidence": "evidence/defects/S1-6.txt"
+    },
+    {
+      "id": "S2-1",
+      "severity": "P2",
+      "title": "Free make-up times can be offered on a public holiday or school break",
+      "file": "backend/school/school_app/lessons.py",
+      "line": 170,
+      "how": "POST /teacher/free-times on 2026-09-28 (public holiday) and 2026-10-29 (autumn break) is accepted with an id",
+      "evidence": "evidence/defects/S2-1.txt"
+    },
+    {
+      "id": "S2-2",
+      "severity": "P2",
+      "title": "A cancelled group lesson can be moved onto a holiday or break",
+      "file": "backend/school/school_app/lessons.py",
+      "line": 193,
+      "how": "a cancelled group lesson moved to 2026-09-28 (public holiday) is accepted, a moved lesson is created and parents get the moved message",
+      "evidence": "evidence/defects/S2-2.txt"
+    },
+    {
+      "id": "S2-3",
+      "severity": "P2",
+      "title": "Individual trial lesson accepted on a day between two terms",
+      "file": "backend/school/school_app/joining.py",
+      "line": 75,
+      "how": "individual trial on 2026-08-25, before term 1 starts (09-01), is accepted and the lesson is created on that day",
+      "evidence": "evidence/defects/S2-3.txt"
+    },
+    {
+      "id": "S3-1",
+      "severity": "P2",
+      "title": "Teacher's student list reads every enrolment of the whole school",
+      "file": "backend/school/school_app/routes/teacher.py",
+      "line": 152,
+      "how": "GET /teacher/students for a teacher with 1 student loads all 102 then 10002 enrolments of other teachers (0.032s/1.2MB to 0.641s/60MB); linear growth, not super-linear, so lowered from P2",
+      "evidence": "evidence/defects/S3-1.txt"
+    },
+    {
+      "id": "S5-1",
+      "severity": "P2",
+      "title": "Password confirm field stays invalid after the new password is corrected",
+      "file": "web/src/pages/Password.tsx",
+      "line": 29,
+      "how": "in a browser, after confirm mismatch then correcting the \"new\" field so both match, the confirm field keeps validity error \"Hesla se neshodují.\" and checkValidity() stays false (same handler reproduced in a standalone form; product login unavailable)",
+      "evidence": "evidence/defects/S5-1.txt"
+    }
+  ],
+  "notShown": [],
+  "rerun": [],
+  "notes": [
+    "a finding of reviewer-slice-3.yaml was dropped: no real place, no id, or no P1 or P2"
+  ],
+  "docsJudge": {
+    "ok": true,
+    "dropped": 0,
+    "lines": {
+      "truth": {
+        "level": 4,
+        "reasons": [
+          {
+            "doc": "README.md",
+            "doc_line": 39,
+            "code": "docker-compose.yml",
+            "code_line": 176,
+            "why": "the docs say 'docker compose down -v' deletes all data, but backups/ (and outbox/, line 45) are host folders that it does not remove, so database copies and written messages stay"
+          }
+        ]
+      },
+      "architecture": {
+        "level": 4,
+        "reasons": [
+          {
+            "doc": "README.md",
+            "doc_line": 151,
+            "code": "docker-compose.yml",
+            "code_line": 30,
+            "why": "the parts table leaves out the init unit and the shared sign-in secret that it makes and the four services mount (line 15, 87), and no doc says which service takes which events from which (README.md line 162-164)"
+          }
+        ]
+      },
+      "history": {
+        "level": 0,
+        "reasons": []
+      }
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "units": [
+    {
+      "path": ".",
+      "adapter": "generic",
+      "kind": "unknown",
+      "stack": {
+        "language": ".sh",
+        "frameworks": [],
+        "data": [],
+        "dependencies": []
+      },
+      "codeLines": 296,
+      "testLines": 0,
+      "share": 0.01130936461238681
+    },
+    {
+      "path": "gateway",
+      "adapter": "generic",
+      "kind": "unknown",
+      "stack": {
+        "language": ".py",
+        "frameworks": [],
+        "data": [],
+        "dependencies": []
+      },
+      "codeLines": 0,
+      "testLines": 139,
+      "share": 0
+    },
+    {
+      "path": "libs/common",
+      "adapter": "python",
+      "kind": "api",
+      "stack": {
+        "language": "Python",
+        "frameworks": [
+          "fastapi"
+        ],
+        "data": [
+          "psycopg"
+        ],
+        "dependencies": [
+          "alembic",
+          "fastapi",
+          "httpx",
+          "nats-py",
+          "psycopg"
+        ],
+        "runtime": "Python >=3.13"
+      },
+      "codeLines": 1101,
+      "testLines": 581,
+      "share": 0.042066251480533376
+    },
+    {
+      "path": "ops",
+      "adapter": "generic",
+      "kind": "unknown",
+      "stack": {
+        "language": ".py",
+        "frameworks": [],
+        "data": [],
+        "dependencies": []
+      },
+      "codeLines": 1202,
+      "testLines": 791,
+      "share": 0.04592519008138158
+    },
+    {
+      "path": "services/billing",
+      "adapter": "python",
+      "kind": "library",
+      "stack": {
+        "language": "Python",
+        "frameworks": [],
+        "data": [],
+        "dependencies": [],
+        "runtime": "Python >=3.13"
+      },
+      "codeLines": 3324,
+      "testLines": 2607,
+      "share": 0.1270011080120735
+    },
+    {
+      "path": "services/identity",
+      "adapter": "python",
+      "kind": "library",
+      "stack": {
+        "language": "Python",
+        "frameworks": [],
+        "data": [],
+        "dependencies": [
+          "argon2-cffi"
+        ],
+        "runtime": "Python >=3.13"
+      },
+      "codeLines": 809,
+      "testLines": 694,
+      "share": 0.030909716119665302
+    },
+    {
+      "path": "services/messages",
+      "adapter": "python",
+      "kind": "library",
+      "stack": {
+        "language": "Python",
+        "frameworks": [],
+        "data": [],
+        "dependencies": [],
+        "runtime": "Python >=3.13"
+      },
+      "codeLines": 1759,
+      "testLines": 1801,
+      "share": 0.06720666335536622
+    },
+    {
+      "path": "services/school",
+      "adapter": "python",
+      "kind": "library",
+      "stack": {
+        "language": "Python",
+        "frameworks": [],
+        "data": [],
+        "dependencies": [],
+        "runtime": "Python >=3.13"
+      },
+      "codeLines": 7863,
+      "testLines": 4969,
+      "share": 0.30042410117296453
+    },
+    {
+      "path": "web",
+      "adapter": "node",
+      "kind": "ui",
+      "stack": {
+        "language": "TypeScript",
+        "frameworks": [
+          "react",
+          "react-dom"
+        ],
+        "data": [],
+        "dependencies": [
+          "react",
+          "react-dom",
+          "react-router",
+          "@testing-library/dom",
+          "@testing-library/react",
+          "@testing-library/user-event",
+          "@types/react",
+          "@types/react-dom",
+          "@vitejs/plugin-react",
+          "jsdom",
+          "typescript",
+          "vite",
+          "vitest"
+        ],
+        "runtime": "Node >=24"
+      },
+      "codeLines": 9819,
+      "testLines": 3573,
+      "share": 0.3751576051656287
+    }
+  ]
+}

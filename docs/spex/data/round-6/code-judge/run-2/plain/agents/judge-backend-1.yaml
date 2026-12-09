@@ -1,0 +1,32 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: billing/billing_app/routes.py, line: 23, why: "a second copy of the get-or-not-found helper that school/school_app/timetable.py already has" }
+      - { file: school/school_app/routes/office.py, line: 3, why: "date is imported twice, once as date and once as Day, so two names for one type are mixed in the request models" }
+      - { file: billing/billing_app/routes.py, line: 50, why: "a field was squeezed in at the front of the dict with a missing space, unlike the style around it" }
+      - { file: billing/billing_app/routes.py, line: 16, why: "the same DB dependency line is repeated in the route modules of several services instead of living beside get_db" }
+  solid:
+    level: 3
+    reasons:
+      - { file: school/school_app/routes/office.py, line: 163, why: "one router module of 669 lines holds places, terms, teachers, families, joining, timetable, concerts and statistics" }
+      - { file: billing/billing_app/routes.py, line: 423, why: "the route handler itself runs the card payment: provider call, payment row, matching and settling" }
+      - { file: billing/billing_app/routes.py, line: 331, why: "instrument rental rules and state changes sit in the HTTP handlers, not in a domain module as invoices and payments do" }
+      - { file: school/school_app/publish.py, line: 12, why: "the module that publishes events also owns the breaks query that timetable and joining depend on for their rules" }
+      - { file: school/school_app/routes/office.py, line: 393, why: "the waiting-list handler builds the slot query and counts free group places itself" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: school/school_app/timetable.py, line: 71, why: "busy records are built from long positional argument lists with None placeholders, which must be matched to the fields by hand" }
+      - { file: school/school_app/routes/office.py, line: 396, why: "the free places expression packs a sum, a term filter by the first slot and an empty fallback into one statement" }
+      - { file: school/school_app/publish.py, line: 32, why: "functions named term, teacher, family and child publish events; the names say nothing about the action" }
+      - { file: billing/billing_app/invoicing.py, line: 83, why: "invoice drafts and lines travel as untyped dicts with string keys through several functions, so their shape must be gathered from every writer" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: billing/billing_app/routes.py, line: 30, why: "answers are hand-built dicts and handlers return plain dict or list, so FastAPI response models describe no contract" }
+      - { file: school/school_app/routes/office.py, line: 448, why: "a fixed set of actions is taken as a free string path parameter and checked by hand instead of an Enum or Literal type" }
+      - { file: billing/billing_app/routes.py, line: 88, why: "price codes and amounts are checked by hand in the handler instead of by the Pydantic model at the edge" }
+      - { file: common/st_common/db.py, line: 89, why: "production database code branches on the dialect to serve SQLite, which is not part of the defined stack" }

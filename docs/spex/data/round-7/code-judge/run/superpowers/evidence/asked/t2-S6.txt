@@ -1,0 +1,103 @@
+== deps
+dependencies = [
+  "fastapi>=0.121",
+  "uvicorn>=0.30",
+  "sqlalchemy>=2.0.30",
+  "psycopg[binary]>=3.2",
+  "nats-py>=2.9",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[tool.uv]
+package = false
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}
+== real-provider terms in source
+deploy/k8s/kustomization.yaml:1:# kubectl apply -k deploy/k8s     (see README.md in this folder first)
+== gateways.py
+"""Sending behind one interface each. Now: files in a local outbox folder."""
+import os
+from pathlib import Path
+from typing import Protocol
+
+
+class EmailGateway(Protocol):
+    def send(self, message_id: str, to: str, subject: str, body: str) -> None: ...
+
+
+class SmsGateway(Protocol):
+    def send(self, message_id: str, to: str, text: str) -> None: ...
+
+
+def _path(kind: str, name: str) -> Path:
+    folder = Path(os.environ.get("OUTBOX_DIR", "outbox")) / kind
+    folder.mkdir(parents=True, exist_ok=True)
+    return folder / name
+
+
+def _line(value: str) -> str:
+    return " ".join(value.split())  # no injected header lines
+
+
+class FileEmail:
+    def send(self, message_id, to, subject, body):
+        # Named by message id: sending again overwrites rather than duplicates.
+        _path("email", f"{message_id}.eml").write_text(
+            f"To: {_line(to)}\nSubject: {_line(subject)}\nContent-Type: text/plain; charset=utf-8\n\n{body}\n",
+            encoding="utf-8")
+
+
+class FileSms:
+    def send(self, message_id, to, text):
+        _path("sms", f"{message_id}.txt").write_text(f"To: {_line(to)}\n\n{text}\n", encoding="utf-8")
+
+
+def remove(message_id: str) -> None:
+    for kind, suffix in (("email", "eml"), ("sms", "txt")):
+        _path(kind, f"{message_id}.{suffix}").unlink(missing_ok=True)
+== cards.py
+"""Card payments behind one interface. Only a fake, offline provider exists now."""
+from typing import Protocol
+
+from st_common import clock
+from st_common.errors import ApiError, not_found
+
+from . import invoicing, payments
+from .models import CardSession, Invoice, Payment
+
+
+class CardProvider(Protocol):
+    def checkout_url(self, session_id: str, amount: int, description: str) -> str:
+        """Where to send the parent to pay."""
+
+    def refund(self, reference: str, amount: int) -> None:
+        """Send money back to the card that paid the session `reference`.
+        May be asked again after a failure, so a repeat must not pay twice."""
+
+
+class FakeCardProvider:
+    """Test mode: a page in our own web UI with 'pay' and 'decline' buttons.
+
+    A real provider replaces this class and reports results to `record_result`
+    from a signed webhook instead of from the fake page.
+    """
+
+    def checkout_url(self, session_id: str, amount: int, description: str) -> str:
+        return f"/pay/fake/{session_id}"
+
+    def refund(self, reference: str, amount: int) -> None:

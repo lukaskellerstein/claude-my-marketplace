@@ -1,0 +1,10 @@
+unit: .
+findings:
+  - id: S2-1
+    severity: P2
+    kind: defect
+    title: Individual trial lesson can be booked in a gap between terms
+    file: backend/school/school_app/joining.py
+    line: 75
+    when: the office invites an applicant to an individual trial on a date after one term ends and before the next starts (for example in the summer gap, with a time in the future)
+    effect: the term lookup takes the next term whose end is on or after the day, without checking that the day is on or after its start. The trial lesson is created outside any term, in the holidays, and the parents get the invitation.

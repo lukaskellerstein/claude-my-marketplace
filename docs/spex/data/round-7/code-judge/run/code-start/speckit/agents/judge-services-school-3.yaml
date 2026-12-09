@@ -1,0 +1,24 @@
+unit: services/school
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: migrations/versions/school_setup.py, line: 12, why: "setup migration copies blocks from billing and identity migrations" }
+  solid:
+    level: 3
+    reasons:
+      - { file: app/db/timetable.py, line: 1, why: "625-line module holds locking, booking checks and writes for many features" }
+      - { file: app/main.py, line: 98, why: "sets journal.DIRECTORY as a module global at import time" }
+      - { file: app/domain/journal.py, line: 74, why: "domain module does db deletes, merges and restore in one function" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: app/domain/journal.py, line: 74, why: "_put_back_lessons is long, multi-phase and needs a second read" }
+      - { file: app/main.py, line: 24, why: "aliases like joining, continuations, makeups hide module names" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/domain/journal.py, line: 74, why: "restore logic with many fallbacks is heavy" }
+  technologies:
+    level: 5
+    reasons: []

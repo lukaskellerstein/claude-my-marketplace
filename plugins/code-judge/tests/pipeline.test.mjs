@@ -2,6 +2,7 @@
 // scorecard is computed by hand here, and the script must give the same.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { FIXTURES, cj, json, judge, prepared, put, toolsRan } from './helpers.mjs';
@@ -78,6 +79,105 @@ test('two reviewers name the same file and line: the defect counts one time', (t
   cj(['total', '--out', out]);
   // One defect, with the higher severity of the two: 25 − 10.
   assert.equal(json(join(out, 'scorecard.json')).angles.works.lines.defects.points, 15);
+});
+
+test('two reviewers name one cause at two places: the merger joins them, and the defect counts one time', (t) => {
+  const out = scored(t);
+  if (!out) return;
+  put(join(out, 'agents', 'reviewer-contracts.yaml'), { unit: '.', findings: [{ id: 'C-1', severity: 'P1', title: 'the same wrong rule, named at another line', file: 'src/b.ts', line: 2, when: 'x', effect: 'y' }] });
+  put(join(out, 'evidence', 'defects', 'C-1.txt'), 'the same wrong result');
+  put(join(out, 'agents', 'reproducer-contracts.yaml'), { findings: [{ id: 'C-1', shown: true, how: 'ran it', evidence: 'evidence/defects/C-1.txt' }] });
+  // Two places, so the script cannot know: it asks for the merger.
+  assert.match(cj(['check-evidence', '--out', out]).out, /findings: 3 with a real place, 2 shown\n[\s\S]*MERGE: merger/);
+  const brief = cj(['show', 'merger', '--out', out]).out;
+  assert.match(brief, /merger\.yaml[\s\S]*- ROO-1 \[P2\] a shown defect — src\/a\.ts:4\. When: x\. Effect: y\. Shown by: ran it → evidence\/defects\/ROO-1\.txt/);
+  assert.match(brief, /- C-1 \[P1\] .* → evidence\/defects\/C-1\.txt/);
+  put(join(out, 'agents', 'merger.yaml'), { groups: [{ ids: ['ROO-1', 'C-1'], why: 'one wrong rule' }, { ids: ['C-1', 'NOPE-9'], why: 'a group with one real finding joins nothing' }] });
+  const r = cj(['check-evidence', '--out', out]);
+  assert.match(r.out, /2 shown\n[\s\S]*causes: 1 findings have the cause of another one, and do not count again; 1 count/);
+  assert.doesNotMatch(r.out, /MERGE:/);
+  const shown = json(join(out, 'evidence.json')).shown;
+  // The group keeps the finding with the higher severity, and names the other one.
+  assert.deepEqual([shown.length, shown[0].id, shown[0].severity, shown[0].also, shown[0].cause], [1, 'C-1', 'P1', ['ROO-1'], 'one wrong rule']);
+  cj(['total', '--out', out]);
+  // One defect, with the higher severity of the two: 25 − 10.
+  const card = json(join(out, 'scorecard.json'));
+  assert.equal(card.angles.works.lines.defects.points, 15);
+  assert.match(card.detail.works.join('\n'), /defect P1 the same wrong rule, named at another line .*\[also ROO-1\] \[one cause: one wrong rule\]/);
+});
+
+test('recount: a stored run with no copy of the code gets the groups of the merger', (t) => {
+  const out = scored(t);
+  if (!out) return;
+  put(join(out, 'agents', 'reviewer-contracts.yaml'), { unit: '.', findings: [{ id: 'C-1', severity: 'P2', title: 'the same wrong rule, named at another line', file: 'src/b.ts', line: 2 }] });
+  put(join(out, 'evidence', 'defects', 'C-1.txt'), 'the same wrong result');
+  put(join(out, 'agents', 'reproducer-contracts.yaml'), { findings: [{ id: 'C-1', shown: true, evidence: 'evidence/defects/C-1.txt' }] });
+  cj(['check-evidence', '--out', out]);
+  // The copies of the code are gone: `check-evidence` would drop every finding now, and `recount` does not.
+  rmSync(join(out, 'blind'), { recursive: true });
+  assert.match(cj(['recount', '--out', out]).out, /findings: 3 with a real place, 2 shown\nMERGE: merger/);
+  // The merger wrote one id with the name of a reviewer that the id does not have: it still finds the finding.
+  put(join(out, 'agents', 'merger.yaml'), { groups: [{ ids: ['C-1@contracts', 'ROO-1'], why: 'one wrong rule' }] });
+  assert.match(cj(['recount', '--out', out]).out, /2 shown\ncauses: 1 findings .*; 1 count/);
+  // A second call gives the same.
+  assert.match(cj(['recount', '--out', out]).out, /2 shown\ncauses: 1 findings .*; 1 count/);
+  cj(['total', '--out', out]);
+  assert.equal(json(join(out, 'scorecard.json')).angles.works.lines.defects.points, 20); // two P2 with one cause: 25 − 5
+});
+
+test('defects-again: only the reviewers, the reproducers and the merger run again, and every other result stays', (t) => {
+  const out = scored(t);
+  if (!out) return;
+  cj(['check-evidence', '--out', out]);
+  cj(['total', '--out', out]);
+  const first = json(join(out, 'scorecard.json'));
+  const r = cj(['defects-again', '--out', out]);
+  assert.equal(r.code, 0, r.err);
+  assert.match(r.out, /mode: project\ndefects again: removed 2 result files/);
+  for (const gone of ['agents/reviewer-root.yaml', 'agents/reproducer-root.yaml', 'evidence.json', 'evidence/defects', 'scorecard.json', 'scorecard.md']) assert.ok(!existsSync(join(out, gone)), `${gone} is still there`);
+  for (const kept of ['agents/judge-root-1.yaml', 'agents/docs-judge.yaml', 'breaks.json', 'runs.json']) assert.ok(existsSync(join(out, kept)), `${kept} is gone`);
+  // The plan of this mode: the reviewers, one for each slice of the code, and no other agent.
+  assert.match(cj(['plan', '--out', out, '--only', 'reviewer']).out, /^code-judge:reviewer \| \S+ unit=slice-1\n?$/);
+  assert.match(cj(['plan', '--out', out, '--only', 'cook']).err, /the plan has no agent `cook`/);
+  // The new reviewer finds two defects, and the reproducer shows both: 25 × (1 − 15 ÷ 25) = 10. It was 20.
+  put(join(out, 'agents', 'reviewer-slice-1.yaml'), { unit: '.', findings: [{ id: 'S1-1', severity: 'P1', title: 'a new defect', file: 'src/a.ts', line: 4 }, { id: 'S1-2', severity: 'P2', title: 'one more', file: 'src/b.ts', line: 2 }] });
+  assert.match(cj(['check-evidence', '--out', out]).out, /SHOW: slice-1/);
+  for (const id of ['S1-1', 'S1-2']) put(join(out, 'evidence', 'defects', `${id}.txt`), 'seen');
+  put(join(out, 'agents', 'reproducer-slice-1.yaml'), { findings: [{ id: 'S1-1', shown: true, evidence: 'evidence/defects/S1-1.txt' }, { id: 'S1-2', shown: true, evidence: 'evidence/defects/S1-2.txt' }] });
+  assert.match(cj(['check-evidence', '--out', out]).out, /findings: 2 with a real place, 2 shown\nMERGE: merger/);
+  put(join(out, 'agents', 'merger.yaml'), { groups: [] });
+  cj(['check-evidence', '--out', out]);
+  const total = cj(['total', '--out', out]);
+  assert.equal(total.code, 0, total.err);
+  const card = json(join(out, 'scorecard.json'));
+  assert.equal(first.angles.works.lines.defects.points, 20);
+  assert.equal(card.angles.works.lines.defects.points, 10);
+  // Every angle that the defects are not part of is the same number as before.
+  for (const angle of ['code', 'tests', 'docs', 'ship']) assert.equal(card.angles[angle].score, first.angles[angle].score, angle);
+  assert.equal(card.angles.works.lines.runs.points, first.angles.works.lines.runs.points);
+  assert.ok(card.notes.some((n) => /the reviewers, the reproducers and the merger ran again on \d{4}-\d{2}-\d{2} with plugin/.test(n)));
+  assert.equal(card.versions.defectsAgain.rubric, 2);
+  assert.match(total.out, /defects part: plugin \d+\.\d+\.\d+, \d{4}-\d{2}-\d{2}/);
+  // A run with no copy of the code cannot get new reviewers.
+  rmSync(join(out, 'blind'), { recursive: true });
+  assert.match(cj(['defects-again', '--out', out]).err, /blind is missing: `defects-again` needs a run folder with its copies of the code/);
+});
+
+test('two reviewers give the same id: each finding keeps its own proof, and both count', (t) => {
+  const out = scored(t);
+  if (!out) return;
+  // The reviewer of the contracts also writes ROO-1, for another defect at another place.
+  put(join(out, 'agents', 'reviewer-contracts.yaml'), { unit: '.', findings: [{ id: 'ROO-1', severity: 'P1', title: 'another defect with the same id', file: 'src/b.ts', line: 2 }] });
+  put(join(out, 'agents', 'reproducer-contracts.yaml'), { findings: [{ id: 'ROO-1', shown: true, how: 'ran it', evidence: 'evidence/defects/ROO-1.txt' }] });
+  assert.match(cj(['check-evidence', '--out', out]).out, /findings: 3 with a real place, 2 shown\n/);
+  const checked = json(join(out, 'evidence.json'));
+  assert.deepEqual(checked.shown.map((s) => [s.id, s.severity, s.title]).sort(), [['ROO-1@contracts', 'P1', 'another defect with the same id'], ['ROO-1@root', 'P2', 'a shown defect']]);
+  // Both wrote one evidence file, so the merger gets no file for them.
+  assert.match(cj(['show', 'merger', '--out', out]).out, /- ROO-1@root \[P2\] .* → no evidence file of its own/);
+  // The reproducer of one reviewer gets its own findings, under the new ids.
+  assert.match(cj(['show', 'reproducer', '--out', out, 'unit=contracts']).out, /- ROO-1@contracts \[P1\] another defect with the same id/);
+  cj(['total', '--out', out]);
+  assert.equal(json(join(out, 'scorecard.json')).angles.works.lines.defects.points, 10); // 25 − 10 − 5
 });
 
 test('a flaky test takes 20 points, and a project with no tests gets 0', (t) => {

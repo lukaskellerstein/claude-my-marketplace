@@ -1,0 +1,25 @@
+unit: services/school/app/api
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: services/school/app/api/applications.py, line: 48, why: "a block copied in timetable.py and another in makeup.py" }
+      - { file: services/school/app/api/attendance.py, line: 112, why: "ApiError(409) used where the conflict helper is used elsewhere" }
+  solid:
+    level: 3
+    reasons:
+      - { file: services/school/app/api/attendance.py, line: 33, why: "route handler holds permission, state rules, excuse logic, cancellation and audit in one function" }
+      - { file: services/school/app/api/attendance.py, line: 10, why: "attendance imports listing_of from the lessons route module; a route module is used as a shared query layer" }
+      - { file: services/school/app/api/applications.py, line: 128, why: "trial handler does validation, timetable rules and lesson creation inline" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: services/school/app/api/lessons.py, line: 31, why: "listing_of is 80 lines and mixes role filtering, queries and shaping" }
+      - { file: services/school/app/api/applications.py, line: 210, why: "assert repeats the earlier check to satisfy types; flow is hard to follow" }
+  simple:
+    level: 4
+    reasons:
+      - { file: services/school/app/api/lessons.py, line: 115, why: "role-dependent branches inside one listing function add paths" }
+  technologies:
+    level: 5
+    reasons: []

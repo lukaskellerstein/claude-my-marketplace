@@ -1,0 +1,17 @@
+cd services/school; pytest /Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/speckit/evidence/helpers/s4/test_s4_1.py (own helper test, tree untouched; throw-away postgres)
+--- excuse case (lesson with excuse row, month in journal, lock absent, apply_months)
+EXCUSES BEFORE RESTORE: 1
+apply_months -> 1
+EXCUSES AFTER RESTORE: 0
+--- make-up booking case (booking.original_id -> participant of that month)
+makeup bookings: 1
+E   psycopg.errors.ForeignKeyViolation: update or delete on table "participant" violates foreign key constraint "fk_makeup_booking_original_id_participant" on table "makeup_booking"
+E   DETAIL:  Key (id)=(a6eaf81d-2569-4322-96d2-ea0a19ef42c7) is still referenced from table "makeup_booking".
+app/domain/journal.py:121: in apply_months
+app/domain/journal.py:83: in _put_back_lessons
+E   sqlalchemy.exc.IntegrityError: (psycopg.errors.ForeignKeyViolation) update or delete on table "participant" violates foreign key constraint "fk_makeup_booking_original_id_participant" on table "makeup_booking"
+E   DETAIL:  Key (id)=(a6eaf81d-2569-4322-96d2-ea0a19ef42c7) is still referenced from table "makeup_booking".
+E   [SQL: DELETE FROM participant WHERE participant.lesson_id IN (%(lesson_id_1_1)s::UUID, %(lesson_id_1_2)s::UUID, %(lesson_id_1_3)s::UUID, %(lesson_id_1_4)s::UUID, %(lesson_id_1_5)s::UUID, %(lesson_id_1_6)s::UUID, %(lesson_id_1_7)s::UUID, %(lesson_id_1_8)s::
+E   [parameters: {'lesson_id_1_1': UUID('08f13fc7-e7d6-4367-b800-5e44aec64c11'), 'lesson_id_1_2': UUID('66c04ce1-86e6-4837-9afc-fa395c825708'), 'lesson_id_1_3': UUID('e2013614-e6ad-45ca-bdfb-356f4b9938a5'), 'lesson_id_1_4': UUID('4c61ebb7-ba43-4b68-97e1-0a396e
+E   (Background on this error at: https://sqlalche.me/e/21/gkpj)
+WHY: restore deletes the month's participants; Excuse rows cascade away (1 -> 0) and a make-up booking pointing at a participant makes apply_months abort with ForeignKeyViolation.

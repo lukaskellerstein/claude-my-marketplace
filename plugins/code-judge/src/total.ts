@@ -40,7 +40,7 @@ export interface Scorecard {
   angles: Record<Angle, AngleScore>;
   code: { codeLines: number; units: Record<string, { share: number; kind: string; adapter: string; codeLines: number; criteria: Record<string, Criterion> }> };
   detail: Record<string, string[]>;
-  versions: { plugin: string; rubric: number; model: string; commit: string; date: string; tools: Record<string, string> };
+  versions: { plugin: string; rubric: number; model: string; commit: string; date: string; tools: Record<string, string>; defectsAgain?: { plugin: string; rubric: number; date: string } };
   notes: string[];
 }
 
@@ -140,8 +140,17 @@ export function total(out: string): string {
     const twice = checked.shown.reduce((n, f) => n + (f.also?.length ?? 0), 0);
     const p1 = checked.shown.filter((f) => f.severity === 'P1').length + (secrets?.status === 'found' ? 1 : 0);
     const p2 = checked.shown.filter((f) => f.severity === 'P2').length + (audit?.status === 'holes' ? 1 : 0);
-    works.defects = { points: Math.max(0, rubric.works.defects - rubric.works.p1 * p1 - rubric.works.p2 * p2), max: rubric.works.defects, note: `${p1} P1, ${p2} P2 shown; ${checked.notShown.length} that nobody could show do not count${twice ? `; ${twice} name the place of another finding and count one time` : ''}` };
-    for (const f of checked.shown) detail.works.push(`defect ${f.severity} ${f.title} (${f.file}:${f.line})${f.also?.length ? ` [also ${f.also.join(', ')}]` : ''} → ${f.evidence}`);
+    // A larger task has more places for a defect, so in task mode the budget grows with the checklist. Project mode
+    // has no checklist: its budget is fixed.
+    const penalty = rubric.works.p1 * p1 + rubric.works.p2 * p2;
+    const items = run.mode === 'task' ? (run.task?.checklist.length ?? 0) : 0;
+    const budget = items ? rubric.works.defects_per_item * items : rubric.works.defects_budget;
+    works.defects = {
+      points: round2(Math.max(0, rubric.works.defects * (1 - penalty / budget))),
+      max: rubric.works.defects,
+      note: `${p1} P1, ${p2} P2 shown: ${penalty} of a budget of ${budget}${items ? ` (${rubric.works.defects_per_item} for each of ${items} items)` : ''}; ${checked.notShown.length} that nobody could show do not count${twice ? `; ${twice} name the place or the cause of another finding and count one time` : ''}`,
+    };
+    for (const f of checked.shown) detail.works.push(`defect ${f.severity} ${f.title} (${f.file}:${f.line})${f.also?.length ? ` [also ${f.also.join(', ')}]` : ''}${f.cause ? ` [one cause: ${f.cause}]` : ''} → ${f.evidence}`);
     if (secrets?.status === 'found') detail.works.push(`defect P1 a secret in a file: ${secrets.findings.slice(0, 3).join(', ')}`);
     if (audit?.status === 'holes') detail.works.push(`defect P2 dependencies with a known hole: ${audit.holes.slice(0, 5).join(', ')}`);
     for (const s of [secrets, audit]) if (s?.status === 'n/a' && s.note) notes.push(s.note);
@@ -272,6 +281,10 @@ export function total(out: string): string {
   };
   // An angle with nothing to judge is 0, not n/a. Ship with no definition and no CI is all zeros already.
   const partial = ANGLES.filter((a) => angles[a].counts && (angles[a].score === null || Object.values(angles[a].lines).some((l) => l.points === null && /did not run|no judge|no reviewer|gave no level/.test(l.note)))).map((a) => a);
+  // A stored run can get its total again from a newer rubric: the agents ran once, the numbers are computed here.
+  const again = run.defectsAgain;
+  if (again) notes.push(`the reviewers, the reproducers and the merger ran again on ${again.at.slice(0, 10)} with plugin ${again.plugin} (rubric ${again.rubric}); every other agent result is from ${run.started.slice(0, 10)}, plugin ${run.plugin} (rubric ${run.rubric})`);
+  if ((again?.rubric ?? run.rubric) !== rubric.version) notes.push(`the agents of this run worked with rubric ${again?.rubric ?? run.rubric}; the numbers are computed with rubric ${rubric.version}`);
   if (run.mode === 'project') notes.push('project mode: Works has no Asked line');
   if (run.mode === 'task' && !also.length) notes.push('task mode: Docs and Ship show, and they do not count');
   if (run.mode === 'task') notes.push('the size cap of Simple is applied by `code-judge compare`, which sees the other results');
@@ -289,7 +302,7 @@ export function total(out: string): string {
     angles,
     code,
     detail,
-    versions: { plugin: run.plugin, rubric: run.rubric, model: run.model, commit: run.commit, date: run.started.slice(0, 10), tools: metrics.tools },
+    versions: { plugin: run.plugin, rubric: rubric.version, model: run.model, commit: run.commit, date: run.started.slice(0, 10), tools: metrics.tools, ...(again ? { defectsAgain: { plugin: again.plugin, rubric: again.rubric, date: again.at.slice(0, 10) } } : {}) },
     notes: [...new Set(notes)],
   };
   writeJson(P.scorecardJson, card);
@@ -315,6 +328,6 @@ export function render(card: Scorecard): string {
     for (const line of card.detail[a] ?? []) out.push(a === 'code' ? line.replace(/^(\s*)/, '$1- ') : `- ${line}`);
   }
   if (card.notes.length) out.push('', '## Skipped and notes', ...card.notes.map((n) => `- ${n}`));
-  out.push('', '## Versions', `- plugin ${card.versions.plugin} · rubric ${card.versions.rubric} · model ${card.versions.model}`, `- tools: ${Object.entries(card.versions.tools).map(([k, v]) => `${k} ${v}`).join(', ')}`, `- test files: ${TEST_PATTERNS.join(' ')}`, '');
+  out.push('', '## Versions', `- plugin ${card.versions.plugin} · rubric ${card.versions.rubric} · model ${card.versions.model}${card.versions.defectsAgain ? ` · defects part: plugin ${card.versions.defectsAgain.plugin}, ${card.versions.defectsAgain.date}` : ''}`, `- tools: ${Object.entries(card.versions.tools).map(([k, v]) => `${k} ${v}`).join(', ')}`, `- test files: ${TEST_PATTERNS.join(' ')}`, '');
   return out.join('\n');
 }

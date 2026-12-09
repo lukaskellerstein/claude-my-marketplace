@@ -1,0 +1,35 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: school/joining.py, line: 146, why: "formats HH:MM by hand although times.text does it; the same copy is at line 337, in makeups.py and in attendance.py" }
+      - { file: school/joining.py, line: 70, why: "the lesson lengths (30, 45, 60) are written again, also in makeups.py and timetable.py, although setup_api has INDIVIDUAL_MINUTES" }
+      - { file: school/makeups.py, line: 312, why: "module style differs: long argument lines and packed calls here and in billing, one argument per line in setup_api" }
+  solid:
+    level: 3
+    reasons:
+      - { file: school/setup_api.py, line: 173, why: "one module holds request models, routes and the domain rules for years, courses, prices and teachers, which sample data calls directly" }
+      - { file: school/joining.py, line: 34, why: "a route module takes domain functions (make_place, slot_out) and a hook list from another route module" }
+      - { file: billing/invoicing.py, line: 415, why: "behaviour is wired by appending to a global list of another module as an import side effect, so it depends on what was imported" }
+      - { file: school/makeups.py, line: 186, why: "make-up booking uses term_of from the applications module to find a term and check closures, a calendar rule placed in the wrong unit" }
+      - { file: school/attendance.py, line: 285, why: "the event handler for a closed pay month lives in the module for marks and cancellations" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: school/attendance.py, line: 90, why: "what happens after a mark is not visible here; the reader must search for who appends to the hook list" }
+      - { file: school/concerts.py, line: 168, why: "start is assigned again right after the loop set it, with no word that model_dump turned it into text" }
+      - { file: school/sample.py, line: 136, why: "a nested conditional expression chooses the buildings and takes a second read" }
+      - { file: school/sample.py, line: 118, why: "the Closure model is reached through setup_api, which only imports it" }
+  simple:
+    level: 4
+    reasons:
+      - { file: billing/invoicing.py, line: 36, why: "a hook list with a single listener adds indirection where a direct call would do" }
+      - { file: school/timetable.py, line: 35, why: "a registry of extra bookings exists for one user, concerts" }
+      - { file: school/makeups.py, line: 40, why: "course_of is a one-line wrapper over found that adds nothing" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: billing/invoicing.py, line: 269, why: "production code branches to a SQLite dialect although the defined database is PostgreSQL" }
+      - { file: school/setup_api.py, line: 64, why: "routes return untyped dicts with no response models, so the FastAPI contract does not describe the responses" }
+      - { file: school/timetable_api.py, line: 29, why: "weekday has no bounds in the request model, unlike Hours in setup_api, so input is not fully checked at the edge" }

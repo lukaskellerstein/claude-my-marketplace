@@ -1,0 +1,26 @@
+unit: services/messages
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: app/events/summer.py, line: 15, why: "_day is copied from lessons.py" }
+      - { file: app/events/lessons.py, line: 13, why: "same date formatter as in summer.py and billing.py" }
+      - { file: app/domain/families.py, line: 63, why: "email_once repeats the queue call of email and sms" }
+      - { file: app/events/summer.py, line: 57, why: "refused is stored under topic summer_cancelled, mixed topic names" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/domain/families.py, line: 10, why: "domain module imports the send pipeline and also holds preference lookup and contacts" }
+      - { file: app/api/announcements.py, line: 67, why: "the route builds the record, asks the school and queues the mail" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/events/lessons.py, line: 18, why: "cancelled is a long nested loop that needs a second read" }
+      - { file: app/main.py, line: 19, why: "handler wiring with tuple unpacking is hard to follow" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/events/billing.py, line: 30, why: "closure factories returning tuples of handlers add a layer" }
+  technologies:
+    level: 5
+    reasons: []

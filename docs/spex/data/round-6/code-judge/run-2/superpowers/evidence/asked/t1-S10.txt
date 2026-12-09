@@ -1,0 +1,30 @@
+== fresh start, before sample data
+identity:account 0
+school:family 0
+school:lesson 0
+school:room 0
+school:enrolment 0
+billing:invoice 0
+$ echo <pw> | ./songthrush create-director
+Director account director@example.com created.
+exit 0
+== second director attempt
+A director account already exists.
+exit 1
+$ ./songthrush sample-data
+Sample staff accounts created.
+Sample school loaded.
+Sample prices, pay rates and instruments loaded.
+
+Made-up accounts (password for all of them: sfikiopbvs9pc7)
+  office:   office1@example.com, office2@example.com
+  teachers: teacher1@example.com ... teacher22@example.com
+  parents:  parent1@example.com ... (they sign in with a link; see outbox/email/)
+exit 0
+== after
+identity:account 65
+school:family 40
+school:lesson 1156
+school:room 11
+school:enrolment 82
+billing:invoice 0

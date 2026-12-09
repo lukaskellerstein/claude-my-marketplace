@@ -1,0 +1,20 @@
+command: pytest -s /Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/superpowers/evidence/defects/t/test_repro.py::test_s2_2 (real postgres, repro test under evidence/t)
+application status: new  left_on: 2026-09-10
+family still there: False  apps: 0
+family.erased events: [{'id': '4250ff82-be72-4602-83dd-4b7dce35cd64'}]
+F
+=================================== FAILURES ===================================
+__________________________________ test_s2_2 ___________________________________
+school = <sqlalchemy.orm.session.Session object at 0x108a1e6c0>
+>       assert w.s.get(models.Family, fid) is not None, "family with open application erased"
+E       AssertionError: family with open application erased
+E       assert None is not None
+E        +  where None = get(<class 'st_school.models.Family'>, '4250ff82-be72-4602-83dd-4b7dce35cd64')
+E        +    where get = <sqlalchemy.orm.session.Session object at 0x108a1e6c0>.get
+E        +      where <sqlalchemy.orm.session.Session object at 0x108a1e6c0> = <school_world.World object at 0x1088b3bf0>.s
+E        +    and   <class 'st_school.models.Family'> = models.Family
+../../evidence/defects/t/test_repro.py:34: AssertionError
+=========================== short test summary info ============================
+FAILED ../../evidence/defects/t/test_repro.py::test_s2_2 - AssertionError: fa...
+1 failed in 0.46s
+WHY WRONG: family with an open application (status new) is erased and family.erased sent one year after left_on.

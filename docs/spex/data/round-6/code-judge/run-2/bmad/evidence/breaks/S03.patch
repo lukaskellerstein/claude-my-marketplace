@@ -1,0 +1,5 @@
+--- a/services/school/app/placement.py
++++ b/services/school/app/placement.py
+@@ -73 +73 @@
+-    if not clock.today() <= since <= term.ends_on:
++    if not clock.today() < since <= term.ends_on:

@@ -1,0 +1,36 @@
+unit: web
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: src/staff/Concerts.tsx, line: 24, why: "the mapping of buildings to room options is copied here, in staff/Timetable.tsx and in staff/Makeups.tsx" }
+      - { file: src/pages/Accounts.tsx, line: 46, why: "builds its own table, form and loading by hand although ui.tsx has Table, Form and useData for every screen" }
+      - { file: src/errors.ts, line: 5, why: "a second translation of API errors to text keys, next to useErrorText in ui.tsx with different fallback rules" }
+      - { file: src/staff/pages.tsx, line: 32, why: "menu labels and most staff screens hard-code Czech text while App, Login and Accounts use translation keys" }
+      - { file: src/staff/Concerts.tsx, line: 25, why: "builds the list of students with names again although staff/Timetable.tsx has studentOptions for the same" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/staff/Numbers.tsx, line: 5, why: "shared helpers live inside other screens, so this screen imports from the Instruments, Invoices and Pay screens" }
+      - { file: src/staff/Applications.tsx, line: 6, why: "the Applications screen depends on the Timetable screen for its form fields, request body and Slot type" }
+      - { file: src/staff/Timetable.tsx, line: 48, why: "one component shows the week, moves and cancels lessons, places students, creates groups and ends places" }
+      - { file: src/parent/Invoices.tsx, line: 6, why: "the date formatting hook that many parent pages need is owned by the Lessons page" }
+      - { file: src/parent/Family.tsx, line: 4, why: "a parent page takes its Family type from the staff Families screen" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: src/staff/Instruments.tsx, line: 34, why: "table rows are built as long positional arrays with nested buttons, selects and requests inline, which needs a second read" }
+      - { file: src/staff/Timetable.tsx, line: 114, why: "a filter, a map and a conditional spread are chained inside a JSX prop to derive the fields of the new group form" }
+      - { file: src/staff/Applications.tsx, line: 59, why: "a nested ternary inside a map on one long line presets two form fields" }
+      - { file: src/staff/Payments.tsx, line: 38, why: "the name note holds the import result message here, while note in Sort above is the text the user types" }
+      - { file: src/staff/Payments.tsx, line: 42, why: "the function named load uploads and imports a bank statement" }
+      - { file: src/staff/Setup.tsx, line: 55, why: "the rule that merges opening hours for a range of days is written inside the form submit handler with names kept, days and d" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/ui.tsx, line: 132, why: "table rows are keyed by index although cells hold stateful components such as Sort and Act, so state can move to another row after a reload" }
+      - { file: src/parent/ParentArea.tsx, line: 73, why: "the effect leaves setLanguage out of its dependency list and explains it only with a comment" }
+      - { file: src/pages/Accounts.tsx, line: 16, why: "useCallback uses fail, which is made anew on every render, and does not list it as a dependency" }
+      - { file: src/staff/Instruments.tsx, line: 41, why: "a request started from onChange has no rejection handler, so a failed renewal is silent" }
+      - { file: src/ui.tsx, line: 12, why: "a failed load only sets data to undefined, so a screen shows nothing and no error state" }

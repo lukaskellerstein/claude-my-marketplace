@@ -1,0 +1,13 @@
+# S2-2: lockout by anyone who knows the email
+## right password, before any attack:
+{"id":"cca4b86b-5c32-49fc-8c84-bde3c7008302","email":"director-s22@example.test","name":"Dir","role":"director","language":"cs","family_id":null,"teacher_id":null} [200]
+## attacker sends 5 wrong passwords:
+{"code":"wrong_credentials","details":{}} [401]
+{"code":"wrong_credentials","details":{}} [401]
+{"code":"wrong_credentials","details":{}} [401]
+{"code":"wrong_credentials","details":{}} [401]
+{"code":"wrong_credentials","details":{}} [401]
+## the director now uses the RIGHT password:
+{"code":"too_many_attempts","details":{"seconds":30}} [429]
+{"code":"too_many_attempts","details":{"seconds":30}} [429]
+WRONG: the right password is refused with 429 because the lock check runs before the password check; the attacker only needs 5 bad posts per window to keep the director out.

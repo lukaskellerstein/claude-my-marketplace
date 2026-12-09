@@ -1,0 +1,18 @@
+unit: .
+findings:
+  - id: S5-1
+    severity: P2
+    kind: defect
+    title: Changing a group's time deletes the trial visitors and does not put them back
+    file: services/school/app/db/timetable.py
+    line: 579
+    when: a group has a future lesson with a trial visitor (participant without enrolment, from an application in trial_booked), and the office changes the group's time, teacher or room
+    effect: _remove deletes every participant of the replaced lessons; only enrolled members are added to the new lessons (lines 586-588), so the visitor loses the trial visit, the application's trial_lesson_id is set to NULL, and the place it held is freed
+  - id: S5-2
+    severity: P2
+    kind: defect
+    title: Putting a closed month back fails when a make-up booking points at a lesson of that month
+    file: services/school/app/domain/journal.py
+    line: 83
+    when: the backup contains a make-up booking whose original_id is a participant in the month that was closed after the backup, and apply_months runs after the restore
+    effect: delete(Participant) for the kept lessons breaks the foreign key makeup_booking.original_id (no cascade), so the restore of that month fails with an integrity error and the month is not put back

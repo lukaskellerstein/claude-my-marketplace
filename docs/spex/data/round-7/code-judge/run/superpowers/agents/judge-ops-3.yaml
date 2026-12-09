@@ -1,0 +1,24 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: e2e.py, line: 95, why: "needless generator wrapper around a plain loop over teachers" }
+      - { file: restore.sh, line: 11, why: "host hardcoded while backup.sh reads an env override; list of services repeated in both scripts" }
+  solid:
+    level: 4
+    reasons:
+      - { file: e2e.py, line: 66, why: "one module-level script mixes client, polling, mail reading and every scenario" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: e2e.py, line: 94, why: "three nested loops with repeated if offered/break to find a free slot need a second read" }
+      - { file: e2e.py, line: 117, why: "wait lambda uses a tuple trick for side effect then result; hard to decode" }
+      - { file: e2e.py, line: 127, why: "preview fetched twice inside one lambda with and-chaining" }
+  simple:
+    level: 4
+    reasons:
+      - { file: e2e.py, line: 95, why: "extra generator layer and brute force slot search nested loops" }
+  technologies:
+    level: 5
+    reasons: []

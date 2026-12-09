@@ -1,0 +1,31 @@
+unit: services/school
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/placement.py, line: 143, why: "the untouched-entry test (no mark and no note) is written again although lessons.py has _untouched for it" }
+      - { file: app/placement.py, line: 677, why: "the choice of lesson owner by group or enrolment is copied here, at line 235 and twice in lessons.py" }
+      - { file: app/api.py, line: 556, why: "the query that loads a year's prices as a course-to-amount dict repeats the one in _price_table" }
+      - { file: app/api.py, line: 221, why: "imports are mostly at module top but several handlers import sibling modules inside the function" }
+  solid:
+    level: 3
+    reasons:
+      - { file: app/api.py, line: 221, why: "the base router module calls up into lessons, which builds on its helpers, so the cycle is hidden by a local import" }
+      - { file: app/office_api.py, line: 17, why: "one router imports the private helper _found and shared types from another router module" }
+      - { file: app/office_api.py, line: 249, why: "the route handler holds the offer rules, the database write and the event payload together" }
+      - { file: app/lessons.py, line: 748, why: "one 999-line module does lesson reading, cancelling, marking, concert clashes, enrolment sync, billing events and month closing" }
+      - { file: app/timetable.py, line: 317, why: "the occupancy collector knows the rules of lessons, groups, offers, trials, make-ups, concerts and re-enrolments at once" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: app/timetable.py, line: 317, why: "_bookings is 198 lines with nested closures and many ignore flags, and needs more than one read" }
+      - { file: app/timetable.py, line: 603, why: "place takes about eighteen parameters whose interactions are explained only in a long docstring" }
+      - { file: app/placement.py, line: 1, why: "the module named placement changes and ends placements, while timetable.py calls itself the one placement module" }
+      - { file: app/lessons.py, line: 593, why: "_add_missing mixes date filtering, clash handling, row creation and group joining with inner functions" }
+      - { file: app/lessons.py, line: 815, why: "sync interleaves status changes, two date predicates, billing counts and three removal paths" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/timetable.py, line: 603, why: "many boolean and ignore options, including a tri-state concerts flag, pile every caller's case into one function" }
+      - { file: app/placement.py, line: 159, why: "_record takes the owner as keyword arguments and unpacks the column name by reflection where two plain ids would do" }
+  technologies: { level: 5, reasons: [] }

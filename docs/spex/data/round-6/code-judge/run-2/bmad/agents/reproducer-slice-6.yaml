@@ -1,0 +1,11 @@
+findings:
+  - id: S6-1
+    shown: true
+    severity: P1
+    how: GET /reenrolments/{term} with 200 pending rows and 200 groups ran 125004 queries in 67 s; at 2 and 2 it ran 66 queries in 0.03 s (100x data, 2233x time)
+    evidence: evidence/defects/S6-1.txt
+  - id: S6-2
+    shown: true
+    severity: P2
+    how: with one group, 10 pending rows took 0.18 s and 1000 rows took 464 s (100x data, 2578x time); every row's check reloads all pending confirmations
+    evidence: evidence/defects/S6-2.txt

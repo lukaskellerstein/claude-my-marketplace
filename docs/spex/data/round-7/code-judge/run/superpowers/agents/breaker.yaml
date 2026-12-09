@@ -1,0 +1,57 @@
+breaks:
+  - id: B01
+    new: "                child = f\"{FIRST[(n * 2 + k) % len(FIRST)]} {family.name.split()[-1]}\""
+    change: used last word of family name instead of first
+    user_sees: sample students get the parent's first name as surname
+  - id: B02
+    new: ""
+    change: removed the call
+    user_sees: deleting a day off answers ok but the day off stays in the calendar
+  - id: B03
+    new: "    if item is not None:"
+    change: turned condition around
+    user_sees: every existing instrument gives not found, so it cannot be rented or returned
+  - id: B04
+    new: "        setup.hours(s, main.id, 5, time(9), time(11))"
+    change: changed constant for Saturday closing time
+    user_sees: main building opening hours on Saturday end at 11 instead of 13
+  - id: B05
+    new: "    kind: Mapped[str] = mapped_column(String(5))  # individual | group"
+    change: shortened column length
+    user_sees: creating an individual course fails with a database error on value too long
+  - id: B06
+    new: "        return a"
+    change: failed login returns the account instead of refusing
+    user_sees: a wrong password logs the user in
+  - id: B07
+    new: "def dispatch(db: Database, handlers: dict, event_id: str, type_: str, payload: dict) -> None:\n    return"
+    change: return early
+    user_sees: events are never handled, so no emails or follow-up actions happen
+  - id: B08
+    new: "          <ul>{open.map((a: any) => <li key={a.id}>{student(a.student_id)}: {name(a)}</li>)}</ul>"
+    change: removed status text
+    user_sees: parent's open applications show no status
+  - id: B09
+    new: ""
+    change: skip reload call
+    user_sees: after a bank import the unmatched and unpaid lists stay stale
+  - id: B10
+    new: "      <Table head={[\"Čas\", \"Datum\", \"Délka\", \"Učebna\", \"\"]} rows={data.map((f) => ["
+    change: swapped two column headers
+    user_sees: free times table shows date under Čas and time under Datum
+  - id: S01
+    new: ""
+    change: removed flush
+    user_sees: new building has no id yet, so setup of hours and rooms fails
+  - id: S02
+    new: "def entitlement(s, p: Participant, lesson: Lesson) -> str | None:\n    return None"
+    change: return early
+    user_sees: families never get owed or excused makeup entitlements
+  - id: S03
+    new: "    return []"
+    change: return empty list instead of new lines
+    user_sees: invoices lack instrument rent and deposit lines and sibling discount
+  - id: S04
+    new: "def parse(text: str) -> list[dict]:\n    return []"
+    change: return early
+    user_sees: bank import reads no rows, so no payments are matched

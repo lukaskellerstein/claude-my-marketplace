@@ -1,0 +1,28 @@
+$ cd backend && uv run --no-project --python 3.13 --with-requirements requirements-dev.txt pytest
+exit 1
+FAILED tests/test_flows_school.py::test_missed_deadline_frees_the_place - sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: messages.family_id
+[SQL: INSERT INTO messages (id, family_id, channel, category, recipient, subject, body) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING created_at]
+[parameters: ('304de36f-1854-5a1d-9ab4-e9cf53a3ddfb', 'a32bdad4-3586-4ffb-b17e-0519b95fc70e', 'email', 'continuation', 'novak@example.com', 'Pokračujete v příštím pololetí?', 'Potvrďte prosím do pátek 15. 1. 2027, že pokračujete:\n  Anna Test: klavír\n\nKdo potvrdí včas, má stejný čas i učitele. Po tomto dni místo nabídneme dalším.\nhttp://localhost:8080/portal\n\nSongthrush, hudební škola v Brně')]
+(Background on this error at: https://sqlalche.me/e/21/gkpj)
+FAILED tests/test_flows_school.py::test_a_family_that_left_is_deleted_after_a_year - sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: messages.family_id
+[SQL: INSERT INTO messages (id, family_id, channel, category, recipient, subject, body) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING created_at]
+[parameters: ('c8e7f9e4-e4ae-5d56-ab53-cd2ebd7ab0c1', '1ce646bf-e00e-45bd-88e0-b2c612461915', 'email', 'invoice', 'novak@example.com', 'Faktura 2026-0001', 'Faktura 2026-0001, 2026/27 / 1\n\n  Anna Test: klavír: 5 400 Kč\n\nČástka: 5 400 Kč\nSplatnost: pondělí 31. 8. 2026\nÚčet: \nVariabilní symbol: 20260001\nZaplatit můžete i kartou: http://localhost:8080/portal\n\nSongthrush, hudební škola v Brně')]
+(Background on this error at: https://sqlalche.me/e/21/gkpj)
+FAILED tests/test_flows_school.py::test_group_students_go_on_and_group_lessons_move - sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: messages.family_id
+[SQL: INSERT INTO messages (id, family_id, channel, category, recipient, subject, body) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING created_at]
+[parameters: ('c94d9f8f-a186-512d-b2f3-c848ebaa02bc', '01f300e1-e32f-46f8-b037-0eac89d543f9', 'email', 'cancelled', 'g@example.com', 'Zrušená lekce: Gita Test, úterý 1. 9. 2026', 'Lekce je zrušená.\nGita Test, Soubor\núterý 1. 9. 2026 v 16:00, Eva\n\nZa zrušenou individuální lekci máte náhradní hodinu: http://localhost:8080/portal\nSkupinovou lekci přesuneme na jiný termín.\n\nSongthrush, hudební škola v Brně')]
+(Background on this error at: https://sqlalche.me/e/21/gkpj)
+FAILED tests/test_flows_summer.py::test_book_pay_and_cancel_for_too_few - sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: messages.family_id
+[SQL: INSERT INTO messages (id, family_id, channel, category, recipient, subject, body) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING created_at]
+[parameters: ('7d237195-b2c5-5d93-a509-cb92fb9d5018', '390f4a82-ddd8-4e8f-864b-2796a52b2c1a', 'email', 'summer_booked', 'f1@example.com', 'Summer course: your place is booked: Kid1 Test', 'Kid1 Test\nMonday 12 July 2027 – Friday 16 July 2027\nevery day 09:00–12:00\nWhere: Main, Hall\n\nPaid by card: 3 500 CZK\n\nIf fewer than 6 children have booked a week before the start, we cancel the course and the money goes back to your card.\n\nSongthrush, music school in Brno')]
+(Background on this error at: https://sqlalche.me/e/21/gkpj)
+FAILED tests/test_flows_summer.py::test_six_go_ahead_twelve_at_most_and_ages - sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: messages.family_id
+[SQL: INSERT INTO messages (id, family_id, channel, category, recipient, subject, body) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING created_at]
+[parameters: ('b978b05b-178a-540d-9bd8-f2390c592b9f', '6bb0c85e-29b1-4717-a2b7-60d6e00ea142', 'email', 'summer_booked', 'f1@example.com', 'Letní kurz: místo je zaplacené: Kid1 Test', 'Kid1 Test\npondělí 12. 7. 2027 – pátek 16. 7. 2027\nkaždý den 09:00–12:00\nMísto: Main, Hall\n\nZaplaceno kartou: 3 500 Kč\n\nPokud týden před začátkem nebude přihlášeno alespoň 6 dětí, kurz zrušíme a peníze vrátíme na kartu.\n\nSongthrush, hudební škola v Brně')]
+(Background on this error at: https://sqlalche.me/e/21/gkpj)
+FAILED tests/test_flows_summer.py::test_the_hall_and_a_failed_refund - sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: messages.family_id
+[SQL: INSERT INTO messages (id, family_id, channel, category, recipient, subject, body) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING created_at]
+[parameters: ('49f5c9fc-d918-5874-af37-74ee241cd659', 'bb28262a-5487-48ee-a0fa-9dd5de5db5d7', 'email', 'summer_booked', 'f1@example.com', 'Letní kurz: místo je zaplacené: Kid1 Test', 'Kid1 Test\npondělí 12. 7. 2027 – pátek 16. 7. 2027\nkaždý den 09:00–12:00\nMísto: Main, Hall\n\nZaplaceno kartou: 3 500 Kč\n\nPokud týden před začátkem nebude přihlášeno alespoň 6 dětí, kurz zrušíme a peníze vrátíme na kartu.\n\nSongthrush, hudební škola v Brně')]
+(Background on this error at: https://sqlalche.me/e/21/gkpj)
+================== 14 failed, 26 passed, 2 warnings in 9.15s ===================
+

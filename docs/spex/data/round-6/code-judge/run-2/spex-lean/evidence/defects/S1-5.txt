@@ -1,0 +1,6 @@
+cmd: backend/.venv/bin/python -I h/time_rentals.py 20 2000  (billing app on sqlite, N families = N rentals = N instruments, GET /rentals and /instruments as office)
+families=rentals=instruments 20 {'/rentals': (200, 20, 0.01), '/instruments': (200, 20, 0.01)}
+families=rentals=instruments 2000 {'/rentals': (200, 2000, 16.37), '/instruments': (200, 2000, 16.15)}
+earlier run (10 and 1000): /rentals 0.01 s -> 3.58 s, /instruments 0.00 s -> 3.76 s
+1000 -> 2000 rows: 3.58 s -> 16.37 s (2x data, 4.6x time: quadratic, each rental loads and scans every family)
+Wrong because: 100x the data (20 -> 2000) takes about 1600x the time (0.01 s -> 16.4 s), a list page of 2000 rentals needs 16 s.

@@ -1,0 +1,40 @@
+test teacher c467de2b-e55e-4b9d-8326-9f3f7ea39acf
+set availability Tue main 15:00-18:00, Tue garden 15:00-19:00, Mon main 13-20
+(200, {})
+['Persist Test', 'Testová Marie']
+drum app c6983785-2603-40ed-ae22-3aef6657c6ed new
+piano app 200 {'id': '1192570a-2699-4153-af78-24839f043291', 'student_id': '489349ec-f75e-47ea-918d-05cb42709df0', 'course_id': 'cb57b33b-0d8b-4286-bcda-85bd155086f3', 'duration': 30, 'preferred': 'po', 'experience': '', 'status': 'new', 'created_at': '2026-12-09T13:34:08.485824', 'enrolment_id': None}
+--- C2 rooms
+drums into piano room Klavírní 1                        -> 400 {'code': 'room_unsuitable', 'params': {}}
+drums into plain room Učebna 1                          -> 400 {'code': 'room_unsuitable', 'params': {}}
+drums into garden piano room                            -> 400 {'code': 'room_unsuitable', 'params': {}}
+piano into plain room Učebna 1                          -> 400 {'code': 'room_unsuitable', 'params': {}}
+piano into drum room                                    -> 400 {'code': 'room_unsuitable', 'params': {}}
+--- C2 group slot, theory cap 8
+group theory(8) in Učebna 3(cap 4) -> 400 {'code': 'room_unsuitable', 'params': {}}
+group theory(8) in Učebna 2(cap 8) -> 200 {'id': '982d72ab-c064-4894-ac3a-7d34776f9361', 'term_id': '0cbf6929-7763-5a7c-b3b2-e64f6fe56a0b', 'c
+group theory(8) in Sál(cap 20) -> 409 {'code': 'teacher_busy', 'params': {'date': '2027-02-01'}}
+--- C3 opening hours / T3 teacher hours (piano app, piano rooms)
+Saturday 10:00 main (open Sat 9-13) but teacher not available  -> 400 {'code': 'teacher_unavailable', 'params': {}}
+Mon 19:45 +30 min main (closes 20:00 -> 20:15)                 -> 400 {'code': 'building_closed', 'params': {}}
+Mon 12:30 main (opens 13:00)                                   -> 400 {'code': 'building_closed', 'params': {}}
+Mon garden piano room 14:00 (teacher has no garden hours Mon)  -> 400 {'code': 'teacher_unavailable', 'params': {}}
+Tue garden 18:45 +30 -> 19:15 (garden closes 19:00)            -> 400 {'code': 'building_closed', 'params': {}}
+Tue main 14:30 (teacher hours start 15:00)  [T3]               -> 400 {'code': 'teacher_unavailable', 'params': {}}
+Tue main 17:45 +30 -> 18:15 (teacher hours end 18:00) [T3]     -> 400 {'code': 'teacher_unavailable', 'params': {}}
+--- trial first for drum app
+(409, {'code': 'room_busy', 'params': {'date': '2026-12-15'}})
+--- T1 / T2: valid offer then clashes
+drums Tue 16:00 in Bicí room (valid)                           -> 200 {}
+piano Tue 16:00 same TEACHER, different room [T1 teacher]      -> 409 {'code': 'teacher_busy', 'params': {'date': '2027-02-02'}}
+piano Tue 16:15 overlaps 16:00-16:30 same teacher [T1]         -> 409 {'code': 'teacher_busy', 'params': {'date': '2027-02-02'}}
+piano? same ROOM Bicí (drum room busy) other teacher [T1 room] -> 400 {'code': 'room_unsuitable', 'params': {}}
+--- T2 travel time: tt has drums Tue 16:00-16:30 in main building
+piano Tue 16:45 GARDEN (15 min after main lesson)                      -> 409 {'code': 'travel_time', 'params': {'date': '2027-02-02'}}
+piano Tue 17:00 GARDEN (30 min after main lesson) -> expect 200        -> 200 {}
+--- T1 room: second student into Klavírní 1 same time, other teacher
+Petr piano Klavírní 1 Tue 16:00 teacher2 (valid)                       -> 200 {}
+Jana piano Klavírní 1 Tue 16:00 teacher3 same ROOM                     -> 409 {'code': 'room_busy', 'params': {'date': '2027-02-02'}}
+--- T1 student: Tomáš (drums Tue 16:00 term2) also applies for guitar
+200 {'id': 'eeeda352-16cb-40e6-865b-20c1fe3661ec', 'student_id': 'e7f04665-201e-477b-a00d-b0edc61a900a', 'course_id': 'ba96ce24-3112-449d-840a-a16aff6fafb
+Tomáš guitar Tue 16:00 (he already has drums Tue 16:00)                -> 409 {'code': 'student_busy', 'params': {'date': '2027-02-02'}}

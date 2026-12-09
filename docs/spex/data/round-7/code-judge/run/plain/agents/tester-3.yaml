@@ -1,0 +1,26 @@
+tester: 3
+items:
+  - id: S1
+    result: pass
+    observed: 'docker compose ps (project cj7plain) lists separate containers: gateway (serves the web UI), identity, school, billing, messages, nats, identity-db, school-db, billing-db, messages-db (PostgreSQL), plus backup and a finished init; all Up/healthy'
+    evidence: evidence/asked/t3-S1.txt
+  - id: S7
+    result: pass
+    observed: 'docker compose down (volumes kept) then up -d --wait: before and after both 1373 lessons, 46 families, 43 invoices (last 2026-0043), 75 accounts, 277 messages'
+    evidence: evidence/asked/t3-S7.txt
+  - id: S9
+    result: pass
+    observed: './songthrush backup made backups/2026-12-09_164855 with identity, school, billing, messages .dump files; I added a marker row, ran ./songthrush restore 2026-12-09_164855 --yes, the marker was gone, counts equal, web 200 (a before-restore safety copy was also made)'
+    evidence: evidence/asked/t3-S9.txt
+  - id: B1
+    result: fail
+    observed: 'Numbers run 2026-0001..0043 with due = issue date + 14 days, but nothing issues invoices two weeks before the term: /office/invoicing only shows the suggested date 18. 8. 2026 and the office must press Vystavit; issue() dates the invoice with today (invoicing.py:161-173) and daily() issues nothing. For term 1 (now 9 Dec 2026) the invoices are still unissued/manual'
+    evidence: evidence/asked/t3-B1.png
+  - id: B4
+    result: pass
+    observed: 'No term has ended on 9 Dec 2026, so not visible live. I ran pytest test_flows_money.py -k "money_back or teachers_pay" in-process: 2 passed (money back as a refund line on the next invoice when a teacher-cancelled lesson has no make-up by the end of term); refunds_owed requires Term.end_date < today and no make-up'
+    evidence: evidence/asked/t3-B4.txt
+  - id: X1
+    result: pass
+    observed: 'As teacher Pavel Dolezal I cancelled today lesson (Zruseno ucitelem): a new email .eml and a new sms .txt appeared in outbox at once; refund after term end shown by in-process test only; pay.py:41 skips cancelled lessons'
+    evidence: evidence/asked/t3-X1.png

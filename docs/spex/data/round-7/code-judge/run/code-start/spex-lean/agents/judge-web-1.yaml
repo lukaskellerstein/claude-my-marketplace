@@ -1,0 +1,23 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/staff/Timetable.tsx, line: 67, why: "staff screens hardcode Czech strings while App and parent screens use t() keys: two styles" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/staff/Timetable.tsx, line: 48, why: "Timetable does week view, lesson detail, placement, groups and slot list in one component" }
+      - { file: src/staff/Setup.tsx, line: 51, why: "opening-hours merge logic sits inside an onSubmit in the view" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/staff/Timetable.tsx, line: 114, why: "dense inline field filtering and mapping needs a second read" }
+      - { file: src/ui.tsx, line: 23, why: "error key lookup through cs.json string keys is indirect" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/ui.tsx, line: 25, why: "error text resolved by probing parent. and staff. keys in the locale file" }
+  technologies:
+    level: 5
+    reasons: []

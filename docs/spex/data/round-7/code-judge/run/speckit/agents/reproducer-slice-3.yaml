@@ -1,0 +1,6 @@
+findings:
+  - id: S3-1
+    shown: true
+    severity: P2
+    how: 200 writes take 0.03s, 2000 take 1.33s, 20000 take 93.9s; per-write glob over the whole folder makes it quadratic
+    evidence: evidence/defects/S3-1.txt

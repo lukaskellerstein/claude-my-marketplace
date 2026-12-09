@@ -1,0 +1,10 @@
+cmd: uv run python -m pytest -s h/test_s31.py (family with 1 student, 1 application declined now; retention.purge)
+families before: [1]
+families after purge: []
+students after: []
+            print("families before:", db.scalars(select(Family.id)).all())
+            print("families after purge:", db.scalars(select(Family.id)).all())
+            print("students after:", db.scalars(select(Student.id)).all())
+E           AssertionError: family deleted the same day its application was declined
+../../evidence/defects/h/test_s31.py:21: AssertionError
+WRONG: family and student deleted the same day the only application was declined; spec says one year after last application.

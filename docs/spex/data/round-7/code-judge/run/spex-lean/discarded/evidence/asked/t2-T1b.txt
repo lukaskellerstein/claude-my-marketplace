@@ -1,0 +1,33 @@
+57 [('a12247e8-f9b6-4a28-a33a-b608d5ca29e0', 'Šimon'), ('ca69a36e-24a4-4d1a-a7e3-a305ae9ea068', 'Tereza')]
+C2 rooms
+drums in Ucebna 5 (not drum room) -> 422 {"detail": "needs_drum_room"}
+piano in Ucebna 5 (no piano) -> 422 {"detail": "needs_piano"}
+drums in drum room -> 201 {"id": "86f6b22f-e42e-45a2-98cc-b93d7193a3b3", "student_id": "d594b0cd-6a22-41d5-a1b6-1a75e81e86b6", "student": "Viktorie Blažek", "slot_id"
+piano in piano room -> 201 {"id": "1f3e96ea-4b61-43b2-92ed-ed0248bd09e6", "student_id": "93c32a88-d467-4da1-a240-a8d6ced30f1b", "student": "Ella Brown", "slot_id": "8d
+C3/T3 hours
+Sat 15:00 main (closes 13:00) -> 422 {"detail": "outside_opening_hours"}
+Mon 12:30 main (opens 13:00) -> 422 {"detail": "outside_opening_hours"}
+Mon 19:45 +30min (ends 20:15) -> 422 {"detail": "outside_opening_hours"}
+garden Fri (garden Mon-Thu) -> 422 {"detail": "outside_opening_hours"}
+garden Mon 13:30 (opens 14:00) -> 422 {"detail": "outside_opening_hours"}
+Jan Urban (garden-only teacher) in main Mon 15:00 -> 422 {"detail": "teacher_does_not_teach"}
+T1 clashes
+same room same time, other teacher -> 422 {"detail": "room_busy"}
+same teacher other room same time -> 422 {"detail": "teacher_busy"}
+T2 buildings
+main Tue 16:00 -> 422 {"detail": "outside_teacher_hours"}
+garden Tue 16:30 (gap 0) -> 201 {"id": "10675cba-4c88-4a2c-94da-5ba19fea4bc4", "student_id": "aa54f731-4f97-47ec-ad34-eadb8d2b8672", "student": "Viktorie Kowalski", "slot_i
+garden Tue 16:59 (gap 29) -> 422 {"detail": "teacher_busy"}
+garden Tue 17:00 (gap 30) -> 201 {"id": "55cabc99-8bca-473c-901a-c135171cb01f", "student_id": "ebc57a36-b61d-449a-a952-a7003fac214a", "student": "Lukáš Král", "slot_id": "12
+student in 2 places at once: same student, other teacher, same time as Anna Fiala Tue 19:00 piano
+first -> 201 {"id": "6f3d1b55-a7ce-4f6a-b238-9cf4dac66ad9", "student_id": "a12247e8-f9b6-4a28-a33a-b608d5ca29e0", "student": "Šimon Bartoš", "slot_id": "
+same student, other course/teacher same time -> 422 {"detail": "outside_teacher_hours"}
+group room capacity: theory1 slot in Ucebna 1 holds 5, limit 10
+1
+ join 1 201 {"id": "47d8fb8e-12e0-44e8-9c87-488b00258dac", "student_id": "01c395df-8a5e-4b0a-bad5-ad00
+ join 2 422 {"detail": "age_out_of_range"}
+ join 3 201 {"id": "afab3514-b19b-40e6-a57f-51b6fccfac70", "student_id": "0c2dd76f-78a9-43a8-8910-41db
+ join 4 201 {"id": "b8badae8-4a14-4fad-9eb4-b5f979bd0cf3", "student_id": "aa54f731-4f97-47ec-ad34-eadb
+ join 5 201 {"id": "908d4887-be57-4d60-9acb-3bdb4469b639", "student_id": "8b14af54-0271-4279-b97f-8207
+ join 6 422 {"detail": "age_out_of_range"}
+ join 7 201 {"id": "45db4e82-7573-4215-9c58-d90ae6b5b9a1", "student_id": "ddadd549-3772-4683-9c9f-faca

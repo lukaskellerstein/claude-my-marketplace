@@ -1,0 +1,26 @@
+unit: .
+findings:
+  - id: S2-1
+    severity: P2
+    kind: slow
+    title: Each family's credit lookup sums every credit use of the whole school
+    file: services/billing/app/invoicing.py
+    line: 140
+    when: the school has many families and many credit uses; call GET preview for a term, or issue a term, with many families that each have something to charge
+    effect: waiting_credits(session, family_id) runs a GROUP BY over all of credit_uses (not filtered by family) and is called once per family in _plan_family, so cost is families x credit uses; 100x the data costs about 10000x the time for preview, issue and the credits page
+  - id: S2-2
+    severity: P2
+    kind: slow
+    title: The credits page plans every term ever, each scanning all rentals and deposit lines
+    file: services/billing/app/invoicing.py
+    line: 658
+    when: open the office credits list (credit_rows) after many terms and rentals exist
+    effect: _families_to_invoice calls plan_term for every term, and each plan_term runs rentals_due, which reads all rentals and all deposit and rent lines of every term, plus per-family queries; terms x rentals grows 10000x for 100x data, so the page gets very slow
+  - id: S2-3
+    severity: P2
+    kind: slow
+    title: Every export or erasure reads the names of all other families
+    file: services/billing/app/privacy.py
+    line: 119
+    when: an erasure event or export arrives for a family while many families, invoices, enrolments and rentals exist; many erasures in a row (a yearly clean-up of left families)
+    effect: bank_rows_of calls _names(own=False), which loads every other family's, invoice's, enrolment's, rental's and invoice line's names and builds a set, once per erased family; N erasures cost N x data size, 10000x for 100x data, all while holding the global billing:money lock

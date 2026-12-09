@@ -1,0 +1,18 @@
+unit: .
+findings:
+  - id: S1-1
+    severity: P2
+    kind: security
+    title: Sign-in link endpoint has no limit, so anyone can flood a parent with emails
+    file: backend/songthrush/identity/api.py
+    line: 101
+    when: an unsigned-in caller posts /api/identity/parent-link with a known parent email 200 times in a loop
+    effect: each call saves a login link and publishes a message request, so the parent gets 200 emails; /login has no attempt limit either
+  - id: S1-2
+    severity: P2
+    kind: defect
+    title: Money above what the chosen invoices ask is lost when the office assigns a payment
+    file: backend/songthrush/billing/payments.py
+    line: 171
+    when: a bank payment of 5000 CZK is assigned by hand to one invoice that still asks 3000 CZK
+    effect: the payment becomes "assigned" and 3000 is allocated; the other 2000 is recorded nowhere, so it is not on the to-sort list, not owed back, and not credited to the family

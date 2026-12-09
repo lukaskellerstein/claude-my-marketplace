@@ -1,0 +1,25 @@
+unit: services/billing
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: migrations/versions/billing_invoices.py, line: 18, why: "auto-generated Alembic comment left in the migration" }
+      - { file: app/main.py, line: 60, why: "module-level mutable DIRECTORY set as a side effect of import" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/domain/invoicing.py, line: 188, why: "issue builds the snapshot, writes rows, updates credit, journals and publishes in one function" }
+      - { file: app/api/invoices.py, line: 140, why: "the endpoint runs transactions and decides when to issue an additional invoice, which is domain logic" }
+      - { file: app/domain/journal.py, line: 97, why: "apply restores invoices, credit notes and months in one function" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/domain/journal.py, line: 97, why: "long apply function with nested loops needs a second read" }
+      - { file: app/domain/invoicing.py, line: 45, why: "a tuple of five mixed values is hard to follow" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/domain/journal.py, line: 1, why: "a separate file journal on top of the database is heavy machinery" }
+  technologies:
+    level: 5
+    reasons: []

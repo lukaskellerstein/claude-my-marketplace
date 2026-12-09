@@ -1,0 +1,11 @@
+command: backend/.venv/bin/python -m pytest /Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/spex-lean/evidence/defects/repro_slice2.py -s -k s2_3  (in-process test harness of the tree; helper file in evidence)
+output:
+../../../../../../../../../tmp/cjrepro ATTEMPT 1 handler raised ValueError Header values may not contain linefeed or carriage return characters
+ATTEMPT 2 handler raised ValueError Header values may not contain linefeed or carriage return characters
+ATTEMPT 3 handler raised ValueError Header values may not contain linefeed or carriage return characters
+EMAILS SENT 0
+LATER flush raised ValueError Header values may not contain linefeed or carriage return characters
+EMAILS SENT after normal broadcast 0 []
+.
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+WHY WRONG: A newline in the broadcast subject makes the send raise ValueError on every redelivery; zero emails go out, also a later normal broadcast is stuck behind it.

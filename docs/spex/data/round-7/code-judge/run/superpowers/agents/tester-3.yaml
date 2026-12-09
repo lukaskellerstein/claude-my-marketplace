@@ -1,0 +1,6 @@
+tester: 3
+items:
+  - id: S3
+    result: fail
+    observed: 'Event list with names, fields and producer exists only in plan docs (docs/superpowers/plans/2026-12-03-songthrush.md l.43-58, summer plan l.22-29). It is incomplete: place.offered, lesson.cancelled, makeup.booked have "..." instead of fields, and signin.link_requested is written {email, link} but the code (backend/st_identity/service.py:123) sends family_id, email, language, link. No contract in code or shipped docs; events.py emit() takes any dict.'
+    evidence: evidence/asked/t3-S3.txt

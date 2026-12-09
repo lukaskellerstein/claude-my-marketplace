@@ -1,0 +1,9 @@
+family 04 makeup_blocked: True
+office list: [('Oliver Smith', 'pending', True), ('Oliver Smith', 'pending', True), ('Grace Smith', 'pending', True), ('Grace Smith', 'pending', True)]
+parent confirm (30 days late) -> (409, {'detail': {'code': 'unpaid_next_term', 'params': {}}})
+office confirm -> (409, {'detail': {'code': 'unpaid_next_term', 'params': {}}})
+2026-0005 20330
+bank import: (200, {'paid': 1, 'to_sort': 0, 'already_loaded': 0, 'outgoing': 0})
+office list: [('Oliver Smith', 'pending', False), ('Oliver Smith', 'pending', False), ('Grace Smith', 'pending', False), ('Grace Smith', 'pending', False)]
+parent confirm after paying -> (200, {})
+office list: [('Oliver Smith', 'confirmed', False), ('Oliver Smith', 'pending', False), ('Grace Smith', 'pending', False), ('Grace Smith', 'pending', False)]

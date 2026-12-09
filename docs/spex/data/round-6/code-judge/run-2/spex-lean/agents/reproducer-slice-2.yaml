@@ -1,0 +1,21 @@
+findings:
+  - id: S2-1
+    shown: true
+    severity: P2
+    how: September closed, ill range 26 Sep to 3 Oct gives 422 month_closed and the 3 Oct lesson stays planned
+    evidence: evidence/defects/S2-1.txt
+  - id: S2-2
+    shown: true
+    severity: P2
+    how: PUT /families with a student id and no photo_consent turns a stored True into None
+    evidence: evidence/defects/S2-2.txt
+  - id: S2-3
+    shown: true
+    severity: P2
+    how: broadcast subject "Hello\nBcc: x" makes the email handler raise ValueError on every redelivery, 0 emails sent, a later normal broadcast also not sent
+    evidence: evidence/defects/S2-3.txt
+  - id: S2-4
+    shown: true
+    severity: P2
+    how: PUT /families swapping two parents' emails returns 500 (unique constraint)
+    evidence: evidence/defects/S2-4.txt

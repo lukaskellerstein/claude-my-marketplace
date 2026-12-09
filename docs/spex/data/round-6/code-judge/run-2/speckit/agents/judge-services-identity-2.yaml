@@ -1,0 +1,30 @@
+unit: services/identity
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/adapters/__init__.py, line: 1, why: "the adapters package holds no module and nothing in this service imports it" }
+      - { file: app/jobs/__init__.py, line: 1, why: "the jobs package is empty; the one job, purge, lives in app/main.py" }
+      - { file: app/api/accounts.py, line: 83, why: "the statement that ends all sessions of an account is repeated here, at line 97 and in app/cli/director.py" }
+      - { file: app/cli/director.py, line: 21, why: "the lookup of a staff account by email is written again, as in auth.py, accounts.py and sample_data.py" }
+      - { file: migrations/versions/identity_core.py, line: 18, why: "the generator's 'please adjust' comments were left in the migration" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/api/auth.py, line: 108, why: "the route handler also holds the lockout flow, account lookup, attempt recording and transaction handling" }
+      - { file: app/api/accounts.py, line: 10, why: "account management depends on the sign-in router module only to get the account serializer" }
+      - { file: app/db/links.py, line: 29, why: "a module of the db package also builds the sign-in URL and publishes an event" }
+      - { file: app/main.py, line: 43, why: "the composition root rewrites the outbox table itself, so it knows the insides of event storage" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/api/auth.py, line: 33, why: "Me is the name of the request body that changes language and password, while me() returns something else" }
+      - { file: app/api/auth.py, line: 96, why: "the reader must go to app/main.py to learn that the hook on app.state is applications.confirmed" }
+      - { file: app/api/auth.py, line: 39, why: "the name public does not say that it turns an account into a response dictionary" }
+      - { file: app/api/accounts.py, line: 37, why: "the name target does not say that it loads an account and checks the right to manage it" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/main.py, line: 57, why: "a replaceable hook on app.state has only one value ever; a direct call to applications.confirmed would do" }
+      - { file: app/api/auth.py, line: 97, why: "the check that the hook exists guards a case that never happens, since build always sets it" }
+  technologies: { level: 5, reasons: [] }

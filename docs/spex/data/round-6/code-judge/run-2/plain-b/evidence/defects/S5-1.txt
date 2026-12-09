@@ -1,0 +1,6 @@
+Could not sign in to the running product (no known staff password; docker not reachable), so the page's exact handler
+(clean/web/src/pages/Password.tsx:29, setCustomValidity only on the confirm field's change) was run in a real browser (Chromium via playwright, form with the same two inputs, required+minlength=10).
+Steps: new="abcdefghij1", confirm="different-value" -> form.checkValidity()=false, message "Hesla se neshodují."
+Then edit the "new" field to "different-value" so both match -> form.checkValidity()=false, confirm.validationMessage still "Hesla se neshodují." (values equal: true)
+Why wrong: the confirm field keeps its stale custom error after the passwords match, so the browser blocks submit until the user retypes the confirm field.
+Note: reproduced the code's logic in a standalone form, not through the product's UI.

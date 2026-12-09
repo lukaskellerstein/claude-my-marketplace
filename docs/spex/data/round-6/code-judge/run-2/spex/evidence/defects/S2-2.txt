@@ -1,0 +1,6 @@
+cmd: pytest evidence/defects/h/test_s2.py -s (service test on the real app, SQLite)
+teacher marks Monday lesson attended; office cancels teacher's days 2030-09-02..03 in open month
+......BEFORE marks: {1: ('attended', '')} status: planned
+cancel range incl. yesterday: 200 {'lessons': 1}
+AFTER marks: {1: ('cancelled_teacher', '')} status: cancelled_teacher
+WRONG: the attended mark of a lesson that took place was overwritten by cancelled_teacher and the lesson became cancelled.

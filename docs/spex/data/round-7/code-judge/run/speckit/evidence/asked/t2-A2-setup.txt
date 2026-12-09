@@ -1,0 +1,37 @@
+$ ./songthrush create-director director@t2.example
+/usr/local/lib/python3.13/getpass.py:90: GetPassWarning: Can not control echo on the terminal.
+  passwd = fallback_getpass(prompt, stream)
+Warning: Password input may be echoed.
+New password: Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/getpass.py", line 68, in unix_getpass
+    old = termios.tcgetattr(fd)     # a copy to save
+termios.error: (25, 'Inappropriate ioctl for device')
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/service/app/cli/director.py", line 58, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/service/app/cli/director.py", line 46, in main
+    password = os.environ.get("DIRECTOR_PASSWORD") or getpass.getpass("New password: ")
+                                                      ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/getpass.py", line 90, in unix_getpass
+    passwd = fallback_getpass(prompt, stream)
+  File "/usr/local/lib/python3.13/getpass.py", line 126, in fallback_getpass
+    return _raw_input(prompt, stream)
+  File "/usr/local/lib/python3.13/getpass.py", line 148, in _raw_input
+    raise EOFError
+EOFError
+exit=1
+$ printf "pw
+pw
+" | docker compose exec -T identity python -m app.cli.director director@t2.example  (what ./songthrush create-director runs, without a terminal)
+/usr/local/lib/python3.13/getpass.py:90: GetPassWarning: Can not control echo on the terminal.
+  passwd = fallback_getpass(prompt, stream)
+Warning: Password input may be echoed.
+New password: 
+Director account created.
+exit=0

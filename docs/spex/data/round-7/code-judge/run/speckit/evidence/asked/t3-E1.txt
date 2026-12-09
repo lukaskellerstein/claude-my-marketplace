@@ -1,0 +1,57 @@
+== outbox email kinds (file-name prefix) and counts:
+   2 announcement
+  17 cancelled
+  47 invoice
+   3 makeup
+   1 offer
+  41 reminder
+  39 signin
+   3 summer-booked
+   3 summer-cancelled
+== sms files:        3
+
+#### offer: 2026-12-09_offer-bcb172ee-619e-4826-9ce4-7aa712abc63d-mia.parent-test.example.eml
+To: mia.parent@test.example
+Subject: Nabídka místa pro dítě Mia Nováková
+Dobrý den,
+
+nabízíme místo v kurzu Klavír 30 min: pondělí v 16:00, učí Eva Veselý.
+
+Přijměte nebo odmítněte ji po přihlášení na
+http://localhost:4733
+
+#### invoice: 2027-02-01_invoice-2027-0003-family25-sample.example.test.eml
+To: family25@sample.example.test
+Subject: Invoice 2027-0003
+Hello,
+
+we have issued invoice 2027-0003 for 12920 CZK, due 15. 2. 2027. Variable symbol: 20270003.
+See it, and pay by card, after signing in at
+http://localhost:4733/invoices
+
+#### reminder: 2026-12-30_reminder-2026-0042-family29-sample.example.test.eml
+To: family29@sample.example.test
+Subject: Upomínka: faktura 2026-0042
+Dobrý den,
+
+faktura 2026-0042 byla splatná 23. 12. 2026 a zbývá zaplatit 10200 Kč. Variabilní symbol: 20260042.
+http://localhost:4733/invoices
+
+#### cancelled: 2026-12-14_cancelled-5794f78d-2051-417e-9056-0de65468db62-e15eb0d7-b1a6-454a-b392-f1386dc463a1-mia.parent-test.example.eml
+To: mia.parent@test.example
+Subject: Zrušená hodina
+Dobrý den,
+
+tyto hodiny se nekonají:
+
+Mia Nováková: Klavír 30 min, 14. 12. 2026 16:00, Eva Veselý
+
+#### makeup: 2027-01-22_makeup-dab5eea2-ca58-4303-bb9c-7ab747407ad3-family16-sample.example.test.eml
+To: family16@sample.example.test
+Subject: Náhradní hodina rezervována
+Dobrý den,
+
+Anna Hájek 16 má náhradní hodinu (Zpěv 60 min) 25. 1. 2027 v 18:00, učí Hana Horák.
+
+#### makeup booked by family16 this run:
+2027-01-22_makeup-dab5eea2-ca58-4303-bb9c-7ab747407ad3-family16-sample.example.test.eml

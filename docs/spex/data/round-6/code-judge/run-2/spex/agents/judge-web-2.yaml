@@ -1,0 +1,38 @@
+unit: web
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: src/pages/Payments.tsx, line: 46, why: "the czech date formatter is copied here and again in Invoices, SchoolYears, NextTerm and Numbers, with near variants elsewhere" }
+      - { file: src/pages/Accounts.tsx, line: 54, why: "the same form field binding helper is rewritten in Accounts, Buildings, Applications, Timetable, Cancellations, Courses and other pages" }
+      - { file: src/pages/Accounts.tsx, line: 35, why: "run, error and notice handling copies what the useData hook already does" }
+      - { file: src/pages/Cancellations.tsx, line: 23, why: "the Rooms type is declared again as in Concerts, and the same building and room option mapping is repeated across pages" }
+      - { file: src/pages/Buildings.tsx, line: 23, why: "a second Building interface beside the exported one in HoursForm" }
+      - { file: package.json, line: 1, why: "the dependency @mantine/hooks is declared and no file uses it" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/pages/Timetable.tsx, line: 229, why: "LessonForm holds form state, student selection, request body building, save, delete and all the markup in one 182 line function" }
+      - { file: src/pages/Timetable.tsx, line: 7, why: "shared domain types are taken from other page and form components, so pages depend on each other's insides" }
+      - { file: src/pages/Applications.tsx, line: 77, why: "the page reloads a second list by running an empty action on its hook, relying on how useData works inside" }
+      - { file: src/pages/Payments.tsx, line: 67, why: "refreshing other lists is done through empty actions, because the data hook offers no reload of its own" }
+      - { file: src/pages/Accounts.tsx, line: 23, why: "the component does its own loading and mutation handling instead of using the shared data hook" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/pages/Rentals.tsx, line: 40, why: "a function named years formats one term's school year label" }
+      - { file: src/pages/Rentals.tsx, line: 205, why: "the component name Out does not say it is the return form of a rented instrument" }
+      - { file: src/pages/Invoices.tsx, line: 77, why: "reloading is written as running an empty action with a loaded notice, which needs a second read" }
+      - { file: src/pages/Timetable.tsx, line: 239, why: "the course is encoded in one string with a nested ternary and later split apart into kind and id" }
+      - { file: src/pages/Rentals.tsx, line: 116, why: "long one line JSX attributes break the style of the other pages and are hard to scan" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/pages/Accounts.tsx, line: 18, why: "four pieces of state and a fetch effect could be replaced by the existing useData hook" }
+      - { file: src/pages/Prices.tsx, line: 63, why: "PriceForm takes a label prop that its one use here fills with the plain save text, and a nested Page serves only as a sub heading" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/pages/Concerts.tsx, line: 92, why: "rows that can be removed are keyed by their index, which React docs advise against" }
+      - { file: src/pages/SchoolYears.tsx, line: 105, why: "removable break rows use the array index as key" }
+      - { file: src/pages/Timetable.tsx, line: 199, why: "translation keys are built from strings and cast with as Key, which switches off the type check on keys" }

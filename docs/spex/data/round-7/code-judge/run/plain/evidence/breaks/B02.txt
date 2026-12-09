@@ -1,0 +1,28 @@
+$ cd backend && uv run --no-project --python 3.13 --with-requirements requirements-dev.txt pytest
+exit 1
+        assert not w.events_of("billing.reminder.due")
+        daily(date.fromordinal(due.toordinal() + 7))
+        daily(date.fromordinal(due.toordinal() + 8))
+        assert len(w.events_of("billing.reminder.due")) == 1
+>       assert not w.events_of("billing.family.blocked")
+E       AssertionError: assert not [{'family_id': 'f6dd5ea4-f4eb-497d-a886-33dee0bcc237', 'blocked': True}]
+E        +  where [{'family_id': 'f6dd5ea4-f4eb-497d-a886-33dee0bcc237', 'blocked': True}] = events_of('billing.family.blocked')
+E        +    where events_of = <world.World object at 0x10bca4f50>.events_of
+
+tests/test_flows_money.py:103: AssertionError
+=============================== warnings summary ===============================
+../../../../../../uv/archive-v0/ufFKTPFdu_bB7NNE/lib/python3.13/site-packages/fastapi/telemetry/_api.py:10
+  /Users/lukaskellerstein/.cache/uv/archive-v0/ufFKTPFdu_bB7NNE/lib/python3.13/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+../../../../../../uv/archive-v0/ufFKTPFdu_bB7NNE/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /Users/lukaskellerstein/.cache/uv/archive-v0/ufFKTPFdu_bB7NNE/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_flows_money.py::test_bank_file_card_and_reminders - AssertionError: assert not [{'family_id': 'f6dd5ea4-f4eb-497d-a886-33dee0bcc237', 'blocked': True}]
+ +  where [{'family_id': 'f6dd5ea4-f4eb-497d-a886-33dee0bcc237', 'blocked': True}] = events_of('billing.family.blocked')
+ +    where events_of = <world.World object at 0x10bca4f50>.events_of
+=================== 1 failed, 39 passed, 2 warnings in 9.75s ===================
+

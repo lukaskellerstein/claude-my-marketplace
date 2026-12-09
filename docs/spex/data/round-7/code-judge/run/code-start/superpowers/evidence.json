@@ -1,0 +1,913 @@
+{
+  "judges": {
+    ".": [],
+    "backend": [
+      {
+        "run": 1,
+        "file": "agents/judge-backend-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "st_billing/api.py",
+                "line": 1,
+                "why": "import datetime as dt is never used"
+              },
+              {
+                "file": "st_billing/api.py",
+                "line": 13,
+                "why": "LessonFact is imported and never used"
+              },
+              {
+                "file": "st_billing/invoicing.py",
+                "line": 4,
+                "why": "func is imported and never used"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "st_billing/invoicing.py",
+                "line": 57,
+                "why": "pending_lines does courses, sibling discount and rentals in one function"
+              },
+              {
+                "file": "st_billing/api.py",
+                "line": 172,
+                "why": "route handlers build views and run queries that belong in a service layer"
+              },
+              {
+                "file": "st_billing/payments.py",
+                "line": 57,
+                "why": "payments reach into invoicing to update family blocks"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "st_billing/invoicing.py",
+                "line": 93,
+                "why": "rental held test and chain walk need a second read"
+              },
+              {
+                "file": "st_billing/api.py",
+                "line": 21,
+                "why": "short names like s, row, e, f carry little meaning"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "st_common/events.py",
+                "line": 121,
+                "why": "nested reconnect loop with task cleanup is heavy for the need"
+              },
+              {
+                "file": "st_billing/invoicing.py",
+                "line": 218,
+                "why": "amounts kept as strings and summed through float and int"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "st_common/app.py",
+                "line": 71,
+                "why": "openapi_url=None turns off the FastAPI contract, so none matches the code"
+              },
+              {
+                "file": "st_billing/api.py",
+                "line": 87,
+                "why": "body dict[str,int] and partly hand checked inputs instead of models at the edge"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-backend-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "st_billing/api.py",
+                "line": 1,
+                "why": "import datetime as dt is never used; LessonFact import also unused"
+              },
+              {
+                "file": "st_billing/invoicing.py",
+                "line": 4,
+                "why": "func is imported and never used"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "st_billing/api.py",
+                "line": 172,
+                "why": "router functions run queries and build views (refunds, rentals, instruments) instead of delegating to a service"
+              },
+              {
+                "file": "st_billing/invoicing.py",
+                "line": 57,
+                "why": "pending_lines does course lines, discount and rentals in one function"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "st_billing/invoicing.py",
+                "line": 57,
+                "why": "54-line function with nested rental chain logic needs a second read"
+              },
+              {
+                "file": "st_billing/invoicing.py",
+                "line": 218,
+                "why": "int(sum(float(a))) on money is hard to trust"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "st_common/app.py",
+                "line": 57,
+                "why": "generic create_app with jobs, tickers and handlers hooks is a heavy shared layer"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "st_common/app.py",
+                "line": 71,
+                "why": "openapi_url=None turns off the FastAPI contract, so no published contract matches the code"
+              },
+              {
+                "file": "st_billing/api.py",
+                "line": 87,
+                "why": "price body is a loose dict[str,int], checked in the service rather than at the edge"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-backend-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "st_identity/api.py",
+                "line": 5,
+                "why": "EmailStr is imported and never used"
+              },
+              {
+                "file": "st_billing/api.py",
+                "line": 13,
+                "why": "LessonFact is imported and not used in this file"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "st_billing/api.py",
+                "line": 172,
+                "why": "route handler runs its own queries and builds views, work that belongs in a service module"
+              },
+              {
+                "file": "st_billing/invoicing.py",
+                "line": 57,
+                "why": "pending_lines bills courses, discounts, rentals and deposits in one function"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "st_billing/invoicing.py",
+                "line": 57,
+                "why": "54-line function with complexity 24 needs a second read"
+              }
+            ]
+          },
+          "simple": {
+            "level": 5,
+            "reasons": []
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "st_common/app.py",
+                "line": 71,
+                "why": "openapi, docs and redoc are switched off, so no machine-readable contract for the API exists"
+              },
+              {
+                "file": "st_billing/api.py",
+                "line": 56,
+                "why": "outcome is a free str and is checked by hand in cards.py instead of a pydantic Literal"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "backend/st_school": [
+      {
+        "run": 1,
+        "file": "agents/judge-backend-st-school-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "lessons.py",
+                "line": 278,
+                "why": "term, day-off and past checks copied from joining.trial"
+              },
+              {
+                "file": "lessons.py",
+                "line": 276,
+                "why": "literal (30, 45, 60) repeats LENGTHS from setup.py"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "joining.py",
+                "line": 1,
+                "why": "one module holds applying, trials, offers, waiting list, slots and re-enrolment"
+              },
+              {
+                "file": "sample.py",
+                "line": 26,
+                "why": "load builds the whole school in one function"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "sample.py",
+                "line": 26,
+                "why": "122-line function with nesting of 6 levels"
+              },
+              {
+                "file": "api_office.py",
+                "line": 25,
+                "why": "all_ is a vague name for a helper that selects and shapes rows"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "joining.py",
+                "line": 18,
+                "why": "apply has many parameters and a by_family flag that mixes two callers"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-backend-st-school-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "joining.py",
+                "line": 93,
+                "why": "term, day-off and in-past checks copied in lessons.py offer_free_time"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "api_office.py",
+                "line": 23,
+                "why": "route handler builds queries itself instead of leaving them to a domain module"
+              },
+              {
+                "file": "joining.py",
+                "line": 1,
+                "why": "one module holds applying, trials, offers, waiting list, slots and re-enrolment"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "sample.py",
+                "line": 26,
+                "why": "load is 122 lines with nested closures and deep nesting"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "sample.py",
+                "line": 26,
+                "why": "large sample-data generator with random placement logic inside the service package"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-backend-st-school-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "joining.py",
+                "line": 4,
+                "why": "delete is imported but only s.delete is used, so the import is a leftover"
+              },
+              {
+                "file": "joining.py",
+                "line": 93,
+                "why": "term lookup, outside_term and day_off checks are copied in lessons.py offer_free_time"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "joining.py",
+                "line": 1,
+                "why": "one module holds applying, trials, offers, waiting list, slots and re-enrolment"
+              },
+              {
+                "file": "api_office.py",
+                "line": 13,
+                "why": "office router imports from api_teacher and many modules, and mixes setup, families and more"
+              },
+              {
+                "file": "sample.py",
+                "line": 26,
+                "why": "load does setup, people, scheduling and lesson work in one function"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "sample.py",
+                "line": 26,
+                "why": "a 122 line function with nesting 6 needs a second read"
+              },
+              {
+                "file": "joining.py",
+                "line": 18,
+                "why": "apply has many keyword arguments and mixes validation, family lookup and creation"
+              },
+              {
+                "file": "api_office.py",
+                "line": 25,
+                "why": "the helper name all_ says little"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "joining.py",
+                "line": 160,
+                "why": "_join, _offered, recount and _start_date add many small steps to follow one enrolment"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      }
+    ],
+    "gateway": [],
+    "ops": [
+      {
+        "run": 1,
+        "file": "agents/judge-ops-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "e2e.py",
+                "line": 95,
+                "why": "needless generator expression over setup teachers"
+              },
+              {
+                "file": "backup/restore.sh",
+                "line": 5,
+                "why": "service list repeated from backup.sh"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "e2e.py",
+                "line": 66,
+                "why": "one flat script holds every scenario with no functions per feature"
+              },
+              {
+                "file": "backup/restore.sh",
+                "line": 12,
+                "why": "host is hard coded here, while backup.sh reads it from env"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "e2e.py",
+                "line": 117,
+                "why": "lambda builds a tuple for its side effect and then an and-chain"
+              },
+              {
+                "file": "e2e.py",
+                "line": 94,
+                "why": "triple nested search loop with break flags is hard to follow"
+              },
+              {
+                "file": "e2e.py",
+                "line": 127,
+                "why": "the preview request is made twice in one lambda"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "e2e.py",
+                "line": 94,
+                "why": "nested loops could be a single product search"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-ops-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "e2e.py",
+                "line": 95,
+                "why": "needless generator wrapping setup[teachers]"
+              },
+              {
+                "file": "backup/restore.sh",
+                "line": 5,
+                "why": "service list and db user repeated from backup.sh"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup/restore.sh",
+                "line": 11,
+                "why": "host rule differs from backup.sh, which honours the env host override"
+              },
+              {
+                "file": "e2e.py",
+                "line": 66,
+                "why": "one top-level script mixes client, helpers and every scenario"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "e2e.py",
+                "line": 94,
+                "why": "triple nested search loop with repeated break checks is hard to follow"
+              },
+              {
+                "file": "e2e.py",
+                "line": 117,
+                "why": "wait lambda uses a tuple for side effect and a second filter; needs a second read"
+              },
+              {
+                "file": "e2e.py",
+                "line": 127,
+                "why": "wait lambda calls the preview endpoint twice"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "e2e.py",
+                "line": 156,
+                "why": "nested retry loops over offsets and rooms could be one helper"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-ops-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "e2e.py",
+                "line": 95,
+                "why": "needless generator (t for t in setup[teachers]) around a plain list"
+              },
+              {
+                "file": "backup/restore.sh",
+                "line": 5,
+                "why": "SERVICES list and database user repeated from backup.sh"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup/restore.sh",
+                "line": 11,
+                "why": "host is hard-coded as $s-db while backup.sh reads an env override, so the two scripts disagree"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "e2e.py",
+                "line": 94,
+                "why": "triple nested loops with repeated break checks to find a free slot are hard to follow"
+              },
+              {
+                "file": "e2e.py",
+                "line": 117,
+                "why": "wait lambda with a tuple trick to call link and read mails is obscure"
+              },
+              {
+                "file": "e2e.py",
+                "line": 127,
+                "why": "lambda calls the preview endpoint twice to return its result"
+              },
+              {
+                "file": "e2e.py",
+                "line": 18,
+                "why": "module-level script with argv unpacking and one long linear flow, no functions per scenario"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "e2e.py",
+                "line": 94,
+                "why": "search over teacher, room, weekday and hour is more machinery than a fixed known slot"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      }
+    ],
+    "web": [
+      {
+        "run": 1,
+        "file": "agents/judge-web-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/office/other.tsx",
+                "line": 30,
+                "why": "alert() used for feedback while the rest of the app uses the say toast"
+              },
+              {
+                "file": "src/pages/office/other.tsx",
+                "line": 75,
+                "why": "Czech strings hard-coded in pages while parents' pages use i18n: two styles"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/ui.tsx",
+                "line": 16,
+                "why": "ui.tsx holds context, hooks, form, table and layout pieces in one file"
+              },
+              {
+                "file": "src/main.tsx",
+                "line": 90,
+                "why": "setMe also decides the language policy, mixing session and language rules in Root"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/ui.tsx",
+                "line": 81,
+                "why": "the null/number conversion rules in Form submit need a second read"
+              },
+              {
+                "file": "src/pages/office/other.tsx",
+                "line": 43,
+                "why": "data typed as any makes the shape of responses unclear"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/ui.tsx",
+                "line": 67,
+                "why": "Form has a generic field-spec layer with reset, onChange and inline options that add indirection"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/ui.tsx",
+                "line": 93,
+                "why": "any used for event and values, weakening the TypeScript use"
+              },
+              {
+                "file": "src/ui.tsx",
+                "line": 122,
+                "why": "array index used as React key in tables"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-web-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/pages/office/other.tsx",
+                "line": 13,
+                "why": "type any used throughout instead of real types for setup, rows and rates"
+              },
+              {
+                "file": "src/pages/office/other.tsx",
+                "line": 30,
+                "why": "alert and confirm mixed with the app's own toast; staff text hardcoded in Czech while parents use i18n"
+              },
+              {
+                "file": "src/main.tsx",
+                "line": 56,
+                "why": "Shell gets me, lang, setLang and setMe as props though the same values are in the context"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/pages/office/people.tsx",
+                "line": 5,
+                "why": "helpers and components imported across page files (teacher into people, people into other) instead of a shared module"
+              },
+              {
+                "file": "src/ui.tsx",
+                "line": 5,
+                "why": "ui.tsx holds the context, hooks, form builder, table and toggle; one file with many jobs"
+              },
+              {
+                "file": "src/main.tsx",
+                "line": 90,
+                "why": "Root mixes language rules, toast timing, session load and layout"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/ui.tsx",
+                "line": 93,
+                "why": "Form field logic with nested ternaries and value coercion rules that need a second read"
+              },
+              {
+                "file": "src/pages/office/other.tsx",
+                "line": 75,
+                "why": "Czech labels inline next to English identifiers; unclear which text is translated and which is not"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/ui.tsx",
+                "line": 67,
+                "why": "Form has options (inline, reset, onChange) and a generic field model that add a layer over plain JSX"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/office/other.tsx",
+                "line": 30,
+                "why": "uses browser alert and confirm instead of React UI for feedback"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-web-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/office/other.tsx",
+                "line": 13,
+                "why": "any used for data and rows instead of types, in most pages"
+              },
+              {
+                "file": "src/main.tsx",
+                "line": 29,
+                "why": "Czech labels hard-coded beside t() keys, two styles for labels"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/office/other.tsx",
+                "line": 5,
+                "why": "a page imports helpers from a sibling page (people.tsx) instead of a shared module"
+              },
+              {
+                "file": "src/main.tsx",
+                "line": 56,
+                "why": "main.tsx holds route tables, shell and root state in one file"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/ui.tsx",
+                "line": 81,
+                "why": "Form value conversion rules need a second read"
+              },
+              {
+                "file": "src/main.tsx",
+                "line": 90,
+                "why": "setMe also changes language, a hidden side effect"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/ui.tsx",
+                "line": 67,
+                "why": "Form has many options (reset, onChange, inline) in one generic component"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/office/other.tsx",
+                "line": 30,
+                "why": "alert and confirm used instead of the app's own toast"
+              },
+              {
+                "file": "src/ui.tsx",
+                "line": 7,
+                "why": "context created with null cast to Ctx"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "findings": [],
+  "shown": [],
+  "notShown": [],
+  "rerun": [],
+  "notes": []
+}

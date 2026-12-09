@@ -1,0 +1,8 @@
+Command: real web bundle at http://127.0.0.1:4712/pay driven by Playwright; /api/* mocked client-side (office session; billing receives the month-closed event 4000 ms after close, i.e. slower than 2 s). Screenshot: S5-1.png
+Output:
+GET billing/pay at 38ms -> lacks 11/2026
+close POST at 64ms; billing receives event at +4000ms
+GET billing/pay at 2070ms -> lacks 11/2026
+page text after 9s: ["10/2026","Soubor se připravuje, otevřete stránku znovu.","11/2026","Soubor se připravuje, otevřete stránku znovu."]
+Only one billing/pay fetch after close (at 2 s); billing had it at 4 s, no further fetch in 9 s; page still says "file is being prepared, open the page again".
+Why wrong: TeachersPay.tsx:29 waits a fixed 2 s and loads billing once, so a slower billing leaves the closed month stuck on "preparing" until a manual reload.

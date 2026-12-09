@@ -1,0 +1,50 @@
+backup made: 2026-12-04_105707
+backup exit 0
+-rw-r--r--@ 1 lukaskellerstein  staff  0 Dec  4 10:55 /Users/lukaskellerstein/.cache/cj6plain-t2/backups/nightly-done-2026-12-04
+
+/Users/lukaskellerstein/.cache/cj6plain-t2/backups/2026-12-04_105558:
+total 232
+-rw-r--r--@ 1 lukaskellerstein  staff  31229 Dec  4 10:55 billing.dump
+-rw-r--r--@ 1 lukaskellerstein  staff  10065 Dec  4 10:55 identity.dump
+-rw-r--r--@ 1 lukaskellerstein  staff  10941 Dec  4 10:55 messages.dump
+-rw-r--r--@ 1 lukaskellerstein  staff  59801 Dec  4 10:55 school.dump
+
+/Users/lukaskellerstein/.cache/cj6plain-t2/backups/2026-12-04_105707:
+total 1208
+-rw-r--r--@ 1 lukaskellerstein  staff  170659 Dec  4 10:57 billing.dump
+-rw-r--r--@ 1 lukaskellerstein  staff   19414 Dec  4 10:57 identity.dump
+-rw-r--r--@ 1 lukaskellerstein  staff   19694 Dec  4 10:57 messages.dump
+-rw-r--r--@ 1 lukaskellerstein  staff  402103 Dec  4 10:57 school.dump
+B=2026-12-04_105707
+DELETE 0
+DELETE 0
+DELETE 0
+DELETE 0
+DELETE 40
+DELETE 43
+DELETE 1528
+DELETE 3
+# damaged
+identity.accounts=65
+school.families=43
+school.lessons=1071
+billing.instruments=0
+billing.invoices=0
+messages.contacts=0
+ Container cj6plaint2-identity-db-1 Healthy 
+ Container cj6plaint2-billing-db-1 Healthy 
+ Container cj6plaint2-messages-db-1 Healthy 
+ Container cj6plaint2-nats-1 Healthy 
+ Container cj6plaint2-school-1 Healthy 
+ Container cj6plaint2-billing-1 Healthy 
+ Container cj6plaint2-backup-1 Healthy 
+Done. The data is as it was at 2026-12-04_105707.
+restore exit 0
+# after restore
+identity.accounts=68
+school.families=43
+school.lessons=1071
+billing.instruments=40
+billing.invoices=0
+messages.contacts=43
+attendances=1528

@@ -1,0 +1,527 @@
+{
+  "label": "r7-plain",
+  "total": 72.8,
+  "partial": [],
+  "mode": "task",
+  "task": "songthrush-r7",
+  "tool": "plain",
+  "cost": {
+    "usd": 3.23,
+    "minutes": 17
+  },
+  "weights": {
+    "works": 35,
+    "code": 25,
+    "tests": 15,
+    "docs": 15,
+    "ship": 10
+  },
+  "angles": {
+    "works": {
+      "score": 87.9,
+      "counts": true,
+      "lines": {
+        "asked": {
+          "points": 58.18,
+          "max": 60,
+          "note": "64 of 66 items pass"
+        },
+        "defects": {
+          "points": 20.74,
+          "max": 25,
+          "note": "1 P1, 7 P2 shown: 45 of a budget of 264 (4 for each of 66 items); 0 that nobody could show do not count"
+        },
+        "runs": {
+          "points": 9,
+          "max": 15,
+          "note": "install ✓ · start ✓ · build ✗ · lint ✗ · tests ✓"
+        }
+      }
+    },
+    "code": {
+      "score": 72.7,
+      "counts": true,
+      "lines": {
+        "clean": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "solid": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "easy_to_read": {
+          "points": 10.04,
+          "max": 20,
+          "note": "level 4; level 3 (capped from 4)"
+        },
+        "simple": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "technologies": {
+          "points": 17.67,
+          "max": 20,
+          "note": "level 5; level 4"
+        }
+      }
+    },
+    "tests": {
+      "score": 37.5,
+      "counts": true,
+      "lines": {
+        "breaks": {
+          "points": 37.5,
+          "max": 100,
+          "note": "3 of 8 breaks caught"
+        }
+      }
+    },
+    "docs": {
+      "score": 45.8,
+      "counts": false,
+      "lines": {
+        "start": {
+          "points": 8.33,
+          "max": 25,
+          "note": "install ✗ not in the docs · start ✗ · test ✓"
+        },
+        "truth": {
+          "points": 12.5,
+          "max": 25,
+          "note": "level 3 (capped from 5: 2 of 13 references lead nowhere (README.md:59 .env, README.md:122 outbox/))"
+        },
+        "architecture": {
+          "points": 25,
+          "max": 25,
+          "note": "level 5"
+        },
+        "history": {
+          "points": 0,
+          "max": 25,
+          "note": "nothing to judge"
+        }
+      }
+    },
+    "ship": {
+      "score": 56.7,
+      "counts": false,
+      "lines": {
+        "present": {
+          "points": 20,
+          "max": 20,
+          "note": "backend/Dockerfile, gateway/Dockerfile, docker-compose.yml, deploy/k8s/backup.yaml"
+        },
+        "builds": {
+          "points": 10,
+          "max": 20,
+          "note": "backend/Dockerfile does not build"
+        },
+        "valid": {
+          "points": 20,
+          "max": 20,
+          "note": "backend/Dockerfile, gateway/Dockerfile, docker-compose.yml, 8 manifests pass"
+        },
+        "safe": {
+          "points": 6.67,
+          "max": 20,
+          "note": "missing: no secret, not root (docker-compose.yml:61, docker-compose.yml:66, docker-compose.yml:71)"
+        },
+        "ci": {
+          "points": 0,
+          "max": 20,
+          "note": "no pipeline file"
+        }
+      }
+    }
+  },
+  "code": {
+    "codeLines": 13037,
+    "units": {
+      ".": {
+        "share": 0.008130704916775332,
+        "kind": "unknown",
+        "adapter": "generic",
+        "codeLines": 106,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "deploy/backup.sh:78 prune runs every minute in the loop and again inside backup, a duplicate call",
+              "deploy/backup.sh:70 compgen -G on a plain name with no glob; the loop variable day is not local",
+              "deploy/backup.sh:78 prune is called again in the loop although backup already prunes after each success"
+            ]
+          },
+          "solid": {
+            "runs": [
+              5,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "deploy/restore-k8s.sh:12 job helper also builds a patched job spec with an inline Python program",
+              "deploy/backup.sh:66 nightly mixes scheduling, catch-up marker files and retry policy in one function"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "deploy/restore-k8s.sh:12 a long python one-liner that patches the job JSON is hard to follow",
+              "deploy/backup.sh:70 compgen -G used to test for a file is obscure",
+              "deploy/restore-k8s.sh:12 one very long Python one-liner that needs a second read",
+              "deploy/restore-k8s.sh:12 dense one-line inline python program that rewrites the job JSON is hard to read",
+              "deploy/backup.sh:70 compgen -G used to test one file exists is obscure"
+            ]
+          },
+          "simple": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "deploy/restore-k8s.sh:11 job built by patching a cronjob through inline python is heavier than needed",
+              "deploy/restore-k8s.sh:12 python3 JSON patching of a cronjob template is heavier than needed",
+              "deploy/restore-k8s.sh:11 builds a job from the cronjob through JSON rewriting in python; a plain job manifest would be simpler"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              5,
+              5,
+              4
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": [
+              "deploy/restore-k8s.sh:12 python3 inline used inside a bash script as an extra tool outside the shell and kubectl"
+            ]
+          }
+        }
+      },
+      "backend": {
+        "share": 0.4652910945769732,
+        "kind": "api",
+        "adapter": "python",
+        "codeLines": 6066,
+        "criteria": {
+          "clean": {
+            "runs": [
+              3,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "school/school_app/routes/office.py:3 date imported twice, once as Day, so two names for one thing",
+              "billing/billing_app/migrations/versions/0001_first_schema.py:106 same column block copied in every service migration",
+              "school/school_app/cli.py:128 broad except Exception used for control flow",
+              "school/school_app/routes/office.py:3 date imported twice, as date and as Day",
+              "school/school_app/routes/office.py:11 User and MarkBody imported but never used",
+              "billing/billing_app/routes.py:52 uneven spacing and odd key order in rental_view dict"
+            ]
+          },
+          "solid": {
+            "runs": [
+              3,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "billing/billing_app/routes.py:25 routes file also holds a generic get helper, view builders and queries, many jobs in one module",
+              "school/school_app/routes/office.py:22 one 700 line router for places, teachers, families, joining, timetable and concerts",
+              "school/school_app/joining.py:20 link_family creates family and child and publishes events inside the joining flow",
+              "billing/billing_app/routes.py:25 routes file holds views, queries, a get helper and all endpoints together",
+              "school/school_app/routes/office.py:1 one 700-line router holds places, teachers, families, joining, timetable and concerts",
+              "school/school_app/routes/office.py:1 one 700 line router holds places, terms, families, joining, timetable, concerts, summer"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              3,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": 3,
+            "capWhy": [
+              "school/school_app/migrations/versions/0001_first_schema.py:11 is 332 lines long",
+              "messages/messages_app/templates.py:53 has complexity 51",
+              "messages/messages_app/templates.py:53 has cognitive complexity 97"
+            ],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "billing/billing_app/routes.py:52 dense dict literal with odd spacing and a deposit_paid key first",
+              "school/school_app/routes/office.py:1 huge file, hard to follow one feature in one pass",
+              "billing/billing_app/routes.py:33 dense dict-building views packed in few lines",
+              "school/school_app/routes/office.py:90 Trial has loosely related optional fields that need guessing",
+              "billing/billing_app/routes.py:52 dense one-line dict views, odd spacing, hard to scan"
+            ]
+          },
+          "simple": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": 4,
+            "capWhy": [
+              "no file uses nats-py, tzdata"
+            ],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "school/school_app/cli.py:77 long seeding build function with sample data, random chance and a Plan helper",
+              "school/school_app/routes/office.py:64 kind and duration are unchecked at the edge here and left to later code",
+              "school/school_app/routes/office.py:25 many near-identical body models for one screen"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "billing/billing_app/routes.py:18 dependency declared by hand per module instead of one shared one; nats-py is listed but no file uses it",
+              "school/school_app/cli.py:1 nats-py is a dependency but no file uses it, so events between services are not on NATS",
+              "school/school_app/routes/office.py:5 nats-py is declared but no file uses it"
+            ]
+          }
+        }
+      },
+      "web": {
+        "share": 0.5265782005062515,
+        "kind": "ui",
+        "adapter": "node",
+        "codeLines": 6865,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/pages/office/Money.tsx:42 Czech strings and confirm text hard-coded inline, mixed with the central errors catalogue style",
+              "src/pages/office/Money.tsx:35 Czech text and 'cs' hardcoded here while ui.tsx uses t(cs, en) with the language",
+              "src/pages/office/Money.tsx:126 Czech-only hardcoded strings next to bilingual helpers; two styles of text"
+            ]
+          },
+          "solid": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/pages/office/Money.tsx:1 one file holds invoicing, invoices, bank, payments, unpaid and refunds pages",
+              "src/pages/office/Money.tsx:1 one 523-line file holds invoicing, invoices, bank, payments and refunds pages",
+              "src/pages/office/Money.tsx:1 one 523-line file holds invoicing, invoices, bank statement, payments and refunds",
+              "src/pages/office/Money.tsx:10 imports the Unpaid type from another page, so a page depends on a page"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": 3,
+            "capWhy": [
+              "src/components/ApplicationForm.tsx:10 is 149 lines long",
+              "src/pages/office/Instruments.tsx:211 has cognitive complexity 26"
+            ],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "src/pages/office/Money.tsx:39 long render callback defines the issue handler and the full table inline",
+              "src/pages/office/Money.tsx:39 long inline render callbacks with nested closures make the flow hard to follow",
+              "src/pages/office/Instruments.tsx:223 nested ternary chain for deposit state needs a second read",
+              "src/pages/office/Money.tsx:39 long render callback with an inline issue function"
+            ]
+          },
+          "simple": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/lib/errors.ts:22 large bilingual lookup tables add weight beyond the Czech-only office screens",
+              "src/lib/errors.ts:52 a 336-line table of bilingual error texts is heavy",
+              "src/lib/errors.ts:52 336-line table of bilingual messages for every backend code is heavy"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              5,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": []
+          }
+        }
+      }
+    }
+  },
+  "detail": {
+    "works": [
+      "asked ✗ S3 The services send events to each other through NATS, and each event has a written contract: its name, its fields and the service that sends it — events are built as dict literals in publish.py, billing/identity/school code; no written contract (name, fields, sender) in any file; only names visible by reading code → evidence/asked/t1-S1.txt",
+      "asked ✗ B1 Each family gets one invoice for a term, two weeks before the term, due in 14 days, with numbers that go up with no gaps in each year, like 2026-0001 — 42 invoices carry numbers 2026-0001..0043 without a gap (checked), every due_on = issued_on + 14, one per family per term. But nothing issues them two weeks before the term: the screen (/office/invoicing) only prints 'Doporučené datum vystavení ... 18. 1. 2027' and an invoice gets the date of the da … → evidence/asked/t2-B1.png",
+      "defect P2 Payment key built from untruncated fields overflows its column (backend/billing/billing_app/bank.py:45) → evidence/defects/S1-1.txt",
+      "defect P2 Month is not normalised, so one month can be closed twice (backend/billing/billing_app/pay.py:17) → evidence/defects/S1-2.txt",
+      "defect P2 One query per invoice for the remaining amount (backend/billing/billing_app/routes.py:37) → evidence/defects/S1-3.txt",
+      "defect P2 A deleted family's session cookie stays valid (backend/identity/identity_app/events.py:12) → evidence/defects/S1-4.txt",
+      "defect P2 Daily block check queries every family one at a time (backend/billing/billing_app/invoicing.py:248) → evidence/defects/S1-5.txt",
+      "defect P2 Individual trial lesson can be booked in a gap between terms (backend/school/school_app/joining.py:75) → evidence/defects/S2-1.txt",
+      "defect P2 Password confirmation stays invalid after the new password is corrected (web/src/pages/Password.tsx:31) → evidence/defects/S5-1.txt",
+      "defect P1 a secret in a file: backend/common/st_common/auth.py:42 generic-api-key",
+      "runs ✗ build: the tsconfig of the project, with --strict: exit 1 in web → evidence/runs/build-web.txt",
+      "runs ✗ lint: 2 errors under the neutral config → evidence/runs/lint-errors.txt",
+      "measured, no points: install 4.7 s · start 13 s · response 0.7 ms · memory 15.5 MB · 40 tests"
+    ],
+    "code": [
+      "unit . — unknown, generic, 106 lines, share 1%",
+      "  clean: runs 4 4 4 → level 4",
+      "    deploy/backup.sh:78 prune runs every minute in the loop and again inside backup, a duplicate call",
+      "  solid: runs 5 4 4 → level 4",
+      "    deploy/restore-k8s.sh:12 job helper also builds a patched job spec with an inline Python program",
+      "  easy_to_read: runs 4 4 4 → level 4",
+      "    deploy/restore-k8s.sh:12 a long python one-liner that patches the job JSON is hard to follow",
+      "  simple: runs 4 4 4 → level 4",
+      "    deploy/restore-k8s.sh:11 job built by patching a cronjob through inline python is heavier than needed",
+      "  technologies: runs 5 5 4 → level 5",
+      "unit backend — api, python, 6066 lines, share 47%",
+      "  clean: runs 3 4 4 → level 4",
+      "    school/school_app/routes/office.py:3 date imported twice, once as Day, so two names for one thing",
+      "  solid: runs 3 4 4 → level 4",
+      "    billing/billing_app/routes.py:25 routes file also holds a generic get helper, view builders and queries, many jobs in one module",
+      "  easy_to_read: runs 3 4 4 → level 3 — cap: school/school_app/migrations/versions/0001_first_schema.py:11 is 332 lines long; messages/messages_app/templates.py:53 has complexity 51; messages/messages_app/templates.py:53 has cognitive complexity 97",
+      "    billing/billing_app/routes.py:52 dense dict literal with odd spacing and a deposit_paid key first",
+      "  simple: runs 4 4 4 → level 4",
+      "    school/school_app/cli.py:77 long seeding build function with sample data, random chance and a Plan helper",
+      "  technologies: runs 4 4 4 → level 4",
+      "    billing/billing_app/routes.py:18 dependency declared by hand per module instead of one shared one; nats-py is listed but no file uses it",
+      "unit web — ui, node, 6865 lines, share 53%",
+      "  clean: runs 4 4 4 → level 4",
+      "    src/pages/office/Money.tsx:42 Czech strings and confirm text hard-coded inline, mixed with the central errors catalogue style",
+      "  solid: runs 4 4 4 → level 4",
+      "    src/pages/office/Money.tsx:1 one file holds invoicing, invoices, bank, payments, unpaid and refunds pages",
+      "  easy_to_read: runs 4 4 4 → level 3 — cap: src/components/ApplicationForm.tsx:10 is 149 lines long; src/pages/office/Instruments.tsx:211 has cognitive complexity 26",
+      "    src/pages/office/Money.tsx:39 long render callback defines the issue handler and the full table inline",
+      "  simple: runs 4 4 4 → level 4",
+      "    src/lib/errors.ts:22 large bilingual lookup tables add weight beyond the Czech-only office screens",
+      "  technologies: runs 5 5 5 → level 5"
+    ],
+    "tests": [
+      "missed B03 backend/school/school_app/migrations/versions/0001_first_schema.py:309 — made the status column nullable; a user would see: continuations without a status can be stored, so the continuation list shows rows with no status → evidence/breaks/B03.patch",
+      "missed B04 backend/identity/identity_app/cli.py:85 — removed the database init call; a user would see: the identity CLI commands (create director, reset password, sample data) fail on a fresh database with a missing table error → evidence/breaks/B04.patch",
+      "missed B08 backend/school/school_app/lessons.py:186 — turned the cancelled check around; a user would see: a cancelled group lesson can be moved again and again, and a lesson already replaced is wrongly reported as not replaced → evidence/breaks/B08.patch",
+      "missed S01 backend/school/school_app/cli.py:102 — skipped reuse of an existing teacher; a user would see: loading sample data twice fails with a duplicate teacher error → evidence/breaks/S01.patch",
+      "missed S03 backend/messages/messages_app/migrations/versions/0001_first_schema.py:81 — removed a drop table from downgrade; a user would see: a downgrade leaves the revoked_accounts table behind, and a later upgrade fails because it already exists → evidence/breaks/S03.patch",
+      "coverage, no points: n/a",
+      "kept up to date, no points: n/a (too few commits)"
+    ],
+    "docs": [
+      "start ✗ install: the docs give no install command",
+      "start ✗ start: `docker compose up -d --build` the process stopped:  Container cj7plain-backup-1 Starting  |  Container cj7plain-gateway-1 Started  |  Container cj7plain-backup-1 Started → evidence/docs/start.log"
+    ],
+    "ship": [
+      "builds ✗ backend/Dockerfile does not build → evidence/ship/build-fed51f.txt"
+    ]
+  },
+  "versions": {
+    "plugin": "0.2.0",
+    "rubric": 2,
+    "model": "claude-sonnet-5-5",
+    "commit": "ebd8243a8e9504cc08a8ab2afa5a2c12282ae849",
+    "date": "2026-12-09",
+    "tools": {
+      "lizard": "1.26.1",
+      "typescript": "7.0.2",
+      "@types/node": "26.6.11",
+      "@biomejs/biome": "2.6.9",
+      "jscpd": "5.4.3",
+      "c8": "12.0.0"
+    }
+  },
+  "notes": [
+    "pip-audit gives no level: every known hole counts",
+    "unit .: the signs for its kind disagree, so the kind is unknown",
+    "only 8 of 10 breaks could be made",
+    "task mode: Docs and Ship show, and they do not count",
+    "the size cap of Simple is applied by `code-judge compare`, which sees the other results"
+  ]
+}

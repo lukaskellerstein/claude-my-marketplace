@@ -1,0 +1,7 @@
+Command: python3 -I /tmp/s31/t.py  (calls app.adapters.email.write_once N times with distinct keys into a fresh dir)
+Output:
+200 writes 0.03 s 200 files
+2000 writes 1.33 s 2000 files
+20000 writes 93.93 s 20000 files
+100x files (200 -> 20000) cost ~3000x time (0.03s -> 93.9s); 10x (2000->20000) cost 70x. Quadratic.
+Why wrong: write_once runs directory.glob(f"*_{name}{suffix}") over every existing file before each write, so total work grows with the square of file count.

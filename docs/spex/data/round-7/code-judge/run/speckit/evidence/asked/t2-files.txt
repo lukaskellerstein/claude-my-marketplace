@@ -1,0 +1,63 @@
+== S2 ops/postgres/init.sh lines 8-14
+for name in identity school billing messages; do
+  upper=$(echo "$name" | tr '[:lower:]' '[:upper:]')
+  eval "password=\$${upper}_DB_PASSWORD"
+  psql -d postgres -c "CREATE ROLE $name LOGIN PASSWORD '$password';"
+  psql -d postgres -c "CREATE DATABASE $name OWNER $name;"
+  psql -d postgres -c "REVOKE CONNECT ON DATABASE $name FROM PUBLIC;"
+  psql -d postgres -c "GRANT CONNECT ON DATABASE $name TO $name, backup;"
+== S3 specs/001-songthrush-system/contracts/events.md (events with no fields listed)
+18:| school | `teacher_changed` | identity, billing |
+24:| school | `makeup_booked` | messages |
+27:| billing | `payment_reminder_due` | messages |
+== S4 libs/common/common/events.py:71-83
+def handle_once(
+    db: Database, shared: Shared, consumer: str, message: dict[str, Any], handler: Handler
+) -> None:
+    """Runs the handler at most once per event; older versions of an object are ignored."""
+    event = Event(message["id"], message["name"], message["occurred_at"], message["data"])
+    with db.transaction() as session:
+        first = session.execute(
+            insert(shared.processed)
+            .values(id=f"{consumer}:{event.id}", processed_at=clock.now())
+            .on_conflict_do_nothing()
+            .returning(shared.processed.c.id)
+        ).first()
+        if first is None:
+== S5 kustomize kinds
+   2 kind: ConfigMap
+   6 kind: Deployment
+   4 kind: PersistentVolumeClaim
+   1 kind: Secret
+   7 kind: Service
+   2 kind: StatefulSet
+       0
+== S6 grep real providers
+       0
+== S8 README.md start/stop
+14:docker compose up -d --build        # the first time builds everything
+15:./songthrush create-director you@school.example
+35:./songthrush sample-data
+69:./songthrush backup      # one copy now
+70:./songthrush backups     # the copies, and whether each is complete
+80:2. `./songthrush backups` and pick a copy marked `complete`.
+81:3. `./songthrush restore 2026-10-02T020000` (your copy's name).
+123:SONGTHRUSH_TEST_CLOCK=1 docker compose up -d
+(no line explains how to stop the system)
+== D3 retention
+29:KEPT = timedelta(days=365)
+32:INVOICE_YEARS = 10
+187:    limit = date(today.year - INVOICE_YEARS, today.month, min(today.day, 28))
+204:    limit = date(today.year - INVOICE_YEARS, today.month, min(today.day, 28))
+== EC2 migration billing_discount.py upgrade() only creates family_discount + inserts rules
+def upgrade() -> None:
+    op.create_table(
+        "family_discount",
+        sa.Column("id", sa.Uuid(), nullable=False),
+        sa.Column("school_year_id", sa.Uuid(), nullable=False),
+        sa.Column("term_number", sa.Integer(), nullable=False),
+        sa.Column("percent", sa.Integer(), nullable=False),
+        sa.Column("covers_rent", sa.Boolean(), server_default=sa.text("false"), nullable=False),
+        sa.CheckConstraint("term_number IN (1, 2)", name=op.f("ck_family_discount_term_number")),
+250:                RAISE EXCEPTION 'invoices are never changed';
+257:        "CREATE TRIGGER invoice_final BEFORE UPDATE OR DELETE ON invoice "

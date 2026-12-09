@@ -1,0 +1,22 @@
+unit: libs/common
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: common/models.py, line: 14, why: "new_id is a thin wrapper over uuid4 and looks unused here" }
+      - { file: common/api.py, line: 35, why: "row duplicates journal.row, which does the same column read" }
+  solid:
+    level: 4
+    reasons:
+      - { file: common/events.py, line: 101, why: "Bus does registration, consuming, RPC, relay, purge and lag reporting" }
+      - { file: common/sample.py, line: 13, why: "sample teacher data sits in the shared lib, not in a service" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: common/events.py, line: 307, why: "lagging nests loops and try with NATS internals, needs a second read" }
+      - { file: common/web.py, line: 84, why: "the csrf_exempt or ('\\0',) trick is cryptic" }
+  simple:
+    level: 4
+    reasons:
+      - { file: common/api.py, line: 50, why: "resource factory with many hook options is a generic layer" }
+  technologies: { level: 5, reasons: [] }

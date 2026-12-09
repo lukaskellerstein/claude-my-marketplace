@@ -1,0 +1,6 @@
+Command: pytest evidence/defects/h/test_perf.py::test_rentals  (N families, N rentals, GET /rentals as office)
+Timings:
+RENTALS n_rentals=n_families=20   seconds=0.08
+RENTALS n_rentals=n_families=200  seconds=0.30
+RENTALS n_rentals=n_families=2000 seconds=22.03
+Why wrong: 10x the data costs ~73x the time (200 -> 2000), quadratic: student_of scans all Family rows for every rental.

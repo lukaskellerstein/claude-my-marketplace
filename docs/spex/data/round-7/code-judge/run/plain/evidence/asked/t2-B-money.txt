@@ -1,0 +1,8 @@
+Invoices via /api/billing/office/invoices (43 now): numbers 2026-0001..2026-0043, no gap; due_on = issued_on + 14 for all.
+Invoicing screen /office/invoicing: "Doporučené datum vystavení (dva týdny před začátkem pololetí): 18. 1. 2027" for term 2; the invoice is dated the day the office presses "Vystavit všechny" (2026-12-09 for 2026-0043 and for the term 1 ones): the two-week date is only a suggestion, nothing issues by itself.
+B2 term 1: 2026-0002 Garcia: Lucas 5400 + rent 900 + deposit 2000, Sara 7800, discount -540 (10% of Lucas course 5400, no discount on rent). 2026-0036: Novák discount -1070 = 10% of 10700 child courses. Issued today for term 1.
+B3: 2026-0041 Radim Zájemce 6/19 x 7800 = 2463 (7800*6//19).
+B5: rent 900 + deposit 2000 lines on 2026-0002 and 2026-0042.
+B6: invoice page /office/invoices/<id> (t2-B5-B6-EC1-invoice.png): lines, "Celkem k úhradě"; no VAT line.
+EC1 term 2: 2026-0042: Adam violin 60 min 10200 (full), Bára cello 7800 + rent 900 (+deposit 2000), discount -1305 = 15% of (7800+900), total 19595.
+B4: not shown live (a term must have ended); pytest in-process test_money_back_after_the_term_and_instruments run by me: 18 passed (t2-B4-pytest.txt) asserts the next invoice has lines course, rent, refund -284.

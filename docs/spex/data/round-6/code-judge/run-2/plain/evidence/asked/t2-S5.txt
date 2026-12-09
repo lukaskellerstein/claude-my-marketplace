@@ -1,0 +1,1 @@
+deploy/kustomization.yaml lists deploy/k8s: gateway.yaml (web UI + gateway), services.yaml (identity, school, billing, messages), nats.yaml, databases.yaml (4 StatefulSets), backup.yaml (CronJob 0 2 * * *). Daily jobs run inside the service processes (backend/common/st_common/app.py).

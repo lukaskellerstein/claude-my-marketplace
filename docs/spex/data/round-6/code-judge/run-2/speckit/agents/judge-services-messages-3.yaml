@@ -1,0 +1,30 @@
+unit: services/messages
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: app/domain/families.py, line: 72, why: "email, sms and email_once repeat the same queue call and preference check with small differences" }
+      - { file: app/events/billing.py, line: 22, why: "the day-month-year date format is written again although lessons.py has _day for the same thing" }
+      - { file: app/events/privacy.py, line: 25, why: "the exporter repeats the preference query and dict that families.choices already provides" }
+      - { file: app/jobs/__init__.py, line: 1, why: "the jobs package and also the cli package are empty leftovers with no modules" }
+      - { file: migrations/versions/messages_core.py, line: 18, why: "generator placeholder comments saying please adjust are left in the migrations" }
+  solid:
+    level: 3
+    reasons:
+      - { file: app/events/privacy.py, line: 54, why: "privacy code rebuilds the adapters' file naming (folder, suffix, date prefix), so a change to the file sender needs a change here too" }
+      - { file: app/events/privacy.py, line: 21, why: "the events module also holds the request-reply export and the timed retention purge that main.py runs as a job" }
+      - { file: app/events/signin.py, line: 18, why: "the sign-in handler builds and sends a Message itself, a second send path beside the pipeline in domain/send.py" }
+      - { file: app/api/announcements.py, line: 80, why: "the route handler does the audience lookup result, language choice, recipient joining and queueing itself instead of the domain layer" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/domain/families.py, line: 63, why: "the name email_once suggests only it is deduplicated, but it differs from email by sending one message to all addresses" }
+      - { file: app/api/preferences.py, line: 15, why: "a plain helper types its session with the request dependency alias Tx, which reads as if it were a route" }
+      - { file: app/main.py, line: 28, why: "bus registrations and jobs are interleaved, with a job list started in the middle of the handlers and appended later" }
+      - { file: app/events/billing.py, line: 30, why: "a factory returning a tuple of two handlers, unpacked by position, differs from the other handler factories" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/adapters/email.py, line: 36, why: "the html parameter and its alternative part are never used by any caller in the service" }
+      - { file: app/domain/send.py, line: 55, why: "a Writer type and a lambda dictionary, rebuilt on each job run, wrap what is a choice between two channels" }
+  technologies: { level: 5, reasons: [] }

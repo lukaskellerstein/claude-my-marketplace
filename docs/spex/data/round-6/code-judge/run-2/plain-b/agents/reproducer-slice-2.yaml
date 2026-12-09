@@ -1,0 +1,16 @@
+findings:
+  - id: S2-1
+    shown: true
+    severity: P2
+    how: POST /teacher/free-times on 2026-09-28 (public holiday) and 2026-10-29 (autumn break) is accepted with an id
+    evidence: evidence/defects/S2-1.txt
+  - id: S2-2
+    shown: true
+    severity: P2
+    how: a cancelled group lesson moved to 2026-09-28 (public holiday) is accepted, a moved lesson is created and parents get the moved message
+    evidence: evidence/defects/S2-2.txt
+  - id: S2-3
+    shown: true
+    severity: P2
+    how: individual trial on 2026-08-25, before term 1 starts (09-01), is accepted and the lesson is created on that day
+    evidence: evidence/defects/S2-3.txt

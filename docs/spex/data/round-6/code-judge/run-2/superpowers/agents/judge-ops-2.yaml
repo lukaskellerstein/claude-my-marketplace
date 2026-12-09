@@ -1,0 +1,32 @@
+unit: ops
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: e2e.py, line: 95, why: "a generator that only copies setup['teachers'] is a leftover with no effect" }
+      - { file: e2e.py, line: 104, why: "the room and weekday kept in the offered tuple are never read; only offered[0] is used" }
+      - { file: e2e.py, line: 177, why: "the outbox exists-and-glob logic of mails() is written again here and on line 179" }
+      - { file: backup/restore.sh, line: 11, why: "restore hardcodes the database host while backup.sh line 14 allows an override by environment variable, so the two scripts differ" }
+      - { file: backup/restore.sh, line: 5, why: "the list of services is a copy of the one in backup.sh" }
+  solid:
+    level: 3
+    reasons:
+      - { file: e2e.py, line: 66, why: "all scenarios run as one top-level script that shares variables, so a later check depends on state built by earlier ones and none can change or run alone" }
+      - { file: backup/restore.sh, line: 17, why: "the restore script knows the services' internal outbox table and columns and rewrites them" }
+      - { file: backup/restore.sh, line: 22, why: "the restore script depends on the internal storage layout of the message bus and deletes it directly" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: e2e.py, line: 155, why: "the name teacher, first a record from setup in the loop on line 95, is reused for a signed-in client" }
+      - { file: e2e.py, line: 112, why: "teacher_account holds a teacher record taken by position from a tuple, not an account" }
+      - { file: e2e.py, line: 117, why: "a tuple inside a lambda with 'and' sends a request and filters mails in one expression that must be decoded" }
+      - { file: e2e.py, line: 127, why: "the wait for preview uses 'list and request again' inside a lambda and needs a second read" }
+      - { file: e2e.py, line: 97, why: "a nested comprehension of weekdays and hours inside three loops with three separate breaks hides a simple search" }
+      - { file: e2e.py, line: 53, why: "sorting, reading, assigning by walrus and filtering are packed into one line" }
+  simple:
+    level: 4
+    reasons:
+      - { file: e2e.py, line: 108, why: "repeated break checks across three loops could be removed by one search function that returns" }
+      - { file: e2e.py, line: 95, why: "the generator wrapper around the teacher list can be removed with no change in behavior" }
+      - { file: backup/backup.sh, line: 32, why: "due_day keeps a separate variable and function for a single date expression used once" }
+  technologies: { level: 5, reasons: [] }

@@ -1,0 +1,53 @@
+breaks:
+  - id: B01
+    new: "    if term.start < old_term.end:"
+    change: moved the limit by one
+    user_sees: a re-enrolment round is wrongly accepted for a term that starts before the old one ends (or the check is skewed)
+  - id: B02
+    new: "    while False:"
+    change: skipped the loop
+    user_sees: lessons moved more than once or at all are not found, so they vanish from the lists that depend on them
+  - id: B03
+    new: "    if principal.role == \"teacher\" and principal.id == teacher_id:"
+    change: turned the condition around
+    user_sees: a teacher is refused their own record and can open other teachers' records
+  - id: B04
+    new: "      <form>"
+    change: removed the submit handler
+    user_sees: pressing sign in reloads the page and nobody can log in
+  - id: B05
+    new: "STOCK = [(\"violin\", \"1/4\", 0), (\"violin\", \"1/2\", 4), (\"violin\", \"3/4\", 5), (\"violin\", \"4/4\", 5),"
+    change: changed a constant
+    user_sees: no 1/4 violins in the instrument stock
+  - id: B06
+    new: "    session.flush()"
+    change: replaced commit with flush
+    user_sees: saved opening hours are not persisted and are gone on the next request
+  - id: B07
+    new: "    sa.Column('student_id', sa.String(length=36), nullable=True),"
+    change: made the column nullable
+    user_sees: lesson attendance rows can be saved with no student and show up blank
+  - id: B09
+    new: "    sa.Column('course_id', sa.String(length=36), nullable=True),"
+    change: made the column nullable
+    user_sees: re-enrolment answers can be saved with no course and show blank
+  - id: B10
+    new: "        if roles and principal.role in roles:"
+    change: turned the condition around
+    user_sees: allowed roles get a 403 and other roles get through
+  - id: S01
+    new: "          !b.paid_on ? `${day(b.paid_on)} (${b.paid_by})` : <Act key=\"x\" label=\"Odesláno z banky\" done={reloadBacks} run={() => api(\"POST\", `billing/pay-backs/${b.id}/paid`)} />])}"
+    change: swapped the branches
+    user_sees: unpaid refunds show an empty paid date and paid ones show the button to mark them paid again
+  - id: S02
+    new: "        <article key={a.id} hidden>"
+    change: hid each item
+    user_sees: the parent's applications list is empty on screen
+  - id: S03
+    new: "    sa.Column('teacher_id', sa.String(length=36), nullable=True),"
+    change: made the column nullable
+    user_sees: a teacher rate row can be saved with no teacher
+  - id: S04
+    new: ""
+    change: skipped the hook call
+    user_sees: renting an instrument creates no follow-up charge handling, so the family gets no invoice for it

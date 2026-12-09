@@ -1,0 +1,24 @@
+unit: e2e
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: restore/test_sample_data.sh, line: 21, why: "eventually_copy duplicates the retry loop of eventually in lib.sh" }
+      - { file: perf/run.sh, line: 16, why: "inline polling loop repeats the eventually helper pattern" }
+  solid:
+    level: 4
+    reasons:
+      - { file: restore/test_sample_data.sh, line: 3, why: "one script covers sample data and backup pruning, two jobs" }
+      - { file: perf/run.sh, line: 7, why: "re-declares the environment that run.sh owns, so a change touches two places" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: restore/test_restore.sh, line: 40, why: "inline Python in a shell string is hard to follow" }
+      - { file: restore/test_sample_data.sh, line: 31, why: "date fallback for BSD and GNU is dense" }
+  simple:
+    level: 4
+    reasons:
+      - { file: perf/run.sh, line: 16, why: "an inline Python count query could be the existing sql helper" }
+  technologies:
+    level: 5
+    reasons: []

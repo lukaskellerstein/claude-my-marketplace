@@ -1,0 +1,14 @@
+== B4 fixture: make term 1 end yesterday (school DB), then the refund job
+UPDATE 2
+refund job: (200, {})
+refunds waiting for the next invoice:
+   Pospíšil Vojtěch 2026-12-09 284 continues
+   Blažek Adam 2026-12-09 410 continues
+   Taylor Viktorie 2026-12-09 410 continues
+   Hájek Ondřej 2026-12-10 410 continues
+   Jelínek Julie 2026-12-10 284 continues
+confirm Natálie Jelínek Klavír (200, {})
+send term 2 again: (200, {'sent': 1})
+2026-0045 2026/27 / 2 5116 [('Natálie Jelínek: Klavír 30 min', 5400), ('Natálie Jelínek: vrácení za zrušenou lekci 10. 12. 2026', -284)]
+2026-0010 2026/27 / 1 5400 [('Natálie Jelínek: Klavír 30 min', 5400)]
+still waiting refunds: [('Pospíšil Vojtěch', 284), ('Blažek Adam', 410), ('Taylor Viktorie', 410), ('Hájek Ondřej', 410)]

@@ -1,0 +1,63 @@
+
+from . import money
+from .models import (Counter, Enrolment, Family, Instrument, Invoice, Line, Payment, Price, Refund, Rental, Term)
+
+DUE_DAYS, REMIND_DAYS, BLOCK_DAYS = 14, 7, 30
+# Terms starting on or after this day: 15 % sibling discount that also covers instrument rent.
+# Earlier terms keep 10 % on courses only, even for an invoice written later.
+SIBLING_15_FROM = date(2027, 2, 1)
+PRICE_CODES = ("individual_30", "individual_45", "individual_60", "theory", "songbirds", "ensemble", "rent",
+               "deposit")
+
+
+def lock(s) -> None:
+    s.execute(text("SELECT pg_advisory_xact_lock(2)"))
+
+
+def set_prices(s, year_id: str, prices: dict[str, int]) -> None:
+    for code, amount in prices.items():
+        if not code or len(code) > 30 or not 0 <= amount <= 1_000_000:
+            raise ApiError("invalid", fields="price")
+        s.execute(insert(Price).values(year_id=year_id, code=code, amount=amount)
+                  .on_conflict_do_update(index_elements=["year_id", "code"], set_={"amount": amount}))
+
+
+def prices(s, year_id: str) -> dict[str, int]:
+    return {p.code: p.amount for p in s.scalars(select(Price).where(Price.year_id == year_id))}
+
+
+def _price(table: dict, code: str) -> int:
+    if code not in table:
+        raise ApiError("price_missing", code=code)
+    return table[code]
+
+
+def get_term(s, term_id: str) -> Term:
+    term = s.get(Term, term_id)
+    if term is None:
+        raise not_found()
+    return term
+
+
+def term_label(term: Term) -> str:
+    return f"{term.year_name} / {term.number}"
+
+
+def _lines_of(s, family_id: str, term_id: str, kind: str) -> list[Line]:
+    return list(s.scalars(select(Line).join(Invoice).where(
+        Invoice.family_id == family_id, Line.term_id == term_id, Line.kind == kind)))
+
+
+def pending_lines(s, family_id: str, term: Term) -> list[Line]:
+----
+backend/st_billing/summer.py:48:    p.email, p.amount = payload["email"], payload["amount"]
+ops/backup/restore.sh:17:    run -c "UPDATE event_outbox SET sent_at = NULL
+Dockerfile
+pyproject.toml
+st_billing
+st_common
+st_identity
+st_messages
+st_school
+tests
+uv.lock

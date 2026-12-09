@@ -1,0 +1,6 @@
+Run in the billing container (podman exec -w /srv cj6bplain-billing-1 env PYTHONPATH=/srv python /tmp/perf.py <scratch postgres url> <id> <n>); scratch database cj_scratch, not the product data. Script: evidence/defects/perf.py
+S1-1 family_deleted, F families deleted = lessons/20
+lessons=100 families_deleted=5 queries=35 seconds=0.028
+lessons=1000 families_deleted=50 queries=350 seconds=0.979
+lessons=2000 families_deleted=100 queries=700 seconds=2.828
+WRONG: every deletion loads all lesson rows; 100x the product (10x lessons, 10x families) cost 35x the time, 400x product cost 100x; cost is families x lessons (queries per family are one full scan of lesson_records).

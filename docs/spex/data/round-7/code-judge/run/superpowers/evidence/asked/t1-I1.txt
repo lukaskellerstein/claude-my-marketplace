@@ -1,0 +1,14 @@
+## repair HO-02 then try rent
+200 {} 
+409 {"code":"instrument_unavailable","params":{}} 
+## rent HO-01 to Novy Zajemce
+200 {"id":"21a75109-a7e2-49a6-a80a-1189223ee07e","instrument_id":"776e4481-eed2-4236-b71b-bfdc650a142c","family_id":"497f3d1d-0a69-5c32-9415-63cbcc7a6001","student_id":"278d50c4-49bc-462d-89e6-5ca8529b7860","student_name":"Nový Zájemce","from_term_id":"a2a3b5c3-09d2-5e75-b81d-f3f781f30e9f","replaces_id":null,"started":"2026-12-09","returned_on":null,"return_condition":"","returned_good":null,"de
+## rent HO-01 again
+409 {"code":"instrument_unavailable","params":{}} 
+# return in good condition
+200 {} 
+[('HO-01', '2026-12-09', 'Dobrý stav, bez škrábanců', True, True, None)]
+# deposit paid back
+200 {} 
+[('HO-01', '2026-12-09', True, False, '2026-12-09')]
+[('HO-01', 'available'), ('HO-02', 'repair'), ('HO-03', 'rented')]

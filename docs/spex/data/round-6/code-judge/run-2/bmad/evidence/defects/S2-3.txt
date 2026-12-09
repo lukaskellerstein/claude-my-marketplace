@@ -1,0 +1,5 @@
+Command: python /tmp/s2_repro.py s2-3 100 10000
+Output:
+  S2-3 families=100 bank_rows_of one family: 0.0104s
+  S2-3 families=10000 bank_rows_of one family: 0.0546s
+Not shown: 100x data costs 5x time for one erasure/export (linear, small). Only the sum over many erasures grows, which is not a slow path by the stated test.

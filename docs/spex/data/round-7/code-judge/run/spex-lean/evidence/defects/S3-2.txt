@@ -1,0 +1,4 @@
+cmd: cd backend; PYTHONPATH=.:tests .venv/bin/pytest -s -q --rootdir=<evidence>/h h/test_s2.py (n students, one lesson row each, GET /my/students as teacher)
+RESULT students=100 rows=100 GET /my/students returned 100 in 0.02s
+RESULT students=10000 rows=10000 GET /my/students returned 10000 in 46.96s
+WHY WRONG: 100x the data took ~2350x the time (0.02s -> 46.96s): quadratic scan of all rows per student.

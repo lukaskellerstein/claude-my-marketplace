@@ -1,0 +1,8 @@
+# S2-3: no limit per address on /sign-in/link
+## 40 POSTs of {"email":"parent-s23@example.test"} to /api/identity/sign-in/link, all answered 202
+sign_in_link rows for that parent: 40
+outbox events total: 40
+ERROR:  column "subject" does not exist
+LINE 1: select type, count(*) from (select coalesce(subject, '') typ...
+                                                    ^
+WRONG: each call stored a new SignInLink and queued an email for the same parent; no per-address limit exists (only the gateway's per-IP 30/min), so the mailbox floods and tables grow.

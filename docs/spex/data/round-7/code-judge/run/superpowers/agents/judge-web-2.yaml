@@ -1,0 +1,26 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/pages/summer.tsx, line: 30, why: "contact fields list copied from public.tsx Apply" }
+      - { file: src/pages/parent.tsx, line: 17, why: "pervasive any types on API data" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/main.tsx, line: 19, why: "pages() mixes routing, role rules, labels and element creation" }
+      - { file: src/pages/office/other.tsx, line: 5, why: "Messages imports helpers from another page module (people)" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/ui.tsx, line: 81, why: "Form value conversion rules are dense and need a second read" }
+      - { file: src/pages/parent.tsx, line: 67, why: "empty table heads and a long Home function" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/ui.tsx, line: 67, why: "generic Form with many options (inline, onChange) beyond need" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/pages/office/other.tsx, line: 30, why: "uses window alert and confirm instead of React UI" }
+      - { file: src/ui.tsx, line: 60, why: "any weakens TypeScript use" }

@@ -1,0 +1,26 @@
+unit: services/school
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: migrations/versions/school_setup.py, line: 12, why: "tables copied from the billing and identity migrations" }
+      - { file: migrations/versions/school_setup.py, line: 18, why: "auto-generated Alembic comment left in" }
+  solid:
+    level: 3
+    reasons:
+      - { file: app/db/timetable.py, line: 1, why: "one 625-line module holds locking, rule checks, lesson building, enrolling, moving groups and releasing" }
+      - { file: app/domain/journal.py, line: 74, why: "put-back of lessons does deletes, merges, links and participants in one function" }
+      - { file: app/domain/journal.py, line: 30, why: "domain module holds a mutable global DIRECTORY and does database writes" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/domain/journal.py, line: 74, why: "long dense function with nested conditions needs a second read" }
+      - { file: app/db/timetable.py, line: 70, why: "bookings mixes lessons and offers in one list typed Any" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/db/continuation.py, line: 16, why: "term, group, offer and lapse logic spread over several layers" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: pyproject.toml, line: 5, why: "declared dependency songthrush-common that no file uses by that name" }

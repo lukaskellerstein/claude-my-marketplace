@@ -1,0 +1,17 @@
+before:
+Counter({'pending': 80, 'confirmed': 1})
+[('drums', None, 2), ('piano', None, 1)]
+CompletedProcess(args=['docker', 'compose', '-p', 'cj7plain', 'exec', '-T', 'school', 'python', '-m', 'school_app.cli', 'run-daily', '--today', '2027-01-15'], returncode=0, stdout='Done.\n', stderr='')
+on the deadline day 2027-01-15:
+Counter({'pending': 80, 'confirmed': 1})
+[('drums', None, 2), ('piano', None, 1)]
+Done.
+
+after deadline 2027-01-16:
+Counter({'expired': 80, 'confirmed': 1})
+[('drums', None, 2), ('piano', None, 1)]
+[('Jan Novák', 'expired'), ('Sofie Novák', 'expired')]
+Oliver term2 lessons: [('2027-02-03', '16:30', 'Marie Benešová'), ('2027-02-10', '16:30', 'Marie Benešová'), ('2027-02-17', '16:30', 'Marie Benešová'), ('2027-02-24', '16:30', 'Marie Benešová')]
+Grace term2 (expired): []
+Oliver term1 teacher/time: [('2026-12-14', '14:00', 'David Pokorný'), ('2026-12-16', '16:30', 'Marie Benešová'), ('2026-12-21', '14:00', 'David Pokorný')]
+{"course": {"instrument": "piano", "group": null, "group_course_id": null, "duration": null}, "free_places": null, "applications": [{"id": "53c84770-37d6-4f7c-9542-4cb71414b36f", "status": "waiting", "parent_name": "Rodič Ema", "email": "zajemce3@priklad.example", "phone": "+420 700 300 000", "language": "cs", "child": "Ema Zájemce", "child_id": "de31056c-0b74-4a31-9883-d9ce1bac5f96", "birth_date": "2016-03-03", "course": {"instrument": "piano", "group": null, "group_course_id": null, "duration": 45}, "preferred_times": "úterý a čtvrtek po 16:00", "experience": "nic", "sent": "2026-12-09T13:32

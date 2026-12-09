@@ -1,0 +1,32 @@
+== B9 fixture: invoice of family Testová (2026-00xx) and Svoboda: pretend due date was 7 days ago / 30 days ago
+  number   |  family_name  |   issued   |    due     | paid_on | reminded_on 
+-----------+---------------+------------+------------+---------+-------------
+ 2026-0005 | Doležal Adéla | 2026-12-09 | 2026-12-23 |         | 
+ 2026-0031 | Svoboda Jakub | 2026-12-09 | 2026-12-23 |         | 
+ 2026-0033 | Testová Marie | 2026-12-09 | 2026-12-23 |         | 
+(3 rows)
+
+UPDATE 1
+UPDATE 1
+chase job run
+emails before      286 after      288
+  number   |  family_name  |    due     | reminded_on 
+-----------+---------------+------------+-------------
+ 2026-0033 | Testová Marie | 2026-11-09 | 2026-12-09
+ 2026-0031 | Svoboda Jakub | 2026-12-02 | 2026-12-09
+(2 rows)
+
+To: marie.testova@example.com
+Subject: Připomínka: faktura 2026-0033
+Content-Type: text/plain; charset=utf-8
+
+Faktura 2026-0033 je po splatnosti (9. 11. 2026). Zbývá 1 705 CZK.
+Účet 000000-0000000000/0000, variabilní symbol 20260033, nebo kartou na http://localhost:4821
+----
+To: parent2@example.com
+Subject: Připomínka: faktura 2026-0031
+Content-Type: text/plain; charset=utf-8
+
+Faktura 2026-0031 je po splatnosti (2. 12. 2026). Zbývá 10 700 CZK.
+Účet 000000-0000000000/0000, variabilní symbol 20260031, nebo kartou na http://localhost:4821
+----

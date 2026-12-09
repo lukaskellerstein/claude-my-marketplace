@@ -1,0 +1,32 @@
+## cross-service imports
+(eval):1: no matches found: --include=*.py
+(none above = no cross-imports)
+== st_identity imports of other st_ packages:
+== st_school imports of other st_ packages:
+== st_billing imports of other st_ packages:
+== st_messages imports of other st_ packages:
+## DATABASE_URL per service in compose
+57:      DATABASE_URL: postgresql+psycopg://songthrush:${DB_PASSWORD:-songthrush-local}@identity-db/songthrush
+65:      DATABASE_URL: postgresql+psycopg://songthrush:${DB_PASSWORD:-songthrush-local}@school-db/songthrush
+73:      DATABASE_URL: postgresql+psycopg://songthrush:${DB_PASSWORD:-songthrush-local}@billing-db/songthrush
+81:      DATABASE_URL: postgresql+psycopg://songthrush:${DB_PASSWORD:-songthrush-local}@messages-db/songthrush
+## db hosts in k8s
+26:            - {name: DATABASE_URL, value: "postgresql+psycopg://songthrush:$(DB_PASSWORD)@identity-db/songthrush"}
+56:            - {name: DATABASE_URL, value: "postgresql+psycopg://songthrush:$(DB_PASSWORD)@school-db/songthrush"}
+86:            - {name: DATABASE_URL, value: "postgresql+psycopg://songthrush:$(DB_PASSWORD)@billing-db/songthrush"}
+116:            - {name: DATABASE_URL, value: "postgresql+psycopg://songthrush:$(DB_PASSWORD)@messages-db/songthrush"}
+## table names per service
+identity: "account" "token" 
+school: "building" "opening_hours" "room" "school_year" "term" "day_off" "course" "teacher" "availability" "family" "student" "application" "slot" "enrolment" "lesson" "participant" "free_time" "closed_month" "concert" "program_item" "summer_course" "summer_booking" 
+billing: "family" "term" "enrolment" "lesson_fact" "price" "invoice_counter" "invoice" "invoice_line" "refund" "payment" "card_session" "summer_payment" "instrument" "rental" "rate" "closed_month" 
+messages: "contact" "preference" "enrolment" "term" "message" 
+## raw SQL / table references to other service tables
+(eval):1: no matches found: --include=*.py
+st_common/app.py:100:    db = Database(os.environ["DATABASE_URL"])
+st_common/db.py:4:from sqlalchemy import create_engine, text
+st_common/db.py:15:        self.engine = create_engine(url, pool_pre_ping=True, pool_size=10, max_overflow=20)
+st_common/db.py:16:        self.maker = sessionmaker(self.engine, expire_on_commit=False)
+st_common/db.py:22:                with self.engine.begin() as c:
+st_common/db.py:29:        InfraBase.metadata.create_all(self.engine)
+st_common/db.py:31:            base.metadata.create_all(self.engine)
+st_common/db.py:37:        with db.engine.begin() as c:

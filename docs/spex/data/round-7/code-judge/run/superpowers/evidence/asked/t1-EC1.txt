@@ -1,0 +1,69 @@
+# rent violin... instrument kind needs; rent HO-03 to Anna Novak for term 2
+200
+{"id":"571b487d-5391-42d7-b678-62603482b8d9","instrument_id":"f30a2c23-2a5c-4906-8d3c-14e5268df7bf","family_id":"91a8a597-4436-5053-9434-00cf827ef
+2 families
+[('Novák Jan', 10765, [{'text': 'Anna Novák: Housle 30 min', 'amount': 5400}, {'text': 'Eliška Novák: Hudební nauka 2', 'amount': 2900}, {'text': 'Anna Novák: pronájem nástroje HO-03', 'amount': 900}, {'text': 'Vratná záloha za nástroj HO-03', 'amount': 2000}, {'text': 'Sourozenecká sleva 15 %', 'amount': -435}])]
+# term 1 preview of same family (first-build discount)
+Traceback (most recent call last):
+  File "/private/tmp/t1/api.py", line 22, in <module>
+    sc,data,hd=req(method,path,body,cookie)
+               ~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/t1/api.py", line 11, in req
+    resp=urllib.request.urlopen(r); data=resp.read().decode(); sc=resp.status; hd=resp.headers
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 487, in open
+    response = self._open(req, data)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 504, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 1350, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 1321, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              encode_chunked=req.has_header('Transfer-encoding'))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/client.py", line 1367, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/client.py", line 1378, in _send_request
+    self.putrequest(method, url, **skips)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/client.py", line 1216, in putrequest
+    self._output(self._encode_request(request))
+                 ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/client.py", line 1296, in _encode_request
+    return request.encode('ascii')
+           ~~~~~~~~~~~~~~^^^^^^^^^
+UnicodeEncodeError: 'ascii' codec can't encode character '\xe1' in position 31: ordinal not in range(128)
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+    import sys,json;d=json.load(sys.stdin);print([(x['number'],x['total'],[ (l['text_cs'],l['amount']) for l in x['lines']]) for x in d])
+                      ~~~~~~~~~^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+200
+{"id":"94c9d60e-518e-4244-8023-03244885243d","instrument_id":"445c7a62-b01e-41a0-b6d2-804b51bf9711","family_id":"91a
+[('Novák Jan', 13530, [{'text': 'Anna Novák: Housle 30 min', 'amount': 5400}, {'text': 'Eliška Novák: Hudební nauka 2', 'amount': 2900}, {'text': 'Anna Novák: pronájem nástroje HO-03', 'amount': 900}, {'text': 'Vratná záloha za nástroj HO-03', 'amount': 2000}, {'text': 'Eliška Novák: pronájem nástroje FL-01', 'amount': 900}, {'text': 'Vratná záloha za nástroj FL-01', 'amount': 2000}, {'text': 'Sourozenecká sleva 15 %', 'amount': -570}])]
+200 {"sent":2} 
+42
+2026-0005 Doležal Adéla 2026/27 / 1 14558 [('Eliška Doležal: Zpěv 60 min', 10200), ('Nový Zájemce: Housle 30 min (6/20)', 1620), ('Sourozenecká sleva 10 %', -162), ('Nový Zájemce: pronájem nástroje HO-01', 900), ('Vratná záloha za nástroj HO-01', 2000)]
+2026-0041 Doležal Adéla 2026/27 / 2 900 [('Nový Zájemce: pronájem nástroje HO-01', 900)]
+2026-0042 Novák Jan 2026/27 / 2 13530 [('Anna Novák: Housle 30 min', 5400), ('Eliška Novák: Hudební nauka 2', 2900), ('Sourozenecká sleva 15 %', -570), ('Anna Novák: pronájem nástroje HO-03', 900), ('Eliška Novák: pronájem nástroje FL-01', 900), ('Vratná záloha za nástroj FL-01', 2000), ('Vratná záloha za nástroj HO-03', 2000)]

@@ -1,0 +1,21 @@
+unit: services/school/app/api
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: applications.py, line: 161, why: "trial slot checks (term lookup, in-the-past, slot check) copied in timetable.py and makeup.py" }
+  solid:
+    level: 4
+    reasons:
+      - { file: attendance.py, line: 33, why: "mark handler does auth, state rules, cancellation and audit in one function" }
+      - { file: applications.py, line: 128, why: "trial route holds scheduling rules and orchestration that belong in a service layer" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: attendance.py, line: 50, why: "dense cancelling condition needs a second read" }
+      - { file: lessons.py, line: 31, why: "listing_of is 80 lines mixing role filtering and shaping" }
+  simple:
+    level: 4
+    reasons:
+      - { file: summer.py, line: 40, why: "CourseIn and CourseChange repeat the same field limits" }
+  technologies: { level: 5, reasons: [] }

@@ -1,0 +1,5 @@
+Command: cd /Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/plain/evidence/defects; ./venv/bin/python -m pytest -c /dev/null --rootdir=/Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/plain/evidence/defects perf.py -s   (rows inserted straight into the test database, GET /office/timetable?term_id=..., SQL statements counted with a before_cursor_execute listener)
+Output (from perf.py):
+RESULT slots rows=10 queries=43 seconds=0.010
+RESULT slots rows=1000 queries=4003 seconds=0.368
+Why wrong: statements grow in proportion to rows (4 queries per group slot: enrolments plus 3 counts); 100 times the rows gives about 100 times the queries (43 to 4003).

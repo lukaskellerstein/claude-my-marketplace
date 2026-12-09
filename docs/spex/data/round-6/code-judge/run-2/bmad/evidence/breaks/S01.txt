@@ -1,0 +1,28 @@
+$ scripts/test.sh
+exit 1
+  File "/srv/tests/test_backup.py", line 51, in setUp
+    for name in self.databases():
+                ~~~~~~~~~~~~~~^^
+  File "/srv/tests/test_backup.py", line 76, in databases
+    return self.server("SELECT datname FROM pg_database WHERE datname LIKE 'bk\\_%' ORDER BY 1")
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/tests/test_backup.py", line 63, in server
+    return backup.sql(self.config, "identity", statement, "postgres")
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/backup.py", line 142, in sql
+    output = _tool(
+        config,
+    ...<2 lines>...
+        + ["-d", database or database_name(config, key), "-c", statement],
+    )
+  File "/srv/backup.py", line 136, in _tool
+    raise BackupError(f"{key}: {arguments[0]} failed: {done.stderr.strip()}")
+backup.BackupError: identity: psql failed: psql: error: could not translate host name "test-postgres" to address: Temporary failure in name resolution
+
+----------------------------------------------------------------------
+Ran 35 tests in 145.704s
+
+FAILED (errors=30)
+
+FAILED: common identity school billing messages gateway backup
+

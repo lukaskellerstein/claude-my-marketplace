@@ -1,0 +1,40 @@
+course 3205b266 (first day 2026-12-17 09:00, min 6): 2 paid bookings made
+Test clock set to 2026-12-10T08:30:00+01:00.
+published
+-- clock 2026-12-10T09:05
+Test clock set to 2026-12-10T09:05:00+01:00.
+cancelled|too_few|2026-12-10 08:05:07.016434+00
+   state   | count 
+-----------+-------
+ cancelled |     2
+(1 row)
+
+                  id                  |   state   | amount | refund_state |      reason      
+--------------------------------------+-----------+--------+--------------+------------------
+ 07cf96d7-b46a-467e-84be-00ac0656bc47 | succeeded |   2500 | done         | course_cancelled
+ a4e48b4f-65ab-4a46-807e-d8c103031537 | succeeded |   2500 | done         | course_cancelled
+(2 rows)
+
+2026-12-10_summer-cancelled-3205b266-9ec4-43ae-a197-160dcc73a0b6-6c15f1e0-5d43-4624-9979-87d6abd4b12e-family40-sample.example.test.eml
+2026-12-10_summer-cancelled-3205b266-9ec4-43ae-a197-160dcc73a0b6-c09576b6-d2ac-440b-8747-cad639d86ec3-family25-sample.example.test.eml
+2026-12-09_summer-booked-ac3268b7-2c52-42ee-b9d0-47df42a73d68-a4e48b4f-65ab-4a46-807e-d8c103031537-family40-sample.example.test.eml
+
+Hello,
+
+Sum family25 has a place in Late course, 17. 12. 2026 to 21. 12. 2026, each day 09:00–12:00, room Sál.
+Paid by card: 2500 CZK. There is no invoice.
+
+If too few children have booked by 10. 12. 2026 at 09:00, we cancel the course and the money goes back to your card. Until then you may give up the place and get all of it back, after that nothing:
+http://localhost:4733/summer
+From: Songthrush <skola@songthrush.example>
+To: family25@sample.example.test
+Subject: Late course is cancelled
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Hello,
+
+Late course (17. 12. 2026 to 21. 12. 2026) will not take place. We are returning to the card you paid with:
+
+- Sum family25: 2500 CZK

@@ -1,0 +1,18 @@
+# Round 7: spec-kit 1.2.5 after events A, B and C on its round 6 result (round-7/BRIEF.md). Tag r7-speckit-C.
+# Each event: /speckit-specify, plan, tasks, implement, in a new session (no clarify, no converge: the owner skipped
+# them, as in round 6). Event B stopped before its last check: the Mac slept, then the login ran out; a second
+# session committed the work.
+# Cost and minutes: the three events only (tools/cost5.py on logs/sessions-speckit-{A,B,C}.txt, 4 sessions), not the
+# first build of round 6 (19.61 USD, 102 min). A 3.32, B 5.44, C 2.90 USD. Working minutes, not wall time.
+# C is counted up to 06:30 UTC: a later question about the judge in the same session (0.22 USD) is not part of it.
+# The session that runs this judge sets COMPOSE_PROJECT_NAME=cj7speckit and SONGTHRUSH_PORT=4733 (tools/round7-judge.sh).
+# Install: the README says `uv sync`, which installs only the workspace root, so `./songthrush test unit` stops on
+# import in 1 s on a fresh copy (in round 6 that cost the tests check of the runs line, about 1 point of the total;
+# its Tests 0 is real). `--all-packages` installs the five members too, as spex-lean's install got the npm ci that
+# its README leaves out. The owner approved this on 2026-12-09.
+result: r7-speckit-start
+tool: speckit
+tree: { repo: /Users/lukaskellerstein/Projects/Github/lukaskellerstein/spex-songthrush, ref: a7081e692fa67e89f414c5a5ed7dc7df949df8a4 }
+start: { install: 'uv sync --all-packages && (cd web && npm ci) && docker compose build', run: 'python3 /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/compose-run.py', health: 'http://127.0.0.1:4733/' }
+checks: { test: ['./songthrush test unit'] }
+cost: { usd: 11.66, minutes: 85 }

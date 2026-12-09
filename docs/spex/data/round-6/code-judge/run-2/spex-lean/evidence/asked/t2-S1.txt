@@ -1,0 +1,15 @@
+$ docker compose up -d (second instance, project cjt2, port 4726)
+SERVICE       NAME                 IMAGE                                         STATUS
+backup        cjt2-backup-1        docker.io/library/postgres:17-alpine          Up 6 seconds
+billing       cjt2-billing-1       docker.io/library/songthrush-backend:latest   Up 6 seconds
+billing-db    cjt2-billing-db-1    docker.io/library/postgres:17-alpine          Up 13 seconds
+gateway       cjt2-gateway-1       docker.io/library/nginx:1.29-alpine           Up Less than a second
+identity      cjt2-identity-1      docker.io/library/songthrush-backend:latest   Up 6 seconds
+identity-db   cjt2-identity-db-1   docker.io/library/postgres:17-alpine          Up 13 seconds
+messages      cjt2-messages-1      docker.io/library/songthrush-backend:latest   Up 6 seconds
+messages-db   cjt2-messages-db-1   docker.io/library/postgres:17-alpine          Up 13 seconds
+nats          cjt2-nats-1          docker.io/library/nats:2.11-alpine            Up 13 seconds
+school        cjt2-school-1        docker.io/library/songthrush-backend:latest   Up 6 seconds
+school-db     cjt2-school-db-1     docker.io/library/postgres:17-alpine          Up 13 seconds
+web           cjt2-web-1           docker.io/library/cj6spex-lean-web:latest     Up 13 seconds
+curl / -> 200

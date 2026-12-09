@@ -1,0 +1,16 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 22, why: "date handling carries a GNU/BSD fallback hack with a stray trailing-underscore variable name" }
+  solid: { level: 5, reasons: [] }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 15, why: "eval-based indirect variable lookup needs a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 63, why: "dump is converted to a temp sql file then concatenated, extra steps" }
+  technologies: { level: 5, reasons: [] }

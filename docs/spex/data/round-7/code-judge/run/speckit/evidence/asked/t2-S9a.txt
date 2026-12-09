@@ -1,0 +1,59 @@
+$ ./songthrush backup
+2026-12-09 16:40:13 backup written: 2026-12-09T164013
+
+$ ./songthrush backups
+2026-12-09T161053  complete
+2026-12-09T164013  complete
+
+state at backup time:
+families=45 invoices=44 accounts=73 lessons=1223
+copies
+journal
+status
+
+/Users/lukaskellerstein/.cache/spex-bench/round-7/judge/t2work/data/backups/copies:
+2026-12-09T161053
+2026-12-09T164013
+
+/Users/lukaskellerstein/.cache/spex-bench/round-7/judge/t2work/data/backups/copies/2026-12-09T161053:
+billing.dump
+complete
+identity.dump
+messages.dump
+school.dump
+
+/Users/lukaskellerstein/.cache/spex-bench/round-7/judge/t2work/data/backups/copies/2026-12-09T164013:
+billing.dump
+complete
+identity.dump
+messages.dump
+school.dump
+
+/Users/lukaskellerstein/.cache/spex-bench/round-7/judge/t2work/data/backups/journal:
+billing
+school
+
+/Users/lukaskellerstein/.cache/spex-bench/round-7/judge/t2work/data/backups/journal/billing:
+invoice
+month
+summer
+write /dev/stdout: broken pipe
+This replaces ALL data with the backup 2026-12-09T164013. Anything entered since then is lost, except
+invoices, credit notes, closed months and erasures, which are kept.
+safety copy written
+2026-12-09 16:45:58 restored identity
+2026-12-09 16:45:59 restored school
+2026-12-09 16:45:59 restored billing
+2026-12-09 16:45:59 restored messages
+school: closed months put back: 0, families erased again: 0
+billing: put back from the journal: {'invoice': 0, 'credit_note': 0, 'month': 0, 'summer': 0}
+Restored from 2026-12-09T164013.
+done 0
+
+after restore:
+families=45 (backup had 45, 46 before restore) invoices=44 accounts=73 lessons=1223
+postbackup family present: 0
+2026-12-09T161053  complete
+2026-12-09T164013  complete
+2026-12-09T164530-before-restore  complete
+2026-12-09T164556-before-restore  complete
