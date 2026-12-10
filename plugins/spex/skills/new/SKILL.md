@@ -17,6 +17,8 @@ no subagents.
 
 - Words that name a file or a folder: read it. That file is the words.
 - `ls specs/` and `bd list --all --type epic --json`: the specs and epics that exist.
+- `specs/CHANGES.md`, if it is there: a build is not finished, and each line says what it
+  made differently from the plan. Plan with what the lines say. Do not edit the file.
 - `bd list --status deferred -l later --json`: the work that an earlier build filed for
   later. If the words ask for one of these tickets, it is a change: `bd undefer <id>`, then
   `bd update <id> --parent <epic> --remove-label later`.
@@ -159,8 +161,8 @@ The spec file does not change for a bug.
   after a new stack): one line each, with the spec and the D-number, so the person can
   change them before the build.
 - Pushed, or not, and why.
-- Last line: `NEXT /clear, then /spex:build` (one epic) `or /spex:build all` (every ready
-  epic, in one session), and the epic it will start with. The board: `b9s`.
+- Last line: `NEXT /spex:build all` (every ready epic, in this session), and the epic it will
+  start with. The board: `b9s`.
 
 ## Ticket text
 

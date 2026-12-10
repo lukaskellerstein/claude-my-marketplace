@@ -49,6 +49,9 @@ This repo uses spex on top of Beads.
 - Build tickets only through `/spex:build`, which the person types. It commits once for
   each ticket: typing it is the request to commit, also where the Beads block above says
   "do not commit unless asked". It pushes only after the person's ok.
+- While a build is not finished, `specs/CHANGES.md` lists what it made differently from
+  the plan, one line each. Read it before you build or plan. When nothing is left to
+  build, `/spex:build` moves the lines into the specs and deletes the file.
 - Work found outside a spec's Acceptance gets the label `later` and is deferred. It waits
   for the person: `bd list --status deferred -l later`.
 - Tests and runs never use real keys or real accounts of outside services.
