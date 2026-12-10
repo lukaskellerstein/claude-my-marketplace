@@ -1,6 +1,6 @@
 ---
 name: new
-description: Turn your words into specs and Beads tickets. Takes an idea, a change to a spec, or a bug, as text or as a file path. Shows the split, the stack and the open questions, each with a pick, for your ok, then writes one spec file per part and one epic per spec with its tasks, commits and pushes.
+description: Turn your words into specs and Beads tickets. Takes an idea, a change to a spec, or a bug, as text or as a file path. Shows the split for your ok, then writes one spec file per part and one epic per spec with its tasks, commits and pushes.
 disable-model-invocation: true
 argument-hint: <your words, or a file path>
 allowed-tools: Bash(bd *), Bash(git *), Bash(ls *), Bash(rm specs/.plan.json), Read, Write, Edit, Glob, Grep
@@ -40,13 +40,9 @@ is wrong, it is a change, not a bug.
   can finish: about 3 to 8 tasks. A whole product is many specs.
 - Order the specs: each one builds on the ones before it. The first one is the smallest
   thing that runs.
-- Data first. When a later spec adds to data that an earlier spec makes (for example the
-  sizes of a tea, each with its own price and stock), the earlier spec makes that data in
-  full: its tables, fields and seed values. The later spec adds only the screens and the
-  rules, so it does not reshape older code.
-- Each task is one change. Its acceptance criteria are things a test can check. The build
-  makes all the tasks of an epic in one pass, with one commit. Priority: P1 for the main
-  path of the spec, P2 for the rest, P3 for polish.
+- Each task is one change that ends with green tests and one commit. Its acceptance
+  criteria are things a test can check. Priority: P1 for the main path of the spec, P2 for
+  the rest, P3 for polish.
 - Each task names the spec's Acceptance lines that it makes true. Every Acceptance line
   has at least one task. A line with no task needs a task, or it is a question.
 - Add an order only where a task needs another one first. Write it as "B needs A", never
@@ -62,23 +58,9 @@ Show, in one reply:
 1. First line: `NEW · <n> specs · <m> tasks`, or `NEW · change to 003`, or `NEW · bug in 003`.
 2. The split: each spec with its number, name, one line of what, and its task titles. For a
    change: the spec lines that change and the tickets you add or close. For a bug: the ticket.
-3. The stack: the language, the frameworks and the data store that the specs are built on.
-   - The words, the code in the repo or `CLAUDE.md` name it: one line,
-     `Stack: <the stack>, from <the words | the repo | CLAUDE.md>`, and no question.
-   - Otherwise (the repo has no code yet, or the words add a new part, for example a
-     frontend to an API): one question for each open topic. The topics are the backend
-     language and framework, the frontend (how the pages are made) and its framework, and
-     the data store. Ask only the topics that the specs need: a CLI has no frontend.
-   - Your pick: the smallest stack that fits the words. Few packages, one process, and pages
-     made on the server, unless the words need a rich UI in the browser.
-   - The test runner, the type check, the lint and the package manager follow the stack.
-     They go under "My picks".
-4. Questions: at most 8. The stack comes first, then the points below, then the rest. Ask
-   only what changes the specs, the tickets or the stack. Number them 1, 2, 3 across the
-   whole screen.
-   - Each question has one line of context, then 2 to 4 choices lettered A, B, C, one line
-     each with what it gives and what it costs, then `My pick: <letter>`. A yes-or-no
-     question has no letters.
+3. Questions: at most 3, and only the ones whose answer changes the split or an acceptance
+   line. Each has a short context and your pick. For every other open point, take your own
+   pick and list it under "My picks": it goes into the spec's Decisions.
    - These points are always a question or a listed pick, never a silent choice: money
      (currency, country, prices, tax, shipping and its rules), outside services and
      accounts (payment, mail, storage, hosting), law (privacy, terms, consumer rights),
@@ -86,36 +68,18 @@ Show, in one reply:
    - A pick for an outside service is a local fake behind one interface, with no real
      account, unless the words name a real one. A pick never adds hosting or deployment
      that the words do not ask for.
-   - Every other open point gets your own pick, listed under "My picks", one line each.
-5. Left out: the parts of the words that no spec builds, one line each, with the spec whose
+4. Left out: the parts of the words that no spec builds, one line each, with the spec whose
    "Not this" holds them.
-6. Last line: `ok takes every pick, writes the specs and tickets, commits and pushes · or answer like: ok, 2B, 3: <your words>`.
+5. Last line: `ok takes every pick, writes the specs and tickets, commits and pushes · or answer by number`.
 
 Then stop and wait. Write nothing before the answer.
 
-## 5. The answer
-
-- `ok`, or words such as "go with your picks": every pick.
-- `2B` or `2 B`: choice B of question 2. `2 yes` or `2 no` for a yes-or-no question.
-- `3: <text>`: the person's own answer to question 3.
-- A question that the answer does not name keeps its pick. `ok, 2B` means every pick,
-  except choice B for question 2.
-- Words about another part of the screen (a line under "My picks", the split) change that
-  part.
-- If the answer changes the split (a spec, a task or an acceptance line), show only the
-  changed part on one short screen, with the same last line, and wait again. Otherwise,
-  write at once.
-- If you cannot tell what a part of the answer means, ask again about that part only.
-
-## 6. Write
+## 5. Write
 
 **Idea.**
 
 1. Write each spec as `specs/NNN-name.md`, from the template below. NNN is the next free
-   three-digit number. The name is 2 to 4 words in kebab-case. Each answer and each pick
-   goes under Decisions of the spec that it shapes, with where it came from:
-   `(answer 2B)`, `(answer 3: "<the person's words>")`, or `(my pick, ok)`. The stack
-   goes into the first spec.
+   three-digit number. The name is 2 to 4 words in kebab-case.
 2. Write the whole plan to `specs/.plan.json` and run `bd create --graph specs/.plan.json --json`.
    It prints the id of each key. Then `rm specs/.plan.json`.
    - One node per epic: `"type": "epic"`, title `NNN Name`, `spec_id`, `priority`,
@@ -151,13 +115,10 @@ The spec file does not change for a bug.
 2. If `git remote get-url origin` works: `git push`, then `bd dolt push`. If a push fails,
    stop, and show the error and the command.
 
-## 7. Reply
+## 6. Reply
 
 - First line: `NEW · done · <kind> <spec numbers>`.
 - A table: spec, epic id, number of tasks. For a bug: the ticket id.
-- Picks that an answer changed, and that the person has not seen (for example the tools
-  after a new stack): one line each, with the spec and the D-number, so the person can
-  change them before the build.
 - Pushed, or not, and why.
 - Last line: `NEXT /clear, then /spex:build` (one epic) `or /spex:build all` (every ready
   epic, in one session), and the epic it will start with. The board: `b9s`.
@@ -202,7 +163,7 @@ Epic: <id>
 > <the lines of the person's text that this spec comes from, word for word>
 
 ## Decisions
-- D1 <date> <a pick or an answer, and why, in one line> (answer 2B)
+- D1 <date> <a pick or an answer, and why, in one line>
 
 ## Changes
 - <date> <what changed> · "<the person's words>" · <ticket ids>

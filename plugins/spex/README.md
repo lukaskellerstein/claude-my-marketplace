@@ -3,14 +3,12 @@
 Spec-driven development on top of [Beads](https://github.com/gastownhall/beads) (`bd`).
 You say what you want in plain words. spex splits it into short spec files in git, and
 makes one Beads epic for each spec, with its tasks, priorities and order. Then one session
-builds an epic in one pass, with one commit. Beads keeps the work, git keeps the specs, and
+builds an epic, ticket by ticket. Beads keeps the work, git keeps the specs, and
 [b9s](https://github.com/vanderheijden86/b9s) shows the board.
 
-> **Status:** spex 4.1.0 · 2026-12-02. 4.1 asks about the stack on its first screen,
-> builds an epic in one pass with one commit, and puts the data of a later spec into the
-> earlier one ([Cost goal](#cost-goal)). 4.0.0 (2026-12-01) was a rewrite: 3.x had 10
-> skills, 10 agents and a script, and it cost about twice as much as spec-kit for a result
-> that was not better ([Why 4.0](#why-40)). 4.0 has 3 skills and nothing else.
+> **Status:** spex 4.0.0 · 2026-12-01 · a rewrite. 3.x had 10 skills, 10 agents and a
+> script, and it cost about twice as much as spec-kit for a result that was not better
+> ([Why 4.0](#why-40)). 4.0 has 3 skills and nothing else.
 > The goal: each spec costs at most plain Claude Code + 15%, in money and in time. The
 > first measured run missed it: a better result, at about twice the cost ([Cost goal](#cost-goal)).
 >
@@ -23,7 +21,7 @@ builds an epic in one pass, with one commit. Beads keeps the work, git keeps the
 |:--|:--|:--|
 | `/spex:init` | once per repo: checks for `bd` and `b9s`, runs `bd init`, adds the spex rules to `CLAUDE.md` | `.beads/`, `AGENTS.md`, the Beads and spex blocks in `CLAUDE.md`, `specs/` |
 | `/spex:new <words>` | takes an idea, a change or a bug; shows the split on one screen; after your `ok` writes the specs and the tickets, commits and pushes | `specs/NNN-name.md`, one epic per spec with its tasks; for a bug, one bug ticket |
-| `/spex:build [epic\|all]` | builds one epic in this session (with `all`: every ready epic), in one pass: the tests and the code of all its tickets, a check of the spec's Acceptance, then the close and one commit | the code, one commit per epic, closed tickets, bug tickets, work filed for later |
+| `/spex:build [epic\|all]` | builds one epic in this session (with `all`: every ready epic): for each ticket the tests, the code, the close and a commit; then checks the spec's Acceptance | the code, one commit per ticket, closed tickets, bug tickets, work filed for later |
 
 ```mermaid
 flowchart LR
@@ -32,12 +30,12 @@ flowchart LR
   classDef store fill:#f3f4f6,stroke:#374151,color:#111
 
   words(["your words"]):::you --> new["/spex:new"]:::cmd
-  new --> screen{{"one screen: the split, the stack, questions with picks"}}:::you
+  new --> screen{{"one screen: the split, at most 3 questions"}}:::you
   screen -- ok --> specs[("specs/NNN-name.md<br/>in git")]:::store
   screen -- ok --> tickets[("Beads: one epic per spec,<br/>tasks, order, spec_id")]:::store
   tickets --> build["/spex:build"]:::cmd
   specs --> build
-  build --> code[("code and tests,<br/>one commit per epic")]:::store
+  build --> code[("code and tests,<br/>one commit per ticket")]:::store
   build -- "found work" --> tickets
   tickets -. "bd dolt push / pull" .-> remote[("refs/dolt/data<br/>on origin")]:::store
   tickets -. "b9s" .-> board(["the board"]):::you
@@ -75,24 +73,10 @@ ok
 | "From now on, shipping is free above 1 000 Kč." | change | edits the spec (What, Acceptance, a line under Changes), adds tickets, closes the ones that no longer apply |
 | "A customer's basket was empty the next morning." | bug | one bug ticket with the steps, linked to its spec |
 
-The screen before any write shows the split, the stack, and at most 8 questions. Each
-question has 2 to 4 choices (A, B, C) and spex's pick. Every other open point gets spex's
-own pick, in a list under "My picks". You answer in one line:
+The screen before any write shows the split and at most 3 questions, each with a pick.
+`ok` takes every pick. Every other open point gets spex's own pick, and that pick is
+written under Decisions in the spec.
 
-```text
-ok                      every pick
-ok, 2B                  every pick, but choice B for question 2
-ok, 2B, 4: EUR, Germany every pick, choice B for 2, and your own answer to 4
-```
-
-Each answer and each pick is written under Decisions in the spec, with where it came from,
-for example `(answer 2B)`.
-
-- **The stack:** when the repo has no code yet, or your words add a new part (a frontend to
-  an API), the backend language and framework, the frontend and its framework, and the data
-  store are questions. spex picks the smallest stack that fits: few packages, one process,
-  pages made on the server unless the words need a rich UI. A stack named in your words,
-  the repo or `CLAUDE.md` is never asked again.
 - **Never a silent choice:** money (currency, prices, tax, shipping), outside services and
   accounts (payment, mail, hosting), law, and who signs in. Each one is a question or a
   listed pick that you see before `ok`.
@@ -163,22 +147,20 @@ bd epic status                 # how far each epic is
 bd graph --all --html > g.html # the dependency graph in a browser
 ```
 
-`/spex:build` fixes the ready bugs first, in one pass with one commit. Then it closes any
-epic whose tasks are all done (`bd epic close-eligible`), and builds one epic in one pass.
-It reads all the open tickets of the epic in one call and claims them. It writes the tests
-for every acceptance item and the code for all the tickets together, and runs every test
-until all pass. Tests and runs never use real keys of outside services. Then it names a
-test for each Acceptance line, runs the app once if it is an app, and updates the README
-where the people who run the app do something new. It closes the tickets, each with its
-reason, and the epic, with one commit. `/spex:build all` goes on to the next ready epic in
-the same session.
+`/spex:build` takes the ready bugs first, then closes any epic whose tasks are all done
+(`bd epic close-eligible`), then builds one epic. It claims each ticket, writes the tests,
+then the code, runs every test, closes the ticket and commits. Tests and runs never use
+real keys of outside services. At the end it names a test for each Acceptance line, runs
+the app once if it is an app, updates the README where the people who run the app do
+something new, and closes the epic. `/spex:build all` goes on to the next ready epic in the
+same session.
 
-Work it finds that is in no ticket becomes a new ticket (`discovered-from`), so no ticket
-grows:
+Work it finds that is not in the ticket becomes a new ticket (`discovered-from`), so no
+ticket grows:
 
 | The found work | It becomes |
 |:--|:--|
-| the spec's Acceptance needs it | a task under the epic, built in the same pass |
+| the spec's Acceptance needs it | a task under the epic, built now |
 | something works wrong against a spec | a bug, fixed first by the next build |
 | anything else | a task with the label `later`, deferred: it waits for your `/spex:new` |
 
@@ -273,16 +255,3 @@ its first prompt; spex got them only through its own screen of questions and pic
 The result was better, but the cost was about twice plain, so 4.0 misses the goal. The
 split screen cost 2.24 USD and caught two wrong picks before any code. The 8 build sessions,
 one per epic, cost 33.08 USD: each one read the code again. One sample per tool.
-
-The second run (round 5, 2026-12-02) gave six tools the same idea, all on Sonnet 5.5 at
-effort `medium`, up to the first finish line. spex 4.0 got the best Code Judge score, 72.4,
-for 6.23 USD and 35 minutes. Plain Claude Code got 59.2, for 1.15 USD and 9 minutes. spex
-made 246 model calls and plain made 23. Plain wrote the store in one pass: 17 file writes
-and 6 test runs. spex built 28 tickets one after the other: 141 edits, 55 test runs, and a
-claim, a close and a commit for each ticket. Its last epic, the tea sizes, took 26% of the
-cost, because it reshaped code and tests that earlier epics wrote.
-
-So in spex 4.1, `/spex:build` builds an epic in one pass with one commit, and `/spex:new`
-puts data that a later spec adds to into the earlier spec. The checklist lead comes from
-the screen of questions, and the test lead from one test for each Acceptance line. Both
-stay. The change is not measured yet.

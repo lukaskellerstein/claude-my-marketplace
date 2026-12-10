@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>spex 4.1 flow</title>
-<meta name="description" content="spex 4.1 on top of Beads as one map: the three commands, every step and fork, and eight cases you can play on the map.">
+<title>spex 4.0 flow</title>
+<meta name="description" content="spex 4.0 on top of Beads as one map: the three commands, every step and fork, and eight cases you can play on the map.">
 <style>
 /* You are amber, a skill is blue, Beads is violet, git and files are gray. Pink is the path of the case that plays. */
 :root {
@@ -107,8 +107,8 @@ th { font-size: 13px; color: var(--muted); font-weight: 600; }
 </head>
 <body>
 <main>
-<h1>spex 4.1</h1>
-<p class="lead">You say what you want in plain words. <code>/spex:new</code> turns them into short spec files in git and one Beads epic for each spec. <code>/spex:build</code> builds one epic in one session, all its tickets in one pass, with one commit. <code>/spex:build all</code> goes on to the next ready epic in the same session.</p>
+<h1>spex 4.0</h1>
+<p class="lead">You say what you want in plain words. <code>/spex:new</code> turns them into short spec files in git and one Beads epic for each spec. <code>/spex:build</code> builds one epic in one session, ticket by ticket. <code>/spex:build all</code> goes on to the next ready epic in the same session.</p>
 <p class="small">Three skills, no agents, no script. Pick a case and press Play: the pink path shows what happens, step by step. Each box sits in the column of who does it. A dashed box is what a step writes, in Beads or in git.</p>
 
 <div class="cases" id="cases" role="group" aria-label="Cases"></div>
@@ -125,7 +125,7 @@ th { font-size: 13px; color: var(--muted); font-weight: 600; }
   </div>
 </div>
 
-<div class="scroller"><svg id="map" role="img" aria-label="The spex 4.1 flow: five columns (you, /spex:new, /spex:build, Beads, git) with every step and fork"></svg></div>
+<div class="scroller"><svg id="map" role="img" aria-label="The spex 4.0 flow: five columns (you, /spex:new, /spex:build, Beads, git) with every step and fork"></svg></div>
 <div class="legend">
   <span class="l-you">you</span><span class="l-cmd">a step of a skill</span><span class="l-bd">a ticket in Beads</span>
   <span class="l-git">what a step writes</span><span class="l-bad">a stop that waits for you</span><span class="l-hot">the case that plays</span>
@@ -137,7 +137,7 @@ th { font-size: 13px; color: var(--muted); font-weight: 600; }
 <tr><th>Command</th><th>File</th><th>What it writes</th></tr>
 <tr><td><code>/spex:init</code></td><td><code>skills/init/SKILL.md</code></td><td><code>.beads/</code> (by <code>bd init</code>, one commit), the spex block in <code>CLAUDE.md</code>, <code>specs/</code></td></tr>
 <tr><td><code>/spex:new &lt;words&gt;</code></td><td><code>skills/new/SKILL.md</code></td><td><code>specs/NNN-name.md</code>; one epic per spec with its tasks (<code>bd create --graph</code>); for a change, the spec's Changes line and new tickets; for a bug, one bug ticket; then <code>git push</code> and <code>bd dolt push</code></td></tr>
-<tr><td><code>/spex:build [epic|all]</code></td><td><code>skills/build/SKILL.md</code></td><td>test files, source files, one commit per epic, closed tickets, bug tickets, work filed for later (label <code>later</code>, deferred); after your <code>ok</code>, <code>git push</code> and <code>bd dolt push</code></td></tr>
+<tr><td><code>/spex:build [epic|all]</code></td><td><code>skills/build/SKILL.md</code></td><td>test files, source files, one commit per ticket, closed tickets, bug tickets, work filed for later (label <code>later</code>, deferred); after your <code>ok</code>, <code>git push</code> and <code>bd dolt push</code></td></tr>
 </table></div>
 
 <h2>Where things live</h2>
@@ -145,7 +145,7 @@ th { font-size: 13px; color: var(--muted); font-weight: 600; }
 <tr><th>Thing</th><th>Where</th><th>Who sees it</th></tr>
 <tr><td>What must be true, and why</td><td><code>specs/NNN-name.md</code> in git</td><td>everyone after <code>git pull</code>, and in pull requests</td></tr>
 <tr><td>What is left to do</td><td>Beads tickets, <code>spec_id</code> = the spec file</td><td>everyone after <code>bd dolt pull</code> (ref <code>refs/dolt/data</code> on origin); the board: <code>b9s</code></td></tr>
-<tr><td>The code</td><td>git, one commit per epic</td><td>everyone after <code>git pull</code></td></tr>
+<tr><td>The code</td><td>git, one commit per ticket</td><td>everyone after <code>git pull</code></td></tr>
 </table></div>
 <p class="small">Measured cost and the reasons for 4.0 are in <a href="README.md">README.md</a>.</p>
 </main>
@@ -167,7 +167,7 @@ const N = [
   { id: "n4", c: 1, r: 3, k: "step", t: "idea: split into specs and tasks" },
   { id: "n5", c: 2, r: 3, k: "step", t: "change: find the spec and its lines" },
   { id: "n6", c: 3, r: 3, k: "step", t: "bug: find the spec, set P0 to P2" },
-  { id: "n7", c: 0, r: 4, k: "you", t: "one screen: the split, the stack, questions · you: ok, 2B" },
+  { id: "n7", c: 0, r: 4, k: "you", t: "one screen: the split, at most 3 questions · you: ok" },
   { id: "n8", c: 1, r: 5, k: "step", t: "write the spec files" },
   { id: "w8", c: 6, r: 5, k: "chip", of: "n8", t: "specs/NNN-name.md · new" },
   { id: "n9", c: 1, r: 6, k: "step", t: "bd create --graph" },
@@ -188,24 +188,26 @@ const N = [
   { id: "b2", c: 4, r: 14, k: "dec", t: "a ready bug?" },
   { id: "b3", c: 4, r: 15, k: "step", t: "pick the epic: the argument, or the first ready task" },
   { id: "w3", c: 5, r: 15, k: "chip", of: "b3", t: "reads: bd ready · bd show" },
-  { id: "b4", c: 4, r: 16, k: "step", t: "read every open ticket, in need order" },
-  { id: "w4", c: 5, r: 16, k: "chip", of: "b4", t: "reads: bd list --parent" },
-  { id: "b5", c: 4, r: 17, k: "step", t: "claim them all" },
-  { id: "w5", c: 5, r: 17, k: "chip", of: "b5", t: "tickets · in_progress" },
-  { id: "b6", c: 4, r: 18, k: "step", t: "write a test for each acceptance item" },
+  { id: "b4", c: 4, r: 16, k: "step", t: "next ready ticket of the epic" },
+  { id: "b5", c: 4, r: 17, k: "step", t: "claim it" },
+  { id: "w5", c: 5, r: 17, k: "chip", of: "b5", t: "ticket · in_progress" },
+  { id: "b6", c: 4, r: 18, k: "step", t: "write the tests, see them fail" },
   { id: "w6", c: 6, r: 18, k: "chip", of: "b6", t: "test files" },
   { id: "x6", c: 0, r: 18, k: "stop", t: "stop: the spec cannot be built as written · your pick" },
-  { id: "b7", c: 4, r: 19, k: "step", t: "code all the tickets until every test passes" },
+  { id: "b7", c: 4, r: 19, k: "step", t: "code until every test passes" },
   { id: "w7", c: 6, r: 19, k: "chip", of: "b7", t: "source files" },
   { id: "f7", c: 5, r: 19, k: "ticket", t: "found work: a new ticket, discovered-from" },
-  { id: "b13", c: 4, r: 20, k: "step", t: "check Acceptance: a test per line, run the app" },
-  { id: "m13", c: 5, r: 20, k: "ticket", t: "a line not met: a new ticket under the epic" },
-  { id: "b8", c: 4, r: 21, k: "step", t: "close the tickets and the epic, one commit" },
-  { id: "w8a", c: 5, r: 21, k: "chip", of: "b8", t: "tickets, epic · closed, reasons" },
-  { id: "w8b", c: 6, r: 21, k: "chip", of: "b8", t: "commit <epic>: title (ids)" },
-  { id: "b15", c: 0, r: 22, k: "you", t: "you: ok pushes" },
-  { id: "w15a", c: 5, r: 22, k: "chip", of: "b15", t: "bd dolt push" },
-  { id: "w15b", c: 6, r: 22, k: "chip", of: "b15", t: "git push" },
+  { id: "b8", c: 4, r: 20, k: "step", t: "close the ticket, commit" },
+  { id: "w8a", c: 5, r: 20, k: "chip", of: "b8", t: "ticket · closed, reason" },
+  { id: "w8b", c: 6, r: 20, k: "chip", of: "b8", t: "commit <id>: title" },
+  { id: "b10", c: 4, r: 21, k: "dec", t: "more ready tickets?" },
+  { id: "b13", c: 4, r: 22, k: "step", t: "check Acceptance: a test per line, run the app" },
+  { id: "m13", c: 5, r: 22, k: "ticket", t: "a line not met: a new ticket under the epic" },
+  { id: "b14", c: 4, r: 23, k: "step", t: "close the epic" },
+  { id: "w14", c: 5, r: 23, k: "chip", of: "b14", t: "epic · closed" },
+  { id: "b15", c: 0, r: 24, k: "you", t: "you: ok pushes" },
+  { id: "w15a", c: 5, r: 24, k: "chip", of: "b15", t: "bd dolt push" },
+  { id: "w15b", c: 6, r: 24, k: "chip", of: "b15", t: "git push" },
 ];
 // r: the route. none = down (out of the bottom, into the top), h = same row, right / left = along a side gap
 const E = [
@@ -217,48 +219,48 @@ const E = [
   { f: "n12", t: "n14", l: "no spec change" }, { f: "n13", t: "n14" },
   { f: "n14", t: "d2", l: "a colleague" }, { f: "n14", t: "b1", l: "/clear" }, { f: "d2", t: "b1" },
   { f: "b1", t: "b2" },
-  { f: "b2", t: "b4", l: "yes: the bugs", r: "right", lt: 0.16 }, { f: "b2", t: "b3", l: "no" },
+  { f: "b2", t: "b5", l: "yes: the bug", r: "right", lt: 0.16 }, { f: "b2", t: "b3", l: "no" },
   { f: "b3", t: "b4" }, { f: "b4", t: "b5" }, { f: "b5", t: "b6" }, { f: "b6", t: "b7" },
   { f: "b6", t: "x6", l: "cannot be built", r: "h", dy: -7 }, { f: "x6", t: "b6", l: "your answer", r: "h", dy: 8 },
-  { f: "b7", t: "f7", r: "h" }, { f: "f7", t: "b13" }, { f: "b7", t: "b13" },
-  { f: "b7", t: "b8", r: "right" },
+  { f: "b7", t: "f7", r: "h" }, { f: "f7", t: "b8" }, { f: "b7", t: "b8" },
+  { f: "b8", t: "b10" },
+  { f: "b10", t: "b4", l: "yes", r: "left" }, { f: "b10", t: "b13", l: "no" },
   { f: "b13", t: "m13", r: "h" }, { f: "m13", t: "b4", r: "gaptop" },
-  { f: "b13", t: "b8", l: "all met" },
-  { f: "b8", t: "b15" }, { f: "b8", t: "b3", r: "left" },
+  { f: "b13", t: "b14", l: "all met" }, { f: "b14", t: "b15" },
 ];
 const CASES = [
   { id: "idea", k: "C1", name: "An idea becomes specs and tickets",
     ex: "/spex:new A tea shop for a family business: a catalog of teas, a basket, checkout with card payment, and a back office for the two owners.",
     path: ["n1","n2","n3","n4","n7","n8","n9","n13","n14"],
-    say: { n4: "4 specs, about 6 tasks each. The first spec is the smallest thing that runs: the catalog.", n7: "One screen: the 4 specs and their tasks, then 5 questions, each with choices A, B, C and a pick: the backend, the pages, the data store, the currency, the payment. You answer ok, 2B: every pick, but React for the pages.", n9: "One call makes the 4 epics, their tasks, the order between them, and spec_id on each ticket.", n14: "The spec files and the tickets go out at the same moment." } },
+    say: { n4: "4 specs, about 6 tasks each. The first spec is the smallest thing that runs: the catalog.", n7: "One screen: the 4 specs, their tasks, 2 questions with a pick. You answer ok.", n9: "One call makes the 4 epics, their tasks, the order between them, and spec_id on each ticket.", n14: "The spec files and the tickets go out at the same moment." } },
   { id: "build", k: "C2", name: "One epic is built",
     ex: "/spex:build\n→ epic kb-3a1 · 001 Catalog · 3 tasks: tea table, catalog page, photos",
-    path: ["b1","b2","b3","b4","b5","b6","b7","b13","b8","b15"],
-    say: { b3: "No argument, and no epic is left open with all its tasks done. So the build takes the epic of the first ready task: 001 Catalog.", b4: "One call reads all 3 tickets, with their acceptance and their needs. The page and the photos need the tea table, so the table comes first.", b7: "One round of writes for the 3 tickets together. Then the tests run until all of them pass.", b13: "A1 to A3 each have a test. The app starts once, and the catalog page shows 12 teas.", b8: "The 3 tickets close, each with its reason, then the epic. One commit holds the code, the tests and the README.", b15: "You answer ok: the commit and the tickets are pushed." } },
+    path: ["b1","b2","b3","b4","b5","b6","b7","b8","b10","b4","b5","b6","b7","b8","b10","b13","b14","b15"],
+    say: { b3: "No argument, and no epic is left open with all its tasks done. So the build takes the epic of the first ready task: 001 Catalog.", b10: "A ready ticket is left, so the loop goes round again.", b13: "A1 to A3 each have a test. The app starts once, and the catalog page shows 12 teas.", b15: "You answer ok: the commits and the tickets are pushed." } },
   { id: "found", k: "C3", name: "Work is found during a build",
     ex: "Building 002 Basket, the agent sees that prices show three decimals.\n→ new ticket \"round prices to whole koruna\", discovered-from kb-7c2.4",
-    path: ["b1","b2","b3","b4","b5","b6","b7","f7","b13","b8","b15"],
-    say: { f7: "No ticket grows. The found work becomes its own ticket, linked to the ticket where it was found. Wrong prices break an Acceptance line of the basket, so the ticket goes under the epic and joins this pass. Work outside the spec (say, gift wrapping) gets the label later, is deferred, and waits for you.", b8: "The basket tickets close as they were planned, and the new ticket with them." } },
+    path: ["b1","b2","b3","b4","b5","b6","b7","f7","b8","b10","b13","b14","b15"],
+    say: { f7: "The ticket does not grow. The found work becomes its own ticket, linked to the ticket where it was found. Wrong prices break an Acceptance line of the basket, so the ticket goes under the epic and is built now. Work outside the spec (say, gift wrapping) gets the label later, is deferred, and waits for you.", b8: "The basket ticket closes as it was planned." } },
   { id: "change", k: "C4", name: "A rule changes",
     ex: "/spex:new From now on, shipping is free for orders above 1 000 Kč.",
     path: ["n1","n2","n3","n5","n7","n10","n11","n13","n14"],
     say: { n5: "The words change what spec 003 Checkout says, so this is a change, not a new spec.", n10: "The spec changes first: What, a new Acceptance line A4, and a dated line under Changes with your words.", n11: "One new task under the epic of 003. If the epic was closed, it opens again." } },
   { id: "bug", k: "C5", name: "A bug is reported, and the next build fixes it first",
     ex: "/spex:new A customer put three teas in the basket, came back the next morning, and the basket was empty.",
-    path: ["n1","n2","n3","n6","n7","n12","n14","b1","b2","b4","b5","b6","b7","b8","b3"],
-    say: { n6: "The basket spec says the basket stays until the order. So the code is wrong: a bug, P1.", n12: "One bug ticket with the steps to see it and your words. The spec file does not change.", b2: "A ready P1 bug: the build fixes it before any epic, in a pass of its own.", b8: "A bug has no Acceptance of an epic to check, so it closes at once, with its own commit.", b3: "Then the build picks the epic." } },
+    path: ["n1","n2","n3","n6","n7","n12","n14","b1","b2","b5","b6","b7","b8","b10"],
+    say: { n6: "The basket spec says the basket stays until the order. So the code is wrong: a bug, P1.", n12: "One bug ticket with the steps to see it and your words. The spec file does not change.", b2: "A ready P1 bug: the build fixes it before any epic.", b10: "Then the build goes on with the next ready ticket." } },
   { id: "blocked", k: "C6", name: "The spec cannot be built as written",
     ex: "Spec 003 says \"pay by card\", but your words say \"no real payment account\".\n→ stop: a fake provider behind one interface? (pick: yes)",
-    path: ["b1","b2","b3","b4","b5","b6","x6","b6","b7","b13","b8","b15"],
+    path: ["b1","b2","b3","b4","b5","b6","x6","b6","b7","b8","b10","b13","b14","b15"],
     say: { x6: "The build stops before a choice that goes against your words. One screen, one pick. You answer.", b6: "With your answer, the build goes on with the tests." } },
   { id: "team", k: "C7", name: "Two developers",
     ex: "Anna: /spex:new 004 Back office … ok\nBen:  git pull && bd dolt pull && /spex:build",
     path: ["n1","n2","n3","n4","n7","n8","n9","n13","n14","d2","b1","b2","b3","b4"],
-    say: { n14: "Anna's spec file goes to origin with git push. Her tickets go to refs/dolt/data on the same origin with bd dolt push.", d2: "Ben pulls both. He sees the spec file in git and the epic in Beads and on the board.", b4: "Ben's build reads every open ticket of 004." } },
+    say: { n14: "Anna's spec file goes to origin with git push. Her tickets go to refs/dolt/data on the same origin with bd dolt push.", d2: "Ben pulls both. He sees the spec file in git and the epic in Beads and on the board.", b4: "Ben's build takes the first ready ticket of 004." } },
   { id: "notmet", k: "C8", name: "An acceptance line is not met",
     ex: "End of 003 Checkout: A2 \"a failed payment leaves the basket as it was\" has no test.\n→ new ticket under the epic, built before the epic closes",
-    path: ["b1","b2","b3","b4","b5","b6","b7","b13","m13","b4","b5","b6","b7","b13","b8","b15"],
-    say: { m13: "The missing line becomes a ticket under the epic, and a second, small pass builds it now.", b8: "Now every Acceptance line has a test. The tickets and the epic close, with one commit." } },
+    path: ["b1","b2","b3","b4","b5","b6","b7","b8","b10","b13","m13","b4","b5","b6","b7","b8","b10","b13","b14","b15"],
+    say: { m13: "The missing line becomes a ticket under the epic, and the loop builds it now.", b14: "Now every Acceptance line has a test, and the epic closes." } },
 ];
 
 // ---- the renderer ---------------------------------------------------------------------
