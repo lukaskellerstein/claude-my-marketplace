@@ -159,8 +159,8 @@ The spec file does not change for a bug.
   after a new stack): one line each, with the spec and the D-number, so the person can
   change them before the build.
 - Pushed, or not, and why.
-- Last line: `NEXT /clear, then /spex:build` (one epic) `or /spex:build all` (every ready
-  epic, in one session), and the epic it will start with. The board: `b9s`.
+- Last line: `NEXT /spex:build all` (every ready epic, in this session), and the epic it will
+  start with. The board: `b9s`.
 
 ## Ticket text
 

@@ -32,7 +32,9 @@ pushes without their ok.
    - That task has no `parent`: it belongs to no epic. Read the file of its `spec_id`, if
      it has one. Build the task alone with part 2, then close and commit it as in part 3,
      step 5. Then pick again from step 2.
-5. Read the spec file once. Read only the code that the work needs.
+5. Read the spec file once. Read only the code that the work needs. In one session, read
+   each file once: for the next epic, do not read a file again that is already in this
+   session, unless something other than your own edits changed it.
 6. Note where you start: `git rev-parse HEAD`. Changes in `git status` that no commit
    holds come from a build that stopped. They belong to the tickets that are still
    `in_progress`, so keep them.
@@ -49,13 +51,17 @@ once where you can, not once for each ticket.
    needs an open ticket outside the epic: leave it out, and say at the end what it waits
    for.
 3. Claim them all in one call: `bd update <id> <id> … --claim`.
-4. Read the code that the tickets touch, once.
-5. Write the tests: at least one for each acceptance item of each ticket, so that every
-   Acceptance line of the spec has a test. A test name says what it checks.
-6. Write the code for all the tickets: one `Write` for a new file, one round of `Edit`s for
-   a file that exists. Keep to the tickets.
+4. Read the code that the tickets touch and that is not in this session yet.
+5. Write the tests: one test for each Acceptance line of the spec (A1, A2, …), named after
+   it. A ticket's own acceptance items get no tests of their own. Test from the outside
+   where you can: one request to the API, or one render of a page. Add a unit test only for
+   a rule with numbers (a price, a total, a limit).
+6. Write the code for all the tickets. Write all the new files of the epic, tests and code,
+   in one reply, as parallel `Write` calls. Then one round of `Edit`s for the files that
+   exist. Keep to the tickets.
 7. Run the whole test suite, and the type check and the lint if the project has them, in
-   one command. Fix until all are green.
+   one command. Do not run tests between edits. While you fix, run only the failing tests;
+   at the end, run the whole command once more.
 
 A ticket that you file under the epic during the pass joins the pass.
 
@@ -94,8 +100,9 @@ While you work:
 
 1. For each Acceptance line of the spec, name the test that checks it. The `Covers:` line
    of each ticket tells you where to look.
-2. If the project runs (a web app, a CLI, an API), go through the main path of the spec
-   once. For a server, do it in one shell command: start it in the background on a free
+2. With `all`, skip this step and step 4 here: they run once, after the last epic (part 4).
+   Otherwise: if the project runs (a web app, a CLI, an API), go through the main path of
+   the spec once. For a server, do it in one shell command: start it in the background on a free
    port, keep its PID, wait until it answers, run the path with `curl` or the CLI, then stop
    it by that PID. Never stop a process that you did not start.
 3. A line that is not met becomes a ticket under the epic, with `Covers: <line>` in its
@@ -107,19 +114,33 @@ While you work:
    whose needed ticket comes later in the list. Then close the epic, then commit:
    `bd close <id> <id> … --reason "<what was done; the tests that check it>" --reason "<…>" && bd close <epic> --reason "acceptance met" && git add <the files of the epic> && git commit -m "<epic id>: <epic title> (<ticket ids>)"`
 
-With `all`: go back to part 1, step 2, and build the next ready epic in this session.
-Stop when nothing is ready, or at a stop that waits for the person.
+With `all`: go back to part 1, step 4, and build the next ready epic in this session. Do
+steps 2 and 3 of part 1 again only when this session filed a bug. Stop when nothing is
+ready, or at a stop that waits for the person.
 
-## 4. Reply
+## 4. After the last epic (with `all`)
+
+1. If the project runs (a web app, a CLI, an API), go through the main path of every spec
+   built in this session, once, in one shell command: start it in the background on a free
+   port, keep its PID, wait until it answers, run the paths with `curl` or the CLI, then
+   stop it by that PID. Never stop a process that you did not start. A line that is not met
+   becomes a bug ticket. Fix it with part 1, step 2.
+2. If the specs change what the people who run or use the app do (start it, set it up,
+   daily work), update those parts of `README.md` in plain words, once, and commit:
+   `git add README.md && git commit -m "docs: README for <spec numbers>"`.
+
+## 5. Reply
 
 - First line: `BUILD · <epic id> <name> · done`, or `BUILD · <epic id> · stopped: <why>`.
   With `all`: `BUILD · <n> epics · done`, and one line for each epic.
-- A table: ticket, what was done, tests.
-- Acceptance: one line for each: `A1 · met · <test name>`.
+- One table: epic, tickets, tests, commit. With one epic: ticket, what was done, tests.
+- Acceptance: one line for each spec: `001 · A1–A6 met`, and a line for each one that is
+  not met.
 - Tickets filed during the build: id and title. Put the ones filed for later in their own
   list: they wait for the person (`bd list --status deferred -l later`).
 - Commits: the hash of each, one for each epic and one for the bugs.
 - The next ready epic, from `bd ready --type epic`, or "nothing is ready".
-- Last line, with a remote: `ok pushes the commits and the tickets · then /clear and /spex:build`.
-  With no remote: `NEXT /clear, then /spex:build`.
+- Last line, with a remote: `ok pushes the commits and the tickets`, and
+  `· then /spex:build all` when an epic is still ready.
+  With no remote: `NEXT /spex:build all` when an epic is still ready, or `nothing is ready`.
   After the ok: `git push`, then `bd dolt push`. If a push fails, show the error and the command.
