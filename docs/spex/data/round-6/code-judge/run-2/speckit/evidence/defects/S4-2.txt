@@ -1,0 +1,9 @@
+helper: evidence/helpers/s4/test_s4_2.py (client over Case from test_makeup_booking; closed day POST on the make-up day)
+makeup lessons before: ['2026-12-15']
+closed day POST -> 201
+makeup lessons after: []
+booking: state=booked lesson_id=None
+offer: state=booked
+parent cancel -> 409 {"code":"booking_not_open","details":{}}
+rights after: []
+WHY: the make-up lesson is deleted by the closed day but the booking stays booked with no lesson, the parent cannot cancel and the right is never returned.

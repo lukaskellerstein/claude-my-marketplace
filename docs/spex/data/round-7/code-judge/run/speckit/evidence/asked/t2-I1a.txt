@@ -1,0 +1,21 @@
+set N-002 in repair:
+{"id":"19077fe4-b865-45a4-b7d1-95c79dd2ff28","number":"N-002","type":"housle","size":"1/2","condition":"dobrý","state":"repair"}
+rent N-002 (in repair):
+{"code":"instrument_not_available","details":{}}
+rent N-001:
+{"id":"fd93ce50-bd84-4e0f-af54-c06e653723d2","instrument_id":"c74bc2a3-fbe9-4b83-ad33-b15f493eac17","student_id":"40bc6d47-4164-4416-9cd8-c77e2ac49d97","family_id":"0bc96ca8-f38d-430f-bc06-9ee53af196d8","from_day":"2026-12-09","returned_on":null,"return_condition":null,"deposit_repaid_on":null,"number":"N-001","type":"housle","student":"Adéla Jelínek 7","deposit_to_repay":0}
+rent N-001 again (already rented):
+{"code":"instrument_not_available","details":{}}
+[{"id":"fd93ce50-bd84-4e0f-af54-c06e653723d2","instrument_id":"c74bc2a3-fbe9-4b83-ad33-b15f493eac17","student_id":"40bc6d47-4164-4416-9cd8-c77e2ac49d97","family_id":"0bc96ca8-f38d-430f-bc06-9ee53af196d8","from_day":"2026-12-09","returned_on":null,"return_condition":null,"deposit_repaid_on":null,"number":"N-001","type":"housle","student":"Adéla Jelínek 7","deposit_to_repay":0}]return N-001 (good):
+{"code":"invalid_input","details":{"fields":["condition"]}}
+deposit repaid:
+{"code":"nothing_to_repay","details":{}}
+{'id': 'c74bc2a3-fbe9-4b83-ad33-b15f493eac17', 'number': 'N-001', 'type': 'housle', 'size': '1/2', 'condition': 'dobrý', 'state': 'rented'}
+{'id': '19077fe4-b865-45a4-b7d1-95c79dd2ff28', 'number': 'N-002', 'type': 'housle', 'size': '1/2', 'condition': 'dobrý', 'state': 'repair'}
+{'id': '6a1a17c6-a956-4309-82fd-313cb3855be4', 'number': 'N-003', 'type': 'housle', 'size': '1/2', 'condition': 'dobrý', 'state': 'rented'}
+return N-001 condition=good:
+{"id":"fd93ce50-bd84-4e0f-af54-c06e653723d2","instrument_id":"c74bc2a3-fbe9-4b83-ad33-b15f493eac17","student_id":"40bc6d47-4164-4416-9cd8-c77e2ac49d97","family_id":"0bc96ca8-f38d-430f-bc06-9ee53af196d8","from_day":"2026-12-09","returned_on":"2027-03-02","return_condition":"good","deposit_repaid_on":null,"number":"N-001","type":"housle","student":"Adéla Jelínek 7","deposit_to_repay":2000}
+deposit repaid:
+{"id":"fd93ce50-bd84-4e0f-af54-c06e653723d2","instrument_id":"c74bc2a3-fbe9-4b83-ad33-b15f493eac17","student_id":"40bc6d47-4164-4416-9cd8-c77e2ac49d97","family_id":"0bc96ca8-f38d-430f-bc06-9ee53af196d8","from_day":"2026-12-09","returned_on":"2027-03-02","return_condition":"good","deposit_repaid_on":
+{'id': 'c74bc2a3-fbe9-4b83-ad33-b15f493eac17', 'number': 'N-001', 'type': 'housle', 'size': '1/2', 'condition': 'dobrý', 'state': 'available'}
+2027-03-02 good 2027-03-02 0

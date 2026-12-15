@@ -1,0 +1,22 @@
+unit: libs/common
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: common/journal.py, line: 14, why: "row() near copy of api.row() with a different column rule" }
+      - { file: common/models.py, line: 14, why: "new_id wraps uuid.uuid4 and events.py calls uuid4 directly" }
+  solid:
+    level: 4
+    reasons:
+      - { file: common/events.py, line: 101, why: "Bus does outbox relay, consuming, request and reply, lag and purge in one class" }
+      - { file: common/web.py, line: 63, why: "install mixes error handlers, csrf and backup pause in one guard" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: common/web.py, line: 84, why: "csrf_exempt or the null-byte tuple trick needs a second read" }
+      - { file: common/events.py, line: 307, why: "lagging nests several lookups; hard to follow" }
+  simple:
+    level: 4
+    reasons:
+      - { file: common/api.py, line: 50, why: "resource factory with five hooks builds routes inside a closure" }
+  technologies: { level: 5, reasons: [] }

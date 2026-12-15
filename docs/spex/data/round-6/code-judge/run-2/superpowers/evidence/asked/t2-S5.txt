@@ -1,0 +1,48 @@
+deploy/k8s/backup.yaml:2:kind: PersistentVolumeClaim
+deploy/k8s/backup.yaml:9:kind: CronJob
+deploy/k8s/backup.yaml:12:  schedule: "0 2 * * *"
+deploy/k8s/backup.yaml:23:              image: songthrush/backup
+deploy/k8s/config.yaml:2:kind: ConfigMap
+deploy/k8s/gateway.yaml:2:kind: Service
+deploy/k8s/gateway.yaml:9:kind: Deployment
+deploy/k8s/gateway.yaml:19:          image: songthrush/web
+deploy/k8s/gateway.yaml:24:kind: Service
+deploy/k8s/gateway.yaml:31:kind: Deployment
+deploy/k8s/gateway.yaml:41:          image: songthrush/gateway
+deploy/k8s/databases.yaml:2:kind: Service
+deploy/k8s/databases.yaml:9:kind: StatefulSet
+deploy/k8s/databases.yaml:20:          image: postgres:17-alpine
+deploy/k8s/databases.yaml:37:kind: Service
+deploy/k8s/databases.yaml:44:kind: StatefulSet
+deploy/k8s/databases.yaml:55:          image: postgres:17-alpine
+deploy/k8s/databases.yaml:72:kind: Service
+deploy/k8s/databases.yaml:79:kind: StatefulSet
+deploy/k8s/databases.yaml:90:          image: postgres:17-alpine
+deploy/k8s/databases.yaml:107:kind: Service
+deploy/k8s/databases.yaml:114:kind: StatefulSet
+deploy/k8s/databases.yaml:125:          image: postgres:17-alpine
+deploy/k8s/ingress.yaml:2:kind: Ingress
+deploy/k8s/kustomization.yaml:3:kind: Kustomization
+deploy/k8s/networkpolicy.yaml:4:kind: NetworkPolicy
+deploy/k8s/networkpolicy.yaml:13:kind: NetworkPolicy
+deploy/k8s/networkpolicy.yaml:24:kind: NetworkPolicy
+deploy/k8s/networkpolicy.yaml:35:kind: NetworkPolicy
+deploy/k8s/networkpolicy.yaml:46:kind: NetworkPolicy
+deploy/k8s/networkpolicy.yaml:57:kind: NetworkPolicy
+deploy/k8s/namespace.yaml:2:kind: Namespace
+deploy/k8s/services.yaml:2:kind: Service
+deploy/k8s/services.yaml:9:kind: Deployment
+deploy/k8s/services.yaml:21:          image: songthrush/identity
+deploy/k8s/services.yaml:32:kind: Service
+deploy/k8s/services.yaml:39:kind: Deployment
+deploy/k8s/services.yaml:51:          image: songthrush/school
+deploy/k8s/services.yaml:62:kind: Service
+deploy/k8s/services.yaml:69:kind: Deployment
+deploy/k8s/services.yaml:81:          image: songthrush/billing
+deploy/k8s/services.yaml:92:kind: Service
+deploy/k8s/services.yaml:99:kind: Deployment
+deploy/k8s/services.yaml:111:          image: songthrush/messages
+deploy/k8s/services.yaml:125:kind: PersistentVolumeClaim
+deploy/k8s/nats.yaml:2:kind: Service
+deploy/k8s/nats.yaml:9:kind: StatefulSet
+deploy/k8s/nats.yaml:20:          image: nats:2.11-alpine

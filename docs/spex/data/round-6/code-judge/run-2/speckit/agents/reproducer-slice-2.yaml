@@ -1,0 +1,16 @@
+findings:
+  - id: S2-1
+    shown: true
+    severity: P2
+    how: with 500 CZK credit, a repay(500) in one transaction and invoicing.issue in another (not waiting for each other) give an invoice with a credit_used -500 line and a repayment of 500; credit ledger ends at -500
+    evidence: evidence/defects/S2-1.txt
+  - id: S2-2
+    shown: true
+    severity: P2
+    how: 5 wrong posts to /sign-in/password for the director's email, then the right password gets 429 too_many_attempts (30 s, doubling)
+    evidence: evidence/defects/S2-2.txt
+  - id: S2-3
+    shown: true
+    severity: P2
+    how: 40 posts to /sign-in/link for one parent email all gave 202; 40 SignInLink rows and 40 outbox events for that parent (only a per-IP gateway limit)
+    evidence: evidence/defects/S2-3.txt

@@ -1,0 +1,25 @@
+unit: services/messages
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/events/summer.py, line: 15, why: "_day is copied from lessons.py, same formatting in two places" }
+      - { file: app/events/summer.py, line: 46, why: "booked and refused repeat the same lookup and render steps" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/api/system.py, line: 32, why: "backup status endpoint is not a messaging job and sits in this service" }
+      - { file: app/events/privacy.py, line: 21, why: "one module does export, erase handler and retention purge" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/events/summer.py, line: 57, why: "refused mail is queued under topic summer_cancelled, which misleads" }
+      - { file: app/main.py, line: 31, why: "wiring mixes handler registration with jobs in an odd order" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/domain/families.py, line: 63, why: "email_once is a near copy of email, a third send variant" }
+      - { file: app/adapters/email.py, line: 12, why: "Protocol interfaces with only one file implementation" }
+  technologies:
+    level: 5
+    reasons: []

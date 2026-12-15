@@ -1,0 +1,21 @@
+S4: backend/common/events.py apply_event lines ~94-107: checks processed_events by event id, returns False on repeat; handler and insert of processed id in one transaction
+96:def apply_event(sessions: Sessions, data: bytes, handlers: dict[str, Handler]) -> bool:
+97-    """Apply one received event once. Returns False for a repeat or an unused type."""
+98-    event = json.loads(data)
+99-    handler = handlers.get(event["type"])
+100-    if handler is None:
+101-        return False
+102-    with sessions.begin() as session:
+103-        seen = session.execute(
+104-            select(processed.c.event_id).where(processed.c.event_id == event["id"])
+105-        ).first()
+106-        if seen:
+107-            return False
+108-        handler(session, {**event["payload"], "_event_id": event["id"]})
+109-        session.execute(insert(processed).values(event_id=event["id"]))
+110-    return True
+backend/tests/test_001_foundation.py:89:        bus.redeliver("school")
+backend/tests/test_002_sign_in.py:30:def test_002_a1_an_email_is_one_file_and_a_repeat_adds_none(world):
+backend/tests/test_002_sign_in.py:37:    world.bus.redeliver("messages")
+backend/tests/test_013_payments.py:72:def test_013_a4_the_same_file_twice_changes_nothing(school):
+backend/tests/test_019_summer_booking.py:65:def test_019_a5_wrong_age_twice_or_too_late_is_refused(summer):

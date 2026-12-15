@@ -1,0 +1,15 @@
+== without sign-in
+GET /api/school/families 401
+GET /api/school/me 401
+GET /api/school/setup 401
+GET /api/school/applications 401
+GET /api/school/lessons?first=2026-12-01&last=2026-12-07 401
+GET /api/billing/invoices 401
+GET /api/billing/me/invoices 401
+GET /api/identity/accounts 401
+GET /api/messages/log 401
+GET /api/school/teacher/students 401
+GET /api/school/rooms 401
+GET /api/identity/export 401
+POST /api/messages/bulk (forged X-Role) 401
+GET /api/school/families (forged X-Role) 401

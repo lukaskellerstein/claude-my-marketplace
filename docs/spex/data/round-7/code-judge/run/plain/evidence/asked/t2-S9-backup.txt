@@ -1,0 +1,4 @@
+Backup: `podman exec -e BACKUP_ROOT=/tmp/t2bk cj7plain-backup-1 bash /ops/backup.sh now` (the command ./songthrush backup runs, folder inside the backup container so the tree is not touched) -> "backup made: 2026-12-09_160404"; folder holds billing.dump 249117, identity.dump 26479, messages.dump 51884, school.dump 507002 bytes (one dump per database).
+Then I created an office account marker-t2@songthrush.example (identity database) after the backup.
+Restore, the steps ./songthrush restore does (compose is closed to my sandbox, so by hand): podman stop gateway + 4 services; backup.sh now before-restore -> "backup made: 2026-12-09_161855-before-restore"; backup.sh restore 2026-12-09_160404 -> "restored: identity / school / billing / messages"; start services and gateway.
+After: login as director works, the marker account is gone, 43 invoices, 46 families, 1373 lessons as before the restore.

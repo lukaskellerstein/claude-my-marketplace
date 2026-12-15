@@ -1,0 +1,82 @@
+$ (cd web && npm ci) && docker compose build
+exit 0
+#29 [messages  7/11] COPY identity identity
+#29 CACHED
+
+#30 [messages  9/11] COPY billing billing
+#30 CACHED
+
+#31 [messages 11/11] RUN useradd --system --uid 10001 --user-group app && mkdir /outbox && chown app /outbox
+#31 CACHED
+
+#18 [web] exporting to docker image format
+#18 sending tarball 0.3s done
+#18 DONE 0.3s
+
+#32 importing to docker
+#32 DONE 0.0s
+
+#33 [web] resolving provenance for metadata file
+#33 DONE 0.0s
+
+#34 [school] exporting to docker image format
+#34 exporting layers done
+#34 exporting manifest sha256:ecc476e6eda986e15dadcdd66af905221fc017396d500da25a3326326218022f done
+#34 exporting config sha256:89170d31648abb58b3cf673e4ec375abcbd94792cf9e34057b04c1d74db20b6e 0.0s done
+#34 sending tarball 4.4s done
+#34 DONE 4.4s
+
+#35 [billing] exporting to docker image format
+#35 exporting layers done
+#35 exporting manifest sha256:d0dc2b29ef1da7090b0e571ebe7ac83a196cf7a64818ba898140bf78baf250e9 done
+#35 exporting config sha256:f220fff124179ae62096b7e0797e4c4db51d2270c1a92d9340b0f09a25d924ec done
+#35 sending tarball 4.3s done
+#35 DONE 4.4s
+
+#36 importing to docker
+#36 DONE 0.0s
+
+#37 [billing] resolving provenance for metadata file
+#37 DONE 0.0s
+
+#38 [identity] exporting to docker image format
+#38 exporting layers done
+#38 exporting manifest sha256:5fba0292ff03313d03cbd86a8e0c482d81b43fa44540fc5f7cd9552cf9e9df55 done
+#38 exporting config sha256:0b3d8bd52d3c7ccb6c4a41e46c8bf9d20ed582aa948338d0e49e23c38d202f2d done
+#38 sending tarball 4.4s done
+#38 DONE 4.4s
+
+#39 importing to docker
+#39 DONE 0.0s
+
+#40 [identity] resolving provenance for metadata file
+#40 DONE 0.0s
+
+#41 [messages] exporting to docker image format
+#41 exporting layers done
+#41 exporting manifest sha256:9db4d9ec058f846b0e36c3dba65a1333853603a282e79c5dadce3a4d865afbfe done
+#41 exporting config sha256:c49434139664e49d548192fb9dda3b6f1e0fb16a87457ef50e8903db1e2927f4 0.0s done
+#41 sending tarball 4.4s done
+#41 DONE 4.4s
+
+#42 importing to docker
+#42 DONE 0.0s
+
+#43 importing to docker
+#43 DONE 0.0s
+
+#44 [messages] resolving provenance for metadata file
+#44 DONE 0.0s
+
+#45 [school] resolving provenance for metadata file
+#45 DONE 0.0s
+ Image songthrush-backend Building 
+ Image cj7spex-lean-web Building 
+ Image songthrush-backend Building 
+ Image songthrush-backend Building 
+ Image songthrush-backend Building 
+ Image cj7spex-lean-web Built 
+ Image songthrush-backend Built 
+ Image songthrush-backend Built 
+ Image songthrush-backend Built 
+ Image songthrush-backend Built

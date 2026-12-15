@@ -1,0 +1,14 @@
+['instruments', 'rentals', 'children'] 2
+{'deposit_paid': True, 'id': 'd0fceb78-eee7-4581-9298-fa3cab9fce02', 'instrument_id': '599b271b-4e6f-4f49-b2f0-2e399d419e35', 'number': 'G01', 'kind': 'guitar', 'size': '', 'family_id': '7a8101e2-f1f6-4693-b75e-bbafce1c3b34', 'child_id': '8b440adb-739b-4c65-8f2f-8594d48f765f', 'child': 'Lucas Garcia', 'rented_on': '2026-12-09', 'returned_on': None, 'return_condition': '', 'return_note': '', 'deposit_returned_on': None}
+deposit-returned before return -> (409, {'detail': {'code': 'deposit_needs_good_return', 'params': {}}})
+return damaged, needs repair -> (200, {})
+G01 now {'id': '599b271b-4e6f-4f49-b2f0-2e399d419e35', 'number': 'G01', 'kind': 'guitar', 'size': '', 'status': 'repair', 'condition': 'prasklý hmatník'}
+rent G01 again (repair) -> (409, {'detail': {'code': 'instrument_not_available', 'params': {'state': 'repair'}}})
+deposit paid back? (invoice 2026-0002 paid): (409, {'detail': {'code': 'deposit_needs_good_return', 'params': {}}})
+[{'deposit_paid': True, 'id': 'd0fceb78-eee7-4581-9298-fa3cab9fce02', 'instrument_id': '599b271b-4e6f-4f49-b2f0-2e399d419e35', 'number': 'G01', 'kind': 'guitar', 'size': '', 'family_id': '7a8101e2-f1f6-4693-b75e-bbafce1c3b34', 'child_id': '8b440adb-739b-4c65-8f2f-8594d48f765f', 'child': 'Lucas Garcia', 'rented_on': '2026-12-09', 'returned_on': '2026-12-09', 'return_condition': 'damaged', 'return_note': 'prasklý hmatník', 'deposit_returned_on': None}]
+pay 0042 via bank (200, {'paid': 1, 'to_sort': 0, 'already_loaded': 0, 'outgoing': 0})
+Bára Dvojčata True
+return good -> (200, {})
+deposit paid back -> (200, {})
+[('2026-12-09', 'good', '2026-12-09')]
+C01 status ['available']

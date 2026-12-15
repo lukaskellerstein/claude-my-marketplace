@@ -1,0 +1,42 @@
+unit: web
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: src/ui.tsx, line: 67, why: "Form declares an onChange prop that no caller passes, so it is left over" }
+      - { file: src/i18n.ts, line: 129, why: "the text key unpaid, like the key concerts, is not used by any page" }
+      - { file: src/pages/office/money.tsx, line: 123, why: "the student option list with family name is copied again in the concert form of timetable.tsx" }
+      - { file: src/pages/office/timetable.tsx, line: 208, why: "the building option mapping is repeated here, at line 197 and in teacher.tsx" }
+      - { file: src/pages/office/people.tsx, line: 236, why: "calls t with a fixed cs for one label while every other office text is a Czech literal, a mixed style" }
+      - { file: src/pages/office/people.tsx, line: 153, why: "the lesson duration options are written again here, also in public.tsx and teacher.tsx" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/pages/office/timetable.tsx, line: 5, why: "an office page imports shared widgets and helpers from the teacher page module" }
+      - { file: src/pages/office/other.tsx, line: 5, why: "shared option builders live in the people page, so other pages depend on that screen" }
+      - { file: src/pages/teacher.tsx, line: 6, why: "date arithmetic, the week picker hook, mark rows and teacher screens share one page file" }
+      - { file: src/pages/parent.tsx, line: 10, why: "Home does offers, re-enrolment, applications, lessons, history and concerts in one component" }
+      - { file: src/pages/office/other.tsx, line: 7, why: "a file named other gathers unrelated screens for messages, director numbers and prices" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: src/pages/office/people.tsx, line: 14, why: "props named a, and elsewhere e, s, x, r, typed any, do not say what the data is or which fields it has" }
+      - { file: src/pages/office/timetable.tsx, line: 216, why: "one very long line holds the whole course table with nested conditionals" }
+      - { file: src/pages/parent.tsx, line: 22, why: "the name open means applications that are not yet offered" }
+      - { file: src/pages/office/money.tsx, line: 130, why: "a nested ternary chain inside a table row mixes a form, a button and a text for the rental state" }
+      - { file: src/main.tsx, line: 53, why: "the home route is built by indexing tuple positions of the first page, which needs decoding" }
+      - { file: src/pages/office/other.tsx, line: 1, why: "the file name other says nothing about the three screens inside" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/ui.tsx, line: 73, why: "an onChange hook on Form is an option that nothing asks for" }
+      - { file: src/main.tsx, line: 106, why: "Shell receives me, lang, setLang and setMe as props although the same values are in the context around it" }
+  technologies:
+    level: 3
+    reasons:
+      - { file: src/api.ts, line: 7, why: "the response type defaults to any, so most server data goes through TypeScript unchecked" }
+      - { file: src/pages/office/money.tsx, line: 24, why: "a select has no label, so a screen reader cannot name it" }
+      - { file: src/pages/office/people.tsx, line: 178, why: "the search input has only a placeholder and no label" }
+      - { file: src/ui.tsx, line: 93, why: "the field name is used as the element id, so pages with several forms get duplicate ids" }
+      - { file: src/ui.tsx, line: 47, why: "the effect leaves say and lang out of its dependency list" }
+      - { file: src/main.tsx, line: 98, why: "the toast timer is never cleared, so an older timer can hide a newer message" }

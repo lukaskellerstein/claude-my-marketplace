@@ -1,13 +1,18 @@
 # Every weight and every limit of code-judge. The code holds none.
 # The owner has not confirmed these numbers (docs/code-judge/plan.md of the marketplace repo, section 11). Change them here, and raise `version`.
-version: 1
+# Version 2 (2026-12-06): the budget of Works · Defects grows with the checklist, findings with one cause count one time,
+# and the reviewers read slices of equal size, not units.
+version: 2
 
 # The total is the weighted mean of the angles that count.
 weights: { works: 35, code: 25, tests: 15, docs: 15, ship: 10 }
 
 works:
   asked: 60 # task mode only: passed ÷ total × 60
-  defects: 25 # 25 − p1 for each P1 − p2 for each P2, never under 0
+  defects: 25 # 25 × (1 − penalty ÷ budget), never under 0. The penalty: p1 for each P1 and p2 for each P2, each cause one time
+  defects_per_item: 4 # task mode: the budget is this many penalty points for each item of the checklist
+  defects_budget: 25 # project mode, which has no checklist: a fixed budget
+  review_slice_lines: 3000 # one reviewer for each slice of about this many lines of code that is not a test
   runs: 15 # five checks, the same points each
   p1: 10
   p2: 5

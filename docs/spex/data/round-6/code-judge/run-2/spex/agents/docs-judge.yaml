@@ -1,0 +1,18 @@
+commands:
+  install: null
+  start: { cmd: docker compose up --detach --build --wait, file: README.md, line: 20, url: 'http://localhost:8080' }
+  test: { cmd: scripts/check.sh, file: README.md, line: 392 }
+lines:
+  truth:
+    level: 4
+    reasons:
+      - { doc: README.md, doc_line: 89, code: backend/songthrush/school/retention.py, code_line: 52, why: "the docs delete a never-joined applicant 365 days after the last application, but only open (waiting or offered) applications are protected by that year, so one whose only application was declined is deleted by the next hourly job and cannot be reopened as README line 163 says" }
+      - { doc: README.md, doc_line: 82, code: backend/songthrush/billing/personal.py, code_line: 85, why: "the docs say the download holds everything kept about the family, but billing's record of deposits paid back (DepositPaidBack) is not in it" }
+  architecture:
+    level: 3
+    reasons:
+      - { doc: README.md, doc_line: 397, code: compose.yaml, code_line: 178, why: "the docs name the folders, one per service with its own database, the web UI and the gateway, but do not list the four services with their jobs and never say that they talk through NATS events (or over HTTP for the data download)" }
+  history:
+    level: 4
+    reasons:
+      - { doc: specs/015-personal-data.md, doc_line: 34, code: backend/songthrush/school/retention.py, code_line: 52, why: "D9 and A5 say an applicant who never joined is deleted 365 days after the last application, but one with only a declined application is deleted at the next hourly run" }

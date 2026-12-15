@@ -1,0 +1,14 @@
+findings:
+  - id: S4-1
+    shown: true
+    severity: P2
+    how: restoring a month absent from the backup deletes its participants; an excuse row went 1 to 0, and with a make-up booking apply_months aborts with ForeignKeyViolation on makeup_booking.original_id
+    evidence: evidence/defects/S4-1.txt
+  - id: S4-2
+    shown: true
+    severity: P2
+    how: a closed day on a booked make-up day deletes the lesson; booking stays booked with lesson_id NULL, offer stays booked, parent cancel gives 409 booking_not_open, rights list empty
+    evidence: evidence/defects/S4-2.txt
+  - id: S4-3
+    shown: false
+    how: timed open_confirmation at 11, 77 and 154 enrolments (0.264 s, 1.449 s, 2.688 s); growth is linear (about 0.02 s per enrolment), not quadratic

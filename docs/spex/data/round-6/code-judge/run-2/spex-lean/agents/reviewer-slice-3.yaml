@@ -1,0 +1,34 @@
+unit: .
+findings:
+  - id: S3-1
+    severity: P2
+    kind: defect
+    title: An ended place with a future end date frees its slot at once
+    file: backend/school/timetable.py
+    line: 151
+    when: office ends an active individual place with end_date four weeks ahead (POST /places/{id}/end), then adds another student with POST /places using that slot_id and no start_date
+    effect: end_place sets status "ended" immediately, so places_on is empty, join_slot passes the group_full check and the second student is put on the lessons before end_date; one individual lesson now has two students. A full group also accepts an extra student before the leaver's end_date. calendar_changed also skips such a place, so lessons restored after a closure is removed lack the leaver.
+  - id: S3-2
+    severity: P2
+    kind: slow
+    title: Teacher notes list scans all rows once per student
+    file: backend/school/personal.py
+    line: 62
+    when: a teacher with many students and lessons opens GET /my/students
+    effect: for every student the notes comprehension walks every row of the whole teacher history (students x lessons), so 100 times the data costs about 10000 times the time
+  - id: S3-3
+    severity: P2
+    kind: slow
+    title: Clash check loads every lesson on the dates for each new time
+    file: backend/school/timetable.py
+    line: 119
+    when: open_round or a bulk load creates many weekly times (new_slot calls check_clashes with all term dates)
+    effect: each new slot loads every planned lesson of the whole school on those dates and runs one student query per overlapping lesson, so creating N slots costs N times the lessons, quadratic in the school size
+  - id: S3-4
+    severity: P2
+    kind: defect
+    title: End date of a place is not checked
+    file: backend/school/timetable_api.py
+    line: 135
+    when: office posts /places/{id}/end with end_date before the place start_date, or a date long in the past
+    effect: the place becomes ended with end_date before start_date, and unmarked lessons from that earlier date on (including lessons before the student started or already past) are removed from the student, and an individual slot is dropped

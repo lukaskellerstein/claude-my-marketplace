@@ -1,0 +1,53 @@
+breaks:
+  - id: B01
+    new: "    if term.start >= old_term.end:"
+    change: turned the condition around
+    user_sees: opening a re-enrolment round for a following term is refused with "terms out of order"
+  - id: B02
+    new: "    if ids:"
+    change: followed only one step instead of looping
+    user_sees: for a lesson moved more than once, the latest replacement lesson is missed
+  - id: B03
+    new: "    if principal.role == \"teacher\" and principal.id == teacher_id:"
+    change: turned the condition around
+    user_sees: a teacher is refused their own record and can reach other teachers' records
+  - id: B04
+    new: "      <form onSubmit={(e) => { e.preventDefault(); if (!e.defaultPrevented) void submit(e); }}>"
+    change: skipped the call
+    user_sees: pressing the sign-in button on the staff login page does nothing
+  - id: B05
+    new: "STOCK = [(\"violin\", \"1/4\", 4), (\"violin\", \"1/2\", 4), (\"violin\", \"3/4\", 5), (\"violin\", \"4/4\", 1),"
+    change: changed a constant
+    user_sees: the sample data holds one full-size violin instead of five
+  - id: B06
+    new: "    session.flush()"
+    change: skipped the commit
+    user_sees: saved opening hours of a building are gone after reloading
+  - id: B07
+    new: "    sa.Column('student_id', sa.String(length=8), nullable=False),"
+    change: changed a constant
+    user_sees: putting a student on a lesson fails with a server error
+  - id: B09
+    new: "    sa.Column('course_id', sa.String(length=8), nullable=False),"
+    change: changed a constant
+    user_sees: opening a re-enrolment round with current places fails with a server error
+  - id: B10
+    new: "        if roles and principal.role in roles:"
+    change: turned the condition around
+    user_sees: users with the right role are refused and users with the wrong role get in
+  - id: S01
+    new: "          b.paid_on ? `${day(b.paid_on)} (${b.paid_by})` : <Act key=\"x\" label=\"Odesláno z banky\" done={reloadBacks} run={async () => {}} />])}"
+    change: skipped the call
+    user_sees: marking a pay-back as sent from the bank does nothing; it stays unsent
+  - id: S02
+    new: "        <article key={a.id} hidden={a.status !== \"offered\"}>"
+    change: added a wrong condition on showing
+    user_sees: a parent sees only applications with an offer; all other applications are invisible
+  - id: S03
+    new: "    sa.Column('teacher_id', sa.String(length=8), nullable=False),"
+    change: changed a constant
+    user_sees: saving a teacher's pay rates fails with a server error
+  - id: S04
+    new: "        pass"
+    change: skipped the call
+    user_sees: renting an instrument does not issue an invoice for the rent and deposit

@@ -1,0 +1,29 @@
+unit: libs/common
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: songthrush_common/events.py, line: 108, why: "clear_stream repeats the connect, try and close block of delete_stream with the same connect options" }
+      - { file: songthrush_common/outbox.py, line: 102, why: "the mapping from outbox row to Envelope is written again in testing.py published" }
+      - { file: songthrush_common/db.py, line: 30, why: "an __all__ list that only this module has, and it re-exports Mapped; a style no other module follows" }
+  solid:
+    level: 4
+    reasons:
+      - { file: songthrush_common/outbox.py, line: 40, why: "the generic outbox also does family export and erasure and knows the payload shape of family_id and families[]" }
+      - { file: songthrush_common/app.py, line: 45, why: "the app factory module also holds the backup tool's restore marker and the SQL that reads it" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: songthrush_common/erasure.py, line: 37, why: "erased reads like a pure check but also takes an advisory lock on the family" }
+      - { file: songthrush_common/client.py, line: 10, why: "docstrings point to codes such as AD-7 that the reader cannot resolve from this package" }
+      - { file: songthrush_common/events.py, line: 62, why: "the parameter name goes does not read as a predicate that picks messages to delete" }
+  simple:
+    level: 4
+    reasons:
+      - { file: songthrush_common/auth.py, line: 109, why: "an access tuple of kind and sorted roles is stored, but this package only checks that the mark exists" }
+      - { file: songthrush_common/app.py, line: 121, why: "the access check runs here and again in the lifespan at line 85" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: songthrush_common/worker.py, line: 44, why: "the async NATS client runs in its own thread with a second event loop instead of as tasks in the FastAPI lifespan" }
+      - { file: songthrush_common/worker.py, line: 77, why: "the client's own reconnect is switched off and rebuilt by hand in the worker loop" }

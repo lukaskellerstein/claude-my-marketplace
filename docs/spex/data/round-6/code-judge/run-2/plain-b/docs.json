@@ -1,0 +1,56 @@
+{
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "lines": 4,
+      "kind": "doc"
+    },
+    {
+      "path": "IDEA.md",
+      "lines": 204,
+      "kind": "doc"
+    },
+    {
+      "path": "README.md",
+      "lines": 202,
+      "kind": "doc"
+    }
+  ],
+  "records": [],
+  "references": {
+    "checked": 13,
+    "dead": [
+      {
+        "file": "README.md",
+        "line": 59,
+        "ref": ".env",
+        "type": "path"
+      },
+      {
+        "file": "README.md",
+        "line": 109,
+        "ref": "outbox/",
+        "type": "path"
+      }
+    ],
+    "share": 15.4
+  },
+  "unitsNotNamed": [],
+  "start": {
+    "install": {
+      "status": "missing",
+      "note": "the docs give no install command"
+    },
+    "start": {
+      "cmd": "docker compose up -d --build",
+      "status": "fail",
+      "note": "the process stopped:  Container cj6plain-gateway-1 Starting  |  Container cj6plain-backup-1 Started  |  Container cj6plain-gateway-1 Started",
+      "evidence": "evidence/docs/start.log"
+    },
+    "test": {
+      "cmd": "cd backend && uv run --no-project --python 3.13 --with-requirements requirements-dev.txt pytest",
+      "status": "pass",
+      "evidence": "evidence/docs/test.txt"
+    }
+  }
+}

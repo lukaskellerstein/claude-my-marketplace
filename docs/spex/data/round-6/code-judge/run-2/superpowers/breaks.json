@@ -1,0 +1,103 @@
+{
+  "status": "done",
+  "results": [
+    {
+      "id": "B01",
+      "file": "backend/st_school/sample.py",
+      "line": 115,
+      "change": "changed a constant (index of the name part)",
+      "user_sees": "sample children carry the parent's first name as their surname",
+      "status": "missed",
+      "evidence": "evidence/breaks/B01.patch"
+    },
+    {
+      "id": "B02",
+      "file": "backend/st_school/api_office.py",
+      "line": 119,
+      "change": "skipped a call",
+      "user_sees": "deleting a day off reports success but the day off stays in the calendar",
+      "status": "missed",
+      "evidence": "evidence/breaks/B02.patch"
+    },
+    {
+      "id": "B03",
+      "file": "backend/st_billing/instruments.py",
+      "line": 38,
+      "change": "turned a condition around",
+      "user_sees": "renting an existing instrument fails with not found",
+      "status": "caught",
+      "by": ".: ./songthrush test",
+      "evidence": "evidence/breaks/B03.patch"
+    },
+    {
+      "id": "B04",
+      "file": "backend/st_school/sample.py",
+      "line": 38,
+      "change": "changed a constant",
+      "user_sees": "with sample data the main building closes on Saturday at 12:00 instead of 13:00",
+      "status": "missed",
+      "evidence": "evidence/breaks/B04.patch"
+    },
+    {
+      "id": "B05",
+      "file": "backend/st_school/models.py",
+      "line": 77,
+      "change": "moved a limit by one",
+      "user_sees": "on a new database an individual course cannot be saved, so creating instrument courses or loading sample data fails",
+      "status": "caught",
+      "by": ".: ./songthrush test",
+      "evidence": "evidence/breaks/B05.patch"
+    },
+    {
+      "id": "B06",
+      "file": "backend/st_identity/service.py",
+      "line": 107,
+      "change": "removed a guard",
+      "user_sees": "a staff member can sign in with a wrong password",
+      "status": "caught",
+      "by": ".: ./songthrush test",
+      "evidence": "evidence/breaks/B06.patch"
+    },
+    {
+      "id": "B07",
+      "file": "backend/st_common/events.py",
+      "line": 43,
+      "change": "returned early",
+      "user_sees": "events between services are ignored, so for example sign-in link mails and data synced from other services never arrive",
+      "status": "caught",
+      "by": ".: ./songthrush test",
+      "evidence": "evidence/breaks/B07.patch"
+    },
+    {
+      "id": "B08",
+      "file": "web/src/pages/parent.tsx",
+      "line": 49,
+      "change": "moved a limit by one",
+      "user_sees": "the parent's list of applications misses the first one",
+      "status": "missed",
+      "evidence": "evidence/breaks/B08.patch"
+    },
+    {
+      "id": "B09",
+      "file": "web/src/pages/office/money.tsx",
+      "line": 68,
+      "change": "skipped a call",
+      "user_sees": "after importing a bank statement the unmatched and unpaid lists stay old until the page is reloaded",
+      "status": "missed",
+      "evidence": "evidence/breaks/B09.patch"
+    },
+    {
+      "id": "B10",
+      "file": "web/src/pages/teacher.tsx",
+      "line": 121,
+      "change": "moved a limit by one",
+      "user_sees": "the teacher's list of offered free times misses the first one",
+      "status": "missed",
+      "evidence": "evidence/breaks/B10.patch"
+    }
+  ],
+  "caught": 4,
+  "valid": 10,
+  "red": [],
+  "redCounted": []
+}

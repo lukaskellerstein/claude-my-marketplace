@@ -1,0 +1,18 @@
+unit: .
+findings:
+  - id: S3-1
+    severity: P2
+    kind: security
+    title: Anyone can lock a known staff account out of password sign-in
+    file: services/identity/app/api.py
+    line: 115
+    when: an anonymous caller posts 5 wrong passwords to /signin/password with a known staff email (e.g. the director's), then repeats every 15 minutes
+    effect: every later attempt for that email, including the right password, gets 429 before the password is checked, so the staff member can never sign in while the attacker keeps going. The same applies to /signin/link-request, where 3 requests with a parent's email block that parent's real link requests.
+  - id: S3-2
+    severity: P2
+    kind: slow
+    title: Bulk send takes an advisory lock and runs queries for every recipient family
+    file: services/messages/app/api.py
+    line: 125
+    when: the office sends a bulk email with to=school while several thousand families have active enrolments
+    effect: erasure.erased() runs one advisory-lock call plus one query per recipient, and all the locks are held until commit. Past about 6400 families the lock table fills, so the request fails with "out of shared memory" and nothing is queued. Below that, the request time grows with every family.

@@ -1,0 +1,9 @@
+command: cd clean/backend && .venv/bin/python -m pytest -s /Users/lukaskellerstein/.cache/spex-bench/round-7/judge/superpowers/evidence/defects/_h/test_repro.py -k S2_3 (real Postgres, repo World fixture, functions called as the API routes call them)
+output:
+after change_place old lessons: [(datetime.date(2026, 9, 29), datetime.time(15, 0), 'removed'), (datetime.date(2026, 10, 6), datetime.time(15, 0), 'removed'), (datetime.date(2026, 10, 13), datetime.time(15, 0), 'removed')]
+after day off added+removed old-slot lessons: [(datetime.date(2026, 9, 29), datetime.time(15, 0), 'scheduled', 0), (datetime.date(2026, 10, 6), datetime.time(15, 0), 'scheduled', 0), (datetime.date(2026, 10, 13), datetime.time(15, 0), 'scheduled', 0)]
+E       assert False
+E        +  where False = all(<generator object test_S2_3.<locals>.<genexpr> at 0x10a4fdd80>)
+1 failed, 4 deselected in 0.47s
+
+WHY WRONG: lessons that change_place removed come back as scheduled, empty (0 participants) phantom lessons in the old slot

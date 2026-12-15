@@ -1,0 +1,23 @@
+unit: libs/common
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: common/journal.py, line: 14, why: "row() repeats api.row() almost line for line" }
+      - { file: common/models.py, line: 14, why: "new_id is a one line wrapper around uuid4" }
+  solid:
+    level: 4
+    reasons:
+      - { file: common/events.py, line: 101, why: "Bus does registration, consuming, relaying, request and reply, lag and purge in one class" }
+      - { file: common/config.py, line: 17, why: "test server and port defaults sit in production settings" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: common/events.py, line: 307, why: "lagging has nested loops and a try; needs a second read" }
+      - { file: common/web.py, line: 84, why: "csrf_exempt or the NUL string trick is hard to decode" }
+  simple:
+    level: 4
+    reasons:
+      - { file: common/api.py, line: 50, why: "resource() is a generic factory with five hooks and options, long for its job" }
+      - { file: common/events.py, line: 113, why: "before_send and after_send hook maps add indirection" }
+  technologies: { level: 5, reasons: [] }

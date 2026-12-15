@@ -1,0 +1,41 @@
+unit: web
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: src/pages/office/people.tsx, line: 54, why: "application status texts are written again here although i18n.ts already holds status.new, status.trial, status.waiting and status.offered" }
+      - { file: src/pages/office/timetable.tsx, line: 156, why: "the student option list with family name is a copy of the one in money.tsx" }
+      - { file: src/pages/office/people.tsx, line: 107, why: "the group slot option label is built almost the same way as at line 28" }
+      - { file: src/ui.tsx, line: 73, why: "the Form onChange prop is never passed by any caller, so it is left over" }
+      - { file: src/i18n.ts, line: 129, why: "the text key unpaid is not used by any page" }
+      - { file: src/pages/public.tsx, line: 26, why: "the lesson length choices 30, 45, 60 are repeated here, in people.tsx and in teacher.tsx" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/pages/teacher.tsx, line: 6, why: "a teacher page module also holds the shared date helpers, week picker, MarkRow and Availability that office pages import" }
+      - { file: src/pages/office/people.tsx, line: 7, why: "shared setup option helpers live in the people page, so timetable and other pages depend on a sibling page" }
+      - { file: src/pages/office/timetable.tsx, line: 5, why: "the office timetable depends on the internals of the teacher page module" }
+      - { file: src/pages/parent.tsx, line: 10, why: "Home does offers, re-enrolment, applications, lessons, history and concerts in one component" }
+      - { file: src/main.tsx, line: 106, why: "me, lang and their setters are passed to Shell as props while the same values are in the App context" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: src/pages/parent.tsx, line: 16, why: "server data is any with one-letter names such as x, e and s, so a reader cannot see the shape of a lesson or enrolment" }
+      - { file: src/pages/office/other.tsx, line: 7, why: "the file name other says nothing about its messages, numbers and prices screens" }
+      - { file: src/pages/office/people.tsx, line: 28, why: "filtering, mapping and label building for a field are packed into one very long line" }
+      - { file: src/pages/office/timetable.tsx, line: 32, why: "nested conditionals inside a map and join on one line need a second read" }
+      - { file: src/pages/office/people.tsx, line: 196, why: "the name makes does not say that it is the role of the account being created" }
+      - { file: src/ui.tsx, line: 81, why: "the rule that turns empty values into null or numbers is a dense chain of conditions that must be decoded" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/ui.tsx, line: 67, why: "Form offers an onChange option that nothing asks for" }
+  technologies:
+    level: 3
+    reasons:
+      - { file: src/api.ts, line: 7, why: "the API call defaults to any, so TypeScript checks none of the server data unless a caller names a type" }
+      - { file: src/pages/office/timetable.tsx, line: 174, why: "setup data is typed any and every map callback repeats any, which defeats TypeScript" }
+      - { file: src/pages/office/money.tsx, line: 24, why: "the term select has no label a screen reader can use" }
+      - { file: src/pages/teacher.tsx, line: 39, why: "the note input has only a placeholder and no label" }
+      - { file: src/ui.tsx, line: 93, why: "input ids are the bare field name, so several forms on one page repeat the same DOM ids" }
+      - { file: src/ui.tsx, line: 47, why: "the effect leaves say and lang out of its dependency list, against the React hook rules" }

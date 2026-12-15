@@ -1,0 +1,1390 @@
+{
+  "judges": {
+    ".": [
+      {
+        "run": 1,
+        "file": "agents/judge-root-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "scripts/restore.sh",
+                "line": 11,
+                "why": "the list of databases is a second copy of the one in backup/databases.sh and compose.yaml, so a new service has to be added in each"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "scripts/restore.sh",
+                "line": 10,
+                "why": "the script keeps its own hand-written list of the compose services to stop, so a change in compose.yaml has to be repeated here"
+              },
+              {
+                "file": "scripts/restore.sh",
+                "line": 49,
+                "why": "the restore script knows where NATS keeps its data inside the container and deletes it by path, a detail set in compose.yaml"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "scripts/restore.sh",
+                "line": 18,
+                "why": "the variable night holds any backup name, including the before-restore copies, so the name says less than it should"
+              },
+              {
+                "file": "scripts/check.sh",
+                "line": 15,
+                "why": "the marker expression 'stack or not stack' means all tests but must be decoded, as it overrides a default set elsewhere with no comment"
+              }
+            ]
+          },
+          "simple": {
+            "level": 5,
+            "reasons": []
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-root-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 5,
+            "reasons": []
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "scripts/restore.sh",
+                "line": 10,
+                "why": "the script keeps its own hand-written lists of the services and databases, so adding one means changing this file as well as the Compose setup"
+              },
+              {
+                "file": "scripts/restore.sh",
+                "line": 49,
+                "why": "the restore script depends on where NATS keeps its data inside the container and deletes those files itself"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "scripts/restore.sh",
+                "line": 18,
+                "why": "the variable night holds the name of a backup; the name has to be decoded from its use"
+              },
+              {
+                "file": "scripts/check.sh",
+                "line": 15,
+                "why": "the marker expression 'stack or not stack' reads as a tautology, and nothing at that line says it is there to override a default filter"
+              }
+            ]
+          },
+          "simple": {
+            "level": 5,
+            "reasons": []
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-root-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 5,
+            "reasons": []
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "scripts/restore.sh",
+                "line": 10,
+                "why": "a hand-kept list of every service to stop repeats what compose.yaml defines, so a new service has to be added here too"
+              },
+              {
+                "file": "scripts/restore.sh",
+                "line": 11,
+                "why": "the database list is a second copy of the one in backup/databases.sh, so a new database means a change in two places"
+              },
+              {
+                "file": "scripts/restore.sh",
+                "line": 49,
+                "why": "the restore script knows where NATS keeps its data inside the container and deletes it by path"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "scripts/restore.sh",
+                "line": 18,
+                "why": "the variable night holds any backup name, including before-restore copies, so the name needs a second read"
+              },
+              {
+                "file": "scripts/check.sh",
+                "line": 15,
+                "why": "the marker expression 'stack or not stack' means all tests, and nothing here says it overrides a default filter"
+              }
+            ]
+          },
+          "simple": {
+            "level": 5,
+            "reasons": []
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      }
+    ],
+    "backend": [
+      {
+        "run": 1,
+        "file": "agents/judge-backend-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "songthrush/billing/invoicing.py",
+                "line": 49,
+                "why": "today() and the PRAGUE zone are a second copy of the ones in school/planning.py"
+              },
+              {
+                "file": "songthrush/school/makeups.py",
+                "line": 43,
+                "why": "CANCELLED is defined here, again in attendance.py, and with another meaning (a tuple) in billing_feed.py"
+              },
+              {
+                "file": "songthrush/school/joining.py",
+                "line": 208,
+                "why": "the room and building name lookup is written again as makeups._place and inside timetable.where"
+              },
+              {
+                "file": "songthrush/school/joining.py",
+                "line": 189,
+                "why": "the choice between group course and instrument repeats the same lookup in timetable.where"
+              },
+              {
+                "file": "songthrush/school/joining.py",
+                "line": 5,
+                "why": "date is imported twice, as date and as Day, and both names are used in one module (the same in timetable, attendance and models)"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "songthrush/school/planning.py",
+                "line": 1,
+                "why": "one 790-line module holds time helpers, confirmation rounds, clash rules, concert occupancy, freed places and the generation of dated lessons"
+              },
+              {
+                "file": "songthrush/school/timetable.py",
+                "line": 165,
+                "why": "import inside the function to get round a cycle between timetable, concerts and the attendance rules"
+              },
+              {
+                "file": "songthrush/school/timetable.py",
+                "line": 211,
+                "why": "a second local import to get round a cycle between timetable, billing_feed and makeups"
+              },
+              {
+                "file": "songthrush/school/planning.py",
+                "line": 75,
+                "why": "the timetable rules raise FastAPI HTTPException, so the domain rules depend on the web layer"
+              },
+              {
+                "file": "songthrush/school/joining.py",
+                "line": 452,
+                "why": "route handlers hold the business rules and write the offer columns of the application field by field, mixed with HTTP and messaging"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "songthrush/school/planning.py",
+                "line": 324,
+                "why": "_check is over 100 lines that validate input, count group places and gather six kinds of busy times in one body"
+              },
+              {
+                "file": "songthrush/school/planning.py",
+                "line": 640,
+                "why": "free(db, slot) records a freed place, which reads like releasing something and is close to FreeTime, a different thing"
+              },
+              {
+                "file": "songthrush/school/planning.py",
+                "line": 204,
+                "why": "the boolean parameter concerts is reassigned with a new condition before it is passed on, and shares its name with the concerts module"
+              },
+              {
+                "file": "songthrush/school/planning.py",
+                "line": 385,
+                "why": "the list foreign is renamed to others halfway through, so one list has two names and meanings"
+              },
+              {
+                "file": "songthrush/school/timetable.py",
+                "line": 337,
+                "why": "where() returns course, building and room names as an untyped dict, and callers often use it only for the course"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "songthrush/school/billing_feed.py",
+                "line": 230,
+                "why": "refresh() only calls tell(db), a layer that adds nothing"
+              },
+              {
+                "file": "songthrush/school/planning.py",
+                "line": 622,
+                "why": "check_booking only builds a Busy and passes it to _check_day, one more public function for a single caller"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "songthrush/school/models.py",
+                "line": 127,
+                "why": "times of day are stored as 5-character strings, not a PostgreSQL time type, and parsed by hand for arithmetic"
+              },
+              {
+                "file": "songthrush/school/models.py",
+                "line": 195,
+                "why": "moments are stored as float epoch seconds instead of timestamptz"
+              },
+              {
+                "file": "songthrush/school/joining.py",
+                "line": 218,
+                "why": "dependencies are declared as default values with Depends, not the Annotated form that the FastAPI docs recommend"
+              },
+              {
+                "file": "songthrush/school/planning.py",
+                "line": 394,
+                "why": "places are queried once for each weekly lesson in a loop instead of one join"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-backend-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "songthrush/school/makeups.py",
+                "line": 43,
+                "why": "the constant CANCELLED = 'cancelled_teacher' is defined again, as in attendance.py, and billing_feed.py uses the same name for a tuple of two statuses"
+              },
+              {
+                "file": "songthrush/billing/invoicing.py",
+                "line": 49,
+                "why": "today() and the PRAGUE zone repeat those in school/planning.py instead of living in the common package"
+              },
+              {
+                "file": "songthrush/school/makeups.py",
+                "line": 201,
+                "why": "_place looks up room and building names, which timetable.where and joining._where also do in their own ways"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "songthrush/school/planning.py",
+                "line": 1,
+                "why": "one module holds time helpers, clash rules, confirmation holds, concert occupancy, freed places, locking and the sync of dated lessons"
+              },
+              {
+                "file": "songthrush/school/timetable.py",
+                "line": 166,
+                "why": "an import inside the function hides a circle: timetable uses concerts, which leads back to timetable"
+              },
+              {
+                "file": "songthrush/school/timetable.py",
+                "line": 212,
+                "why": "a second local import hides a circle between timetable, billing_feed and makeups"
+              },
+              {
+                "file": "songthrush/school/planning.py",
+                "line": 75,
+                "why": "the domain rules build and raise HTTPException, so the rules depend on the web framework"
+              },
+              {
+                "file": "songthrush/school/joining.py",
+                "line": 399,
+                "why": "the route handler itself finds the school year, applies the rules, records past trials and builds the message"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "songthrush/school/planning.py",
+                "line": 324,
+                "why": "_check is about a hundred lines that validate, count group places and gather six kinds of busy time in one pass"
+              },
+              {
+                "file": "songthrush/school/timetable.py",
+                "line": 337,
+                "why": "the name where does not say that it returns the course, building and room names"
+              },
+              {
+                "file": "songthrush/school/planning.py",
+                "line": 640,
+                "why": "the name free reads as an adjective, but the function records a freed place, next to FreeTime which means something else"
+              }
+            ]
+          },
+          "simple": {
+            "level": 5,
+            "reasons": []
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "songthrush/school/models.py",
+                "line": 199,
+                "why": "nullable columns are typed Mapped[date] or Mapped[str] without None, against SQLAlchemy typed mapping, with a comment asking readers to take care"
+              },
+              {
+                "file": "songthrush/school/models.py",
+                "line": 127,
+                "why": "times of day are stored as String(5) and parsed by hand instead of using the database Time type"
+              },
+              {
+                "file": "songthrush/school/joining.py",
+                "line": 218,
+                "why": "dependencies are declared as default values with Depends rather than the Annotated form that the FastAPI docs recommend"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-backend-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "songthrush/billing/invoicing.py",
+                "line": 49,
+                "why": "today() and the PRAGUE zone are a second copy of the ones in school/planning.py"
+              },
+              {
+                "file": "songthrush/school/makeups.py",
+                "line": 43,
+                "why": "the constant CANCELLED = cancelled_teacher is defined again, as in attendance.py, and billing_feed.py uses the same name for a tuple"
+              },
+              {
+                "file": "songthrush/school/joining.py",
+                "line": 5,
+                "why": "datetime.date is imported twice, as date and as Day, and both names are used for the same type"
+              },
+              {
+                "file": "songthrush/school/makeups.py",
+                "line": 201,
+                "why": "_place repeats the room and building lookup that timetable.where and joining._where also write"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "songthrush/school/planning.py",
+                "line": 1,
+                "why": "one module holds time helpers, confirmation places, clash rules, concerts, freed places, row locks and the upkeep of dated lessons"
+              },
+              {
+                "file": "songthrush/school/timetable.py",
+                "line": 166,
+                "why": "a function-level import hides a cycle: timetable uses concerts, which uses attendance, which uses timetable"
+              },
+              {
+                "file": "songthrush/school/timetable.py",
+                "line": 212,
+                "why": "a second hidden cycle: timetable uses billing_feed, which uses makeups, which imports timetable.where"
+              },
+              {
+                "file": "songthrush/school/joining.py",
+                "line": 399,
+                "why": "route handlers hold the business rules, row changes and message building together with the HTTP layer"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "songthrush/school/planning.py",
+                "line": 324,
+                "why": "_check is about 100 lines that validate input, count group places and gather seven kinds of busy times in one body"
+              },
+              {
+                "file": "songthrush/school/planning.py",
+                "line": 640,
+                "why": "the name free does not say that it records a freed place, and it reads like a query or a memory release"
+              },
+              {
+                "file": "songthrush/school/planning.py",
+                "line": 707,
+                "why": "sync mixes keeping, changing, dropping and creating lessons with several continue branches and needs a second read"
+              },
+              {
+                "file": "songthrush/school/timetable.py",
+                "line": 337,
+                "why": "where says nothing about returning the course, building and room names as an untyped dict"
+              },
+              {
+                "file": "songthrush/school/planning.py",
+                "line": 185,
+                "why": "check takes since, application_id and a concerts flag that it then rewrites, so callers' meaning must be decoded"
+              }
+            ]
+          },
+          "simple": {
+            "level": 5,
+            "reasons": []
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "songthrush/common/db.py",
+                "line": 13,
+                "why": "production code carries a SQLite special case although the defined database is PostgreSQL"
+              },
+              {
+                "file": "songthrush/school/makeups.py",
+                "line": 225,
+                "why": "dependencies are declared as default values with Depends, not with Annotated as the FastAPI docs recommend"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "backup": [
+      {
+        "run": 1,
+        "file": "agents/judge-backup-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "schedule.sh",
+                "line": 8,
+                "why": "the default of BACKUPS is written again here, a copy of the one in databases.sh"
+              },
+              {
+                "file": "restore.sh",
+                "line": 38,
+                "why": "backup.sh is called through PATH while databases.sh is found by the script's own folder, two ways to reach a sibling file"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup.sh",
+                "line": 34,
+                "why": "backup.sh knows the name that restore.sh gives its safety copy and changes what it does by it"
+              },
+              {
+                "file": "backup.sh",
+                "line": 35,
+                "why": "one script both makes the copy and applies the retention rule for old folders"
+              },
+              {
+                "file": "restore.sh",
+                "line": 25,
+                "why": "the format of folder names is encoded again here, so a change of naming touches restore.sh and backup.sh in several places"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "schedule.sh",
+                "line": 13,
+                "why": "due() rewrites its own positional parameters with a glob so that line 14 can test whether any copy exists, which needs a second read"
+              },
+              {
+                "file": "restore.sh",
+                "line": 34,
+                "why": "the name night is used for any backup folder, also a before-restore safety copy or one with a chosen name"
+              },
+              {
+                "file": "backup.sh",
+                "line": 39,
+                "why": "the date of a folder is cut out with a prefix removal inside a printf width trick and no comment"
+              }
+            ]
+          },
+          "simple": {
+            "level": 5,
+            "reasons": []
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-backup-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "schedule.sh",
+                "line": 8,
+                "why": "the default of BACKUPS is a second copy of the one in databases.sh line 3"
+              },
+              {
+                "file": "restore.sh",
+                "line": 25,
+                "why": "the folder naming pattern is written again here, in another form than in backup.sh line 36 and schedule.sh line 13"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup.sh",
+                "line": 34,
+                "why": "the backup script knows the name prefix that restore.sh gives its safety copy and changes its behavior for that caller"
+              },
+              {
+                "file": "backup.sh",
+                "line": 36,
+                "why": "one script both makes the copy and removes old ones, with no separate unit for retention"
+              },
+              {
+                "file": "restore.sh",
+                "line": 25,
+                "why": "restore depends on the folder name format that backup.sh creates, so a change of names touches several scripts"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "schedule.sh",
+                "line": 13,
+                "why": "set -- rewrites the arguments to expand a glob, so that the next line can test $3 for any existing backup; this needs a second read"
+              },
+              {
+                "file": "restore.sh",
+                "line": 34,
+                "why": "the variable night holds any backup name, including a before-restore safety copy, not only a nightly one"
+              },
+              {
+                "file": "databases.sh",
+                "line": 9,
+                "why": "the function name on does not say that it runs a PostgreSQL command against a database server"
+              }
+            ]
+          },
+          "simple": {
+            "level": 5,
+            "reasons": []
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-backup-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "schedule.sh",
+                "line": 8,
+                "why": "the default of BACKUPS is repeated here and in databases.sh"
+              },
+              {
+                "file": "restore.sh",
+                "line": 25,
+                "why": "the folder name pattern is written again here, apart from the naming and pruning rules in backup.sh and schedule.sh"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup.sh",
+                "line": 34,
+                "why": "the script that makes a copy also holds the retention rule and decides by name prefix whether to prune"
+              },
+              {
+                "file": "schedule.sh",
+                "line": 13,
+                "why": "the scheduler knows how backup.sh names its folders, so a change of the naming touches several scripts"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "schedule.sh",
+                "line": 13,
+                "why": "reusing the positional parameters to test whether a glob matched any folder needs a second read"
+              },
+              {
+                "file": "restore.sh",
+                "line": 34,
+                "why": "the name night is misleading, since the backup can be any named or before-restore folder"
+              },
+              {
+                "file": "databases.sh",
+                "line": 9,
+                "why": "the function name on does not say that it runs a PostgreSQL command against a database server"
+              },
+              {
+                "file": "backup.sh",
+                "line": 39,
+                "why": "printf with %.10s to cut the date out of a folder name has to be decoded"
+              }
+            ]
+          },
+          "simple": {
+            "level": 5,
+            "reasons": []
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      }
+    ],
+    "web": [
+      {
+        "run": 1,
+        "file": "agents/judge-web-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/pages/Accounts.tsx",
+                "line": 35,
+                "why": "repeats the run, error and notice handling that useData already provides, and Page's title and alerts at line 64"
+              },
+              {
+                "file": "src/pages/Payments.tsx",
+                "line": 46,
+                "why": "the same czech date formatter is declared again in Invoices, Numbers, NextTerm and SchoolYears, and under the name written in Concerts and Cancellations"
+              },
+              {
+                "file": "src/pages/Applications.tsx",
+                "line": 202,
+                "why": "the field() form helper is copied almost word for word into Timetable, Concerts, Cancellations, Accounts, Apply, Families, Courses and Buildings"
+              },
+              {
+                "file": "src/pages/Cancellations.tsx",
+                "line": 23,
+                "why": "the Rooms type is declared again as in Concerts, and the same building and room shape is also written inline in Applications and Timetable"
+              },
+              {
+                "file": "package.json",
+                "line": 14,
+                "why": "@mantine/hooks is a dependency that no file uses"
+              },
+              {
+                "file": "src/pages/Rentals.tsx",
+                "line": 232,
+                "why": "very long one-line JSX props, unlike the wrapped style used in most other pages"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/pages/Concerts.tsx",
+                "line": 7,
+                "why": "pages import shared domain types from other page and form modules (Family from Families, Building from HoursForm, Teacher from Teachers), so pages depend on each other's insides"
+              },
+              {
+                "file": "src/pages/Timetable.tsx",
+                "line": 229,
+                "why": "LessonForm is a 182-line component that holds form state, student selection rules, request mapping, delete confirmation and all the markup"
+              },
+              {
+                "file": "src/pages/Applications.tsx",
+                "line": 77,
+                "why": "the page must know how to reload another list by calling run with an empty action, because useData offers no reload"
+              },
+              {
+                "file": "src/pages/Payments.tsx",
+                "line": 48,
+                "why": "one component loads five lists, imports the bank file, and renders unsorted payments, unpaid invoices, money back and deposits"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/Rentals.tsx",
+                "line": 40,
+                "why": "a function named years formats a single term's school year label"
+              },
+              {
+                "file": "src/pages/Rentals.tsx",
+                "line": 205,
+                "why": "the component name Out does not say it is the return form of a rented instrument"
+              },
+              {
+                "file": "src/pages/Invoices.tsx",
+                "line": 77,
+                "why": "reloading the list is written as running an empty action with a success message, which needs a look into useData to understand"
+              },
+              {
+                "file": "src/pages/Timetable.tsx",
+                "line": 255,
+                "why": "the course choice is packed into a kind-id string and split apart again, so group and courseId must be decoded"
+              }
+            ]
+          },
+          "simple": {
+            "level": 5,
+            "reasons": []
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/Timetable.tsx",
+                "line": 199,
+                "why": "translation keys built from strings are forced with 'as Key', which switches off the TypeScript check, a cast repeated across many pages"
+              },
+              {
+                "file": "src/pages/Prices.tsx",
+                "line": 51,
+                "why": "Page is nested inside Page to show a subsection, giving a second page-level heading of the same order"
+              },
+              {
+                "file": "src/pages/Concerts.tsx",
+                "line": 92,
+                "why": "editable and removable program rows are keyed by array index"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-web-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/pages/Payments.tsx",
+                "line": 46,
+                "why": "the czech date formatter is copied here and again in Invoices, SchoolYears, NextTerm and Numbers, with near variants elsewhere"
+              },
+              {
+                "file": "src/pages/Accounts.tsx",
+                "line": 54,
+                "why": "the same form field binding helper is rewritten in Accounts, Buildings, Applications, Timetable, Cancellations, Courses and other pages"
+              },
+              {
+                "file": "src/pages/Accounts.tsx",
+                "line": 35,
+                "why": "run, error and notice handling copies what the useData hook already does"
+              },
+              {
+                "file": "src/pages/Cancellations.tsx",
+                "line": 23,
+                "why": "the Rooms type is declared again as in Concerts, and the same building and room option mapping is repeated across pages"
+              },
+              {
+                "file": "src/pages/Buildings.tsx",
+                "line": 23,
+                "why": "a second Building interface beside the exported one in HoursForm"
+              },
+              {
+                "file": "package.json",
+                "line": 1,
+                "why": "the dependency @mantine/hooks is declared and no file uses it"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/pages/Timetable.tsx",
+                "line": 229,
+                "why": "LessonForm holds form state, student selection, request body building, save, delete and all the markup in one 182 line function"
+              },
+              {
+                "file": "src/pages/Timetable.tsx",
+                "line": 7,
+                "why": "shared domain types are taken from other page and form components, so pages depend on each other's insides"
+              },
+              {
+                "file": "src/pages/Applications.tsx",
+                "line": 77,
+                "why": "the page reloads a second list by running an empty action on its hook, relying on how useData works inside"
+              },
+              {
+                "file": "src/pages/Payments.tsx",
+                "line": 67,
+                "why": "refreshing other lists is done through empty actions, because the data hook offers no reload of its own"
+              },
+              {
+                "file": "src/pages/Accounts.tsx",
+                "line": 23,
+                "why": "the component does its own loading and mutation handling instead of using the shared data hook"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/Rentals.tsx",
+                "line": 40,
+                "why": "a function named years formats one term's school year label"
+              },
+              {
+                "file": "src/pages/Rentals.tsx",
+                "line": 205,
+                "why": "the component name Out does not say it is the return form of a rented instrument"
+              },
+              {
+                "file": "src/pages/Invoices.tsx",
+                "line": 77,
+                "why": "reloading is written as running an empty action with a loaded notice, which needs a second read"
+              },
+              {
+                "file": "src/pages/Timetable.tsx",
+                "line": 239,
+                "why": "the course is encoded in one string with a nested ternary and later split apart into kind and id"
+              },
+              {
+                "file": "src/pages/Rentals.tsx",
+                "line": 116,
+                "why": "long one line JSX attributes break the style of the other pages and are hard to scan"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/Accounts.tsx",
+                "line": 18,
+                "why": "four pieces of state and a fetch effect could be replaced by the existing useData hook"
+              },
+              {
+                "file": "src/pages/Prices.tsx",
+                "line": 63,
+                "why": "PriceForm takes a label prop that its one use here fills with the plain save text, and a nested Page serves only as a sub heading"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/Concerts.tsx",
+                "line": 92,
+                "why": "rows that can be removed are keyed by their index, which React docs advise against"
+              },
+              {
+                "file": "src/pages/SchoolYears.tsx",
+                "line": 105,
+                "why": "removable break rows use the array index as key"
+              },
+              {
+                "file": "src/pages/Timetable.tsx",
+                "line": 199,
+                "why": "translation keys are built from strings and cast with as Key, which switches off the type check on keys"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-web-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/pages/Invoices.tsx",
+                "line": 32,
+                "why": "the czech date helper is copied word for word here and in Payments, Numbers, NextTerm and SchoolYears"
+              },
+              {
+                "file": "src/pages/Cancellations.tsx",
+                "line": 25,
+                "why": "the same date formatter appears again as written here and in Concerts, and as day in FreeTimes"
+              },
+              {
+                "file": "src/pages/Buildings.tsx",
+                "line": 23,
+                "why": "a second Building interface, while HoursForm exports another type with the same name"
+              },
+              {
+                "file": "package.json",
+                "line": 15,
+                "why": "the dependency @mantine/hooks is declared but no file uses it"
+              },
+              {
+                "file": "src/pages/Accounts.tsx",
+                "line": 35,
+                "why": "run, error and notice handling repeats what useData and Page already do"
+              },
+              {
+                "file": "src/pages/Rentals.tsx",
+                "line": 232,
+                "why": "very long one-line JSX props, unlike the wrapped style of the other pages"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/pages/Timetable.tsx",
+                "line": 7,
+                "why": "shared domain types such as Family, Teacher and Building are imported from other screen and form components"
+              },
+              {
+                "file": "src/pages/Timetable.tsx",
+                "line": 229,
+                "why": "LessonForm holds form state, student selection, request body mapping, save, delete and all the layout"
+              },
+              {
+                "file": "src/pages/Applications.tsx",
+                "line": 49,
+                "why": "one component loads six resources, joins lookup lists and renders both waiting lists and applications"
+              },
+              {
+                "file": "src/pages/Accounts.tsx",
+                "line": 23,
+                "why": "the screen does its own loading and mutation state instead of the shared useData hook and Page"
+              },
+              {
+                "file": "src/pages/Applications.tsx",
+                "line": 79,
+                "why": "reloading another list is done by passing an empty action to its run, which depends on how the hook works inside"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/Payments.tsx",
+                "line": 67,
+                "why": "run with an empty async function means reload, which the reader has to work out from useData"
+              },
+              {
+                "file": "src/pages/Rentals.tsx",
+                "line": 40,
+                "why": "the name years is a function that formats one term as a school year label"
+              },
+              {
+                "file": "src/pages/Timetable.tsx",
+                "line": 255,
+                "why": "course kind and id are packed into a string and split again, and the group flag is derived from it"
+              },
+              {
+                "file": "src/pages/Timetable.tsx",
+                "line": 62,
+                "why": "year and term defaults are built from string date comparisons and chained fallbacks"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/Accounts.tsx",
+                "line": 31,
+                "why": "a second hand-written load and refresh mechanism that the shared hook could replace"
+              },
+              {
+                "file": "src/pages/Prices.tsx",
+                "line": 66,
+                "why": "PriceForm takes a label prop that has only one possible value and could translate it itself"
+              },
+              {
+                "file": "src/pages/Prices.tsx",
+                "line": 51,
+                "why": "a whole Page is nested inside another Page only to show a subtitle and alerts"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/Concerts.tsx",
+                "line": 92,
+                "why": "removable form rows are keyed by array index, against the React guidance on keys"
+              },
+              {
+                "file": "src/pages/SchoolYears.tsx",
+                "line": 105,
+                "why": "removable break rows are keyed by array index"
+              },
+              {
+                "file": "src/pages/Timetable.tsx",
+                "line": 199,
+                "why": "translation keys built from strings are cast with as Key, which turns off the type check"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "S1-1",
+      "severity": "P2",
+      "kind": "security",
+      "title": "Sign-in link endpoint has no limit, so anyone can flood a parent with emails",
+      "file": "backend/songthrush/identity/api.py",
+      "line": 101,
+      "when": "an unsigned-in caller posts /api/identity/parent-link with a known parent email 200 times in a loop",
+      "effect": "each call saves a login link and publishes a message request, so the parent gets 200 emails; /login has no attempt limit either",
+      "unit": ".",
+      "source": "slice-1"
+    },
+    {
+      "id": "S1-2",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "Money above what the chosen invoices ask is lost when the office assigns a payment",
+      "file": "backend/songthrush/billing/payments.py",
+      "line": 171,
+      "when": "a bank payment of 5000 CZK is assigned by hand to one invoice that still asks 3000 CZK",
+      "effect": "the payment becomes \"assigned\" and 3000 is allocated; the other 2000 is recorded nowhere, so it is not on the to-sort list, not owed back, and not credited to the family",
+      "unit": ".",
+      "source": "slice-1"
+    },
+    {
+      "id": "S2-1",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "Moving a lesson into a closed month is allowed",
+      "file": "backend/songthrush/school/attendance.py",
+      "line": 325,
+      "when": "the office closes a month (for example last month), then moves a cancelled group lesson whose old date is in an open month to a new date inside the closed month (POST /api/school/lessons/{id}/move)",
+      "effect": "only the old date is checked with refuse_closed, so the lesson becomes planned again in a month whose teacher pay is already counted; it is taught and marked there but never counted",
+      "unit": ".",
+      "source": "slice-2"
+    },
+    {
+      "id": "S2-2",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "Cancelling a teacher's days overwrites marks of lessons already taught",
+      "file": "backend/songthrush/school/attendance.py",
+      "line": 276,
+      "when": "a teacher marked yesterday's lesson as attended (the lesson status stays planned), then the office cancels that teacher's days with a range that includes yesterday (POST /api/school/cancellations) in a month that is still open",
+      "effect": "the attended or excused marks and the lesson are replaced by cancelled_teacher, and parents get a lesson-cancelled email for a lesson that took place; the teacher's marks are lost and the pay count changes",
+      "unit": ".",
+      "source": "slice-2"
+    },
+    {
+      "id": "S2-3",
+      "severity": "P2",
+      "kind": "slow",
+      "title": "Each parent request on confirmation scans every place in the school",
+      "file": "backend/songthrush/school/confirmation.py",
+      "line": 208,
+      "when": "many families and an open confirmation round; a parent opens GET /api/school/my/confirmations or answers a place (find() runs twice)",
+      "effect": "_own builds current_places for the whole school (all places, with one in-term query per place) and then filters by account in Python, so one parent's request costs time proportional to all families, and all parents together cost quadratic time",
+      "unit": ".",
+      "source": "slice-2"
+    },
+    {
+      "id": "S3-1",
+      "severity": "P1",
+      "kind": "defect",
+      "title": "A family whose only application was just declined is deleted at the next purge",
+      "file": "backend/songthrush/school/retention.py",
+      "line": 52,
+      "when": "a family with one student and one application that was never accepted (no place, no billing) has that application declined today (status declined, created_at recent); then the retention job purge runs",
+      "effect": "_due counts only waiting/offered applications as fresh, so a declined one is not fresh and not joined; line 52 returns True and delete_family removes the family and its students at once instead of one year after the last application, and publishes FAMILY_DELETED",
+      "unit": ".",
+      "source": "slice-3"
+    },
+    {
+      "id": "S3-2",
+      "severity": "P2",
+      "kind": "slow",
+      "title": "Parent make-up page runs a query for every right times every free time",
+      "file": "backend/songthrush/school/makeups.py",
+      "line": 406,
+      "when": "a parent opens GET /api/school/my/makeups while many free times exist (free times of all teachers, including past ones, are never removed unless booked or withdrawn)",
+      "effect": "for each missed lesson and for each FreeTime row _why_not runs, and it executes a fresh _own_teachers query (plus lookups) each call, so queries grow as rights times free times; 100 times the data costs about 10000 times the queries",
+      "unit": ".",
+      "source": "slice-3"
+    },
+    {
+      "id": "S3-3",
+      "severity": "P2",
+      "kind": "slow",
+      "title": "Month hours and closing run one marks query for every lesson",
+      "file": "backend/songthrush/school/months.py",
+      "line": 73,
+      "when": "the office opens numbers hours for a month or closes a month with thousands of lessons",
+      "effect": "count() issues a separate SELECT of LessonStudent.mark for each lesson and one db.get per teacher, an N+1 pattern inside a request that holds a lock on every school year during close",
+      "unit": ".",
+      "source": "slice-3"
+    },
+    {
+      "id": "S3-4",
+      "severity": "P2",
+      "kind": "slow",
+      "title": "Rental lists run several queries for every row and never page",
+      "file": "backend/songthrush/school/rentals.py",
+      "line": 151,
+      "when": "the office opens the rentals list after years of returned rentals have piled up (every rental ever made is returned)",
+      "effect": "_rental_view does 3 lookups per rental (instrument row, student, kind) and the list has no limit; the instruments list does 2 to 3 queries per instrument, so response time grows with all history",
+      "unit": ".",
+      "source": "slice-3"
+    },
+    {
+      "id": "S3-5",
+      "severity": "P2",
+      "kind": "slow",
+      "title": "Each timetable check queries the places of every weekly lesson of that weekday",
+      "file": "backend/songthrush/school/planning.py",
+      "line": 394,
+      "when": "the office adds or changes weekly lessons in a school with hundreds of weekly lessons on one weekday, or a confirmation round is open (pending() then runs one _in_term_already query per place, line 148, on every check)",
+      "effect": "_check calls places_of once for each other weekly lesson and clash() looks up buildings, so one check costs queries proportional to all lessons of the day; building a timetable of n lessons costs n squared queries",
+      "unit": ".",
+      "source": "slice-3"
+    },
+    {
+      "id": "S5-1",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "Closed month stays \"preparing\" when billing is slower than 2 seconds",
+      "file": "web/src/pages/TeachersPay.tsx",
+      "line": 29,
+      "when": "the office closes a month on the pay page and the billing service takes longer than 2 seconds to receive the month-closed event (for example a busy NATS queue or a slow billing start)",
+      "effect": "the page waits a fixed 2 seconds and loads billing's list once; the new month shows \"preparing\" with no download link and nothing loads it again, until the office reloads the page by hand",
+      "unit": ".",
+      "source": "slice-5"
+    }
+  ],
+  "shown": [
+    {
+      "id": "S1-1",
+      "severity": "P2",
+      "title": "Sign-in link endpoint has no limit, so anyone can flood a parent with emails",
+      "file": "backend/songthrush/identity/api.py",
+      "line": 101,
+      "how": "200 unsigned-in POSTs to /api/identity/parent-link for one parent all return 202 and publish 200 message requests (200 emails)",
+      "evidence": "evidence/defects/S1-1.txt"
+    },
+    {
+      "id": "S1-2",
+      "severity": "P2",
+      "title": "Money above what the chosen invoices ask is lost when the office assigns a payment",
+      "file": "backend/songthrush/billing/payments.py",
+      "line": 171,
+      "how": "a 9800 CZK payment assigned to one invoice asking 7800 allocates 7800; payment becomes assigned, list is empty, the 2000 is recorded nowhere",
+      "evidence": "evidence/defects/S1-2.txt"
+    },
+    {
+      "id": "S2-2",
+      "severity": "P2",
+      "title": "Cancelling a teacher's days overwrites marks of lessons already taught",
+      "file": "backend/songthrush/school/attendance.py",
+      "line": 276,
+      "how": "lesson marked attended, then POST /api/school/cancellations covering that day returns lessons=1 and the mark becomes cancelled_teacher and lesson status cancelled_teacher",
+      "evidence": "evidence/defects/S2-2.txt"
+    },
+    {
+      "id": "S2-3",
+      "severity": "P2",
+      "title": "Each parent request on confirmation scans every place in the school",
+      "file": "backend/songthrush/school/confirmation.py",
+      "line": 208,
+      "how": "one parent's GET my/confirmations takes 0.027s with 100 families and 2.85s with 10000 families (about 105x for 100x data, linear per request, though the request returns one place)",
+      "evidence": "evidence/defects/S2-3.txt"
+    },
+    {
+      "id": "S3-1",
+      "severity": "P1",
+      "title": "A family whose only application was just declined is deleted at the next purge",
+      "file": "backend/songthrush/school/retention.py",
+      "line": 52,
+      "how": "a family with one student and one application declined today is deleted with its student by retention.purge at once",
+      "evidence": "evidence/defects/S3-1.txt"
+    },
+    {
+      "id": "S3-3",
+      "severity": "P2",
+      "title": "Month hours and closing run one marks query for every lesson",
+      "file": "backend/songthrush/school/months.py",
+      "line": 73,
+      "how": "months.count runs one SELECT per lesson (20 lessons 23 queries, 2000 lessons 2003 queries); linear, 2000 lessons took 0.12 s",
+      "evidence": "evidence/defects/S3-3.txt"
+    },
+    {
+      "id": "S3-4",
+      "severity": "P2",
+      "title": "Rental lists run several queries for every row and never page",
+      "file": "backend/songthrush/school/rentals.py",
+      "line": 151,
+      "how": "list_rentals runs 3 queries per rental with no limit (20 rentals 61 queries 0.004 s, 2000 rentals 6001 queries 0.42 s)",
+      "evidence": "evidence/defects/S3-4.txt"
+    },
+    {
+      "id": "S5-1",
+      "severity": "P2",
+      "title": "Closed month stays \"preparing\" when billing is slower than 2 seconds",
+      "file": "web/src/pages/TeachersPay.tsx",
+      "line": 29,
+      "how": "with billing receiving the month-closed event 4 s after close, the page fetches billing/pay once at 2 s, never again; after 9 s the new month still shows \"Soubor se připravuje, otevřete stránku znovu.\" (billing API mocked in the real bundle)",
+      "evidence": "evidence/defects/S5-1.txt"
+    }
+  ],
+  "notShown": [
+    "S2-1",
+    "S3-2",
+    "S3-5"
+  ],
+  "rerun": [],
+  "notes": [],
+  "docsJudge": {
+    "ok": true,
+    "dropped": 0,
+    "lines": {
+      "truth": {
+        "level": 4,
+        "reasons": [
+          {
+            "doc": "README.md",
+            "doc_line": 89,
+            "code": "backend/songthrush/school/retention.py",
+            "code_line": 52,
+            "why": "the docs delete a never-joined applicant 365 days after the last application, but only open (waiting or offered) applications are protected by that year, so one whose only application was declined is deleted by the next hourly job and cannot be reopened as README line 163 says"
+          },
+          {
+            "doc": "README.md",
+            "doc_line": 82,
+            "code": "backend/songthrush/billing/personal.py",
+            "code_line": 85,
+            "why": "the docs say the download holds everything kept about the family, but billing's record of deposits paid back (DepositPaidBack) is not in it"
+          }
+        ]
+      },
+      "architecture": {
+        "level": 3,
+        "reasons": [
+          {
+            "doc": "README.md",
+            "doc_line": 397,
+            "code": "compose.yaml",
+            "code_line": 178,
+            "why": "the docs name the folders, one per service with its own database, the web UI and the gateway, but do not list the four services with their jobs and never say that they talk through NATS events (or over HTTP for the data download)"
+          }
+        ]
+      },
+      "history": {
+        "level": 4,
+        "reasons": [
+          {
+            "doc": "specs/015-personal-data.md",
+            "doc_line": 34,
+            "code": "backend/songthrush/school/retention.py",
+            "code_line": 52,
+            "why": "D9 and A5 say an applicant who never joined is deleted 365 days after the last application, but one with only a declined application is deleted at the next hourly run"
+          }
+        ]
+      }
+    }
+  }
+}

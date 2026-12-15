@@ -1,0 +1,18 @@
+before
+[('2026-12-10', '18:00:00', 'scheduled', None), ('2026-12-17', '18:00:00', 'scheduled', None)]
+cancel-days 10-18 Dec
+200 {"cancelled":2} 
+after
+[('2026-12-10', '18:00:00', 'cancelled', 'teacher'), ('2026-12-17', '18:00:00', 'cancelled', 'teacher')]
+emails:      323
+To: parent15@example.com
+Subject: Místo nebylo potvrzeno
+Content-Type: text/plain; charset=utf-8
+
+Do 1. 12. 2026 jsme nedostali potvrzení, místo pro Natálie Jelínek (Klavír, ve čtvrtek v 18:00) jsme proto uvolnili. Pokud je to omyl, ozvěte se prosím kanceláři.
+To: parent15@example.com
+Subject: Nabídka místa: Klavír
+Content-Type: text/plain; charset=utf-8
+
+Pro Natálie Jelínek máme místo: Klavír, Anna Dvořáková, ve čtvrtek v 18:00, od 1. 9. 2026.
+Přijměte nebo odmítněte ho prosím na http://localhost:4735

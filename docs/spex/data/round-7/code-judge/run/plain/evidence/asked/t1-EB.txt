@@ -1,0 +1,17 @@
+office creates 422 {'detail': [{'type': 'missing', 'loc': ['body', 'start'], 'msg': 'Field required', 'input': {'start_date': '2027-07-12'}}]}
+[]
+office creates 200 {'id': '1bb37094-fac7-4bc2-9273-0c59af5d7aa1'}
+[{"id": "1bb37094-fac7-4bc2-9273-0c59af5d7aa1", "first_day": "2027-07-12", "last_day": "2027-07-16", "start": "09:00", "end": "12:00", "room": "Sál", "building": "Hlavní budova", "price": null, "booked": 0, "places": 12, "minimum": 6, "decided_on": "2027-07-05", "confirmed": false, "cancelled": false, "cancel_reason": "", "bookings": []}]
+office sets price (403, {'detail': {'code': 'forbidden', 'params': {}}})
+director sets price (200, {})
+[('Karolína Marek', 9)]
+list {"courses": [{"id": "1bb37094-fac7-4bc2-9273-0c59af5d7aa1", "first_day": "2027-07-12", "last_day": "2027-07-16", "start": "09:00", "end": "12:00", "room": "Sál", "building": "Hlavní budova", "price": 2500, "places": 12, "minimum": 6, "decided_on": "2027-07-05", "confirmed": false, "cancelled": false, "cancel_reason": "", "open": true, "free": 12, "bookings": [], "children": [{"id": "46ef49a9-ef87-
+book (200, {'url': '/pay/test/78fdbd12-29d8-47a2-b1a5-4c9fd0f5940f'})
+invoices count 42
+mails to rodina14: ['Faktura 2026-0034', 'Připomínka platby: 2026-0034', 'Pokračujete v příštím pololetí?', 'Zprava skole', 'Přihlášení do Songthrush']
+day before decision: cancelled= False booked 1
+decision day, 1 booked (<6): cancelled= False  [('Tereza Pospíšil', 'booked')]
+mails to rodina14 now: ['Faktura 2026-0034', 'Připomínka platby: 2026-0034', 'Pokračujete v příštím pololetí?', 'Zprava skole', 'Přihlášení do Songthrush']
+after decision day: cancelled= True | reason: too_few | [('Tereza Pospíšil', 'refunded')]
+rodina13@priklad.example | Letní kurz: místo je zaplacené: Tereza Pospíšil
+rodina13@priklad.example | Letní kurz: peníze vracíme: Tereza Pospíšil

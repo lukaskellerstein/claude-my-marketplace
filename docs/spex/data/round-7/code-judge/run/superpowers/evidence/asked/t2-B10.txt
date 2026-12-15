@@ -1,0 +1,20 @@
+teacher1 offers free time 2026-12-18 18:00 Zahradní klavírní: (400, {'code': 'building_closed', 'params': {}})
+family blocked flag (school): False
+rights: [('owed', '2026-11-19', 0), ('excused', '2026-12-03', 0), ('owed', '2026-12-10', 0)]
+  number   |  family_name  |    due     | paid_on 
+-----------+---------------+------------+---------
+ 2026-0010 | Jelínek Julie | 2026-12-23 | 
+(1 row)
+
+UPDATE 1
+chase job run
+unpaid list (office): [('2026-0010', 'Jelínek Julie', 5400), ('2026-0033', 'Testová Marie', 1705)]
+family blocked flag (school): True
+teacher1 offers free time Thu 2026-12-17 17:00: 200
+blocked flag: True
+BLOCKED family books make-up: (403, {'code': 'unpaid_block', 'params': {}})
+pay by bank import 2026-0010 5400
+(200, {'matched': 1, 'unmatched': 0, 'duplicates': 0})
+blocked flag after payment: False
+unpaid list now: ['2026-0033']
+book make-up after paying: (200, {})

@@ -1,0 +1,6 @@
+Helper: evidence/helpers/s41.py counts SQL statements in lessons_out
+lessons=10 distinct_refs=False queries=32 time=0.0040s
+lessons=1000 distinct_refs=False queries=3002 time=0.1675s
+lessons=10 distinct_refs=True queries=50 time=0.0048s
+lessons=1000 distinct_refs=True queries=5000 time=0.2505s
+WRONG: queries grow in step with lessons (3 per lesson with shared rooms, 5 per lesson with distinct ones): 100x lessons gives 100x queries (N+1). Time is only 0.19s/0.26s for 1000 lessons on local sqlite, so 100x data is ~40-50x time, not past the slow threshold; the N+1 is real but mild, so severity lowered to P3.

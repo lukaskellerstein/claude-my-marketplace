@@ -1,0 +1,25 @@
+unit: services/identity
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/api/accounts.py, line: 58, why: "the staff-by-email lookup is repeated in auth.py, director.py and sample_data.py" }
+  solid:
+    level: 3
+    reasons:
+      - { file: app/api/auth.py, line: 175, why: "authorize builds the identity, signs the header and reads sessions in the route; session and lockout logic sit in the API layer" }
+      - { file: app/api/accounts.py, line: 10, why: "accounts router imports public from the auth router module, coupling two routers" }
+      - { file: app/db/links.py, line: 29, why: "a db module publishes events and creates tokens, mixing persistence and messaging" }
+      - { file: app/main.py, line: 42, why: "the wiring function also defines the outbox clean-up hook inline" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/api/auth.py, line: 107, why: "password_sign_in mixes lockout, lookup and recording in one long function with a manual transaction" }
+      - { file: app/main.py, line: 57, why: "app.state.application_link_used is an untyped hook that hides the flow from use_link to applications.confirmed" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/main.py, line: 56, why: "the private key is set twice, then overwritten by a conditional load" }
+  technologies:
+    level: 5
+    reasons: []

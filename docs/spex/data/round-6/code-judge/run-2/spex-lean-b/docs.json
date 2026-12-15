@@ -1,0 +1,213 @@
+{
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "lines": 129,
+      "kind": "doc"
+    },
+    {
+      "path": "CLAUDE.md",
+      "lines": 60,
+      "kind": "doc"
+    },
+    {
+      "path": "IDEA.md",
+      "lines": 204,
+      "kind": "doc"
+    },
+    {
+      "path": "README.md",
+      "lines": 149,
+      "kind": "doc"
+    },
+    {
+      "path": "specs/001-foundation-staff-sign-in.md",
+      "lines": 53,
+      "kind": "record"
+    },
+    {
+      "path": "specs/002-parent-sign-in-outbox.md",
+      "lines": 40,
+      "kind": "record"
+    },
+    {
+      "path": "specs/003-school-setup.md",
+      "lines": 40,
+      "kind": "record"
+    },
+    {
+      "path": "specs/004-families-sample-data.md",
+      "lines": 42,
+      "kind": "record"
+    },
+    {
+      "path": "specs/005-timetable.md",
+      "lines": 40,
+      "kind": "record"
+    },
+    {
+      "path": "specs/006-joining.md",
+      "lines": 42,
+      "kind": "record"
+    },
+    {
+      "path": "specs/007-term-reenrolment.md",
+      "lines": 31,
+      "kind": "record"
+    },
+    {
+      "path": "specs/008-attendance-cancellations.md",
+      "lines": 39,
+      "kind": "record"
+    },
+    {
+      "path": "specs/009-make-up-lessons.md",
+      "lines": 42,
+      "kind": "record"
+    },
+    {
+      "path": "specs/010-parent-messages.md",
+      "lines": 33,
+      "kind": "record"
+    },
+    {
+      "path": "specs/011-instrument-rental.md",
+      "lines": 36,
+      "kind": "record"
+    },
+    {
+      "path": "specs/012-invoices.md",
+      "lines": 59,
+      "kind": "record"
+    },
+    {
+      "path": "specs/013-payments-reminders.md",
+      "lines": 42,
+      "kind": "record"
+    },
+    {
+      "path": "specs/014-teachers-pay.md",
+      "lines": 34,
+      "kind": "record"
+    },
+    {
+      "path": "specs/015-director-numbers.md",
+      "lines": 34,
+      "kind": "record"
+    },
+    {
+      "path": "specs/016-personal-data.md",
+      "lines": 39,
+      "kind": "record"
+    },
+    {
+      "path": "specs/017-backups-running.md",
+      "lines": 39,
+      "kind": "record"
+    },
+    {
+      "path": "specs/018-concerts.md",
+      "lines": 34,
+      "kind": "record"
+    }
+  ],
+  "records": [
+    "specs/001-foundation-staff-sign-in.md",
+    "specs/002-parent-sign-in-outbox.md",
+    "specs/003-school-setup.md",
+    "specs/004-families-sample-data.md",
+    "specs/005-timetable.md",
+    "specs/006-joining.md",
+    "specs/007-term-reenrolment.md",
+    "specs/008-attendance-cancellations.md",
+    "specs/009-make-up-lessons.md",
+    "specs/010-parent-messages.md",
+    "specs/011-instrument-rental.md",
+    "specs/012-invoices.md",
+    "specs/013-payments-reminders.md",
+    "specs/014-teachers-pay.md",
+    "specs/015-director-numbers.md",
+    "specs/016-personal-data.md",
+    "specs/017-backups-running.md",
+    "specs/018-concerts.md"
+  ],
+  "references": {
+    "checked": 33,
+    "dead": [
+      {
+        "file": "AGENTS.md",
+        "line": 6,
+        "ref": ".beads/dolt/",
+        "type": "path"
+      },
+      {
+        "file": "AGENTS.md",
+        "line": 9,
+        "ref": ".beads/issues.jsonl",
+        "type": "path"
+      },
+      {
+        "file": "AGENTS.md",
+        "line": 70,
+        "ref": ".beads/issues.jsonl",
+        "type": "path"
+      },
+      {
+        "file": "AGENTS.md",
+        "line": 127,
+        "ref": ".beads/issues.jsonl",
+        "type": "path"
+      },
+      {
+        "file": "CLAUDE.md",
+        "line": 26,
+        "ref": ".beads/issues.jsonl",
+        "type": "path"
+      },
+      {
+        "file": "README.md",
+        "line": 42,
+        "ref": "outbox/",
+        "type": "path"
+      },
+      {
+        "file": "README.md",
+        "line": 116,
+        "ref": "backups/",
+        "type": "path"
+      },
+      {
+        "file": "README.md",
+        "line": 117,
+        "ref": "outbox/",
+        "type": "path"
+      },
+      {
+        "file": "README.md",
+        "line": 123,
+        "ref": ".env",
+        "type": "path"
+      }
+    ],
+    "share": 27.3
+  },
+  "unitsNotNamed": [],
+  "start": {
+    "install": {
+      "cmd": "docker compose up --build -d",
+      "status": "pass",
+      "evidence": "evidence/docs/install.txt"
+    },
+    "start": {
+      "cmd": "docker compose up --build -d",
+      "status": "fail",
+      "note": "the process stopped:  Container cj6spex-lean-messages-1 Healthy  |  Container cj6spex-lean-identity-1 Healthy  |  Container cj6spex-lean-billing-1 Healthy",
+      "evidence": "evidence/docs/start.log"
+    },
+    "test": {
+      "cmd": "./scripts/check.sh",
+      "status": "fail",
+      "evidence": "evidence/docs/test.txt"
+    }
+  }
+}

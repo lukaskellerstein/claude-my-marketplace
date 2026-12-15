@@ -1,0 +1,4 @@
+$ vitest run s41.test.tsx (component test of staff Payments with mocked API; file in evidence/defects/h4)
+POSTS [ '/api/billing/bank/B1/assign {"invoice_id":"INV1","settle":true}' ]
+After B1 is removed, the remaining row m2 (id B2) shows: select value INV1, settle checked true
+Wrong: Table.tsx key={i} (ui.tsx:132) reuses row 0 state for the next bank row, so the next Přiřadit click would assign B2 to INV1 with settle=true.

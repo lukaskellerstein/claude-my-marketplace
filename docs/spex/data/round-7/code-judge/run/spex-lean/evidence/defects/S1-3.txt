@@ -1,0 +1,5 @@
+Command: pytest -s evidence/defects/h/test_s13.py (family has an issued term invoice and two open credits: a manual 500 CZK one, then a lesson credit whose place has no price; a new priced theory place is added)
+Output:
+before new place: invoices: [('term', 'issued', 7800)] | credit.invoice_id set: [False, False]
+after new place:  invoices: [('extra', 'draft', 0), ('term', 'issued', 7800)] | credit.invoice_id set: [True, False]
+Why wrong: PriceMissing from credit_amount is swallowed in new_charge after the extra invoice was added and the first credit attached; the handler commits an empty (total 0) draft extra invoice, and the 500 CZK credit now points at it, so later invoices do not see it. The new 2900 CZK place is not billed.

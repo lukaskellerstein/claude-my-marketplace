@@ -1,0 +1,34 @@
+unit: .
+findings:
+  - id: S2-1
+    severity: P2
+    kind: defect
+    title: A closed month in the sick range stops all cancellations for an ill teacher
+    file: backend/school/attendance.py
+    line: 234
+    when: the office posts /teachers/{id}/ill with a range that starts in a closed month (for example 28 Sep to 3 Oct, September closed) and the teacher has planned lessons in both months
+    effect: cancel_lesson raises month_closed (422) on the first lesson in the closed month, the whole request fails, and no lesson in the open month is cancelled or notified; the office cannot cancel them in one step
+  - id: S2-2
+    severity: P2
+    kind: defect
+    title: Saving a family without photo_consent wipes the parents' answer
+    file: backend/school/families.py
+    line: 112
+    when: the office sends PUT /families/{id} with a student that has an id and no photo_consent field, after the parent had answered yes or no
+    effect: the loop sets every key of the model dump, so photo_consent becomes None (not answered); the consent is lost and the concerts list shows the wrong consent
+  - id: S2-3
+    severity: P2
+    kind: defect
+    title: A broadcast subject with a line break blocks the messages service for good
+    file: backend/messages/transport.py
+    line: 46
+    when: the office posts /broadcast with a subject that holds a newline (the field only has min and max length)
+    effect: EmailMessage refuses the header with ValueError, the handler fails, the event is nak'ed and redelivered forever (one event at a time), so no later email in the messages service, sign-in links included, is sent
+  - id: S2-4
+    severity: P2
+    kind: defect
+    title: Two parents swapping emails in one family edit hit the unique index
+    file: backend/school/families.py
+    line: 99
+    when: the office saves a family with two parents and swaps their emails (parent A gets B's old email and B gets A's)
+    effect: the first flush sets an email that the other parent row still holds, the unique constraint on parents.email fails, and the request ends with a 500

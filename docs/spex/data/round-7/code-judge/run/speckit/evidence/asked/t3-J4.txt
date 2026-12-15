@@ -1,0 +1,23 @@
+== J4 before the date (clock 2026-12-14), family25 after Ondrej confirmed:
+      name       |     name_en      |         state         | term2 
+-----------------+------------------+-----------------------+-------
+ Ondřej Fiala 25 | Flute 60 min     | active                | f
+ Tobiáš Fiala 25 | Little Songbirds | active                | f
+ Ondřej Fiala 25 | Flute 60 min     | active                | t
+ Tobiáš Fiala 25 | Little Songbirds | awaiting_confirmation | t
+(4 rows)
+
+Test clock set to 2026-12-21T10:00:00+01:00.
+== after confirm_by 2026-12-20 (clock 2026-12-21):
+      name       |     name_en      | state  | term2 
+-----------------+------------------+--------+-------
+ Ondřej Fiala 25 | Flute 60 min     | active | f
+ Tobiáš Fiala 25 | Little Songbirds | active | f
+ Ondřej Fiala 25 | Flute 60 min     | active | t
+ Tobiáš Fiala 25 | Little Songbirds | lapsed | t
+(4 rows)
+
+                  id                  |              student_id              |              course_id               |               term_id                |               group_id               | teacher_id | room_id | weekday | start | starts_on  | ends_on | state  |             previous_id              | invoiced 
+--------------------------------------+--------------------------------------+--------------------------------------+--------------------------------------+--------------------------------------+------------+---------+---------+-------+------------+---------+--------+--------------------------------------+----------
+ dee7ba8e-c8a4-4cc2-b084-89eac98dc90b | 1c0bad26-04e8-4d10-86b8-ed97345c0c9c | 204527cb-2e21-55aa-865c-04abc85c2154 | 3c0b3410-4be7-53be-a024-8647638f3945 | ef485776-b7bf-4881-97e1-774116af510e |            |         |         |       | 2027-02-01 |         | lapsed | aa7f6d96-8f9d-4f8b-a66a-6aa93aa33d84 | f
+(1 row)

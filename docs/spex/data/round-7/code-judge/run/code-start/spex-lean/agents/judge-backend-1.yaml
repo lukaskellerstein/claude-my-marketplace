@@ -1,0 +1,24 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: school/sample.py, line: 125, why: "load_teachers is a long branchy sample loader" }
+      - { file: billing/invoicing.py, line: 9, why: "sqlite dialect import kept next to postgresql for a second database nobody asked for" }
+  solid:
+    level: 3
+    reasons:
+      - { file: billing/invoicing.py, line: 36, why: "module-level mutable hook list that payments appends to, a hidden two-way dependency between invoicing and payments" }
+      - { file: school/timetable.py, line: 368, why: "calendar_changed mixes planning, deleting, creating lessons and announcing places in one function" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: school/timetable.py, line: 368, why: "deeply nested loop with five levels needs a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: billing/invoicing.py, line: 269, why: "branching on database dialect to support sqlite besides PostgreSQL adds a path the task did not ask for" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: billing/invoicing.py, line: 269, why: "sqlite used as a second database next to the defined PostgreSQL" }

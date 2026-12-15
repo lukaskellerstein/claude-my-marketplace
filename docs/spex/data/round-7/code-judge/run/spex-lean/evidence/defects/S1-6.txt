@@ -1,0 +1,7 @@
+Command: pytest -s evidence/defects/h/test_s16.py (invoice 7800 CZK; bank row 1000 CZK assigned with settle=true; then POST /invoices/{id}/cancel)
+Output:
+invoice total: 7800 issued
+bank row amount: 1000.0 wrong_amount
+assign: paid received 1000
+pay_backs: [(7800, 'Zaplacená a stornovaná faktura 2026-0001')]
+Why wrong: only 1000 CZK was received but a 7800 CZK pay-back is created; the school pays out 6800 CZK it never got.

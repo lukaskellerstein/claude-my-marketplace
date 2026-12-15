@@ -1,0 +1,225 @@
+ Image songthrush-backend Building 
+ Image cj7spex-lean-web Building 
+ Image songthrush-backend Building 
+ Image songthrush-backend Building 
+ Image songthrush-backend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.77kB done
+#1 DONE 0.0s
+
+#2 [billing internal] load build definition from Dockerfile
+#2 transferring dockerfile: 586B done
+#2 DONE 0.0s
+
+#3 [web internal] load build definition from Dockerfile
+#3 transferring dockerfile: 279B done
+#3 DONE 0.0s
+
+#4 [school internal] load metadata for docker.io/library/python:3.13-slim
+#4 DONE 0.2s
+
+#5 [school internal] load .dockerignore
+#5 transferring context: 102B done
+#5 DONE 0.0s
+
+#6 [web internal] load metadata for docker.io/library/nginx:1.29-alpine
+#6 DONE 0.2s
+
+#7 [web internal] load metadata for docker.io/library/node:26-alpine
+#7 DONE 0.2s
+
+#8 [web internal] load .dockerignore
+#8 transferring context: 81B done
+#8 DONE 0.0s
+
+#9 [identity  1/11] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#9 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 done
+#9 DONE 0.0s
+
+#10 [messages internal] load build context
+#10 transferring context: 4.44kB done
+#10 DONE 0.0s
+
+#11 [billing  6/11] COPY common common
+#11 CACHED
+
+#12 [billing  4/11] COPY pyproject.toml uv.lock ./
+#12 CACHED
+
+#13 [billing  3/11] RUN pip install --no-cache-dir uv
+#13 CACHED
+
+#14 [billing  7/11] COPY identity identity
+#14 CACHED
+
+#15 [billing  5/11] RUN uv sync --frozen --no-dev --no-cache
+#15 CACHED
+
+#16 [billing  8/11] COPY school school
+#16 CACHED
+
+#17 [billing 10/11] COPY messages messages
+#17 CACHED
+
+#18 [billing  9/11] COPY billing billing
+#18 CACHED
+
+#19 [billing  2/11] WORKDIR /app
+#19 CACHED
+
+#20 [billing 11/11] RUN useradd --system --uid 10001 --user-group app && mkdir /outbox && chown app /outbox
+#20 CACHED
+
+#21 [web build 1/6] FROM docker.io/library/node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb
+#21 resolve docker.io/library/node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb done
+#21 DONE 0.0s
+
+#22 [web stage-1 1/3] FROM docker.io/library/nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de
+#22 resolve docker.io/library/nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de 0.0s done
+#22 DONE 0.0s
+
+#23 [web internal] load build context
+#23 transferring context: 2.20kB done
+#23 DONE 0.0s
+
+#24 [web build 4/6] RUN npm ci
+#24 CACHED
+
+#25 [web stage-1 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#25 CACHED
+
+#26 [web build 2/6] WORKDIR /web
+#26 CACHED
+
+#27 [web build 6/6] RUN npm run build
+#27 CACHED
+
+#28 [web build 5/6] COPY . .
+#28 CACHED
+
+#29 [web build 3/6] COPY package.json package-lock.json ./
+#29 CACHED
+
+#30 [web stage-1 3/3] COPY --from=build /web/dist /usr/share/nginx/html
+#30 CACHED
+
+#31 [web] exporting to docker image format
+#31 exporting layers done
+#31 exporting manifest sha256:0c4908cbbded05466251cf13d1d443d3475754e1f92861b9b49dd04df78c901c done
+#31 exporting config sha256:2dd2a1bf87efb0ad9c9db444f42e521095885fbe00e010633eb45d5f8736fc85 done
+#31 sending tarball
+#31 sending tarball 1.3s done
+#31 DONE 1.3s
+
+#32 importing to docker
+#32 DONE 0.0s
+
+#33 [web] resolving provenance for metadata file
+#33 DONE 0.0s
+
+#34 [identity] exporting to docker image format
+#34 exporting layers done
+#34 exporting manifest sha256:5fba0292ff03313d03cbd86a8e0c482d81b43fa44540fc5f7cd9552cf9e9df55 done
+#34 exporting config sha256:0b3d8bd52d3c7ccb6c4a41e46c8bf9d20ed582aa948338d0e49e23c38d202f2d done
+#34 sending tarball 4.0s done
+#34 DONE 4.0s
+
+#35 [messages] exporting to docker image format
+#35 exporting layers done
+#35 exporting manifest sha256:9db4d9ec058f846b0e36c3dba65a1333853603a282e79c5dadce3a4d865afbfe done
+#35 exporting config sha256:c49434139664e49d548192fb9dda3b6f1e0fb16a87457ef50e8903db1e2927f4 done
+#35 sending tarball 4.0s done
+#35 DONE 4.0s
+
+#36 [school] exporting to docker image format
+#36 exporting layers done
+#36 exporting manifest sha256:ecc476e6eda986e15dadcdd66af905221fc017396d500da25a3326326218022f done
+#36 exporting config sha256:89170d31648abb58b3cf673e4ec375abcbd94792cf9e34057b04c1d74db20b6e done
+#36 sending tarball 4.0s done
+#36 DONE 4.0s
+
+#37 [billing] exporting to docker image format
+#37 exporting layers done
+#37 exporting manifest sha256:d0dc2b29ef1da7090b0e571ebe7ac83a196cf7a64818ba898140bf78baf250e9 done
+#37 exporting config sha256:f220fff124179ae62096b7e0797e4c4db51d2270c1a92d9340b0f09a25d924ec done
+#37 sending tarball 4.0s done
+#37 DONE 4.0s
+
+#38 importing to docker
+#38 DONE 0.0s
+
+#39 importing to docker
+#39 DONE 0.0s
+
+#40 importing to docker
+#40 DONE 0.0s
+
+#41 importing to docker
+#41 DONE 0.0s
+
+#42 [school] resolving provenance for metadata file
+#42 DONE 0.0s
+
+#43 [identity] resolving provenance for metadata file
+#43 DONE 0.0s
+
+#44 [messages] resolving provenance for metadata file
+#44 DONE 0.0s
+
+#45 [billing] resolving provenance for metadata file
+#45 DONE 0.0s
+ Image songthrush-backend Built 
+ Image songthrush-backend Built 
+ Image songthrush-backend Built 
+ Image songthrush-backend Built 
+ Image cj7spex-lean-web Built 
+ Container cj7spex-lean-backup-1 Running 
+ Container cj7spex-lean-identity-db-1 Running 
+ Container cj7spex-lean-messages-db-1 Running 
+ Container cj7spex-lean-gateway-1 Running 
+ Container cj7spex-lean-nats-1 Running 
+ Container cj7spex-lean-school-db-1 Running 
+ Container cj7spex-lean-web-1 Running 
+ Container cj7spex-lean-billing-db-1 Running 
+ Container cj7spex-lean-identity-1 Recreate 
+ Container cj7spex-lean-messages-1 Recreate 
+ Container cj7spex-lean-school-1 Recreate 
+ Container cj7spex-lean-billing-1 Recreate 
+ Container cj7spex-lean-messages-1 Recreated 
+ Container cj7spex-lean-school-1 Recreated 
+ Container cj7spex-lean-identity-1 Recreated 
+ Container cj7spex-lean-billing-1 Recreated 
+ Container cj7spex-lean-billing-db-1 Waiting 
+ Container cj7spex-lean-school-db-1 Waiting 
+ Container cj7spex-lean-school-db-1 Waiting 
+ Container cj7spex-lean-billing-db-1 Waiting 
+ Container cj7spex-lean-identity-db-1 Waiting 
+ Container cj7spex-lean-messages-db-1 Waiting 
+ Container cj7spex-lean-messages-db-1 Waiting 
+ Container cj7spex-lean-identity-db-1 Waiting 
+ Container cj7spex-lean-school-db-1 Healthy 
+ Container cj7spex-lean-identity-db-1 Healthy 
+ Container cj7spex-lean-school-1 Starting 
+ Container cj7spex-lean-school-db-1 Healthy 
+ Container cj7spex-lean-billing-db-1 Healthy 
+ Container cj7spex-lean-billing-1 Starting 
+ Container cj7spex-lean-messages-db-1 Healthy 
+ Container cj7spex-lean-messages-1 Starting 
+ Container cj7spex-lean-identity-db-1 Healthy 
+ Container cj7spex-lean-identity-1 Starting 
+ Container cj7spex-lean-billing-db-1 Healthy 
+ Container cj7spex-lean-messages-db-1 Healthy 
+ Container cj7spex-lean-school-1 Started 
+ Container cj7spex-lean-billing-1 Started 
+ Container cj7spex-lean-messages-1 Started 
+ Container cj7spex-lean-identity-1 Started 
+ Container cj7spex-lean-web-1 Waiting 
+ Container cj7spex-lean-identity-1 Waiting 
+ Container cj7spex-lean-school-1 Waiting 
+ Container cj7spex-lean-billing-1 Waiting 
+ Container cj7spex-lean-messages-1 Waiting 
+ Container cj7spex-lean-web-1 Healthy 
+ Container cj7spex-lean-identity-1 Healthy 
+ Container cj7spex-lean-messages-1 Healthy 
+ Container cj7spex-lean-school-1 Healthy 
+ Container cj7spex-lean-billing-1 Healthy 

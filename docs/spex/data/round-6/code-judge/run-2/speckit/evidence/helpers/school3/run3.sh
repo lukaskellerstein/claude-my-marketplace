@@ -1,0 +1,3 @@
+#!/bin/sh
+cd /Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/speckit/clean/services/school
+TEST_PG_PORT=56511 TEST_NATS_PORT=56311 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:../../libs/common:/Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/speckit/evidence/helpers/school3 /Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/speckit/evidence/helpers/venv3/bin/python -B -m pytest -p no:cacheprovider -c pyproject.toml --rootdir=/Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/speckit/evidence/helpers/school3 --confcutdir=/Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/speckit/evidence/helpers/school3 -s -q --tb=short "$@" 2>&1 | grep -v ' INFO '

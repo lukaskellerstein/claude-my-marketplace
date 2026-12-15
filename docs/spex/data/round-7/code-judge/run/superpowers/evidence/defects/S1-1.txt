@@ -1,0 +1,8 @@
+Command: pytest $H/test_s1.py -k s1_1 (TestClient on billing app, parent of family f1, real PostgreSQL)
+paid_on before: None outstanding: 7800
+POST /api/billing/me/invoices/{id}/card -> 200 {'url': '/pay/fake/4eda19b3-...'}
+POST /api/billing/fake-card/{session} {"outcome":"paid"} -> 200 {}
+paid_on after: 2026-08-18 outstanding: 0
+Payment card 7800.00 matched card
+Why wrong: the parent settled their own invoice with two calls and no money taken; the route has no fake-provider guard.
+Helper: evidence/helpers/test_s1.py

@@ -1,0 +1,18 @@
+unit: .
+findings:
+  - id: S1-1
+    severity: P2
+    kind: slow
+    title: Statement import loops over every invoice for every row
+    file: services/billing/app/api/statements.py
+    line: 63
+    when: office uploads a bank statement of many rows (up to the 5 MB limit) while the invoice table holds thousands of invoices
+    effect: the line `due = {k: accounts.owed(session, i) for k, i in invoices.items() if i is invoice}` walks all invoices for each row (rows times invoices), plus two queries per row; 100 times the rows and invoices costs about 10000 times the time and the upload request stalls
+  - id: S1-2
+    severity: P2
+    kind: defect
+    title: Cents of an overpayment are dropped, not credited
+    file: services/billing/app/domain/accounts.py
+    line: 82
+    when: an office user assigns a to-sort bank row with a fractional amount (for example 100.50 against an invoice owing 100) with the manual resolve action
+    effect: surplus is cut with int(), so the 0.50 CZK is neither applied to the invoice nor added to the family credit, and the payment total no longer matches the credit ledger

@@ -1,0 +1,24 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: scripts/test.sh, line: 14, why: "the suite names are written again here and in the usage text, although the array all on line 10 already holds them" }
+      - { file: scripts/restore.sh, line: 126, why: "the check on rerun followed by left_stopped repeats the one on line 114" }
+      - { file: scripts/backup.sh, line: 8, why: "calls docker compose run directly with the same flags that restore.sh wraps in its tool helper, a small copy" }
+  solid:
+    level: 4
+    reasons:
+      - { file: scripts/restore.sh, line: 58, why: "one script holds argument parsing, a stale-lock protocol, failure reporting and the restore steps themselves" }
+      - { file: scripts/restore.sh, line: 198, why: "the script depends on the meaning of the backup tool's internal exit codes 1 and 3 to decide whether to restart the system" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: scripts/restore.sh, line: 134, why: "the exit handler is named finished but mostly reports a restore that did not finish" }
+      - { file: scripts/restore.sh, line: 144, why: "the outcome depends on stage, marker, rerun and saved set far apart, so the failure paths need a second read" }
+      - { file: scripts/restore.sh, line: 229, why: "a command substitution nested in a parameter expansion inside a heredoc, with the closing brace on the next line, is hard to parse" }
+  simple:
+    level: 4
+    reasons:
+      - { file: scripts/restore.sh, line: 66, why: "a second takeover lock with repeated liveness checks is elaborate machinery for a restore that a person starts by hand" }
+  technologies: { level: 5, reasons: [] }

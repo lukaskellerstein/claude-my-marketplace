@@ -1,0 +1,18 @@
+unit: .
+findings:
+  - id: C1
+    severity: P2
+    kind: defect
+    title: application_not_open error sends "state" but the web reads "status"
+    file: backend/school/school_app/joining.py
+    line: 53
+    when: the office presses an action (offer, waitlist, close) on an application that is already closed or answered, or a parent answers an offer whose application is no longer open
+    effect: the backend sends params {state}, errors.ts reads p.status, so the message always says "S přihláškou ve stavu 'jiném'" and never names the real state
+  - id: C2
+    severity: P2
+    kind: defect
+    title: instrument_not_available error sends "state" but the web reads "status"
+    file: backend/billing/billing_app/routes.py
+    line: 337
+    when: the office tries to rent an instrument that is rented, in repair or retired
+    effect: the backend sends params {state}, errors.ts reads p.status, so the text is always "je nedostupný" instead of "půjčený", "v opravě" or "vyřazený"; the English text has no reason

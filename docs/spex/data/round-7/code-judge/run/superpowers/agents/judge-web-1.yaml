@@ -1,0 +1,25 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/pages/public.tsx, line: 16, why: "the contact field list is copied in summer.tsx line 30" }
+      - { file: src/ui.tsx, line: 34, why: "useLoad defaults to any and callers use any all over the pages" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/main.tsx, line: 94, why: "Root holds language, session, toast and storage logic together" }
+      - { file: src/pages/parent.tsx, line: 10, why: "Home renders offers, re-enrolment, applications, lessons and concerts in one 75 line component" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/pages/parent.tsx, line: 67, why: "Table heads are empty strings, so the meaning of the columns is hidden" }
+      - { file: src/ui.tsx, line: 81, why: "the rules that turn form values into null or number are dense and need a second read" }
+  simple:
+    level: 5
+    reasons: []
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/pages/office/other.tsx, line: 29, why: "uses window confirm and alert and hard-coded Czech text outside the i18n module" }
+      - { file: src/ui.tsx, line: 47, why: "effect omits lang and say from its dependency list" }

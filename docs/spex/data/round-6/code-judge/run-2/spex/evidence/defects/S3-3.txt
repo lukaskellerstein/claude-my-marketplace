@@ -1,0 +1,4 @@
+cmd: pytest h/test_slow.py (direct call of months.count over N lessons, counting SQL statements)
+S3-3 months.count lessons=20 queries=23 seconds=0.0039
+S3-3 months.count lessons=2000 queries=2003 seconds=0.1225
+WRONG: one SELECT per lesson (queries ~ lessons+3); 100x data = 100x queries, 31x time. Linear N+1, not worse; small in absolute time.

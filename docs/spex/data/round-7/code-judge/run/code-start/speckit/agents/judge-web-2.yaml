@@ -1,0 +1,23 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/features/office/unmarked/Unmarked.tsx, line: 10, why: "marking-panel open/close block copied in Unmarked and teacher MyLessons" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/features/office/timetable/Timetable.tsx, line: 49, why: "one 109-line component holds six forms, two tables and the filter" }
+      - { file: src/app/App.tsx, line: 55, why: "App also owns the fallback route and home choice by role" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/components/Crud.tsx, line: 15, why: "nested ternary for empty values needs a second read" }
+      - { file: src/app/App.tsx, line: 55, why: "one long nested ternary in a route element" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/components/Crud.tsx, line: 74, why: "prefill nested ternary repeats the shown logic" }
+  technologies:
+    level: 5
+    reasons: []

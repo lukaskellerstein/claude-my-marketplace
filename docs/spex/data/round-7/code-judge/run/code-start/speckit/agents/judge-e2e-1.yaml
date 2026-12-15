@@ -1,0 +1,24 @@
+unit: e2e
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: perf/run.sh, line: 7, why: "the env block of run.sh and restore/lib.sh is written a third time here" }
+      - { file: restore/test_sample_data.sh, line: 20, why: "the file name says sample data but it also tests backup retention" }
+  solid:
+    level: 4
+    reasons:
+      - { file: restore/test_sample_data.sh, line: 20, why: "one script does two jobs: sample data and backups" }
+      - { file: perf/run.sh, line: 16, why: "an inline python query that lib.sh sql helper could do; the script knows db internals" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: restore/test_sample_data.sh, line: 21, why: "eventually_copy name says nothing; it waits for a backup" }
+      - { file: restore/test_restore.sh, line: 40, why: "a long inline python block in the middle of a shell flow" }
+  simple:
+    level: 4
+    reasons:
+      - { file: restore/test_restore.sh, line: 50, why: "fixed sleeps in place of waiting for a condition add noise" }
+  technologies:
+    level: 5
+    reasons: []

@@ -1,0 +1,10 @@
+unit: .
+findings:
+  - id: S2-1
+    severity: P2
+    kind: defect
+    title: Reporting a teacher ill over a range with a closed month fails the whole request
+    file: backend/school/attendance.py
+    line: 231
+    when: the office posts /teachers/{id}/ill with a range that includes a planned lesson with students in an already closed month (for example a back-dated report that starts before the month was closed)
+    effect: cancel_lesson raises month_closed (HTTP error) from inside the loop, nothing is committed, and none of the teacher's later lessons in the range are cancelled or announced to the families

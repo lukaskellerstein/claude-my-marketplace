@@ -1,0 +1,41 @@
+$ ./songthrush test unit
+exit 2
+All checks passed!
+
+==================================== ERRORS ====================================
+_______________ ERROR collecting libs/common/tests/test_auth.py ________________
+ImportError while importing test module '/Users/lukaskellerstein/.cache/spex-bench/round-7/judge/speckit/docs-run/libs/common/tests/test_auth.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../../../../.local/share/uv/python/cpython-3.13.13-macos-aarch64-none/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+libs/common/tests/test_auth.py:2: in <module>
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+E   ModuleNotFoundError: No module named 'cryptography'
+_______________ ERROR collecting libs/common/tests/test_clock.py _______________
+ImportError while importing test module '/Users/lukaskellerstein/.cache/spex-bench/round-7/judge/speckit/docs-run/libs/common/tests/test_clock.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../../../../.local/share/uv/python/cpython-3.13.13-macos-aarch64-none/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+libs/common/tests/test_clock.py:3: in <module>
+    from common import clock
+E   ModuleNotFoundError: No module named 'common'
+______________ ERROR collecting libs/common/tests/test_events.py _______________
+ImportError while importing test module '/Users/lukaskellerstein/.cache/spex-bench/round-7/judge/speckit/docs-run/libs/common/tests/test_events.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../../../../.local/share/uv/python/cpython-3.13.13-macos-aarch64-none/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+libs/common/tests/test_events.py:6: in <module>
+    from sqlalchemy import Column, String, Table, select
+E   ModuleNotFoundError: No module named 'sqlalchemy'
+=========================== short test summary info ============================
+ERROR libs/common/tests/test_auth.py
+ERROR libs/common/tests/test_clock.py
+ERROR libs/common/tests/test_events.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 0.04s

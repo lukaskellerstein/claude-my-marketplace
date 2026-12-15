@@ -1,0 +1,42 @@
+unit: .
+findings:
+  - id: S3-1
+    severity: P1
+    kind: defect
+    title: A family whose only application was just declined is deleted at the next purge
+    file: backend/songthrush/school/retention.py
+    line: 52
+    when: a family with one student and one application that was never accepted (no place, no billing) has that application declined today (status declined, created_at recent); then the retention job purge runs
+    effect: _due counts only waiting/offered applications as fresh, so a declined one is not fresh and not joined; line 52 returns True and delete_family removes the family and its students at once instead of one year after the last application, and publishes FAMILY_DELETED
+  - id: S3-2
+    severity: P2
+    kind: slow
+    title: Parent make-up page runs a query for every right times every free time
+    file: backend/songthrush/school/makeups.py
+    line: 406
+    when: a parent opens GET /api/school/my/makeups while many free times exist (free times of all teachers, including past ones, are never removed unless booked or withdrawn)
+    effect: for each missed lesson and for each FreeTime row _why_not runs, and it executes a fresh _own_teachers query (plus lookups) each call, so queries grow as rights times free times; 100 times the data costs about 10000 times the queries
+  - id: S3-3
+    severity: P2
+    kind: slow
+    title: Month hours and closing run one marks query for every lesson
+    file: backend/songthrush/school/months.py
+    line: 73
+    when: the office opens numbers hours for a month or closes a month with thousands of lessons
+    effect: count() issues a separate SELECT of LessonStudent.mark for each lesson and one db.get per teacher, an N+1 pattern inside a request that holds a lock on every school year during close
+  - id: S3-4
+    severity: P2
+    kind: slow
+    title: Rental lists run several queries for every row and never page
+    file: backend/songthrush/school/rentals.py
+    line: 151
+    when: the office opens the rentals list after years of returned rentals have piled up (every rental ever made is returned)
+    effect: _rental_view does 3 lookups per rental (instrument row, student, kind) and the list has no limit; the instruments list does 2 to 3 queries per instrument, so response time grows with all history
+  - id: S3-5
+    severity: P2
+    kind: slow
+    title: Each timetable check queries the places of every weekly lesson of that weekday
+    file: backend/songthrush/school/planning.py
+    line: 394
+    when: the office adds or changes weekly lessons in a school with hundreds of weekly lessons on one weekday, or a confirmation round is open (pending() then runs one _in_term_already query per place, line 148, on every check)
+    effect: _check calls places_of once for each other weekly lesson and clash() looks up buildings, so one check costs queries proportional to all lessons of the day; building a timetable of n lessons costs n squared queries

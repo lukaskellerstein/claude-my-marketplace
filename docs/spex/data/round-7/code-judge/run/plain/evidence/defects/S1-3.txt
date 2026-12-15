@@ -1,0 +1,4 @@
+Command: GET /office/unpaid with N issued invoices, counting SQL statements on billing engine (test_s13_s15)
+S1-3 size=10 : queries 14,   0.005 s
+S1-3 size=1000: queries 1046, 0.109 s
+Why wrong: queries grow one per issued invoice (N+1: 14 -> 1046). Growth is linear in time (about 22x for 100x data), not super-linear.

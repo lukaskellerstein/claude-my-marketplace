@@ -1,0 +1,32 @@
+unit: services/billing
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/instruments_api.py, line: 53, why: "DepositBody repeats RepaidBody of app/api.py: the same optional note with the same limits, written twice" }
+      - { file: app/payments.py, line: 337, why: "builds the invoice_not_found error by hand although invoicing.not_found already makes the same one" }
+      - { file: app/payments.py, line: 178, why: "queries the erased family ids itself, a copy of invoicing.erased_families" }
+      - { file: app/card.py, line: 28, why: "the CardProvider protocol is declared but no signature uses it; make_provider returns FakeCardProvider" }
+      - { file: migrations/versions/0005_audit.py, line: 29, why: "text columns are sa.String here while the earlier migrations use sa.Text through helpers: two styles" }
+  solid:
+    level: 3
+    reasons:
+      - { file: app/invoicing.py, line: 335, why: "one module holds term listing, charge planning, issuing, event publishing, invoice reading and money back" }
+      - { file: app/payments.py, line: 132, why: "one module holds payments, the restore hold, bank statement loading, reminders and the family block" }
+      - { file: app/privacy.py, line: 225, why: "the domain module for export and erasure also declares its own HTTP router, unlike the other domain modules" }
+      - { file: app/card_api.py, line: 21, why: "the card API imports the raw_body helper from the bank API router module" }
+      - { file: app/rules.py, line: 390, why: "the rules module mixes course amounts, pay CSV writing, bank file parsing, name normalising and HMAC signing" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/invoicing.py, line: 284, why: "_plan_family takes eight parameters, several of them lists of the same types that only the docstring tells apart" }
+      - { file: app/invoicing.py, line: 335, why: "plan_term loads, groups, filters, finds skip reasons and builds plans in one long function" }
+      - { file: app/invoicing.py, line: 576, why: "short names such as own and found do not say what is fetched or checked" }
+      - { file: app/invoicing.py, line: 408, why: "a lambda chosen by isinstance to read either a dict or a model needs a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/card.py, line: 28, why: "a provider protocol for the single fake provider adds a layer nothing depends on" }
+      - { file: app/invoicing.py, line: 654, why: "plans every term in full only to set one next_invoice flag on the money back rows" }
+      - { file: app/api.py, line: 82, why: "rebuilds all credit rows, with all term planning, to return the one just repaid" }
+  technologies: { level: 5, reasons: [] }

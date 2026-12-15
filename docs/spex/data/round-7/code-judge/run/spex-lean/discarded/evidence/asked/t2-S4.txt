@@ -1,0 +1,18 @@
+def apply_event(sessions: Sessions, data: bytes, handlers: dict[str, Handler]) -> bool:
+    """Apply one received event once. Returns False for a repeat or an unused type."""
+    event = json.loads(data)
+    handler = handlers.get(event["type"])
+    if handler is None:
+        return False
+    with sessions.begin() as session:
+        seen = session.execute(
+            select(processed.c.event_id).where(processed.c.event_id == event["id"])
+        ).first()
+        if seen:
+            return False
+        handler(session, {**event["payload"], "_event_id": event["id"]})
+        session.execute(insert(processed).values(event_id=event["id"]))
+    return True
+
+
+backend/common/events.py lines 96-112 (apply_event: skips an event id found in processed_events, same transaction as change)

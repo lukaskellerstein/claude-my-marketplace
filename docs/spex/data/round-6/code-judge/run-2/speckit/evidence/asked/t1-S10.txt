@@ -1,0 +1,91 @@
+rows on a fresh start, after only create-director:
+== identity
+account 1
+alembic_version 1
+audit_entry 0
+failed_attempt 0
+object_version 0
+outbox_event 0
+processed_event 0
+session 0
+sign_in_link 0
+== school
+alembic_version 1
+application 0
+audit_entry 0
+availability 0
+building 0
+closed_day 0
+concert 0
+concert_item 0
+contact 0
+course 0
+course_group 0
+enrolment 0
+excuse 0
+family 0
+family_block 0
+lesson 0
+makeup_booking 0
+makeup_expiry 0
+makeup_offer 0
+month_lock 0
+object_version 0
+opening_hours 0
+outbox_event 0
+participant 0
+processed_event 0
+room 0
+school_year 0
+student 0
+teacher 0
+term 0
+== billing
+alembic_version 1
+audit_entry 0
+card_payment 0
+course_copy 0
+credit_entry 0
+credit_note 0
+enrolment_copy 0
+fake_card 0
+family_block_state 0
+family_copy 0
+instrument 0
+invoice 0
+invoice_line 0
+month_close 0
+number_counter 0
+object_version 0
+outbox_event 0
+pay_line 0
+pay_rate 0
+payment 0
+price 0
+processed_event 0
+rental 0
+school_details 0
+statement_import 0
+statement_row 0
+student_copy 0
+teacher_copy 0
+term_copy 0
+== messages
+alembic_version 1
+announcement 0
+audit_entry 0
+contact_copy 0
+message 0
+object_version 0
+outbox_event 0
+preference 0
+processed_event 0
+
+$ ./songthrush sample-data
+school: 40 families, 54 students, 22 teachers, 11 rooms, 48 individual enrolments, 22 group places
+billing: price table, pay rates, school details and 40 instruments
+Sample sign-ins. The passwords are shown only now:
+  office  office1@sample.example.test, office2@…   <password>
+  teacher teacher1@sample.example.test … teacher22@sample.example.test   <password>
+  parents family1@sample.example.test … sign in with a link from the outbox folder.
+  director: ./songthrush create-director <email>

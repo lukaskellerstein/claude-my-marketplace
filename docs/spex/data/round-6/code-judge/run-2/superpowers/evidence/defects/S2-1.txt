@@ -1,0 +1,21 @@
+command: pytest -s /Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/superpowers/evidence/defects/t/test_repro.py::test_s2_1 (real postgres, repro test under evidence/t)
+lesson date 2026-09-08 regular
+state after cancel: cancelled
+state after day off: cancelled
+entitlement: owed
+refund.due events: [{'lesson_id': 'e2610552-73da-47f3-8c09-62f518c1ff4c', 'enrolment_id': '1d3536d8-74e6-45c5-b432-2acf9ceddaef', 'term_id': '3b82ce04-b268-4cbf-9c02-4a06d8768d4c', 'date': '2026-09-08', 'family_id': 'dcaa1379-0ec1-41cb-8fed-0fb7166083f9'}]
+F
+=================================== FAILURES ===================================
+__________________________________ test_s2_1 ___________________________________
+school = <sqlalchemy.orm.session.Session object at 0x109266cc0>
+>       assert w.events("refund.due") == [], "refund emitted for a date that was a day off"
+E       AssertionError: refund emitted for a date that was a day off
+E       assert [{'lesson_id'...-09-08', ...}] == []
+E         
+E         Left contains one more item: {'lesson_id': 'e2610552-73da-47f3-8c09-62f518c1ff4c', 'enrolment_id': '1d3536d8-74e6-45c5-b432-2acf9ceddaef', 'term_id': '3b82ce04-b268-4cbf-9c02-4a06d8768d4c', 'date': '2026-09-08', ...}
+E         Use -v to get more diff
+../../evidence/defects/t/test_repro.py:22: AssertionError
+=========================== short test summary info ============================
+FAILED ../../evidence/defects/t/test_repro.py::test_s2_1 - AssertionError: re...
+1 failed in 0.41s
+WHY WRONG: a cancelled lesson on a later-added day off is still owed and refunded though never charged.

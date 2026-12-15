@@ -1,0 +1,38 @@
+unit: web
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: src/features/office/timetable/Timetable.tsx, line: 22, why: "the helper that maps rows to select pairs is copied here, in Setup.tsx, Applications.tsx and Offers.tsx" }
+      - { file: src/components/Crud.tsx, line: 35, why: "the actions prop of Crud is declared and rendered but no caller passes it" }
+      - { file: scripts/gen-api.sh, line: 9, why: "generates API types into src/api/types that no source file imports; all types are written by hand" }
+      - { file: src/features/office/concerts/Concerts.tsx, line: 68, why: "a leftover cast of the query error to ApiError that ErrorText does not need" }
+      - { file: src/features/office/applications/Applications.tsx, line: 32, why: "formats dates with toLocaleDateString sv-SE although components/lessons.tsx already has iso and addDays" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/features/office/timetable/Timetable.tsx, line: 49, why: "one component does the week view, moving, new lessons, new groups, joining, cancelling days and the enrolment list" }
+      - { file: src/features/office/timetable/Timetable.tsx, line: 7, why: "takes the shared useWeekdays hook from the Setup feature page, so features depend on each other sideways" }
+      - { file: src/features/office/setup/Setup.tsx, line: 114, why: "the Families management page, with its contact mapping and student form, lives in the Setup file" }
+      - { file: src/features/office/applications/Applications.tsx, line: 22, why: "one component loads seven resources and holds the list, the handling actions, both forms and the waiting lists" }
+      - { file: src/features/office/unmarked/Unmarked.tsx, line: 6, why: "an office page imports the Marking component from inside the teacher feature folder" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: src/components/Crud.tsx, line: 74, why: "nested ternaries on one line build the prefilled value" }
+      - { file: src/components/Crud.tsx, line: 15, why: "a nested ternary inside a return decides what an empty field becomes and has to be decoded" }
+      - { file: src/app/App.tsx, line: 55, why: "the fallback route packs loading, signed in by role and signed out into one nested ternary in JSX" }
+      - { file: src/features/office/billing/Billing.tsx, line: 105, why: "buttons with map, confirm, translation and mutation are packed into one very long line" }
+      - { file: src/features/office/applications/Applications.tsx, line: 59, why: "filtering, mapping and the whole field definition are squeezed into one line" }
+      - { file: src/features/office/setup/Setup.tsx, line: 118, why: "a counter named round is used only to remount forms, and the name does not say that" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/components/Crud.tsx, line: 42, why: "an extension point for extra row actions that nothing uses" }
+      - { file: scripts/gen-api.sh, line: 6, why: "a type generation step and its dependency whose output the app never uses" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/features/office/concerts/Concerts.tsx, line: 49, why: "form values are forced through unknown into the item type, which bypasses TypeScript checking" }
+      - { file: src/features/office/home/Home.tsx, line: 12, why: "four useGet calls are listed by hand and matched to SERVICES by index instead of using useQueries" }
+      - { file: src/features/office/months/Months.tsx, line: 28, why: "builds a fake ApiError during render to steer what ErrorText shows" }

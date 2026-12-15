@@ -1,0 +1,8 @@
+command: cd clean/backend && .venv/bin/python -m pytest -s /Users/lukaskellerstein/.cache/spex-bench/round-7/judge/superpowers/evidence/defects/_h/test_repro.py -k S2_4 (real Postgres, repo World fixture, functions called as the API routes call them)
+output:
+students in victim family: 10
+real family gets: too_many_applications 429
+E           st_common.errors.ApiError: too_many_applications
+1 failed, 4 deselected in 0.38s
+
+WHY WRONG: anonymous applications for a known email are put in the victim family (10 students/applications) and the real family then gets too_many_applications (429)

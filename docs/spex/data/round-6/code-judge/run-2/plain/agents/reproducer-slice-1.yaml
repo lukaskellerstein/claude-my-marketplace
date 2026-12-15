@@ -1,0 +1,16 @@
+findings:
+  - id: S1-1
+    shown: true
+    severity: P2
+    how: after a family is purged, its parent's old cookie still gets 200 from GET /me and /family/invoices; no revoked_accounts row exists
+    evidence: evidence/defects/S1-1.txt
+  - id: S1-2
+    shown: true
+    severity: P2
+    how: month 2026-09 closed at pay 900; /office/pay/2026-9 shows open with pay 2247, a second close is accepted, and both keys are listed
+    evidence: evidence/defects/S1-2.txt
+  - id: S1-3
+    shown: true
+    severity: P2
+    how: on PostgreSQL a 700-char message or amount 10000000000 raises an uncaught DataError (500) and nothing from the file is imported
+    evidence: evidence/defects/S1-3.txt

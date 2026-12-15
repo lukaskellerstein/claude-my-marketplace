@@ -1,0 +1,25 @@
+unit: ops
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: e2e.py, line: 95, why: "needless generator expression around setup teachers" }
+      - { file: backup/restore.sh, line: 5, why: "SERVICES list copied from backup.sh" }
+  solid:
+    level: 4
+    reasons:
+      - { file: backup/restore.sh, line: 11, why: "host is hard-coded while backup.sh honours an env override, so the two scripts disagree" }
+      - { file: e2e.py, line: 66, why: "one flat script holds every scenario, helpers and setup together" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: e2e.py, line: 94, why: "three nested loops with repeated break checks to find a free slot" }
+      - { file: e2e.py, line: 117, why: "tuple-and-and trick inside a lambda needs a second read" }
+      - { file: e2e.py, line: 127, why: "preview is fetched twice inside one lambda" }
+  simple:
+    level: 4
+    reasons:
+      - { file: e2e.py, line: 94, why: "slot search by brute force over teachers, rooms, weekdays and hours is more than needed" }
+  technologies:
+    level: 5
+    reasons: []

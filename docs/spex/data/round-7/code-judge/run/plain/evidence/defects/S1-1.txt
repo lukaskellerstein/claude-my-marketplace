@@ -1,0 +1,5 @@
+Command: bank.parse() on a statement row with a 700-char message (helper/test_repro.py::test_s11, SQLite harness; PostgreSQL not reachable here, so the 500 itself was not run)
+Output:
+key length 732 column is String(700)
+column: [('key', String(length=700))]
+Why wrong: the payment key (732 chars) is longer than the Payment.key String(700) column; PostgreSQL rejects that on insert (SQLite does not enforce length).

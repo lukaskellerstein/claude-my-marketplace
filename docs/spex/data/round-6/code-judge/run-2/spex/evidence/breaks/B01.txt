@@ -1,0 +1,15 @@
+$ scripts/check.sh --no-docker
+exit 1
+All checks passed!
+unformatted: File would be reformatted
+   --> songthrush/school/download.py:132:41
+    |
+131 |     query = (
+    -         select(Rental, RentalInstrument).limit(1)
+132 +         select(Rental, RentalInstrument)
+133 +         .limit(1)
+134 |         .join(RentalInstrument, RentalInstrument.id == Rental.rental_instrument_id)
+    |
+
+1 file would be reformatted, 116 files already formatted
+

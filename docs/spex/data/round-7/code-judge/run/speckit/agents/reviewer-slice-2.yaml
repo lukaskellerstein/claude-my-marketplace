@@ -1,0 +1,10 @@
+unit: .
+findings:
+  - id: S2-1
+    severity: P2
+    kind: slow
+    title: Pay calculation scans every rate for every lesson
+    file: services/billing/app/domain/pay.py
+    line: 42
+    when: a month is closed with many taught lessons and many pay rates (more teachers, each with several rates)
+    effect: the list comprehension filters the whole rates list for each lesson, so time grows with lessons times rates and 100 times the data costs about 10000 times the time

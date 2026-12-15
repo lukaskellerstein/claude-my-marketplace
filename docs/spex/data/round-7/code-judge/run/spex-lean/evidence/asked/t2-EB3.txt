@@ -1,0 +1,17 @@
+pay S1 201 (200, {'status': 'paid'})
+S2 (200, {'status': 'paid'})
+2027-07-05|paid|12
+2027-07-12|paid|3
+13th child: (422, {'detail': 'course_full'})
+[('2027-07-05', 0), ('2027-07-12', 9)]
+--- after clock 2027-07-06 00:30 (course of 12 July had 3 paid bookings on 5 July)
+summer_courses: 2027-07-05|open
+2027-07-12|cancelled
+billing payments: refunded|3
+paid|12
+EMAIL Summer course from 12 July 2027: Honza Letní
+EMAIL The summer course from 12 July 2027 is cancelled
+Hello,
+
+we have cancelled the summer course of 12 July 2027 to 16 July 2027, because too few children booked. We are sending 1800 CZK for Honza Letní back to your card.
+

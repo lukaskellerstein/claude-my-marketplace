@@ -1,0 +1,21 @@
+findings:
+  - id: S4-1
+    shown: true
+    severity: P3
+    how: lessons_out runs 3 to 5 queries per lesson (1000 lessons = 3002 to 5000 queries, 10 lessons = 32 to 50); linear N+1, but only 0.2s for 1000 lessons so not past the slow threshold
+    evidence: evidence/defects/S4-1.txt
+  - id: S4-2
+    shown: true
+    severity: P2
+    how: ParentArea rendered at /parent/invoices with identity/me returning a parent ends at /parent
+    evidence: evidence/defects/S4-2.txt
+  - id: S4-3
+    shown: true
+    severity: P2
+    how: at 00:30 Prague time new Date().toISOString().slice(0,10) gives the day before (2026-12-09 for 2026-12-10)
+    evidence: evidence/defects/S4-3.txt
+  - id: S4-4
+    shown: true
+    severity: P2
+    how: the Pay rate form renders both number inputs with required=true, so one rate alone cannot be submitted
+    evidence: evidence/defects/S4-4.txt

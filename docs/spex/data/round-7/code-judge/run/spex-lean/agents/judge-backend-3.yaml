@@ -1,0 +1,27 @@
+unit: .
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: billing/invoicing.py, line: 39, why: "ON_CANCEL untyped hook list; unused dependencies (argon2, fpdf2, nats-py) and copied migration blocks" }
+      - { file: school/timetable.py, line: 255, why: "type: ignore comments to silence optional fields" }
+  solid:
+    level: 3
+    reasons:
+      - { file: school/timetable.py, line: 103, why: "module-level mutable hook lists (HELD_ROOMS, EXTRA_BOOKINGS) that other modules fill in: hidden coupling" }
+      - { file: school/timetable.py, line: 106, why: "check_clashes does teacher, room, student, travel, held and extra checks in one function" }
+      - { file: billing/invoicing.py, line: 141, why: "positive_lines mixes pricing, discount rules and text building" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: school/timetable.py, line: 376, why: "calendar_changed is deeply nested with many conditions" }
+      - { file: school/timetable.py, line: 152, why: "comment refers to opaque number (018)" }
+  simple:
+    level: 4
+    reasons:
+      - { file: school/timetable.py, line: 103, why: "hook registries add indirection where direct calls would do" }
+  technologies:
+    level: 3
+    reasons:
+      - { file: billing/invoicing.py, line: 9, why: "sqlite dialect imported next to postgresql, outside the defined stack" }
+      - { file: billing/invoicing.py, line: 49, why: "issuer read straight from os.environ instead of settings" }

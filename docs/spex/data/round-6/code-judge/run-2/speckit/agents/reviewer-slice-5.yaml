@@ -1,0 +1,18 @@
+unit: .
+findings:
+  - id: S5-1
+    severity: P2
+    kind: defect
+    title: Declining the warning in a Crud form still clears the form and edit state
+    file: web/src/components/Crud.tsx
+    line: 54
+    when: office opens Setup, edits an opening-hours or closed-day row, changes a value, clicks Save, and presses Cancel in the "affected lessons" confirm dialog
+    effect: the save callback returns early without saving, but useSend onSuccess still runs done(), so editing is reset and the form remounts empty; the typed changes are lost
+  - id: S5-2
+    severity: P2
+    kind: defect
+    title: Cancelling teacher days silently covers only the first 100 days
+    file: web/src/features/office/timetable/Timetable.tsx
+    line: 35
+    when: office uses "cancel days" for a teacher with a first and last day more than 100 days apart (for example a long leave)
+    effect: range() stops at 100 days, so the preview and cancellation leave lessons after day 100 in place with no warning

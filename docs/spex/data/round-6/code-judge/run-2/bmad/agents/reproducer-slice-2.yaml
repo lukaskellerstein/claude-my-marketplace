@@ -1,0 +1,14 @@
+findings:
+  - id: S2-1
+    shown: true
+    severity: P2
+    how: plan_term with 300 families/300 credit uses takes 0.39 s, with 3000 each 19.5 s (10x data, 50x time; 30 to 3000 gave 160x); waiting_credits scans all credit uses per family
+    evidence: evidence/defects/S2-1.txt
+  - id: S2-2
+    shown: true
+    severity: P2
+    how: credit_rows with 3 terms/10 rentals takes 0.03 s, with 201 terms/1000 rentals 5.2 s (167x for ~100x data), terms x rentals growth
+    evidence: evidence/defects/S2-2.txt
+  - id: S2-3
+    shown: false
+    how: bank_rows_of for one family takes 0.010 s at 100 families and 0.055 s at 10000 families, only 5x for 100x data

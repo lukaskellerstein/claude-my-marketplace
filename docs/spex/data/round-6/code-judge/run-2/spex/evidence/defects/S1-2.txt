@@ -1,0 +1,13 @@
+Command: pytest helper/test_repro.py -k s1_2 (payment 9800 CZK assigned by hand to one invoice asking 7800)
+PAYMENT on to-sort list: {'id': 1, 'source': 'bank', 'date': '2030-08-25', 'amount': 9800.0, 'currency': 'CZK', 'variable_symbol': '20300001', 'account_name': 'Novakova Jana', 'message': 'Songthrush'}
+assign status 204 invoice total 7800 payment 9800
+invoice states {'2030-0001': 'paid', '2030-0002': 'sent'}
+to-sort list after: []
+anna invoice: {'number': '2030-0001', 'state': 'paid', 'owed': 0.0, 'total': 7800}
+payments [(1, 'bank', '63a16aa5629aec7720cdde93befc3c4eb112073eca483889defc35f89c3b5c20', '2030-08-25', 980000, 'CZK', '20300001', 'Novakova Jana', 'Songthrush', 'assigned')]
+payment_allocations [(1, 1, 1, 780000)]
+OBSERVE: payment of 9800, invoice asked 7800, 2000 is on no list, not credited
+.
+.venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+
+WHY WRONG: payment row 980000 hellers, allocation only 780000; the other 200000 hellers is on no list, not owed back, not credited.

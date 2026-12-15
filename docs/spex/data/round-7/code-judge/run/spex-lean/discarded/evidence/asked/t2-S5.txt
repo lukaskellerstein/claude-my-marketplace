@@ -1,0 +1,68 @@
+== k8s/backup.yaml
+kind: PersistentVolumeClaim
+  name: backups
+kind: CronJob
+  name: backup
+  schedule: "0 2 * * *"
+== k8s/billing-db.yaml
+kind: Service
+  name: billing-db
+kind: StatefulSet
+  name: billing-db
+== k8s/billing.yaml
+kind: Service
+  name: billing
+kind: Deployment
+  name: billing
+== k8s/gateway.yaml
+kind: Service
+  name: gateway
+kind: Deployment
+  name: gateway
+== k8s/identity-db.yaml
+kind: Service
+  name: identity-db
+kind: StatefulSet
+  name: identity-db
+== k8s/identity.yaml
+kind: Service
+  name: identity
+kind: Deployment
+  name: identity
+== k8s/messages-db.yaml
+kind: Service
+  name: messages-db
+kind: StatefulSet
+  name: messages-db
+== k8s/messages.yaml
+kind: Service
+  name: messages
+kind: Deployment
+  name: messages
+kind: PersistentVolumeClaim
+  name: outbox
+== k8s/namespace.yaml
+kind: Namespace
+  name: songthrush
+== k8s/nats.yaml
+kind: Service
+  name: nats
+kind: StatefulSet
+  name: nats
+== k8s/school-db.yaml
+kind: Service
+  name: school-db
+kind: StatefulSet
+  name: school-db
+== k8s/school.yaml
+kind: Service
+  name: school
+kind: Deployment
+  name: school
+== k8s/web.yaml
+kind: Service
+  name: web
+kind: Deployment
+  name: web
+== kustomization.yaml
+kind: Kustomization

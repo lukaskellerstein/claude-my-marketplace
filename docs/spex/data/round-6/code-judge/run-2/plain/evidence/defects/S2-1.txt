@@ -1,0 +1,5 @@
+Command: cd /Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/plain/evidence/defects; ./venv/bin/python -m pytest -c /dev/null --rootdir=/Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/plain/evidence/defects t12.py -k s2_1 -s   (two closed applications, closed 2024, same email; a1 has family f1 with no other data, a2 has no family; inserted a1 first; then school_app.main.daily(db, 2026-12-06))
+Output:
+before [('a1', 'f1'), ('a2', None)]
+daily finished
+Result: no ObjectDeletedError; the daily job finished. NOT shown (the bulk delete removes the matched object from the session, so the later read works).

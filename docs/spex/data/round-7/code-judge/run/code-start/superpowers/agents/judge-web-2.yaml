@@ -1,0 +1,27 @@
+unit: web
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: src/pages/office/other.tsx, line: 13, why: "type any used throughout instead of real types for setup, rows and rates" }
+      - { file: src/pages/office/other.tsx, line: 30, why: "alert and confirm mixed with the app's own toast; staff text hardcoded in Czech while parents use i18n" }
+      - { file: src/main.tsx, line: 56, why: "Shell gets me, lang, setLang and setMe as props though the same values are in the context" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/pages/office/people.tsx, line: 5, why: "helpers and components imported across page files (teacher into people, people into other) instead of a shared module" }
+      - { file: src/ui.tsx, line: 5, why: "ui.tsx holds the context, hooks, form builder, table and toggle; one file with many jobs" }
+      - { file: src/main.tsx, line: 90, why: "Root mixes language rules, toast timing, session load and layout" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: src/ui.tsx, line: 93, why: "Form field logic with nested ternaries and value coercion rules that need a second read" }
+      - { file: src/pages/office/other.tsx, line: 75, why: "Czech labels inline next to English identifiers; unclear which text is translated and which is not" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/ui.tsx, line: 67, why: "Form has options (inline, reset, onChange) and a generic field model that add a layer over plain JSX" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/pages/office/other.tsx, line: 30, why: "uses browser alert and confirm instead of React UI for feedback" }

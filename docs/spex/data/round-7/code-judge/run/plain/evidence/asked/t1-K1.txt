@@ -1,0 +1,10 @@
+create 200 {'id': '3f46283c-bc1e-494d-914f-bc69db957d83'}
+program (200, {'cancelled': 0})
+Libor lessons 17 Dec before booking: [('13:15', None), ('18:15', None), ('19:00', None)]
+book (200, {'cancelled': 3})
+Libor lessons after: [('13:15', 45, None, ''), ('18:15', 30, 'school', 'Zimní koncert'), ('19:00', 45, None, '')]
+hall lessons 17-19: [('17:30', 'Marie Benešová', 'school', 'Zimní koncert'), ('18:15', 'Libor Růžička', 'school', 'Zimní koncert')]
+concert: [{"id": "3f46283c-bc1e-494d-914f-bc69db957d83", "title": "Zimní koncert", "date": "2026-12-17", "start": "17:00", "duration": 120, "booked": true, "room": "Sál", "building": "Hlavní budova", "program": [{"child_id": "8b440adb-739b-4c65-8f2f-8594d48f765f", "child": "Lucas Garcia", "teacher_id": "ea0f621c-3361-5d3e-88a7-f190001e0090", "teacher": "Libor Růžička", "piece": "Etuda č. 3", "photo_consent": true}], "clashing": []}]
+hall now free for another lesson? try group slot overlap not needed
+200
+[('2026-12-10', 'cancelled', 'Ben Muller'), ('2026-12-17', 'cancelled', 'Ben Muller')]

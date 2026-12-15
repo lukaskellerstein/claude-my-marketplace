@@ -1,0 +1,14 @@
+unit: .
+levels:
+  clean: { level: 5, reasons: [] }
+  solid: { level: 5, reasons: [] }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: deploy/k8s/base/init.sh, line: 2, why: "comment points to R12 and R11 research notes the reader cannot see" }
+      - { file: deploy/k8s/base/init.sh, line: 10, why: "eval for indirect variable lookup needs a second read" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: deploy/k8s/base/init.sh, line: 11, why: "password is spliced into SQL by string, not quoted safely" }

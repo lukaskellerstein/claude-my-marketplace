@@ -1,0 +1,33 @@
+unit: web
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: src/staff/Makeups.tsx, line: 12, why: "the room options list is built by the same expression as in staff/Timetable.tsx and staff/Concerts.tsx" }
+      - { file: src/staff/Concerts.tsx, line: 25, why: "builds student names from families again although studentOptions in Timetable.tsx already does it" }
+      - { file: src/errors.ts, line: 5, why: "a second way to turn an API error into a message, beside useErrorText in ui.tsx" }
+      - { file: src/pages/Accounts.tsx, line: 46, why: "hand-built table, loading and form where every other screen uses Table, useData and Form" }
+      - { file: src/staff/pages.tsx, line: 32, why: "staff texts are hard-coded Czech literals while Accounts and Login take staff texts from the locale files, two styles" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/staff/Timetable.tsx, line: 21, why: "a screen file also exports the shared data hook, request body builder and option builder that Applications.tsx imports" }
+      - { file: src/parent/Lessons.tsx, line: 7, why: "the shared date formatter useDates lives in one screen and five other parent screens depend on that screen" }
+      - { file: src/parent/Family.tsx, line: 4, why: "the parent area takes its Family type from a staff screen component" }
+      - { file: src/staff/Instruments.tsx, line: 12, why: "the instruments screen owns the billing Term type and options used by the Invoices and Numbers screens" }
+      - { file: src/staff/Timetable.tsx, line: 48, why: "one component does the week view and filters, lesson cancel and move, placing, group creation and the term places list" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: src/staff/Concerts.tsx, line: 33, why: "table rows hold multi-line JSX with async confirm flows inside an array literal, needs a second read" }
+      - { file: src/staff/Invoices.tsx, line: 49, why: "one rows expression of about fourteen lines mixes formatting, links, conditions and API calls" }
+      - { file: src/staff/Timetable.tsx, line: 114, why: "form fields are derived by filter and map with a nested spread ternary inline in the JSX" }
+      - { file: src/staff/Payments.tsx, line: 38, why: "the name note holds the import result here, while note in Sort is the user's text for closing a row" }
+      - { file: src/staff/Applications.tsx, line: 59, why: "a chained ternary on one line overrides field values by name" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/parent/ParentArea.tsx, line: 73, why: "an effect uses setLanguage with an empty dependency list, against the React rule for effect dependencies" }
+      - { file: src/staff/Concerts.tsx, line: 58, why: "form values are forced into Item with a double cast through unknown, which drops TypeScript checking" }
+      - { file: src/parent/Lessons.tsx, line: 21, why: "translation keys are built from server strings and cast to Key, so a missing key is not caught by the types" }

@@ -1,0 +1,7 @@
+Test: render <ParentArea/> at /parent/invoices with identity/me answering role=parent (helper: evidence/helpers/s42.helper.tsx, run with vitest)
+LOCATION right after load (me not arrived): /parent
+group input required = true ; individual input required = true
+AssertionError: expected '/parent' to be '/parent/invoices' // Object.is equality
+AssertionError: expected true to be false // Object.is equality
+     28|   console.log("group input required =", g.required, "; individual inpu…
+WRONG: the signed-in parent opened /parent/invoices and is immediately sent to /parent (catch-all Navigate runs while account is null); deep link lost.

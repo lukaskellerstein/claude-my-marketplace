@@ -1,0 +1,15 @@
+groups:
+  - ids: ["ROO-1", "SER-1@services-billing"]
+    why: both are the credit note that lowers invoiced_amount while the amount due is unchanged, so the next run bills it again
+  - ids: ["ROO-2", "SER-2@services-school-app-api", "SER-4@services-school"]
+    why: all three are the future participants deleted and recreated on a time change, so excuses (and marks) are lost
+  - ids: ["ROO-3", "SER-5@services-school-app-api", "SER-5@services-school"]
+    why: all three are the delete of a participant still referenced by makeup_booking.original_id when leaving or changing an enrolment
+  - ids: ["ROO-5", "SER-1@services-school-app-api", "SER-1@services-school"]
+    why: all three are apply_months deleting participants referenced by makeup_booking.original_id during restore of a closed month
+  - ids: ["SER-6@services-school-app-api", "SER-2@services-school"]
+    why: both are mid-term enrolment without a start date defaulting to the term first day
+  - ids: ["SER-4@services-school-app-api", "SER-3@services-school"]
+    why: both are left_on not cleared on re-enrolment and erasure not checking active enrolments
+  - ids: ["SER-8@services-school-app-api", "SER-6@services-school"]
+    why: both are the group change deleting a moved-to lesson that the original still references through moved_to_id

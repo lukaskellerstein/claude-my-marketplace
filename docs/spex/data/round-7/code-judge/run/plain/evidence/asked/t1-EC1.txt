@@ -1,0 +1,95 @@
+re-open continuations (200, {'asked': 0})
+Counter({'expired': 80, 'confirmed': 1})
+[('Lucas Garcia', 'expired', False), ('Sara Garcia', 'expired', False)]
+[]
+Lucas Garcia (409, {'detail': {'code': 'continuation_closed', 'params': {}}})
+Sara Garcia (409, {'detail': {'code': 'continuation_closed', 'params': {}}})
+(200, {'received': True})
+(200, {'received': True})
+Adam Dvojčata offer (200, {'id': 'cc80f804-45ef-46ff-8d2f-6c6dd744d70f'})
+Bára Dvojčata offer (200, {'id': 'aa7a40cb-c709-4192-9324-c09f95229516'})
+accept (200, {})
+accept (200, {})
+{'Adam Dvojčata': '46e36ff6-3950-4750-94be-548a5eac3996', 'Bára Dvojčata': 'dbd15b49-e99f-46a7-a609-a3cf1235448d'}
+rent cello for Bára, term 2 (200, {'id': '14d4a444-2b99-4c8a-a20e-8730d7072909'})
+[
+ {
+  "family_id": "4155f5d2-431d-407e-b80f-0a2e18dfe9c9",
+  "family_name": "Eva Dvojčata",
+  "lines": [
+   {
+    "kind": "course",
+    "enrolment_id": "075758d3-115c-4f0a-a73e-5f12d69f71cb",
+    "child_id": "46e36ff6-3950-4750-94be-548a5eac3996",
+    "amount": 10200,
+    "details": {
+     "child": "Adam Dvojčata",
+     "course": {
+      "instrument": "violin",
+      "group": null,
+      "group_course_id": null,
+      "duration": 60
+     },
+     "price": 10200,
+     "lessons": 20,
+     "lessons_total": 20
+    }
+   },
+   {
+    "kind": "course",
+    "enrolment_id": "895fc06b-db97-4375-9372-3dc38eb11f6a",
+    "child_id": "dbd15b49-e99f-46a7-a609-a3cf1235448d",
+    "amount": 7800,
+    "details": {
+     "child": "Bára Dvojčata",
+     "course": {
+      "instrument": "cello",
+      "group": null,
+      "group_course_id": null,
+      "duration": 45
+     },
+     "price": 7800,
+     "lessons": 21,
+     "lessons_total": 21
+    }
+   },
+   {
+    "kind": "rent",
+    "rental_id": "14d4a444-2b99-4c8a-a20e-8730d7072909",
+    "child_id": "dbd15b49-e99f-46a7-a609-a3cf1235448d",
+    "amount": 900,
+    "details": {
+     "child": "Bára Dvojčata",
+     "instrument": "cello",
+     "number": "C01"
+    }
+   },
+   {
+    "kind": "deposit",
+    "rental_id": "14d4a444-2b99-4c8a-a20e-8730d7072909",
+    "child_id": "dbd15b49-e99f-46a7-a609-a3cf1235448d",
+    "amount": 2000,
+    "details": {
+     "child": "Bára Dvojčata",
+     "instrument": "cello",
+     "number": "C01"
+    }
+   },
+   {
+    "kind": "discount",
+    "child_id": "dbd15b49-e99f-46a7-a609-a3cf1235448d",
+    "amount": -1305,
+    "details": {
+     "child": "Bára Dvojčata",
+     "percent": 15
+    }
+   }
+  ],
+  "total": 19595
+ }
+]
+issue term2 for family (200, {'issued': 1, 'numbers': ['2026-0042']})
+2026-0042 19595 2026-12-23
+Garcia term-1 invoices unchanged: [('2026-0002', 15560, '2026/27 / 1')]
+[('course', 5400, None), ('course', 7800, None), ('rent', 900, None), ('deposit', 2000, None), ('discount', -540, 10)]
+invoicing screen suggested date:  ['term', 'start', 'invoices', 'total']

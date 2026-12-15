@@ -1,0 +1,21 @@
+unit: services/billing
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/domain/invoicing.py, line: 63, why: "lock_counter and next_number both compute the year and lock the same row twice" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/domain/journal.py, line: 97, why: "apply restores invoices, credit notes and months and publishes events in one function" }
+      - { file: app/api/invoices.py, line: 139, why: "the endpoint runs two transactions and decides about the additional invoice itself, which is domain logic" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/domain/journal.py, line: 97, why: "long apply function with branching by record kind, needs a second read" }
+      - { file: app/domain/journal.py, line: 114, why: "re-reading the invoice by key and an assert to set the paid state is hard to follow" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/domain/invoicing.py, line: 63, why: "separate lock step before the locked get adds a needless second query" }
+  technologies: { level: 5, reasons: [] }

@@ -1,0 +1,4 @@
+Command: bun run evidence/defects/repro.ts (real errorText, params as backend sends them)
+application_not_open state=offered -> S přihláškou ve stavu „jiném“ to nelze udělat. | This cannot be done with an application that is in another state.
+application_not_open state=accepted -> S přihláškou ve stavu „jiném“ to nelze udělat. | This cannot be done with an application that is in another state.
+WRONG: errors.ts:152 reads p.status but backend (joining.py:53, office.py:442) sends state=; real state never named.

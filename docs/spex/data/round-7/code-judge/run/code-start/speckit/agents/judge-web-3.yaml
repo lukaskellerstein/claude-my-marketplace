@@ -1,0 +1,26 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/features/office/home/Home.tsx, line: 12, why: "the four services are listed again by hand though SERVICES is defined above" }
+      - { file: src/features/teacher/makeup/Offers.tsx, line: 1, why: "six lines copied from Applications.tsx" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/features/office/timetable/Timetable.tsx, line: 49, why: "one component does week view, groups, enrolments, cancelling and moving" }
+      - { file: src/features/office/timetable/Timetable.tsx, line: 7, why: "imports a hook from another feature's screen (Setup)" }
+      - { file: src/components/Crud.tsx, line: 54, why: "generic CRUD also holds confirm and warn logic" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/components/Crud.tsx, line: 15, why: "nested ternary that is hard to follow" }
+      - { file: src/components/Crud.tsx, line: 74, why: "long nested ternary on one line" }
+      - { file: src/app/App.tsx, line: 55, why: "deeply nested ternary inside a route element" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/features/office/timetable/Timetable.tsx, line: 76, why: "ad hoc number conversion helper besides body() in Crud" }
+  technologies:
+    level: 5
+    reasons: []

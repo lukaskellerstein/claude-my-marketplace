@@ -1,0 +1,5 @@
+Run in the billing container (podman exec -w /srv cj6bplain-billing-1 env PYTHONPATH=/srv python /tmp/perf.py <scratch postgres url> <id> <n>); scratch database cj_scratch, not the product data. Script: evidence/defects/perf.py
+invoicing.daily with n families each with one issued old invoice
+families=50 invoices=50 queries=406 seconds=0.126
+families=500 invoices=500 queries=4006 seconds=2.197
+WRONG: 8 queries per family/invoice, grows linearly with rows.

@@ -1,0 +1,30 @@
+## state before backup
+identity-db account: 4
+school-db family: 1
+billing-db invoice: 1
+messages-db message: 3
+mkdir: can't create directory '/backups/.partial-2026-12-09_132104_manual': Permission denied
+## list
+## backup made:
+2026-12-09_132147_manual
+2026-12-09_132147_nightly-2026-12-09
+## after the backup: add family 'Po Zaloze', delete nothing else
+200
+{"id":"2d0bfc80-72bd-4ef0-9194-540be57051f9","name":"Po 
+families now: ['Po Zaloze', 'Rodina Test']
+## restore (one command)
+ Container cj7t1-identity-db-1 Healthy 
+ Container cj7t1-billing-db-1 Healthy 
+ Container cj7t1-billing-1 Healthy 
+ Container cj7t1-messages-1 Healthy 
+ Container cj7t1-web-1 Healthy 
+ Container cj7t1-gateway-1 Healthy 
+ Container cj7t1-school-1 Healthy 
+Restored 2026-12-09_132147_manual. Please check invoices and payments made after that backup (README).
+200 {"id":"9a58194a-4265-42cf-ab58-cb062
+families after restore: ['Rodina Test']
+200 {"id":"a2aee3ef-8b58-4f2b-
+invoices: [('2026-0001', 1890)]
+2026-12-09_132147_manual
+2026-12-09_132147_nightly-2026-12-09
+2026-12-09_132208_before-restore

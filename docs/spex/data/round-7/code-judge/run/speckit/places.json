@@ -1,0 +1,105 @@
+{
+  "seed": "code-judge-1",
+  "places": [
+    {
+      "id": "B01",
+      "unit": "services/school/app/api",
+      "file": "services/school/app/api/summer.py",
+      "line": 164,
+      "text": "def add(body: CourseIn, session: Tx) -> dict[str, Any]:"
+    },
+    {
+      "id": "B02",
+      "unit": "web",
+      "file": "web/src/features/office/messages/Messages.tsx",
+      "line": 19,
+      "text": "    api<{ families: number; skipped: number }>(\"messages\", \"/announcements/preview\", { body }),"
+    },
+    {
+      "id": "B03",
+      "unit": "services/billing",
+      "file": "services/billing/app/events/privacy.py",
+      "line": 35,
+      "text": "UNPAID_KEPT = timedelta(days=30)"
+    },
+    {
+      "id": "B04",
+      "unit": "web",
+      "file": "web/src/features/parent/invoices/Invoices.tsx",
+      "line": 10,
+      "text": "  const lang = i18n.language === \"en\" ? \"en\" : \"cs\";"
+    },
+    {
+      "id": "B05",
+      "unit": "libs/common",
+      "file": "libs/common/common/sample.py",
+      "line": 24,
+      "text": "    return f\"teacher{number + 1}@sample.example.test\""
+    },
+    {
+      "id": "B06",
+      "unit": "services/school",
+      "file": "services/school/migrations/versions/school_setup.py",
+      "line": 235,
+      "text": "    op.drop_table(\"contact\")"
+    },
+    {
+      "id": "B07",
+      "unit": "services/school",
+      "file": "services/school/app/db/calendar_changes.py",
+      "line": 31,
+      "text": "    query = _future(session).join(Room, Room.id == Lesson.room_id)"
+    },
+    {
+      "id": "B08",
+      "unit": "services/messages",
+      "file": "services/messages/app/api/messages.py",
+      "line": 27,
+      "text": "        select(Message).where(Message.state == state).order_by(Message.created_at.desc()).limit(200)"
+    },
+    {
+      "id": "B09",
+      "unit": "services/school",
+      "file": "services/school/app/cli/sample_data.py",
+      "line": 171,
+      "text": "        session.add(course)"
+    },
+    {
+      "id": "B10",
+      "unit": "services/billing",
+      "file": "services/billing/app/jobs/overdue.py",
+      "line": 21,
+      "text": "        .with_for_update(skip_locked=True)"
+    }
+  ],
+  "spare": [
+    {
+      "id": "S01",
+      "unit": "services/school/app/api",
+      "file": "services/school/app/api/summer.py",
+      "line": 228,
+      "text": "    return ["
+    },
+    {
+      "id": "S02",
+      "unit": "services/school/app/api",
+      "file": "services/school/app/api/timetable.py",
+      "line": 36,
+      "text": "    size_limit: int = Field(ge=1, le=500)"
+    },
+    {
+      "id": "S03",
+      "unit": "services/school/app/api",
+      "file": "services/school/app/api/applications.py",
+      "line": 101,
+      "text": "        session.delete(lesson)"
+    },
+    {
+      "id": "S04",
+      "unit": "services/identity",
+      "file": "services/identity/app/main.py",
+      "line": 24,
+      "text": "        session.execute(delete(FailedAttempt).where(FailedAttempt.at < now - timedelta(days=1)))"
+    }
+  ]
+}

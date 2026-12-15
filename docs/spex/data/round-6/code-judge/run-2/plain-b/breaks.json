@@ -1,0 +1,132 @@
+{
+  "status": "done",
+  "results": [
+    {
+      "id": "B01",
+      "file": "web/src/pages/office/School.tsx",
+      "line": 421,
+      "change": "returned early with an empty body when editing",
+      "user_sees": "editing a group course says saved but nothing changes",
+      "status": "no-build",
+      "note": "the break does not build: the next place takes its turn"
+    },
+    {
+      "id": "B02",
+      "file": "backend/billing/billing_app/invoicing.py",
+      "line": 223,
+      "change": "moved the limit by one",
+      "user_sees": "an unpaid invoice shows as overdue and blocks the family one day late",
+      "status": "caught",
+      "by": ".: cd backend && uv run --no-project --python 3.13 --with-requirements requirements-dev.txt pytest",
+      "evidence": "evidence/breaks/B02.patch"
+    },
+    {
+      "id": "B03",
+      "file": "backend/school/school_app/migrations/versions/0001_first_schema.py",
+      "line": 309,
+      "change": "changed a constant",
+      "user_sees": "on a new installation, opening the continuation of students into the next term fails with an error",
+      "status": "missed",
+      "evidence": "evidence/breaks/B03.patch"
+    },
+    {
+      "id": "B04",
+      "file": "backend/identity/identity_app/cli.py",
+      "line": 85,
+      "change": "skipped a call",
+      "user_sees": "every identity command line command, such as create-director, crashes",
+      "status": "missed",
+      "evidence": "evidence/breaks/B04.patch"
+    },
+    {
+      "id": "B05",
+      "file": "web/src/components/InvoiceSheet.tsx",
+      "line": 95,
+      "change": "changed a constant",
+      "user_sees": "a printed invoice has no items and no total",
+      "status": "no-build",
+      "note": "the break does not build: the next place takes its turn"
+    },
+    {
+      "id": "B06",
+      "file": "web/src/pages/parent/Invoices.tsx",
+      "line": 129,
+      "change": "skipped a call",
+      "user_sees": "the Print button on an invoice does nothing",
+      "status": "no-build",
+      "note": "the break does not build: the next place takes its turn"
+    },
+    {
+      "id": "B07",
+      "file": "backend/messages/messages_app/models.py",
+      "line": 36,
+      "status": "no-break",
+      "note": "the breaker wrote no break for this place"
+    },
+    {
+      "id": "B08",
+      "file": "backend/school/school_app/lessons.py",
+      "line": 186,
+      "change": "turned a condition around",
+      "user_sees": "a cancelled group lesson can be replaced more than once",
+      "status": "missed",
+      "evidence": "evidence/breaks/B08.patch"
+    },
+    {
+      "id": "B09",
+      "file": "web/src/pages/office/School.tsx",
+      "line": 92,
+      "change": "changed a constant",
+      "user_sees": "the school year field of a term is labelled as the semester",
+      "status": "no-build",
+      "note": "the break does not build: the next place takes its turn"
+    },
+    {
+      "id": "B10",
+      "file": "web/src/pages/office/Concerts.tsx",
+      "line": 84,
+      "change": "changed a constant",
+      "user_sees": "the pupil choice in the concert programme is labelled as teacher",
+      "status": "no-build",
+      "note": "the break does not build: the next place takes its turn"
+    },
+    {
+      "id": "S01",
+      "file": "backend/school/school_app/cli.py",
+      "line": 102,
+      "change": "changed a constant",
+      "user_sees": "with sample data, teacher accounts are not linked to their teacher records, so a teacher who signs in does not see their own lessons",
+      "status": "missed",
+      "evidence": "evidence/breaks/S01.patch"
+    },
+    {
+      "id": "S02",
+      "file": "backend/messages/messages_app/migrations/versions/0001_first_schema.py",
+      "line": 81,
+      "status": "no-break",
+      "note": "the breaker wrote no break for this place"
+    },
+    {
+      "id": "S03",
+      "file": "web/src/pages/teacher/Teacher.tsx",
+      "line": 243,
+      "change": "changed a constant",
+      "user_sees": "the teacher availability page shows an error instead of the buildings and the editor",
+      "status": "no-build",
+      "note": "the break does not build: the next place takes its turn"
+    },
+    {
+      "id": "S04",
+      "file": "backend/billing/billing_app/pay.py",
+      "line": 23,
+      "change": "removed the year carry",
+      "user_sees": "the teacher pay overview for December shows no lessons",
+      "status": "missed",
+      "evidence": "evidence/breaks/S04.patch"
+    }
+  ],
+  "caught": 1,
+  "valid": 6,
+  "red": [],
+  "redCounted": []
+}

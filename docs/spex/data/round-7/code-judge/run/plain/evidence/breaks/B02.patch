@@ -1,0 +1,5 @@
+--- a/backend/billing/billing_app/invoicing.py
++++ b/backend/billing/billing_app/invoicing.py
+@@ -225 +225 @@
+-    return (Invoice.status == "issued") & (Invoice.due_on <= today - timedelta(days=BLOCK_DAYS))
++    return (Invoice.status == "issued") & (Invoice.due_on <= today + timedelta(days=BLOCK_DAYS))

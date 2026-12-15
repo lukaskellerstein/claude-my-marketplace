@@ -1,0 +1,18 @@
+43:def dispatch(db: Database, handlers: dict, event_id: str, type_: str, payload: dict) -> None:
+44-    handler = handlers.get(type_)
+45-    if handler is None:
+46-        return
+47-    with db.session() as s:
+48-        added = s.execute(insert(Processed).values(event_id=event_id).on_conflict_do_nothing()
+49-                          .returning(Processed.event_id)).first()
+50-        if added:
+51-            handler(s, payload)
+52-
+13:def test_duplicate_delivery_is_applied_once(db):
+21:def test_failing_handler_leaves_nothing_behind_and_can_be_retried(db):
+33:def test_emitted_event_is_stored_only_when_the_transaction_commits(db):
+11:def _upsert(s, model, key: dict, values: dict):
+22:    _upsert(s, Family, {"id": p["id"]}, {k: p[k] for k in ("name", "email", "language")})
+37:        _upsert(s, Term, {"id": t["id"]}, {
+43:    _upsert(s, Enrolment, {"id": p["id"]}, {k: p[k] for k in (
+58:    _upsert(s, LessonFact, {"id": p["id"]}, {

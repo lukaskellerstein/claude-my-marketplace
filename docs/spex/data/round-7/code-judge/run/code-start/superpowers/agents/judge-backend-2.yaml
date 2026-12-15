@@ -1,0 +1,26 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: st_billing/api.py, line: 1, why: "import datetime as dt is never used; LessonFact import also unused" }
+      - { file: st_billing/invoicing.py, line: 4, why: "func is imported and never used" }
+  solid:
+    level: 4
+    reasons:
+      - { file: st_billing/api.py, line: 172, why: "router functions run queries and build views (refunds, rentals, instruments) instead of delegating to a service" }
+      - { file: st_billing/invoicing.py, line: 57, why: "pending_lines does course lines, discount and rentals in one function" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: st_billing/invoicing.py, line: 57, why: "54-line function with nested rental chain logic needs a second read" }
+      - { file: st_billing/invoicing.py, line: 218, why: "int(sum(float(a))) on money is hard to trust" }
+  simple:
+    level: 4
+    reasons:
+      - { file: st_common/app.py, line: 57, why: "generic create_app with jobs, tickers and handlers hooks is a heavy shared layer" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: st_common/app.py, line: 71, why: "openapi_url=None turns off the FastAPI contract, so no published contract matches the code" }
+      - { file: st_billing/api.py, line: 87, why: "price body is a loose dict[str,int], checked in the service rather than at the edge" }

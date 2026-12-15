@@ -1,0 +1,21 @@
+unit: .
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: deploy/k8s/base/init.sh, line: 1, why: "the whole script is a byte-for-byte copy of ops/postgres/init.sh, which Compose mounts, so the two can drift apart" }
+  solid:
+    level: 4
+    reasons:
+      - { file: deploy/k8s/base/init.sh, line: 8, why: "the list of databases and their grants is kept in two files, so adding or changing a service database must be done in both" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: deploy/k8s/base/init.sh, line: 10, why: "the password is found by building a variable name and running eval, which needs a second read" }
+      - { file: deploy/k8s/base/init.sh, line: 2, why: "the comment points to research items R12 and R11, which the script does not explain" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: deploy/k8s/base/init.sh, line: 7, why: "the backup password is pasted into the SQL text instead of being passed as a quoted psql variable, so a quote in it breaks the statement" }
+      - { file: deploy/k8s/base/init.sh, line: 11, why: "the service passwords are pasted into SQL string literals without quoting by psql" }

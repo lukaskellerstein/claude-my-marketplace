@@ -1,0 +1,24 @@
+EC2: migrations touching invoices
+-- discount code and invoice lock:
+billing/invoicing.py:32:SIBLING_PERCENT = 10
+billing/invoicing.py:33:# From this term on: 15 %, and rent is discounted too (spec 012 D14).
+billing/invoicing.py:34:NEW_SIBLING_PERCENT = 15
+billing/invoicing.py:80:def sibling_percent(term_start: date) -> int:
+billing/invoicing.py:81:    return NEW_SIBLING_PERCENT if term_start >= NEW_SIBLING_FROM else SIBLING_PERCENT
+billing/invoicing.py:84:def discount_of(amount: int, percent: int = SIBLING_PERCENT) -> int:
+billing/invoicing.py:85:    """The discounted price rounds down, so the discount is what is left over."""
+billing/invoicing.py:86:    return amount - amount * (100 - percent) // 100
+billing/invoicing.py:144:    percent = sibling_percent(term_start) if term_start else SIBLING_PERCENT
+billing/invoicing.py:168:                "kind": "discount", "source_id": None,
+billing/invoicing.py:169:                "amount": -discount_of(amounts[place.id], percent),
+billing/invoicing.py:170:                "text_cs": f"Sourozenecká sleva {percent} %, {place.student_name}",
+billing/invoicing.py:171:                "text_en": f"Sibling discount {percent} %, {place.student_name}",
+billing/invoicing.py:183:            # Rent follows the child: a child after the first gets the discount on it too.
+billing/invoicing.py:184:            if (charge.kind == "rent" and percent == NEW_SIBLING_PERCENT
+billing/invoicing.py:187:                    "kind": "discount", "source_id": None,
+billing/invoicing.py:188:                    "amount": -discount_of(charge.amount, percent),
+billing/invoicing.py:190:                        f"Sourozenecká sleva {percent} % z půjčovného, {charge.student_name}"),
+billing/invoicing.py:191:                    "text_en": f"Sibling discount {percent} % on rent, {charge.student_name}",
+-- any script/job rewriting lines:
+billing/invoicing.py:212:        session.delete(line)
+billing/invoicing.py:338:        update(Invoice).where(Invoice.id == invoice_id, Invoice.status == "draft")

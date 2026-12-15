@@ -1,0 +1,18 @@
+A3 director creates office:
+{"id": "c62cc5e5-6999-42a8-a3fc-8444a307a239", "email": "office1@t2.test", "name": "Office One", "role": "office", "active": true, "language": "cs"}
+201
+{"detail": "not_allowed"}
+director->teacher 403
+office login 200
+{"id": "83c657ab-279f-4640-83b3-69cc2fa11e6f", "email": "ty@t2.test", "name": "Teach Y", "role": "teacher", "active": true, "language": "cs"}
+office->teacher 201
+{"detail": "not_allowed"}
+office->office 403
+{"detail": "not_allowed"}
+office->director 403
+[{"id": "c62cc5e5-6999-42a8-a3fc-8444a307a239", "email": "office1@t2.test", "name": "Office One", "role": "office", "active": true, "language": "cs"}]
+A5 anon families 401
+anon invoices 401
+anon timetable 401
+anon post 401
+public courses (apply form, intended public) 200

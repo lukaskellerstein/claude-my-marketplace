@@ -1,0 +1,686 @@
+ Network cj6bplain_school-db-net Creating 
+ Network cj6bplain_school-db-net Created 
+ Network cj6bplain_billing-db-net Creating 
+ Network cj6bplain_billing-db-net Created 
+ Network cj6bplain_messages-db-net Creating 
+ Network cj6bplain_messages-db-net Created 
+ Network cj6bplain_identity-db-net Creating 
+ Network cj6bplain_identity-db-net Created 
+ Network cj6bplain_default Creating 
+ Network cj6bplain_default Created 
+ Volume cj6bplain_school-data Creating 
+ Volume cj6bplain_school-data Created 
+ Volume cj6bplain_secrets Creating 
+ Volume cj6bplain_secrets Created 
+ Volume cj6bplain_nats-data Creating 
+ Volume cj6bplain_nats-data Created 
+ Volume cj6bplain_billing-data Creating 
+ Volume cj6bplain_billing-data Created 
+ Volume cj6bplain_messages-data Creating 
+ Volume cj6bplain_messages-data Created 
+ Volume cj6bplain_identity-data Creating 
+ Volume cj6bplain_identity-data Created 
+ Container cj6bplain-nats-1 Creating 
+ Container cj6bplain-messages-db-1 Creating 
+ Container cj6bplain-identity-db-1 Creating 
+ Container cj6bplain-init-1 Creating 
+ Container cj6bplain-billing-db-1 Creating 
+ Container cj6bplain-school-db-1 Creating 
+ Container cj6bplain-nats-1 Created 
+ Container cj6bplain-messages-db-1 Created 
+ Container cj6bplain-identity-db-1 Created 
+ Container cj6bplain-school-db-1 Created 
+ Container cj6bplain-billing-db-1 Created 
+ Container cj6bplain-init-1 Created 
+ Container cj6bplain-messages-1 Creating 
+ Container cj6bplain-identity-1 Creating 
+ Container cj6bplain-school-1 Creating 
+ Container cj6bplain-billing-1 Creating 
+ Container cj6bplain-identity-1 Created 
+ Container cj6bplain-billing-1 Created 
+ Container cj6bplain-messages-1 Created 
+ Container cj6bplain-school-1 Created 
+ Container cj6bplain-gateway-1 Creating 
+ Container cj6bplain-backup-1 Creating 
+ Container cj6bplain-gateway-1 Created 
+ Container cj6bplain-backup-1 Created 
+Attaching to backup-1, billing-1, billing-db-1, gateway-1, identity-1, identity-db-1, init-1, messages-1, messages-db-1, nats-1, school-1, school-db-1
+ Container cj6bplain-init-1 Starting 
+ Container cj6bplain-billing-db-1 Starting 
+ Container cj6bplain-identity-db-1 Starting 
+ Container cj6bplain-messages-db-1 Starting 
+ Container cj6bplain-school-db-1 Starting 
+ Container cj6bplain-nats-1 Starting 
+nats-1  | [1] 2026/12/06 12:36:57.366240 [INF] Starting nats-server
+nats-1  | [1] 2026/12/06 12:36:57.366294 [INF]   Version:  2.11.17
+nats-1  | [1] 2026/12/06 12:36:57.366297 [INF]   Git:      [0f192db]
+nats-1  | [1] 2026/12/06 12:36:57.366299 [INF]   Name:     NAJP4WVM5ZAQ4WSKMLX7MIC76YNYKIKG535RICJR5ZONE2DS523ODT3B
+nats-1  | [1] 2026/12/06 12:36:57.366301 [INF]   Node:     7qMNlHul
+nats-1  | [1] 2026/12/06 12:36:57.366302 [INF]   ID:       NAJP4WVM5ZAQ4WSKMLX7MIC76YNYKIKG535RICJR5ZONE2DS523ODT3B
+nats-1  | [1] 2026/12/06 12:36:57.366898 [INF] Starting http monitor on 0.0.0.0:8222
+nats-1  | [1] 2026/12/06 12:36:57.366997 [INF] Starting JetStream
+nats-1  | [1] 2026/12/06 12:36:57.367219 [INF]     _ ___ _____ ___ _____ ___ ___   _   __  __
+nats-1  | [1] 2026/12/06 12:36:57.367225 [INF]  _ | | __|_   _/ __|_   _| _ \ __| /_\ |  \/  |
+nats-1  | [1] 2026/12/06 12:36:57.367226 [INF] | || | _|  | | \__ \ | | |   / _| / _ \| |\/| |
+nats-1  | [1] 2026/12/06 12:36:57.367226 [INF]  \__/|___| |_| |___/ |_| |_|_\___/_/ \_\_|  |_|
+nats-1  | [1] 2026/12/06 12:36:57.367227 [INF] 
+nats-1  | [1] 2026/12/06 12:36:57.367227 [INF]          https://docs.nats.io/jetstream
+nats-1  | [1] 2026/12/06 12:36:57.367228 [INF] 
+nats-1  | [1] 2026/12/06 12:36:57.367228 [INF] ---------------- JETSTREAM ----------------
+nats-1  | [1] 2026/12/06 12:36:57.367230 [INF]   Max Memory:      16.34 GB
+nats-1  | [1] 2026/12/06 12:36:57.367233 [INF]   Max Storage:     274.56 GB
+nats-1  | [1] 2026/12/06 12:36:57.367233 [INF]   Store Directory: "/data/jetstream"
+nats-1  | [1] 2026/12/06 12:36:57.367234 [INF]   API Level:       1
+nats-1  | [1] 2026/12/06 12:36:57.367234 [INF] -------------------------------------------
+nats-1  | [1] 2026/12/06 12:36:57.367367 [INF] Took 362.296µs to start JetStream
+nats-1  | [1] 2026/12/06 12:36:57.367394 [INF] Listening for client connections on 0.0.0.0:4222
+nats-1  | [1] 2026/12/06 12:36:57.367488 [INF] Server is ready
+ Container cj6bplain-identity-db-1 Started 
+ Container cj6bplain-messages-db-1 Started 
+identity-db-1  | The files belonging to this database system will be owned by user "postgres".
+identity-db-1  | This user must also own the server process.
+identity-db-1  | 
+identity-db-1  | The database cluster will be initialized with locale "en_US.utf8".
+identity-db-1  | The default database encoding has accordingly been set to "UTF8".
+identity-db-1  | The default text search configuration will be set to "english".
+identity-db-1  | 
+identity-db-1  | Data page checksums are disabled.
+identity-db-1  | 
+identity-db-1  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+identity-db-1  | creating subdirectories ... ok
+identity-db-1  | selecting dynamic shared memory implementation ... posix
+messages-db-1  | The files belonging to this database system will be owned by user "postgres".
+messages-db-1  | This user must also own the server process.
+messages-db-1  | 
+messages-db-1  | The database cluster will be initialized with locale "en_US.utf8".
+messages-db-1  | The default database encoding has accordingly been set to "UTF8".
+messages-db-1  | The default text search configuration will be set to "english".
+messages-db-1  | 
+messages-db-1  | Data page checksums are disabled.
+messages-db-1  | 
+messages-db-1  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+messages-db-1  | creating subdirectories ... ok
+messages-db-1  | selecting dynamic shared memory implementation ... posix
+identity-db-1  | selecting default "max_connections" ... 100
+messages-db-1  | selecting default "max_connections" ... 100
+identity-db-1  | selecting default "shared_buffers" ... 128MB
+ Container cj6bplain-nats-1 Started 
+messages-db-1  | selecting default "shared_buffers" ... 128MB
+identity-db-1  | selecting default time zone ... Etc/UTC
+identity-db-1  | creating configuration files ... ok
+messages-db-1  | selecting default time zone ... Etc/UTC
+messages-db-1  | creating configuration files ... ok
+ Container cj6bplain-init-1 Started 
+ Container cj6bplain-identity-db-1 Waiting 
+ Container cj6bplain-init-1 Waiting 
+ Container cj6bplain-nats-1 Waiting 
+ Container cj6bplain-messages-db-1 Waiting 
+ Container cj6bplain-init-1 Waiting 
+ Container cj6bplain-nats-1 Waiting 
+ Container cj6bplain-billing-db-1 Started 
+ Container cj6bplain-billing-db-1 Waiting 
+ Container cj6bplain-init-1 Waiting 
+ Container cj6bplain-nats-1 Waiting 
+ Container cj6bplain-school-db-1 Started 
+ Container cj6bplain-nats-1 Waiting 
+ Container cj6bplain-school-db-1 Waiting 
+ Container cj6bplain-init-1 Waiting 
+messages-db-1  | running bootstrap script ... ok
+identity-db-1  | running bootstrap script ... ok
+billing-db-1   | The files belonging to this database system will be owned by user "postgres".
+billing-db-1   | This user must also own the server process.
+billing-db-1   | 
+billing-db-1   | The database cluster will be initialized with locale "en_US.utf8".
+billing-db-1   | The default database encoding has accordingly been set to "UTF8".
+billing-db-1   | The default text search configuration will be set to "english".
+billing-db-1   | 
+billing-db-1   | Data page checksums are disabled.
+billing-db-1   | 
+billing-db-1   | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+billing-db-1   | creating subdirectories ... ok
+billing-db-1   | selecting dynamic shared memory implementation ... posix
+school-db-1    | The files belonging to this database system will be owned by user "postgres".
+school-db-1    | This user must also own the server process.
+school-db-1    | 
+school-db-1    | The database cluster will be initialized with locale "en_US.utf8".
+school-db-1    | The default database encoding has accordingly been set to "UTF8".
+school-db-1    | The default text search configuration will be set to "english".
+school-db-1    | 
+school-db-1    | Data page checksums are disabled.
+school-db-1    | 
+school-db-1    | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+school-db-1    | creating subdirectories ... ok
+school-db-1    | selecting dynamic shared memory implementation ... posix
+billing-db-1   | selecting default "max_connections" ... 100
+school-db-1    | selecting default "max_connections" ... 100
+billing-db-1   | selecting default "shared_buffers" ... 128MB
+school-db-1    | selecting default "shared_buffers" ... 128MB
+billing-db-1   | selecting default time zone ... Etc/UTC
+billing-db-1   | creating configuration files ... ok
+school-db-1    | selecting default time zone ... Etc/UTC
+school-db-1    | creating configuration files ... ok
+billing-db-1   | running bootstrap script ... ok
+school-db-1    | running bootstrap script ... ok
+messages-db-1  | performing post-bootstrap initialization ... ok
+identity-db-1  | performing post-bootstrap initialization ... ok
+billing-db-1   | performing post-bootstrap initialization ... ok
+school-db-1    | performing post-bootstrap initialization ... ok
+[Kinit-1 exited with code 0
+ Container cj6bplain-nats-1 Healthy 
+ Container cj6bplain-nats-1 Healthy 
+ Container cj6bplain-init-1 Exited 
+ Container cj6bplain-nats-1 Healthy 
+ Container cj6bplain-init-1 Exited 
+ Container cj6bplain-nats-1 Healthy 
+messages-db-1  | syncing data to disk ... ok
+messages-db-1  | 
+messages-db-1  | 
+messages-db-1  | Success. You can now start the database server using:
+messages-db-1  | 
+messages-db-1  |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+messages-db-1  | 
+messages-db-1  | initdb: warning: enabling "trust" authentication for local connections
+messages-db-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+billing-db-1   | syncing data to disk ... ok
+billing-db-1   | 
+billing-db-1   | 
+billing-db-1   | Success. You can now start the database server using:
+billing-db-1   | 
+billing-db-1   |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+billing-db-1   | 
+billing-db-1   | initdb: warning: enabling "trust" authentication for local connections
+billing-db-1   | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+identity-db-1  | syncing data to disk ... ok
+identity-db-1  | 
+identity-db-1  | 
+identity-db-1  | Success. You can now start the database server using:
+identity-db-1  | 
+identity-db-1  |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+identity-db-1  | 
+identity-db-1  | initdb: warning: enabling "trust" authentication for local connections
+identity-db-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+ Container cj6bplain-init-1 Exited 
+school-db-1    | syncing data to disk ... ok
+school-db-1    | 
+school-db-1    | 
+school-db-1    | Success. You can now start the database server using:
+school-db-1    | 
+school-db-1    |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+school-db-1    | 
+school-db-1    | initdb: warning: enabling "trust" authentication for local connections
+school-db-1    | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+messages-db-1  | waiting for server to start....2026-12-06 12:36:58.198 UTC [45] LOG:  starting PostgreSQL 17.10 (Debian 17.10-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+messages-db-1  | 2026-12-06 12:36:58.200 UTC [45] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+messages-db-1  | 2026-12-06 12:36:58.202 UTC [48] LOG:  database system was shut down at 2026-12-06 12:36:57 UTC
+messages-db-1  | 2026-12-06 12:36:58.204 UTC [45] LOG:  database system is ready to accept connections
+identity-db-1  | waiting for server to start....2026-12-06 12:36:58.207 UTC [45] LOG:  starting PostgreSQL 17.10 (Debian 17.10-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+billing-db-1   | waiting for server to start....2026-12-06 12:36:58.206 UTC [45] LOG:  starting PostgreSQL 17.10 (Debian 17.10-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+billing-db-1   | 2026-12-06 12:36:58.207 UTC [45] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+identity-db-1  | 2026-12-06 12:36:58.207 UTC [45] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+school-db-1    | waiting for server to start....2026-12-06 12:36:58.209 UTC [45] LOG:  starting PostgreSQL 17.10 (Debian 17.10-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+identity-db-1  | 2026-12-06 12:36:58.210 UTC [48] LOG:  database system was shut down at 2026-12-06 12:36:57 UTC
+billing-db-1   | 2026-12-06 12:36:58.210 UTC [48] LOG:  database system was shut down at 2026-12-06 12:36:57 UTC
+school-db-1    | 2026-12-06 12:36:58.210 UTC [45] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+identity-db-1  | 2026-12-06 12:36:58.212 UTC [45] LOG:  database system is ready to accept connections
+billing-db-1   | 2026-12-06 12:36:58.212 UTC [45] LOG:  database system is ready to accept connections
+school-db-1    | 2026-12-06 12:36:58.213 UTC [48] LOG:  database system was shut down at 2026-12-06 12:36:57 UTC
+school-db-1    | 2026-12-06 12:36:58.215 UTC [45] LOG:  database system is ready to accept connections
+ Container cj6bplain-init-1 Exited 
+messages-db-1  |  done
+messages-db-1  | server started
+billing-db-1   |  done
+billing-db-1   | server started
+identity-db-1  |  done
+identity-db-1  | server started
+school-db-1    |  done
+school-db-1    | server started
+identity-db-1  | CREATE DATABASE
+identity-db-1  | 
+identity-db-1  | 
+identity-db-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+identity-db-1  | 
+identity-db-1  | waiting for server to shut down....2026-12-06 12:36:58.374 UTC [45] LOG:  received fast shutdown request
+messages-db-1  | CREATE DATABASE
+messages-db-1  | 
+messages-db-1  | 
+messages-db-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+messages-db-1  | 
+billing-db-1   | CREATE DATABASE
+messages-db-1  | waiting for server to shut down....2026-12-06 12:36:58.379 UTC [45] LOG:  received fast shutdown request
+school-db-1    | CREATE DATABASE
+messages-db-1  | 2026-12-06 12:36:58.381 UTC [45] LOG:  aborting any active transactions
+school-db-1    | 
+school-db-1    | 
+school-db-1    | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+school-db-1    | 
+school-db-1    | waiting for server to shut down....2026-12-06 12:36:58.381 UTC [45] LOG:  received fast shutdown request
+identity-db-1  | 2026-12-06 12:36:58.380 UTC [45] LOG:  aborting any active transactions
+billing-db-1   | 
+billing-db-1   | 
+billing-db-1   | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+billing-db-1   | 
+billing-db-1   | waiting for server to shut down....2026-12-06 12:36:58.380 UTC [45] LOG:  received fast shutdown request
+billing-db-1   | 2026-12-06 12:36:58.381 UTC [45] LOG:  aborting any active transactions
+school-db-1    | 2026-12-06 12:36:58.382 UTC [45] LOG:  aborting any active transactions
+billing-db-1   | 2026-12-06 12:36:58.382 UTC [45] LOG:  background worker "logical replication launcher" (PID 51) exited with exit code 1
+identity-db-1  | 2026-12-06 12:36:58.382 UTC [45] LOG:  background worker "logical replication launcher" (PID 51) exited with exit code 1
+identity-db-1  | 2026-12-06 12:36:58.382 UTC [46] LOG:  shutting down
+messages-db-1  | 2026-12-06 12:36:58.382 UTC [45] LOG:  background worker "logical replication launcher" (PID 51) exited with exit code 1
+messages-db-1  | 2026-12-06 12:36:58.383 UTC [46] LOG:  shutting down
+billing-db-1   | 2026-12-06 12:36:58.383 UTC [46] LOG:  shutting down
+school-db-1    | 2026-12-06 12:36:58.383 UTC [45] LOG:  background worker "logical replication launcher" (PID 51) exited with exit code 1
+identity-db-1  | 2026-12-06 12:36:58.383 UTC [46] LOG:  checkpoint starting: shutdown immediate
+school-db-1    | 2026-12-06 12:36:58.383 UTC [46] LOG:  shutting down
+messages-db-1  | 2026-12-06 12:36:58.384 UTC [46] LOG:  checkpoint starting: shutdown immediate
+billing-db-1   | 2026-12-06 12:36:58.384 UTC [46] LOG:  checkpoint starting: shutdown immediate
+school-db-1    | 2026-12-06 12:36:58.384 UTC [46] LOG:  checkpoint starting: shutdown immediate
+messages-db-1  | 2026-12-06 12:36:58.471 UTC [46] LOG:  checkpoint complete: wrote 925 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.038 s, sync=0.049 s, total=0.089 s; sync files=301, longest=0.007 s, average=0.001 s; distance=4256 kB, estimate=4256 kB; lsn=0/1915960, redo lsn=0/1915960
+identity-db-1  | 2026-12-06 12:36:58.473 UTC [46] LOG:  checkpoint complete: wrote 925 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.032 s, sync=0.057 s, total=0.091 s; sync files=301, longest=0.011 s, average=0.001 s; distance=4256 kB, estimate=4256 kB; lsn=0/1915960, redo lsn=0/1915960
+messages-db-1  | 2026-12-06 12:36:58.474 UTC [45] LOG:  database system is shut down
+school-db-1    | 2026-12-06 12:36:58.475 UTC [46] LOG:  checkpoint complete: wrote 925 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.036 s, sync=0.042 s, total=0.092 s; sync files=301, longest=0.001 s, average=0.001 s; distance=4256 kB, estimate=4256 kB; lsn=0/1915950, redo lsn=0/1915950
+identity-db-1  | 2026-12-06 12:36:58.475 UTC [45] LOG:  database system is shut down
+billing-db-1   | 2026-12-06 12:36:58.476 UTC [46] LOG:  checkpoint complete: wrote 925 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.035 s, sync=0.046 s, total=0.094 s; sync files=301, longest=0.002 s, average=0.001 s; distance=4256 kB, estimate=4256 kB; lsn=0/1915950, redo lsn=0/1915950
+school-db-1    | 2026-12-06 12:36:58.477 UTC [45] LOG:  database system is shut down
+billing-db-1   | 2026-12-06 12:36:58.479 UTC [45] LOG:  database system is shut down
+messages-db-1  |  done
+messages-db-1  | server stopped
+billing-db-1   |  done
+billing-db-1   | server stopped
+messages-db-1  | 
+messages-db-1  | PostgreSQL init process complete; ready for start up.
+messages-db-1  | 
+billing-db-1   | 
+billing-db-1   | PostgreSQL init process complete; ready for start up.
+billing-db-1   | 
+school-db-1    |  done
+school-db-1    | server stopped
+school-db-1    | 
+school-db-1    | PostgreSQL init process complete; ready for start up.
+school-db-1    | 
+school-db-1    | 2026-12-06 12:36:58.490 UTC [1] LOG:  starting PostgreSQL 17.10 (Debian 17.10-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+billing-db-1   | 2026-12-06 12:36:58.489 UTC [1] LOG:  starting PostgreSQL 17.10 (Debian 17.10-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+billing-db-1   | 2026-12-06 12:36:58.490 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+billing-db-1   | 2026-12-06 12:36:58.490 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+messages-db-1  | 2026-12-06 12:36:58.490 UTC [1] LOG:  starting PostgreSQL 17.10 (Debian 17.10-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+school-db-1    | 2026-12-06 12:36:58.490 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+school-db-1    | 2026-12-06 12:36:58.490 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+messages-db-1  | 2026-12-06 12:36:58.490 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+messages-db-1  | 2026-12-06 12:36:58.490 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+billing-db-1   | 2026-12-06 12:36:58.491 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+messages-db-1  | 2026-12-06 12:36:58.492 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+school-db-1    | 2026-12-06 12:36:58.492 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+billing-db-1   | 2026-12-06 12:36:58.494 UTC [61] LOG:  database system was shut down at 2026-12-06 12:36:58 UTC
+messages-db-1  | 2026-12-06 12:36:58.494 UTC [61] LOG:  database system was shut down at 2026-12-06 12:36:58 UTC
+school-db-1    | 2026-12-06 12:36:58.494 UTC [61] LOG:  database system was shut down at 2026-12-06 12:36:58 UTC
+billing-db-1   | 2026-12-06 12:36:58.496 UTC [1] LOG:  database system is ready to accept connections
+messages-db-1  | 2026-12-06 12:36:58.496 UTC [1] LOG:  database system is ready to accept connections
+school-db-1    | 2026-12-06 12:36:58.497 UTC [1] LOG:  database system is ready to accept connections
+identity-db-1  |  done
+identity-db-1  | server stopped
+identity-db-1  | 
+identity-db-1  | PostgreSQL init process complete; ready for start up.
+identity-db-1  | 
+identity-db-1  | 2026-12-06 12:36:58.587 UTC [1] LOG:  starting PostgreSQL 17.10 (Debian 17.10-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+identity-db-1  | 2026-12-06 12:36:58.587 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+identity-db-1  | 2026-12-06 12:36:58.587 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+identity-db-1  | 2026-12-06 12:36:58.594 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+identity-db-1  | 2026-12-06 12:36:58.601 UTC [61] LOG:  database system was shut down at 2026-12-06 12:36:58 UTC
+identity-db-1  | 2026-12-06 12:36:58.603 UTC [1] LOG:  database system is ready to accept connections
+ Container cj6bplain-billing-db-1 Healthy 
+ Container cj6bplain-billing-1 Starting 
+ Container cj6bplain-billing-1 Started 
+ Container cj6bplain-identity-db-1 Healthy 
+ Container cj6bplain-identity-1 Starting 
+ Container cj6bplain-school-db-1 Healthy 
+ Container cj6bplain-school-1 Starting 
+ Container cj6bplain-messages-db-1 Healthy 
+ Container cj6bplain-messages-1 Starting 
+ Container cj6bplain-messages-1 Started 
+ Container cj6bplain-school-1 Started 
+billing-1      | INFO:     Started server process [1]
+billing-1      | INFO:     Waiting for application startup.
+billing-1      | INFO:     Application startup complete.
+billing-1      | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+messages-1     | INFO:     Started server process [1]
+messages-1     | INFO:     Waiting for application startup.
+messages-1     | INFO:     Application startup complete.
+messages-1     | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+school-1       | INFO:     Started server process [1]
+school-1       | INFO:     Waiting for application startup.
+school-1       | INFO:     Application startup complete.
+school-1       | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+ Container cj6bplain-identity-1 Started 
+ Container cj6bplain-billing-1 Waiting 
+ Container cj6bplain-messages-1 Waiting 
+ Container cj6bplain-identity-1 Waiting 
+ Container cj6bplain-school-1 Waiting 
+ Container cj6bplain-identity-1 Waiting 
+ Container cj6bplain-school-1 Waiting 
+ Container cj6bplain-billing-1 Waiting 
+ Container cj6bplain-messages-1 Waiting 
+identity-1     | INFO:     Started server process [1]
+identity-1     | INFO:     Waiting for application startup.
+identity-1     | INFO:     Application startup complete.
+identity-1     | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+identity-1     | INFO:     127.0.0.1:34958 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:34974 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:34982 - "GET /health HTTP/1.1" 200 OK
+ Container cj6bplain-messages-1 Healthy 
+ Container cj6bplain-identity-1 Healthy 
+ Container cj6bplain-billing-1 Healthy 
+ Container cj6bplain-messages-1 Healthy 
+ Container cj6bplain-identity-1 Healthy 
+ Container cj6bplain-billing-1 Healthy 
+school-1       | INFO:     127.0.0.1:34988 - "GET /health HTTP/1.1" 200 OK
+ Container cj6bplain-school-1 Healthy 
+ Container cj6bplain-gateway-1 Starting 
+ Container cj6bplain-school-1 Healthy 
+ Container cj6bplain-backup-1 Starting 
+gateway-1      | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+gateway-1      | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+gateway-1      | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+gateway-1      | 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+gateway-1      | 10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf
+gateway-1      | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+gateway-1      | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+gateway-1      | 20-envsubst-on-templates.sh: Running envsubst on /etc/nginx/templates/default.conf.template to /etc/nginx/conf.d/default.conf
+gateway-1      | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+gateway-1      | /docker-entrypoint.sh: Configuration complete; ready for start up
+gateway-1      | 2026/12/06 12:37:08 [notice] 1#1: using the "epoll" event method
+gateway-1      | 2026/12/06 12:37:08 [notice] 1#1: nginx/1.28.3
+gateway-1      | 2026/12/06 12:37:08 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0) 
+gateway-1      | 2026/12/06 12:37:08 [notice] 1#1: OS: Linux 7.1.3-200.fc44.aarch64
+gateway-1      | 2026/12/06 12:37:08 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1048576:1048576
+gateway-1      | 2026/12/06 12:37:08 [notice] 1#1: start worker processes
+gateway-1      | 2026/12/06 12:37:08 [notice] 1#1: start worker process 32
+gateway-1      | 2026/12/06 12:37:08 [notice] 1#1: start worker process 33
+gateway-1      | 2026/12/06 12:37:08 [notice] 1#1: start worker process 34
+gateway-1      | 2026/12/06 12:37:08 [notice] 1#1: start worker process 35
+gateway-1      | 2026/12/06 12:37:08 [notice] 1#1: start worker process 36
+gateway-1      | 2026/12/06 12:37:08 [notice] 1#1: start worker process 37
+gateway-1      | 2026/12/06 12:37:08 [notice] 1#1: start worker process 38
+gateway-1      | 2026/12/06 12:37:08 [notice] 1#1: start worker process 39
+gateway-1      | 2026/12/06 12:37:08 [notice] 1#1: start worker process 40
+gateway-1      | 2026/12/06 12:37:08 [notice] 1#1: start worker process 41
+gateway-1      | 2026/12/06 12:37:08 [notice] 1#1: start worker process 42
+ Container cj6bplain-backup-1 Started 
+ Container cj6bplain-gateway-1 Started 
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:37:08 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+gateway-1      | 192.168.127.1 - - [06/Dec/2026:12:37:08 +0000] "GET / HTTP/1.1" 200 431 "-" "node" "-"
+backup-1       | backup made: 2026-12-06_133708
+identity-1     | INFO:     127.0.0.1:35004 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:48480 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:48494 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:37:13 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:48504 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:48508 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:48512 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:48518 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:37:19 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:48532 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:57266 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:57270 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:57272 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:37:25 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:57282 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:57288 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:57290 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:57292 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:37:31 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:57296 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:50420 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:50428 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:50442 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:37:37 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:50450 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:50464 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:50466 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:50476 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:37:43 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:50108 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:50112 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:50118 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:50128 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:37:49 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:50136 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:53298 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:53314 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:53326 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:37:55 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:53330 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:53336 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:53340 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:53356 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:38:00 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:53398 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:54086 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:54094 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:38:05 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:54152 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:54156 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:54162 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:54170 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:38:10 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:56472 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:56480 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:38:16 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:56532 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:56544 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:38:22 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:59960 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:59946 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:59972 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:59988 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:38:27 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:60010 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:60016 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:60028 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:60056 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:38:33 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:52564 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:52566 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:52576 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:52580 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:38:39 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:52612 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:52638 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:52652 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:52662 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:38:45 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:34176 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:34202 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:34222 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:34226 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:38:51 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:34266 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:34282 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:34290 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:46608 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:38:57 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:46638 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:46672 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:46682 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:46698 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:39:02 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:41974 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:41990 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:41994 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:41996 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:39:08 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:42056 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:42070 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:42758 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:42766 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:39:13 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:42774 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:42784 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:42824 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:39:18 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:42840 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:42856 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:36158 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:39:24 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:36166 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:36178 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:36216 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:39:30 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:36228 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:33742 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:33788 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:39:35 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:33798 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:33812 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:39:40 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:33858 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:38490 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:38504 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:39:46 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:38514 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:39:51 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:38558 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:50134 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:50146 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:39:57 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:50190 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:50202 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:50216 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:56566 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:40:03 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:56638 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:56644 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:56658 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:40:09 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:56690 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:56722 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:56732 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:55846 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:40:14 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:55904 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:55920 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:55922 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:55924 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:40:21 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:55948 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 192.168.127.1 - - [06/Dec/2026:12:40:21 +0000] "GET / HTTP/1.1" 200 431 "-" "curl/8.7.1" "-"
+gateway-1      | 192.168.127.1 - - [06/Dec/2026:12:40:22 +0000] "GET /api/health HTTP/1.1" 404 146 "-" "curl/8.7.1" "-"
+billing-1      | INFO:     127.0.0.1:60260 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:60272 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 192.168.127.1 - - [06/Dec/2026:12:40:24 +0000] "GET / HTTP/1.1" 200 431 "-" "curl/8.7.1" "-"
+identity-1     | INFO:     127.0.0.1:60276 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:40:26 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:60320 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 192.168.127.1 - - [06/Dec/2026:12:40:27 +0000] "GET /api/health HTTP/1.1" 404 146 "-" "curl/8.7.1" "-"
+gateway-1      | 192.168.127.1 - - [06/Dec/2026:12:40:27 +0000] "GET / HTTP/1.1" 200 431 "-" "curl/8.7.1" "-"
+gateway-1      | 192.168.127.1 - - [06/Dec/2026:12:40:27 +0000] "GET /api/public/prices HTTP/1.1" 404 146 "-" "curl/8.7.1" "-"
+gateway-1      | 192.168.127.1 - - [06/Dec/2026:12:40:28 +0000] "GET /office/password HTTP/1.1" 200 431 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+gateway-1      | 192.168.127.1 - - [06/Dec/2026:12:40:28 +0000] "GET /assets/index-BKLT9Mpl.css HTTP/1.1" 200 6167 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+gateway-1      | 192.168.127.1 - - [06/Dec/2026:12:40:28 +0000] "GET /assets/index-Ckj8yfKU.js HTTP/1.1" 200 410237 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+identity-1     | INFO:     192.168.127.1:0 - "GET /me HTTP/1.0" 401 Unauthorized
+gateway-1      | 192.168.127.1 - - [06/Dec/2026:12:40:28 +0000] "GET /api/identity/me HTTP/1.1" 401 47 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+school-1       | INFO:     127.0.0.1:60322 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:60326 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:60340 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:12:40:33 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:58120 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:58146 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:58148 - "GET /health HTTP/1.1" 200 OK
+identity-db-1  | 2026-12-06 12:40:36.177 UTC [1] LOG:  received fast shutdown request
+identity-db-1  | 2026-12-06 12:40:36.178 UTC [64] ERROR:  canceling statement due to user request
+identity-db-1  | 2026-12-06 12:40:36.179 UTC [1] LOG:  aborting any active transactions
+identity-db-1  | 2026-12-06 12:40:36.179 UTC [1] LOG:  background worker "logical replication launcher" (PID 64) exited with exit code 1
+identity-db-1  | 2026-12-06 12:40:36.179 UTC [73] FATAL:  terminating connection due to administrator command
+identity-db-1  | 2026-12-06 12:40:36.179 UTC [74] FATAL:  terminating connection due to administrator command
+billing-db-1   | 2026-12-06 12:40:36.180 UTC [1] LOG:  received fast shutdown request
+billing-db-1   | 2026-12-06 12:40:36.181 UTC [64] ERROR:  canceling statement due to user request
+billing-db-1   | 2026-12-06 12:40:36.182 UTC [1] LOG:  aborting any active transactions
+billing-db-1   | 2026-12-06 12:40:36.182 UTC [70] FATAL:  terminating connection due to administrator command
+billing-db-1   | 2026-12-06 12:40:36.182 UTC [71] FATAL:  terminating connection due to administrator command
+identity-db-1  | 2026-12-06 12:40:36.182 UTC [59] LOG:  shutting down
+identity-db-1  | 2026-12-06 12:40:36.183 UTC [59] LOG:  checkpoint starting: shutdown immediate
+messages-db-1  | 2026-12-06 12:40:36.185 UTC [1] LOG:  received fast shutdown request
+messages-db-1  | 2026-12-06 12:40:36.186 UTC [64] ERROR:  canceling statement due to user request
+messages-db-1  | 2026-12-06 12:40:36.188 UTC [1] LOG:  aborting any active transactions
+messages-db-1  | 2026-12-06 12:40:36.188 UTC [1] LOG:  background worker "logical replication launcher" (PID 64) exited with exit code 1
+messages-db-1  | 2026-12-06 12:40:36.188 UTC [71] FATAL:  terminating connection due to administrator command
+messages-db-1  | 2026-12-06 12:40:36.190 UTC [70] FATAL:  terminating connection due to administrator command
+gateway-1      | 2026/12/06 12:40:36 [notice] 1#1: signal 3 (SIGQUIT) received, shutting down
+gateway-1      | 2026/12/06 12:40:36 [notice] 32#32: signal 3 (SIGQUIT) received, shutting down
+gateway-1      | 2026/12/06 12:40:36 [notice] 32#32: gracefully shutting down
+gateway-1      | 2026/12/06 12:40:36 [notice] 32#32: exiting
+gateway-1      | 2026/12/06 12:40:36 [notice] 36#36: signal 3 (SIGQUIT) received, shutting down
+gateway-1      | 2026/12/06 12:40:36 [notice] 36#36: gracefully shutting down
+gateway-1      | 2026/12/06 12:40:36 [notice] 36#36: exiting
+gateway-1      | 2026/12/06 12:40:36 [notice] 35#35: signal 3 (SIGQUIT) received, shutting down
+gateway-1      | 2026/12/06 12:40:36 [notice] 42#42: gracefully shutting down
+gateway-1      | 2026/12/06 12:40:36 [notice] 35#35: gracefully shutting down
+gateway-1      | 2026/12/06 12:40:36 [notice] 32#32: exit
+gateway-1      | 2026/12/06 12:40:36 [notice] 36#36: exit
+gateway-1      | 2026/12/06 12:40:36 [notice] 38#38: signal 3 (SIGQUIT) received, shutting down
+gateway-1      | 2026/12/06 12:40:36 [notice] 38#38: gracefully shutting down
+gateway-1      | 2026/12/06 12:40:36 [notice] 38#38: exiting
+gateway-1      | 2026/12/06 12:40:36 [notice] 38#38: exit
+gateway-1      | 2026/12/06 12:40:36 [notice] 34#34: signal 3 (SIGQUIT) received, shutting down
+gateway-1      | 2026/12/06 12:40:36 [notice] 34#34: gracefully shutting down
+gateway-1      | 2026/12/06 12:40:36 [notice] 34#34: exiting
+gateway-1      | 2026/12/06 12:40:36 [notice] 34#34: exit
+gateway-1      | 2026/12/06 12:40:36 [notice] 42#42: signal 3 (SIGQUIT) received, shutting down
+gateway-1      | 2026/12/06 12:40:36 [notice] 42#42: exiting
+gateway-1      | 2026/12/06 12:40:36 [notice] 42#42: exit
+gateway-1      | 2026/12/06 12:40:36 [notice] 35#35: exiting
+gateway-1      | 2026/12/06 12:40:36 [notice] 35#35: exit
+gateway-1      | 2026/12/06 12:40:36 [notice] 39#39: signal 3 (SIGQUIT) received, shutting down
+billing-db-1   | 2026-12-06 12:40:36.190 UTC [1] LOG:  background worker "logical replication launcher" (PID 64) exited with exit code 1
+billing-db-1   | 2026-12-06 12:40:36.191 UTC [59] LOG:  shutting down
+billing-db-1   | 2026-12-06 12:40:36.194 UTC [59] LOG:  checkpoint starting: shutdown immediate
+gateway-1      | 2026/12/06 12:40:36 [notice] 39#39: gracefully shutting down
+gateway-1      | 2026/12/06 12:40:36 [notice] 39#39: exiting
+gateway-1      | 2026/12/06 12:40:36 [notice] 37#37: signal 3 (SIGQUIT) received, shutting down
+gateway-1      | 2026/12/06 12:40:36 [notice] 37#37: gracefully shutting down
+gateway-1      | 2026/12/06 12:40:36 [notice] 37#37: exiting
+gateway-1      | 2026/12/06 12:40:36 [notice] 37#37: exit
+gateway-1      | 2026/12/06 12:40:36 [notice] 39#39: exit
+gateway-1      | 2026/12/06 12:40:36 [notice] 33#33: signal 3 (SIGQUIT) received, shutting down
+gateway-1      | 2026/12/06 12:40:36 [notice] 33#33: gracefully shutting down
+gateway-1      | 2026/12/06 12:40:36 [notice] 33#33: exiting
+gateway-1      | 2026/12/06 12:40:36 [notice] 33#33: exit
+gateway-1      | 2026/12/06 12:40:36 [notice] 40#40: signal 3 (SIGQUIT) received, shutting down
+gateway-1      | 2026/12/06 12:40:36 [notice] 40#40: gracefully shutting down
+gateway-1      | 2026/12/06 12:40:36 [notice] 40#40: exiting
+gateway-1      | 2026/12/06 12:40:36 [notice] 40#40: exit
+gateway-1      | 2026/12/06 12:40:36 [notice] 41#41: signal 3 (SIGQUIT) received, shutting down
+gateway-1      | 2026/12/06 12:40:36 [notice] 41#41: gracefully shutting down
+gateway-1      | 2026/12/06 12:40:36 [notice] 41#41: exiting
+gateway-1      | 2026/12/06 12:40:36 [notice] 41#41: exit
+messages-db-1  | 2026-12-06 12:40:36.200 UTC [59] LOG:  shutting down
+billing-db-1   | 2026-12-06 12:40:36.206 UTC [247] FATAL:  the database system is shutting down
+gateway-1      | 2026/12/06 12:40:36 [notice] 1#1: signal 17 (SIGCHLD) received from 34
+gateway-1      | 2026/12/06 12:40:36 [notice] 1#1: worker process 32 exited with code 0
+gateway-1      | 2026/12/06 12:40:36 [notice] 1#1: worker process 34 exited with code 0
+gateway-1      | 2026/12/06 12:40:36 [notice] 1#1: signal 29 (SIGIO) received
+gateway-1      | 2026/12/06 12:40:36 [notice] 1#1: signal 17 (SIGCHLD) received from 38
+gateway-1      | 2026/12/06 12:40:36 [notice] 1#1: worker process 35 exited with code 0
+gateway-1      | 2026/12/06 12:40:36 [notice] 1#1: worker process 38 exited with code 0
+messages-db-1  | 2026-12-06 12:40:36.207 UTC [59] LOG:  checkpoint starting: shutdown immediate
+gateway-1      | 2026/12/06 12:40:36 [notice] 1#1: worker process 42 exited with code 0
+gateway-1      | 2026/12/06 12:40:36 [notice] 1#1: signal 29 (SIGIO) received
+gateway-1      | 2026/12/06 12:40:36 [notice] 1#1: signal 17 (SIGCHLD) received from 35
+gateway-1      | 2026/12/06 12:40:36 [notice] 1#1: worker process 36 exited with code 0
+gateway-1      | 2026/12/06 12:40:36 [notice] 1#1: signal 29 (SIGIO) received
+gateway-1      | 2026/12/06 12:40:36 [notice] 1#1: signal 17 (SIGCHLD) received from 36
+school-1       | INFO:     Shutting down
+gateway-1      | 2026/12/06 12:40:36 [notice] 1#1: signal 17 (SIGCHLD) received from 37
+gateway-1      | 2026/12/06 12:40:36 [notice] 1#1: worker process 37 exited with code 0
+gateway-1      | 2026/12/06 12:40:36 [notice] 1#1: signal 29 (SIGIO) received
+school-db-1    | 2026-12-06 12:40:36.215 UTC [1] LOG:  received smart shutdown request
+gateway-1      | 2026/12/06 12:40:36 [notice] 1#1: signal 17 (SIGCHLD) received from 33
+gateway-1      | 2026/12/06 12:40:36 [notice] 1#1: worker process 33 exited with code 0
+gateway-1      | 2026/12/06 12:40:36 [notice] 1#1: worker process 39 exited with code 0
+gateway-1      | 2026/12/06 12:40:36 [notice] 1#1: worker process 41 exited with code 0
+gateway-1      | 2026/12/06 12:40:36 [notice] 1#1: signal 15 (SIGTERM) received, exiting
+gateway-1      | 2026/12/06 12:40:36 [notice] 1#1: signal 17 (SIGCHLD) received from 40
+gateway-1      | 2026/12/06 12:40:36 [notice] 1#1: worker process 40 exited with code 0
+gateway-1      | 2026/12/06 12:40:36 [notice] 1#1: exit
+nats-1         | [1] 2026/12/06 12:40:36.218872 [INF] Trapped "terminated" signal
+school-db-1    | 2026-12-06 12:40:36.219 UTC [64] ERROR:  canceling statement due to user request
+school-db-1    | 2026-12-06 12:40:36.220 UTC [1] LOG:  received fast shutdown request
+unexpected EOF

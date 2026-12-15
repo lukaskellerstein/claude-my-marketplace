@@ -1,0 +1,26 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Families.tsx, line: 174, why: "the invoice status wording is written again as a nested ternary, apart from statusBadge in Money.tsx, and the two texts differ" }
+      - { file: src/pages/office/Instruments.tsx, line: 79, why: "the search for the running billing term repeats the one in Money.tsx Invoicing" }
+      - { file: src/pages/teacher/Teacher.tsx, line: 255, why: "the formatting of building opening hours is a copy of the one in School.tsx PlacesPage" }
+      - { file: src/pages/office/Instruments.tsx, line: 75, why: "the billing term shape is typed inline although Money.tsx declares BillingTerm for the same endpoint" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/pages/office/Money.tsx, line: 255, why: "one module holds invoicing, invoice list and detail, bank statement upload, payment matching, unpaid list and refunds" }
+      - { file: src/pages/office/School.tsx, line: 284, why: "one module holds teachers, school year and continuations, buildings and rooms, and group courses" }
+      - { file: src/pages/office/Families.tsx, line: 10, why: "a page imports the shared MessageLog component from another page, Messages" }
+      - { file: src/pages/office/Money.tsx, line: 10, why: "the Unpaid data type is taken from the Overview page and not from the shared types" }
+      - { file: src/App.tsx, line: 32, why: "the parent portal takes PriceList from a public page module, so pages depend on each other" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Applications.tsx, line: 168, why: "the name open means new, trial, waiting, declined here, while the open filter at line 260 means new, trial, offered, declined" }
+      - { file: src/pages/office/Instruments.tsx, line: 224, why: "the deposit cell is a chain of four nested conditions that mixes text and an action button" }
+      - { file: src/pages/office/Money.tsx, line: 41, why: "the issue action is defined inside a render callback, so the preview flow is nested several levels deep" }
+      - { file: src/pages/office/Messages.tsx, line: 59, why: "the audience is packed into a string key and split again in the effect, although it already exists as an object" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

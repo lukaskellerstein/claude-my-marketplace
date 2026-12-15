@@ -1,0 +1,1328 @@
+{
+  "judges": {
+    ".": [
+      {
+        "run": 1,
+        "file": "agents/judge-root-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "scripts/addtexts.py",
+                "line": 2,
+                "why": "a one-off developer helper that no script, config or README refers to; it looks left over from building the UI texts"
+              },
+              {
+                "file": "scripts/restore.sh",
+                "line": 12,
+                "why": "the list of four services is written again, apart from SERVICES in backup.sh, and the completeness check repeats the one in restore()"
+              },
+              {
+                "file": "scripts/check.sh",
+                "line": 3,
+                "why": "shell strictness differs between scripts: set -e here and in sample-data.sh, set -eu in check-k8s.sh and backup.sh, set -euo pipefail in restore.sh"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup/backup.sh",
+                "line": 69,
+                "why": "the restore step knows the services' outbox table and its sent_at column and re-queues events, so an event schema change also touches the backup script"
+              },
+              {
+                "file": "scripts/restore.sh",
+                "line": 13,
+                "why": "the outer script knows the file layout and naming of the copies that backup.sh owns"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup/backup.sh",
+                "line": 15,
+                "why": "connect builds variable names with eval and sets the global host as a hidden result that once and restore then read"
+              },
+              {
+                "file": "backup/backup.sh",
+                "line": 22,
+                "why": "the name then_ does not say that it is the cutoff time in epoch seconds"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup/backup.sh",
+                "line": 15,
+                "why": "a per-service DB_HOST override through eval that neither Compose nor the Kubernetes files set"
+              },
+              {
+                "file": "backup/backup.sh",
+                "line": 9,
+                "why": "KEEP_DAYS, like BACKUP_HOUR, is a setting that no deployment file sets; a fixed value would keep the behavior"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-root-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "scripts/addtexts.py",
+                "line": 2,
+                "why": "a one-off developer helper that no script or document of the project refers to, so it looks left over"
+              },
+              {
+                "file": "scripts/restore.sh",
+                "line": 12,
+                "why": "the list of the four services is written again here although backup.sh already holds it in SERVICES, and lines 26 and 34 repeat the names once more"
+              },
+              {
+                "file": "scripts/sample-data.sh",
+                "line": 4,
+                "why": "the scripts differ in strictness: set -e here and in check.sh, set -eu in check-k8s.sh and backup.sh, set -euo pipefail in restore.sh"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup/backup.sh",
+                "line": 69,
+                "why": "the generic database restore also rewrites the outbox table of the services to send events again, so it depends on their internal schema"
+              },
+              {
+                "file": "scripts/restore.sh",
+                "line": 13,
+                "why": "restore.sh relies on the dump file layout of backup.sh, and backup.sh prune in turn relies on the before-restore- name that restore.sh builds"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup/backup.sh",
+                "line": 15,
+                "why": "eval with escaped variable names sets the global host and PGPASSWORD as a side effect, which needs a second read"
+              },
+              {
+                "file": "backup/backup.sh",
+                "line": 22,
+                "why": "the name then_ says little about holding the cutoff time in seconds"
+              },
+              {
+                "file": "scripts/addtexts.py",
+                "line": 13,
+                "why": "a bare split of key, cs and en with no check, so a malformed line fails with only an unpacking error"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup/backup.sh",
+                "line": 15,
+                "why": "a per-service database host override with eval, while no compose or Kubernetes file sets any of these host variables"
+              },
+              {
+                "file": "backup/backup.sh",
+                "line": 9,
+                "why": "KEEP_DAYS is an option that nothing in the project sets"
+              },
+              {
+                "file": "scripts/addtexts.py",
+                "line": 9,
+                "why": "a separate script to add translation keys that could be edited directly in the two JSON files"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-root-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "scripts/addtexts.py",
+                "line": 2,
+                "why": "a one-off developer helper that no script, README or other file in the project refers to"
+              },
+              {
+                "file": "scripts/restore.sh",
+                "line": 12,
+                "why": "the list of the four services is written again here and on lines 26 and 34, although backup.sh already holds it in SERVICES"
+              },
+              {
+                "file": "backup/backup.sh",
+                "line": 16,
+                "why": "the default database passwords are repeated here although compose.yaml already passes the same defaults to the backup container"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup/backup.sh",
+                "line": 69,
+                "why": "the backup script knows the services' outbox table and its sent_at column and rewrites it, so a change to event storage must also change this script"
+              },
+              {
+                "file": "scripts/restore.sh",
+                "line": 32,
+                "why": "the restore script depends on where NATS keeps its data inside the container and deletes it directly"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup/backup.sh",
+                "line": 13,
+                "why": "connect does not connect; it sets the globals host and PGPASSWORD, which the callers then use without seeing them assigned"
+              },
+              {
+                "file": "backup/backup.sh",
+                "line": 15,
+                "why": "host and password are looked up through eval with built-up variable names, which needs a second read"
+              },
+              {
+                "file": "backup/backup.sh",
+                "line": 22,
+                "why": "the name then_ says little; it is the cutoff time in seconds"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup/backup.sh",
+                "line": 15,
+                "why": "a per-service host override that neither Compose nor the Kubernetes files ever set"
+              },
+              {
+                "file": "backup/backup.sh",
+                "line": 9,
+                "why": "KEEP_DAYS is a configurable option that no deployment file sets"
+              },
+              {
+                "file": "backup/backup.sh",
+                "line": 82,
+                "why": "BACKUP_HOUR is a configurable option that no deployment file sets"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      }
+    ],
+    "backend": [
+      {
+        "run": 1,
+        "file": "agents/judge-backend-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/joining.py",
+                "line": 146,
+                "why": "formats HH:MM by hand although school.times.text does it; the same copy is at joining.py 337, makeups.py 301 and attendance.py 149"
+              },
+              {
+                "file": "school/timetable.py",
+                "line": 176,
+                "why": "the lesson lengths (30, 45, 60) are written out again here, in joining.py and in makeups.py, although setup_api.INDIVIDUAL_MINUTES exists"
+              },
+              {
+                "file": "school/timetable_api.py",
+                "line": 194,
+                "why": "builds the held-places subquery again beside held_lesson_ids, differing only in the selected column"
+              },
+              {
+                "file": "school/timetable.py",
+                "line": 292,
+                "why": "joins first and last name by hand instead of using views.student_name"
+              },
+              {
+                "file": "school/sample.py",
+                "line": 40,
+                "why": "minutes() builds a time object only to turn it back into hour * 60 + minute"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "school/joining.py",
+                "line": 34,
+                "why": "a feature module imports make_place, PlaceIn and a hook list from the router module timetable_api, so rules depend on the HTTP layer"
+              },
+              {
+                "file": "billing/payments.py",
+                "line": 15,
+                "why": "payment rules import family_of and invoice_out from another router module"
+              },
+              {
+                "file": "school/makeups.py",
+                "line": 156,
+                "why": "wires itself into attendance by appending to global lists at import time, so behavior depends on which modules were imported"
+              },
+              {
+                "file": "billing/invoicing.py",
+                "line": 415,
+                "why": "registers new_charge into a mutable global list in handlers, while payments does the reverse into invoicing.ON_CANCEL"
+              },
+              {
+                "file": "school/setup_api.py",
+                "line": 252,
+                "why": "one module holds routes, validation rules, persistence and event publishing for rooms, years, courses, prices and teachers"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/attendance.py",
+                "line": 37,
+                "why": "untyped hook lists hide what runs on mark, cancel and restore; the reader has to search other modules"
+              },
+              {
+                "file": "school/timetable.py",
+                "line": 368,
+                "why": "calendar_changed nests loops over terms, slots, lessons, days and places with mixed conditions and needs a second read"
+              },
+              {
+                "file": "billing/invoicing.py",
+                "line": 134,
+                "why": "positive_lines computes the sibling discount and builds course, rent and deposit lines in one long body"
+              },
+              {
+                "file": "billing/invoicing.py",
+                "line": 399,
+                "why": "the list named new collects both place ids and charge ids and is only used as a yes or no"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/timetable.py",
+                "line": 35,
+                "why": "a plugin-style EXTRA_BOOKINGS registry serves a single caller, concerts, where a direct check would do"
+              },
+              {
+                "file": "billing/invoicing.py",
+                "line": 36,
+                "why": "a hook list with one subscriber adds indirection between cancel and the pay-back"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/setup_api.py",
+                "line": 64,
+                "why": "routes return dict[str, Any] without response models, so the FastAPI contract does not describe what the API returns"
+              },
+              {
+                "file": "school/joining.py",
+                "line": 230,
+                "why": "trial length minutes has no bounds, so zero or negative values are not rejected at the edge"
+              },
+              {
+                "file": "billing/invoicing.py",
+                "line": 269,
+                "why": "production code switches between the PostgreSQL and SQLite dialects although the defined database is PostgreSQL"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-backend-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "school/joining.py",
+                "line": 146,
+                "why": "the HH:MM format is written by hand although times.text does it; the copy repeats at line 337 and in attendance and makeups"
+              },
+              {
+                "file": "school/attendance.py",
+                "line": 149,
+                "why": "another hand-made copy of times.text"
+              },
+              {
+                "file": "school/makeups.py",
+                "line": 182,
+                "why": "the lesson lengths (30, 45, 60) are repeated as a literal although setup_api defines INDIVIDUAL_MINUTES"
+              },
+              {
+                "file": "school/timetable.py",
+                "line": 176,
+                "why": "same literal list of lesson lengths and the same unknown_length rule copied again"
+              },
+              {
+                "file": "school/concerts.py",
+                "line": 168,
+                "why": "concert.start is assigned again after the loop above has already set it from the same body"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "billing/invoicing.py",
+                "line": 415,
+                "why": "a module registers itself into a global hook list of the event handlers at import time, so behavior depends on which modules were imported"
+              },
+              {
+                "file": "school/makeups.py",
+                "line": 156,
+                "why": "make-up rules are wired into attendance through four mutable global lists filled as an import side effect"
+              },
+              {
+                "file": "school/joining.py",
+                "line": 34,
+                "why": "a router module imports domain logic and a hook list from another router module, timetable_api"
+              },
+              {
+                "file": "school/sample.py",
+                "line": 118,
+                "why": "reaches the Closure model through the setup_api router module instead of school.models"
+              },
+              {
+                "file": "school/setup_api.py",
+                "line": 252,
+                "why": "one module holds HTTP routes, validation rules, persistence and event publishing for rooms, years, courses, prices and teachers"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/attendance.py",
+                "line": 154,
+                "why": "what happens after a cancellation cannot be followed from here; the reader must search for whoever appended to the hook list"
+              },
+              {
+                "file": "school/timetable.py",
+                "line": 368,
+                "why": "calendar_changed nests loops and conditions five deep, removing, adding and announcing in one function"
+              },
+              {
+                "file": "school/sample.py",
+                "line": 136,
+                "why": "a nested conditional expression picks the buildings of a teacher and needs a second read"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "billing/invoicing.py",
+                "line": 36,
+                "why": "a hook list with a single subscriber stands in for a direct call between two billing modules"
+              },
+              {
+                "file": "school/timetable.py",
+                "line": 35,
+                "why": "a list of booking callbacks with a custom type exists for one caller, concerts"
+              },
+              {
+                "file": "school/sample.py",
+                "line": 40,
+                "why": "minutes builds a time object only to read hour and minute back out of it"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/setup_api.py",
+                "line": 64,
+                "why": "routes return untyped dicts with no response models, so the FastAPI contract does not describe what the API returns"
+              },
+              {
+                "file": "billing/invoicing.py",
+                "line": 269,
+                "why": "production code branches between the PostgreSQL and SQLite dialects, although the defined database is PostgreSQL"
+              },
+              {
+                "file": "school/joining.py",
+                "line": 230,
+                "why": "TrialIn.minutes has no bounds, so the length of a lesson is not checked at the edge"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-backend-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/joining.py",
+                "line": 146,
+                "why": "formats HH:MM by hand although times.text does it; the same copy is at line 337, in makeups.py and in attendance.py"
+              },
+              {
+                "file": "school/joining.py",
+                "line": 70,
+                "why": "the lesson lengths (30, 45, 60) are written again, also in makeups.py and timetable.py, although setup_api has INDIVIDUAL_MINUTES"
+              },
+              {
+                "file": "school/makeups.py",
+                "line": 312,
+                "why": "module style differs: long argument lines and packed calls here and in billing, one argument per line in setup_api"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "school/setup_api.py",
+                "line": 173,
+                "why": "one module holds request models, routes and the domain rules for years, courses, prices and teachers, which sample data calls directly"
+              },
+              {
+                "file": "school/joining.py",
+                "line": 34,
+                "why": "a route module takes domain functions (make_place, slot_out) and a hook list from another route module"
+              },
+              {
+                "file": "billing/invoicing.py",
+                "line": 415,
+                "why": "behaviour is wired by appending to a global list of another module as an import side effect, so it depends on what was imported"
+              },
+              {
+                "file": "school/makeups.py",
+                "line": 186,
+                "why": "make-up booking uses term_of from the applications module to find a term and check closures, a calendar rule placed in the wrong unit"
+              },
+              {
+                "file": "school/attendance.py",
+                "line": 285,
+                "why": "the event handler for a closed pay month lives in the module for marks and cancellations"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/attendance.py",
+                "line": 90,
+                "why": "what happens after a mark is not visible here; the reader must search for who appends to the hook list"
+              },
+              {
+                "file": "school/concerts.py",
+                "line": 168,
+                "why": "start is assigned again right after the loop set it, with no word that model_dump turned it into text"
+              },
+              {
+                "file": "school/sample.py",
+                "line": 136,
+                "why": "a nested conditional expression chooses the buildings and takes a second read"
+              },
+              {
+                "file": "school/sample.py",
+                "line": 118,
+                "why": "the Closure model is reached through setup_api, which only imports it"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "billing/invoicing.py",
+                "line": 36,
+                "why": "a hook list with a single listener adds indirection where a direct call would do"
+              },
+              {
+                "file": "school/timetable.py",
+                "line": 35,
+                "why": "a registry of extra bookings exists for one user, concerts"
+              },
+              {
+                "file": "school/makeups.py",
+                "line": 40,
+                "why": "course_of is a one-line wrapper over found that adds nothing"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "billing/invoicing.py",
+                "line": 269,
+                "why": "production code branches to a SQLite dialect although the defined database is PostgreSQL"
+              },
+              {
+                "file": "school/setup_api.py",
+                "line": 64,
+                "why": "routes return untyped dicts with no response models, so the FastAPI contract does not describe the responses"
+              },
+              {
+                "file": "school/timetable_api.py",
+                "line": 29,
+                "why": "weekday has no bounds in the request model, unlike Hours in setup_api, so input is not fully checked at the edge"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "web": [
+      {
+        "run": 1,
+        "file": "agents/judge-web-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/staff/Concerts.tsx",
+                "line": 24,
+                "why": "the mapping of buildings to room options is copied here, in staff/Timetable.tsx and in staff/Makeups.tsx"
+              },
+              {
+                "file": "src/pages/Accounts.tsx",
+                "line": 46,
+                "why": "builds its own table, form and loading by hand although ui.tsx has Table, Form and useData for every screen"
+              },
+              {
+                "file": "src/errors.ts",
+                "line": 5,
+                "why": "a second translation of API errors to text keys, next to useErrorText in ui.tsx with different fallback rules"
+              },
+              {
+                "file": "src/staff/pages.tsx",
+                "line": 32,
+                "why": "menu labels and most staff screens hard-code Czech text while App, Login and Accounts use translation keys"
+              },
+              {
+                "file": "src/staff/Concerts.tsx",
+                "line": 25,
+                "why": "builds the list of students with names again although staff/Timetable.tsx has studentOptions for the same"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/staff/Numbers.tsx",
+                "line": 5,
+                "why": "shared helpers live inside other screens, so this screen imports from the Instruments, Invoices and Pay screens"
+              },
+              {
+                "file": "src/staff/Applications.tsx",
+                "line": 6,
+                "why": "the Applications screen depends on the Timetable screen for its form fields, request body and Slot type"
+              },
+              {
+                "file": "src/staff/Timetable.tsx",
+                "line": 48,
+                "why": "one component shows the week, moves and cancels lessons, places students, creates groups and ends places"
+              },
+              {
+                "file": "src/parent/Invoices.tsx",
+                "line": 6,
+                "why": "the date formatting hook that many parent pages need is owned by the Lessons page"
+              },
+              {
+                "file": "src/parent/Family.tsx",
+                "line": 4,
+                "why": "a parent page takes its Family type from the staff Families screen"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/staff/Instruments.tsx",
+                "line": 34,
+                "why": "table rows are built as long positional arrays with nested buttons, selects and requests inline, which needs a second read"
+              },
+              {
+                "file": "src/staff/Timetable.tsx",
+                "line": 114,
+                "why": "a filter, a map and a conditional spread are chained inside a JSX prop to derive the fields of the new group form"
+              },
+              {
+                "file": "src/staff/Applications.tsx",
+                "line": 59,
+                "why": "a nested ternary inside a map on one long line presets two form fields"
+              },
+              {
+                "file": "src/staff/Payments.tsx",
+                "line": 38,
+                "why": "the name note holds the import result message here, while note in Sort above is the text the user types"
+              },
+              {
+                "file": "src/staff/Payments.tsx",
+                "line": 42,
+                "why": "the function named load uploads and imports a bank statement"
+              },
+              {
+                "file": "src/staff/Setup.tsx",
+                "line": 55,
+                "why": "the rule that merges opening hours for a range of days is written inside the form submit handler with names kept, days and d"
+              }
+            ]
+          },
+          "simple": {
+            "level": 5,
+            "reasons": []
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/ui.tsx",
+                "line": 132,
+                "why": "table rows are keyed by index although cells hold stateful components such as Sort and Act, so state can move to another row after a reload"
+              },
+              {
+                "file": "src/parent/ParentArea.tsx",
+                "line": 73,
+                "why": "the effect leaves setLanguage out of its dependency list and explains it only with a comment"
+              },
+              {
+                "file": "src/pages/Accounts.tsx",
+                "line": 16,
+                "why": "useCallback uses fail, which is made anew on every render, and does not list it as a dependency"
+              },
+              {
+                "file": "src/staff/Instruments.tsx",
+                "line": 41,
+                "why": "a request started from onChange has no rejection handler, so a failed renewal is silent"
+              },
+              {
+                "file": "src/ui.tsx",
+                "line": 12,
+                "why": "a failed load only sets data to undefined, so a screen shows nothing and no error state"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-web-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/staff/Makeups.tsx",
+                "line": 12,
+                "why": "the room options list is built by the same expression as in staff/Timetable.tsx and staff/Concerts.tsx"
+              },
+              {
+                "file": "src/staff/Concerts.tsx",
+                "line": 25,
+                "why": "builds student names from families again although studentOptions in Timetable.tsx already does it"
+              },
+              {
+                "file": "src/errors.ts",
+                "line": 5,
+                "why": "a second way to turn an API error into a message, beside useErrorText in ui.tsx"
+              },
+              {
+                "file": "src/pages/Accounts.tsx",
+                "line": 46,
+                "why": "hand-built table, loading and form where every other screen uses Table, useData and Form"
+              },
+              {
+                "file": "src/staff/pages.tsx",
+                "line": 32,
+                "why": "staff texts are hard-coded Czech literals while Accounts and Login take staff texts from the locale files, two styles"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/staff/Timetable.tsx",
+                "line": 21,
+                "why": "a screen file also exports the shared data hook, request body builder and option builder that Applications.tsx imports"
+              },
+              {
+                "file": "src/parent/Lessons.tsx",
+                "line": 7,
+                "why": "the shared date formatter useDates lives in one screen and five other parent screens depend on that screen"
+              },
+              {
+                "file": "src/parent/Family.tsx",
+                "line": 4,
+                "why": "the parent area takes its Family type from a staff screen component"
+              },
+              {
+                "file": "src/staff/Instruments.tsx",
+                "line": 12,
+                "why": "the instruments screen owns the billing Term type and options used by the Invoices and Numbers screens"
+              },
+              {
+                "file": "src/staff/Timetable.tsx",
+                "line": 48,
+                "why": "one component does the week view and filters, lesson cancel and move, placing, group creation and the term places list"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/staff/Concerts.tsx",
+                "line": 33,
+                "why": "table rows hold multi-line JSX with async confirm flows inside an array literal, needs a second read"
+              },
+              {
+                "file": "src/staff/Invoices.tsx",
+                "line": 49,
+                "why": "one rows expression of about fourteen lines mixes formatting, links, conditions and API calls"
+              },
+              {
+                "file": "src/staff/Timetable.tsx",
+                "line": 114,
+                "why": "form fields are derived by filter and map with a nested spread ternary inline in the JSX"
+              },
+              {
+                "file": "src/staff/Payments.tsx",
+                "line": 38,
+                "why": "the name note holds the import result here, while note in Sort is the user's text for closing a row"
+              },
+              {
+                "file": "src/staff/Applications.tsx",
+                "line": 59,
+                "why": "a chained ternary on one line overrides field values by name"
+              }
+            ]
+          },
+          "simple": {
+            "level": 5,
+            "reasons": []
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/parent/ParentArea.tsx",
+                "line": 73,
+                "why": "an effect uses setLanguage with an empty dependency list, against the React rule for effect dependencies"
+              },
+              {
+                "file": "src/staff/Concerts.tsx",
+                "line": 58,
+                "why": "form values are forced into Item with a double cast through unknown, which drops TypeScript checking"
+              },
+              {
+                "file": "src/parent/Lessons.tsx",
+                "line": 21,
+                "why": "translation keys are built from server strings and cast to Key, so a missing key is not caught by the types"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-web-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/staff/Concerts.tsx",
+                "line": 24,
+                "why": "the room options list is copied here, in Makeups.tsx and in Timetable.tsx"
+              },
+              {
+                "file": "src/errors.ts",
+                "line": 5,
+                "why": "a second way to turn an API error into a text, next to useErrorText in ui.tsx"
+              },
+              {
+                "file": "src/pages/Accounts.tsx",
+                "line": 46,
+                "why": "a hand-built table and form although every other list screen uses the shared Table and Form"
+              },
+              {
+                "file": "src/staff/pages.tsx",
+                "line": 32,
+                "why": "staff texts are hard-coded Czech here and in most screens, while Login and Accounts use staff.* translation keys"
+              },
+              {
+                "file": "src/ui.tsx",
+                "line": 33,
+                "why": "the password field type of the shared Form is used by no caller"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/staff/Timetable.tsx",
+                "line": 48,
+                "why": "one component shows the week, edits a lesson, places students, creates groups and ends places"
+              },
+              {
+                "file": "src/staff/Numbers.tsx",
+                "line": 5,
+                "why": "the overview screen takes billingTerms, czk and lastMonth from three other screen modules"
+              },
+              {
+                "file": "src/staff/Applications.tsx",
+                "line": 6,
+                "why": "depends on the Timetable screen module for slotBody, useChoices and the Slot type"
+              },
+              {
+                "file": "src/parent/Family.tsx",
+                "line": 4,
+                "why": "the parent area takes its Family type from the staff Families screen"
+              },
+              {
+                "file": "src/parent/Reenrolment.tsx",
+                "line": 5,
+                "why": "the shared date hook useDates lives inside the Lessons screen and other parent screens import it from there"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/parent/Lessons.tsx",
+                "line": 36,
+                "why": "one row expression packs date, course kind, students, room, status and marks into dense nested ternaries"
+              },
+              {
+                "file": "src/staff/Invoices.tsx",
+                "line": 49,
+                "why": "a whole table row with details, links and three actions with async handlers is written inline in one map"
+              },
+              {
+                "file": "src/staff/Timetable.tsx",
+                "line": 114,
+                "why": "the form fields are filtered and rewritten in a chained one-liner that needs a second read"
+              },
+              {
+                "file": "src/staff/Applications.tsx",
+                "line": 59,
+                "why": "a nested ternary inside map overrides field values by name on one long line"
+              },
+              {
+                "file": "src/staff/Payments.tsx",
+                "line": 38,
+                "why": "the state called note holds the import result message here, while note in Sort is a user-typed note"
+              }
+            ]
+          },
+          "simple": {
+            "level": 5,
+            "reasons": []
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/parent/ParentArea.tsx",
+                "line": 73,
+                "why": "an effect leaves out its setLanguage dependency and relies on a comment instead"
+              },
+              {
+                "file": "src/ui.tsx",
+                "line": 12,
+                "why": "the load hook drops every request error, so a screen cannot show a failed load state"
+              },
+              {
+                "file": "src/staff/Concerts.tsx",
+                "line": 58,
+                "why": "form values are forced into the Item type through unknown, bypassing TypeScript checks"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "S1-1",
+      "severity": "P1",
+      "kind": "security",
+      "title": "A parent can mark their own invoice paid with the answer \"success\"",
+      "file": "backend/billing/payments.py",
+      "line": 125,
+      "when": "a signed-in parent POSTs /my/invoices/{id}/card, then POSTs /my/card/{payment_id} with body {\"answer\":\"success\"}; the default provider in billing/cards.py is FakeCardProvider and nothing switches it off in production",
+      "effect": "the invoice becomes paid with no money received, and the family is unblocked",
+      "unit": ".",
+      "source": "slice-1"
+    },
+    {
+      "id": "S1-2",
+      "severity": "P2",
+      "kind": "slow",
+      "title": "Every matched bank row rescans all families and all overdue invoices",
+      "file": "backend/billing/payments.py",
+      "line": 54,
+      "when": "an office user imports a bank statement with many rows that match invoices, in a school with many families; match() calls mark_paid(), which calls update_blocks(), which flushes, queries overdue invoices and loops over every Family for each row",
+      "effect": "import time grows with rows times families, so 100 times the data costs about 10000 times the time",
+      "unit": ".",
+      "source": "slice-1"
+    },
+    {
+      "id": "S1-3",
+      "severity": "P2",
+      "kind": "slow",
+      "title": "Each rental in the lists scans every family to find the student",
+      "file": "backend/billing/instruments.py",
+      "line": 57,
+      "when": "office opens GET /rentals or GET /instruments; for each rental or open rental, rental_out calls student_of, which loads every Family row with its JSON students and loops over them",
+      "effect": "cost grows with rentals times families, so 100 times the data costs about 10000 times the time",
+      "unit": ".",
+      "source": "slice-1"
+    },
+    {
+      "id": "S1-4",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "A missing price in an event handler makes the billing consumer retry forever",
+      "file": "backend/billing/invoicing.py",
+      "line": 395,
+      "when": "a family has a draft invoice for a term and no issued term invoice, then a place.saved event arrives for an active place whose price group and minutes have no Price row; new_charge calls make_draft in the has_draft branch without catching PriceMissing",
+      "effect": "the handler raises, the message is nak'd and redelivered every 5 s, and with max_ack_pending=1 no later event (families, lessons, places) is processed in billing",
+      "unit": ".",
+      "source": "slice-1"
+    },
+    {
+      "id": "S2-1",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "Reporting a teacher ill over a range with a closed month fails the whole request",
+      "file": "backend/school/attendance.py",
+      "line": 231,
+      "when": "the office posts /teachers/{id}/ill with a range that includes a planned lesson with students in an already closed month (for example a back-dated report that starts before the month was closed)",
+      "effect": "cancel_lesson raises month_closed (HTTP error) from inside the loop, nothing is committed, and none of the teacher's later lessons in the range are cancelled or announced to the families",
+      "unit": ".",
+      "source": "slice-2"
+    },
+    {
+      "id": "S3-1",
+      "severity": "P2",
+      "kind": "slow",
+      "title": "Every clash check loads all lessons of the school on those dates, so a re-enrolment round is quadratic",
+      "file": "backend/school/timetable.py",
+      "line": 119,
+      "when": "office opens a re-enrolment round (POST /reenrolment) for a term with N active places; each place calls join_slot, which calls check_clashes once per lesson of the slot, and each call selects every planned lesson of all teachers and rooms on that date",
+      "effect": "lessons per date grow with N and the number of calls grows with N, so the round costs about N squared; 100 times the students costs about 10000 times the time and one request holds the whole school",
+      "unit": ".",
+      "source": "slice-3"
+    },
+    {
+      "id": "S3-2",
+      "severity": "P2",
+      "kind": "slow",
+      "title": "A new group time is checked for student clashes on dates before the student starts",
+      "file": "backend/school/timetable_api.py",
+      "line": 56,
+      "when": "office posts /places with a new group slot and a start_date in mid-term, for a student who had another lesson at the same weekday and time in earlier weeks of the term (now ended)",
+      "effect": "new_slot gets the student id and checks all term dates from term.start, so it fails with student_busy for a past clash that no longer matters and the place cannot be made",
+      "unit": ".",
+      "source": "slice-3"
+    },
+    {
+      "id": "S3-3",
+      "severity": "P2",
+      "kind": "slow",
+      "title": "Teacher student list scans all rows once per student",
+      "file": "backend/school/personal.py",
+      "line": 64,
+      "when": "a teacher calls GET /my/students; the notes list of each student is built by looping over every row of all the teacher's lessons",
+      "effect": "students times lesson rows grows quadratically as the teacher's history grows (rows are not limited by date), so the page gets very slow",
+      "unit": ".",
+      "source": "slice-3"
+    },
+    {
+      "id": "S3-4",
+      "severity": "P2",
+      "kind": "slow",
+      "title": "Lesson list does several queries for each lesson",
+      "file": "backend/school/views.py",
+      "line": 33,
+      "when": "GET /timetable, /my/lessons or /places/{id}/lessons returns many lessons; one students query is run for every lesson and the row lookups (room, course, teacher, building) add more on a cold session",
+      "effect": "a week or a six-week range of the whole school costs thousands of queries per request",
+      "unit": ".",
+      "source": "slice-3"
+    },
+    {
+      "id": "S4-1",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "Table keys rows by index, so row state carries over to the next row",
+      "file": "web/src/ui.tsx",
+      "line": 132,
+      "when": "in staff Platby, pick an invoice and tick \"uznat jako zaplacenou i při menší částce\" on the first open bank row, then press Přiřadit",
+      "effect": "the row is removed, the next bank row takes its place at index 0 and keeps the old invoice and the settle tick, so one click can mark the wrong invoice paid with a smaller amount",
+      "unit": ".",
+      "source": "slice-4"
+    },
+    {
+      "id": "S4-2",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "UTC date used as today, wrong between local midnight and 01:00/02:00",
+      "file": "web/src/staff/Timetable.tsx",
+      "line": 138,
+      "when": "the office presses \"Ukončit ode dneška\" in Rozvrh between 00:00 and 02:00 Prague time",
+      "effect": "end_date is yesterday's date, so the place ends a day early; the week shown in Rozvrh and Přehledy and the parent excuse button (Lessons.tsx:17) use the same UTC date",
+      "unit": ".",
+      "source": "slice-4"
+    },
+    {
+      "id": "S4-3",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "Reloading a parent page sends the parent back to the start page",
+      "file": "web/src/parent/ParentArea.tsx",
+      "line": 103,
+      "when": "a signed-in parent opens /parent/invoices (reload or bookmark) and the session check is still running",
+      "effect": "signed-in routes are not registered until identity/me answers, so the catch-all redirects to /parent and the deep link is lost",
+      "unit": ".",
+      "source": "slice-4"
+    }
+  ],
+  "shown": [
+    {
+      "id": "S1-1",
+      "severity": "P1",
+      "title": "A parent can mark their own invoice paid with the answer \"success\"",
+      "file": "backend/billing/payments.py",
+      "line": 125,
+      "how": "a parent POSTs /my/card/{id} with answer \"success\" and the 7800 CZK invoice goes issued to paid with no money received",
+      "evidence": "evidence/defects/S1-1.txt"
+    },
+    {
+      "id": "S1-2",
+      "severity": "P2",
+      "title": "Every matched bank row rescans all families and all overdue invoices",
+      "file": "backend/billing/payments.py",
+      "line": 54,
+      "how": "bank import of 100 matching rows with 10000 families takes seconds (10 rows and 100 families take milliseconds), each row rescans all families",
+      "evidence": "evidence/defects/S1-2.txt"
+    },
+    {
+      "id": "S1-3",
+      "severity": "P2",
+      "title": "Each rental in the lists scans every family to find the student",
+      "file": "backend/billing/instruments.py",
+      "line": 57,
+      "how": "GET /rentals with 100 rentals and 10000 families takes over 10 s against 0.02 s for 10 and 100",
+      "evidence": "evidence/defects/S1-3.txt"
+    },
+    {
+      "id": "S1-4",
+      "severity": "P2",
+      "title": "A missing price in an event handler makes the billing consumer retry forever",
+      "file": "backend/billing/invoicing.py",
+      "line": 395,
+      "how": "a place.saved with no price row for a family that has only a draft invoice raises PriceMissing on every delivery and a later family event is never applied",
+      "evidence": "evidence/defects/S1-4.txt"
+    },
+    {
+      "id": "S2-1",
+      "severity": "P2",
+      "title": "Reporting a teacher ill over a range with a closed month fails the whole request",
+      "file": "backend/school/attendance.py",
+      "line": 231,
+      "how": "with Sept closed, an ill report 2026-09-28..2026-10-12 returns month_closed; the October lessons stay planned and no family is told",
+      "evidence": "evidence/defects/S2-1.txt"
+    },
+    {
+      "id": "S3-2",
+      "severity": "P2",
+      "title": "A new group time is checked for student clashes on dates before the student starts",
+      "file": "backend/school/timetable_api.py",
+      "line": 56,
+      "how": "new group slot Monday 14:00 posted for a student whose earlier Monday 14:00 place ended in October gets 422 student_busy from her September lessons, before the start date",
+      "evidence": "evidence/defects/S3-2.txt"
+    },
+    {
+      "id": "S3-4",
+      "severity": "P2",
+      "title": "Lesson list does several queries for each lesson",
+      "file": "backend/school/views.py",
+      "line": 33,
+      "how": "queries per request grow with each lesson (20 lessons 63 queries, 160 lessons 642 queries; teacher 6-week range 256 lessons 772 queries); linear N+1, still fast in wall time at this size",
+      "evidence": "evidence/defects/S3-4.txt"
+    },
+    {
+      "id": "S4-1",
+      "severity": "P2",
+      "title": "Table keys rows by index, so row state carries over to the next row",
+      "file": "web/src/ui.tsx",
+      "line": 132,
+      "how": "component test of Payments with mocked API; after assigning row B1 (invoice INV1, settle ticked) the next row B2 shows INV1 and settle checked",
+      "evidence": "evidence/defects/S4-1.txt"
+    },
+    {
+      "id": "S4-2",
+      "severity": "P2",
+      "title": "UTC date used as today, wrong between local midnight and 01:00/02:00",
+      "file": "web/src/staff/Timetable.tsx",
+      "line": 138,
+      "how": "at 00:30 Prague time on 7 Dec the code's new Date().toISOString().slice(0,10) gives 2026-12-06",
+      "evidence": "evidence/defects/S4-2.txt"
+    },
+    {
+      "id": "S4-3",
+      "severity": "P2",
+      "title": "Reloading a parent page sends the parent back to the start page",
+      "file": "web/src/parent/ParentArea.tsx",
+      "line": 103,
+      "how": "ParentArea rendered at /parent/invoices with a signed-in parent navigates to /parent once identity/me answers late",
+      "evidence": "evidence/defects/S4-3.txt"
+    }
+  ],
+  "notShown": [
+    "S3-1",
+    "S3-3"
+  ],
+  "rerun": [],
+  "notes": [],
+  "docsJudge": {
+    "ok": true,
+    "dropped": 0,
+    "lines": {
+      "truth": {
+        "level": 4,
+        "reasons": [
+          {
+            "doc": "README.md",
+            "doc_line": 72,
+            "code": "backend/billing/handlers.py",
+            "code_line": 49,
+            "why": "README says sending the February invoices after 31 January puts the money back on them, but drafts made two weeks earlier are not rebuilt when money back is recorded and sending issues them unchanged (backend/billing/invoice_api.py:59); the office would have to prepare drafts again, which README does not say"
+          },
+          {
+            "doc": "README.md",
+            "doc_line": 56,
+            "code": "web/src/staff/pages.tsx",
+            "code_line": 51,
+            "why": "README puts teacher accounts under Učebny and Učitelé, but accounts are made on the separate Účty page and Učitelé has no account form"
+          },
+          {
+            "doc": "README.md",
+            "doc_line": 90,
+            "code": "backup/backup.sh",
+            "code_line": 29,
+            "why": "README says copies older than 30 days are removed, but pruning only matches dated and before-restore folders, so the manual-copy that README tells the reader to make is kept for ever"
+          }
+        ]
+      },
+      "architecture": {
+        "level": 2,
+        "reasons": [
+          {
+            "doc": "README.md",
+            "doc_line": 5,
+            "code": "compose.yaml",
+            "code_line": 29,
+            "why": "no doc names the parts and how they connect: web, gateway, the four services, their databases and NATS events are never described; README only mentions some of them in passing"
+          }
+        ]
+      },
+      "history": {
+        "level": 4,
+        "reasons": [
+          {
+            "doc": "specs/009-make-up-lessons.md",
+            "doc_line": 37,
+            "code": "backend/billing/handlers.py",
+            "code_line": 49,
+            "why": "D5 says the office can send the term 2 invoices after 31 January to have the money back on them, but existing drafts are not rebuilt, so sending them leaves it off"
+          },
+          {
+            "doc": "specs/017-backups-running.md",
+            "doc_line": 19,
+            "code": "backup/backup.sh",
+            "code_line": 29,
+            "why": "A1 says copies older than 30 days are removed, but a copy made with a custom name is never pruned"
+          }
+        ]
+      }
+    }
+  }
+}

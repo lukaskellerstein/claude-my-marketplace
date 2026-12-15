@@ -1,0 +1,6 @@
+Command: pytest evidence/defects/h/test_perf.py::test_bank  (N families, N issued invoices, one statement of N matching rows via POST /bank/import)
+Timings:
+BANK n_rows=n_families=20   seconds=0.02
+BANK n_rows=n_families=200  seconds=0.28
+BANK n_rows=n_families=2000 seconds=20.18
+Why wrong: 10x the data costs ~72x the time (200 -> 2000), i.e. quadratic: every matched row runs update_blocks over all invoices and families.

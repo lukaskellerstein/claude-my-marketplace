@@ -1,0 +1,4 @@
+Test: render <Pay director/> and read the rate inputs (helper: evidence/helpers/s42.helper.tsx)
+group input required = true ; individual input required = true
+     28|   console.log("group input required =", g.required, "; individual inpu…
+WRONG: both number inputs have required=true, so the browser blocks the form when only the individual rate is filled, though the rates table shows a missing rate (—) as allowed and the API returns null for it.

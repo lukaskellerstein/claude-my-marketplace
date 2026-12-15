@@ -1,0 +1,26 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/features/office/timetable/Timetable.tsx, line: 139, why: "teacher select field repeated instead of reusing the one in the when list" }
+      - { file: src/components/Crud.tsx, line: 74, why: "prefill logic repeats the shown and initial value conversion" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/features/office/timetable/Timetable.tsx, line: 49, why: "one 109 line component holds filters, lesson moves, groups, cancel days and enrolments" }
+      - { file: src/features/office/timetable/Timetable.tsx, line: 7, why: "imports a hook from another feature screen (Setup) instead of a shared module" }
+      - { file: src/components/Crud.tsx, line: 54, why: "generic component also owns the confirm dialog and save logic" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: src/components/ui.tsx, line: 85, why: "nested ternaries inside JSX for field types" }
+      - { file: src/components/Crud.tsx, line: 15, why: "dense nested conditional that decides empty value" }
+      - { file: src/features/office/timetable/Timetable.tsx, line: 81, why: "long one line mutations with mixed concerns" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/components/Crud.tsx, line: 44, why: "warn option and round counter add machinery beyond a plain form" }
+  technologies:
+    level: 5
+    reasons: []

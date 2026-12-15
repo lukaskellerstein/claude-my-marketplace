@@ -1,0 +1,11 @@
+commands:
+  install: null
+  start: { cmd: docker compose up -d, file: README.md, line: 16, url: 'http://localhost:8080' }
+  test: { cmd: ./songthrush test, file: README.md, line: 174 }
+lines:
+  truth:
+    level: 4
+    reasons:
+      - { doc: docs/superpowers/plans/2026-12-07-summer-course.md, doc_line: 43, code: backend/tests/test_school_summer.py, code_line: 1, why: "plan names backend/tests/test_summer.py, which does not exist; tests are test_school_summer.py and test_summer_money.py" }
+  architecture: { level: 5, reasons: [] }
+  history: { level: 0, reasons: [] }

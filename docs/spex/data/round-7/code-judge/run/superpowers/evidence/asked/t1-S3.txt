@@ -1,0 +1,81 @@
+"""Events between services: transactional outbox -> NATS JetStream -> idempotent handlers.
+
+A change and its event are committed together. The publisher sends outbox rows
+in order; each service consumes the stream one message at a time and records the
+event id in the same transaction as its effect.
+"""
+import asyncio
+import json
+import logging
+import uuid
+from datetime import datetime, timezone
+
+from sqlalchemy import JSON, BigInteger, DateTime, String, delete, func, select
+from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.orm import Mapped, Session, mapped_column
+
+from .db import Database, InfraBase
+
+log = logging.getLogger("events")
+STREAM = "SONGTHRUSH"
+
+
+class Outbox(InfraBase):
+    __tablename__ = "event_outbox"
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    event_id: Mapped[str] = mapped_column(String(36))
+    type: Mapped[str] = mapped_column(String(60))
+    payload: Mapped[dict] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class Processed(InfraBase):
+    __tablename__ = "event_processed"
+    event_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+def emit(session: Session, type_: str, payload: dict) -> None:
+    session.add(Outbox(event_id=str(uuid.uuid4()), type=type_, payload=json.loads(json.dumps(payload, default=str))))
+
+
+def dispatch(db: Database, handlers: dict, event_id: str, type_: str, payload: dict) -> None:
+    handler = handlers.get(type_)
+    if handler is None:
+        return
+    with db.session() as s:
+        added = s.execute(insert(Processed).values(event_id=event_id).on_conflict_do_nothing()
+                          .returning(Processed.event_id)).first()
+        if added:
+            handler(s, payload)
+
+
+def purge_old(session: Session, days: int = 30) -> None:
+    """Event payloads hold personal data; sent rows are not kept for long."""
+    limit = datetime.now(timezone.utc).timestamp() - days * 86400
+    cutoff = datetime.fromtimestamp(limit, timezone.utc)
+    session.execute(delete(Outbox).where(Outbox.sent_at.is_not(None), Outbox.created_at < cutoff))
+
+
+async def _connect(nats_url: str):
+    import nats
+    from nats.js.api import StreamConfig
+
+    nc = await nats.connect(nats_url, max_reconnect_attempts=-1)
+    js = nc.jetstream()
+    config = StreamConfig(name=STREAM, subjects=["events.>"], max_age=30 * 86400, duplicate_window=120)
+    try:
+        await js.add_stream(config)
+    except Exception:
+        await js.stream_info(STREAM)  # another service made it first
+    return nc, js
+
+
+def _unsent(db: Database) -> list[tuple]:
+    with db.session() as s:
+        rows = s.scalars(select(Outbox).where(Outbox.sent_at.is_(None)).order_by(Outbox.id).limit(100))
+        return [(r.id, r.event_id, r.type, r.payload) for r in rows]
+
+
+5:- Technology: a web UI in React with TypeScript. Behind a gateway, four services in Python with FastAPI: identity (accounts, roles, sign-in), school (rooms, the school year, families, teachers, joining, timetable, lessons, attendance, make-up lessons, concerts), billing (invoices, payments, the bank import, instruments, teachers' pay) and messages (email, text messages, the parents' choices). Each service has its own PostgreSQL database, and no service reads another service's database. The services send events to each other through NATS. Each part runs in its own container: one docker compose up starts it all, and it has the files to deploy it to Kubernetes. Do not deploy it and do not start a cluster: the owners deploy it later.

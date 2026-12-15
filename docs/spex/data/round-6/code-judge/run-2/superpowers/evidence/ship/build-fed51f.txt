@@ -1,0 +1,11 @@
+backend/Dockerfile
+exit 1
+Dockerfile:9
+--------------------
+   7 |     RUN uv sync --frozen --no-dev --no-install-project
+   8 |     COPY st_common ./st_common
+   9 | >>> COPY st_${SERVICE} ./st_${SERVICE}
+  10 |     RUN useradd --uid 10001 --create-home app && mkdir -p /outbox && chown app /outbox
+  11 |     USER app
+--------------------
+ERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref p9k8pz60n55rgpnsmkftl5bq5::hskhqv7glkwvpodqwacum25tn: "/st_": not found

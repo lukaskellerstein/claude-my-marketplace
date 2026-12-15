@@ -1,0 +1,18 @@
+ops/postgres/init.sh lines 8-15: one DB + one role per service, CONNECT revoked from PUBLIC
+for name in identity school billing messages; do
+  upper=$(echo "$name" | tr '[:lower:]' '[:upper:]')
+  eval "password=\$${upper}_DB_PASSWORD"
+  psql -d postgres -c "CREATE ROLE $name LOGIN PASSWORD '$password';"
+  psql -d postgres -c "CREATE DATABASE $name OWNER $name;"
+  psql -d postgres -c "REVOKE CONNECT ON DATABASE $name FROM PUBLIC;"
+  psql -d postgres -c "GRANT CONNECT ON DATABASE $name TO $name, backup;"
+done
+
+compose.yaml: each service has its own DATABASE_URL:
+68:      DATABASE_URL: postgresql+psycopg://identity:${IDENTITY_DB_PASSWORD:-identity-local}@postgres/identity
+76:      DATABASE_URL: postgresql+psycopg://school:${SCHOOL_DB_PASSWORD:-school-local}@postgres/school
+84:      DATABASE_URL: postgresql+psycopg://billing:${BILLING_DB_PASSWORD:-billing-local}@postgres/billing
+92:      DATABASE_URL: postgresql+psycopg://messages:${MESSAGES_DB_PASSWORD:-messages-local}@postgres/messages
+
+cross-service refs in service code (grep for other service names in db urls):
+(eval):2: no matches found: --include=*.py

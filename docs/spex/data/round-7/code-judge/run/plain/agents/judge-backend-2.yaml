@@ -1,0 +1,26 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: school/school_app/routes/office.py, line: 3, why: "date imported twice, as date and as Day" }
+      - { file: school/school_app/routes/office.py, line: 11, why: "User and MarkBody imported but never used" }
+      - { file: billing/billing_app/routes.py, line: 52, why: "uneven spacing and odd key order in rental_view dict" }
+  solid:
+    level: 4
+    reasons:
+      - { file: billing/billing_app/routes.py, line: 25, why: "routes file holds views, queries, a get helper and all endpoints together" }
+      - { file: school/school_app/routes/office.py, line: 1, why: "one 700-line router holds places, teachers, families, joining, timetable and concerts" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: billing/billing_app/routes.py, line: 33, why: "dense dict-building views packed in few lines" }
+      - { file: school/school_app/routes/office.py, line: 90, why: "Trial has loosely related optional fields that need guessing" }
+  simple:
+    level: 4
+    reasons:
+      - { file: school/school_app/routes/office.py, line: 64, why: "kind and duration are unchecked at the edge here and left to later code" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: school/school_app/cli.py, line: 1, why: "nats-py is a dependency but no file uses it, so events between services are not on NATS" }

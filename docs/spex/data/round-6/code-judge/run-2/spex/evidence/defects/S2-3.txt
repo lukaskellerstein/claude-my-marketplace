@@ -1,0 +1,5 @@
+cmd: N=<n> pytest evidence/defects/h/test_s3.py -s   (open confirmation round; seed N other families; one parent GETs /api/school/my/confirmations)
+families=100    one parent GET best of 3 = 0.027s  places_returned=1
+families=10000  one parent GET best of 3 = 2.848s  places_returned=1
+100x data -> about 105x time (linear per request; about 1000x more in total over all parents, since every parent pays it).
+WRONG: a parent with one place pays time proportional to every family in the school, because _own builds current_places for the whole school then filters by account.

@@ -1,0 +1,5 @@
+POST /api/billing/office/bank-statement with CSV (date;amount;currency;variable_symbol;account_name;message):
+ 2026-12-09;8300;CZK;20260001;...  -> invoice 2026-0001 (total 8300) became paid
+ 2026-12-09;1000;CZK;20260004;...  -> list for the office, reason wrong_amount; invoice 2026-0004 stays issued, remaining 5400
+ 2026-12-09;777;CZK;99999999;...   -> list for the office, reason unknown_symbol
+response {"paid":1,"to_sort":2,"already_loaded":0,"outgoing":0}

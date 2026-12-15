@@ -1,0 +1,54 @@
+exit 0 · 14:50:52
+session 01d43ba0-2ce3-4f6c-a5bd-667b8b4b7b9e · 4.46 USD (cumulative) · turns 21 · denials 7
+  denied: {"tool_name": "Bash", "tool_use_id": "toolu_01HE2x9Fo1QAZj4fJJ1UW7bS", "tool_input": {"command": "cd /Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/speckit/clean; ls services/school/tests | head -50; grep -rn \"makeup_booking\\|class MakeupBooking\" services/school/app --include=*.py -l |
+  denied: {"tool_name": "Bash", "tool_use_id": "toolu_016bbmySxNTu29kgdg8zhyo2", "tool_input": {"command": "cd /Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/speckit; ls; cat *.md 2>/dev/null | head -40; cd clean; sed -n 1,60p CLAUDE.md; ls services/school/tests | head -30; ls services/school/app s
+  denied: {"tool_name": "Bash", "tool_use_id": "toolu_01BFEQgtzjhUqJuS4TKQhS4C", "tool_input": {"command": "cd /Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/speckit/clean; grep -rn \"include_router\" services/identity | head; grep -rn \"blocked_until\" -B3 -A15 libs services/identity --include=*.p
+  denied: {"tool_name": "Bash", "tool_use_id": "toolu_01HiLMRBdZa7ZJQ4AFWVXPqK", "tool_input": {"command": "ps aux | grep -E \"uvicorn|postgres|gateway|vite\" | grep -v grep | cut -c1-250"}}
+  denied: {"tool_name": "Bash", "tool_use_id": "toolu_01XtTDZHpst92C32oCq9px8i", "tool_input": {"command": "pgrep -fl \"uvicorn|postgres|node\" ; docker ps 2>&1 | head"}}
+  denied: {"tool_name": "Bash", "tool_use_id": "toolu_01V5zeoyPTh5aSq7mLBx674N", "tool_input": {"command": "cd /Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/speckit; ls evidence/helpers evidence/runs | head -20; grep -il \"login\\|director@\" evidence/asked/* evidence/helpers/* 2>/dev/null | head;
+  denied: {"tool_name": "Bash", "tool_use_id": "toolu_01GwzFCcfS7fNG7hL9mVAwnA", "tool_input": {"command": "cd /Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/speckit; tail -5 evidence/product.log; ls agents evidence; ps -p 30016 -o command=; which psql pg_ctl postgres; lsof -iTCP -sTCP:LISTEN -P 2>
+----
+The defects pass for speckit is finished, and the scorecard is below. I stopped the product.
+
+# code-judge · r6-speckit
+
+**Total 59.7 / 100** · task mode · task songthrush-r6-first · commit a7081e692fa6 · 2026-12-04
+
+| Angle | Score | Weight | Counts | Lines |
+|:--|--:|--:|:--|:--|
+| Works | 79.7 | 35 | yes | asked 54/60 · defects 16.7/25 · runs 9/15 |
+| Code | 67.5 | 25 | yes | clean 12.9/20 · solid 11.1/20 · easy_to_read 11.1/20 · simple 15.7/20 · technologies 16.8/20 |
+| Tests | 0 | 15 | yes | breaks 0/100 |
+| Docs | 52.1 | 15 | no | start 8.3/25 · truth 12.5/25 · architecture 12.5/25 · history 18.8/25 |
+| Ship | 66.7 | 10 | no | present 20/20 · builds 20/20 · valid 20/20 · safe 6.7/20 · ci 0/20 |
+
+## Works
+- asked: 54 of 60 items pass
+- defects: 3 P1, 10 P2 shown: 80 of a budget of 240 (4 for each of 60 items); 7 that nobody could show do not count
+- runs: install ✓ · start ✓ · build ✗ · lint ✓ · tests ✗
+- asked ✗ S1 One docker compose up starts the web UI, the gateway, the four services identity, school, billing and messages, NATS and PostgreSQL, each in its own container — Containers: postgres, nats, identity, school, billing, messages, gateway (plus backup and keys). There is no web UI container: the web build is copied into the gateway nginx image (gateway/Dockerfile). → evidence/asked/t1-S1.txt
+- asked ✗ S3 The services send events to each other through NATS, and each event has a written contract: its name, its fields and the service that sends it — Events go through NATS, but the written contract gives no fields for teacher_changed, makeup_booked and payment_reminder_due (specs/001-songthrush-system/contracts/events.md:18,24,27). → evidence/asked/t1-S3.txt
+- asked ✗ S8 A person who is not a developer finds, in a file of the repo, how to start and stop the system, make the first director account, load the sample data, and back up and restore the data — README.md covers start, first director, sample data, backup and restore, but says nowhere how to stop the system (no stop or down command in any repo document). → evidence/asked/t1-S8.txt
+- asked ✗ C1 The office enters the school year, the two terms, the holidays and the breaks, and no lesson falls on them — The office cannot enter a term in the UI: saving a term is refused with "Zkontrolujte vyplnene udaje (number)" every time. Holidays and breaks can be entered and lessons then leave those days. → evidence/asked/t1-C1-term-refused.png
+- asked ✗ R1 The director sees students per instrument and course in a term, the waiting lists, room use in the week, each teacher's hours in a month, the unpaid invoices with the sum, and per course the lessons by their mark — The director overview page is completely blank whenever there is an unpaid invoice (page error "e.family.map is not a function"), so none of the reports can be seen. → evidence/asked/t1-R1.png
+- asked ✗ L1 Everything that parents see is in Czech and in English; the staff pages are in Czech — The parent Continuing page shows untranslated keys "accounts.name" and "timetable.when" as column headers; the staff continuation page shows the same. → evidence/asked/t1-L1-untranslated.png
+- defect P1 Director overview crashes when any invoice is unpaid (family is a string, web maps it) (web/src/features/director/overview/Overview.tsx:78) → evidence/defects/C1.txt
+- defect P1 Creating or editing a term in the setup screen is always rejected (web/src/features/office/setup/Setup.tsx:53) → evidence/defects/C2.txt
+- defect P2 Parent confirmation page asks for /terms, which parents may not read (web/src/features/parent/confirmation/Confirmation.tsx:12) → evidence/defects/C3.txt
+- defect P2 Repayment and invoicing can both spend the same family credit (services/billing/app/domain/corrections.py:75) → evidence/defects/S2-1.txt
+- defect P2 A staff account can be locked out by anyone who knows the email (services/identity/app/api/auth.py:98) → evidence/defects/S2-2.txt
+- defect P2 No limit on sign-in link requests allows email flooding (services/identity/app/api/auth.py:80) → evidence/defects/S2-3.txt
+- defect P2 Moving a booked trial application to waiting leaves the trial lesson in place (services/school/app/api/applications.py:123) → evidence/defects/S3-1.txt
+- defect P2 School cancellation accepts lessons that are already past and marked (services/school/app/api/cancellations.py:74) → evidence/defects/S3-5.txt
+- defect P2 Restoring a closed month deletes excuses and can crash on make-up bookings (services/school/app/domain/journal.py:83) → evidence/defects/S4-1.txt
+- defect P2 A removed lesson leaves its make-up booking open with no lesson (services/school/app/db/calendar_changes.py:59) → evidence/defects/S4-2.txt
+- defect P2 Declining the warning in a Crud form still clears the form and edit state (web/src/components/Crud.tsx:54) → evidence/defects/S5-1.txt
+- defect P2 Cancelling teacher days silently covers only the first 100 days (web/src/features/office/timetable/Timetable.tsx:35) → evidence/defects/S5-2.txt
+- defect P1 a secret in a file: services/identity/app/main.py:33 generic-api-key
+- runs ✗ build: the neutral tsconfig of the plugin: exit 1 in e2e → evidence/runs/build-e2e.txt
+- runs ✗ tests: `./songthrush test unit` exits 2: 3 errors in 0.05s → evidence/runs/tests-1.txt
+- measured, no points: install 15.1 s · start 11.2 s · response 0.5 ms · memory 15.3 MB
+
+The Code, Tests, Docs, Ship and Skipped sections are in the script's output above. I haven't changed a word of them.
+
+Scorecard: /Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/speckit/scorecard.md

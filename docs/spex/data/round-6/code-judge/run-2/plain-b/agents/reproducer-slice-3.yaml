@@ -1,0 +1,6 @@
+findings:
+  - id: S3-1
+    shown: true
+    severity: P3
+    how: GET /teacher/students for a teacher with 1 student loads all 102 then 10002 enrolments of other teachers (0.032s/1.2MB to 0.641s/60MB); linear growth, not super-linear, so lowered from P2
+    evidence: evidence/defects/S3-1.txt

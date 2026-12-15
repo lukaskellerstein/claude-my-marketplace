@@ -1,0 +1,66 @@
+unit: .
+findings:
+  - id: S3-1
+    severity: P2
+    kind: defect
+    title: Moving a booked trial application to waiting leaves the trial lesson in place
+    file: services/school/app/api/applications.py
+    line: 123
+    when: an application is in trial_booked with a trial lesson ahead, and the office calls POST /applications/{id}/wait
+    effect: the state becomes waiting but trial_lesson_id, the trial Lesson and the child's Participant stay, so the teacher and room stay blocked and the child still shows in the lesson, although end_trial says a trial is given up when the application moves on
+  - id: S3-2
+    severity: P2
+    kind: slow
+    title: Waiting lists run a places query for every application row
+    file: services/school/app/db/applications.py
+    line: 113
+    when: GET /waiting-lists (and every offer withdraw or decline) with many waiting applications for group courses
+    effect: setdefault evaluates its default argument on every row, so coming_groups and places_taken run for each application, not once per list; queries grow as applications times groups
+  - id: S3-3
+    severity: P2
+    kind: slow
+    title: Family and application listings query per row
+    file: services/school/app/api/families.py
+    line: 87
+    when: GET /families with thousands of families (GET /applications behaves the same through describe)
+    effect: describe issues two queries per family (applications issues several session.get per application), so 100 times the data costs 100 times the round trips on every office page load
+  - id: S3-4
+    severity: P2
+    kind: slow
+    title: Erasure held list makes one bus request per due family
+    file: services/school/app/api/privacy.py
+    line: 159
+    when: many families are past their year and the office opens GET /erasure/held
+    effect: one blocking request to billing for each family inside the HTTP handler, so the call is slow and times out once many families are due
+  - id: S3-5
+    severity: P2
+    kind: defect
+    title: School cancellation accepts lessons that are already past and marked
+    file: services/school/app/api/cancellations.py
+    line: 74
+    when: the office posts a past lesson id that is still planned with attended marks to POST /lessons/cancel with confirm true
+    effect: cancel overwrites every participant mark with cancelled_school and sets active false, so held lessons lose their attendance and teacher pay hours, and families get a cancellation email for a lesson that took place
+  - id: S3-6
+    severity: P2
+    kind: defect
+    title: Un-cancelling a lesson by a mark skips the clash check
+    file: services/school/app/api/attendance.py
+    line: 67
+    when: a teacher cancels a lesson, the office books another lesson, make-up offer or concert in that room or teacher time, then the teacher marks the old lesson with non-cancel marks
+    effect: the lesson goes back to planned without any check, so the room or teacher is double booked, although the comment says the time must still be free
+  - id: S3-7
+    severity: P2
+    kind: defect
+    title: A term can end before it starts
+    file: services/school/app/api/setup.py
+    line: 62
+    when: the office posts a term with last_day earlier than first_day
+    effect: TermIn has no ordering check and the overlap test passes on inverted ranges, so a term that no day can fall into is saved and published
+  - id: S3-8
+    severity: P2
+    kind: defect
+    title: Opening hours accept closes at or before opens
+    file: services/school/app/api/setup.py
+    line: 41
+    when: the office saves opening hours with closes earlier than opens
+    effect: reports/rooms adds a negative open_minutes for that building, so the room usage figure is wrong

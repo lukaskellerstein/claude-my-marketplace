@@ -1,0 +1,11 @@
+findings:
+  - id: S5-1
+    shown: true
+    severity: P2
+    how: with confirm declined the mutation returns early, but useSend onSuccess still calls done(); editing reset to null and form key changes (remount), so typed values are lost
+    evidence: evidence/defects/S5-1.txt
+  - id: S5-2
+    shown: true
+    severity: P2
+    how: range("2026-01-01","2026-06-30") returns 100 days ending 2026-04-10; the rest of a long leave is never sent for cancel
+    evidence: evidence/defects/S5-2.txt

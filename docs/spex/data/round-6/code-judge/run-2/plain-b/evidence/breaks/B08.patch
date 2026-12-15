@@ -1,0 +1,5 @@
+--- a/backend/school/school_app/lessons.py
++++ b/backend/school/school_app/lessons.py
+@@ -186 +186 @@
+-            Lesson.original_lesson_id == original.id, Lesson.cancelled_by.is_(None))):
++            Lesson.original_lesson_id == original.id, Lesson.cancelled_by.is_not(None))):

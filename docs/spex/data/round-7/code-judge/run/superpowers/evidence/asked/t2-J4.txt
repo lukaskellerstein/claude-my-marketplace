@@ -1,0 +1,22 @@
+open reenrolment (200, {'asked': 79, 'held': 0, 'failed': [{'student': 'Adam Kučera', 'code': 'teacher_unavailable'}, {'student': 'Matyáš Veselý', 'code': 'teacher_unavailable'}, {'student': 'Vojtěch Kříž', 'code': 'teacher_unavailable'}]})
+parent1 awaiting [('Eliška Novák', 'Hudební nauka 2', 2, '18:00:00', 'Alena Pospíšilová', '2026-12-20', 2), ('Eliška Novák', 'Klavír', 0, '14:00:00', 'Filip Marek', '2026-12-20', 2), ('Anna Novák', 'Housle', 0, '16:45:00', 'Ivana Benešová', '2026-12-20', 2)]
+confirm Eliška Novák Hudební nauka 2 (200, {})
+confirm Eliška Novák Klavír (200, {})
+confirm Anna Novák Housle (200, {})
+[('Eliška Novák', 'Hudební nauka 2', 'active', 1, 2, '18:00:00', 'Alena Pospíšilová'), ('Eliška Novák', 'Klavír', 'active', 1, 0, '14:00:00', 'Filip Marek'), ('Anna Novák', 'Housle', 'active', 1, 0, '16:45:00', 'Ivana Benešová'), ('Anna Novák', 'Housle', 'active', 2, 0, '16:45:00', 'Ivana Benešová'), ('Eliška Novák', 'Hudební nauka 2', 'active', 2, 2, '18:00:00', 'Alena Pospíšilová'), ('Eliška Novák', 'Klavír', 'active', 2, 0, '14:00:00', 'Filip Marek')]
+== family 2 (Svoboda) term-2 places before:
+ERROR:  more than one row returned by a subquery used as an expression
+== (test fixture) set their confirm_by to the past, as if the date had passed
+UPDATE 2
+== run the hourly lapse job
+lapse job done
+ERROR:  more than one row returned by a subquery used as an expression
+parent2 now: [('Adéla Svoboda', 'Housle', 'active', 1), ('Adéla Svoboda', 'Hudební nauka 2', 'active', 1)]
+     name      | status | confirm_by | term | slot_active 
+---------------+--------+------------+------+-------------
+ Adéla Svoboda | active |            |    1 |           1
+ Adéla Svoboda | active |            |    1 |           1
+ Adéla Svoboda | lapsed | 2026-12-01 |    2 |           0
+ Adéla Svoboda | lapsed | 2026-12-01 |    2 |           1
+(4 rows)
+

@@ -1,0 +1,5 @@
+Parent (family1) signed in by link. GET /api/school/terms -> 403 {"code":"forbidden"}
+Browser /confirmation as the parent: calls: 403 /api/school/terms, 200 /api/school/enrolments
+Table rows: "Lukáš Bartoš 1  Violin 45 min  <empty Term>  Monday 16:30 ..." (Term column empty for every row)
+Why wrong: the page needs terms (start day, confirm_by) which parents may not read, so those values are blank and the 403 is not shown.
+Note: the sample data had no awaiting_confirmation enrolment; the empty Term column and the 403 show the cause, the "confirm by" text uses the same termOf().

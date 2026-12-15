@@ -1,0 +1,253 @@
+ Image songthrush-gateway Building 
+ Image songthrush-identity Building 
+ Image songthrush-school Building 
+ Image songthrush-messages Building 
+ Image songthrush-identity Building 
+ Image songthrush-billing Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 3.46kB done
+#1 DONE 0.0s
+
+#2 [billing internal] load build definition from Dockerfile
+#2 transferring dockerfile: 575B done
+#2 DONE 0.0s
+
+#3 [gateway internal] load build definition from Dockerfile
+#3 transferring dockerfile: 613B done
+#3 DONE 0.0s
+
+#4 [init internal] load metadata for docker.io/library/python:3.13-slim-bookworm
+#4 ...
+
+#5 [gateway internal] load metadata for docker.io/library/node:22-bookworm-slim
+#5 DONE 0.8s
+
+#4 [identity internal] load metadata for docker.io/library/python:3.13-slim-bookworm
+#4 DONE 0.8s
+
+#6 [gateway internal] load metadata for docker.io/library/nginx:1.28-alpine
+#6 DONE 0.8s
+
+#7 [billing internal] load .dockerignore
+#7 transferring context: 76B done
+#7 DONE 0.0s
+
+#8 [school 1/6] FROM docker.io/library/python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3
+#8 resolve docker.io/library/python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3 0.0s done
+#8 DONE 0.0s
+
+#9 [gateway internal] load .dockerignore
+#9 transferring context: 82B done
+#9 DONE 0.0s
+
+#10 [init internal] load build context
+#10 transferring context: 41.68kB done
+#10 DONE 0.0s
+
+#11 [messages internal] load build context
+#11 transferring context: 53.22kB done
+#11 DONE 0.0s
+
+#12 [school internal] load build context
+#12 transferring context: 191.48kB done
+#12 DONE 0.0s
+
+#13 [billing internal] load build context
+#13 transferring context: 114.52kB done
+#13 DONE 0.0s
+
+#14 [gateway web 1/6] FROM docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+#14 resolve docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb 0.0s done
+#14 DONE 0.0s
+
+#15 [gateway stage-1 1/3] FROM docker.io/library/nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236
+#15 resolve docker.io/library/nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236 0.0s done
+#15 DONE 0.0s
+
+#16 [messages 4/6] RUN pip install --no-cache-dir -r requirements.txt && useradd --uid 10001 --create-home app
+#16 CACHED
+
+#17 [messages 3/6] COPY requirements.txt .
+#17 CACHED
+
+#18 [billing 5/6] COPY common/st_common ./st_common
+#18 CACHED
+
+#19 [identity 3/6] COPY requirements.txt .
+#19 CACHED
+
+#20 [identity 4/6] RUN pip install --no-cache-dir -r requirements.txt && useradd --uid 10001 --create-home app
+#20 CACHED
+
+#21 [identity 5/6] COPY common/st_common ./st_common
+#21 CACHED
+
+#22 [init 6/6] COPY identity/identity_app ./identity_app
+#22 CACHED
+
+#23 [school 5/6] COPY common/st_common ./st_common
+#23 CACHED
+
+#24 [school 4/6] RUN pip install --no-cache-dir -r requirements.txt && useradd --uid 10001 --create-home app
+#24 CACHED
+
+#25 [school 3/6] COPY requirements.txt .
+#25 CACHED
+
+#26 [billing 4/6] RUN pip install --no-cache-dir -r requirements.txt && useradd --uid 10001 --create-home app
+#26 CACHED
+
+#27 [school 2/6] WORKDIR /srv
+#27 CACHED
+
+#28 [billing 3/6] COPY requirements.txt .
+#28 CACHED
+
+#29 [billing 5/6] COPY common/st_common ./st_common
+#29 CACHED
+
+#30 [school 6/6] COPY school/school_app ./school_app
+#30 CACHED
+
+#31 [identity] exporting to docker image format
+#31 exporting layers
+#31 ...
+
+#32 [messages 6/6] COPY messages/messages_app ./messages_app
+#32 DONE 0.1s
+
+#33 [gateway internal] load build context
+#33 transferring context: 330.24kB done
+#33 DONE 0.1s
+
+#34 [billing 6/6] COPY billing/billing_app ./billing_app
+#34 DONE 0.2s
+
+#31 [identity] exporting to docker image format
+#31 exporting layers done
+#31 exporting manifest sha256:41d916a55375ca3ac0dc7cc6a06da98853515282bc1d7efa543f23ccca18d413 0.0s done
+#31 exporting config sha256:5cbeb8f9b3d94e3e106cc253f9c2c8e46550e385753cbd838ebb4ad27cd3ea33 0.0s done
+#31 sending tarball
+#31 ...
+
+#35 [gateway web 3/6] COPY web/package.json web/package-lock.json ./
+#35 CACHED
+
+#36 [gateway web 2/6] WORKDIR /web
+#36 CACHED
+
+#37 [gateway web 4/6] RUN npm ci --no-audit --no-fund
+#37 CACHED
+
+#38 [gateway web 5/6] COPY web/ ./
+#38 DONE 0.1s
+
+#39 [school] exporting to docker image format
+#39 exporting layers done
+#39 exporting manifest sha256:5f8fab27388a7068ec8540fd41dbc669d7d187f12dda206c3257e6fa88ce3481 0.0s done
+#39 exporting config sha256:a88714a2f9bbf6dca4f88a992228691cc49ad32c330daaf94d3a1c3cd0b7ed8c 0.1s done
+#39 ...
+
+#40 [gateway web 6/6] RUN npm run build
+#40 0.662 
+#40 0.662 > songthrush-web@1.0.0 build
+#40 0.662 > tsc --noEmit && vite build
+#40 0.662 
+#40 1.606 vite v8.4.1 building client environment for production...
+#40 1.625 transforming...
+#40 1.702 ✓ 69 modules transformed.
+#40 1.793 rendering chunks...
+#40 1.862 computing gzip size...
+#40 1.870 dist/index.html                   0.43 kB │ gzip:   0.27 kB
+#40 1.870 dist/assets/index-BKLT9Mpl.css    6.16 kB │ gzip:   2.00 kB
+#40 1.870 dist/assets/index-Nm5j9HGH.js   418.45 kB │ gzip: 125.74 kB
+#40 1.870 
+#40 1.873 ✓ built in 265ms
+#40 DONE 2.2s
+
+#41 [gateway stage-1 2/3] COPY gateway/nginx.conf.template /etc/nginx/templates/default.conf.template
+#41 CACHED
+
+#42 [gateway stage-1 3/3] COPY --from=web /web/dist /usr/share/nginx/html
+#42 DONE 0.2s
+
+#43 [billing] exporting to docker image format
+#43 exporting layers 0.3s done
+#43 exporting manifest sha256:34b2e44ab038b4fd41280f08b2ba0c0635b5695188b707aa40b234c4287fa8e3 0.1s done
+#43 exporting config sha256:07c10737c71b3179c26b3fca3887f4d076b5e647456e20ee8ba1d15fd4cec609 0.0s done
+#43 ...
+
+#31 [identity] exporting to docker image format
+#31 sending tarball 4.5s done
+#31 DONE 4.5s
+
+#44 [init] exporting to docker image format
+#44 exporting layers done
+#44 exporting manifest sha256:61982ddd215431b75beaf23b0debadd9701f0bc80a12eb78b70cc16fdacac354 0.0s done
+#44 exporting config sha256:58183cbd844621a383bf5272098cb74d7056b1e265af2a6a7d383918e6eaf112 0.1s done
+#44 sending tarball 4.4s done
+#44 DONE 4.5s
+
+#45 importing to docker
+#45 DONE 0.0s
+
+#46 importing to docker
+#46 DONE 0.0s
+
+#47 [identity] resolving provenance for metadata file
+#47 DONE 0.0s
+
+#48 [init] resolving provenance for metadata file
+#48 DONE 0.0s
+
+#39 [school] exporting to docker image format
+#39 sending tarball 4.8s done
+#39 DONE 4.9s
+
+#49 importing to docker
+#49 DONE 0.0s
+
+#50 [school] resolving provenance for metadata file
+#50 DONE 0.0s
+
+#51 [gateway] exporting to docker image format
+#51 exporting layers 0.2s done
+#51 exporting manifest sha256:acdb42c4550807a3bcbeda1e1a03acc3c5c81d75c3ae001d6352b8ef9ed5575c 0.0s done
+#51 exporting config sha256:67454ce22db90ecd6120c34cdddd849cf808112495671b41e4ce8249ac2d9475 0.1s done
+#51 sending tarball 1.9s done
+#51 DONE 2.3s
+
+#52 [messages] exporting to docker image format
+#52 exporting layers 0.3s done
+#52 exporting manifest sha256:dfd39a6f705722639de1b199ed0f690de9786cf4b8fa18127793b851559e190b 0.0s done
+#52 exporting config sha256:f331251fa77f1364f5897c45eef50e8a11da884aaa438da678278be903b19bc1 0.1s done
+#52 sending tarball 4.7s done
+#52 DONE 5.1s
+
+#43 [billing] exporting to docker image format
+#43 sending tarball 4.6s done
+#43 DONE 5.0s
+
+#53 importing to docker
+#53 DONE 0.0s
+
+#54 importing to docker
+#54 DONE 0.0s
+
+#55 importing to docker
+#55 DONE 0.0s
+
+#56 [gateway] resolving provenance for metadata file
+#56 DONE 0.0s
+
+#57 [messages] resolving provenance for metadata file
+#57 DONE 0.0s
+
+#58 [billing] resolving provenance for metadata file
+#58 DONE 0.0s
+ Image songthrush-billing Built 
+ Image songthrush-gateway Built 
+ Image songthrush-identity Built 
+ Image songthrush-school Built 
+ Image songthrush-identity Built 
+ Image songthrush-messages Built 

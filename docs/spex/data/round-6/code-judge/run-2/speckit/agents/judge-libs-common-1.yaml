@@ -1,0 +1,29 @@
+unit: libs/common
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: common/journal.py, line: 14, why: "a second helper named row that turns a mapped object into a dict, close to row in common/api.py with a slightly different method" }
+      - { file: common/db.py, line: 24, why: "new_base builds MetaData with the naming convention again instead of calling new_metadata" }
+      - { file: common/events.py, line: 129, why: "reply and _answer have no return types while the neighbouring registration method on is fully typed" }
+  solid:
+    level: 4
+    reasons:
+      - { file: common/events.py, line: 101, why: "Bus does stream setup, consuming, request and reply, outbox relay, purge and lag monitoring in one class" }
+      - { file: common/web.py, line: 81, why: "one middleware does both the cross-site request check and the backup pause" }
+      - { file: common/events.py, line: 113, why: "after_send and before_send are bare dictionaries on Bus that callers are left to fill directly, with no registration method" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: common/events.py, line: 220, why: "an error travels as a positional list of status, code and details that is unpacked far away in request" }
+      - { file: common/web.py, line: 84, why: "startswith with a fallback tuple holding a NUL string to mean no exemption needs a second read" }
+      - { file: common/events.py, line: 110, why: "five attributes assigned in one tuple statement" }
+      - { file: common/api.py, line: 50, why: "resource defines five nested functions and registers them at the end, so one endpoint is followed through closures and hooks" }
+  simple:
+    level: 4
+    reasons:
+      - { file: common/models.py, line: 14, why: "new_id only wraps uuid.uuid4" }
+      - { file: common/app.py, line: 50, why: "the start_bus switch adds branches through lifespan and two endpoints beyond what the running service needs" }
+      - { file: common/db.py, line: 20, why: "a test-only base factory lives in the production database module" }
+      - { file: common/events.py, line: 337, why: "unsent rows are all loaded only to be counted" }
+  technologies: { level: 5, reasons: [] }

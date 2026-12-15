@@ -1,0 +1,4 @@
+Harness: real components from the tree bundled in /Users/lukaskellerstein/.cache/spex-bench/round-7/judge/speckit/evidence/harness-s6 (fetch mocked, requests logged), driven in a browser.
+Steps: Crud with warn, Edit closed day, type day 2027-03-03 (heading "Edit"), press Save, confirm dialog answered Cancel.
+Result: requests sent = [] (nothing saved), but heading is back to "Add" and day input is empty.
+Why wrong: declining the warning throws away the typed values and leaves edit mode.

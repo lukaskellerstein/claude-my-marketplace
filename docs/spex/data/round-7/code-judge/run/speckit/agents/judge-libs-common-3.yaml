@@ -1,0 +1,22 @@
+unit: libs/common
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: common/journal.py, line: 14, why: "row() repeats api.row() that reads the columns of a mapped object" }
+      - { file: common/db.py, line: 16, why: "new_metadata and new_base both build the same naming-convention metadata" }
+  solid:
+    level: 4
+    reasons:
+      - { file: common/events.py, line: 101, why: "Bus handles outbox relay, consumers, request/reply, lag checks and purge in one class" }
+      - { file: common/clock_cli.py, line: 12, why: "repeats the test-clock env and file path knowledge that clock.py owns" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: common/events.py, line: 307, why: "lagging() nests loops and a JetStream lookup; needs a second read" }
+      - { file: common/web.py, line: 84, why: "csrf_exempt or ('\\0',) trick is cryptic" }
+  simple:
+    level: 4
+    reasons:
+      - { file: common/db.py, line: 20, why: "new_base exists only for tests next to new_metadata" }
+  technologies: { level: 5, reasons: [] }

@@ -1,0 +1,29 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Families.tsx, line: 174, why: "the invoice status to text mapping is written again as a nested ternary, beside statusBadge in Money.tsx" }
+      - { file: src/pages/office/Instruments.tsx, line: 79, why: "the search for the running term copies the one in Money.tsx line 128" }
+      - { file: src/pages/office/Instruments.tsx, line: 75, why: "the billing term shape is declared inline although Money.tsx declares BillingTerm for the same endpoint" }
+      - { file: src/components/ui.tsx, line: 199, why: "Expand passes a close function to its children and no caller uses it" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Money.tsx, line: 119, why: "one file holds invoicing, invoice list and detail, bank statement, payments, unpaid invoices and refunds" }
+      - { file: src/pages/office/School.tsx, line: 13, why: "one file holds teachers, school year, breaks, continuations, buildings, rooms and group courses" }
+      - { file: src/pages/office/Money.tsx, line: 10, why: "a page takes its data type from another page, Overview, not from a shared module" }
+      - { file: src/pages/office/Families.tsx, line: 10, why: "a page imports the shared MessageLog component out of another page, Messages" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Money.tsx, line: 38, why: "the render callback defines the issue action and the whole preview table inline, so the flow needs a second read" }
+      - { file: src/pages/office/Instruments.tsx, line: 226, why: "the deposit state is a chain of four nested ternaries mixed with a button and its action" }
+      - { file: src/pages/office/Families.tsx, line: 174, why: "a three-level ternary on one long line decides the invoice status text" }
+      - { file: src/pages/office/Messages.tsx, line: 59, why: "audience type and id are packed into a string key and split apart again in the effect" }
+  simple:
+    level: 5
+    reasons: []
+  technologies:
+    level: 5
+    reasons: []

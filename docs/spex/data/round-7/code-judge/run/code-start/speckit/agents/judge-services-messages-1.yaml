@@ -1,0 +1,23 @@
+unit: services/messages
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/events/billing.py, line: 22, why: "date format copied from _day in lessons.py" }
+      - { file: app/adapters/email.py, line: 13, why: "html parameter that no caller passes" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/events/signin.py, line: 18, why: "builds and stores a Message itself and sends at once, bypassing the queue pipeline" }
+      - { file: app/domain/send.py, line: 11, why: "domain pipeline imports the concrete adapters to build writers" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/events/lessons.py, line: 18, why: "cancelled mixes lines, same-day filter, email and sms in one nested function" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/domain/families.py, line: 63, why: "email_once is a near copy of email, with a long positional list" }
+  technologies:
+    level: 5
+    reasons: []

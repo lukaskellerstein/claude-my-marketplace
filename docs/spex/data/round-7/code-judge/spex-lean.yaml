@@ -1,0 +1,12 @@
+# Round 7: spex 4.2 lean after events A, B and C on its round 6 result (round-7/BRIEF.md). Tag r7-spex-lean-C.
+# Each event: /spex:new with the event text, then /spex:build all, in a new session.
+# Cost and minutes: the three events only (tools/cost5.py on logs/sessions-spex-lean-{A,B,C}.txt, 4 sessions), not the
+# first build of round 6 (9.57 USD, 76 min). A 1.00, B 2.21, C 0.55 USD. Working minutes, not wall time.
+# The session that runs this judge sets COMPOSE_PROJECT_NAME=cj7spex-lean and WEB_PORT=4737 (tools/round7-judge.sh).
+# Install runs npm ci in web first, as in round 6 (scripts/check.sh needs it; the README does not say so).
+result: r7-spex-lean
+tool: spex-lean
+tree: { repo: /Users/lukaskellerstein/Projects/Github/lukaskellerstein/spex-songthrush, ref: a5cb99f7fef5abed327406889f47b8362300a18a }
+start: { install: '(cd web && npm ci) && docker compose build', run: 'python3 /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/compose-run.py', health: 'http://127.0.0.1:4737/' }
+checks: { test: ['scripts/check.sh'] }
+cost: { usd: 3.76, minutes: 40 }

@@ -1,0 +1,29 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: st_billing/api.py, line: 1, why: "import datetime as dt is never used" }
+      - { file: st_billing/api.py, line: 13, why: "LessonFact is imported and never used" }
+      - { file: st_billing/invoicing.py, line: 4, why: "func is imported and never used" }
+  solid:
+    level: 4
+    reasons:
+      - { file: st_billing/invoicing.py, line: 57, why: "pending_lines does courses, sibling discount and rentals in one function" }
+      - { file: st_billing/api.py, line: 172, why: "route handlers build views and run queries that belong in a service layer" }
+      - { file: st_billing/payments.py, line: 57, why: "payments reach into invoicing to update family blocks" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: st_billing/invoicing.py, line: 93, why: "rental held test and chain walk need a second read" }
+      - { file: st_billing/api.py, line: 21, why: "short names like s, row, e, f carry little meaning" }
+  simple:
+    level: 4
+    reasons:
+      - { file: st_common/events.py, line: 121, why: "nested reconnect loop with task cleanup is heavy for the need" }
+      - { file: st_billing/invoicing.py, line: 218, why: "amounts kept as strings and summed through float and int" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: st_common/app.py, line: 71, why: "openapi_url=None turns off the FastAPI contract, so none matches the code" }
+      - { file: st_billing/api.py, line: 87, why: "body dict[str,int] and partly hand checked inputs instead of models at the edge" }

@@ -1,0 +1,135 @@
+{
+  "status": "done",
+  "results": [
+    {
+      "id": "B01",
+      "file": "web/src/areas/buildings/BuildingsPage.tsx",
+      "line": 175,
+      "change": "turned a condition around",
+      "user_sees": "the save button of a building's name and opening hours is always greyed out",
+      "status": "no-build",
+      "note": "the break does not build: the next place takes its turn"
+    },
+    {
+      "id": "B02",
+      "file": "services/school/app/lessons.py",
+      "line": 872,
+      "change": "skipped a call",
+      "user_sees": "an ended enrolment of a family that has not left keeps its lessons after the end date",
+      "status": "missed",
+      "evidence": "evidence/breaks/B02.patch"
+    },
+    {
+      "id": "B03",
+      "file": "services/school/migrations/versions/0004_lessons.py",
+      "line": 109,
+      "change": "removed a guard",
+      "user_sees": "a cancelled lesson still blocks its teacher and room, so booking another lesson in that time fails",
+      "status": "missed",
+      "evidence": "evidence/breaks/B03.patch"
+    },
+    {
+      "id": "B04",
+      "file": "web/src/auth/session.tsx",
+      "line": 18,
+      "change": "changed a constant",
+      "user_sees": "a signed-in user who reloads a page is first treated as signed out and sees the sign-in screen",
+      "status": "no-build",
+      "note": "the break does not build: the next place takes its turn"
+    },
+    {
+      "id": "B05",
+      "file": "web/src/areas/buildings/BuildingsPage.tsx",
+      "line": 164,
+      "change": "changed a constant",
+      "user_sees": "the closing time of each weekday cannot be edited",
+      "status": "no-build",
+      "note": "the break does not build: the next place takes its turn"
+    },
+    {
+      "id": "B06",
+      "file": "ops/seed/school.py",
+      "line": 450,
+      "change": "turned a condition around",
+      "user_sees": "running the seed script does nothing, so there is no demo data",
+      "status": "missed",
+      "evidence": "evidence/breaks/B06.patch"
+    },
+    {
+      "id": "B07",
+      "file": "services/school/app/lessons_api.py",
+      "line": 336,
+      "change": "returned early",
+      "user_sees": "the office excusing a student for a parent has no effect",
+      "status": "missed",
+      "evidence": "evidence/breaks/B07.patch"
+    },
+    {
+      "id": "B08",
+      "file": "web/src/areas/billing/Document.tsx",
+      "line": 54,
+      "change": "turned a condition around",
+      "user_sees": "unpaid invoices show as paid and paid ones as unpaid or overdue",
+      "status": "no-build",
+      "note": "the break does not build: the next place takes its turn"
+    },
+    {
+      "id": "B09",
+      "file": "services/messages/app/handlers.py",
+      "line": 51,
+      "change": "changed a constant",
+      "user_sees": "a family's phone number is missing in the messages area",
+      "status": "missed",
+      "evidence": "evidence/breaks/B09.patch"
+    },
+    {
+      "id": "B10",
+      "file": "services/billing/app/pay.py",
+      "line": 162,
+      "change": "changed a constant",
+      "user_sees": "closing an already closed month again returns no figures",
+      "status": "missed",
+      "evidence": "evidence/breaks/B10.patch"
+    },
+    {
+      "id": "S01",
+      "file": "libs/common/songthrush_common/auth.py",
+      "line": 115,
+      "change": "turned a condition around",
+      "user_sees": "calls between services are refused, so features that need another service fail",
+      "status": "missed",
+      "evidence": "evidence/breaks/S01.patch"
+    },
+    {
+      "id": "S02",
+      "file": "services/school/app/placement.py",
+      "line": 311,
+      "change": "returned early",
+      "user_sees": "changing the weekly time moves an enrolment's end date even when the day has no teaching",
+      "status": "missed",
+      "evidence": "evidence/breaks/S02.patch"
+    },
+    {
+      "id": "S03",
+      "file": "services/school/app/placement.py",
+      "line": 73,
+      "change": "moved the limit by one",
+      "user_sees": "a change starting today is refused as an invalid date",
+      "status": "missed",
+      "evidence": "evidence/breaks/S03.patch"
+    },
+    {
+      "id": "S04",
+      "file": "ops/backup/backup.py",
+      "line": 181,
+      "status": "no-break",
+      "note": "the breaker wrote no break for this place"
+    }
+  ],
+  "caught": 0,
+  "valid": 9,
+  "red": [],
+  "redCounted": [
+    ".: scripts/test.sh (595 red)"
+  ]
+}

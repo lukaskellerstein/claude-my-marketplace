@@ -1,0 +1,10 @@
+unit: .
+findings:
+  - id: S5-1
+    severity: P2
+    kind: defect
+    title: Closed month stays "preparing" when billing is slower than 2 seconds
+    file: web/src/pages/TeachersPay.tsx
+    line: 29
+    when: the office closes a month on the pay page and the billing service takes longer than 2 seconds to receive the month-closed event (for example a busy NATS queue or a slow billing start)
+    effect: the page waits a fixed 2 seconds and loads billing's list once; the new month shows "preparing" with no download link and nothing loads it again, until the office reloads the page by hand

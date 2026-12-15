@@ -1,0 +1,5 @@
+Family Kučera (rodina07), invoice 2026-0016 (due 2026-12-23, unpaid).
+`podman exec cj7plain-billing-1 python -m billing_app.cli run-daily --today 2027-01-22` (30 days after due).
+Parent /portal/makeup then shows: "Booking is paused because an invoice is more than 30 days overdue. It opens again after you pay." API /api/school/family -> family.makeup_blocked = true. Screenshot t2-B10-blocked.png.
+Paid by card in the fake provider (Pay) -> invoice paid, makeup_blocked=false at once. Screenshots t2-B7-declined.png (Decline: "The invoice is still unpaid"), t2-B7-paid.png.
+Then `run-daily` with the real date to reset the other families' state.

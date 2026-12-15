@@ -1,0 +1,14 @@
+# before stop
+accounts=64
+school: families=40 students=49 teachers=22 lessons=857 rooms=11 years=1
+billing: invoices=0 instruments=40
+sample-files:       57
+$ docker compose down
+exit=0
+$ docker compose up -d --wait
+exit=0
+# after second start
+accounts=64
+school: families=40 students=49 teachers=22 lessons=857 rooms=11 years=1
+billing: invoices=0 instruments=40
+sample-files:       57

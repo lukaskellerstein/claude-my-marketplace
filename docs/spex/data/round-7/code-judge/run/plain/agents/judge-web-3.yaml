@@ -1,0 +1,23 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Money.tsx, line: 126, why: "Czech-only hardcoded strings next to bilingual helpers; two styles of text" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Money.tsx, line: 1, why: "one 523-line file holds invoicing, invoices, bank statement, payments and refunds" }
+      - { file: src/pages/office/Money.tsx, line: 10, why: "imports the Unpaid type from another page, so a page depends on a page" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Instruments.tsx, line: 223, why: "nested ternary chain for deposit state needs a second read" }
+      - { file: src/pages/office/Money.tsx, line: 39, why: "long render callback with an inline issue function" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/lib/errors.ts, line: 52, why: "336-line table of bilingual messages for every backend code is heavy" }
+  technologies:
+    level: 5
+    reasons: []

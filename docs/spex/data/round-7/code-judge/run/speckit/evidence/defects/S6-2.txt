@@ -1,0 +1,4 @@
+Harness: real components from the tree bundled in /Users/lukaskellerstein/.cache/spex-bench/round-7/judge/speckit/evidence/harness-s6 (fetch mocked, requests logged), driven in a browser.
+Steps: two cancelled group lessons (2026-12-01 09:00, 2026-12-02 15:30). Click Move on first, type day 2026-12-10, click Move on second without saving.
+Result: heading says "Move: 2026-12-02 15:30" but start input = 09:00 (first lesson's) and day input still 2026-12-10 (typed for first). Second lesson starts 15:30.
+Why wrong: Form is not remounted, so saving moves the second lesson using the first lesson's values.

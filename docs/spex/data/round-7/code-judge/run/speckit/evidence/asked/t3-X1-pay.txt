@@ -1,0 +1,28 @@
+== lessons of teacher Eva Vesely (a70a0deb) in 2026-12 with a mark or a cancellation, family Test Rodic:
+    day     |  start   | minutes |       state       |       mark        
+------------+----------+---------+-------------------+-------------------
+ 2026-12-01 | 15:00:00 |      45 | planned           | attended
+ 2026-12-01 | 16:15:00 |      30 | planned           | attended
+ 2026-12-07 | 18:00:00 |      45 | planned           | attended
+ 2026-12-08 | 15:00:00 |      45 | planned           | attended
+ 2026-12-08 | 16:15:00 |      30 | planned           | attended
+ 2026-12-09 | 19:00:00 |      30 | cancelled_teacher | cancelled_teacher
+ 2026-12-14 | 18:00:00 |      45 | cancelled_teacher | cancelled_teacher
+ 2026-12-16 | 17:00:00 |      30 | planned           | attended
+ 2026-12-16 | 19:00:00 |      30 | planned           | attended
+ 2026-12-21 | 18:00:00 |      45 | planned           | attended
+ 2026-12-22 | 15:00:00 |      45 | planned           | attended
+ 2026-12-22 | 16:15:00 |      30 | planned           | attended
+(12 rows)
+
+== minutes the system counts for pay: GET /school/teacher-hours?month=2026-12
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys,json; [print(x) for x in json.load(sys.stdin) if x["teacher"]=="Eva Veselý"]
+                                                                ~^^^^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+== DB: minutes of this teacher counted (attended/excused/not_excused marks, planned lessons), Dec, all families:
+375
+== the cancelled lessons' minutes (not in that sum):
+105
+{'teacher': 'Eva Veselý', 'individual_minutes': 375, 'group_minutes': 0}

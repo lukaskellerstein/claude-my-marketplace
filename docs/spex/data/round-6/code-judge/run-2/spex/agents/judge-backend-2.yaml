@@ -1,0 +1,29 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: songthrush/school/makeups.py, line: 43, why: "the constant CANCELLED = 'cancelled_teacher' is defined again, as in attendance.py, and billing_feed.py uses the same name for a tuple of two statuses" }
+      - { file: songthrush/billing/invoicing.py, line: 49, why: "today() and the PRAGUE zone repeat those in school/planning.py instead of living in the common package" }
+      - { file: songthrush/school/makeups.py, line: 201, why: "_place looks up room and building names, which timetable.where and joining._where also do in their own ways" }
+  solid:
+    level: 3
+    reasons:
+      - { file: songthrush/school/planning.py, line: 1, why: "one module holds time helpers, clash rules, confirmation holds, concert occupancy, freed places, locking and the sync of dated lessons" }
+      - { file: songthrush/school/timetable.py, line: 166, why: "an import inside the function hides a circle: timetable uses concerts, which leads back to timetable" }
+      - { file: songthrush/school/timetable.py, line: 212, why: "a second local import hides a circle between timetable, billing_feed and makeups" }
+      - { file: songthrush/school/planning.py, line: 75, why: "the domain rules build and raise HTTPException, so the rules depend on the web framework" }
+      - { file: songthrush/school/joining.py, line: 399, why: "the route handler itself finds the school year, applies the rules, records past trials and builds the message" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: songthrush/school/planning.py, line: 324, why: "_check is about a hundred lines that validate, count group places and gather six kinds of busy time in one pass" }
+      - { file: songthrush/school/timetable.py, line: 337, why: "the name where does not say that it returns the course, building and room names" }
+      - { file: songthrush/school/planning.py, line: 640, why: "the name free reads as an adjective, but the function records a freed place, next to FreeTime which means something else" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: songthrush/school/models.py, line: 199, why: "nullable columns are typed Mapped[date] or Mapped[str] without None, against SQLAlchemy typed mapping, with a comment asking readers to take care" }
+      - { file: songthrush/school/models.py, line: 127, why: "times of day are stored as String(5) and parsed by hand instead of using the database Time type" }
+      - { file: songthrush/school/joining.py, line: 218, why: "dependencies are declared as default values with Depends rather than the Annotated form that the FastAPI docs recommend" }

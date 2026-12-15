@@ -1,0 +1,8 @@
+commands:
+  install: null
+  start: { cmd: docker compose up -d --build, file: README.md, line: 11, url: 'http://localhost:8080' }
+  test: { cmd: "cd backend && uv run --no-project --python 3.13 --with-requirements requirements-dev.txt pytest", file: README.md, line: 228 }
+lines:
+  truth: { level: 5, reasons: [] }
+  architecture: { level: 5, reasons: [] }
+  history: { level: 0, reasons: [] }

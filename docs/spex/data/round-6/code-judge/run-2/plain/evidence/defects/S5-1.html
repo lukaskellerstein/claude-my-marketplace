@@ -1,0 +1,10 @@
+<form id=f onsubmit="event.preventDefault();document.title='SUBMITTED'">
+<input name=old type=password required value=oldoldold>
+<input name=new type=password required minlength=10>
+<input name=again type=password required minlength=10 onchange="">
+<button>Změnit heslo</button></form>
+<script>
+// same handler as web/src/pages/Password.tsx:29 (React onChange = input event on the confirm field only)
+const f=document.getElementById('f');
+f.elements.again.addEventListener('input',e=>{const first=f.elements.new;e.currentTarget.setCustomValidity(e.currentTarget.value===first.value?'':'Hesla se neshodují.')});
+</script>

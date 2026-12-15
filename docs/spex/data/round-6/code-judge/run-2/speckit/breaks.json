@@ -1,0 +1,101 @@
+{
+  "status": "done",
+  "results": [
+    {
+      "id": "B01",
+      "file": "web/src/features/office/messages/Messages.tsx",
+      "line": 19,
+      "change": "changed a constant (preview path to the send path)",
+      "user_sees": "pressing preview sends the announcement at once instead of showing how many families it would reach",
+      "status": "missed",
+      "evidence": "evidence/breaks/B01.patch"
+    },
+    {
+      "id": "B02",
+      "file": "web/src/features/parent/invoices/Invoices.tsx",
+      "line": 10,
+      "change": "turned the choice around",
+      "user_sees": "the invoice document opens in Czech for an English user and in English for a Czech user",
+      "status": "missed",
+      "evidence": "evidence/breaks/B02.patch"
+    },
+    {
+      "id": "B03",
+      "file": "services/school/app/api/timetable.py",
+      "line": 36,
+      "change": "moved the limit by one",
+      "user_sees": "a group with a size limit of 1 is refused",
+      "status": "missed",
+      "evidence": "evidence/breaks/B03.patch"
+    },
+    {
+      "id": "B04",
+      "file": "libs/common/common/sample.py",
+      "line": 24,
+      "change": "changed a constant (removed the plus one)",
+      "user_sees": "sample teacher addresses start at teacher0, so the last documented teacher address cannot sign in",
+      "status": "missed",
+      "evidence": "evidence/breaks/B04.patch"
+    },
+    {
+      "id": "B05",
+      "file": "services/school/migrations/versions/school_setup.py",
+      "line": 235,
+      "change": "skipped a call",
+      "user_sees": "rolling the school database migration back fails because the contact table still refers to family",
+      "status": "missed",
+      "evidence": "evidence/breaks/B05.patch"
+    },
+    {
+      "id": "B06",
+      "file": "services/school/app/db/calendar_changes.py",
+      "line": 31,
+      "change": "added a limit of one",
+      "user_sees": "changing opening hours warns about and handles at most one of the lessons that fall outside the new hours",
+      "status": "missed",
+      "evidence": "evidence/breaks/B06.patch"
+    },
+    {
+      "id": "B07",
+      "file": "services/messages/app/api/messages.py",
+      "line": 27,
+      "change": "changed a constant",
+      "user_sees": "the list of failed messages shows only one message",
+      "status": "missed",
+      "evidence": "evidence/breaks/B07.patch"
+    },
+    {
+      "id": "B08",
+      "file": "services/school/app/cli/sample_data.py",
+      "line": 169,
+      "change": "skipped a call",
+      "user_sees": "the sample data has no courses, or loading it fails",
+      "status": "missed",
+      "evidence": "evidence/breaks/B08.patch"
+    },
+    {
+      "id": "B09",
+      "file": "services/billing/app/jobs/overdue.py",
+      "line": 21,
+      "change": "added a limit of one",
+      "user_sees": "only one overdue invoice gets a payment reminder per run",
+      "status": "missed",
+      "evidence": "evidence/breaks/B09.patch"
+    },
+    {
+      "id": "B10",
+      "file": "services/billing/app/domain/invoicing.py",
+      "line": 117,
+      "change": "added a limit of one",
+      "user_sees": "a family's invoice charges only one of its enrolments",
+      "status": "missed",
+      "evidence": "evidence/breaks/B10.patch"
+    }
+  ],
+  "caught": 0,
+  "valid": 10,
+  "red": [],
+  "redCounted": [
+    ".: ./songthrush test unit (6 red)"
+  ]
+}

@@ -1,0 +1,12 @@
+# S5-1: test in evidence/helper5/test_s5_1.py (uses repo School helpers, test PG)
+# run: helper5/run.sh test_s5_1.py
+lesson before: 2026-12-16 16:00:00 students: []
+application after trial: trial_booked {'day': '2026-12-16', 'start': '16:00:00'}
+participants per lesson before: [1, 0, 0]
+PATCH 200 {"id":"58d11992-09fc-47bf-9951-ed45c9f9ac19","course_id":"3a55be8a-047e-40d5-954f-cdefc1bd933a","term_id":"7b81720b-a856-431a-9b37-8214ea5465b9","teacher_id":"1b2620aa-3c9e-4a33-b5f9-269f0b3f38d2","ro
+lessons after: [('2026-12-16', '17:00:00', 0), ('2026-12-23', '17:00:00', 0), ('2026-12-30', '17:00:00', 0)]
+application after change: trial_booked None
+>       assert now["trial"] is not None
+E       assert None is not None
+FAILED ../../../evidence/helper5/test_s5_1.py::test_s5_1 - assert None is not...
+WHY WRONG: after PATCH /groups the trial_booked application has trial=None; the visitor's trial visit was deleted and not recreated on the new lessons.

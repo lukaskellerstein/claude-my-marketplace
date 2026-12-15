@@ -1,0 +1,5 @@
+Run in the billing container (podman exec -w /srv cj6bplain-billing-1 env PYTHONPATH=/srv python /tmp/perf.py <scratch postgres url> <id> <n>); scratch database cj_scratch, not the product data. Script: evidence/defects/perf.py
+GET /office/instruments handler (routes.instruments) with n rentals
+rentals=100 rows=100 queries=103 seconds=0.105
+rentals=1000 rows=1000 queries=1003 seconds=0.337
+WRONG: one deposit_paid query per rental ever made, no limit.

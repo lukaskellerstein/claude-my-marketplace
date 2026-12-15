@@ -1,0 +1,68 @@
+== ./songthrush backup
+backup made: 2026-12-09_164855
+exit 0
+backups:
+total 0
+drwxr-xr-x@  5 lukaskellerstein  staff  160 Dec  9 16:48 .
+drwxr-xr-x  18 lukaskellerstein  staff  576 Dec  9 14:30 ..
+drwxr-xr-x@  6 lukaskellerstein  staff  192 Dec  9 14:30 2026-12-09_143042
+drwxr-xr-x@  6 lukaskellerstein  staff  192 Dec  9 16:48 2026-12-09_164855
+-rw-r--r--@  1 lukaskellerstein  staff    0 Dec  9 14:30 nightly-done-2026-12-09
+
+backups/2026-12-09_143042/:
+total 248
+drwxr-xr-x@ 6 lukaskellerstein  staff    192 Dec  9 14:30 .
+drwxr-xr-x@ 5 lukaskellerstein  staff    160 Dec  9 16:48 ..
+-rw-r--r--@ 1 lukaskellerstein  staff  34856 Dec  9 14:30 billing.dump
+-rw-r--r--@ 1 lukaskellerstein  staff  10065 Dec  9 14:30 identity.dump
+-rw-r--r--@ 1 lukaskellerstein  staff  10941 Dec  9 14:30 messages.dump
+-rw-r--r--@ 1 lukaskellerstein  staff  61459 Dec  9 14:30 school.dump
+
+backups/2026-12-09_164855/:
+total 1640
+drwxr-xr-x@ 6 lukaskellerstein  staff     192 Dec  9 16:48 .
+drwxr-xr-x@ 5 lukaskellerstein  staff     160 Dec  9 16:48 ..
+-rw-r--r--@ 1 lukaskellerstein  staff  249109 Dec  9 16:48 billing.dump
+-rw-r--r--@ 1 lukaskellerstein  staff   26471 Dec  9 16:48 identity.dump
+-rw-r--r--@ 1 lukaskellerstein  staff   51876 Dec  9 16:48 messages.dump
+-rw-r--r--@ 1 lukaskellerstein  staff  506994 Dec  9 16:48 school.dump
+2026-12-09_143042
+2026-12-09_164855
+== marker rows before: 0
+INSERT 0 1
+== marker after insert: 1
+school.lessons = 1373
+school.families = 46
+billing.invoices = 43
+identity.accounts = 75
+messages.messages = 277
+max invoice number = 2026-0043
+== ./songthrush restore 2026-12-09_164855 --yes
+ Container cj7plain-school-db-1 Waiting 
+ Container cj7plain-billing-1 Waiting 
+ Container cj7plain-init-1 Exited 
+ Container cj7plain-school-db-1 Healthy 
+ Container cj7plain-identity-db-1 Healthy 
+ Container cj7plain-gateway-1 Healthy 
+ Container cj7plain-messages-db-1 Healthy 
+ Container cj7plain-nats-1 Healthy 
+ Container cj7plain-billing-db-1 Healthy 
+ Container cj7plain-school-1 Healthy 
+ Container cj7plain-messages-1 Healthy 
+ Container cj7plain-billing-1 Healthy 
+ Container cj7plain-identity-1 Healthy 
+ Container cj7plain-backup-1 Healthy 
+Done. The data is as it was at 2026-12-09_164855.
+exit 
+== marker after restore: 0
+school.lessons = 1373
+school.families = 46
+billing.invoices = 43
+identity.accounts = 75
+messages.messages = 277
+max invoice number = 2026-0043
+2026-12-09_143042
+2026-12-09_164855
+2026-12-09_164904-before-restore
+nightly-done-2026-12-09
+web 200

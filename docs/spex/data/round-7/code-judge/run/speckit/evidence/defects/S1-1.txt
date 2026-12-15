@@ -1,0 +1,4 @@
+100 rows x 100 invoices: 0.00010s
+10000 rows x 10000 invoices: 0.851s
+ratio (100x data): 8810x
+WRONG: per row the dict comprehension walks every invoice (only one can match), so 100x data costs ~10000x time; the real endpoint also does this inside the request. Measured on the same loop shape in isolation, not through the running product.

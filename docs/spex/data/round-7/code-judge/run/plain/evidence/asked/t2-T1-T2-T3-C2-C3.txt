@@ -1,0 +1,12 @@
+Signed in as office (kancelar-t2). POST /api/school/office/slots (the call the office screen makes), term 2026/27-1, group course Hudební teorie 1 (capacity 10):
+Zahrada 1 (capacity 4), Mon 15:00            -> 409 room_too_small {capacity:4, needed:10}
+Učebna 5 (capacity 4), Mon 15:00             -> 409 room_too_small
+Učebna 3, Mon 19:30 (45 min, building closes 20:00) -> 409 building_closed Hlavní budova
+Učebna 3, Sunday 15:00                       -> 409 building_closed
+Zahrada 3, Friday 15:00 (garden Mon-Thu)     -> 409 building_closed Zahradní domek
+Učebna 3, Sat 12:30 (ends 13:15, closes 13:00) -> 409 building_closed
+David Pokorný, Učebna 3, Tue 14:15 (he teaches Tue 14:00-14:45 in Sál) -> 409 teacher_busy
+David Pokorný, Sál, Tue 15:30 (Sál has Ivana Pospíšilová 15:15-16:00)  -> 409 room_busy
+David Pokorný, Zahrada 3 (garden), Tue 15:00 (main-building lesson ends 14:45) -> 409 teacher_travel
+David Pokorný (no Saturday hours), Učebna 3, Sat 10:00 (building open) -> 409 teacher_not_available
+Rooms listed by /api/school/office/places: main building 8 rooms (Bicí drum room, Sál hall cap 20 grand piano, Učebny 1-6; pianos in Sál,U1,U2,U3), garden 3 rooms (Zahrada 1 piano). Hours main Mon-Fri 13-20 Sat 9-13, garden Mon-Thu 14-19.

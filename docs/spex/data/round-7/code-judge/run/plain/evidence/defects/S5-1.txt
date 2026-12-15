@@ -1,0 +1,6 @@
+Browser (playwright) on http://127.0.0.1:4731/office/password:
+ fill old=oldpassword123, new=firstpassword1, again=differentpass2
+   -> again.validationMessage="Hesla se neshodují." valid=false (expected)
+ then fill new=differentpass2 (both fields now equal: same=true)
+   -> again.validationMessage="Hesla se neshodují." valid=false; form.checkValidity()=false
+Wrong: fields match but the repeat field stays invalid, so submit is blocked until the repeat field is retyped.

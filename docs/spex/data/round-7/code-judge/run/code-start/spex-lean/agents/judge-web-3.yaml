@@ -1,0 +1,22 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/staff/Timetable.tsx, line: 51, why: "the date slice for today is repeated at line 138; staff text is hardcoded Czech while other text uses t() (two styles)" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/staff/Timetable.tsx, line: 48, why: "Timetable does week view, lesson detail, move, placing, groups and places; useChoices and slot helpers live in a screen file that others import" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/staff/Timetable.tsx, line: 114, why: "dense inline field rewriting and nested ternaries are hard to follow" }
+      - { file: src/ui.tsx, line: 85, why: "nested ternary choosing the input type in the map" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/ui.tsx, line: 20, why: "error text lookup probes the raw locale json by key prefix, a roundabout path" }
+  technologies:
+    level: 5
+    reasons: []

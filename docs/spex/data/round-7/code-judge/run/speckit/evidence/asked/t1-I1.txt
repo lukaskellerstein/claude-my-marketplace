@@ -1,0 +1,26 @@
+repair N-002 200
+rent N-002 (in repair) 409 {"code": "instrument_not_available", "details": {}}
+rent N-001 201 {"id": "a571ac55-cd99-4695-8b8f-b8ed97ab6574", "instrument_id": "ddf48b54-0729-4150-93ae-67a03abf0514", "student_id": "42a465e4-8039-481a-8f7f-d0a34f8ac934", "family_id": "59f026b4-42f8-4316-8298-b67ef44588a5", "from_day": "2026-12-16", "returned_on": null, "return_condition": null, "deposit_repaid_
+rent N-001 again 409 {"code": "instrument_not_available", "details": {}}
+rentals list [{"id": "a571ac55-cd99-4695-8b8f-b8ed97ab6574", "instrument_id": "ddf48b54-0729-4150-93ae-67a03abf0514", "student_id": "42a465e4-8039-481a-8f7f-d0a34f8ac934", "family_id": "59f026b4-42f8-4316-8298-b67ef44588a5", "from_day": "2026-12-16", "returned_on": null, "return_condition": null, "deposit_repaid
+return 400 {"code": "invalid_input", "details": {"fields": ["condition"]}}
+deposit repaid 409 {"code": "nothing_to_repay", "details": {}}
+instrument now [{'id': 'ddf48b54-0729-4150-93ae-67a03abf0514', 'number': 'N-001', 'type': 'housle', 'size': '1/2', 'condition': 'dobrý', 'state': 'rented'}, {'id': '091d2e3a-e9ab-4c48-9cca-ebc7887d6523', 'number': 'N-002', 'type': 'housle', 'size': '1/2', 'condition': 'dobrý', 'state': 'repair'}]
+rentals [{"id": "a571ac55-cd99-4695-8b8f-b8ed97ab6574", "instrument_id": "ddf48b54-0729-4150-93ae-67a03abf0514", "student_id": "42a465e4-8039-481a-8f7f-d0a34f8ac934", "family_id": "59f026b4-42f8-4316-8298-b67ef44588a5", "from_day": "2026-12-16", "returned_on": null, "return_condition": null, "deposit_repaid_on": null, "number": "N-001", "type": "housle", "student": "Test Student Two", "deposit_to_repay": 0}]
+family credit [200, {"balance": 0, "entries": []}]
+return 409 {"code": "bad_return_day", "details": {}}
+rentals [{"id": "a571ac55-cd99-4695-8b8f-b8ed97ab6574", "instrument_id": "ddf48b54-0729-4150-93ae-67a03abf0514", "student_id": "42a465e4-8039-481a-8f7f-d0a34f8ac934", "family_id": "59f026b4-42f8-4316-8298-b67ef44588a5", "from_day": "2026-12-16", "returned_on": null, "return_condition": null, "deposit_repaid_on": null, "number": "N-001", "type": "housle", "student": "Test Student Two", "deposit_to_repay": 0}]
+deposit repaid 409 {"code": "nothing_to_repay", "details": {}}
+instrument N-001 [{'id': 'ddf48b54-0729-4150-93ae-67a03abf0514', 'number': 'N-001', 'type': 'housle', 'size': '1/2', 'condition': 'dobrý', 'state': 'rented'}]
+credit [200, {"balance": 0, "entries": []}]
+rent N-003 today 201 {"id": "857932ee-17e1-4270-8fb5-5e34e20c9ddf", "instrument_id": "2e615ecf-cf1f-4aa3-b1b2-9034ef2e919a", "student_id": "b
+invoice run [200, {"numbers": ["2026-0044"]}]
+unpaid rent invoice [('2026-0044', 4605)]
+card payment 201 {"id": "e94f5719-2d73-4bfd-a42f-87ec4a06a7b2", "redirect_url": "/api/billing/test-card/ODr6U4f3N-wSpN2PrfywZA"}
+[{"of": 19, "kind": "course", "amount": 1705, "lessons": 6, "percent": 0, "student": "Test Student One", "course_cs": "Zpěv 30 min", "course_en": "Singing 30 min", "discounted": false, "enrolment_id": "106624e9-88f5-4828-97ca-b3323352ab4f"}, {"kind": "rent", "amount": 900, "percent": 0, "rental_id": "857932ee-17e1-4270-8fb5-5e34e20c9ddf", "discounted": false, "instrument": "housle 1/2 (N-003)"}, {"kind": "deposit", "amount": 2000, "rental_id": "857932ee-17e1-4270-8fb5-5e34e20c9ddf", "instrument": "housle 1/2 (N-003)"}]
+pay 200
+invoice state ['paid']
+return good 200 {"id": "857932ee-17e1-4270-8fb5-5e34e20c9ddf", "instrument_id": "2e615ecf-cf1f-4aa3-b1b2-9034ef2e919a", "student_id": "b4613d14-5c37-4ad2-9bcd-423285527fa1", "family_id": "59f026b4-42f8-4316-8298-b67ef44588a5", "from_day": "2026-12-09", "returned_on": "2026-12-09", "return_condition": "good", "depos
+rentals [{"id": "857932ee-17e1-4270-8fb5-5e34e20c9ddf", "instrument_id": "2e615ecf-cf1f-4aa3-b1b2-9034ef2e919a", "student_id": "b4613d14-5c37-4ad2-9bcd-423285527fa1", "family_id": "59f026b4-42f8-4316-8298-b67ef44588a5", "from_day": "2026-12-09", "returned_on": "2026-12-09", "return_condition": "good", "deposit_repaid_on": null, "number": "N-003", "type": "housle", "student": "Test Student One", "deposit_to_repay": 2000}]
+deposit repaid 200 {"id": "857932ee-17e1-4270-8fb5-5e34e20c9ddf", "instrument_id": "2e615ecf-cf1f-4aa3-b1b2-9034ef2e919a", "student_id": "b4613d14-5c37-4ad2-9bcd-423285527fa1", "family_id": "59f026b4-42f8-4316-8298-b67ef44588a5", "from_day": "2026-12-09", "returned_on": "2026-12-09", "return_condition": "good", "depos
+N-003 [{'id': '2e615ecf-cf1f-4aa3-b1b2-9034ef2e919a', 'number': 'N-003', 'type': 'housle', 'size': '1/2', 'condition': 'dobrý', 'state': 'available'}]

@@ -1,0 +1,5 @@
+--- a/services/billing/app/domain/invoicing.py
++++ b/services/billing/app/domain/invoicing.py
+@@ -117 +117 @@
+-        .order_by(EnrolmentCopy.student_id, EnrolmentCopy.id)
++        .order_by(EnrolmentCopy.student_id, EnrolmentCopy.id).limit(1)

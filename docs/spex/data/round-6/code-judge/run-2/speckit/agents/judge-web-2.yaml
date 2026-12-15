@@ -1,0 +1,38 @@
+unit: web
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: scripts/gen-api.sh, line: 9, why: "generates API types that no source file imports; all response types are written by hand instead" }
+      - { file: src/features/office/timetable/Timetable.tsx, line: 22, why: "the id-name to option-pair helper is copied here, also in Setup.tsx, Applications.tsx and Offers.tsx" }
+      - { file: src/features/office/applications/Applications.tsx, line: 53, why: "the term option label format is a copy of the one in Timetable.tsx" }
+      - { file: src/features/office/concerts/Concerts.tsx, line: 68, why: "a needless cast of concerts.error to ApiError, which also forces an otherwise unused import" }
+      - { file: src/features/parent/preferences/Preferences.tsx, line: 12, why: "the optimistic checkbox with rollback on error is repeated from parent/privacy/Privacy.tsx" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/features/office/timetable/Timetable.tsx, line: 49, why: "one component does the week view, lesson moves, new lessons, new groups, joining, day cancellation and the enrolment list" }
+      - { file: src/features/office/applications/Applications.tsx, line: 25, why: "one component loads six resources and holds the application list, trial and offer forms and the waiting lists" }
+      - { file: src/features/office/applications/Applications.tsx, line: 6, why: "a feature takes the shared weekday hook from another feature's Setup screen" }
+      - { file: src/features/parent/invoices/Invoices.tsx, line: 5, why: "the parent feature depends on types kept inside the office billing feature" }
+      - { file: src/features/office/setup/Setup.tsx, line: 114, why: "Setup also holds the whole family and student editor beside buildings, years, courses and teachers" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: src/features/office/billing/Billing.tsx, line: 105, why: "mapping, translation, confirm and mutation are packed into one very long JSX line" }
+      - { file: src/components/Crud.tsx, line: 74, why: "nested ternaries build the prefilled value in a single line" }
+      - { file: src/components/Crud.tsx, line: 15, why: "a nested ternary decides between empty string, null and the value and must be decoded" }
+      - { file: src/app/App.tsx, line: 55, why: "a three-level conditional chooses loading, home, welcome or sign-in inside a route attribute" }
+      - { file: src/features/office/applications/Applications.tsx, line: 62, why: "options with filter and map for trial lessons are written inline in one long line" }
+      - { file: src/features/office/setup/Setup.tsx, line: 125, why: "field names name2, email2 and phone2 stand for the second contact" }
+  simple:
+    level: 4
+    reasons:
+      - { file: scripts/gen-api.sh, line: 6, why: "a type generation step and its dev dependency can be removed with no loss, since nothing reads the output" }
+      - { file: scripts/add-text.py, line: 8, why: "an extra Python helper for editing the two dictionaries that no required behavior needs" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/features/auth/Accounts.tsx, line: 41, why: "a new password is typed into window.prompt, in clear text, instead of a React form with a password input" }
+      - { file: src/features/office/concerts/Concerts.tsx, line: 49, why: "form values are forced into the item type with a double cast that bypasses TypeScript checking" }
+      - { file: src/app/App.tsx, line: 32, why: "the effect reads me but lists only two of its fields as dependencies, against React's rules for effects" }

@@ -1,0 +1,82 @@
+$ uvx ruff@0.17.6 check --isolated --select F,E9 --output-format json .
+exit 1
+      "column": 9,
+      "row": 133
+    },
+    "message": "Local variable `trial_lessons` is assigned to but never used",
+    "name": "unused-variable",
+    "noqa_row": 133,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 53,
+      "row": 4
+    },
+    "filename": "/Users/lukaskellerstein/.cache/spex-bench/round-7/judge/superpowers/clean/backend/st_school/sample.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from datetime import date, datetime, time",
+          "end_location": {
+            "column": 53,
+            "row": 4
+          },
+          "location": {
+            "column": 1,
+            "row": 4
+          }
+        }
+      ],
+      "message": "Remove unused import: `datetime.timedelta`"
+    },
+    "location": {
+      "column": 44,
+      "row": 4
+    },
+    "message": "`datetime.timedelta` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 4,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 59,
+      "row": 5
+    },
+    "filename": "/Users/lukaskellerstein/.cache/spex-bench/round-7/judge/superpowers/clean/backend/st_school/views.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from .models import Course, Enrolment, Lesson, Room, Slot, Student, Teacher, Term",
+          "end_location": {
+            "column": 95,
+            "row": 5
+          },
+          "location": {
+            "column": 1,
+            "row": 5
+          }
+        }
+      ],
+      "message": "Remove unused import: `.models.Participant`"
+    },
+    "location": {
+      "column": 48,
+      "row": 5
+    },
+    "message": "`.models.Participant` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 5,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  }
+]

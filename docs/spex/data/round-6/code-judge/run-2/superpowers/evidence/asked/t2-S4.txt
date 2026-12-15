@@ -1,0 +1,16 @@
+33:class Processed(InfraBase):
+34-    __tablename__ = "event_processed"
+35-    event_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+36-    at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+37-
+43:def dispatch(db: Database, handlers: dict, event_id: str, type_: str, payload: dict) -> None:
+44-    handler = handlers.get(type_)
+45-    if handler is None:
+46-        return
+47-    with db.session() as s:
+48-        added = s.execute(insert(Processed).values(event_id=event_id).on_conflict_do_nothing()
+49-                          .returning(Processed.event_id)).first()
+50-        if added:
+51-            handler(s, payload)
+52-
+53-

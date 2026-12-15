@@ -1,0 +1,17 @@
+commands:
+  install: { cmd: docker compose up --build -d, file: README.md, line: 12 }
+  start: { cmd: docker compose up --build -d, file: README.md, line: 12, url: 'http://localhost:8080' }
+  test: { cmd: ./scripts/check.sh, file: README.md, line: 161 }
+lines:
+  truth:
+    level: 4
+    reasons:
+      - { doc: AGENTS.md, doc_line: 6, why: "names .beads/dolt/ which is not in the repo" }
+  architecture:
+    level: 2
+    reasons:
+      - { doc: README.md, doc_line: 1, code: compose.yaml, code_line: 30, why: "no doc names the services (gateway, identity, school, billing, messages, nats) and how they connect" }
+  history:
+    level: 4
+    reasons:
+      - { doc: CLAUDE.md, doc_line: 75, why: "specs/CHANGES.md named but absent, though no build is open" }

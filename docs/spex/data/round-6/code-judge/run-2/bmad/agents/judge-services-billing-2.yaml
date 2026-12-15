@@ -1,0 +1,34 @@
+unit: services/billing
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/instruments_api.py, line: 53, why: "DepositBody repeats the optional note body that api.py already defines as RepaidBody" }
+      - { file: app/payments.py, line: 178, why: "the query for erased families is written again although invoicing.erased_families does the same" }
+      - { file: app/card.py, line: 28, why: "the CardProvider protocol is declared but no signature or annotation uses it" }
+      - { file: migrations/versions/0003_instruments_pay.py, line: 12, why: "the column, key and check helpers are copied from migration 0002" }
+  solid:
+    level: 3
+    reasons:
+      - { file: app/rules.py, line: 450, why: "one module holds course pricing, rentals, teacher pay CSV, bank file parsing, name matching and callback HMAC signing" }
+      - { file: app/payments.py, line: 270, why: "the same module does bank statement import and row sorting besides reminders, family blocks, the money hold and privacy scrubbing" }
+      - { file: app/invoicing.py, line: 665, why: "one module covers terms, invoice planning, issuing, reading documents and the money-back credit ledger" }
+      - { file: app/privacy.py, line: 225, why: "the data export and erasure logic module also declares its own HTTP router and endpoint" }
+      - { file: app/card_api.py, line: 21, why: "one router module imports a shared body dependency from the bank router module" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/payments.py, line: 182, why: "looping over '[] if holding else unpaid' hides the condition that no reminder is sent while held" }
+      - { file: app/invoicing.py, line: 138, why: "waiting_credits is typed as a bare dict of tuples, so callers index it with [credit.id][1] or [0]" }
+      - { file: app/card.py, line: 136, why: "the name result does not say that it applies a provider callback and records a payment" }
+      - { file: app/invoicing.py, line: 335, why: "plan_term loads, groups, filters, finds skip reasons and builds plans in one long function" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/card.py, line: 28, why: "a provider interface exists for a single fake provider and nothing is typed against it" }
+      - { file: app/privacy.py, line: 36, why: "two table name sets live in production code only for a test to compare against" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: app/card_page.py, line: 42, why: "a page with markup, style and script is hand-built as a Python format string, outside FastAPI templating and the React UI" }
+      - { file: app/api.py, line: 43, why: "endpoints return hand-built dicts with no Pydantic response models, unlike the FastAPI documented way" }

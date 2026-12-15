@@ -1,0 +1,27 @@
+# main product outbox/email: kind -> count, first file, to, subject
+Přihlášení [7, '20261204T093528612854_c67bf3ff-824c-5d39-9ac8-39e3213b386a.eml', 'rodina01@priklad.example', 'Přihlášení do Songthrush']
+Sign in [3, '20261204T093738864171_150ffb10-747e-589d-b200-a427ef698568.eml', 'rodina01@priklad.example', 'Sign in to Songthrush']
+Make-up lesson booked [1, '20261204T093755439702_b3a71668-3ce7-5d53-820c-e2fa8cd8d552.eml', 'rodina01@priklad.example', 'Make-up lesson booked: Jan Novák']
+Zrušená lekce [10, '20261204T093847031546_7bfbb0b9-c83b-5fbe-a469-7eb6b895d000.eml', 'rodina34@priklad.example', 'Zrušená lekce: Matyáš Dvořák, pátek 4. 12. 2026']
+Pozvánka [1, '20261204T093938356075_c0fb0159-0982-5eca-861c-5f4b7a7c66b8.eml', 'cj.parent@test.example', 'Pozvánka na zkušební hodinu: Anežka Testová']
+Nabídka místa [3, '20261204T094224094462_fad9899f-fea7-538f-96e4-a58ef1881b01.eml', 'cj.parent@test.example', 'Nabídka místa: Bětka Testová, flétna']
+Lesson cancelled [4, '20261204T094425413863_b52221e8-972c-5892-a61a-26b687bb08d5.eml', 'rodina04@priklad.example', 'Lesson cancelled: Oliver Smith, Monday 7 December 2026']
+Náhrad [6, '20261204T094433312177_c05103d2-f567-5a48-bf5a-7e3c990c5ec8.eml', 'rodina03@priklad.example', 'Náhradní termín skupinové lekce: Tereza Novotný']
+New date for a group lesson [2, '20261204T094433319582_cff3b7c7-e66a-5d4a-a0b8-ae5fb4129700.eml', 'rodina04@priklad.example', 'New date for a group lesson: Oliver Smith']
+Pokračujete v příštím pololetí? [34, '20261204T094448307181_4248e340-c141-5793-bd98-07338c1a4790.eml', 'rodina21@priklad.example', 'Pokračujete v příštím pololetí?']
+Do you go on next term? [6, '20261204T094448370231_0927368b-7833-51e8-b4ca-211034c21531.eml', 'rodina04@priklad.example', 'Do you go on next term?']
+Invoice [7, '20261204T094632875073_3fe6e281-c458-5c9c-a349-5fee7e551d72.eml', 'rodina11@priklad.example', 'Invoice 2026-0001']
+Faktura [34, '20261204T094632930578_af3fb7c9-ce2c-5582-a1b1-3966f1c06209.eml', 'rodina35@priklad.example', 'Faktura 2026-0007']
+CJ-KURZ [8, '20261204T094854208661_54513d5c-ebb0-567a-a12c-62ccc1c5fb6c.eml', 'rodina03@priklad.example', 'CJ-KURZ']
+CJ-VSEM [40, '20261204T094901276026_5635f641-a4b8-5599-aa84-42dbdcfdb2de.eml', 'cj.parent@test.example', 'CJ-VSEM']
+CJ-UCITEL2 [18, '20261204T094945091281_68d3ca2a-9c6c-5a52-88f5-2161da7c2201.eml', 'rodina03@priklad.example', 'CJ-UCITEL2']
+
+# second copy, reminder email
+{'Invoice': 6, 'Faktura': 34}
+None
+
+# reminder emails: see t1-B9.txt
+# billing run-daily --today 2026-12-25 (due 2026-12-18 + 7); run with --today 2026-12-24 before it
+{'Invoice': 6, 'Faktura': 34, 'Payment': 6, 'Připomínka': 34}
+('rodina11@priklad.example', 'Payment reminder: 2026-0001', 'We have not received the payment for this invoice yet.\n\nInvoice 2026-0001\nAmount: 8 300 CZK\nDue: Friday 18 December 2026\nAccount: 000000-0000000000/0000\nVariable symbol: 20260001\nYou can also pay by card: http://localhost:4799/portal\n\nSongthrush, music school in Brno\n')
+exit 0

@@ -1,0 +1,16 @@
+Dec: closed False unmarked 113 [{'date': '2026-12-09', 'teacher': 'Alena Pospíšilová'}, {'date': '2026-12-09', 'teacher': 'Alena Pospíšilová'}]
+close December (unmarked lessons): (400, {'code': 'month_not_over', 'params': {}})
+Nov unmarked 0
+close November: (200, {})
+closed True rows same: True
+teacher changes mark of a Nov lesson after close: (200, {})
+office cancels a Nov lesson after close: (400, {'code': 'month_closed', 'params': {}})
+close again: (400, {'code': 'month_closed', 'params': {}})
+rows still same: True
+2026-11-05 scheduled True [('excused', 'Skvělé')]
+2026-11-12 scheduled True [('not_excused', 'Nepřišel')]
+2026-11-19 cancelled True [('teacher_cancelled', 'Učitel nemocný')]
+2026-11-26 scheduled True [('attended', '')]
+now try on 11-12 (not_excused) -> attended: (400, {'code': 'month_closed', 'params': {}})
+note only on closed month lesson: (200, {})
+closed True {'teacher_id': '181a2a32-e45b-59cf-861f-1cd869e57e73', 'teacher': 'Anna Dvořáková', 'individual_minutes': 90, 'group_minutes': 0, 'individual_rate': 400, 'group_rate': 450, 'pay': 600}

@@ -1,0 +1,26 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: school/school_app/routes/office.py, line: 3, why: "date imported twice, as date and as Day" }
+      - { file: billing/billing_app/routes.py, line: 50, why: "dict literal with odd spacing, deposit_paid crammed in front" }
+  solid:
+    level: 3
+    reasons:
+      - { file: school/school_app/routes/office.py, line: 1, why: "one 669-line router holds places, years, teachers, families, joining, timetable and concerts" }
+      - { file: school/school_app/cli.py, line: 77, why: "build does buildings, terms, teachers, slots, families, applications and attendance in one function" }
+      - { file: billing/billing_app/routes.py, line: 30, why: "route module also holds view builders and queries for several areas" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: school/school_app/cli.py, line: 77, why: "332-line-class nested closures and deep nesting in build must be read twice" }
+      - { file: school/school_app/routes/office.py, line: 90, why: "Trial model with optional fields whose combinations are unclear" }
+  simple:
+    level: 4
+    reasons:
+      - { file: school/school_app/cli.py, line: 77, why: "elaborate random sample-data generator with a planner class" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: school/school_app/cli.py, line: 128, why: "broad except Exception used for control flow" }

@@ -1,0 +1,5 @@
+Events go through NATS JetStream (backend/songthrush/common/events.py). No contract file exists.
+Names and some fields are only in comments: common/fields.py:15-41, common/auth.py:23.
+songthrush.school.billing_facts: fields are written nowhere (fields.py:20 says "see school/billing_feed.py"; the fields are only the dict built in school/billing_feed.py tell(), 'facts = {...}'; spec 010 D12 describes it in words).
+songthrush.identity.sessions_revoked: no field list (auth.py:23). songthrush.school.family_deleted/month_closed/family_access: fields in comments or specs only.
+songthrush.message.requested: the name does not say which service sends it and no sender is written (fields.py:15-16).

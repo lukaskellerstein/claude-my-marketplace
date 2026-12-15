@@ -1,0 +1,18 @@
+unit: web
+levels:
+  clean: { level: 5, reasons: [] }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Money.tsx, line: 1, why: "one file holds seven pages for invoicing, invoices, bank, payments, unpaid and refunds" }
+      - { file: src/App.tsx, line: 57, why: "route table and nav lists live together with the role guard in one file" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Money.tsx, line: 39, why: "a 75-line render callback with nested handlers inside InvoicePreview" }
+      - { file: src/pages/office/Money.tsx, line: 154, why: "nested ternary chain for the status badge" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/lib/errors.ts, line: 12, why: "a 300-line two-language message table with helper combinators is heavy" }
+  technologies: { level: 5, reasons: [] }

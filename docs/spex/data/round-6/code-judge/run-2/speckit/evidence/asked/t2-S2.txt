@@ -1,0 +1,20 @@
+#!/bin/sh
+# Four databases, each with its own user that cannot connect to the others (research R12),
+# and a read-only user for backups (R11). Runs once, when the data folder is empty.
+set -eu
+psql() { command psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" "$@"; }
+
+psql -d postgres -c "CREATE ROLE backup LOGIN PASSWORD '${BACKUP_DB_PASSWORD}' IN ROLE pg_read_all_data;"
+for name in identity school billing messages; do
+  upper=$(echo "$name" | tr '[:lower:]' '[:upper:]')
+  eval "password=\$${upper}_DB_PASSWORD"
+  psql -d postgres -c "CREATE ROLE $name LOGIN PASSWORD '$password';"
+  psql -d postgres -c "CREATE DATABASE $name OWNER $name;"
+  psql -d postgres -c "REVOKE CONNECT ON DATABASE $name FROM PUBLIC;"
+  psql -d postgres -c "GRANT CONNECT ON DATABASE $name TO $name, backup;"
+done
+psql -d school -c "CREATE EXTENSION IF NOT EXISTS btree_gist;"
+68:      DATABASE_URL: postgresql+psycopg://identity:${IDENTITY_DB_PASSWORD:-identity-local}@postgres/identity
+76:      DATABASE_URL: postgresql+psycopg://school:${SCHOOL_DB_PASSWORD:-school-local}@postgres/school
+84:      DATABASE_URL: postgresql+psycopg://billing:${BILLING_DB_PASSWORD:-billing-local}@postgres/billing
+92:      DATABASE_URL: postgresql+psycopg://messages:${MESSAGES_DB_PASSWORD:-messages-local}@postgres/messages

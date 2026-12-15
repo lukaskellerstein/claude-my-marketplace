@@ -1,0 +1,6 @@
+Command: POST /office/pay/2026-05/close then POST /office/pay/2026-5/close (test_s12, real routes, SQLite)
+Output:
+closed 2026-05 -> {} ; closed 2026-5 -> {}
+MonthClose rows: ['2026-05', '2026-5']
+view 2026-05 closed: True | view 2026-5 closed: True
+Why wrong: both strings are accepted, giving two MonthClose rows for May; the month is closed twice.

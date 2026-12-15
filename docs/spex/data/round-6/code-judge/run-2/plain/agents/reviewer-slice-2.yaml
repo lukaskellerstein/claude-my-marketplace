@@ -1,0 +1,42 @@
+unit: .
+findings:
+  - id: S2-1
+    severity: P2
+    kind: defect
+    title: Daily purge crashes on a stale application after its family was deleted
+    file: backend/school/school_app/families.py
+    line: 46
+    when: two old applications (status closed or declined, closed over a year ago) share one email; one has family_id of a family with no other applications or enrolments, the other has family_id empty. Run the daily job (run-daily) so the one with the family comes first in the list.
+    effect: delete_family bulk-deletes the second application by email and calls expire_all; reading app.family_id on the second one raises ObjectDeletedError, so the whole daily job fails and rolls back, and the purge never finishes
+  - id: S2-2
+    severity: P2
+    kind: defect
+    title: Changing a term to an existing year and number gives a 500
+    file: backend/school/school_app/routes/office.py
+    line: 238
+    when: the office edits term 2 of a year that has no slots and sets its number to 1 (same school_year), with dates that do not overlap
+    effect: change_term skips the term_exists check that add_term has, so the unique constraint (school_year, number) fails at commit and the office gets a server error instead of a clear message
+  - id: S2-3
+    severity: P2
+    kind: slow
+    title: Applications list runs two queries for every application
+    file: backend/school/school_app/routes/office.py
+    line: 380
+    when: the office opens the applications page with thousands of applications (none are removed until a year after closing)
+    effect: _application_row runs a pending-offer query and a family lookup for every row, so 100 times the rows costs 200 times the queries; the same pattern is used in the waiting list
+  - id: S2-4
+    severity: P2
+    kind: slow
+    title: Families list loads children with one query per family
+    file: backend/school/school_app/routes/office.py
+    line: 331
+    when: the office opens the families list with many families
+    effect: Family.children is a lazy relationship read inside _family_row for each family, so one extra query for each family row
+  - id: S2-5
+    severity: P2
+    kind: slow
+    title: Timetable view runs several queries for every slot
+    file: backend/school/school_app/routes/office.py
+    line: 473
+    when: the office opens the timetable of a term with many slots
+    effect: for each slot it loads slot.enrolments lazily and, for a group, joining.group_taken flushes and runs three count queries, so queries grow in proportion to the slots, with a flush each time

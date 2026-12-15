@@ -1,0 +1,66 @@
+{
+  "definitions": {
+    "dockerfiles": [
+      "gateway/Dockerfile",
+      "web/Dockerfile",
+      "gateway/tests/Dockerfile",
+      "libs/common/Dockerfile",
+      "ops/backup/Dockerfile",
+      "ops/e2e/Dockerfile",
+      "ops/nats/Dockerfile",
+      "services/billing/Dockerfile",
+      "services/identity/Dockerfile",
+      "services/messages/Dockerfile",
+      "services/school/Dockerfile"
+    ],
+    "compose": [
+      "compose.test.yaml",
+      "compose.yaml"
+    ],
+    "helm": [],
+    "k8s": [
+      "deploy/k8s/apps.yaml",
+      "deploy/k8s/backup.yaml",
+      "deploy/k8s/databases.yaml",
+      "deploy/k8s/kustomization.yaml",
+      "deploy/k8s/namespace.yaml",
+      "deploy/k8s/nats.yaml",
+      "deploy/k8s/network-policies.yaml",
+      "deploy/k8s/secret.yaml",
+      "deploy/k8s/storage.yaml",
+      "deploy/k8s/web.yaml"
+    ],
+    "terraform": [],
+    "host": [],
+    "ci": []
+  },
+  "checks": {
+    "ci": {
+      "status": "fail",
+      "score": 0,
+      "note": "no pipeline file"
+    },
+    "present": {
+      "status": "pass",
+      "score": 1,
+      "note": "gateway/Dockerfile, web/Dockerfile, gateway/tests/Dockerfile, libs/common/Dockerfile"
+    },
+    "builds": {
+      "status": "pass",
+      "score": 1,
+      "note": "gateway/Dockerfile, web/Dockerfile, gateway/tests/Dockerfile builds; no EXPOSE, so no answer to check"
+    },
+    "valid": {
+      "status": "pass",
+      "score": 1,
+      "note": "gateway/Dockerfile, web/Dockerfile, gateway/tests/Dockerfile, libs/common/Dockerfile, ops/backup/Dockerfile, ops/e2e/Dockerfile, ops/nats/Dockerfile, services/billing/Dockerfile, services/identity/Dockerfile, services/messages/Dockerfile, services/school/Dockerfile, compose.test.yaml, compose.yaml, 10 manifests pass"
+    },
+    "safe": {
+      "status": "fail",
+      "score": 0.3333333333333333,
+      "note": "missing: no secret, not root (compose.yaml:18, compose.yaml:70, compose.yaml:80)"
+    }
+  },
+  "engine": "docker",
+  "skipped": []
+}

@@ -1,0 +1,36 @@
+unit: backend
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: school/joining.py, line: 146, why: "the HH:MM format is written by hand although times.text does it; the copy repeats at line 337 and in attendance and makeups" }
+      - { file: school/attendance.py, line: 149, why: "another hand-made copy of times.text" }
+      - { file: school/makeups.py, line: 182, why: "the lesson lengths (30, 45, 60) are repeated as a literal although setup_api defines INDIVIDUAL_MINUTES" }
+      - { file: school/timetable.py, line: 176, why: "same literal list of lesson lengths and the same unknown_length rule copied again" }
+      - { file: school/concerts.py, line: 168, why: "concert.start is assigned again after the loop above has already set it from the same body" }
+  solid:
+    level: 3
+    reasons:
+      - { file: billing/invoicing.py, line: 415, why: "a module registers itself into a global hook list of the event handlers at import time, so behavior depends on which modules were imported" }
+      - { file: school/makeups.py, line: 156, why: "make-up rules are wired into attendance through four mutable global lists filled as an import side effect" }
+      - { file: school/joining.py, line: 34, why: "a router module imports domain logic and a hook list from another router module, timetable_api" }
+      - { file: school/sample.py, line: 118, why: "reaches the Closure model through the setup_api router module instead of school.models" }
+      - { file: school/setup_api.py, line: 252, why: "one module holds HTTP routes, validation rules, persistence and event publishing for rooms, years, courses, prices and teachers" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: school/attendance.py, line: 154, why: "what happens after a cancellation cannot be followed from here; the reader must search for whoever appended to the hook list" }
+      - { file: school/timetable.py, line: 368, why: "calendar_changed nests loops and conditions five deep, removing, adding and announcing in one function" }
+      - { file: school/sample.py, line: 136, why: "a nested conditional expression picks the buildings of a teacher and needs a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: billing/invoicing.py, line: 36, why: "a hook list with a single subscriber stands in for a direct call between two billing modules" }
+      - { file: school/timetable.py, line: 35, why: "a list of booking callbacks with a custom type exists for one caller, concerts" }
+      - { file: school/sample.py, line: 40, why: "minutes builds a time object only to read hour and minute back out of it" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: school/setup_api.py, line: 64, why: "routes return untyped dicts with no response models, so the FastAPI contract does not describe what the API returns" }
+      - { file: billing/invoicing.py, line: 269, why: "production code branches between the PostgreSQL and SQLite dialects, although the defined database is PostgreSQL" }
+      - { file: school/joining.py, line: 230, why: "TrialIn.minutes has no bounds, so the length of a lesson is not checked at the edge" }

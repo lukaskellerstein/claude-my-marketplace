@@ -1,0 +1,28 @@
+unit: services/billing
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/api/cards.py, line: 68, why: "nine lines copied between cards.py and summer.py" }
+  solid:
+    level: 3
+    reasons:
+      - { file: app/domain/journal.py, line: 163, why: "apply restores four kinds of record, publishes events and settles accounts in one function" }
+      - { file: app/domain/journal.py, line: 132, why: "local import of summer shows a circular dependency between journal and summer" }
+      - { file: app/api/invoices.py, line: 139, why: "route handler runs two transactions and invoicing rules instead of leaving them to the domain" }
+      - { file: app/api/cards.py, line: 99, why: "router builds the test provider HTML page and holds provider logic" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: app/domain/journal.py, line: 163, why: "long branching restore with nested records is hard to follow" }
+      - { file: app/domain/invoicing.py, line: 108, why: "draft is long with tuples of five positional items" }
+      - { file: app/domain/journal.py, line: 142, why: "variadic key helper and the domain module name journal clash with common.journal" }
+  simple:
+    level: 3
+    reasons:
+      - { file: app/domain/journal.py, line: 1, why: "a second file based journal beside the database adds a whole restore path" }
+      - { file: app/api/cards.py, line: 82, why: "a fake card provider with its own page, states and refund failure mode" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: app/domain/journal.py, line: 1, why: "records are kept in JSON files outside PostgreSQL, a storage the stack does not define" }

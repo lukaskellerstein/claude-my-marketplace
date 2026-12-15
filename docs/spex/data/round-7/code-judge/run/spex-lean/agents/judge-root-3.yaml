@@ -1,0 +1,16 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 23, why: "date fallback for GNU and BSD adds a hedge the container never needs" }
+  solid: { level: 5, reasons: [] }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 15, why: "eval with indirect variable names needs a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 21, why: "portable date helper for two date flavors in one container" }
+  technologies: { level: 5, reasons: [] }

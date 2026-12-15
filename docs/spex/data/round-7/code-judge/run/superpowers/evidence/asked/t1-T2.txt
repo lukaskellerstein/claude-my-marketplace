@@ -1,0 +1,15 @@
+give Filip garden-house hours on Mon
+200 {} 
+T2 garden Mon 14:45 (his lesson in main ends 14:30 -> 15 min)
+409 {"code":"travel_time","params":{"date":"2026-12-21"}} 
+T2 garden Mon 14:59
+409 {"code":"travel_time","params":{"date":"2026-12-21"}} 
+T2 garden Mon 15:00 (30 min after)
+409 {"code":"room_busy","params":{"date":"2026-12-21"}} 
+T2 garden Mon 15:30 (exactly after 30+ min, free room) with Karel
+409 {"code":"room_busy","params":{"date":"2026-12-21"}} 
+Karel 15:00 w/ other room? skip
+garden piano Mon 15:00:00 -> 409 {"code":"room_busy","params":{"date":"2026-12-21"}} 
+garden piano Mon 16:30:00 -> 200 {} 
+garden piano Mon 17:00:00 -> 400 {"code":"wrong_status","params":{}} 
+garden piano Mon 18:00:00 -> 400 {"code":"wrong_status","params":{}} 

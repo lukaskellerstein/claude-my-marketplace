@@ -1,0 +1,15 @@
+unit: .
+levels:
+  clean: { level: 5, reasons: [] }
+  solid:
+    level: 4
+    reasons:
+      - { file: scripts/restore.sh, line: 10, why: "the script keeps its own hand-written lists of the services and databases, so adding one means changing this file as well as the Compose setup" }
+      - { file: scripts/restore.sh, line: 49, why: "the restore script depends on where NATS keeps its data inside the container and deletes those files itself" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: scripts/restore.sh, line: 18, why: "the variable night holds the name of a backup; the name has to be decoded from its use" }
+      - { file: scripts/check.sh, line: 15, why: "the marker expression 'stack or not stack' reads as a tautology, and nothing at that line says it is there to override a default filter" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

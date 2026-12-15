@@ -1,0 +1,5 @@
+Command: cd /Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/plain/evidence/defects; ./venv/bin/python -m pytest -c /dev/null --rootdir=/Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/plain/evidence/defects perf.py -s   (rows inserted straight into the test database, GET /office/families, SQL statements counted with a before_cursor_execute listener)
+Output (from perf.py):
+RESULT families rows=10 queries=13 seconds=0.004
+RESULT families rows=1000 queries=1003 seconds=0.082
+Why wrong: statements grow in proportion to rows (1 lazy children query per family); 100 times the rows gives about 100 times the queries (13 to 1003).

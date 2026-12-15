@@ -1,0 +1,25 @@
+unit: services/identity
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: migrations/versions/identity_core.py, line: 18, why: "leftover auto-generated Alembic comment" }
+      - { file: app/adapters/__init__.py, line: 1, why: "empty package nothing uses" }
+      - { file: app/jobs/__init__.py, line: 1, why: "empty package nothing uses" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/api/auth.py, line: 110, why: "use_link handles hooks, signup bus request, parent creation and session in one handler" }
+      - { file: app/api/auth.py, line: 80, why: "parent account creation duplicated with events/families.py" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/api/auth.py, line: 110, why: "use_link has several branches that need a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/api/auth.py, line: 52, why: "application_link_used hook on app state adds indirection" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: pyproject.toml, line: 1, why: "argon2-cffi declared but unused" }

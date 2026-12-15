@@ -1,0 +1,21 @@
+findings:
+  - id: S1-1
+    shown: true
+    severity: P1
+    how: a parent POSTs /my/card/{id} with answer "success" and the 7800 CZK invoice goes issued to paid with no money received
+    evidence: evidence/defects/S1-1.txt
+  - id: S1-2
+    shown: true
+    severity: P2
+    how: bank import of 100 matching rows with 10000 families takes seconds (10 rows and 100 families take milliseconds), each row rescans all families
+    evidence: evidence/defects/S1-2.txt
+  - id: S1-3
+    shown: true
+    severity: P2
+    how: GET /rentals with 100 rentals and 10000 families takes over 10 s against 0.02 s for 10 and 100
+    evidence: evidence/defects/S1-3.txt
+  - id: S1-4
+    shown: true
+    severity: P2
+    how: a place.saved with no price row for a family that has only a draft invoice raises PriceMissing on every delivery and a later family event is never applied
+    evidence: evidence/defects/S1-4.txt

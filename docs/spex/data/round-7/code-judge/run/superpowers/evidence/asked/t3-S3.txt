@@ -1,0 +1,2 @@
+Contracts exist only in plan docs: docs/superpowers/plans/2026-12-03-songthrush.md lines 43-58 (event: fields; producer -> consumers) and 2026-12-07-summer-course.md lines 22-29.
+Gaps: place.offered/lesson.cancelled/makeup.booked fields end in "..." (not written out); signin.link_requested documented {email, link} but backend/st_identity/service.py:123 emits {family_id, email, language, link}; no contract in code (backend/st_common/events.py: emit(session, type, payload) has no schema), README or docs/decisions.md.

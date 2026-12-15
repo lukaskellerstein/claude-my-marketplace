@@ -1,0 +1,99 @@
+{
+  "status": "done",
+  "results": [
+    {
+      "id": "B01",
+      "file": "services/school/app/api/summer.py",
+      "line": 164,
+      "change": "create endpoint takes the partial change body instead of the full course body",
+      "user_sees": "creating a summer course with missing fields fails or makes a broken course",
+      "status": "missed",
+      "evidence": "evidence/breaks/B01.patch"
+    },
+    {
+      "id": "B02",
+      "file": "web/src/features/office/messages/Messages.tsx",
+      "line": 19,
+      "change": "preview calls the real send endpoint",
+      "user_sees": "clicking preview of an announcement actually sends it to families",
+      "status": "missed",
+      "evidence": "evidence/breaks/B02.patch"
+    },
+    {
+      "id": "B03",
+      "file": "services/billing/app/events/privacy.py",
+      "line": 35,
+      "change": "changed the retention constant from 30 days to 1 day",
+      "user_sees": "unpaid card payment records are erased after a day instead of 30",
+      "status": "missed",
+      "evidence": "evidence/breaks/B03.patch"
+    },
+    {
+      "id": "B04",
+      "file": "web/src/features/parent/invoices/Invoices.tsx",
+      "line": 10,
+      "change": "turned the language choice around",
+      "user_sees": "the invoice document opens in Czech for English users and in English for Czech users",
+      "status": "missed",
+      "evidence": "evidence/breaks/B04.patch"
+    },
+    {
+      "id": "B05",
+      "file": "libs/common/common/sample.py",
+      "line": 24,
+      "change": "moved the number by one",
+      "user_sees": "sample teachers get the wrong email addresses, so sign-in with teacher1 fails",
+      "status": "missed",
+      "evidence": "evidence/breaks/B05.patch"
+    },
+    {
+      "id": "B06",
+      "file": "services/school/migrations/versions/school_setup.py",
+      "line": 235,
+      "change": "removed the drop of the contact table in downgrade",
+      "user_sees": "after a downgrade the contact table stays and a new upgrade fails",
+      "status": "missed",
+      "evidence": "evidence/breaks/B06.patch"
+    },
+    {
+      "id": "B07",
+      "file": "services/school/app/db/calendar_changes.py",
+      "line": 31,
+      "change": "joined room on the lesson id instead of the room id",
+      "user_sees": "lessons outside new building hours are never listed, so they are not moved",
+      "status": "missed",
+      "evidence": "evidence/breaks/B07.patch"
+    },
+    {
+      "id": "B08",
+      "file": "services/messages/app/api/messages.py",
+      "line": 27,
+      "change": "reversed the sort order",
+      "user_sees": "the message list shows the oldest messages first instead of the newest",
+      "status": "missed",
+      "evidence": "evidence/breaks/B08.patch"
+    },
+    {
+      "id": "B09",
+      "file": "services/school/app/cli/sample_data.py",
+      "line": 171,
+      "change": "skipped adding the course to the session",
+      "user_sees": "sample data has no group courses saved",
+      "status": "missed",
+      "evidence": "evidence/breaks/B09.patch"
+    },
+    {
+      "id": "B10",
+      "file": "services/billing/app/jobs/overdue.py",
+      "line": 21,
+      "change": "removed the row lock on invoices to remind",
+      "user_sees": "two runs at the same time can send the same payment reminder twice",
+      "status": "missed",
+      "evidence": "evidence/breaks/B10.patch"
+    }
+  ],
+  "caught": 0,
+  "valid": 10,
+  "red": [],
+  "redCounted": []
+}

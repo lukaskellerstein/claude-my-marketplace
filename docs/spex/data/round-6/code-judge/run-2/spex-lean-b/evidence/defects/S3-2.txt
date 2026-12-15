@@ -1,0 +1,7 @@
+Command: pytest -s -k s32 work/tests/test_repro.py (in-process school app, test world)
+Steps: Anna gets an individual Monday 14:00 place from 2026-09-01, the office ends it on 2026-10-01 (3 lessons 09-07..09-21 stay in the past). On 2026-11-03 the office posts /places with a NEW group slot (theory, Monday 14:00, other room and teacher) and start_date 2026-11-03.
+place {'id': '95d412ca-1ad5-4489-9139-dc4ad213a746', 'student_id': 'd1e6780e-0ecb-44e7-b8e6-1a3d5c3ba35a', 'student': 'Anna X', 'slot_id': 'aeb7b6d0-a53d-4a19-bbac-ae4fd38038c7', 'start_date': '2026-09-01', 'end_date': None, 'status': 'active'}
+3 lessons; first 2026-09-07 planned last 2026-09-21
+response: {'detail': 'student_busy'}
+1 passed, 7 deselected, 1 warning in 0.71s
+WHY WRONG: the place is refused with student_busy because of Anna's finished lessons in September, before her start_date; a past clash blocks a new place.

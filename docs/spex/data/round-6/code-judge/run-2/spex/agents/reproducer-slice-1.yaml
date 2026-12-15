@@ -1,0 +1,11 @@
+findings:
+  - id: S1-1
+    shown: true
+    severity: P2
+    how: 200 unsigned-in POSTs to /api/identity/parent-link for one parent all return 202 and publish 200 message requests (200 emails)
+    evidence: evidence/defects/S1-1.txt
+  - id: S1-2
+    shown: true
+    severity: P2
+    how: a 9800 CZK payment assigned to one invoice asking 7800 allocates 7800; payment becomes assigned, list is empty, the 2000 is recorded nowhere
+    evidence: evidence/defects/S1-2.txt

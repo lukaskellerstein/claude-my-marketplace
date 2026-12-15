@@ -1,0 +1,26 @@
+unit: .
+findings:
+  - id: S4-1
+    severity: P2
+    kind: defect
+    title: Leaving deletes a participant that a make-up booking still points to
+    file: services/school/app/db/continuation.py
+    line: 603
+    when: a student excuses a future individual lesson, books a make-up for it (MakeupBooking.original_id points to that participant), then the office ends the enrolment via leave()
+    effect: the delete of the participant violates the makeup_booking.original_id foreign key (no cascade); the request fails with a server error and the enrolment cannot be ended
+  - id: S4-2
+    severity: P2
+    kind: defect
+    title: Closed day or hours change deletes participants that have make-up bookings
+    file: services/school/app/db/calendar_changes.py
+    line: 151
+    when: a non-invoiced future lesson has an excused participant with a booked make-up, and the office adds a closed day on that date or shortens opening hours
+    effect: delete(Participant) hits the makeup_booking.original_id foreign key and the whole change fails with a server error; the same happens for a moved-to group lesson still referenced by lesson.moved_to_id when its lesson row is deleted
+  - id: S4-3
+    severity: P2
+    kind: defect
+    title: Moving an opening-hours row to another weekday leaves the old weekday unchecked
+    file: services/school/app/api/setup.py
+    line: 376
+    when: the office PATCHes an opening-hours row from Monday to Tuesday
+    effect: only the new weekday is re-checked; future lessons on Monday, now with no hours, stay planned in a closed building

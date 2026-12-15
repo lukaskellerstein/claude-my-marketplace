@@ -1,0 +1,25 @@
+unit: ops
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: e2e.py, line: 95, why: "needless generator (t for t in setup[teachers]) around a plain list" }
+      - { file: backup/restore.sh, line: 5, why: "SERVICES list and database user repeated from backup.sh" }
+  solid:
+    level: 4
+    reasons:
+      - { file: backup/restore.sh, line: 11, why: "host is hard-coded as $s-db while backup.sh reads an env override, so the two scripts disagree" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: e2e.py, line: 94, why: "triple nested loops with repeated break checks to find a free slot are hard to follow" }
+      - { file: e2e.py, line: 117, why: "wait lambda with a tuple trick to call link and read mails is obscure" }
+      - { file: e2e.py, line: 127, why: "lambda calls the preview endpoint twice to return its result" }
+      - { file: e2e.py, line: 18, why: "module-level script with argv unpacking and one long linear flow, no functions per scenario" }
+  simple:
+    level: 4
+    reasons:
+      - { file: e2e.py, line: 94, why: "search over teacher, room, weekday and hour is more machinery than a fixed known slot" }
+  technologies:
+    level: 5
+    reasons: []

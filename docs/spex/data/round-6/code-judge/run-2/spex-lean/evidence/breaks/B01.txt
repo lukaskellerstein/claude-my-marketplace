@@ -1,0 +1,28 @@
+$ scripts/check.sh
+exit 1
+kwargs = {'json': {'from_term_id': '23e86ed7-6b6c-4d2b-91f5-fdd68f1b4b33', 'term_id': 'f12bf1ca-ef2a-466a-be79-9cade871cb87', 'deadline': '2027-01-15'}}
+
+    def call(self, method: str, path: str, expect: int | None = None, **kwargs: Any):
+        headers = {}
+        if self.principal:
+            headers[HEADER] = make_token(self.principal, SECRET)
+        response = self.http.request(method, path, headers=headers, **kwargs)
+        if expect is None:
+>           assert response.status_code < 300, (path, response.status_code, response.text)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: ('/reenrolment', 422, '{"detail":"terms_out_of_order"}')
+
+tests/world.py:34: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/spex-lean/clean/backend/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_007_reenrolment.py::test_007_a1_office_opens_confirmation_with_a_last_date - AssertionError: ('/reenrolment', 422, '{"detail":"terms_out_of_order"}')
+FAILED tests/test_007_reenrolment.py::test_007_a2_answers_until_the_end_of_the_date - AssertionError: ('/reenrolment', 422, '{"detail":"terms_out_of_order"}')
+FAILED tests/test_007_reenrolment.py::test_007_a3_a_confirmed_student_keeps_teacher_time_and_room - AssertionError: ('/reenrolment', 422, '{"detail":"terms_out_of_order"}')
+FAILED tests/test_007_reenrolment.py::test_007_a4_after_the_date_the_place_is_free_and_the_first_is_shown - AssertionError: ('/reenrolment', 422, '{"detail":"terms_out_of_order"}')
+4 failed, 141 passed, 1 warning in 41.65s
+

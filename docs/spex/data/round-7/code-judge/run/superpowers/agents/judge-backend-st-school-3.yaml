@@ -1,0 +1,23 @@
+unit: backend/st_school
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: api_family.py, line: 55, why: "a block copied from line 30 in the same file" }
+      - { file: views.py, line: 38, why: "the status tuple repeats HOLDING from joining.py" }
+  solid:
+    level: 3
+    reasons:
+      - { file: joining.py, line: 1, why: "one module holds applying, trials, offers, waiting list, slots and re-enrolment" }
+      - { file: views.py, line: 12, why: "view code runs queries and calls into lessons" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: sample.py, line: 26, why: "load is 122 lines with nested closures and deep nesting" }
+  simple:
+    level: 4
+    reasons:
+      - { file: sample.py, line: 26, why: "a large random sample generator beyond the core need" }
+  technologies:
+    level: 5
+    reasons: []

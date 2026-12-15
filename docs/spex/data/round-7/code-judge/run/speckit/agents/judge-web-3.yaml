@@ -1,0 +1,22 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/features/office/timetable/Timetable.tsx, line: 63, why: "the field lists and the lines at 69 to 76 repeat the same select field shape that other screens also build" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/features/office/timetable/Timetable.tsx, line: 49, why: "one 109 line component does groups, enrolments, moves, cancels and filters" }
+      - { file: src/features/office/home/Home.tsx, line: 10, why: "fetches from four services and also renders backup, money and lag status" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/features/office/timetable/Timetable.tsx, line: 98, why: "tuple columns and inline render functions in a long JSX block need a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/features/office/timetable/Timetable.tsx, line: 78, why: "three near-identical send hooks with number conversion helper" }
+  technologies:
+    level: 5
+    reasons: []

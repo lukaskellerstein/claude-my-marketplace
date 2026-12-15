@@ -1,0 +1,26 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: school/school_app/routes/office.py, line: 3, why: "date imported twice, once as Day" }
+      - { file: billing/billing_app/routes.py, line: 50, why: "dict starts with a missing space and a different order than the rest" }
+      - { file: school/school_app/cli.py, line: 221, why: "status is set to new and the loop variable is then reread through a query" }
+  solid:
+    level: 3
+    reasons:
+      - { file: school/school_app/routes/office.py, line: 1, why: "one 669 line router holds places, year, teachers, families, joining, timetable and concerts" }
+      - { file: billing/billing_app/routes.py, line: 30, why: "views, queries and rules for invoices and rentals live in the route module" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: school/school_app/cli.py, line: 77, why: "build is a long nested function with closures and many inline choices" }
+      - { file: billing/billing_app/routes.py, line: 23, why: "one-letter names x, r, l and a local get helper duplicated per service" }
+  simple:
+    level: 4
+    reasons:
+      - { file: school/school_app/cli.py, line: 109, why: "large sample data generator with random placement logic far beyond the plain need" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: common/st_common/events.py, line: 16, why: "nats is imported here but the service dependency lists name it unused" }

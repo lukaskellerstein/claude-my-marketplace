@@ -1,0 +1,20 @@
+$ docker compose up -d --build --wait  (copy of the tree without data/, project t2songb, port 4764)
+ Container t2songb-nats-1 Healthy 
+ Container t2songb-identity-1 Healthy 
+ Container t2songb-identity-db-1 Healthy 
+ Container t2songb-backup-1 Healthy 
+exit=0
+backup	Up 11 seconds	
+billing	Up 11 seconds	8000/tcp
+billing-db	Up 18 seconds	5432/tcp
+gateway	Up 5 seconds	127.0.0.1:4764->8080/tcp
+identity	Up 11 seconds	8000/tcp
+identity-db	Up 18 seconds	5432/tcp
+messages	Up 11 seconds	8000/tcp
+messages-db	Up 18 seconds	5432/tcp
+nats	Up 18 seconds	4222/tcp, 6222/tcp, 8222/tcp
+school	Up 11 seconds	8000/tcp
+school-db	Up 18 seconds	5432/tcp
+web	Up 18 seconds	8080/tcp
+backups
+outbox

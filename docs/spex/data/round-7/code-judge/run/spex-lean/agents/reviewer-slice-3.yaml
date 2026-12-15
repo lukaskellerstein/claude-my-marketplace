@@ -1,0 +1,26 @@
+unit: .
+findings:
+  - id: S3-1
+    severity: P2
+    kind: defect
+    title: A family that left and came back is deleted with its active places
+    file: backend/school/personal.py
+    line: 177
+    when: office marks a family left (POST /families/{id}/left with a date), later adds a new place for that family via POST /places (nothing clears left_on), and the daily delete_old_families job runs one year after the left date
+    effect: the job deletes the family, its parents, students, active places and lesson entries although it is a current customer
+  - id: S3-2
+    severity: P2
+    kind: slow
+    title: Teacher's student list scans all rows once for each student
+    file: backend/school/personal.py
+    line: 65
+    when: a teacher with many students and many lessons calls GET /my/students; the notes list is built by scanning every row for each student
+    effect: time grows with students times rows, so 100 times the data costs about 10000 times the time
+  - id: S3-3
+    severity: P2
+    kind: defect
+    title: An expired summer hold that is paid late gives a double paid booking for one child
+    file: backend/school/summer.py
+    line: 313
+    when: a parent books a child, the 15 minute hold expires, the parent books the same child again (a new held row, because taking() ignores expired holds), then summer.paid events arrive for both booking ids
+    effect: paid() checks only the places left and never checks same_child, so both bookings become paid for the same child and the family is charged twice

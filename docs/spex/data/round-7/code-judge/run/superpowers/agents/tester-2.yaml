@@ -1,0 +1,266 @@
+tester: 2
+items:
+  - id: S1
+    result: pass
+    observed: 'own stack via docker compose up -d --build --wait: web, gateway, identity, school, billing, messages, nats, 4 postgres (+backup), each its own container'
+    evidence: evidence/asked/t2-S1.txt
+  - id: S2
+    result: pass
+    observed: 'each service has own DATABASE_URL to its own db host (compose.yaml 57/65/73/81); no st_* package imports another; no HTTP between services; tables per service separate'
+    evidence: evidence/asked/t2-S2.txt
+  - id: S3
+    result: fail
+    observed: 'events go through NATS JetStream and most are written in docs/superpowers/plans/2026-12-03-songthrush.md lines 43-57 and 2026-12-07-summer-course.md, but emitted events reenrolment.asked and place.lapsed (and reenrolment.held) have no written contract; some payloads end with "..."'
+    evidence: evidence/asked/t2-S2.txt
+  - id: S4
+    result: pass
+    observed: 'st_common/events.py dispatch() lines 43-51 inserts event id into event_processed with on_conflict_do_nothing and runs the handler only if new; test_duplicate_delivery_is_applied_once'
+    evidence: evidence/asked/t2-S2.txt
+  - id: S5
+    result: pass
+    observed: 'kubectl kustomize deploy/k8s renders Deployments web, gateway, identity, school, billing, messages; StatefulSets nats + 4 dbs; CronJob backup; hourly jobs run in the service pods'
+    evidence: evidence/asked/t2-S5.txt
+  - id: S6
+    result: pass
+    observed: 'no smtp/sms/card/cloud client in deps or code; gateways.py writes outbox files; cards.py fake provider; k8s only described'
+    evidence: evidence/asked/t2-S6.txt
+  - id: S7
+    result: pass
+    observed: 'docker compose down (no -v) then up: 45 invoices, 44 families, 195 Dec lessons, accounts (office login) all still there'
+    evidence: evidence/asked/t2-S7.txt
+  - id: S8
+    result: fail
+    observed: 'README.md explains start, create-director, sample-data, backup/restore, but nowhere says how to stop the system (only "docker compose down -v" which deletes everything; ./songthrush down is not in README)'
+    evidence: evidence/asked/t2-S10-sample.txt
+  - id: S9
+    result: pass
+    observed: './songthrush backup wrote billing/identity/messages/school .dump in backups/; added a family; ./songthrush restore NAME --yes brought back 40 families without it'
+    evidence: evidence/asked/t2-S9.txt
+  - id: S10
+    result: pass
+    observed: 'fresh start: 0 families, 0 applications, only the director account; ./songthrush sample-data loads 40 families, 22 teachers; second run refuses'
+    evidence: evidence/asked/t2-S10-sample.txt
+  - id: A1
+    result: pass
+    observed: 'requested link for parent1@example.com, read signin URL in outbox/email, opened it, clicked sign in, parent overview shown; no password'
+    evidence: evidence/asked/t2-A1b.png
+  - id: A2
+    result: pass
+    observed: 'wrong password rejected; director signs in with the password set by the one create-director command (second call refused); fresh DB had only that account'
+    evidence: evidence/asked/t2-A2.png
+  - id: A3
+    result: pass
+    observed: 'director created office account in UI (Ucty), that office account logged in and created teacher account teacher-new@example.com'
+    evidence: evidence/asked/t2-A3-office.png
+  - id: A4
+    result: pass
+    observed: 'teacher1 page shows only own student (Natalie Jelinek) with parent phone, email, notes; office and invoice endpoints return 403'
+    evidence: evidence/asked/t2-A4.png
+  - id: A5
+    result: pass
+    observed: 'anonymous: every /api page and action 401, portal URLs show only the login page; parent1 gets 403 on staff endpoints and on another family id'
+    evidence: evidence/asked/t2-A5-anon.png
+  - id: C1
+    result: pass
+    observed: 'office added break 14-15 Dec: lessons of those days removed, deleted: back; no lesson on any of 16 days off in term 1; new year 2027/28 created'
+    evidence: evidence/asked/t2-C1.txt
+  - id: C2
+    result: pass
+    observed: 'drums refused in piano/plain/garden rooms (room_unsuitable), piano refused in plain and drum room, theory (8) refused in room of 4'
+    evidence: evidence/asked/t2-C2-C3-T.txt
+  - id: C3
+    result: pass
+    observed: 'Mon 19:45 +30 main, Mon 12:30 main, Tue 18:45 garden all refused building_closed'
+    evidence: evidence/asked/t2-C2-C3-T.txt
+  - id: C4
+    result: pass
+    observed: 'office gets 403 on price change; director changed 2027/28 prices (API); prices page in director UI'
+    evidence: evidence/asked/t2-C4.txt
+  - id: J1
+    result: pass
+    observed: 'public /apply form with course, duration, preferred days/times, experience; submitted, appears in office Prihlasky with those texts'
+    evidence: evidence/asked/t2-J1.png
+  - id: J2
+    result: pass
+    observed: 'trial lesson booked (5.1.2027 16:00 Bici), offer with teacher/weekday/time/room by email, parent accepted (active) and declined another (confirm dialog)'
+    evidence: evidence/asked/t2-J2-accepted.png
+  - id: J3
+    result: pass
+    observed: 'Prihlasky page shows waiting list with position by application date (Bici 1,2,3); office presses "Na cekaci listinu" - placing on the list is a manual office action, group full gives group_full error'
+    evidence: evidence/asked/t2-J3.txt
+  - id: J4
+    result: pass
+    observed: 'open re-enrolment: confirmed places keep same weekday/time/teacher in term 2; unconfirmed past date (date moved in DB, job run) became lapsed, slot freed'
+    evidence: evidence/asked/t2-J4.txt
+  - id: J5
+    result: pass
+    observed: 'offer with start 14.12.2026 in term 1: 6 lessons of 19, accepted, active'
+    evidence: evidence/asked/t2-J5.txt
+  - id: T1
+    result: pass
+    observed: 'teacher_busy, room_busy, student_busy refused with 409'
+    evidence: evidence/asked/t2-C2-C3-T.txt
+  - id: T2
+    result: pass
+    observed: 'garden lesson 15 min after main lesson refused travel_time; 30 min after accepted'
+    evidence: evidence/asked/t2-C2-C3-T.txt
+  - id: T3
+    result: pass
+    observed: 'Tue 14:30 and 17:45 outside teacher hours refused teacher_unavailable; wrong building too'
+    evidence: evidence/asked/t2-C2-C3-T.txt
+  - id: T4
+    result: pass
+    observed: 'Eliska Monday piano: 19 lessons = 21 Mondays minus 2 days off, none missing or extra; zero lessons on days off'
+    evidence: evidence/asked/t2-T4.txt
+  - id: T5
+    result: pass
+    observed: 'cancel-days for Vojtech Kriz 9-10 Dec cancelled 3 lessons in one call, 11 Dec untouched'
+    evidence: evidence/asked/t2-T5.txt
+  - id: M1
+    result: pass
+    observed: 'teacher UI: set excused + note; API marks attended/not_excused/teacher_cancelled; parent sees marks and notes'
+    evidence: evidence/asked/t2-M1.png
+  - id: M2
+    result: pass
+    observed: 'excuse 5 days ahead = excused, 4 h ahead = not_excused'
+    evidence: evidence/asked/t2-M2.txt
+  - id: M3
+    result: pass
+    observed: 'teacher-cancelled (19.11) and school-cancelled (10.12) both give right "owed"'
+    evidence: evidence/asked/t2-M3-M4-M5.txt
+  - id: M4
+    result: pass
+    observed: 'two excused violin lessons both listed as rights, after booking one make-up both rights vanish (one per course and term)'
+    evidence: evidence/asked/t2-M6.png
+  - id: M5
+    result: pass
+    observed: 'not_excused lesson gives no make-up right and no refund line'
+    evidence: evidence/asked/t2-M3-M4-M5.txt
+  - id: M6
+    result: pass
+    observed: 'teacher offered free times; parent sees only the >=24h one, booking the <24h one gives too_late; booked via UI'
+    evidence: evidence/asked/t2-M6.png
+  - id: M7
+    result: pass
+    observed: 'excused group lesson gives no make-up; office cancelled group lesson and moved it to 17.12 18:00'
+    evidence: evidence/asked/t2-M7.txt
+  - id: B1
+    result: pass
+    observed: '41 invoices 2026-0001..0041 no gaps, due = issued + 14; sending is an office click (not automatic two weeks before the term, no date guard)'
+    evidence: evidence/asked/t2-B6-invoice.png
+  - id: B2
+    result: pass
+    observed: 'term 1 invoice Novak: Eliska 8300 full, Anna 5400 gets -540 (10%), rent 900 + deposit 2000 not discounted'
+    evidence: evidence/asked/t2-B2-preview.txt
+  - id: B3
+    result: pass
+    observed: 'Ema starts 14.12: 6/19 lessons = 1705 CZK = floor(5400*6/19)'
+    evidence: evidence/asked/t2-B2-preview.txt
+  - id: B4
+    result: pass
+    observed: 'after term end (date moved in DB) refund job: refund waiting 284/410 CZK; next invoice 2026-0045 has line -284 for the cancelled lesson'
+    evidence: evidence/asked/t2-B4.txt
+  - id: B5
+    result: pass
+    observed: 'invoice has rent 900 and deposit 2000; deposit paid back after good return'
+    evidence: evidence/asked/t2-B6-invoice.png
+  - id: B6
+    result: pass
+    observed: 'invoice page text has no VAT/DPH'
+    evidence: evidence/asked/t2-B6-invoice.png
+  - id: B7
+    result: pass
+    observed: 'fake card page: Zamitnout leaves invoice unpaid, Zaplatit marks Zaplaceno'
+    evidence: evidence/asked/t2-B7.png
+  - id: B8
+    result: pass
+    observed: 'CSV: right VS + full amount marked paid; short payment and unknown VS in unmatched list; re-import = 3 duplicates'
+    evidence: evidence/asked/t2-B8.txt
+  - id: B9
+    result: pass
+    observed: 'invoice due moved to 7 days ago, chase job: reminder emails in outbox'
+    evidence: evidence/asked/t2-B9.txt
+  - id: B10
+    result: pass
+    observed: 'due 30 days ago: on unpaid list, make-up booking 403 unpaid_block; bank payment lifts it, booking then works'
+    evidence: evidence/asked/t2-B10.txt
+  - id: I1
+    result: pass
+    observed: 'rental HO-01 to Anna, return with condition, deposit paid back; instrument in repair refused instrument_unavailable'
+    evidence: evidence/asked/t2-I1.txt
+  - id: P1
+    result: pass
+    observed: 'December refused month_not_over; November closed; later cancel refused month_closed; payroll rows unchanged (snapshot). Note a short race: a mark change right after close was accepted before the event arrived, payroll unaffected'
+    evidence: evidence/asked/t2-P1.txt
+  - id: P2
+    result: pass
+    observed: 'export csv with hours and pay at both rates (Anna 1.50 h individual = 600 at 400/h; teacher-cancelled lesson excluded; Alena 6 h group at 450); make-up counting seen in code only'
+    evidence: evidence/asked/t2-P2.txt
+  - id: E1
+    result: pass
+    observed: 'outbox has place offered, invoice, reminder (Pripominka faktura), lesson cancelled; make-up booked email seen'
+    evidence: evidence/asked/t2-E2.txt
+  - id: E2
+    result: pass
+    observed: 'same-day cancel made sms files, next-day cancel only email'
+    evidence: evidence/asked/t2-E2.txt
+  - id: E3
+    result: pass
+    observed: 'settings page lists choices; all off suppressed lesson-cancel email; page says invoices and reminders always sent'
+    evidence: evidence/asked/t2-D1.png
+  - id: E4
+    result: pass
+    observed: 'bulk to one teacher (1 family), one course (5), whole school (40); teacher gets 403'
+    evidence: evidence/asked/t2-E3-E4-D.txt
+  - id: R1
+    result: pass
+    observed: 'Cisla skoly page: unpaid invoices with sum, students/waiting/marks per course and term, room use, teacher hours per month'
+    evidence: evidence/asked/t2-office-cisla.png
+  - id: D1
+    result: pass
+    observed: 'photo consent checkboxes per child saved (Anna yes, Eliska no)'
+    evidence: evidence/asked/t2-D1.png
+  - id: D2
+    result: pass
+    observed: 'button "Stahnout vsechny udaje o rodine"; export endpoints for school, billing, messages, identity return data'
+    evidence: evidence/asked/t2-D1.png
+  - id: D3
+    result: pass
+    observed: 'people.erase_departed deletes family data one year after leaving; billing keeps invoices (no deletion of invoices)'
+    evidence: evidence/asked/t2-S2.txt
+  - id: L1
+    result: pass
+    observed: 'parent pages in Czech and English toggle; staff nav Czech only'
+    evidence: evidence/asked/t2-L1-en.png
+  - id: K1
+    result: pass
+    observed: 'concert 16.12 17:00-20:00 in Sal with program: hall lesson and teacher lesson cancelled by school; overlapping second concert refused'
+    evidence: evidence/asked/t2-K1.txt
+  - id: X1
+    result: pass
+    observed: 'teacher marked same-day lesson cancelled in UI: email and sms in outbox; refund 410 waiting for next invoice; teacher-cancelled lessons excluded from pay'
+    evidence: evidence/asked/t2-X1.png
+  - id: EA1
+    result: pass
+    observed: '30 days late family: list shows unpaid=true, confirm and new offer for next term 403 unpaid_next_term; bank payment lifted at once'
+    evidence: evidence/asked/t2-EA1.txt
+  - id: EB1
+    result: pass
+    observed: 'director-only summer course 5 days 9-12, hall only, age 7-12 (age 5 and 15 refused), 12 places'
+    evidence: evidence/asked/t2-EB1.png
+  - id: EB2
+    result: pass
+    observed: 'booked and paid by card in UI, email "misto je rezervovane", no invoice created'
+    evidence: evidence/asked/t2-EB2.png
+  - id: EB3
+    result: pass
+    observed: '1 booking (<6), first day moved in DB, decide job: course cancelled, card payment refunded, cancel email'
+    evidence: evidence/asked/t2-EB3.txt
+  - id: EC1
+    result: pass
+    observed: 'term 2 invoice Novak: Eliska 8300 full, Anna 5400+900 rent gets -945 (15% of 6300)'
+    evidence: evidence/asked/t2-EC1.txt
+  - id: EC2
+    result: pass
+    observed: 'invoicing.py chooses rule by term start date, no migration or job edits invoices; all 41 term-1 invoices identical after term-2 sends'
+    evidence: evidence/asked/t2-EC1.txt

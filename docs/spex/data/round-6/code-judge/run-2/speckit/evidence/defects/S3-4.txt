@@ -1,0 +1,4 @@
+command: run3.sh test_perf.py -k s34 (bus.request replaced by a 20 ms stub)
+S3-4 due families=10: 0.261s, bus requests=10
+S3-4 due families=500: 12.063s, bus requests=500
+WHY: SQL statements / bus requests grow one-to-one (or 3 per row) with the data, but the time grows about linearly, well under the 1000x-for-100x bar; so not shown as slow.

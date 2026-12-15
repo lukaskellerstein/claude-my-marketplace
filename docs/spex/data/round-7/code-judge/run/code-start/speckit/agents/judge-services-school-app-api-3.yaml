@@ -1,0 +1,24 @@
+unit: services/school/app/api
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: applications.py, line: 48, why: "the same optional-field input shapes and term lookup are repeated in applications, timetable and makeup" }
+  solid:
+    level: 3
+    reasons:
+      - { file: attendance.py, line: 33, why: "the mark handler does locking, access, cancel rules, excuses, make-up and audit in one function" }
+      - { file: applications.py, line: 128, why: "route handler holds business rules for trials and offers instead of delegating to the domain layer" }
+      - { file: attendance.py, line: 10, why: "attendance routes import listing_of from the lessons routes module, so one router depends on another" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: lessons.py, line: 31, why: "listing_of is 80 lines and mixes role filtering, queries and shaping" }
+      - { file: attendance.py, line: 50, why: "the cancelling expression is dense and needs a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: lessons.py, line: 31, why: "one function serves three roles through branching on identity" }
+  technologies:
+    level: 5
+    reasons: []

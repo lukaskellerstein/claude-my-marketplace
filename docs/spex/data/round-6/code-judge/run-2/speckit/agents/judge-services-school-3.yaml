@@ -1,0 +1,37 @@
+unit: services/school
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: migrations/versions/school_month_lock.py, line: 26, why: "unreviewed autogenerate output drops the two unique indexes that school_makeup created by hand, and no later migration restores them" }
+      - { file: app/db/models.py, line: 200, why: "ENROLMENT_STATES is used by nothing; the check constraint repeats the same list as a string" }
+      - { file: app/db/models.py, line: 259, why: "MARKS is used by nothing; the mark constraint repeats the values by hand" }
+      - { file: app/events/freeze.py, line: 21, why: "the first and following day of a month are computed again, a copy of _days in app/domain/journal.py" }
+      - { file: app/db/concerts.py, line: 49, why: "minutes since midnight is computed by hand although rules.minute in app/domain/timetable.py does it" }
+      - { file: migrations/versions/school_setup.py, line: 18, why: "the generator comment 'please adjust!' is left in the migrations" }
+  solid:
+    level: 3
+    reasons:
+      - { file: app/domain/journal.py, line: 74, why: "a module in the domain package runs SQL deletes, updates and merges and writes files, so the rule layer depends on the database detail" }
+      - { file: app/db/concerts.py, line: 70, why: "a local import hides a cycle: timetable calls concerts, concerts calls cancellations, cancellations calls timetable" }
+      - { file: app/cli/sample_data.py, line: 13, why: "a command line tool depends on the HTTP router module to create a family" }
+      - { file: app/db/timetable.py, line: 239, why: "one module of the db package holds locking, rule checks, enrolment use cases and the event contract for billing" }
+      - { file: app/main.py, line: 98, why: "the service is configured by assigning a mutable global in the journal module, which restore.py must repeat" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/db/concerts.py, line: 39, why: "rules.minutes(concerts.starts.min, concerts.starts) uses time.min as a trick to get minutes since midnight" }
+      - { file: app/domain/journal.py, line: 43, why: "a function named month writes a closed month to the journal; the name states no action" }
+      - { file: app/db/timetable.py, line: 473, why: "_replace_future takes nine positional parameters and only checks and returns, it replaces nothing itself" }
+      - { file: app/cli/sample_data.py, line: 244, why: "_group has seven mostly untyped parameters and three nested loops with a try inside" }
+      - { file: app/events/audience.py, line: 14, why: "a query is built for students and then replaced or extended by branch, with a column typed Any" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/domain/applications.py, line: 24, why: "in_order is a generic wrapper around sorted that needs a type ignore and adds nothing" }
+      - { file: app/db/models.py, line: 259, why: "a constant list that no code needs" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: migrations/versions/school_month_lock.py, line: 26, why: "the partial unique indexes are not declared in the models, so Alembic autogenerate removed them and the result was kept" }
+      - { file: app/main.py, line: 99, why: "the FastAPI app, settings and database are built at import time of the module instead of in a lifespan or factory call" }

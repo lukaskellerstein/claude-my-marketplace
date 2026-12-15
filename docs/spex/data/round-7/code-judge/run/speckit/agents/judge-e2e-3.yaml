@@ -1,0 +1,25 @@
+unit: e2e
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: restore/test_restore.sh, line: 43, why: "parent() repeats the curl call of api() with a cookie jar argument" }
+      - { file: perf/run.sh, line: 7, why: "env exports repeat what e2e/run.sh and lib.sh already set" }
+  solid:
+    level: 4
+    reasons:
+      - { file: restore/test_restore.sh, line: 1, why: "one script does setup, data building, backup, restore and all checks" }
+      - { file: perf/run.sh, line: 16, why: "inline python polling is mixed into the orchestration script" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: restore/test_restore.sh, line: 33, why: "dense SQL one-liners and sed JSON parsing need a second read" }
+      - { file: restore/test_restore.sh, line: 50, why: "token extraction pipeline in an until condition is hard to follow" }
+      - { file: restore/test_sample_data.sh, line: 21, why: "eventually_copy name says nothing about waiting for a backup" }
+  simple:
+    level: 4
+    reasons:
+      - { file: restore/test_restore.sh, line: 102, why: "fixed sleeps stand in for conditions" }
+  technologies:
+    level: 5
+    reasons: []

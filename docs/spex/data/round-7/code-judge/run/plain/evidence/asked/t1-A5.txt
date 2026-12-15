@@ -1,0 +1,24 @@
+own invoice 
+parent list invoices: ['2026-0004']
+pay other family invoice by card -> (404, {'detail': {'code': 'not_found', 'params': {'what': 'invoice'}}})
+exports/me: 200
+Traceback (most recent call last):
+  File "<stdin>", line 10, in <module>
+IndexError: list index out of range
+excuse other family lesson -> (403, {'detail': {'code': 'forbidden', 'params': {}}})
+family endpoint returns Alex Muller ['Ben Muller'] lessons of {'Ben Muller'}
+school/office/families 403
+billing/office/invoices 403
+school/teacher/students 403
+identity/accounts 403
+messages/office/messages 403
+anon school/family 401
+anon billing/family/invoices 401
+anon school/office/summary 401
+anon school/teacher/lessons 401
+anon identity/me 401
+anon messages/preferences 401
+anon billing/office/payments 401
+anon school/export/me 401
+anon billing/family/summer-courses 401
+anon POST action 401

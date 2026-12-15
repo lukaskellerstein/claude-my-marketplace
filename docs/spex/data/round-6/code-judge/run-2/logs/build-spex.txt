@@ -1,0 +1,218 @@
+ Image cj6bspex-web Building 
+ Image cj6bspex-backend Building 
+ Image cj6bspex-backup Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.63kB done
+#1 DONE 0.0s
+
+#2 [identity internal] load build definition from Dockerfile
+#2 transferring dockerfile: 594B done
+#2 DONE 0.0s
+
+#3 [backup internal] load build definition from Dockerfile
+#3 transferring dockerfile: 160B done
+#3 DONE 0.0s
+
+#4 [web internal] load build definition from Dockerfile
+#4 transferring dockerfile: 301B done
+#4 DONE 0.0s
+
+#5 [web internal] load metadata for docker.io/library/node:24-alpine
+#5 DONE 0.2s
+
+#6 [auth] astral-sh/uv:pull token for ghcr.io
+#6 DONE 0.0s
+
+#7 [identity internal] load metadata for docker.io/library/python:3.13-slim
+#7 DONE 0.2s
+
+#8 [backup internal] load metadata for docker.io/library/postgres:17-alpine
+#8 DONE 0.2s
+
+#9 [backup internal] load .dockerignore
+#9 transferring context: 2B done
+#9 DONE 0.0s
+
+#10 [backup internal] load build context
+#10 transferring context: 4.97kB done
+#10 DONE 0.0s
+
+#11 [backup 1/2] FROM docker.io/library/postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+#11 resolve docker.io/library/postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73 done
+#11 DONE 0.0s
+
+#12 [backup 2/2] COPY --chmod=755 databases.sh backup.sh schedule.sh restore.sh /usr/local/bin/
+#12 CACHED
+
+#13 [backup] exporting to docker image format
+#13 exporting layers done
+#13 exporting manifest sha256:ea8760a8edd9ba793647373424563295ca472f2c6e67bc3fa8e811c758c2d81c done
+#13 exporting config sha256:70056cb47a43687dfb04a825e2cb3f6122511dec0bb4d0ab1a8a1609cca43d97 done
+#13 sending tarball
+#13 ...
+
+#14 [web internal] load metadata for docker.io/nginxinc/nginx-unprivileged:1.29-alpine
+#14 DONE 0.5s
+
+#15 [web internal] load .dockerignore
+#15 transferring context: 63B 0.0s done
+#15 DONE 0.0s
+
+#16 [web internal] load build context
+#16 DONE 0.0s
+
+#17 [web build 1/6] FROM docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+#17 resolve docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 0.1s done
+#17 DONE 0.1s
+
+#18 [web stage-1 1/3] FROM docker.io/nginxinc/nginx-unprivileged:1.29-alpine@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6
+#18 resolve docker.io/nginxinc/nginx-unprivileged:1.29-alpine@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6
+#18 resolve docker.io/nginxinc/nginx-unprivileged:1.29-alpine@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6 0.1s done
+#18 DONE 0.1s
+
+#19 [identity internal] load metadata for ghcr.io/astral-sh/uv:0.11.15
+#19 DONE 0.6s
+
+#16 [web internal] load build context
+#16 transferring context: 334.39kB 0.1s done
+#16 DONE 0.1s
+
+#20 [web build 2/6] WORKDIR /app
+#20 CACHED
+
+#21 [identity internal] load .dockerignore
+#21 transferring context: 105B 0.0s done
+#21 DONE 0.0s
+
+#22 [identity internal] load build context
+#22 DONE 0.0s
+
+#23 [identity stage-0 1/8] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#23 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#23 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 0.2s done
+#23 DONE 0.2s
+
+#24 [identity] FROM ghcr.io/astral-sh/uv:0.11.15@sha256:e590846f4776907b254ac0f44b5b380347af5d90d668138ca7938d1b0c2f98d3
+#24 resolve ghcr.io/astral-sh/uv:0.11.15@sha256:e590846f4776907b254ac0f44b5b380347af5d90d668138ca7938d1b0c2f98d3 0.2s done
+#24 DONE 0.2s
+
+#25 [web build 3/6] COPY package.json package-lock.json ./
+#25 DONE 0.2s
+
+#22 [identity internal] load build context
+#22 transferring context: 633.24kB 0.1s done
+#22 DONE 0.1s
+
+#26 [identity stage-0 3/8] WORKDIR /app
+#26 CACHED
+
+#27 [identity stage-0 4/8] COPY pyproject.toml uv.lock .python-version ./
+#27 CACHED
+
+#28 [identity stage-0 5/8] RUN uv sync --frozen --no-dev --no-install-project
+#28 CACHED
+
+#29 [identity stage-0 6/8] COPY songthrush songthrush
+#29 CACHED
+
+#30 [identity stage-0 7/8] RUN uv sync --frozen --no-dev --no-editable
+#30 CACHED
+
+#31 [identity stage-0 2/8] COPY --from=ghcr.io/astral-sh/uv:0.11.15 /uv /usr/local/bin/uv
+#31 CACHED
+
+#32 [identity stage-0 8/8] RUN useradd --uid 1000 --create-home app     && mkdir -p /run/songthrush /outbox     && chown app /run/songthrush /outbox
+#32 CACHED
+
+#33 [identity] exporting to docker image format
+#33 exporting layers done
+#33 exporting manifest sha256:1d184cb5d41c1a10f62436173bc342f1a1ca3b141f2d28f372416bddfba139f1 0.0s done
+#33 exporting config sha256:48bbe0e694858d5ae52f144a6460bedb3379cd180c79858bb7b3149c1cb653d4 0.0s done
+#33 ...
+
+#13 [backup] exporting to docker image format
+#13 sending tarball 1.8s done
+#13 DONE 1.9s
+
+#34 importing to docker
+#34 DONE 0.0s
+
+#35 [backup] resolving provenance for metadata file
+#35 DONE 0.0s
+
+#36 [web build 4/6] RUN npm ci
+#36 ...
+
+#33 [identity] exporting to docker image format
+#33 sending tarball 2.0s done
+#33 DONE 2.1s
+
+#37 importing to docker
+#37 DONE 0.0s
+
+#38 [identity] resolving provenance for metadata file
+#38 DONE 0.0s
+
+#36 [web build 4/6] RUN npm ci
+#36 4.854 
+#36 4.854 added 237 packages, and audited 238 packages in 5s
+#36 4.854 
+#36 4.854 57 packages are looking for funding
+#36 4.854   run `npm fund` for details
+#36 4.855 
+#36 4.855 found 0 vulnerabilities
+#36 4.856 npm notice
+#36 4.856 npm notice New major version of npm available! 11.21.3 -> 12.2.3
+#36 4.856 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#36 4.856 npm notice To update run: npm install -g npm@12.2.3
+#36 4.856 npm notice
+#36 DONE 5.6s
+
+#39 [web build 5/6] COPY . .
+#39 DONE 0.1s
+
+#40 [web build 6/6] RUN npm run build
+#40 0.093 
+#40 0.093 > songthrush-web@0.1.0 build
+#40 0.093 > tsc --noEmit && vite build
+#40 0.093 
+#40 1.624 vite v8.4.1 building client environment for production...
+#40 1.629 transforming...
+#40 1.666 ✓ 955 modules transformed.
+#40 1.698 rendering chunks...
+#40 1.734 computing gzip size...
+#40 1.739 dist/index.html                   0.39 kB │ gzip:   0.26 kB
+#40 1.739 dist/assets/index-D7OW0CkW.css  253.24 kB │ gzip:  36.64 kB
+#40 1.739 dist/assets/index-CLGBqDfh.js   617.50 kB │ gzip: 184.10 kB
+#40 1.739 
+#40 1.739 [plugin builtin:vite-reporter] 
+#40 1.739 (!) Some chunks are larger than 500 kB after minification. Consider:
+#40 1.739 - Using dynamic import() to code-split the application
+#40 1.739 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+#40 1.739 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+#40 1.802 ✓ built in 177ms
+#40 DONE 1.8s
+
+#41 [web stage-1 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#41 CACHED
+
+#42 [web stage-1 3/3] COPY --from=build /app/dist /usr/share/nginx/html
+#42 CACHED
+
+#43 [web] exporting to docker image format
+#43 exporting layers done
+#43 exporting manifest sha256:1b3ece94f982d442864387873362fadf6576d25a196ee16b58d4edf8c0e32f8c done
+#43 exporting config sha256:493069280f25ab5ce1d0a1ceb7c836b0841127d3831bc5ee0638f5b4ae66f5b0
+#43 exporting config sha256:493069280f25ab5ce1d0a1ceb7c836b0841127d3831bc5ee0638f5b4ae66f5b0 done
+#43 sending tarball
+#43 sending tarball 0.3s done
+#43 DONE 0.3s
+
+#44 importing to docker
+#44 DONE 0.0s
+
+#45 [web] resolving provenance for metadata file
+#45 DONE 0.0s
+ Image cj6bspex-backup Built 
+ Image cj6bspex-backend Built 
+ Image cj6bspex-web Built 

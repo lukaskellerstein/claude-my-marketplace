@@ -104,6 +104,9 @@ spec-kit, put `/speckit-specify ` in front, then run its steps from clarify on. 
 `/bmad ` in front and the headless line at the end, as in its first message. For the others,
 send the text as it is.
 
+> Not run in round 6: every run stopped at the first finish line. Round 7 runs both events, in a
+> new chat for each: [`../round-7/BRIEF.md`](../round-7/BRIEF.md).
+
 ### Event A: a rule that crosses two services
 
 ```text

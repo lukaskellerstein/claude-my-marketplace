@@ -1,0 +1,19 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: deploy/backup.sh, line: 70, why: "compgen -G on a plain name with no glob; the loop variable day is not local" }
+  solid:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "job helper also builds a patched job spec with an inline Python program" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "one very long Python one-liner that needs a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "python3 JSON patching of a cronjob template is heavier than needed" }
+  technologies: { level: 5, reasons: [] }

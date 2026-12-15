@@ -1,0 +1,23 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/i18n/index.tsx, line: 11, why: "the Language type is defined here and again in src/api/joining.ts" }
+      - { file: src/areas/accounts/AccountsPage.tsx, line: 161, why: "busy, error and try/catch are written by hand although useSubmit does this job" }
+      - { file: src/areas/public/SignInPage.tsx, line: 71, why: "a copy of the same hand-written submit state, a second style beside useSubmit" }
+      - { file: src/areas/courses/CoursesPage.tsx, line: 126, why: "the choice of name_cs or name_en by language is repeated inline several times, although a useCourseName helper exists for course names" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/areas/joining/ApplicationCard.tsx, line: 123, why: "the card file also holds shared pieces (TeacherAndRoom, WeekdaySelect, loadSetup, useGroupLabel) that the groups, waiting and placement screens import from it" }
+      - { file: src/areas/billing/InstrumentsPage.tsx, line: 20, why: "general form controls live in the joining area, so billing, concerts, lessons and account screens depend on that feature folder" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/areas/joining/ApplicationCard.tsx, line: 275, why: "a boolean named group says nothing about being a yes or no for a group course, and sits beside the groups list" }
+      - { file: src/areas/concerts/ConcertsPage.tsx, line: 30, why: "PlanForm is one long function that serves both new and edit, with preview, confirm, save and all fields, so it needs a second read" }
+      - { file: src/areas/concerts/ConcertsPage.tsx, line: 40, why: "the names blank and empty do not say that empty is the initial form, which is filled from the concert when editing" }
+      - { file: src/areas/billing/InstrumentsPage.tsx, line: 284, why: "a helper named data turns the form into the request body, and the name does not say so" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

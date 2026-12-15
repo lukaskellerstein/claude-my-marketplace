@@ -1,0 +1,14 @@
+NAME                     IMAGE                                          COMMAND                  SERVICE       CREATED          STATUS                      PORTS
+cj7plain-backup-1        docker.io/library/postgres:17                  "nightly"                backup        56 seconds ago   Up 46 seconds               5432/tcp
+cj7plain-billing-1       docker.io/library/songthrush-billing:latest    "sh -c python -m st_…"   billing       56 seconds ago   Up 53 seconds               8000/tcp
+cj7plain-billing-db-1    docker.io/library/postgres:17                  "postgres"               billing-db    56 seconds ago   Up 53 seconds               5432/tcp
+cj7plain-gateway-1       docker.io/library/songthrush-gateway:latest    "nginx -g daemon off;"   gateway       56 seconds ago   Up 46 seconds               80/tcp, 127.0.0.1:4731->8080/tcp
+cj7plain-identity-1      docker.io/library/songthrush-identity:latest   "sh -c python -m st_…"   identity      56 seconds ago   Up 53 seconds               8000/tcp
+cj7plain-identity-db-1   docker.io/library/postgres:17                  "postgres"               identity-db   56 seconds ago   Up 53 seconds               5432/tcp
+cj7plain-init-1          docker.io/library/songthrush-identity:latest   "sh -c test -s /secr…"   init          56 seconds ago   Exited (0) 53 seconds ago   8000/tcp
+cj7plain-messages-1      docker.io/library/songthrush-messages:latest   "sh -c python -m st_…"   messages      56 seconds ago   Up 53 seconds               8000/tcp
+cj7plain-messages-db-1   docker.io/library/postgres:17                  "postgres"               messages-db   56 seconds ago   Up 53 seconds               5432/tcp
+cj7plain-nats-1          docker.io/library/nats:2.11-alpine             "-js -sd /data -m 82…"   nats          56 seconds ago   Up 53 seconds               4222/tcp, 6222/tcp, 8222/tcp
+cj7plain-school-1        docker.io/library/songthrush-school:latest     "sh -c python -m st_…"   school        56 seconds ago   Up 53 seconds               8000/tcp
+cj7plain-school-db-1     docker.io/library/postgres:17                  "postgres"               school-db     56 seconds ago   Up 53 seconds               5432/tcp
+exit 0

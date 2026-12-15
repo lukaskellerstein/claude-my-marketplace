@@ -1,0 +1,23 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: scripts/test.sh, line: 14, why: "the suite names are typed again here, in the usage text and in the header comment although the array `all` already holds them" }
+      - { file: scripts/test.sh, line: 68, why: "the end-to-end service names are listed a second time instead of being taken from the e2e_services array" }
+  solid:
+    level: 4
+    reasons:
+      - { file: scripts/restore.sh, line: 58, why: "one script holds argument parsing, a hand-made process lock, failure reporting, the restore steps and the operator guidance" }
+      - { file: scripts/restore.sh, line: 205, why: "the restore script knows internal CLI commands of the school and billing services, so a change there must be made here too" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: scripts/restore.sh, line: 134, why: "the outcome depends on the global stage, saved, rerun, earlier and the marker file across several traps and functions, which takes a second read" }
+      - { file: scripts/restore.sh, line: 229, why: "a parameter expansion with a command substitution split over two lines inside a heredoc is hard to decode" }
+      - { file: scripts/restore.sh, line: 18, why: "the function name tool does not say that it runs the backup container" }
+  simple:
+    level: 4
+    reasons:
+      - { file: scripts/restore.sh, line: 67, why: "a second takeover lock with repeated liveness checks is elaborate machinery for a restore that an operator runs by hand" }
+  technologies: { level: 5, reasons: [] }

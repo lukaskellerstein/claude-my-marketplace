@@ -1,0 +1,5 @@
+start at /parent/invoices, signed-in parent (identity/me answers after 100 ms)
+LOCATION /parent/invoices
+LOCATION /parent
+h1 after session check: undefined
+Wrong: the signed-in parent opened /parent/invoices but ends at /parent (start page); ParentArea.tsx:103 catch-all redirects before identity/me answers.

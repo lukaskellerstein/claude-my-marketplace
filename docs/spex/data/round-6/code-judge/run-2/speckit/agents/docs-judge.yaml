@@ -1,0 +1,20 @@
+commands:
+  install: { cmd: 'uv sync && (cd web && npm ci)', file: README.md, line: 94 }
+  start: { cmd: 'docker compose up -d --build', file: README.md, line: 14, url: 'http://localhost:8080' }
+  test: { cmd: './songthrush test', file: README.md, line: 96 }
+lines:
+  truth:
+    level: 3
+    reasons:
+      - { doc: README.md, doc_line: 94, code: pyproject.toml, code_line: 5, why: "plain uv sync installs only the root dev group (root has no dependencies), not the workspace members, so the root pytest run of the next command cannot import the shared library's dependencies on a fresh checkout" }
+      - { doc: README.md, doc_line: 96, code: e2e/run.sh, code_line: 26, why: "the docs say this runs everything with browser journeys, but no documented step installs the e2e packages or Playwright browsers that the script needs" }
+  architecture:
+    level: 3
+    reasons:
+      - { doc: README.md, doc_line: 83, code: services/billing/app/main.py, code_line: 17, why: "the four services are named on one line without their jobs, and the docs do not say which service tells which other one what over NATS or asks it by request and reply" }
+      - { doc: README.md, doc_line: 82, code: gateway/nginx.conf, code_line: 16, why: "the gateway is said to check who is calling, but the docs do not say that it does so by asking the identity service" }
+  history:
+    level: 4
+    reasons:
+      - { doc: specs/001-songthrush-system/contracts/events.md, doc_line: 3, code: libs/common/common/events.py, code_line: 48, why: "the record gives the subject as songthrush.<service>.<name>.v1, the code adds an event or short lane, and request subjects carry an rpc segment (line 163) that the record omits" }
+      - { doc: specs/001-songthrush-system/contracts/http-api.md, doc_line: 3, code: web/src/features/office/billing/Billing.tsx, code_line: 6, why: "the record says the web types are generated from OpenAPI, but no generated types exist and the screens use hand-written ones" }

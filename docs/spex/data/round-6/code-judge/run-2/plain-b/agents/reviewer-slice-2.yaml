@@ -1,0 +1,26 @@
+unit: .
+findings:
+  - id: S2-1
+    severity: P2
+    kind: defect
+    title: Free make-up times can be offered on a public holiday or school break
+    file: backend/school/school_app/lessons.py
+    line: 170
+    when: a teacher adds a free time (add_free_time) on 28 September or a day inside a break, with the month open and the hall free
+    effect: only opening hours and clashes are checked, never is_free_day, so parents can book a make-up lesson on a day the school is closed
+  - id: S2-2
+    severity: P2
+    kind: defect
+    title: A cancelled group lesson can be moved onto a holiday or break
+    file: backend/school/school_app/lessons.py
+    line: 193
+    when: the office moves a cancelled group lesson to a date that is a Czech public holiday or inside a break
+    effect: move_group_lesson never calls is_free_day, so a lesson is created on a closed day and parents are told to come
+  - id: S2-3
+    severity: P2
+    kind: defect
+    title: Individual trial lesson accepted on a day between two terms
+    file: backend/school/school_app/joining.py
+    line: 75
+    when: the office invites to a trial on a date in the summer gap (after the last term ended, before the next one starts) and no break covers it
+    effect: the term query takes the next term whose end is not before the day without checking start_date, so the lesson is created on a day outside any term, with the wrong term id

@@ -1,0 +1,3 @@
+S1-2 rows=10 families=100 -> {'paid': 10, 'to_sort': 0, 'seen_before': 0} in 0.043s
+S1-2 rows=100 families=10000 -> {'paid': 100, 'to_sort': 0, 'seen_before': 0} in 11.696s
+WRONG: time at 100x data is far above 100x the small time (see numbers above); each row/rental rescans every Family (mark_paid->update_blocks / student_of loop).

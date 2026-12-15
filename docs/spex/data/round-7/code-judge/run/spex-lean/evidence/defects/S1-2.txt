@@ -1,0 +1,7 @@
+Command: pytest -s evidence/defects/h/test_s12.py (family has a draft, no issued term invoice; theory price removed in billing; office adds a second (theory) place; then the director re-sends the price; bus flushed)
+Output:
+flush raised: PriceMissing Teorie 1, 45 min
+flush after price re-sent: still raises PriceMissing Teorie 1, 45 min
+flush after price re-sent: still raises PriceMissing Teorie 1, 45 min
+theory prices in billing: 0
+Why wrong: new_charge -> make_draft raises PriceMissing uncaught in the place.saved handler; the event is never acked, and the later price.saved event queued behind it is never applied (prices in billing stay 0). Billing is stuck (live bus: nak delay 5s, max_ack_pending=1).

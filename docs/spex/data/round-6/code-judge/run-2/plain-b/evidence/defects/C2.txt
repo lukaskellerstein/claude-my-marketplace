@@ -1,0 +1,5 @@
+Command: bun run evidence/defects/repro.ts
+instrument_not_available state=rented -> Nástroj nelze půjčit, je nedostupný.
+instrument_not_available state=repair -> Nástroj nelze půjčit, je nedostupný.
+instrument_not_available state=retired -> Nástroj nelze půjčit, je nedostupný.
+WRONG: errors.ts:214 reads p.status but backend (billing routes.py:337) sends state=; always 'nedostupny'.

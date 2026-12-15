@@ -1,0 +1,26 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/pages/office/other.tsx, line: 13, why: "any used for data and rows instead of types, in most pages" }
+      - { file: src/main.tsx, line: 29, why: "Czech labels hard-coded beside t() keys, two styles for labels" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/pages/office/other.tsx, line: 5, why: "a page imports helpers from a sibling page (people.tsx) instead of a shared module" }
+      - { file: src/main.tsx, line: 56, why: "main.tsx holds route tables, shell and root state in one file" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/ui.tsx, line: 81, why: "Form value conversion rules need a second read" }
+      - { file: src/main.tsx, line: 90, why: "setMe also changes language, a hidden side effect" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/ui.tsx, line: 67, why: "Form has many options (reset, onChange, inline) in one generic component" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/pages/office/other.tsx, line: 30, why: "alert and confirm used instead of the app's own toast" }
+      - { file: src/ui.tsx, line: 7, why: "context created with null cast to Ctx" }

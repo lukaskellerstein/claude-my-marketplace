@@ -1,0 +1,5 @@
+POST /office/applications/<id>/offer (drums, term 2)
+drums into non-drum room Ucebna 5 -> 409 needs_drum_room
+piano with room Ucebna 5 (no piano) -> 409 needs_piano
+POST /office/slots group (12 seats) into Ucebna 1 (4 seats) -> 409 room_too_small {capacity 4, needed 12}
+drums, drum room, Tue 20:00 and 12:30 -> 409 building_closed (main building 13-20)

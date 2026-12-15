@@ -1,0 +1,25 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: billing/invoicing.py, line: 36, why: "untyped module-level hook list ON_CANCEL, mutable global" }
+  solid:
+    level: 3
+    reasons:
+      - { file: school/timetable.py, line: 368, why: "calendar_changed mixes lesson removal, creation, enrolment and publishing in one function" }
+      - { file: school/timetable.py, line: 35, why: "EXTRA_BOOKINGS global registry list that other modules mutate; hidden coupling" }
+      - { file: billing/invoicing.py, line: 36, why: "ON_CANCEL hook list filled by payments: circular knowledge between invoicing and payments" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: school/sample.py, line: 125, why: "load_teachers uses index modulo magic numbers and nested conditionals that need a second read" }
+      - { file: school/timetable.py, line: 368, why: "deeply nested loops with long conditions" }
+  simple:
+    level: 4
+    reasons:
+      - { file: school/timetable.py, line: 34, why: "Booking callback registry layer for extension nobody needs yet" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: billing/invoicing.py, line: 9, why: "imports the sqlite dialect next to postgresql although only PostgreSQL is defined" }

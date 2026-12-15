@@ -1,0 +1,7 @@
+command: backend/.venv/bin/python -m pytest /Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/spex-lean/evidence/defects/repro_slice2.py -s -k s2_4  (in-process test harness of the tree; helper file in evidence)
+output:
+../../../../../../../../../tmp/cjrepro [{'id': 'f4ee2d85-43c4-48aa-ab53-2e6446249db4', 'family_id': 'c256714c-5c6f-4f3c-b51a-cb53db5b6ccc', 'name': 'A', 'email': 'a@x.test', 'phone': ''}, {'id': 'baf1a6b7-541b-41ae-939d-c04576599261', 'family_id': 'c256714c-5c6f-4f3c-b51a-cb53db5b6ccc', 'name': 'B', 'email': 'b@x.test', 'phone': ''}]
+SWAP STATUS 500 (asserted)
+.
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+WHY WRONG: Swapping two parents' emails in one PUT /families gives a 500 (unique constraint on parents.email).

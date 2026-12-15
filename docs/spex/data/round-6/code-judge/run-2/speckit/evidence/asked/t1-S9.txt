@@ -1,0 +1,41 @@
+$ ./songthrush backup
+2026-12-04 11:14:07 backup written: 2026-12-04T111406
+exit 0
+2026-12-04T104950  complete
+2026-12-04T111406  complete
+backup=2026-12-04T111406
+billing.dump
+complete
+identity.dump
+messages.dump
+school.dump
+identity | select count(*) from account | 72
+school | select count(*) from family | 44
+school | select count(*) from lesson | 1246
+billing | select count(*) from invoice | 45
+billing | select max(number) from invoice | 2027-0003
+== damage
+DELETE 1
+DELETE 1
+UPDATE 8
+en families|0
+accounts|71
+$ ./songthrush restore 2026-12-04T111406
+ Container cjt1speckit-backup-1 Healthy 
+ Container cjt1speckit-nats-1 Healthy 
+ Container cjt1speckit-gateway-1 Healthy 
+ Container cjt1speckit-messages-1 Healthy 
+ Container cjt1speckit-keys-1 Exited 
+ Container cjt1speckit-school-1 Healthy 
+ Container cjt1speckit-postgres-1 Healthy 
+Restored from 2026-12-04T111406.
+exit 0
+== after
+identity | select count(*) from account | 72
+school | select count(*) from family | 44
+school | select count(*) from lesson | 1246
+billing | select count(*) from invoice | 45
+billing | select max(number) from invoice | 2027-0003
+en families|8
+newoffice|1
+preferences|1

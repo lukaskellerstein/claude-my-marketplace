@@ -1,0 +1,24 @@
+unit: services/billing
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/api/statements.py, line: 111, why: "the same advisory lock statement is written twice instead of once in a helper" }
+      - { file: app/domain/invoicing.py, line: 55, why: "next_number locks the counter again, though issue already locked it at line 189" }
+  solid:
+    level: 3
+    reasons:
+      - { file: app/api/statements.py, line: 36, why: "the load handler holds bank-matching and payment rules that belong in the domain" }
+      - { file: app/api/invoices.py, line: 143, why: "the endpoint runs two transactions and decides about the additional invoice itself" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/domain/journal.py, line: 97, why: "apply is long, with branching for three record kinds in one body" }
+      - { file: app/api/statements.py, line: 62, why: "the due dict built from all invoices with an identity filter is hard to follow" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/api/statements.py, line: 32, why: "loads every invoice into a map on each upload and each resolve" }
+  technologies:
+    level: 5
+    reasons: []

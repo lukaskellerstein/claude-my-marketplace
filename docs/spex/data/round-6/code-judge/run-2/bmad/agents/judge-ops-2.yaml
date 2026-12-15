@@ -1,0 +1,26 @@
+unit: ops
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: backup/backup.py, line: 758, why: "the loop that runs record_erased and logs each problem is a copy of the one in make_backup" }
+      - { file: backup/backup.py, line: 542, why: "SQL literal quoting is written by hand here and again in _exists, while identifiers have the helper _quoted" }
+      - { file: seed/billing.py, line: 48, why: "the poll loop with a 120 second deadline is written again in seed/identity.py and seed/school.py with small differences in form" }
+  solid:
+    level: 3
+    reasons:
+      - { file: backup/backup.py, line: 283, why: "one module holds dumping, retention, the erased families ledger, the nightly scheduler, health, the restore swap and the command line" }
+      - { file: backup/backup.py, line: 68, why: "the backup tool knows the tables and queries of all four services, so a schema change in a service must be repeated here" }
+      - { file: backup/backup.py, line: 573, why: "_prepare edits the outbox, sessions and sign-in link tables and an identity event type, which are insides of the services" }
+      - { file: seed/school.py, line: 184, why: "the seed calls the route handler functions and request bodies of the service directly, so a change of a handler signature breaks it" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: seed/school.py, line: 354, why: "what an application is gets decoded from string prefixes such as wait:, new: and g: through the variables state, wanted and group" }
+      - { file: seed/school.py, line: 313, why: "places nests four loops and yields a five element tuple that callers must unpack by position" }
+      - { file: backup/backup.py, line: 647, why: "restore_databases holds load, mark, swap, swap back and cleanup in one long function with nested error handling that needs a second read" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: seed/school.py, line: 192, why: "FastAPI endpoint functions are called as plain functions with a session and a hand made principal, outside the framework's request and dependency path" }

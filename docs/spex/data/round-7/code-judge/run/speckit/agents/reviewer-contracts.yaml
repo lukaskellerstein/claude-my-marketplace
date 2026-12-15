@@ -1,0 +1,42 @@
+unit: .
+findings:
+  - id: C1
+    severity: P1
+    kind: defect
+    title: Director overview calls .map on the invoice family name, which is a string
+    file: web/src/features/director/overview/Overview.tsx
+    line: 79
+    when: an office or director user opens /overview while at least one issued invoice is unpaid and past due (GET billing /reports/unpaid returns a non-empty invoices list)
+    effect: billing describe() returns "family" as a joined string such as "Anna Nováková, Petr Novák", but the page runs x.family.map((c) => c.name), a TypeError during render; there is no error boundary in main.tsx, so the whole app goes blank instead of showing the overview
+  - id: C2
+    severity: P1
+    kind: defect
+    title: Parent confirmation page reads /terms, which parents are not allowed to read
+    file: web/src/features/parent/confirmation/Confirmation.tsx
+    line: 13
+    when: a parent signed in opens /confirmation to confirm next term's places; the page calls GET /api/school/terms, and the generic resource() read list in libs/common/common/api.py allows only office and teacher
+    effect: the request returns 403 forbidden, the error is never shown, and terms.data stays undefined, so the Term column is empty and the deadline text prints "by " with no date (confirm_by is undefined); parents cannot see by when to confirm
+  - id: C3
+    severity: P1
+    kind: defect
+    title: Term form sends the term number as a string but the service accepts only Literal[1, 2]
+    file: services/school/app/api/setup.py
+    line: 61
+    when: the office adds or edits a term in the Terms form (web Setup Years page); the number field is a select whose value stays a string ("1" or "2") because Crud body() converts only type "number" fields
+    effect: pydantic Literal[1, 2] does not accept the JSON string "1", so POST/PUT /terms answers 400 invalid_input (fields: number) and a term cannot be saved from the UI (the e2e tests create terms through the API with an integer, so this goes unnoticed)
+  - id: C4
+    severity: P2
+    kind: defect
+    title: Renaming a school year is never sent to billing, so term labels there stay old
+    file: services/school/app/api/setup.py
+    line: 149
+    when: the office edits a school year's label through PUT /years/{id} after its terms exist; the /years resource has no changed hook, while billing's TermCopy.year_label only changes on the school.term_changed event
+    effect: billing GET /catalog and the invoice-run and prices term selects (year_label / number) keep showing the old year name until a term in that year is edited
+  - id: C5
+    severity: P2
+    kind: defect
+    title: Concert confirm dialog lists lessons with an undefined room
+    file: web/src/features/office/concerts/Concerts.tsx
+    line: 29
+    when: the office presses Confirm on a draft concert that would cancel lessons; POST /concerts/{id}/preview returns cancellations.describe() items with lesson_id, day, start, course_*, teacher, students and no room field
+    effect: each line of the confirmation text ends with ", undefined" (x.room is missing), so the office confirms the cancellation from garbled text

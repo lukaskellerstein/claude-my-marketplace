@@ -1,0 +1,36 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: school/joining.py, line: 146, why: "formats HH:MM by hand although school.times.text does it; the same copy is at joining.py 337, makeups.py 301 and attendance.py 149" }
+      - { file: school/timetable.py, line: 176, why: "the lesson lengths (30, 45, 60) are written out again here, in joining.py and in makeups.py, although setup_api.INDIVIDUAL_MINUTES exists" }
+      - { file: school/timetable_api.py, line: 194, why: "builds the held-places subquery again beside held_lesson_ids, differing only in the selected column" }
+      - { file: school/timetable.py, line: 292, why: "joins first and last name by hand instead of using views.student_name" }
+      - { file: school/sample.py, line: 40, why: "minutes() builds a time object only to turn it back into hour * 60 + minute" }
+  solid:
+    level: 3
+    reasons:
+      - { file: school/joining.py, line: 34, why: "a feature module imports make_place, PlaceIn and a hook list from the router module timetable_api, so rules depend on the HTTP layer" }
+      - { file: billing/payments.py, line: 15, why: "payment rules import family_of and invoice_out from another router module" }
+      - { file: school/makeups.py, line: 156, why: "wires itself into attendance by appending to global lists at import time, so behavior depends on which modules were imported" }
+      - { file: billing/invoicing.py, line: 415, why: "registers new_charge into a mutable global list in handlers, while payments does the reverse into invoicing.ON_CANCEL" }
+      - { file: school/setup_api.py, line: 252, why: "one module holds routes, validation rules, persistence and event publishing for rooms, years, courses, prices and teachers" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: school/attendance.py, line: 37, why: "untyped hook lists hide what runs on mark, cancel and restore; the reader has to search other modules" }
+      - { file: school/timetable.py, line: 368, why: "calendar_changed nests loops over terms, slots, lessons, days and places with mixed conditions and needs a second read" }
+      - { file: billing/invoicing.py, line: 134, why: "positive_lines computes the sibling discount and builds course, rent and deposit lines in one long body" }
+      - { file: billing/invoicing.py, line: 399, why: "the list named new collects both place ids and charge ids and is only used as a yes or no" }
+  simple:
+    level: 4
+    reasons:
+      - { file: school/timetable.py, line: 35, why: "a plugin-style EXTRA_BOOKINGS registry serves a single caller, concerts, where a direct check would do" }
+      - { file: billing/invoicing.py, line: 36, why: "a hook list with one subscriber adds indirection between cancel and the pay-back" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: school/setup_api.py, line: 64, why: "routes return dict[str, Any] without response models, so the FastAPI contract does not describe what the API returns" }
+      - { file: school/joining.py, line: 230, why: "trial length minutes has no bounds, so zero or negative values are not rejected at the edge" }
+      - { file: billing/invoicing.py, line: 269, why: "production code switches between the PostgreSQL and SQLite dialects although the defined database is PostgreSQL" }

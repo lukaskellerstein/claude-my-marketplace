@@ -1,0 +1,33 @@
+﻿měsíc;učitel;individuální hodiny;skupinové hodiny;hodiny celkem;odměna Kč
+2026-11;Anna Králová;3,00;5,00;8,00;3660
+2026-11;Barbora Čermáková;5,25;0,00;5,25;2310
+2026-11;Daniel Kopecký;3,00;0,00;3,00;1380
+2026-11;David Beneš;2,00;0,00;2,00;960
+2026-11;Eva Veselá;2,25;3,00;5,25;2385
+2026-11;Filip Zeman;6,00;0,00;6,00;2640
+2026-11;Jakub Procházka;5,00;0,00;5,00;2300
+2026-11;Jana Malá;3,00;3,00;6,00;3060
+2026-11;Kateřina Kolářová;2,00;0,00;2,00;840
+2026-11;Klára Vlčková;4,00;0,00;4,00;1760
+2026-11;Lucie Němcová;2,00;3,00;5,00;2480
+2026-11;Lukáš Urban;10,00;0,00;10,00;4800
+2026-11;Marek Blažek;8,25;0,00;8,25;3465
+2026-11;Martin Kučera;7,50;0,00;7,50;3300
+2026-11;Michaela Doležalová;6,00;0,00;6,00;2760
+2026-11;Ondřej Sedláček;2,25;3,00;5,25;2700
+2026-11;Petr Dvořák;2,25;2,25;4,50;2025
+2026-11;Tereza Fialová;8,75;0,00;8,75;3850
+2026-11;Tomáš Horák;4,00;3,75;7,75;3790
+2026-11;Veronika Křížová;7,50;0,00;7,50;3600
+2026-11;Vojtěch Navrátil;8,75;0,00;8,75;3675
+2026-11;Zuzana Vaňková;4,00;0,00;4,00;1760
+
+$ make-up lessons: school month_taught for 2026-12 with clock 2027-01-02, marks set in a transaction that is rolled back
+2026-12-04 Marek Blažek 45 regular -> cancelled
+2026-12-07 Martin Kučera 45 makeup -> held
+2026-12-11 Marek Blažek 45 regular -> cancelled
+2026-12-11 Marek Blažek 45 regular -> cancelled
+2026-12-22 Petr Dvořák 45 moved -> held
+110:    """What was held in a month; with `lock`, ask school to lock it too."""
+133:        if lesson["status"] == "held"
+163:    # Outside any transaction: no lock is held while school answers. The rates are

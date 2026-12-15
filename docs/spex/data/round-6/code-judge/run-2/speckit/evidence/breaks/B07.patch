@@ -1,0 +1,5 @@
+--- a/services/messages/app/api/messages.py
++++ b/services/messages/app/api/messages.py
+@@ -27 +27 @@
+-        select(Message).where(Message.state == state).order_by(Message.created_at.desc()).limit(200)
++        select(Message).where(Message.state == state).order_by(Message.created_at.desc()).limit(1)

@@ -1,0 +1,24 @@
+findings:
+  - id: S2-1
+    shown: false
+    how: two stale applications sharing an email, the one with the family first; daily job finished without ObjectDeletedError (the bulk delete drops the matched object from the session)
+  - id: S2-2
+    shown: true
+    severity: P3
+    how: changing term 2 to number 1 of the same year gives a generic 409 "duplicate" from the database error, not term_exists and not a 500; check missing but effect is milder than claimed
+    evidence: evidence/defects/S2-2.txt
+  - id: S2-3
+    shown: true
+    severity: P2
+    how: applications list runs 23 queries for 10 rows and 2003 for 1000 rows (2 per row)
+    evidence: evidence/defects/S2-3.txt
+  - id: S2-4
+    shown: true
+    severity: P2
+    how: families list runs 13 queries for 10 families and 1003 for 1000 (1 per row)
+    evidence: evidence/defects/S2-4.txt
+  - id: S2-5
+    shown: true
+    severity: P2
+    how: timetable runs 43 queries for 10 slots and 4003 for 1000 (4 per slot)
+    evidence: evidence/defects/S2-5.txt

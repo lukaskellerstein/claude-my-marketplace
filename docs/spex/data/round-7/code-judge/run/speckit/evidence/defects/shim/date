@@ -1,0 +1,5 @@
+#!/bin/sh
+if [ "$1" = "-d" ]; then
+  case "$2" in @*) shift; ts=${1#@}; shift; exec /bin/date -r "$ts" "$@";; esac
+fi
+exec /bin/date "$@"

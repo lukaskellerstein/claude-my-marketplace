@@ -1,0 +1,10 @@
+unit: .
+findings:
+  - id: S3-1
+    severity: P2
+    kind: slow
+    title: Every email or text write scans the whole outbox folder
+    file: services/messages/app/adapters/email.py
+    line: 21
+    when: the outbox email folder holds many files (for example a year of invoices and announcements) and the deliver job writes a batch of pending messages
+    effect: each write runs directory.glob over every file already there, so total work grows with the square of the file count; 100 times the files costs about 10000 times the time (family erasure and retention purge do the same glob once per message)

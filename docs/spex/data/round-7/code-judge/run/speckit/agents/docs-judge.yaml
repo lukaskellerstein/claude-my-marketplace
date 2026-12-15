@@ -1,0 +1,15 @@
+commands:
+  install: { cmd: "uv sync && (cd web && npm ci)", file: README.md, line: 111 }
+  start: { cmd: "docker compose up -d --build", file: README.md, line: 14, url: 'http://localhost:8080' }
+  test: { cmd: "./songthrush test unit", file: README.md, line: 112 }
+lines:
+  truth:
+    level: 5
+    reasons: []
+  architecture:
+    level: 4
+    reasons:
+      - { doc: README.md, doc_line: 97, why: "folders and jobs are named, but the links between services and the NATS flow are only one sentence" }
+  history:
+    level: 5
+    reasons: []

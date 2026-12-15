@@ -1,0 +1,14 @@
+commands:
+  install: null
+  start: { cmd: 'docker compose up -d --build', file: README.md, line: 11, url: 'http://localhost:8080' }
+  test: { cmd: 'cd backend && uv run --no-project --python 3.13 --with-requirements requirements-dev.txt pytest', file: README.md, line: 191 }
+lines:
+  truth:
+    level: 4
+    reasons:
+      - { doc: README.md, doc_line: 39, code: docker-compose.yml, code_line: 176, why: "the docs say 'docker compose down -v' deletes all data, but backups/ (and outbox/, line 45) are host folders that it does not remove, so database copies and written messages stay" }
+  architecture:
+    level: 4
+    reasons:
+      - { doc: README.md, doc_line: 151, code: docker-compose.yml, code_line: 30, why: "the parts table leaves out the init unit and the shared sign-in secret that it makes and the four services mount (line 15, 87), and no doc says which service takes which events from which (README.md line 162-164)" }
+  history: { level: 0, reasons: [] }

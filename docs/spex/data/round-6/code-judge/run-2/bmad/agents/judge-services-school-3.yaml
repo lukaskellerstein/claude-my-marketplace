@@ -1,0 +1,35 @@
+unit: services/school
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/lessons.py, line: 175, why: "sources repeats the scheduled, unreleased make-up filter that booking_of already holds a few lines above" }
+      - { file: app/placement.py, line: 677, why: "the group-or-enrolment lesson owner expression is copied here, at line 235 and twice in lessons.py" }
+      - { file: app/timetable.py, line: 1, why: "the module docstring keeps a build-process note, 'Lessons (story 4) go through it too'" }
+      - { file: app/lessons.py, line: 763, why: "two near identical f-strings and a second language test build the term name inline" }
+  solid:
+    level: 3
+    reasons:
+      - { file: app/lessons.py, line: 815, why: "one 999-line module does month closing, cancelling, marking, concert clashes, lesson generation, event publishing and the month report" }
+      - { file: app/api.py, line: 221, why: "a function-level import hides a cycle: lessons builds on this API module, and the API calls lessons" }
+      - { file: app/api.py, line: 324, why: "the route handler imports joining and makeups inside the function and orchestrates their side effects itself" }
+      - { file: app/office_api.py, line: 17, why: "one router module imports the private helper _found from another router module" }
+      - { file: app/office_api.py, line: 633, why: "the mark_left route handler holds the whole rule for a leaving family: offers, applications, trials, enrolments and end dates" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: app/timetable.py, line: 317, why: "_bookings is 198 lines with nested closures that gathers lessons, group slots, offers, trials, make-up times, concerts and pending places in one pass" }
+      - { file: app/timetable.py, line: 603, why: "place takes about twenty arguments, many of them booleans and ignore ids whose interplay must be decoded" }
+      - { file: app/lessons.py, line: 593, why: "_add_missing mixes date filtering, clash handling, row creation, notices and group joining with two inner functions" }
+      - { file: app/placement.py, line: 161, why: "_record unpacks a keyword dict with ((column, key),) = owner.items() to find which owner it has" }
+      - { file: app/placement.py, line: 1, why: "the module named placement handles changes, endings and the attention list, while the placement check named place lives in timetable.py" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/timetable.py, line: 623, why: "concerts is a three-state flag whose default is derived from two other flags, an extra option layered on place" }
+      - { file: app/timetable.py, line: 256, why: "a database wrapper with the same name as lesson_rules.slot_dates adds a second layer that callers partly bypass" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: app/office_api.py, line: 109, why: "handlers return hand-built dicts with no FastAPI response model, so responses are neither validated nor documented" }
+      - { file: app/lessons.py, line: 95, why: "related rows are fetched one by one with session.get for each lesson instead of SQLAlchemy relationships or joins" }

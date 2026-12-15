@@ -1,0 +1,20 @@
+unit: backend/st_school
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: joining.py, line: 93, why: "term, day-off and in-past checks copied in lessons.py offer_free_time" }
+  solid:
+    level: 4
+    reasons:
+      - { file: api_office.py, line: 23, why: "route handler builds queries itself instead of leaving them to a domain module" }
+      - { file: joining.py, line: 1, why: "one module holds applying, trials, offers, waiting list, slots and re-enrolment" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: sample.py, line: 26, why: "load is 122 lines with nested closures and deep nesting" }
+  simple:
+    level: 4
+    reasons:
+      - { file: sample.py, line: 26, why: "large sample-data generator with random placement logic inside the service package" }
+  technologies: { level: 5, reasons: [] }

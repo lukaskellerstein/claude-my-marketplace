@@ -1,0 +1,14 @@
+(200, {'id': '24518104-8296-4414-8952-95808b708351'})
+[('piano', 'offered', 'de31056c-0b74-4a31-9883-d9ce1bac5f96'), ('violin', 'new', None)]
+offer piano Tue 15:00 (409, {'detail': {'code': 'application_not_open', 'params': {'state': 'offered'}}})
+Traceback (most recent call last):
+  File "<stdin>", line 11, in <module>
+KeyError: 'id'
+decline old offer (200, {})
+[('piano', 'declined'), ('violin', 'new')]
+(200, {'id': '2abab3dd-12da-4e4c-8063-fc08aa0b5c40'})
+['violin', 'flute'] {None}
+offer violin Tue 15:00-15:30 (200, {'id': '202b1043-e975-4a63-9428-9ecea624d60f'})
+accept (200, {})
+flute offer, same child Tue 15:15 (overlap), other teacher+room -> (409, {'detail': {'code': 'student_busy', 'params': {'date': '2027-01-05'}}})
+flute offer Tue 15:30 (touching, no overlap) -> (200, {'id': 'db09812d-d816-4c2b-9564-406e7950b923'})

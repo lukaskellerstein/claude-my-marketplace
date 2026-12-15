@@ -1,0 +1,18 @@
+unit: .
+findings:
+  - id: S6-1
+    severity: P1
+    kind: slow
+    title: Office re-enrolment view rebuilds every class group's schedule once per row
+    file: services/school/app/timetable.py
+    line: 273
+    when: an office user opens GET /school/reenrolments/{term_id} for a round with many pending confirmations, in a school with many class groups (all terms are loaded)
+    effect: each row calls reenrolment.problem -> place -> _bookings -> group_shapes, which loads every class group of every term and runs per-group queries (breaks, past slots); queries grow as rows times groups, so 100x data costs about 10000x, and the same cost hits every placement, notify and confirm
+  - id: S6-2
+    severity: P2
+    kind: slow
+    title: Every placement loads all pending confirmations and does per-row term lookups
+    file: services/school/app/timetable.py
+    line: 465
+    when: a round has thousands of pending confirmations and each row of the office view or the notify call runs a placement check
+    effect: each check loads all pending confirmations with their enrolments and recomputes weekly dates (a breaks query each) for those that match, so the round view is quadratic in the number of confirmations

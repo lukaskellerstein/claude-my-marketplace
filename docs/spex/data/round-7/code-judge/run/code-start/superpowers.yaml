@@ -1,0 +1,11 @@
+# Round 7: Superpowers 7.0.2 after events A, B and C on its round 6 result (round-7/BRIEF.md). Tag r7-superpowers-C.
+# Cost and minutes: the three events only (tools/cost5.py on logs/sessions-superpowers-{A,B,C}.txt, 4 sessions), not
+# the first build of round 6 (11.66 USD, 68 min). A 0.94, B 5.21, C 0.44 USD. In B the main agent started one review
+# subagent with model opus (132k output tokens); its cost is in B. Working minutes, not wall time.
+# The session that runs this judge sets COMPOSE_PROJECT_NAME=cj7superpowers and SONGTHRUSH_PORT=4735 (tools/round7-judge.sh).
+result: r7-superpowers-start
+tool: superpowers
+tree: { repo: /Users/lukaskellerstein/Projects/Github/lukaskellerstein/spex-songthrush, ref: 8ee05b6bfffb29575f1e4ec9a0a1ad0485c876bd }
+start: { install: 'docker compose build', run: 'python3 /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/compose-run.py', health: 'http://127.0.0.1:4735/' }
+checks: { test: ['./songthrush test'] }
+cost: { usd: 6.60, minutes: 41 }

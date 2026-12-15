@@ -1,0 +1,38 @@
+unit: backend/st_school
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: api_family.py, line: 11, why: "ApiError is imported and never used, and so is FreeTime on line 14" }
+      - { file: lessons.py, line: 11, why: "DayOff is imported and unused; joining.py (delete), people.py (FreeTime), views.py (Participant) and sample.py (timedelta) also keep unused imports" }
+      - { file: people.py, line: 140, why: "a local row() is a copy of views.row" }
+      - { file: lessons.py, line: 415, why: "repeats the joining.HOLDING status tuple as a literal, as views.py also does" }
+      - { file: lessons.py, line: 274, why: "writes (30, 45, 60) again although setup.LENGTHS holds the same rule" }
+      - { file: lessons.py, line: 278, why: "the find-term, check-day-off and check-past sequence repeats the one in joining.trial" }
+  solid:
+    level: 3
+    reasons:
+      - { file: lessons.py, line: 411, why: "lessons imports joining inside a function while joining imports lessons, so the two depend on each other" }
+      - { file: calendar.py, line: 89, why: "the base calendar module calls up into lessons through a deferred import to apply days off" }
+      - { file: people.py, line: 100, why: "family records depend on joining for statuses and ending places while joining depends on people" }
+      - { file: api_office.py, line: 14, why: "one router module imports shared query and write logic from another router module, api_teacher" }
+      - { file: api_office.py, line: 207, why: "the route handler itself computes waiting-list positions and looks up trials" }
+      - { file: joining.py, line: 1, why: "one module covers applying, trials, offers, waiting list, slot creation, re-enrolment and place changes" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: joining.py, line: 44, why: "the name waiting holds the count of all open applications of a family, not the waiting list" }
+      - { file: lessons.py, line: 150, why: "the local name people holds participants, while people is also a module of this package" }
+      - { file: joining.py, line: 272, why: "_leave mixes filtering, deletion, publishing and slot release, with gone used in several loops for different ends" }
+      - { file: joining.py, line: 432, why: "change_place is a long multi-step flow with one-letter names p and x and two branches inside it" }
+      - { file: people.py, line: 123, why: "the leap-day date arithmetic is packed into one conditional expression that needs decoding" }
+      - { file: lessons.py, line: 161, why: "a mixed or/and condition without parentheses decides who gets the cancellation notice" }
+  simple:
+    level: 4
+    reasons:
+      - { file: models.py, line: 140, why: "the family_id property with an inline object_session import is not used by any production code" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: models.py, line: 143, why: "a mapped model queries its own session in a property instead of using a SQLAlchemy relationship" }
+      - { file: api_family.py, line: 18, why: "dependencies are shared as Depends default values rather than the Annotated form the FastAPI docs recommend" }

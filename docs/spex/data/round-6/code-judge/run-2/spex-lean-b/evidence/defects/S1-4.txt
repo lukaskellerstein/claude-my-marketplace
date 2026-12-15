@@ -1,0 +1,8 @@
+Setup: family has a draft term invoice, none issued; the Price rows are removed (no price for the new place); a second place.saved arrives.
+invoices: ['draft']
+flush 1 raised PriceMissing violin, 45 min
+flush 2 raised PriceMissing violin, 45 min
+flush 3 raised PriceMissing violin, 45 min
+flush after new family raised PriceMissing
+billing knows family 'Later': False
+WRONG: the handler raises PriceMissing on every redelivery, and a later family.saved is never applied in billing (the queue is stuck).

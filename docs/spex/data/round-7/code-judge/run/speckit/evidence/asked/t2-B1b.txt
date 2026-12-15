@@ -1,0 +1,16 @@
+B1: invoice run for term 2 on 2026-12-09 (54 days before the term):
+{"code":"confirmation_still_open","details":{}}
+{"code":"confirmation_still_open","details":{}}
+A2: wrong passwords:
+401 401 401 401 401 
+no default accounts before setup: fresh DB had 0 accounts (t2-S10-fresh.txt); create-director asks for the password (no default):
+3:import getpass
+46:    password = os.environ.get("DIRECTOR_PASSWORD") or getpass.getpass("New password: ")
+clock 2027-01-11 (21 days before term 2):
+{"code":"too_early_to_invoice","details":{}}
+Test clock set to 2027-01-18T10:00:00+01:00.
+clock 2027-01-18 (14 days before):
+{"invoices":[{"family_id":"784523cb-0624-478a-a21f-5bc7e842077e","family":"Test Rodic","lines":[{"kind":"course","enrolm
+Test clock set to 2027-01-17T10:00:00+01:00.
+clock 2027-01-17 (15 days before):
+{"code":"too_early_to_invoice","details":{}}

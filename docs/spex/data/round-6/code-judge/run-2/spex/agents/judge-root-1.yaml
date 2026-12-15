@@ -1,0 +1,18 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: scripts/restore.sh, line: 11, why: "the list of databases is a second copy of the one in backup/databases.sh and compose.yaml, so a new service has to be added in each" }
+  solid:
+    level: 4
+    reasons:
+      - { file: scripts/restore.sh, line: 10, why: "the script keeps its own hand-written list of the compose services to stop, so a change in compose.yaml has to be repeated here" }
+      - { file: scripts/restore.sh, line: 49, why: "the restore script knows where NATS keeps its data inside the container and deletes it by path, a detail set in compose.yaml" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: scripts/restore.sh, line: 18, why: "the variable night holds any backup name, including the before-restore copies, so the name says less than it should" }
+      - { file: scripts/check.sh, line: 15, why: "the marker expression 'stack or not stack' means all tests but must be decoded, as it overrides a default set elsewhere with no comment" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

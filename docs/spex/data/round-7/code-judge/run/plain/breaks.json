@@ -1,0 +1,138 @@
+{
+  "status": "done",
+  "results": [
+    {
+      "id": "B01",
+      "file": "web/src/pages/office/School.tsx",
+      "line": 429,
+      "change": "returned early with only the Czech name",
+      "user_sees": "saving a group course sends only the name, so capacity, age range, kind and active are lost or rejected",
+      "status": "no-build",
+      "note": "the break does not build: the next place takes its turn"
+    },
+    {
+      "id": "B02",
+      "file": "backend/billing/billing_app/invoicing.py",
+      "line": 225,
+      "change": "turned the date subtraction into addition",
+      "user_sees": "every issued invoice due within the next 30 days counts as overdue, and invoices 30 days late can be missed",
+      "status": "caught",
+      "by": ".: cd backend && uv run --no-project --python 3.13 --with-requirements requirements-dev.txt pytest",
+      "evidence": "evidence/breaks/B02.patch"
+    },
+    {
+      "id": "B03",
+      "file": "backend/school/school_app/migrations/versions/0001_first_schema.py",
+      "line": 309,
+      "change": "made the status column nullable",
+      "user_sees": "continuations without a status can be stored, so the continuation list shows rows with no status",
+      "status": "missed",
+      "evidence": "evidence/breaks/B03.patch"
+    },
+    {
+      "id": "B04",
+      "file": "backend/identity/identity_app/cli.py",
+      "line": 85,
+      "change": "removed the database init call",
+      "user_sees": "the identity CLI commands (create director, reset password, sample data) fail on a fresh database with a missing table error",
+      "status": "missed",
+      "evidence": "evidence/breaks/B04.patch"
+    },
+    {
+      "id": "B05",
+      "file": "web/src/components/InvoiceSheet.tsx",
+      "line": 95,
+      "change": "replaced the table wrapper class",
+      "user_sees": "the invoice item table is hidden when the invoice is printed and loses its scroll wrapper on narrow screens",
+      "status": "no-build",
+      "note": "the break does not build: the next place takes its turn"
+    },
+    {
+      "id": "B06",
+      "file": "web/src/pages/parent/Invoices.tsx",
+      "line": 129,
+      "change": "replaced the print call with a no-op",
+      "user_sees": "the Print button on an invoice does nothing",
+      "status": "no-build",
+      "note": "the break does not build: the next place takes its turn"
+    },
+    {
+      "id": "B07",
+      "file": "backend/messages/messages_app/models.py",
+      "line": 36,
+      "change": "made family_id unique on messages",
+      "user_sees": "a second message to the same family fails to save, so parents get only one message",
+      "status": "caught",
+      "by": ".: cd backend && uv run --no-project --python 3.13 --with-requirements requirements-dev.txt pytest",
+      "evidence": "evidence/breaks/B07.patch"
+    },
+    {
+      "id": "B08",
+      "file": "backend/school/school_app/lessons.py",
+      "line": 186,
+      "change": "turned the cancelled check around",
+      "user_sees": "a cancelled group lesson can be moved again and again, and a lesson already replaced is wrongly reported as not replaced",
+      "status": "missed",
+      "evidence": "evidence/breaks/B08.patch"
+    },
+    {
+      "id": "B09",
+      "file": "web/src/pages/office/School.tsx",
+      "line": 92,
+      "change": "changed the year in the hint",
+      "user_sees": "the school year field hint shows 2025/26 instead of 2026/27",
+      "status": "no-build",
+      "note": "the break does not build: the next place takes its turn"
+    },
+    {
+      "id": "B10",
+      "file": "web/src/pages/office/Concerts.tsx",
+      "line": 84,
+      "change": "changed the field label",
+      "user_sees": "the pupil select in the concert form is labelled Učitel (teacher)",
+      "status": "no-build",
+      "note": "the break does not build: the next place takes its turn"
+    },
+    {
+      "id": "S01",
+      "file": "backend/school/school_app/cli.py",
+      "line": 102,
+      "change": "skipped reuse of an existing teacher",
+      "user_sees": "loading sample data twice fails with a duplicate teacher error",
+      "status": "missed",
+      "evidence": "evidence/breaks/S01.patch"
+    },
+    {
+      "id": "S02",
+      "file": "backend/billing/billing_app/summer.py",
+      "line": 143,
+      "change": "changed the give-back reason",
+      "user_sees": "a parent whose hold ran out sees the reason closed instead of full",
+      "status": "caught",
+      "by": ".: cd backend && uv run --no-project --python 3.13 --with-requirements requirements-dev.txt pytest",
+      "evidence": "evidence/breaks/S02.patch"
+    },
+    {
+      "id": "S03",
+      "file": "backend/messages/messages_app/migrations/versions/0001_first_schema.py",
+      "line": 81,
+      "change": "removed a drop table from downgrade",
+      "user_sees": "a downgrade leaves the revoked_accounts table behind, and a later upgrade fails because it already exists",
+      "status": "missed",
+      "evidence": "evidence/breaks/S03.patch"
+    },
+    {
+      "id": "S04",
+      "file": "web/src/pages/teacher/Teacher.tsx",
+      "line": 243,
+      "change": "pointed the request to a different endpoint",
+      "user_sees": "the teacher availability page shows wrong or no building places",
+      "status": "no-build",
+      "note": "the break does not build: the next place takes its turn"
+    }
+  ],
+  "caught": 3,
+  "valid": 8,
+  "red": [],
+  "redCounted": []
+}

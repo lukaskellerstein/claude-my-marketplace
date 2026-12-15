@@ -1,0 +1,21 @@
+unit: services/billing
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/api/cards.py, line: 68, why: "nine lines copied between cards.py and summer.py" }
+  solid:
+    level: 3
+    reasons:
+      - { file: app/domain/journal.py, line: 163, why: "apply restores invoices, notes, months and summer, and republishes events: many jobs in one function" }
+      - { file: app/domain/journal.py, line: 123, why: "journal imports summer lazily because summer imports the journal, a circular dependency" }
+      - { file: app/domain/journal.py, line: 97, why: "restore code writes the provider's fake card rows, knowing the insides of another part" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/domain/journal.py, line: 163, why: "long function with many branches needs a second read" }
+  simple:
+    level: 3
+    reasons:
+      - { file: app/domain/journal.py, line: 1, why: "a second file-based journal with restore beside the database and backups is an extra layer" }
+  technologies: { level: 5, reasons: [] }

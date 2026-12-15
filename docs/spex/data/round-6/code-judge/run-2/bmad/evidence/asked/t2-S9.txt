@@ -1,0 +1,42 @@
+$ scripts/backup.sh
+ Container t2songb-backup-run-830e7ba11238 Creating 
+ Container t2songb-backup-run-830e7ba11238 Created 
+2026-12-04 11:04:25,797 INFO backup 2026-12-04_12-04-25 made and read back
+Backup made and checked: data/backups/2026-12-04_12-04-25
+exit=0
+2026-12-04_12-03-20
+2026-12-04_12-04-25
+2026-12-04_12-04-25:
+total 656
+-rw-r--r--@ 1 lukaskellerstein  staff   74356 Dec  4 12:04 billing.dump
+-rw-r--r--@ 1 lukaskellerstein  staff   26007 Dec  4 12:04 identity.dump
+-rw-r--r--@ 1 lukaskellerstein  staff     641 Dec  4 12:04 manifest.json
+-rw-r--r--@ 1 lukaskellerstein  staff   36087 Dec  4 12:04 messages.dump
+-rw-r--r--@ 1 lukaskellerstein  staff  184324 Dec  4 12:04 school.dump
+$ docker compose down -v; up (all databases empty)
+login kancelar@example.com 401
+/api/school/families 401 count: {"code":"not_signed_in","message":"Not signed in","params":{}}
+/api/school/lessons?from=2026-09-07&to=2026-09-13 401 count: {"code":"not_signed_in","message":"Not signed in","params":{}}
+/api/billing/invoices 401 count: {"code":"not_signed_in","message":"Not signed in","params":{}}
+/api/identity/accounts 401 count: {"code":"not_signed_in","message":"Not signed in","params":{}}
+/api/school/teachers 401 count: {"code":"not_signed_in","message":"Not signed in","params":{}}
+$ scripts/restore.sh 2026-12-04_12-04-25 --yes
+ * Invoices issued after the backup are gone and their numbers will be used again.
+   Look in data/outbox/email/ for invoices that were already sent.
+ * Payments made after the backup are missing. So that nobody is reminded or blocked from
+   booking make-ups for them, reminders and new blocks are ON HOLD: load the latest bank
+   statement on the Banka screen (that lifts the hold; assign unmatched payments), or lift
+   it there by hand. Card payments made after the backup are not in a statement of their
+   own: check those with the card provider.
+ * Messages that were sent stay sent; ones still waiting at the time of the backup go again.
+ * Files of messages sent after the backup stay in data/outbox/, and erasing that family
+   later does not remove them: delete them by hand.
+ * Accounts blocked and passwords changed since the backup are as they were before.
+ * Everyone has to sign in again.
+exit=0
+login kancelar@example.com 200
+/api/school/families 200 count: 40
+/api/school/lessons?from=2026-09-07&to=2026-09-13 200 count: 45
+/api/billing/invoices 200 count: 35
+/api/identity/accounts 200 count: 22
+/api/school/teachers 200 count: 22

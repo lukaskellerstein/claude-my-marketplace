@@ -1,0 +1,60 @@
+{
+  "definitions": {
+    "dockerfiles": [
+      "backend/Dockerfile",
+      "web/Dockerfile"
+    ],
+    "compose": [
+      "compose.yaml"
+    ],
+    "helm": [],
+    "k8s": [
+      "k8s/backup.yaml",
+      "k8s/billing-db.yaml",
+      "k8s/billing.yaml",
+      "k8s/gateway.yaml",
+      "k8s/identity-db.yaml",
+      "k8s/identity.yaml",
+      "k8s/messages-db.yaml",
+      "k8s/messages.yaml",
+      "k8s/namespace.yaml",
+      "k8s/nats.yaml",
+      "k8s/school-db.yaml",
+      "k8s/school.yaml",
+      "k8s/web.yaml",
+      "kustomization.yaml"
+    ],
+    "terraform": [],
+    "host": [],
+    "ci": []
+  },
+  "checks": {
+    "ci": {
+      "status": "fail",
+      "score": 0,
+      "note": "no pipeline file"
+    },
+    "present": {
+      "status": "pass",
+      "score": 1,
+      "note": "backend/Dockerfile, web/Dockerfile, compose.yaml, k8s/backup.yaml"
+    },
+    "builds": {
+      "status": "pass",
+      "score": 1,
+      "note": "backend/Dockerfile, web/Dockerfile builds; no EXPOSE, so no answer to check"
+    },
+    "valid": {
+      "status": "pass",
+      "score": 1,
+      "note": "backend/Dockerfile, web/Dockerfile, compose.yaml, 14 manifests pass"
+    },
+    "safe": {
+      "status": "fail",
+      "score": 0.3333333333333333,
+      "note": "missing: no secret, not root (compose.yaml:17, compose.yaml:73, compose.yaml:79)"
+    }
+  },
+  "engine": "docker",
+  "skipped": []
+}

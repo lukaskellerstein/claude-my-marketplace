@@ -1,0 +1,14 @@
+dict_keys(['AnnouncementIn'])
+AnnouncementIn {"properties": {"audience": {"type": "string", "enum": ["teacher", "course", "school"], "title": "Audience"}, "audience_id": {"anyOf": [{"type": "string", "format": "uuid"}, {"type": "null"}], "title": "Audience Id"}, "subject_cs": {"type": "string", "maxLength": 200, "minLength": 1, "title": "Subject Cs"}, "body_cs": {"type": "string", "maxLength": 2000, "title": "Body Cs"}, "subject_en": {"type": "string", "maxLength": 200, "minLength": 1, "title": "Subject En"}, "body_en": {"type": "string", 
+prefs [200, {"offer": true, "cancellation_email": true, "cancellation_sms": true, "makeup_booked": true, "announcement": true, "summer_booked": true, "summer_cancelled": true}]
+turn off all incl. fake invoice key [400, {"code": "invalid_input", "details": {"fields": ["invoice", "reminder"]}}]
+prefs [200, {"offer": true, "cancellation_email": true, "cancellation_sms": true, "makeup_booked": true, "announcement": true, "summer_booked": true, "summer_cancelled": true}]
+set prefs (200, {'offer': True, 'cancellation_email': False, 'cancellation_sms': False, 'makeup_booked': False, 'announcement': False, 'summer_booked': True, 'summer_cancelled': True})
+preview school 200 {"families": 44, "skipped": 1}
+preview teacher 200 {"families": 2, "skipped": 0}
+preview course 200 {"families": 8, "skipped": 0}
+send teacher 201 {"id": "a32e5e06-9214-45fc-b14b-be6dfb3b24a1", "families": 2}
+new mails ['family1@sample.example.test', 'family27@sample.example.test']
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+IndexError: list index out of range

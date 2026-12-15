@@ -1,0 +1,8 @@
+Command (inside the school container, scratch database repro_s6, the tree's own test helpers; helper: evidence/defects/h/repro.py):
+  python /tmp/repro.py <groups> <pending rows>   # GET /reenrolments/{term2} as office, queries counted on the app engine
+Output:
+groups=2   rows=2   status=200 queries=66      seconds=0.03
+groups=20  rows=20  status=200 queries=1704    seconds=0.61
+groups=200 rows=200 status=200 queries=125004  seconds=67.02
+Data 2 -> 200 (100x groups and 100x rows): queries x1894, time x2233 (more than 1000x).
+Why wrong: each row's placement check rebuilds every class group's schedule, so the office round view costs rows x groups queries (67 s for 200 rows and 200 groups).

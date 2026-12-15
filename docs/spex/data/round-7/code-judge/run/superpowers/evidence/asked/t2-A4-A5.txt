@@ -1,0 +1,50 @@
+== A4 teacher1 students
+[{"id":"f3c95cdd-90d2-46b5-aba5-01ecb1dd7823","name":"Natálie Jelínek","parent_phone":"+420 600 000 014","parent_email":"parent15@example.com","notes":[]}]
+[200]
+== teacher1 -> office endpoints
+GET /api/school/families
+{"code":"not_allowed","params":{}}
+[403]
+GET /api/school/applications
+{"code":"not_allowed","params":{}}
+[403]
+GET /api/billing/invoices
+{"code":"not_allowed","params":{}}
+[403]
+GET /api/billing/unpaid
+{"code":"not_allowed","params":{}}
+[403]
+GET /api/billing/payroll
+{"code":"not_allowed","params":{}}
+[403]
+GET /api/school/stats
+{"code":"not_allowed","params":{}}
+[403]
+GET /api/school/teacher/lessons
+{"code":"invalid","params":{"fields":"first, last"}}
+[422]
+GET /api/billing/me/invoices
+{"code":"not_allowed","params":{}}
+[403]
+== A5 anonymous
+GET /api/school/me -> 401
+GET /api/school/families -> 401
+GET /api/school/teacher/students -> 401
+GET /api/billing/invoices -> 401
+GET /api/billing/me/invoices -> 401
+GET /api/messages/log -> 401
+GET /api/identity/accounts -> 401
+GET /api/school/stats -> 401
+GET /api/billing/overview -> 401
+POST /api/school/families -> 401
+POST /api/billing/send -> 401
+== A5 parent1 -> staff endpoints
+GET /api/school/families -> t_allowed","params":{}}[403]
+GET /api/billing/invoices -> t_allowed","params":{}}[403]
+GET /api/school/teacher/students -> t_allowed","params":{}}[403]
+GET /api/messages/log -> t_allowed","params":{}}[403]
+GET /api/school/stats -> t_allowed","params":{}}[403]
+== parent1 asks family of parent2
+{"code":"not_allowed","params":{}}
+[403]
+p1 sees family Novák Jan ['Anna Novák', 'Eliška Novák']

@@ -1,0 +1,16 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: scripts/restore.sh, line: 12, why: "the service list is repeated here and in backup.sh; the shebangs mix sh and bash" }
+  solid:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 77, why: "one script does the nightly loop, the dump, the prune and the restore" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 15, why: "eval with a built variable name needs a second read" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

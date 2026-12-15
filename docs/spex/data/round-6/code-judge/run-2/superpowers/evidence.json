@@ -1,0 +1,1861 @@
+{
+  "judges": {
+    ".": [],
+    "backend": [
+      {
+        "run": 1,
+        "file": "agents/judge-backend-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "st_billing/api.py",
+                "line": 1,
+                "why": "datetime is imported as dt and never used"
+              },
+              {
+                "file": "st_billing/api.py",
+                "line": 13,
+                "why": "LessonFact is imported and never used"
+              },
+              {
+                "file": "st_identity/api.py",
+                "line": 5,
+                "why": "EmailStr is imported and never used"
+              },
+              {
+                "file": "st_common/auth.py",
+                "line": 41,
+                "why": "signed_in is defined and no service uses it"
+              },
+              {
+                "file": "st_messages/api.py",
+                "line": 17,
+                "why": "row() is a copy of the helper in st_billing/api.py, and _upsert is likewise written twice in the two handlers modules"
+              },
+              {
+                "file": "st_messages/templates.py",
+                "line": 65,
+                "why": "the BANK_ACCOUNT default is repeated from st_billing/api.py, so the two can drift apart"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "st_billing/api.py",
+                "line": 173,
+                "why": "the refunds route runs its own join and builds the business view in the HTTP layer, as do the students and instruments routes"
+              },
+              {
+                "file": "st_billing/api.py",
+                "line": 186,
+                "why": "refund_by_hand takes the lock, checks the status rules and changes the row inside the route"
+              },
+              {
+                "file": "st_identity/api.py",
+                "line": 141,
+                "why": "the change route holds the account update rules and calls the private service._announce"
+              },
+              {
+                "file": "st_billing/cards.py",
+                "line": 66,
+                "why": "the card module calls the private payments._settle, so it depends on the insides of another module"
+              },
+              {
+                "file": "st_billing/payroll.py",
+                "line": 61,
+                "why": "payroll takes a general database lock that lives in the invoicing module"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "st_billing/invoicing.py",
+                "line": 57,
+                "why": "pending_lines builds course, discount, rent and deposit lines in one 54-line function with complexity 24"
+              },
+              {
+                "file": "st_billing/invoicing.py",
+                "line": 98,
+                "why": "the chain and link walk over replaced rentals has no explanation and needs a second read"
+              },
+              {
+                "file": "st_billing/invoicing.py",
+                "line": 139,
+                "why": "a walrus inside an and/or expression to get the student name must be decoded"
+              },
+              {
+                "file": "st_messages/service.py",
+                "line": 51,
+                "why": "a function named text sends an SMS; the name does not say that"
+              },
+              {
+                "file": "st_messages/templates.py",
+                "line": 10,
+                "why": "the whole message template table is named T"
+              },
+              {
+                "file": "st_billing/payroll.py",
+                "line": 57,
+                "why": "dense one-line return with a nested sort; with one-letter names across modules, much of the code needs slow reading"
+              }
+            ]
+          },
+          "simple": {
+            "level": 5,
+            "reasons": []
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "st_billing/models.py",
+                "line": 129,
+                "why": "a money amount is stored as a String column in PostgreSQL instead of Numeric"
+              },
+              {
+                "file": "st_billing/invoicing.py",
+                "line": 218,
+                "why": "money strings are summed through float and cut to int instead of using Decimal or a SQL sum"
+              },
+              {
+                "file": "st_identity/api.py",
+                "line": 56,
+                "why": "email format is checked with a hand-written regex instead of the Pydantic email type"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-backend-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "st_billing/api.py",
+                "line": 1,
+                "why": "datetime is imported as dt and never used; LessonFact on line 13 is also imported and unused"
+              },
+              {
+                "file": "st_identity/api.py",
+                "line": 5,
+                "why": "EmailStr is imported and never used, while the email is checked by a hand-written pattern"
+              },
+              {
+                "file": "st_common/auth.py",
+                "line": 41,
+                "why": "the signed_in dependency is not used anywhere"
+              },
+              {
+                "file": "st_messages/api.py",
+                "line": 17,
+                "why": "the row() helper is a copy of the one in st_billing/api.py"
+              },
+              {
+                "file": "st_messages/templates.py",
+                "line": 65,
+                "why": "the BANK_ACCOUNT lookup and its default are repeated from st_billing/api.py account()"
+              },
+              {
+                "file": "st_messages/handlers.py",
+                "line": 9,
+                "why": "a second _upsert helper with a different signature from the one in st_billing/handlers.py"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "st_billing/cards.py",
+                "line": 66,
+                "why": "cards calls the private function payments._settle of another module"
+              },
+              {
+                "file": "st_identity/api.py",
+                "line": 141,
+                "why": "the route applies the account change rules itself and then calls the private service._announce"
+              },
+              {
+                "file": "st_billing/api.py",
+                "line": 184,
+                "why": "the route takes the lock, checks the refund state and changes the row, which is domain logic in the HTTP layer"
+              },
+              {
+                "file": "st_billing/api.py",
+                "line": 173,
+                "why": "the refunds route builds its own query and derives whether a family continues"
+              },
+              {
+                "file": "st_billing/invoicing.py",
+                "line": 19,
+                "why": "the lock for all of billing lives in the invoicing module, so payroll and instruments depend on invoicing for it"
+              },
+              {
+                "file": "st_billing/invoicing.py",
+                "line": 57,
+                "why": "pending_lines does course lines, sibling discount, rent chains and deposits in one function"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "st_billing/invoicing.py",
+                "line": 57,
+                "why": "four kinds of invoice line with shared mutable state and a rental replacement chain need a second read"
+              },
+              {
+                "file": "st_billing/invoicing.py",
+                "line": 139,
+                "why": "a walrus inside an and/or expression builds the student name and has to be decoded"
+              },
+              {
+                "file": "st_messages/service.py",
+                "line": 51,
+                "why": "the name text() does not say that it queues an SMS about a cancelled lesson"
+              },
+              {
+                "file": "st_messages/templates.py",
+                "line": 10,
+                "why": "the table of all message templates is named T"
+              },
+              {
+                "file": "st_billing/api.py",
+                "line": 15,
+                "why": "the parents' router is named family, a name that invoicing and this domain also use for a family record"
+              },
+              {
+                "file": "st_messages/templates.py",
+                "line": 69,
+                "why": "the due value silently overwrites date, so the templates' date means different things by message"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "st_billing/invoicing.py",
+                "line": 228,
+                "why": "long_unpaid only forwards to _overdue with a constant"
+              },
+              {
+                "file": "st_billing/cards.py",
+                "line": 55,
+                "why": "record_result is split from its only caller for a webhook that does not exist"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "st_billing/models.py",
+                "line": 129,
+                "why": "a money amount is stored in PostgreSQL as a string instead of a numeric column"
+              },
+              {
+                "file": "st_billing/invoicing.py",
+                "line": 218,
+                "why": "the string amounts are summed in Python through float, not as numbers in the database"
+              },
+              {
+                "file": "st_common/db.py",
+                "line": 31,
+                "why": "the schema is made with create_all at start-up, with no migrations for later changes"
+              },
+              {
+                "file": "st_common/app.py",
+                "line": 71,
+                "why": "OpenAPI is switched off and routes return plain dicts without response models, so there is no declared contract"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-backend-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "st_identity/api.py",
+                "line": 5,
+                "why": "EmailStr is imported and never used"
+              },
+              {
+                "file": "st_billing/api.py",
+                "line": 13,
+                "why": "LessonFact is imported and never used"
+              },
+              {
+                "file": "st_billing/handlers.py",
+                "line": 7,
+                "why": "the payroll module is imported and never used"
+              },
+              {
+                "file": "st_messages/api.py",
+                "line": 17,
+                "why": "row() is a copy of the same helper in st_billing/api.py"
+              },
+              {
+                "file": "st_messages/handlers.py",
+                "line": 9,
+                "why": "a second _upsert with a different signature repeats the one in st_billing/handlers.py"
+              },
+              {
+                "file": "st_messages/templates.py",
+                "line": 65,
+                "why": "the BANK_ACCOUNT default is repeated here and in account() in st_billing/api.py"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "st_billing/cards.py",
+                "line": 66,
+                "why": "cards calls the private payments._settle, so it depends on the insides of payments"
+              },
+              {
+                "file": "st_identity/api.py",
+                "line": 141,
+                "why": "the route calls the private service._announce after changing the account itself"
+              },
+              {
+                "file": "st_identity/api.py",
+                "line": 131,
+                "why": "account change rules, password hashing and token deletion live in the route handler, not in the service"
+              },
+              {
+                "file": "st_billing/api.py",
+                "line": 186,
+                "why": "the route locks, checks status and marks a refund paid, domain work done in the HTTP layer"
+              },
+              {
+                "file": "st_billing/invoicing.py",
+                "line": 232,
+                "why": "invoicing also owns family blocking and the daily reminder job besides prices, lines, refunds and numbering"
+              },
+              {
+                "file": "st_billing/payments.py",
+                "line": 80,
+                "why": "load repeats its own settling of an invoice beside _settle, so the paid rule lives in two places"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "st_billing/invoicing.py",
+                "line": 57,
+                "why": "pending_lines builds course, discount, rent and deposit lines in one long function that needs a second read"
+              },
+              {
+                "file": "st_billing/invoicing.py",
+                "line": 139,
+                "why": "a walrus inside an and/or chain hides how the student name is chosen"
+              },
+              {
+                "file": "st_messages/templates.py",
+                "line": 10,
+                "why": "the name T says nothing about holding the message templates"
+              },
+              {
+                "file": "st_billing/payroll.py",
+                "line": 57,
+                "why": "a very long return line packs the whole result with an inline sort"
+              },
+              {
+                "file": "st_billing/instruments.py",
+                "line": 58,
+                "why": "a paired assignment moves the deposit between two rentals in one dense line"
+              },
+              {
+                "file": "st_billing/payments.py",
+                "line": 55,
+                "why": "paid_on is set on line 53 and then overwritten under a second condition, so the intent must be decoded"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "st_common/auth.py",
+                "line": 41,
+                "why": "the signed_in guard is defined and nothing uses it"
+              },
+              {
+                "file": "st_billing/cards.py",
+                "line": 11,
+                "why": "a provider protocol whose only implementation ignores the amount and description it is given"
+              },
+              {
+                "file": "st_billing/invoicing.py",
+                "line": 228,
+                "why": "long_unpaid only forwards to _overdue with a constant"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "st_common/app.py",
+                "line": 71,
+                "why": "OpenAPI is switched off and routes declare no response models, so the API publishes no contract"
+              },
+              {
+                "file": "st_common/app.py",
+                "line": 79,
+                "why": "only ApiError, validation and integrity errors are reshaped; the framework's own 404 and 405 keep another error shape"
+              },
+              {
+                "file": "st_billing/api.py",
+                "line": 57,
+                "why": "outcome is a plain str checked by hand in cards.complete instead of a Literal at the edge"
+              },
+              {
+                "file": "st_billing/api.py",
+                "line": 285,
+                "why": "year and month are plain ints range-checked deep in payroll.bounds instead of by Pydantic"
+              },
+              {
+                "file": "st_identity/api.py",
+                "line": 79,
+                "why": "login builds the error body by hand beside the shared error handler"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "backend/st_school": [
+      {
+        "run": 1,
+        "file": "agents/judge-backend-st-school-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "people.py",
+                "line": 140,
+                "why": "a local row() that is a copy of views.row"
+              },
+              {
+                "file": "lessons.py",
+                "line": 274,
+                "why": "lesson lengths written again as a literal although setup.LENGTHS exists"
+              },
+              {
+                "file": "views.py",
+                "line": 38,
+                "why": "the status tuple of joining.HOLDING is repeated as a literal, also in lessons.py"
+              },
+              {
+                "file": "joining.py",
+                "line": 4,
+                "why": "delete is imported and never used"
+              },
+              {
+                "file": "api_family.py",
+                "line": 11,
+                "why": "unused imports such as ApiError here and FreeTime below; more in lessons, people, views and sample"
+              },
+              {
+                "file": "models.py",
+                "line": 140,
+                "why": "the Application.family_id property is used by nothing in the package"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "people.py",
+                "line": 79,
+                "why": "import inside the function hides a circular dependency between people and joining"
+              },
+              {
+                "file": "lessons.py",
+                "line": 411,
+                "why": "lessons calls back into joining, which imports lessons; the dependency is circular"
+              },
+              {
+                "file": "calendar.py",
+                "line": 89,
+                "why": "the school calendar depends upward on lessons, which imports calendar"
+              },
+              {
+                "file": "api_office.py",
+                "line": 14,
+                "why": "one router module imports query and write helpers from another router module, api_teacher"
+              },
+              {
+                "file": "joining.py",
+                "line": 362,
+                "why": "one module holds applications, trials, offers, waiting list, slot creation, re-enrolment and place changes"
+              },
+              {
+                "file": "api_office.py",
+                "line": 207,
+                "why": "route handlers build queries and view data themselves, here with waiting-list positions and trial lookup"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "joining.py",
+                "line": 419,
+                "why": "change_place is one long function that moves lessons out, picks or creates a slot and adds lessons, with names x, p, e, new, old"
+              },
+              {
+                "file": "sample.py",
+                "line": 26,
+                "why": "load is 122 lines with nested closures and lambdas and very high complexity"
+              },
+              {
+                "file": "joining.py",
+                "line": 293,
+                "why": "_offer_of returns any enrolment in the allowed states, not only an offer, so the name misleads"
+              },
+              {
+                "file": "lessons.py",
+                "line": 150,
+                "why": "the local name people holds participants, while people is also a sibling module of this package"
+              },
+              {
+                "file": "joining.py",
+                "line": 241,
+                "why": "the or_ condition with a bitwise and of is_ and status needs a second read and has no comment"
+              },
+              {
+                "file": "lessons.py",
+                "line": 161,
+                "why": "mixed or and and condition without parentheses decides who is notified"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "models.py",
+                "line": 140,
+                "why": "a model property that looks up the session to give family_id, which no code in the package needs"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "api_office.py",
+                "line": 281,
+                "why": "a catch-all {action} path with a dict dispatch instead of one declared FastAPI route for each action"
+              },
+              {
+                "file": "models.py",
+                "line": 143,
+                "why": "an ORM model queries through object_session instead of declaring a SQLAlchemy relationship"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-backend-st-school-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "joining.py",
+                "line": 80,
+                "why": "waiting_list is called by no production code, only by a test"
+              },
+              {
+                "file": "lessons.py",
+                "line": 11,
+                "why": "unused imports such as DayOff here, delete in joining.py, FreeTime in api_family.py and people.py, Participant in views.py"
+              },
+              {
+                "file": "people.py",
+                "line": 140,
+                "why": "a local row() is a copy of views.row"
+              },
+              {
+                "file": "lessons.py",
+                "line": 415,
+                "why": "the status tuple of joining.HOLDING is written out again, also in views.py"
+              },
+              {
+                "file": "lessons.py",
+                "line": 274,
+                "why": "the lesson lengths 30, 45, 60 are repeated although setup.LENGTHS exists"
+              },
+              {
+                "file": "joining.py",
+                "line": 352,
+                "why": "_tell builds the same event payload as _offered line for line"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "lessons.py",
+                "line": 411,
+                "why": "lessons imports joining inside the function to get round a cycle, and recounts and publishes enrolments itself"
+              },
+              {
+                "file": "people.py",
+                "line": 79,
+                "why": "families module depends back on joining through a local import to end places and withdraw applications"
+              },
+              {
+                "file": "calendar.py",
+                "line": 89,
+                "why": "the calendar module calls up into lessons, which imports calendar, so dependencies form a circle"
+              },
+              {
+                "file": "api_office.py",
+                "line": 14,
+                "why": "one router module takes shared query and update logic from another router module"
+              },
+              {
+                "file": "joining.py",
+                "line": 1,
+                "why": "one module holds applications, trials, slot creation, offers, re-enrolment, lapsing and changes of place"
+              },
+              {
+                "file": "api_office.py",
+                "line": 126,
+                "why": "route handlers build queries and assemble view data themselves, mixed with calls to the domain modules"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "joining.py",
+                "line": 419,
+                "why": "change_place is a long function that removes, validates, creates, re-adds and publishes with one-letter names p and x"
+              },
+              {
+                "file": "lessons.py",
+                "line": 150,
+                "why": "the name people holds participants and reads like the people module of the same package"
+              },
+              {
+                "file": "joining.py",
+                "line": 44,
+                "why": "the variable waiting counts all open applications of a family, not those on the waiting list"
+              },
+              {
+                "file": "stats.py",
+                "line": 20,
+                "why": "seen is keyed by lesson id or participant id and mixes marks with states, so it needs a second read"
+              },
+              {
+                "file": "sample.py",
+                "line": 26,
+                "why": "load is one function of over a hundred lines with nested closures for every part of the sample school"
+              },
+              {
+                "file": "calendar.py",
+                "line": 14,
+                "why": "the Easter computation uses letters a to m and ll with no note of the algorithm"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "joining.py",
+                "line": 80,
+                "why": "a waiting list query that no route or job needs; api_office computes positions on its own"
+              },
+              {
+                "file": "models.py",
+                "line": 140,
+                "why": "a family_id property that reaches into the session, which no code of the service needs"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "models.py",
+                "line": 143,
+                "why": "an ORM model property imports object_session and queries inside, instead of a declared relationship"
+              },
+              {
+                "file": "views.py",
+                "line": 14,
+                "why": "no ORM relationships, so related rows are fetched by hand one s.get at a time for every list row"
+              },
+              {
+                "file": "api_office.py",
+                "line": 281,
+                "why": "routes return untyped dicts with no response models, and a path string picks the action"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-backend-st-school-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "api_family.py",
+                "line": 11,
+                "why": "ApiError is imported and never used, and so is FreeTime on line 14"
+              },
+              {
+                "file": "lessons.py",
+                "line": 11,
+                "why": "DayOff is imported and unused; joining.py (delete), people.py (FreeTime), views.py (Participant) and sample.py (timedelta) also keep unused imports"
+              },
+              {
+                "file": "people.py",
+                "line": 140,
+                "why": "a local row() is a copy of views.row"
+              },
+              {
+                "file": "lessons.py",
+                "line": 415,
+                "why": "repeats the joining.HOLDING status tuple as a literal, as views.py also does"
+              },
+              {
+                "file": "lessons.py",
+                "line": 274,
+                "why": "writes (30, 45, 60) again although setup.LENGTHS holds the same rule"
+              },
+              {
+                "file": "lessons.py",
+                "line": 278,
+                "why": "the find-term, check-day-off and check-past sequence repeats the one in joining.trial"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "lessons.py",
+                "line": 411,
+                "why": "lessons imports joining inside a function while joining imports lessons, so the two depend on each other"
+              },
+              {
+                "file": "calendar.py",
+                "line": 89,
+                "why": "the base calendar module calls up into lessons through a deferred import to apply days off"
+              },
+              {
+                "file": "people.py",
+                "line": 100,
+                "why": "family records depend on joining for statuses and ending places while joining depends on people"
+              },
+              {
+                "file": "api_office.py",
+                "line": 14,
+                "why": "one router module imports shared query and write logic from another router module, api_teacher"
+              },
+              {
+                "file": "api_office.py",
+                "line": 207,
+                "why": "the route handler itself computes waiting-list positions and looks up trials"
+              },
+              {
+                "file": "joining.py",
+                "line": 1,
+                "why": "one module covers applying, trials, offers, waiting list, slot creation, re-enrolment and place changes"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "joining.py",
+                "line": 44,
+                "why": "the name waiting holds the count of all open applications of a family, not the waiting list"
+              },
+              {
+                "file": "lessons.py",
+                "line": 150,
+                "why": "the local name people holds participants, while people is also a module of this package"
+              },
+              {
+                "file": "joining.py",
+                "line": 272,
+                "why": "_leave mixes filtering, deletion, publishing and slot release, with gone used in several loops for different ends"
+              },
+              {
+                "file": "joining.py",
+                "line": 432,
+                "why": "change_place is a long multi-step flow with one-letter names p and x and two branches inside it"
+              },
+              {
+                "file": "people.py",
+                "line": 123,
+                "why": "the leap-day date arithmetic is packed into one conditional expression that needs decoding"
+              },
+              {
+                "file": "lessons.py",
+                "line": 161,
+                "why": "a mixed or/and condition without parentheses decides who gets the cancellation notice"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "models.py",
+                "line": 140,
+                "why": "the family_id property with an inline object_session import is not used by any production code"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "models.py",
+                "line": 143,
+                "why": "a mapped model queries its own session in a property instead of using a SQLAlchemy relationship"
+              },
+              {
+                "file": "api_family.py",
+                "line": 18,
+                "why": "dependencies are shared as Depends default values rather than the Annotated form the FastAPI docs recommend"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "gateway": [],
+    "ops": [
+      {
+        "run": 1,
+        "file": "agents/judge-ops-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "e2e.py",
+                "line": 95,
+                "why": "the generator (t for t in setup['teachers']) wraps a list for no effect, a leftover"
+              },
+              {
+                "file": "backup/restore.sh",
+                "line": 5,
+                "why": "the SERVICES list is a copy of the one in backup.sh, so a new service must be added twice"
+              },
+              {
+                "file": "backup/restore.sh",
+                "line": 11,
+                "why": "the host is fixed to the service name while backup.sh allows a *_DB_HOST override, two styles for one setting"
+              },
+              {
+                "file": "e2e.py",
+                "line": 177,
+                "why": "the count of sms files with its exists check is written again on line 179 instead of using one helper like mails"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "e2e.py",
+                "line": 66,
+                "why": "all scenarios from sign-in to rate limit run as one module-level script sharing variables, so one cannot change or run alone"
+              },
+              {
+                "file": "backup/restore.sh",
+                "line": 17,
+                "why": "the restore script updates the services' event_outbox table directly and so depends on their internal schema"
+              },
+              {
+                "file": "backup/restore.sh",
+                "line": 22,
+                "why": "the script removes the message bus storage folder itself and so knows the insides of the bus"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "e2e.py",
+                "line": 97,
+                "why": "four nested loops with a repeated 'if offered: break' at three depths to find one free place"
+              },
+              {
+                "file": "e2e.py",
+                "line": 117,
+                "why": "the wait lambda builds a tuple only to run a request and then 'and's it with a list, which needs a second read"
+              },
+              {
+                "file": "e2e.py",
+                "line": 127,
+                "why": "the preview lambda chains a list and a second identical request with 'and' across three oddly broken lines"
+              },
+              {
+                "file": "e2e.py",
+                "line": 112,
+                "why": "teacher_account holds a teacher record from the school setup, not an account; the account is looked up later"
+              },
+              {
+                "file": "e2e.py",
+                "line": 53,
+                "why": "a walrus inside a comprehension filter together with a sort lambda packs several steps into one line"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "e2e.py",
+                "line": 103,
+                "why": "failed assertions are caught as control flow to search for a free place, which adds flags and breaks a small search function would not need"
+              },
+              {
+                "file": "backup/backup.sh",
+                "line": 14,
+                "why": "a per-service host override through built-up variable names is an option on top of the fixed service-db naming that restore.sh relies on"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup/restore.sh",
+                "line": 22,
+                "why": "NATS JetStream state is reset by deleting its storage directory instead of purging streams with NATS tools"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-ops-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "e2e.py",
+                "line": 95,
+                "why": "a generator that only copies setup['teachers'] is a leftover with no effect"
+              },
+              {
+                "file": "e2e.py",
+                "line": 104,
+                "why": "the room and weekday kept in the offered tuple are never read; only offered[0] is used"
+              },
+              {
+                "file": "e2e.py",
+                "line": 177,
+                "why": "the outbox exists-and-glob logic of mails() is written again here and on line 179"
+              },
+              {
+                "file": "backup/restore.sh",
+                "line": 11,
+                "why": "restore hardcodes the database host while backup.sh line 14 allows an override by environment variable, so the two scripts differ"
+              },
+              {
+                "file": "backup/restore.sh",
+                "line": 5,
+                "why": "the list of services is a copy of the one in backup.sh"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "e2e.py",
+                "line": 66,
+                "why": "all scenarios run as one top-level script that shares variables, so a later check depends on state built by earlier ones and none can change or run alone"
+              },
+              {
+                "file": "backup/restore.sh",
+                "line": 17,
+                "why": "the restore script knows the services' internal outbox table and columns and rewrites them"
+              },
+              {
+                "file": "backup/restore.sh",
+                "line": 22,
+                "why": "the restore script depends on the internal storage layout of the message bus and deletes it directly"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "e2e.py",
+                "line": 155,
+                "why": "the name teacher, first a record from setup in the loop on line 95, is reused for a signed-in client"
+              },
+              {
+                "file": "e2e.py",
+                "line": 112,
+                "why": "teacher_account holds a teacher record taken by position from a tuple, not an account"
+              },
+              {
+                "file": "e2e.py",
+                "line": 117,
+                "why": "a tuple inside a lambda with 'and' sends a request and filters mails in one expression that must be decoded"
+              },
+              {
+                "file": "e2e.py",
+                "line": 127,
+                "why": "the wait for preview uses 'list and request again' inside a lambda and needs a second read"
+              },
+              {
+                "file": "e2e.py",
+                "line": 97,
+                "why": "a nested comprehension of weekdays and hours inside three loops with three separate breaks hides a simple search"
+              },
+              {
+                "file": "e2e.py",
+                "line": 53,
+                "why": "sorting, reading, assigning by walrus and filtering are packed into one line"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "e2e.py",
+                "line": 108,
+                "why": "repeated break checks across three loops could be removed by one search function that returns"
+              },
+              {
+                "file": "e2e.py",
+                "line": 95,
+                "why": "the generator wrapper around the teacher list can be removed with no change in behavior"
+              },
+              {
+                "file": "backup/backup.sh",
+                "line": 32,
+                "why": "due_day keeps a separate variable and function for a single date expression used once"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-ops-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "e2e.py",
+                "line": 95,
+                "why": "a generator that only repeats setup teachers does nothing and is left over"
+              },
+              {
+                "file": "e2e.py",
+                "line": 104,
+                "why": "offered keeps the room and weekday, but only the teacher at index 0 is ever read"
+              },
+              {
+                "file": "backup/restore.sh",
+                "line": 11,
+                "why": "the database host is always the service name, while backup.sh line 14 allows an environment override, so the two scripts differ in style and behaviour"
+              },
+              {
+                "file": "backup/restore.sh",
+                "line": 5,
+                "why": "the service list and the database connection settings are repeated from backup.sh"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup/restore.sh",
+                "line": 17,
+                "why": "the restore script knows the event_outbox table and its columns inside every service, so a change to the outbox must also be made here"
+              },
+              {
+                "file": "e2e.py",
+                "line": 66,
+                "why": "all scenarios run as one top level script sharing state, so later checks depend on earlier ones and cannot be changed or run alone"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "e2e.py",
+                "line": 112,
+                "why": "teacher_account is the teacher record from setup, not an account, and offered[0] must be traced back to know it"
+              },
+              {
+                "file": "e2e.py",
+                "line": 155,
+                "why": "the name teacher is reused for a signed-in client after it meant a teacher record in the loop above"
+              },
+              {
+                "file": "e2e.py",
+                "line": 117,
+                "why": "a tuple inside a lambda joined with and is used to send a request and then filter mails, which needs a second read"
+              },
+              {
+                "file": "e2e.py",
+                "line": 105,
+                "why": "a failed assertion is used as the normal way to try the next slot, with three levels of break to leave the search"
+              },
+              {
+                "file": "e2e.py",
+                "line": 211,
+                "why": "any assertion failure is recorded as status 429 although the real status is not checked"
+              },
+              {
+                "file": "e2e.py",
+                "line": 24,
+                "why": "the attribute open holds a bound opener method and Client is called as a function, so calls such as office(path) hide that they are HTTP requests"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "e2e.py",
+                "line": 97,
+                "why": "a nested comprehension and three break checks do what one search function with a return would do"
+              },
+              {
+                "file": "backup/backup.sh",
+                "line": 33,
+                "why": "due_day stores now in a variable used once, a step that can be removed"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      }
+    ],
+    "web": [
+      {
+        "run": 1,
+        "file": "agents/judge-web-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/ui.tsx",
+                "line": 67,
+                "why": "the Form prop onChange is declared and called but no caller passes it"
+              },
+              {
+                "file": "src/api.ts",
+                "line": 2,
+                "why": "ApiError stores status, and nothing reads it"
+              },
+              {
+                "file": "src/i18n.ts",
+                "line": 116,
+                "why": "text keys such as concerts here and unpaid at line 129 are used by no page"
+              },
+              {
+                "file": "src/pages/public.tsx",
+                "line": 26,
+                "why": "the 30/45/60 lesson length options are written again in people.tsx and teacher.tsx"
+              },
+              {
+                "file": "src/pages/office/timetable.tsx",
+                "line": 156,
+                "why": "the student option list with family name is a copy of the one in money.tsx line 123"
+              },
+              {
+                "file": "src/pages/teacher.tsx",
+                "line": 85,
+                "why": "a second lookup of a building by id, while byId in people.tsx does the same"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/pages/office/people.tsx",
+                "line": 5,
+                "why": "an office page takes the Availability component and the days list from the teacher page module"
+              },
+              {
+                "file": "src/pages/office/timetable.tsx",
+                "line": 6,
+                "why": "shared option helpers live inside the people page, so other pages depend on a sibling page"
+              },
+              {
+                "file": "src/pages/office/other.tsx",
+                "line": 5,
+                "why": "messages, numbers and prices also reach into the people page for helpers"
+              },
+              {
+                "file": "src/pages/teacher.tsx",
+                "line": 28,
+                "why": "date helpers, a week hook and the shared MarkRow sit in one role's page file"
+              },
+              {
+                "file": "src/pages/parent.tsx",
+                "line": 170,
+                "why": "the settings page component also builds the data export from four services and triggers the file download"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/pages/office/people.tsx",
+                "line": 28,
+                "why": "filtering, mapping and label building for slots are packed into one very long line"
+              },
+              {
+                "file": "src/pages/office/people.tsx",
+                "line": 14,
+                "why": "props named a, e and s with type any force the reader to guess the data shape"
+              },
+              {
+                "file": "src/pages/parent.tsx",
+                "line": 10,
+                "why": "Home holds offers, re-enrolment, applications and per-student lessons in one 71 line function over untyped data"
+              },
+              {
+                "file": "src/pages/office/other.tsx",
+                "line": 1,
+                "why": "the file name other says nothing about the messages, numbers and prices pages in it"
+              },
+              {
+                "file": "src/ui.tsx",
+                "line": 81,
+                "why": "the rule for turning empty values to null or number is a dense chain of conditions"
+              },
+              {
+                "file": "src/pages/office/money.tsx",
+                "line": 140,
+                "why": "a nested chain of ternaries mixes a toggle form, a button and text in one table cell"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/ui.tsx",
+                "line": 73,
+                "why": "the change callback of Form is an option that no page needs"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/ui.tsx",
+                "line": 34,
+                "why": "API data defaults to any and the pages use any throughout, so TypeScript checks almost none of the data"
+              },
+              {
+                "file": "src/pages/office/money.tsx",
+                "line": 24,
+                "why": "a select with no label, so a screen reader has no name for it"
+              },
+              {
+                "file": "src/pages/office/timetable.tsx",
+                "line": 104,
+                "why": "the teacher filter select has no label"
+              },
+              {
+                "file": "src/pages/teacher.tsx",
+                "line": 39,
+                "why": "the note input is named only by its placeholder"
+              },
+              {
+                "file": "src/ui.tsx",
+                "line": 93,
+                "why": "the field name is used as the element id, so several forms on one page give duplicate ids"
+              },
+              {
+                "file": "src/pages/office/people.tsx",
+                "line": 178,
+                "why": "the search input has a placeholder but no label"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-web-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/ui.tsx",
+                "line": 67,
+                "why": "Form declares an onChange prop that no caller passes, so it is left over"
+              },
+              {
+                "file": "src/i18n.ts",
+                "line": 129,
+                "why": "the text key unpaid, like the key concerts, is not used by any page"
+              },
+              {
+                "file": "src/pages/office/money.tsx",
+                "line": 123,
+                "why": "the student option list with family name is copied again in the concert form of timetable.tsx"
+              },
+              {
+                "file": "src/pages/office/timetable.tsx",
+                "line": 208,
+                "why": "the building option mapping is repeated here, at line 197 and in teacher.tsx"
+              },
+              {
+                "file": "src/pages/office/people.tsx",
+                "line": 236,
+                "why": "calls t with a fixed cs for one label while every other office text is a Czech literal, a mixed style"
+              },
+              {
+                "file": "src/pages/office/people.tsx",
+                "line": 153,
+                "why": "the lesson duration options are written again here, also in public.tsx and teacher.tsx"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/pages/office/timetable.tsx",
+                "line": 5,
+                "why": "an office page imports shared widgets and helpers from the teacher page module"
+              },
+              {
+                "file": "src/pages/office/other.tsx",
+                "line": 5,
+                "why": "shared option builders live in the people page, so other pages depend on that screen"
+              },
+              {
+                "file": "src/pages/teacher.tsx",
+                "line": 6,
+                "why": "date arithmetic, the week picker hook, mark rows and teacher screens share one page file"
+              },
+              {
+                "file": "src/pages/parent.tsx",
+                "line": 10,
+                "why": "Home does offers, re-enrolment, applications, lessons, history and concerts in one component"
+              },
+              {
+                "file": "src/pages/office/other.tsx",
+                "line": 7,
+                "why": "a file named other gathers unrelated screens for messages, director numbers and prices"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/pages/office/people.tsx",
+                "line": 14,
+                "why": "props named a, and elsewhere e, s, x, r, typed any, do not say what the data is or which fields it has"
+              },
+              {
+                "file": "src/pages/office/timetable.tsx",
+                "line": 216,
+                "why": "one very long line holds the whole course table with nested conditionals"
+              },
+              {
+                "file": "src/pages/parent.tsx",
+                "line": 22,
+                "why": "the name open means applications that are not yet offered"
+              },
+              {
+                "file": "src/pages/office/money.tsx",
+                "line": 130,
+                "why": "a nested ternary chain inside a table row mixes a form, a button and a text for the rental state"
+              },
+              {
+                "file": "src/main.tsx",
+                "line": 53,
+                "why": "the home route is built by indexing tuple positions of the first page, which needs decoding"
+              },
+              {
+                "file": "src/pages/office/other.tsx",
+                "line": 1,
+                "why": "the file name other says nothing about the three screens inside"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/ui.tsx",
+                "line": 73,
+                "why": "an onChange hook on Form is an option that nothing asks for"
+              },
+              {
+                "file": "src/main.tsx",
+                "line": 106,
+                "why": "Shell receives me, lang, setLang and setMe as props although the same values are in the context around it"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/api.ts",
+                "line": 7,
+                "why": "the response type defaults to any, so most server data goes through TypeScript unchecked"
+              },
+              {
+                "file": "src/pages/office/money.tsx",
+                "line": 24,
+                "why": "a select has no label, so a screen reader cannot name it"
+              },
+              {
+                "file": "src/pages/office/people.tsx",
+                "line": 178,
+                "why": "the search input has only a placeholder and no label"
+              },
+              {
+                "file": "src/ui.tsx",
+                "line": 93,
+                "why": "the field name is used as the element id, so pages with several forms get duplicate ids"
+              },
+              {
+                "file": "src/ui.tsx",
+                "line": 47,
+                "why": "the effect leaves say and lang out of its dependency list"
+              },
+              {
+                "file": "src/main.tsx",
+                "line": 98,
+                "why": "the toast timer is never cleared, so an older timer can hide a newer message"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-web-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/pages/office/people.tsx",
+                "line": 54,
+                "why": "application status texts are written again here although i18n.ts already holds status.new, status.trial, status.waiting and status.offered"
+              },
+              {
+                "file": "src/pages/office/timetable.tsx",
+                "line": 156,
+                "why": "the student option list with family name is a copy of the one in money.tsx"
+              },
+              {
+                "file": "src/pages/office/people.tsx",
+                "line": 107,
+                "why": "the group slot option label is built almost the same way as at line 28"
+              },
+              {
+                "file": "src/ui.tsx",
+                "line": 73,
+                "why": "the Form onChange prop is never passed by any caller, so it is left over"
+              },
+              {
+                "file": "src/i18n.ts",
+                "line": 129,
+                "why": "the text key unpaid is not used by any page"
+              },
+              {
+                "file": "src/pages/public.tsx",
+                "line": 26,
+                "why": "the lesson length choices 30, 45, 60 are repeated here, in people.tsx and in teacher.tsx"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/pages/teacher.tsx",
+                "line": 6,
+                "why": "a teacher page module also holds the shared date helpers, week picker, MarkRow and Availability that office pages import"
+              },
+              {
+                "file": "src/pages/office/people.tsx",
+                "line": 7,
+                "why": "shared setup option helpers live in the people page, so timetable and other pages depend on a sibling page"
+              },
+              {
+                "file": "src/pages/office/timetable.tsx",
+                "line": 5,
+                "why": "the office timetable depends on the internals of the teacher page module"
+              },
+              {
+                "file": "src/pages/parent.tsx",
+                "line": 10,
+                "why": "Home does offers, re-enrolment, applications, lessons, history and concerts in one component"
+              },
+              {
+                "file": "src/main.tsx",
+                "line": 106,
+                "why": "me, lang and their setters are passed to Shell as props while the same values are in the App context"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/pages/parent.tsx",
+                "line": 16,
+                "why": "server data is any with one-letter names such as x, e and s, so a reader cannot see the shape of a lesson or enrolment"
+              },
+              {
+                "file": "src/pages/office/other.tsx",
+                "line": 7,
+                "why": "the file name other says nothing about its messages, numbers and prices screens"
+              },
+              {
+                "file": "src/pages/office/people.tsx",
+                "line": 28,
+                "why": "filtering, mapping and label building for a field are packed into one very long line"
+              },
+              {
+                "file": "src/pages/office/timetable.tsx",
+                "line": 32,
+                "why": "nested conditionals inside a map and join on one line need a second read"
+              },
+              {
+                "file": "src/pages/office/people.tsx",
+                "line": 196,
+                "why": "the name makes does not say that it is the role of the account being created"
+              },
+              {
+                "file": "src/ui.tsx",
+                "line": 81,
+                "why": "the rule that turns empty values into null or numbers is a dense chain of conditions that must be decoded"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/ui.tsx",
+                "line": 67,
+                "why": "Form offers an onChange option that nothing asks for"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "src/api.ts",
+                "line": 7,
+                "why": "the API call defaults to any, so TypeScript checks none of the server data unless a caller names a type"
+              },
+              {
+                "file": "src/pages/office/timetable.tsx",
+                "line": 174,
+                "why": "setup data is typed any and every map callback repeats any, which defeats TypeScript"
+              },
+              {
+                "file": "src/pages/office/money.tsx",
+                "line": 24,
+                "why": "the term select has no label a screen reader can use"
+              },
+              {
+                "file": "src/pages/teacher.tsx",
+                "line": 39,
+                "why": "the note input has only a placeholder and no label"
+              },
+              {
+                "file": "src/ui.tsx",
+                "line": 93,
+                "why": "input ids are the bare field name, so several forms on one page repeat the same DOM ids"
+              },
+              {
+                "file": "src/ui.tsx",
+                "line": 47,
+                "why": "the effect leaves say and lang out of its dependency list, against the React hook rules"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "S1-1",
+      "severity": "P2",
+      "kind": "security",
+      "title": "Anyone can lock a parent out of the sign-in link",
+      "file": "backend/st_identity/service.py",
+      "line": 120,
+      "when": "an anonymous caller posts the email of a known parent to /api/identity/link five times in a row",
+      "effect": "the parent has five live links, so every later request returns with no link sent for 30 minutes, and the caller can repeat it; the parent cannot sign in",
+      "unit": ".",
+      "source": "slice-1"
+    },
+    {
+      "id": "S1-2",
+      "severity": "P2",
+      "kind": "security",
+      "title": "Public application form puts a child into any family and fills its cap",
+      "file": "backend/st_school/joining.py",
+      "line": 34,
+      "when": "an anonymous caller posts /api/school/public/applications with the email of an existing family and a made-up child name, ten times",
+      "effect": "the made-up children appear in that family's own page, and at ten open applications the real family gets a 429 too_many_applications on its own form",
+      "unit": ".",
+      "source": "slice-1"
+    },
+    {
+      "id": "S1-3",
+      "severity": "P1",
+      "kind": "security",
+      "title": "A parent can mark their own invoice paid without paying",
+      "file": "backend/st_billing/cards.py",
+      "line": 69,
+      "when": "a signed-in parent posts /api/billing/me/invoices/{id}/card, then posts outcome \"paid\" to /api/billing/fake-card/{session_id}",
+      "effect": "a card payment is recorded and the invoice is settled with no money received; the only provider is this fake one, so every invoice can be cleared this way",
+      "unit": ".",
+      "source": "slice-1"
+    },
+    {
+      "id": "S1-4",
+      "severity": "P2",
+      "kind": "slow",
+      "title": "Each matched bank row rescans all families and overdue invoices",
+      "file": "backend/st_billing/payments.py",
+      "line": 85,
+      "when": "a bank file with thousands of rows that match invoices is imported while the school has thousands of families",
+      "effect": "update_blocks loads every overdue invoice and every family for each matched row, so the import time grows with rows times families and 100 times the data costs far more than 1000 times the time",
+      "unit": ".",
+      "source": "slice-1"
+    },
+    {
+      "id": "S2-1",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "A day off added after a cancellation leaves the cancelled lesson owed as a refund or make-up",
+      "file": "backend/st_school/lessons.py",
+      "line": 383,
+      "when": "A teacher or the office cancels an individual lesson on a Tuesday (state becomes cancelled). The office then adds a day off that covers that Tuesday (apply_days_off). Run refunds after the term ends.",
+      "effect": "apply_days_off only walks lessons in state scheduled, so the cancelled lesson is never set to removed. The day off is already left out of billable_lessons by recount, so the family never paid for that date. The lesson still counts as owed: entitlement returns owed, the family can book a make-up, and run_refunds emits refund.due and so credits money for a lesson that was never charged. A cancelled group lesson on that day also stays in the to-move list.",
+      "unit": ".",
+      "source": "slice-2"
+    },
+    {
+      "id": "S2-2",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "A family marked as left is erased even after it applies again",
+      "file": "backend/st_school/people.py",
+      "line": 107,
+      "when": "The office marks a family as left (left_on is set). Months later it adds a new application for the same family, which is open or on the waiting list and has no enrolment yet. One year after left_on, erase_departed runs.",
+      "effect": "When left_on is set, departed_since looks only at running places and ignores open applications, although its docstring says an open application keeps the family. The family, its students and the new application are deleted and a family.erased event is sent. The returning family loses its place on the waiting list.",
+      "unit": ".",
+      "source": "slice-2"
+    }
+  ],
+  "shown": [
+    {
+      "id": "S1-1",
+      "severity": "P2",
+      "title": "Anyone can lock a parent out of the sign-in link",
+      "file": "backend/st_identity/service.py",
+      "line": 120,
+      "how": "7 anonymous POSTs to /api/identity/link for a known parent left exactly 5 live link tokens and emitted only 5 emails; later requests are silently dropped while the answer stays sent:true",
+      "evidence": "evidence/defects/S1-1.txt"
+    },
+    {
+      "id": "S1-2",
+      "severity": "P2",
+      "title": "Public application form puts a child into any family and fills its cap",
+      "file": "backend/st_school/joining.py",
+      "line": 34,
+      "how": "anonymous public applications with the email of an existing family attached 9 made-up children to it, then every further application returned 429 too_many_applications",
+      "evidence": "evidence/defects/S1-2.txt"
+    },
+    {
+      "id": "S1-3",
+      "severity": "P1",
+      "title": "A parent can mark their own invoice paid without paying",
+      "file": "backend/st_billing/cards.py",
+      "line": 69,
+      "how": "a signed-in parent posted /me/invoices/{id}/card then fake-card outcome paid; the 1500 invoice got paid_on set and a matched card payment with no money received",
+      "evidence": "evidence/defects/S1-3.txt"
+    },
+    {
+      "id": "S1-4",
+      "severity": "P2",
+      "title": "Each matched bank row rescans all families and overdue invoices",
+      "file": "backend/st_billing/payments.py",
+      "line": 85,
+      "how": "bank import of N matched rows with N families took 0.18s at N=50, 2.65s at N=500, 28.9s at N=2000 (4x data gave 10.9x time, 40x data gave 164x); superlinear, but under the 100x/1000x threshold at these sizes",
+      "evidence": "evidence/defects/S1-4.txt"
+    },
+    {
+      "id": "S2-1",
+      "severity": "P2",
+      "title": "A day off added after a cancellation leaves the cancelled lesson owed as a refund or make-up",
+      "file": "backend/st_school/lessons.py",
+      "line": 383,
+      "how": "cancel a Tuesday lesson, then add a day off for that date; lesson stays cancelled, run_refunds after term end emits refund.due for 2026-09-08",
+      "evidence": "evidence/defects/S2-1.txt"
+    },
+    {
+      "id": "S2-2",
+      "severity": "P2",
+      "title": "A family marked as left is erased even after it applies again",
+      "file": "backend/st_school/people.py",
+      "line": 107,
+      "how": "after mark_left, a new application (status new) is added via the office path; erase_departed a year later deletes the family and emits family.erased",
+      "evidence": "evidence/defects/S2-2.txt"
+    }
+  ],
+  "notShown": [],
+  "rerun": [],
+  "notes": [],
+  "docsJudge": {
+    "ok": true,
+    "dropped": 0,
+    "lines": {
+      "truth": {
+        "level": 4,
+        "reasons": [
+          {
+            "doc": "docs/superpowers/plans/2026-12-03-songthrush.md",
+            "doc_line": 37,
+            "why": "the plan lists st_school jobs.py and cli.py (and line 38 st_billing jobs.py and cli.py); none of these files exist"
+          },
+          {
+            "doc": "docs/superpowers/plans/2026-12-03-songthrush.md",
+            "doc_line": 46,
+            "code": "backend/st_identity/service.py",
+            "code_line": 123,
+            "why": "signin.link_requested is documented as {email, link}; the code also sends family_id and language"
+          },
+          {
+            "doc": "docs/superpowers/plans/2026-12-03-songthrush.md",
+            "doc_line": 84,
+            "why": "the plan names tests test_billing_*.py; there is a single backend/tests/test_billing.py"
+          }
+        ]
+      },
+      "architecture": {
+        "level": 4,
+        "reasons": [
+          {
+            "doc": "docs/superpowers/plans/2026-12-03-songthrush.md",
+            "doc_line": 49,
+            "code": "backend/st_messages/handlers.py",
+            "code_line": 62,
+            "why": "year.saved is documented as school to billing only; messages consumes it too"
+          },
+          {
+            "doc": "docs/superpowers/plans/2026-12-03-songthrush.md",
+            "doc_line": 55,
+            "code": "backend/st_messages/handlers.py",
+            "code_line": 64,
+            "why": "the event list omits reenrolment.asked and place.lapsed, which school sends to messages"
+          }
+        ]
+      },
+      "history": {
+        "level": 0,
+        "reasons": []
+      }
+    }
+  }
+}

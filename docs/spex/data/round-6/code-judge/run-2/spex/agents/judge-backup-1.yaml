@@ -1,0 +1,21 @@
+unit: backup
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: schedule.sh, line: 8, why: "the default of BACKUPS is written again here, a copy of the one in databases.sh" }
+      - { file: restore.sh, line: 38, why: "backup.sh is called through PATH while databases.sh is found by the script's own folder, two ways to reach a sibling file" }
+  solid:
+    level: 4
+    reasons:
+      - { file: backup.sh, line: 34, why: "backup.sh knows the name that restore.sh gives its safety copy and changes what it does by it" }
+      - { file: backup.sh, line: 35, why: "one script both makes the copy and applies the retention rule for old folders" }
+      - { file: restore.sh, line: 25, why: "the format of folder names is encoded again here, so a change of naming touches restore.sh and backup.sh in several places" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: schedule.sh, line: 13, why: "due() rewrites its own positional parameters with a glob so that line 14 can test whether any copy exists, which needs a second read" }
+      - { file: restore.sh, line: 34, why: "the name night is used for any backup folder, also a before-restore safety copy or one with a chosen name" }
+      - { file: backup.sh, line: 39, why: "the date of a folder is cut out with a prefix removal inside a printf width trick and no comment" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

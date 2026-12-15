@@ -1,0 +1,24 @@
+unit: e2e
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: perf/run.sh, line: 7, why: "repeats the project name, port, clock, outbox and backup exports that run.sh already defines, and the two must be kept in step by hand" }
+      - { file: restore/test_restore.sh, line: 57, why: "the long invoice query of line 32 is copied whole; the pay and marks queries are copied the same way at lines 59 and 61" }
+      - { file: restore/lib.sh, line: 10, why: "down and up repeat the same functions of run.sh with small differences" }
+      - { file: restore/test_restore.sh, line: 51, why: "the message count is taken only to be printed at the end and is never checked" }
+  solid:
+    level: 3
+    reasons:
+      - { file: perf/run.sh, line: 7, why: "rebuilds the internal project name and folders of run.sh, so a change to run.sh also has to be made here" }
+      - { file: restore/test_restore.sh, line: 40, why: "inline Python imports the school service's models, jobs and domain journal and sets a module variable, so the shell test depends on service internals" }
+      - { file: restore/test_sample_data.sh, line: 20, why: "one script tests two unrelated things, sample data loading and backup retention and failure reporting" }
+      - { file: perf/run.sh, line: 16, why: "waits on billing by an inline Python database query that depends on the service's config and table names" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: restore/test_sample_data.sh, line: 42, why: "the check named writing resumed posts from inline Python and counts matches of backup_pause with grep, which needs a second read" }
+      - { file: restore/test_restore.sh, line: 65, why: "a long pipe of find, sed, sort, uniq and wc hides what counts as a message written twice" }
+      - { file: perf/run.sh, line: 22, why: "the bare numbers 210, 120 and the later sleep 20 are tied to the generator and are not named or explained" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

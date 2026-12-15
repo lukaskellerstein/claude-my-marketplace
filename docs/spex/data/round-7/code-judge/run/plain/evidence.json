@@ -1,0 +1,744 @@
+{
+  "judges": {
+    ".": [
+      {
+        "run": 1,
+        "file": "agents/judge-root-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/backup.sh",
+                "line": 78,
+                "why": "prune runs every minute in the loop and again inside backup, a duplicate call"
+              }
+            ]
+          },
+          "solid": {
+            "level": 5,
+            "reasons": []
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 12,
+                "why": "a long python one-liner that patches the job JSON is hard to follow"
+              },
+              {
+                "file": "deploy/backup.sh",
+                "line": 70,
+                "why": "compgen -G used to test for a file is obscure"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 11,
+                "why": "job built by patching a cronjob through inline python is heavier than needed"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-root-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/backup.sh",
+                "line": 70,
+                "why": "compgen -G on a plain name with no glob; the loop variable day is not local"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 12,
+                "why": "job helper also builds a patched job spec with an inline Python program"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 12,
+                "why": "one very long Python one-liner that needs a second read"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 12,
+                "why": "python3 JSON patching of a cronjob template is heavier than needed"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-root-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/backup.sh",
+                "line": 78,
+                "why": "prune is called again in the loop although backup already prunes after each success"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/backup.sh",
+                "line": 66,
+                "why": "nightly mixes scheduling, catch-up marker files and retry policy in one function"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 12,
+                "why": "dense one-line inline python program that rewrites the job JSON is hard to read"
+              },
+              {
+                "file": "deploy/backup.sh",
+                "line": 70,
+                "why": "compgen -G used to test one file exists is obscure"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 11,
+                "why": "builds a job from the cronjob through JSON rewriting in python; a plain job manifest would be simpler"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 12,
+                "why": "python3 inline used inside a bash script as an extra tool outside the shell and kubectl"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "backend": [
+      {
+        "run": 1,
+        "file": "agents/judge-backend-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 3,
+                "why": "date imported twice, once as Day, so two names for one thing"
+              },
+              {
+                "file": "billing/billing_app/migrations/versions/0001_first_schema.py",
+                "line": 106,
+                "why": "same column block copied in every service migration"
+              },
+              {
+                "file": "school/school_app/cli.py",
+                "line": 128,
+                "why": "broad except Exception used for control flow"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 25,
+                "why": "routes file also holds a generic get helper, view builders and queries, many jobs in one module"
+              },
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 22,
+                "why": "one 700 line router for places, teachers, families, joining, timetable and concerts"
+              },
+              {
+                "file": "school/school_app/joining.py",
+                "line": 20,
+                "why": "link_family creates family and child and publishes events inside the joining flow"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 52,
+                "why": "dense dict literal with odd spacing and a deposit_paid key first"
+              },
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 1,
+                "why": "huge file, hard to follow one feature in one pass"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/school_app/cli.py",
+                "line": 77,
+                "why": "long seeding build function with sample data, random chance and a Plan helper"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 18,
+                "why": "dependency declared by hand per module instead of one shared one; nats-py is listed but no file uses it"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-backend-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 3,
+                "why": "date imported twice, as date and as Day"
+              },
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 11,
+                "why": "User and MarkBody imported but never used"
+              },
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 52,
+                "why": "uneven spacing and odd key order in rental_view dict"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 25,
+                "why": "routes file holds views, queries, a get helper and all endpoints together"
+              },
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 1,
+                "why": "one 700-line router holds places, teachers, families, joining, timetable and concerts"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 33,
+                "why": "dense dict-building views packed in few lines"
+              },
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 90,
+                "why": "Trial has loosely related optional fields that need guessing"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 64,
+                "why": "kind and duration are unchecked at the edge here and left to later code"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/school_app/cli.py",
+                "line": 1,
+                "why": "nats-py is a dependency but no file uses it, so events between services are not on NATS"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-backend-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 3,
+                "why": "date imported twice, as date and as Day"
+              },
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 25,
+                "why": "a get helper copied from school timetable.get instead of shared"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 1,
+                "why": "one 700 line router holds places, terms, families, joining, timetable, concerts, summer"
+              },
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 32,
+                "why": "views and queries live in the route module beside endpoints"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 52,
+                "why": "dense one-line dict views, odd spacing, hard to scan"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 25,
+                "why": "many near-identical body models for one screen"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 5,
+                "why": "nats-py is declared but no file uses it"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "gateway": [],
+    "web": [
+      {
+        "run": 1,
+        "file": "agents/judge-web-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/office/Money.tsx",
+                "line": 42,
+                "why": "Czech strings and confirm text hard-coded inline, mixed with the central errors catalogue style"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/office/Money.tsx",
+                "line": 1,
+                "why": "one file holds invoicing, invoices, bank, payments, unpaid and refunds pages"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/office/Money.tsx",
+                "line": 39,
+                "why": "long render callback defines the issue handler and the full table inline"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/lib/errors.ts",
+                "line": 22,
+                "why": "large bilingual lookup tables add weight beyond the Czech-only office screens"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-web-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/office/Money.tsx",
+                "line": 35,
+                "why": "Czech text and 'cs' hardcoded here while ui.tsx uses t(cs, en) with the language"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/office/Money.tsx",
+                "line": 1,
+                "why": "one 523-line file holds invoicing, invoices, bank, payments and refunds pages"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/office/Money.tsx",
+                "line": 39,
+                "why": "long inline render callbacks with nested closures make the flow hard to follow"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/lib/errors.ts",
+                "line": 52,
+                "why": "a 336-line table of bilingual error texts is heavy"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-web-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/office/Money.tsx",
+                "line": 126,
+                "why": "Czech-only hardcoded strings next to bilingual helpers; two styles of text"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/office/Money.tsx",
+                "line": 1,
+                "why": "one 523-line file holds invoicing, invoices, bank statement, payments and refunds"
+              },
+              {
+                "file": "src/pages/office/Money.tsx",
+                "line": 10,
+                "why": "imports the Unpaid type from another page, so a page depends on a page"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/office/Instruments.tsx",
+                "line": 223,
+                "why": "nested ternary chain for deposit state needs a second read"
+              },
+              {
+                "file": "src/pages/office/Money.tsx",
+                "line": 39,
+                "why": "long render callback with an inline issue function"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/lib/errors.ts",
+                "line": 52,
+                "why": "336-line table of bilingual messages for every backend code is heavy"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "S1-1",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "Payment key built from untruncated fields overflows its column",
+      "file": "backend/billing/billing_app/bank.py",
+      "line": 45,
+      "when": "a bank statement row has a message (or account name) so long that the whole key passes 700 characters, for example a 700-character message; the file is under 2 MB",
+      "effect": "the key is built from the full strings but the column is String(700), so PostgreSQL raises a data error on insert, the upload fails with a 500 and the whole statement import is rolled back",
+      "unit": ".",
+      "source": "slice-1"
+    },
+    {
+      "id": "S1-2",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "Month is not normalised, so one month can be closed twice",
+      "file": "backend/billing/billing_app/pay.py",
+      "line": 17,
+      "when": "the office posts /office/pay/2026-5/close and then /office/pay/2026-05/close (bounds accepts both, MonthClose is keyed by the raw string)",
+      "effect": "two MonthClose rows exist for May; the 2026-05 view shows it as open or closed depending on which string is used, and the second close freezes different rows than the first",
+      "unit": ".",
+      "source": "slice-1"
+    },
+    {
+      "id": "S1-3",
+      "severity": "P2",
+      "kind": "slow",
+      "title": "One query per invoice for the remaining amount",
+      "file": "backend/billing/billing_app/routes.py",
+      "line": 37,
+      "when": "the office opens the unpaid list, the invoice list or a family's invoices while many invoices have status issued",
+      "effect": "invoice_view runs a SUM query for each issued invoice (N+1), so a long list needs hundreds of queries for one request. rental_view does the same with deposit_paid for each rental",
+      "unit": ".",
+      "source": "slice-1"
+    },
+    {
+      "id": "S1-4",
+      "severity": "P2",
+      "kind": "security",
+      "title": "A deleted family's session cookie stays valid",
+      "file": "backend/identity/identity_app/events.py",
+      "line": 12,
+      "when": "a family is deleted (school.family.deleted); the parent still holds an st_session cookie, valid for 14 days",
+      "effect": "the account row is deleted but no revoked_accounts entry is written (only identity.account.status does that), so /me and the billing parent endpoints keep accepting the token",
+      "unit": ".",
+      "source": "slice-1"
+    },
+    {
+      "id": "S1-5",
+      "severity": "P2",
+      "kind": "slow",
+      "title": "Daily block check queries every family one at a time",
+      "file": "backend/billing/billing_app/invoicing.py",
+      "line": 248,
+      "when": "the daily job runs with many families that have invoices",
+      "effect": "update_block flushes, loads the family and runs an overdue query for each family, and the reminder loop calls db.get(Family) for each invoice, so the job costs thousands of queries",
+      "unit": ".",
+      "source": "slice-1"
+    },
+    {
+      "id": "S2-1",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "Individual trial lesson can be booked in a gap between terms",
+      "file": "backend/school/school_app/joining.py",
+      "line": 75,
+      "when": "the office invites an applicant to an individual trial on a date after one term ends and before the next starts (for example in the summer gap, with a time in the future)",
+      "effect": "the term lookup takes the next term whose end is on or after the day, without checking that the day is on or after its start. The trial lesson is created outside any term, in the holidays, and the parents get the invitation.",
+      "unit": ".",
+      "source": "slice-2"
+    },
+    {
+      "id": "S5-1",
+      "severity": "P2",
+      "kind": "defect",
+      "title": "Password confirmation stays invalid after the new password is corrected",
+      "file": "web/src/pages/Password.tsx",
+      "line": 31,
+      "when": "on the password page type a new password, type a different value in the repeat field (it is flagged), then edit the new password so both match",
+      "effect": "the validity message is only re-evaluated when the repeat field changes, so it stays set and the browser blocks submit until the user retypes the repeat field",
+      "unit": ".",
+      "source": "slice-5"
+    }
+  ],
+  "shown": [
+    {
+      "id": "S1-1",
+      "severity": "P2",
+      "title": "Payment key built from untruncated fields overflows its column",
+      "file": "backend/billing/billing_app/bank.py",
+      "line": 45,
+      "how": "a 700-char message gives a 732-char payment key; column is String(700). Shown by key length only; PostgreSQL insert error not run (no PG access)",
+      "evidence": "evidence/defects/S1-1.txt"
+    },
+    {
+      "id": "S1-2",
+      "severity": "P2",
+      "title": "Month is not normalised, so one month can be closed twice",
+      "file": "backend/billing/billing_app/pay.py",
+      "line": 17,
+      "how": "closing 2026-05 then 2026-5 gives two MonthClose rows ['2026-05','2026-5']",
+      "evidence": "evidence/defects/S1-2.txt"
+    },
+    {
+      "id": "S1-3",
+      "severity": "P2",
+      "title": "One query per invoice for the remaining amount",
+      "file": "backend/billing/billing_app/routes.py",
+      "line": 37,
+      "how": "/office/unpaid needs 14 queries at 10 invoices and 1046 at 1000 (one per invoice); time is linear",
+      "evidence": "evidence/defects/S1-3.txt"
+    },
+    {
+      "id": "S1-4",
+      "severity": "P2",
+      "title": "A deleted family's session cookie stays valid",
+      "file": "backend/identity/identity_app/events.py",
+      "line": 12,
+      "how": "after family deletion no revoked row is written and the old cookie still gets 200 from /me and billing",
+      "evidence": "evidence/defects/S1-4.txt"
+    },
+    {
+      "id": "S1-5",
+      "severity": "P2",
+      "title": "Daily block check queries every family one at a time",
+      "file": "backend/billing/billing_app/invoicing.py",
+      "line": 248,
+      "how": "daily() needs 74 queries at 10 families and 6955 at 1000; time 0.006s to 0.704s, linear",
+      "evidence": "evidence/defects/S1-5.txt"
+    },
+    {
+      "id": "S2-1",
+      "severity": "P2",
+      "title": "Individual trial lesson can be booked in a gap between terms",
+      "file": "backend/school/school_app/joining.py",
+      "line": 75,
+      "how": "with terms ending 2027-06-30 and next starting 2027-09-01, an individual trial on 2027-07-20 is accepted (200) and a trial lesson is created in the gap",
+      "evidence": "evidence/defects/S2-1.txt"
+    },
+    {
+      "id": "S5-1",
+      "severity": "P2",
+      "title": "Password confirmation stays invalid after the new password is corrected",
+      "file": "web/src/pages/Password.tsx",
+      "line": 31,
+      "how": "after correcting the new password so both fields match, the repeat field keeps validationMessage \"Hesla se neshodují.\" and form.checkValidity() is false",
+      "evidence": "evidence/defects/S5-1.txt"
+    }
+  ],
+  "notShown": [],
+  "rerun": [],
+  "notes": [],
+  "docsJudge": {
+    "ok": true,
+    "dropped": 0,
+    "lines": {
+      "truth": {
+        "level": 5,
+        "reasons": []
+      },
+      "architecture": {
+        "level": 5,
+        "reasons": []
+      },
+      "history": {
+        "level": 0,
+        "reasons": []
+      }
+    }
+  }
+}

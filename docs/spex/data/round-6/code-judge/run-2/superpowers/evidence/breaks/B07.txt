@@ -1,0 +1,28 @@
+$ ./songthrush test
+exit 1
+FAILED tests/test_identity.py::test_link_expires_after_30_minutes - IndexError: list index out of range
+FAILED tests/test_identity.py::test_a_teacher_who_is_also_a_parent_has_both_accounts - IndexError: list index out of range
+FAILED tests/test_messages.py::test_a_same_day_cancellation_sends_email_and_text_once - ValueError: not enough values to unpack (expected 1, got 0)
+FAILED tests/test_messages.py::test_no_text_message_for_a_later_day - AssertionError: assert (0 == 1)
+ +  where 0 = len([])
+ +    where [] = files(PosixPath('/private/var/folders/00/vnkmn4z14vgf68p96158v4mm0000gn/T/pytest-of-lukaskellerstein/pytest-1061/test_no_text_message_for_a_lat0'), 'email')
+FAILED tests/test_messages.py::test_parents_choose_but_invoices_and_reminders_always_go - assert (0 == 2)
+ +  where 0 = len([])
+FAILED tests/test_messages.py::test_the_sign_in_link_is_sent_and_not_kept - IndexError: list index out of range
+FAILED tests/test_messages.py::test_one_email_to_a_teachers_a_courses_or_the_whole_school - AssertionError: assert {'families': 0} == {'families': 1}
+  
+  Differing items:
+  {'families': 0} != {'families': 1}
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+    {
+  -     'families': 1,
+  ?                 ^
+  +     'families': 0,
+  ?                 ^
+    }
+FAILED tests/test_messages.py::test_re_enrolment_and_lapse_emails - assert (0 == 2)
+ +  where 0 = len([])
+FAILED tests/test_school_api.py::test_events_from_other_services - AttributeError: 'NoneType' object has no attribute 'name'
+13 failed, 75 passed, 1 warning in 85.94s (0:01:25)
+

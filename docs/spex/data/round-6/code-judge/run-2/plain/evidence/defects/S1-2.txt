@@ -1,0 +1,10 @@
+closed 2026-09 pay: 900
+2026-09 after rate change: 900
+GET /office/pay/2026-9 closed? False pay: 2247
+second close with '2026-9' accepted (HTTP 200)
+closed months list: ['2026-9', '2026-09']
+.
+=============================== warnings summary ===============================
+
+1 passed, 2 deselected, 1 warning in 1.17s
+WHY WRONG: month 2026-09 was closed (pay 900) but '2026-9' shows open with pay 2247, accepts a second close, and the closed list holds both '2026-9' and '2026-09'; a closed month does change. (Test drove the harness in-process with SQLite, real routes.)

@@ -1,0 +1,41 @@
+findings:
+  - id: S2-1
+    shown: true
+    severity: P2
+    how: group lesson, B marked attended then A marked teacher_cancelled gives lesson cancelled and B's mark overwritten with teacher_cancelled; lesson.cancelled sent for both
+    evidence: evidence/defects/S2-1.txt
+  - id: S2-2
+    shown: true
+    severity: P2
+    how: lesson cancelled on 2026-09-15, then a day off 14-18 Sep added; lesson stays cancelled and run_refunds emits refund.due for 2026-09-15
+    evidence: evidence/defects/S2-2.txt
+  - id: S2-3
+    shown: true
+    severity: P2
+    how: after change_place, adding then removing a day off turns the removed old-slot lessons back to scheduled with 0 participants
+    evidence: evidence/defects/S2-3.txt
+  - id: S2-4
+    shown: true
+    severity: P2
+    how: 10 applications with a known email put 10 children into the victim family, the 11th by the real family gets 429 too_many_applications
+    evidence: evidence/defects/S2-4.txt
+  - id: S2-5
+    shown: true
+    severity: P2
+    how: lessons_between issues 7 queries per lesson (148 queries for 21 lessons, 1681 for 240); growth is linear, not super-linear
+    evidence: evidence/defects/S2-5.txt
+  - id: S2-6
+    shown: true
+    severity: P2
+    how: applications list issues about 3 queries per application (32 for 10, 302 for 100); linear growth
+    evidence: evidence/defects/S2-6.txt
+  - id: S2-7
+    shown: true
+    severity: P2
+    how: run_refunds issues about 4 queries per past participant (230 for 57, 2322 for 580, 0.07s to 0.5s) under the timetable lock; linear growth
+    evidence: evidence/defects/S2-7.txt
+  - id: S2-8
+    shown: true
+    severity: P2
+    how: family left over a year ago, office adds an application (by_family False); left_on stays set and erase_departed deletes the family and the new application
+    evidence: evidence/defects/S2-8.txt

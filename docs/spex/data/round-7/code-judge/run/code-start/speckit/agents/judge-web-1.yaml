@@ -1,0 +1,24 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/features/office/applications/Applications.tsx, line: 44, why: "the pairs helper and Named type are copied in Applications, Offers and Timetable" }
+      - { file: src/features/office/timetable/Timetable.tsx, line: 22, why: "same pairs helper copied again" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/features/office/timetable/Timetable.tsx, line: 49, why: "one component holds six forms, week view, move flow and lists" }
+      - { file: src/app/App.tsx, line: 55, why: "catch-all route also decides home page by role inline" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/app/App.tsx, line: 55, why: "nested ternary in one long route element" }
+      - { file: src/components/Crud.tsx, line: 15, why: "nested ternary in body is hard to follow" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/features/office/home/Home.tsx, line: 12, why: "four near-identical lagging queries listed by hand next to a SERVICES list" }
+  technologies:
+    level: 5
+    reasons: []

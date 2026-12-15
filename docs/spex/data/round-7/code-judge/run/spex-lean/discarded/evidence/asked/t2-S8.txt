@@ -1,0 +1,9 @@
+12:docker compose up --build -d
+16:`docker compose down` (the data stays). **Never** add `-v`: that deletes all data.
+23:docker compose exec identity python -m identity.cli create-director --email you@example.org --name "Your Name"
+34:./scripts/sample-data.sh
+105:Every night after 2:00 the four databases are copied into `backups/<date>/`. Copies older
+112:docker compose exec backup sh /backup/backup.sh once manual-copy
+120:./scripts/restore.sh 2026-12-03
+127:changes anything it saves how things are now into `backups/before-restore-...`, so a wrong
+131:takes the data and the copies. Copy the `backups/` folder to another place regularly. Up to one

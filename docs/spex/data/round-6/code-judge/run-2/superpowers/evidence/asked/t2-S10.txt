@@ -1,0 +1,20 @@
+fresh start, before sample-data:
+== identity
+event_outbox event_processed account token
+== school
+event_outbox event_processed closed_month building opening_hours room school_year term day_off teacher availability family student application course slot concert enrolment lesson program_item participant free_time
+course=7
+== billing
+event_outbox event_processed family term enrolment lesson_fact price invoice_counter refund payment rate closed_month invoice invoice_line card_session instrument rental
+== messages
+event_outbox event_processed contact preference enrolment term message
+
+$ ./songthrush sample-data
+Sample staff accounts created.
+Sample school loaded.
+Sample prices, pay rates and instruments loaded.
+
+Made-up accounts (password for all of them: 4c754h92x5p5s9)
+  office:   office1@example.com, office2@example.com
+  teachers: teacher1@example.com ... teacher22@example.com
+  parents:  parent1@example.com ... (they sign in with a link; see outbox/email/)

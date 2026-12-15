@@ -1,0 +1,22 @@
+hours 200
+base: N, Tomas, Thu 14:00-14:45 room5 -> 201 id 65
+T1 same teacher overlap -> 409 teacher_busy
+T1 same room overlap (other teacher) -> 409 room_busy
+T1 same student overlap (other teacher, other room) -> 409 student_busy
+main 15:00-15:45 -> 201 id 66
+T2 garden 16:00 (15 min after main) -> 409 travel_time
+T2 garden 16:15 (30 min gap) -> 201 id 67
+T3 outside hours (Thu 18:30 garden, ends 19:15) -> 422 outside_opening_hours
+T3 main when teacher has garden hours -> 422 outside_teacher_hours
+T3 day without hours (Sat) -> 422 outside_teacher_hours
+C2 drums not in drum room -> 422 needs_drum_room
+C2 drums in drum room -> 201 id 68
+C2 piano in no-piano room -> 422 needs_piano
+C2 piano in piano room -> 201 id 69
+C2 group(10) in room for 4 -> 201 id 70
+C2 group(10) in room for 12 -> 409 teacher_busy
+C3 before opening Fri 12:30 -> 422 outside_opening_hours
+C3 past closing Fri 19:45 -> 422 outside_opening_hours
+C3 Sunday -> 422 outside_opening_hours
+C3 garden Fri teacher hours (422, {'detail': 'hours_outside'})
+lessons 1150

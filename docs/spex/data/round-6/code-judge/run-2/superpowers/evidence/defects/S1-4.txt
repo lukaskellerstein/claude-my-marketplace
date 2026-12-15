@@ -1,0 +1,5 @@
+# S1-4: bank import time at two sizes (N families, N overdue invoices, N matched rows)
+{"matched":50,"unmatched":0,"duplicates":0} N=50 seconds=.175527000
+{"matched":500,"unmatched":0,"duplicates":0} N=500 seconds=2.652648000
+{"matched":2000,"unmatched":0,"duplicates":0} N=2000 seconds=28.858313000
+WRONG: 4x the data (500 -> 2000) cost 10.9x the time (2.65s -> 28.9s); 40x (50 -> 2000) cost 164x. Time grows with rows x families (update_blocks per matched row), not linearly. Did not reach the 100x/1000x threshold at these sizes.

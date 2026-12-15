@@ -1,0 +1,331 @@
+ Image songthrush-identity Building 
+ Image songthrush-gateway Building 
+ Image songthrush-school Building 
+ Image songthrush-identity Building 
+ Image songthrush-messages Building 
+ Image songthrush-billing Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 4.25kB done
+#1 DONE 0.0s
+
+#2 [init internal] load build definition from Dockerfile
+#2 transferring dockerfile: 575B done
+#2 DONE 0.0s
+
+#3 [gateway internal] load build definition from Dockerfile
+#3 transferring dockerfile: 613B done
+#3 DONE 0.0s
+
+#4 [messages internal] load metadata for docker.io/library/python:3.13-slim-bookworm
+#4 ...
+
+#5 [gateway internal] load metadata for docker.io/library/nginx:1.28-alpine
+#5 DONE 0.6s
+
+#6 [gateway internal] load metadata for docker.io/library/node:22-bookworm-slim
+#6 DONE 0.6s
+
+#7 [gateway internal] load .dockerignore
+#7 transferring context: 82B done
+#7 DONE 0.0s
+
+#4 [init internal] load metadata for docker.io/library/python:3.13-slim-bookworm
+#4 DONE 0.6s
+
+#8 [gateway stage-1 1/3] FROM docker.io/library/nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236
+#8 resolve docker.io/library/nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236 0.0s done
+#8 DONE 0.0s
+
+#9 [gateway web 1/6] FROM docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+#9 resolve docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb 0.0s done
+#9 DONE 0.0s
+
+#10 [school internal] load .dockerignore
+#10 transferring context: 76B done
+#10 DONE 0.0s
+
+#11 [gateway internal] load build context
+#11 transferring context: 315.99kB 0.0s done
+#11 DONE 0.0s
+
+#12 [messages 1/6] FROM docker.io/library/python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3
+#12 resolve docker.io/library/python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3 0.0s done
+#12 DONE 0.0s
+
+#13 [billing internal] load build context
+#13 transferring context: 95.86kB done
+#13 DONE 0.0s
+
+#14 [init internal] load build context
+#14 transferring context: 41.68kB done
+#14 DONE 0.0s
+
+#15 [school internal] load build context
+#15 transferring context: 185.51kB done
+#15 DONE 0.0s
+
+#16 [messages internal] load build context
+#16 transferring context: 50.54kB done
+#16 DONE 0.0s
+
+#17 [gateway stage-1 2/3] COPY gateway/nginx.conf.template /etc/nginx/templates/default.conf.template
+#17 CACHED
+
+#18 [gateway web 4/6] RUN npm ci --no-audit --no-fund
+#18 CACHED
+
+#19 [gateway web 2/6] WORKDIR /web
+#19 CACHED
+
+#20 [gateway web 6/6] RUN npm run build
+#20 CACHED
+
+#21 [gateway web 3/6] COPY web/package.json web/package-lock.json ./
+#21 CACHED
+
+#22 [gateway web 5/6] COPY web/ ./
+#22 CACHED
+
+#23 [gateway stage-1 3/3] COPY --from=web /web/dist /usr/share/nginx/html
+#23 CACHED
+
+#24 [gateway] exporting to docker image format
+#24 exporting layers done
+#24 exporting manifest sha256:6a1fe890ad170859607f09ce2c90fa49c604e8bb8f81b1553fb8df660f40f713 done
+#24 exporting config sha256:ca8eee0199f1215ba45eb9ea5e2446e97dadb73889a978f890adb5e4e194be77
+#24 ...
+
+#25 [messages 3/6] COPY requirements.txt .
+#25 CACHED
+
+#26 [messages 4/6] RUN pip install --no-cache-dir -r requirements.txt && useradd --uid 10001 --create-home app
+#26 CACHED
+
+#27 [messages 5/6] COPY common/st_common ./st_common
+#27 CACHED
+
+#28 [messages 6/6] COPY messages/messages_app ./messages_app
+#28 CACHED
+
+#29 [identity 4/6] RUN pip install --no-cache-dir -r requirements.txt && useradd --uid 10001 --create-home app
+#29 CACHED
+
+#30 [identity 3/6] COPY requirements.txt .
+#30 CACHED
+
+#31 [identity 5/6] COPY common/st_common ./st_common
+#31 CACHED
+
+#32 [identity 6/6] COPY identity/identity_app ./identity_app
+#32 CACHED
+
+#33 [billing 5/6] COPY common/st_common ./st_common
+#33 CACHED
+
+#34 [billing 4/6] RUN pip install --no-cache-dir -r requirements.txt && useradd --uid 10001 --create-home app
+#34 CACHED
+
+#35 [billing 3/6] COPY requirements.txt .
+#35 CACHED
+
+#36 [school 5/6] COPY common/st_common ./st_common
+#36 CACHED
+
+#37 [school 4/6] RUN pip install --no-cache-dir -r requirements.txt && useradd --uid 10001 --create-home app
+#37 CACHED
+
+#38 [school 2/6] WORKDIR /srv
+#38 CACHED
+
+#39 [school 3/6] COPY requirements.txt .
+#39 CACHED
+
+#40 [school 6/6] COPY school/school_app ./school_app
+#40 CACHED
+
+#41 [billing 6/6] COPY billing/billing_app ./billing_app
+#41 CACHED
+
+#24 [gateway] exporting to docker image format
+#24 exporting config sha256:ca8eee0199f1215ba45eb9ea5e2446e97dadb73889a978f890adb5e4e194be77 done
+#24 sending tarball
+#24 sending tarball 1.5s done
+#24 DONE 1.5s
+
+#42 importing to docker
+#42 DONE 0.0s
+
+#43 [billing] exporting to docker image format
+#43 exporting layers done
+#43 exporting manifest sha256:a86ea71e6c9ae5ee98c48abb998e62e645fec6bc8196147046c810d7f44457e8 0.0s done
+#43 exporting config sha256:af923c4de1046652e2f44abf9ad2f2134a83c81a73397ebea7ec2c574183cc0a 0.0s done
+#43 ...
+
+#44 [gateway] resolving provenance for metadata file
+#44 DONE 0.1s
+
+#45 [school] exporting to docker image format
+#45 exporting layers done
+#45 exporting manifest sha256:6fe914191771fc380d82d1e8e2eaa78d0edf53d2c91cc6a71a99079d919a99a4 0.0s done
+#45 exporting config sha256:928b10927b0e362b42935f351417cdf6d3705c862b6aed9b495a538a61a5a024 0.1s done
+#45 sending tarball 3.8s done
+#45 DONE 3.9s
+
+#46 [identity] exporting to docker image format
+#46 exporting layers done
+#46 exporting manifest sha256:45f09bf63f637af6544f596dd96d3cd695c18f9999d4a8965f613cb7bcf55b32 0.0s done
+#46 exporting config sha256:72a89b3a10d63d23714505b6570b1ca0d5226c7b81a9354b2eb158123875ff3f 0.0s done
+#46 sending tarball 3.7s done
+#46 DONE 3.8s
+
+#47 importing to docker
+#47 DONE 0.0s
+
+#48 [identity] resolving provenance for metadata file
+#48 DONE 0.0s
+
+#43 [billing] exporting to docker image format
+#43 sending tarball 3.8s done
+#43 DONE 3.9s
+
+#49 [init] exporting to docker image format
+#49 exporting layers done
+#49 exporting manifest sha256:a65bc684fbe050237c22a99a5c98821799c770b1766a7aa9b1031276700ffd06 0.0s done
+#49 exporting config sha256:73c8ae345122fd800e859c2dc72eed6829182b05f04266539fb867a6955c3846 0.0s done
+#49 sending tarball 3.8s done
+#49 DONE 3.9s
+
+#50 [messages] exporting to docker image format
+#50 exporting layers done
+#50 exporting manifest sha256:0f2a39901f752472cae871c5d9475d07738e403349d28872217c504b5b4bb196 0.0s done
+#50 exporting config sha256:30f51bbd625cc55708c335025e649c3687e4cc8e6aae7277aa773a091f203842 0.0s done
+#50 sending tarball 3.8s done
+#50 DONE 3.9s
+
+#51 importing to docker
+#51 DONE 0.0s
+
+#52 importing to docker
+#52 DONE 0.0s
+
+#53 importing to docker
+#53 DONE 0.0s
+
+#54 importing to docker
+#54 DONE 0.0s
+
+#55 [init] resolving provenance for metadata file
+#55 DONE 0.0s
+
+#56 [messages] resolving provenance for metadata file
+#56 DONE 0.0s
+
+#57 [billing] resolving provenance for metadata file
+#57 DONE 0.0s
+
+#58 [school] resolving provenance for metadata file
+#58 DONE 0.0s
+ Image songthrush-identity Built 
+ Image songthrush-messages Built 
+ Image songthrush-school Built 
+ Image songthrush-billing Built 
+ Image songthrush-identity Built 
+ Image songthrush-gateway Built 
+ Network cj6plain_school-db-net Creating 
+ Network cj6plain_school-db-net Created 
+ Network cj6plain_identity-db-net Creating 
+ Network cj6plain_identity-db-net Created 
+ Network cj6plain_messages-db-net Creating 
+ Network cj6plain_messages-db-net Created 
+ Network cj6plain_default Creating 
+ Network cj6plain_default Created 
+ Network cj6plain_billing-db-net Creating 
+ Network cj6plain_billing-db-net Created 
+ Container cj6plain-init-1 Creating 
+ Container cj6plain-messages-db-1 Creating 
+ Container cj6plain-nats-1 Creating 
+ Container cj6plain-school-db-1 Creating 
+ Container cj6plain-billing-db-1 Creating 
+ Container cj6plain-identity-db-1 Creating 
+ Container cj6plain-nats-1 Created 
+ Container cj6plain-billing-db-1 Created 
+ Container cj6plain-messages-db-1 Created 
+ Container cj6plain-init-1 Created 
+ Container cj6plain-messages-1 Creating 
+ Container cj6plain-billing-1 Creating 
+ Container cj6plain-school-db-1 Created 
+ Container cj6plain-school-1 Creating 
+ Container cj6plain-identity-db-1 Created 
+ Container cj6plain-identity-1 Creating 
+ Container cj6plain-billing-1 Created 
+ Container cj6plain-school-1 Created 
+ Container cj6plain-identity-1 Created 
+ Container cj6plain-messages-1 Created 
+ Container cj6plain-gateway-1 Creating 
+ Container cj6plain-backup-1 Creating 
+ Container cj6plain-gateway-1 Created 
+ Container cj6plain-backup-1 Created 
+ Container cj6plain-init-1 Starting 
+ Container cj6plain-nats-1 Starting 
+ Container cj6plain-school-db-1 Starting 
+ Container cj6plain-billing-db-1 Starting 
+ Container cj6plain-identity-db-1 Starting 
+ Container cj6plain-messages-db-1 Starting 
+ Container cj6plain-school-db-1 Started 
+ Container cj6plain-init-1 Started 
+ Container cj6plain-nats-1 Started 
+ Container cj6plain-nats-1 Waiting 
+ Container cj6plain-school-db-1 Waiting 
+ Container cj6plain-init-1 Waiting 
+ Container cj6plain-billing-db-1 Started 
+ Container cj6plain-init-1 Waiting 
+ Container cj6plain-nats-1 Waiting 
+ Container cj6plain-billing-db-1 Waiting 
+ Container cj6plain-messages-db-1 Started 
+ Container cj6plain-nats-1 Waiting 
+ Container cj6plain-messages-db-1 Waiting 
+ Container cj6plain-init-1 Waiting 
+ Container cj6plain-identity-db-1 Started 
+ Container cj6plain-identity-db-1 Waiting 
+ Container cj6plain-init-1 Waiting 
+ Container cj6plain-nats-1 Waiting 
+ Container cj6plain-nats-1 Healthy 
+ Container cj6plain-school-db-1 Healthy 
+ Container cj6plain-init-1 Exited 
+ Container cj6plain-school-1 Starting 
+ Container cj6plain-nats-1 Healthy 
+ Container cj6plain-init-1 Exited 
+ Container cj6plain-billing-db-1 Healthy 
+ Container cj6plain-billing-1 Starting 
+ Container cj6plain-messages-db-1 Healthy 
+ Container cj6plain-init-1 Exited 
+ Container cj6plain-nats-1 Healthy 
+ Container cj6plain-init-1 Exited 
+ Container cj6plain-messages-1 Starting 
+ Container cj6plain-identity-db-1 Healthy 
+ Container cj6plain-school-1 Started 
+ Container cj6plain-nats-1 Healthy 
+ Container cj6plain-identity-1 Starting 
+ Container cj6plain-billing-1 Started 
+ Container cj6plain-messages-1 Started 
+ Container cj6plain-identity-1 Started 
+ Container cj6plain-messages-1 Waiting 
+ Container cj6plain-identity-1 Waiting 
+ Container cj6plain-school-1 Waiting 
+ Container cj6plain-billing-1 Waiting 
+ Container cj6plain-school-1 Waiting 
+ Container cj6plain-billing-1 Waiting 
+ Container cj6plain-messages-1 Waiting 
+ Container cj6plain-identity-1 Waiting 
+ Container cj6plain-school-1 Healthy 
+ Container cj6plain-billing-1 Healthy 
+ Container cj6plain-identity-1 Healthy 
+ Container cj6plain-school-1 Healthy 
+ Container cj6plain-billing-1 Healthy 
+ Container cj6plain-identity-1 Healthy 
+ Container cj6plain-messages-1 Healthy 
+ Container cj6plain-backup-1 Starting 
+ Container cj6plain-messages-1 Healthy 
+ Container cj6plain-gateway-1 Starting 
+ Container cj6plain-backup-1 Started 
+ Container cj6plain-gateway-1 Started 

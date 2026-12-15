@@ -1,0 +1,39 @@
+$ docker compose exec backup backup.sh
+Backup made: 2026-12-04-111059
+exit 0
+2026-12-04
+2026-12-04-111059
+total 400
+-rw-r--r--@ 1 lukaskellerstein  staff   44446 Dec  4 11:10 billing.dump
+-rw-r--r--@ 1 lukaskellerstein  staff   15868 Dec  4 11:10 identity.dump
+-rw-r--r--@ 1 lukaskellerstein  staff   27591 Dec  4 11:10 messages.dump
+-rw-r--r--@ 1 lukaskellerstein  staff  111535 Dec  4 11:10 school.dump
+== counts at backup
+school.families 44
+school.lessons 1248
+billing.invoices 49
+identity.accounts 70
+DELETE 1744
+DELETE 2
+DELETE 129
+DELETE 1
+DELETE 20
+lesson_students after damage 0
+$ scripts/restore.sh 2026-12-04-111059 --yes
+Backup made: before-restore-2026-12-04-111105
+NOTICE:  database "identity_restore" does not exist, skipping
+NOTICE:  database "school_restore" does not exist, skipping
+NOTICE:  database "billing_restore" does not exist, skipping
+NOTICE:  database "messages_restore" does not exist, skipping
+All databases are as in the backup 2026-12-04-111059.
+Starting the system...
+Restored the backup 2026-12-04-111059.
+exit 0
+== after restore
+school.families 44
+school.lessons 1248
+billing.invoices 49
+identity.accounts 70
+lesson_students 1744
+invoice_lines 129
+turned_off 1

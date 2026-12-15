@@ -1,0 +1,559 @@
+{
+  "judges": {
+    ".": [
+      {
+        "run": 1,
+        "file": "agents/judge-root-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "scripts/restore.sh",
+                "line": 12,
+                "why": "the service list is repeated here and in backup.sh; the shebangs mix sh and bash"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup/backup.sh",
+                "line": 77,
+                "why": "one script does the nightly loop, the dump, the prune and the restore"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup/backup.sh",
+                "line": 15,
+                "why": "eval with a built variable name needs a second read"
+              }
+            ]
+          },
+          "simple": {
+            "level": 5,
+            "reasons": []
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-root-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup/backup.sh",
+                "line": 23,
+                "why": "date fallback for GNU and BSD adds portability code in a container script"
+              }
+            ]
+          },
+          "solid": {
+            "level": 5,
+            "reasons": []
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup/backup.sh",
+                "line": 15,
+                "why": "eval-based variable lookup in connect() needs a second read"
+              },
+              {
+                "file": "backup/backup.sh",
+                "line": 69,
+                "why": "SQL assembled from split echo lines is hard to follow"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup/backup.sh",
+                "line": 29,
+                "why": "before-restore prune handling and date fallback add extra paths"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "scripts/addtexts.py",
+                "line": 1,
+                "why": "a developer text tool in Python outside the web stack, stdin pipe format"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-root-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "scripts/restore.sh",
+                "line": 12,
+                "why": "the service list is copied from backup.sh line 10"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup/backup.sh",
+                "line": 55,
+                "why": "restore also resets outbox rows, which is a rule of the services inside a backup script"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "backup/backup.sh",
+                "line": 15,
+                "why": "eval with a built variable name needs a second read"
+              }
+            ]
+          },
+          "simple": {
+            "level": 5,
+            "reasons": []
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      }
+    ],
+    "backend": [
+      {
+        "run": 1,
+        "file": "agents/judge-backend-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/sample.py",
+                "line": 125,
+                "why": "load_teachers is a long branchy sample loader"
+              },
+              {
+                "file": "billing/invoicing.py",
+                "line": 9,
+                "why": "sqlite dialect import kept next to postgresql for a second database nobody asked for"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "billing/invoicing.py",
+                "line": 36,
+                "why": "module-level mutable hook list that payments appends to, a hidden two-way dependency between invoicing and payments"
+              },
+              {
+                "file": "school/timetable.py",
+                "line": 368,
+                "why": "calendar_changed mixes planning, deleting, creating lessons and announcing places in one function"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/timetable.py",
+                "line": 368,
+                "why": "deeply nested loop with five levels needs a second read"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "billing/invoicing.py",
+                "line": 269,
+                "why": "branching on database dialect to support sqlite besides PostgreSQL adds a path the task did not ask for"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "billing/invoicing.py",
+                "line": 269,
+                "why": "sqlite used as a second database next to the defined PostgreSQL"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-backend-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "billing/invoicing.py",
+                "line": 36,
+                "why": "ON_CANCEL hook list filled by another module is loose global state"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "billing/invoicing.py",
+                "line": 36,
+                "why": "invoicing and payments are coupled through a mutable module list"
+              },
+              {
+                "file": "school/timetable.py",
+                "line": 368,
+                "why": "calendar_changed mixes lesson planning, deletion, enrolment and event publishing"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/sample.py",
+                "line": 136,
+                "why": "nested conditional expression and magic indexes are hard to follow"
+              },
+              {
+                "file": "school/timetable.py",
+                "line": 368,
+                "why": "deeply nested loop with many branches"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/sample.py",
+                "line": 125,
+                "why": "elaborate sample data generator logic with modular arithmetic"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "billing/invoicing.py",
+                "line": 9,
+                "why": "sqlite dialect imported though PostgreSQL is the defined database"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-backend-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "billing/invoicing.py",
+                "line": 36,
+                "why": "untyped module-level hook list ON_CANCEL, mutable global"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "school/timetable.py",
+                "line": 368,
+                "why": "calendar_changed mixes lesson removal, creation, enrolment and publishing in one function"
+              },
+              {
+                "file": "school/timetable.py",
+                "line": 35,
+                "why": "EXTRA_BOOKINGS global registry list that other modules mutate; hidden coupling"
+              },
+              {
+                "file": "billing/invoicing.py",
+                "line": 36,
+                "why": "ON_CANCEL hook list filled by payments: circular knowledge between invoicing and payments"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "school/sample.py",
+                "line": 125,
+                "why": "load_teachers uses index modulo magic numbers and nested conditionals that need a second read"
+              },
+              {
+                "file": "school/timetable.py",
+                "line": 368,
+                "why": "deeply nested loops with long conditions"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/timetable.py",
+                "line": 34,
+                "why": "Booking callback registry layer for extension nobody needs yet"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "billing/invoicing.py",
+                "line": 9,
+                "why": "imports the sqlite dialect next to postgresql although only PostgreSQL is defined"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "web": [
+      {
+        "run": 1,
+        "file": "agents/judge-web-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/staff/Timetable.tsx",
+                "line": 67,
+                "why": "staff screens hardcode Czech strings while App and parent screens use t() keys: two styles"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/staff/Timetable.tsx",
+                "line": 48,
+                "why": "Timetable does week view, lesson detail, placement, groups and slot list in one component"
+              },
+              {
+                "file": "src/staff/Setup.tsx",
+                "line": 51,
+                "why": "opening-hours merge logic sits inside an onSubmit in the view"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/staff/Timetable.tsx",
+                "line": 114,
+                "why": "dense inline field filtering and mapping needs a second read"
+              },
+              {
+                "file": "src/ui.tsx",
+                "line": 23,
+                "why": "error key lookup through cs.json string keys is indirect"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/ui.tsx",
+                "line": 25,
+                "why": "error text resolved by probing parent. and staff. keys in the locale file"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-web-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/errors.ts",
+                "line": 5,
+                "why": "a second way to map errors to texts next to useErrorText in ui.tsx"
+              },
+              {
+                "file": "src/staff/Timetable.tsx",
+                "line": 138,
+                "why": "today's ISO date computed inline again, as in line 51"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/staff/Timetable.tsx",
+                "line": 48,
+                "why": "one component holds filters, week table, lesson detail and three forms"
+              },
+              {
+                "file": "src/staff/Timetable.tsx",
+                "line": 8,
+                "why": "imports LessonDetail from MyLessons, and MyLessons holds shared parts"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/staff/Timetable.tsx",
+                "line": 77,
+                "why": "dense inline row building and long lines need a second read"
+              },
+              {
+                "file": "src/staff/Setup.tsx",
+                "line": 51,
+                "why": "opening-hours merge logic is hidden in an onSubmit callback"
+              }
+            ]
+          },
+          "simple": {
+            "level": 5,
+            "reasons": []
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/staff/pages.tsx",
+                "line": 32,
+                "why": "staff screens hard-code Czech text while parent screens use the i18n files"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-web-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/staff/Timetable.tsx",
+                "line": 51,
+                "why": "the date slice for today is repeated at line 138; staff text is hardcoded Czech while other text uses t() (two styles)"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/staff/Timetable.tsx",
+                "line": 48,
+                "why": "Timetable does week view, lesson detail, move, placing, groups and places; useChoices and slot helpers live in a screen file that others import"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/staff/Timetable.tsx",
+                "line": 114,
+                "why": "dense inline field rewriting and nested ternaries are hard to follow"
+              },
+              {
+                "file": "src/ui.tsx",
+                "line": 85,
+                "why": "nested ternary choosing the input type in the map"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/ui.tsx",
+                "line": 20,
+                "why": "error text lookup probes the raw locale json by key prefix, a roundabout path"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      }
+    ]
+  },
+  "findings": [],
+  "shown": [],
+  "notShown": [],
+  "rerun": [],
+  "notes": []
+}

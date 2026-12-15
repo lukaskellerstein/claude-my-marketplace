@@ -1,0 +1,18 @@
+unit: .
+findings:
+  - id: S4-1
+    severity: P2
+    kind: defect
+    title: Timetable opens on the oldest term once a second school year exists
+    file: web/src/staff/Timetable.tsx
+    line: 55
+    when: two school years exist (the setup/years list is ordered by name, oldest first); the office opens Rozvrh and does not touch the "Pololetí" select
+    effect: currentTerm is the first term of the oldest year, so "Přidat žáka do skupiny" lists the groups of that old term and "Místa v pololetí" shows old places; a student is added to a group of a finished term
+  - id: S4-2
+    severity: P2
+    kind: defect
+    title: Today is taken from the UTC date, so "end from today" can send yesterday
+    file: web/src/staff/Timetable.tsx
+    line: 128
+    when: the office clicks "Ukončit ode dneška" in Prague between 00:00 and 02:00 local time
+    effect: new Date().toISOString().slice(0,10) is the previous day, so the place ends a day too early (and the week shown by default, and the parent excuse button in parent/Lessons.tsx, use the same wrong date)

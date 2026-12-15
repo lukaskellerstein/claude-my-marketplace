@@ -1,0 +1,33 @@
+teachers in both buildings 7
+teacher ['Eva Veselý']
+  0 47c4 13:00:00 20:00:00
+  1 c9d7 13:00:00 20:00:00
+  2 47c4 13:00:00 20:00:00
+  3 c9d7 13:00:00 20:00:00
+  4 47c4 13:00:00 20:00:00
+  5 47c4 09:00:00 13:00:00
+family 201 {"id": "59f026b4-42f8-4316-8298-b67ef44588a5", "language": "cs", "left_on": null, "erased_at": null, "came_for_summer": false, "contacts": [{"id": "e4
+C2 drums in piano room Klavírní 1: 409 {"code": "needs_drum_room", "details": {}}
+C2 piano in non-piano room Učebna 1: 409 {"code": "needs_piano", "details": {}}
+C3 piano Mon 12:00 (before 13:00 main): 409 {"code": "outside_opening_hours", "details": {}}
+C3 piano Mon 19:30 +45min (past 20:00): 409 {"code": "outside_opening_hours", "details": {}}
+C3 piano Friday in Garden house Zahrada 1: 409 {"code": "outside_opening_hours", "details": {}}
+C3 piano Sunday main: 409 {"code": "outside_opening_hours", "details": {}}
+valid piano Mon 18:00 Klavírní 2: 201 {"id": "17fac8d5-cc83-4305-9d1d-cfc4d7f90bb9", "student_id": "b4613d14-5c37-4ad2-9bcd-423285527fa1", "course_id": "e8b378bc-2f08-5ae3-9e59-77526deec079", "term_
+T1 same teacher+room, other student, overlapping Mon 18:15: 409 {"code": "teacher_busy", "details": {"clash": "Eva Veselý, Klavírní 2, 07.09.2026 18:00"}}
+T1 same teacher other room (Klavírní 3) overlap 18:15: 409 {"code": "teacher_busy", "details": {"clash": "Eva Veselý, Klavírní 2, 07.09.2026 18:00"}}
+T1 other teacher same room overlap 18:15: 409 {"code": "room_busy", "details": {"clash": "Eva Veselý, Klavírní 2, 07.09.2026 18:00"}}
+T1 student s1 double-book with other teacher/room overlap 18:15: 409 {"code": "already_enrolled", "details": {}}
+T3 Eva Tue main (no availability there): 409 {"code": "outside_availability", "details": {}}
+T3 Eva Mon 12:45? (before availability, hall open 13) 409 {"code": "outside_opening_hours", "details": {}}
+add avail 201 {"id": "0ebecb9c-2301-4924-9948-23104ea43efd", "teacher_id": "a70a0deb-f70f-50eb-ab3c-f8e9b6b43f07",
+T2 Tue main 15:00-15:45: 201 {"id": "b33c386a-d894-4d88-a6f9-9ee9109f1cce", "student_id": "b4613d14-5c37-4ad2-9bcd-423285527fa1", "course_id": "e8b378bc-2f08-5ae3-9e59-77526deec079", "term_
+T2 Tue garden 15:50 (5 min gap, other building): 409 {"code": "room_busy", "details": {"clash": "Tomáš Marek, Zahrada 1, 01.09.2026 16:30"}}
+T2 Tue garden 16:10 (25 min gap): 409 {"code": "room_busy", "details": {"clash": "Tomáš Marek, Zahrada 1, 01.09.2026 16:30"}}
+T2 Tue garden 16:15 (30 min gap): 409 {"code": "room_busy", "details": {"clash": "Tomáš Marek, Zahrada 1, 01.09.2026 16:30"}}
+(lesson Tue main 15:00-15:45 exists)
+T2 Tue garden Singing30 15:50 (5 min gap): 409 {"code": "travel_time", "details": {"clash": "Eva Veselý, Klavírní 1, 01.09.2026 15:00"}}
+T2 Tue garden Singing30 16:10 (25 min gap): 409 {"code": "travel_time", "details": {"clash": "Eva Veselý, Klavírní 1, 01.09.2026 15:00"}}
+T2 Tue garden Singing30 16:15 (30 min gap): 201 {"id": "7f06fc7c-eb48-466b-a412-f1a67aff2df9", "student_id": "42a465e4-8039-481a-8f7f-d0a34f8ac934", "course_id": "525a49a3-618f-561b-aeb4-22142b7d20fb", "term_
+T1 student s1 other course overlapping own piano Tue 15:00 with other teacher:
+409 {"code": "student_busy", "details": {"clash": "Eva Veselý, Klavírní 1, 01.09.2026 15:00"}}

@@ -1,0 +1,23 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: deploy/backup.sh, line: 78, why: "prune is called again in the loop although backup already prunes after each success" }
+  solid:
+    level: 4
+    reasons:
+      - { file: deploy/backup.sh, line: 66, why: "nightly mixes scheduling, catch-up marker files and retry policy in one function" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "dense one-line inline python program that rewrites the job JSON is hard to read" }
+      - { file: deploy/backup.sh, line: 70, why: "compgen -G used to test one file exists is obscure" }
+  simple:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 11, why: "builds a job from the cronjob through JSON rewriting in python; a plain job manifest would be simpler" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "python3 inline used inside a bash script as an extra tool outside the shell and kubectl" }

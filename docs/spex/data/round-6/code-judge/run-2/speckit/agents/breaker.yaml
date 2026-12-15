@@ -1,0 +1,57 @@
+breaks:
+  - id: B01
+    new: "    api<{ families: number; skipped: number }>(\"messages\", \"/announcements\", { body }),"
+    change: changed a constant (preview path to the send path)
+    user_sees: pressing preview sends the announcement at once instead of showing how many families it would reach
+  - id: B02
+    new: "  const lang = i18n.language === \"en\" ? \"cs\" : \"en\";"
+    change: turned the choice around
+    user_sees: the invoice document opens in Czech for an English user and in English for a Czech user
+  - id: B03
+    new: "    size_limit: int = Field(ge=2, le=500)"
+    change: moved the limit by one
+    user_sees: a group with a size limit of 1 is refused
+  - id: B04
+    new: "    return f\"teacher{number}@sample.example.test\""
+    change: changed a constant (removed the plus one)
+    user_sees: sample teacher addresses start at teacher0, so the last documented teacher address cannot sign in
+  - id: B05
+    new: ""
+    change: skipped a call
+    user_sees: rolling the school database migration back fails because the contact table still refers to family
+  - id: B06
+    new: "    query = _future(session).join(Room, Room.id == Lesson.room_id).limit(1)"
+    change: added a limit of one
+    user_sees: changing opening hours warns about and handles at most one of the lessons that fall outside the new hours
+  - id: B07
+    new: "        select(Message).where(Message.state == state).order_by(Message.created_at.desc()).limit(1)"
+    change: changed a constant
+    user_sees: the list of failed messages shows only one message
+  - id: B08
+    new: ""
+    change: skipped a call
+    user_sees: the sample data has no courses, or loading it fails
+  - id: B09
+    new: "        .with_for_update(skip_locked=True).limit(1)"
+    change: added a limit of one
+    user_sees: only one overdue invoice gets a payment reminder per run
+  - id: B10
+    new: "        .order_by(EnrolmentCopy.student_id, EnrolmentCopy.id).limit(1)"
+    change: added a limit of one
+    user_sees: a family's invoice charges only one of its enrolments
+  - id: S01
+    new: ""
+    change: skipped a call
+    user_sees: the cancelled trial lesson stays in the timetable
+  - id: S02
+    new: "        session.execute(delete(FailedAttempt).where(FailedAttempt.at < now - timedelta(seconds=1)))"
+    change: changed a constant
+    user_sees: a block after too many wrong passwords is lifted as soon as the cleanup job runs
+  - id: S03
+    new: "  return addDays(iso(today), -(today.getDay() % 7));"
+    change: changed a constant
+    user_sees: the week view starts on Sunday instead of Monday
+  - id: S04
+    new: "  return {}; Object.fromEntries("
+    change: returned early
+    user_sees: forms open without their prefilled values

@@ -1,0 +1,24 @@
+unit: ops
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: postgres/init.sh, line: 1, why: "copied in deploy/k8s/base/init.sh, 16 lines" }
+      - { file: backup/backup.sh, line: 155, why: "usage text omits prune and safety, which the header lists" }
+  solid:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 143, why: "one script does loop, dump, prune, status, restore and scheduling" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 73, why: "prune date comparison through sort and head is hard to read" }
+      - { file: backup/backup.sh, line: 139, why: "variable named two and tried are terse" }
+  simple:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 132, why: "hand-made scheduler with retry-after-an-hour logic is heavy for shell" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 134, why: "stat -c and date -d are GNU only, fragile in a plain sh script" }

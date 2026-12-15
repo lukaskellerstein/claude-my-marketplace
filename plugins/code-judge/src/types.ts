@@ -17,7 +17,7 @@ export interface Cap {
 export interface Rubric {
   version: number;
   weights: Record<Angle, number>;
-  works: { asked: number; defects: number; runs: number; p1: number; p2: number; slow_data_factor: number; slow_cost_factor: number };
+  works: { asked: number; defects: number; defects_per_item: number; defects_budget: number; review_slice_lines: number; runs: number; p1: number; p2: number; slow_data_factor: number; slow_cost_factor: number };
   code: { criteria: string[]; judges: number; unstable_spread: number; read_limit_lines: number; used_without_import?: string[]; caps: Record<string, Cap | Cap[]>; levels: Record<string, Record<string, string>>; kinds: Record<string, string> };
   tests: { breaks: number; spare: number; seed: string; flaky_penalty: number; history_min_commits: number };
   docs: { lines: string[]; caps: Record<string, Cap>; levels: Record<string, Record<string, string>>; files: string[]; records: string[]; machinery: string[]; never_run?: string[] };
@@ -86,6 +86,8 @@ export interface Run {
   result?: ResultFile;
   started: string;
   out: string;
+  // Set by `defects-again`: the reviewers, the reproducers and the merger of this run are from a later run of them.
+  defectsAgain?: { plugin: string; rubric: number; at: string };
 }
 
 /** The folders and files of one run. Everything a score needs is under `out`. */

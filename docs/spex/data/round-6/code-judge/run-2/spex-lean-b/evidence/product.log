@@ -1,0 +1,649 @@
+ Container cj6bspex-lean-messages-1 Recreate 
+ Container cj6bspex-lean-billing-1 Recreate 
+ Container cj6bspex-lean-identity-1 Recreate 
+ Container cj6bspex-lean-backup-1 Recreate 
+ Container cj6bspex-lean-school-1 Recreate 
+ Container cj6bspex-lean-billing-1 Recreated 
+ Container cj6bspex-lean-identity-1 Recreated 
+ Container cj6bspex-lean-school-1 Recreated 
+ Container cj6bspex-lean-messages-1 Recreated 
+ Container cj6bspex-lean-gateway-1 Recreate 
+ Container cj6bspex-lean-backup-1 Recreated 
+ Container cj6bspex-lean-gateway-1 Recreated 
+Attaching to backup-1, billing-1, billing-db-1, gateway-1, identity-1, identity-db-1, messages-1, messages-db-1, nats-1, school-1, school-db-1, web-1
+ Container cj6bspex-lean-web-1 Starting 
+ Container cj6bspex-lean-school-db-1 Starting 
+ Container cj6bspex-lean-messages-db-1 Starting 
+ Container cj6bspex-lean-nats-1 Starting 
+ Container cj6bspex-lean-identity-db-1 Starting 
+ Container cj6bspex-lean-billing-db-1 Starting 
+ Container cj6bspex-lean-school-db-1 Started 
+ Container cj6bspex-lean-school-db-1 Waiting 
+ Container cj6bspex-lean-messages-db-1 Started 
+ Container cj6bspex-lean-messages-db-1 Waiting 
+ Container cj6bspex-lean-identity-db-1 Started 
+ Container cj6bspex-lean-identity-db-1 Waiting 
+messages-db-1  | 
+messages-db-1  | PostgreSQL Database directory appears to contain a database; Skipping initialization
+messages-db-1  | 
+school-db-1    | 
+school-db-1    | PostgreSQL Database directory appears to contain a database; Skipping initialization
+school-db-1    | 
+identity-db-1  | 
+identity-db-1  | PostgreSQL Database directory appears to contain a database; Skipping initialization
+identity-db-1  | 
+nats-1         | [1] 2026/12/06 16:07:25.538321 [INF] Starting nats-server
+nats-1         | [1] 2026/12/06 16:07:25.538411 [INF]   Version:  2.11.17
+nats-1         | [1] 2026/12/06 16:07:25.538415 [INF]   Git:      [0f192db]
+nats-1         | [1] 2026/12/06 16:07:25.538416 [INF]   Name:     NDD33U4QKDZJ6JCKOEHGMVL4BCFSUTPVKJWYGHM7LOZUFCVYIMMY32KB
+nats-1         | [1] 2026/12/06 16:07:25.538428 [INF]   Node:     jHfsRcr9
+nats-1         | [1] 2026/12/06 16:07:25.538429 [INF]   ID:       NDD33U4QKDZJ6JCKOEHGMVL4BCFSUTPVKJWYGHM7LOZUFCVYIMMY32KB
+nats-1         | [1] 2026/12/06 16:07:25.539104 [INF] Starting http monitor on 0.0.0.0:8222
+nats-1         | [1] 2026/12/06 16:07:25.539189 [INF] Starting JetStream
+nats-1         | [1] 2026/12/06 16:07:25.540042 [INF]     _ ___ _____ ___ _____ ___ ___   _   __  __
+nats-1         | [1] 2026/12/06 16:07:25.540054 [INF]  _ | | __|_   _/ __|_   _| _ \ __| /_\ |  \/  |
+nats-1         | [1] 2026/12/06 16:07:25.540056 [INF] | || | _|  | | \__ \ | | |   / _| / _ \| |\/| |
+nats-1         | [1] 2026/12/06 16:07:25.540056 [INF]  \__/|___| |_| |___/ |_| |_|_\___/_/ \_\_|  |_|
+nats-1         | [1] 2026/12/06 16:07:25.540057 [INF] 
+nats-1         | [1] 2026/12/06 16:07:25.540059 [INF]          https://docs.nats.io/jetstream
+nats-1         | [1] 2026/12/06 16:07:25.540060 [INF] 
+nats-1         | [1] 2026/12/06 16:07:25.540060 [INF] ---------------- JETSTREAM ----------------
+nats-1         | [1] 2026/12/06 16:07:25.540063 [INF]   Max Memory:      16.34 GB
+nats-1         | [1] 2026/12/06 16:07:25.540070 [INF]   Max Storage:     255.57 GB
+nats-1         | [1] 2026/12/06 16:07:25.540072 [INF]   Store Directory: "/data/jetstream"
+nats-1         | [1] 2026/12/06 16:07:25.540073 [INF]   API Level:       1
+nats-1         | [1] 2026/12/06 16:07:25.540074 [INF] -------------------------------------------
+nats-1         | [1] 2026/12/06 16:07:25.541709 [INF]   Starting restore for stream '$G > EVENTS'
+nats-1         | [1] 2026/12/06 16:07:25.543040 [INF]   Restored 0 messages for stream '$G > EVENTS' in 1ms
+nats-1         | [1] 2026/12/06 16:07:25.543279 [INF]   Recovering 4 consumers for stream - '$G > EVENTS'
+web-1          | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+web-1          | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+nats-1         | [1] 2026/12/06 16:07:25.546891 [INF] Took 7.225746ms to start JetStream
+nats-1         | [1] 2026/12/06 16:07:25.547072 [INF] Listening for client connections on 0.0.0.0:4222
+nats-1         | [1] 2026/12/06 16:07:25.547331 [INF] Server is ready
+messages-db-1  | 2026-12-06 16:07:25.548 UTC [1] LOG:  starting PostgreSQL 17.12 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+messages-db-1  | 2026-12-06 16:07:25.548 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+messages-db-1  | 2026-12-06 16:07:25.548 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+web-1          | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+identity-db-1  | 2026-12-06 16:07:25.552 UTC [1] LOG:  starting PostgreSQL 17.12 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+school-db-1    | 2026-12-06 16:07:25.552 UTC [1] LOG:  starting PostgreSQL 17.12 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+identity-db-1  | 2026-12-06 16:07:25.552 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+identity-db-1  | 2026-12-06 16:07:25.552 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+school-db-1    | 2026-12-06 16:07:25.553 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+school-db-1    | 2026-12-06 16:07:25.553 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+ Container cj6bspex-lean-web-1 Started 
+messages-db-1  | 2026-12-06 16:07:25.554 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+identity-db-1  | 2026-12-06 16:07:25.555 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+school-db-1    | 2026-12-06 16:07:25.555 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+web-1          | 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+ Container cj6bspex-lean-billing-db-1 Started 
+ Container cj6bspex-lean-identity-db-1 Waiting 
+ Container cj6bspex-lean-school-db-1 Waiting 
+ Container cj6bspex-lean-billing-db-1 Waiting 
+ Container cj6bspex-lean-messages-db-1 Waiting 
+ Container cj6bspex-lean-billing-db-1 Waiting 
+school-db-1    | 2026-12-06 16:07:25.561 UTC [24] LOG:  database system was shut down at 2026-12-06 12:40:36 UTC
+identity-db-1  | 2026-12-06 16:07:25.562 UTC [24] LOG:  database system was shut down at 2026-12-06 12:40:36 UTC
+messages-db-1  | 2026-12-06 16:07:25.563 UTC [23] LOG:  database system was shut down at 2026-12-06 12:40:36 UTC
+ Container cj6bspex-lean-nats-1 Started 
+identity-db-1  | 2026-12-06 16:07:25.576 UTC [1] LOG:  database system is ready to accept connections
+school-db-1    | 2026-12-06 16:07:25.577 UTC [1] LOG:  database system is ready to accept connections
+web-1          | 10-listen-on-ipv6-by-default.sh: info: /etc/nginx/conf.d/default.conf differs from the packaged version
+messages-db-1  | 2026-12-06 16:07:25.579 UTC [1] LOG:  database system is ready to accept connections
+web-1          | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+web-1          | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+billing-db-1   | 
+billing-db-1   | PostgreSQL Database directory appears to contain a database; Skipping initialization
+billing-db-1   | 
+web-1          | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+web-1          | /docker-entrypoint.sh: Configuration complete; ready for start up
+web-1          | 2026/12/06 16:07:25 [notice] 1#1: using the "epoll" event method
+web-1          | 2026/12/06 16:07:25 [notice] 1#1: nginx/1.29.8
+web-1          | 2026/12/06 16:07:25 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0) 
+web-1          | 2026/12/06 16:07:25 [notice] 1#1: OS: Linux 7.1.3-200.fc44.aarch64
+web-1          | 2026/12/06 16:07:25 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1048576:1048576
+web-1          | 2026/12/06 16:07:25 [notice] 1#1: start worker processes
+web-1          | 2026/12/06 16:07:25 [notice] 1#1: start worker process 24
+web-1          | 2026/12/06 16:07:25 [notice] 1#1: start worker process 25
+web-1          | 2026/12/06 16:07:25 [notice] 1#1: start worker process 26
+web-1          | 2026/12/06 16:07:25 [notice] 1#1: start worker process 27
+web-1          | 2026/12/06 16:07:25 [notice] 1#1: start worker process 28
+web-1          | 2026/12/06 16:07:25 [notice] 1#1: start worker process 29
+web-1          | 2026/12/06 16:07:25 [notice] 1#1: start worker process 30
+web-1          | 2026/12/06 16:07:25 [notice] 1#1: start worker process 31
+web-1          | 2026/12/06 16:07:25 [notice] 1#1: start worker process 32
+web-1          | 2026/12/06 16:07:25 [notice] 1#1: start worker process 33
+web-1          | 2026/12/06 16:07:25 [notice] 1#1: start worker process 34
+billing-db-1   | 2026-12-06 16:07:25.609 UTC [1] LOG:  starting PostgreSQL 17.12 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+billing-db-1   | 2026-12-06 16:07:25.610 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+billing-db-1   | 2026-12-06 16:07:25.610 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+billing-db-1   | 2026-12-06 16:07:25.612 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+billing-db-1   | 2026-12-06 16:07:25.615 UTC [24] LOG:  database system was shut down at 2026-12-06 12:40:36 UTC
+billing-db-1   | 2026-12-06 16:07:25.621 UTC [1] LOG:  database system is ready to accept connections
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:07:25 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+ Container cj6bspex-lean-identity-db-1 Healthy 
+ Container cj6bspex-lean-identity-1 Starting 
+ Container cj6bspex-lean-identity-1 Started 
+ Container cj6bspex-lean-school-db-1 Healthy 
+ Container cj6bspex-lean-school-1 Starting 
+ Container cj6bspex-lean-messages-db-1 Healthy 
+ Container cj6bspex-lean-messages-1 Starting 
+ Container cj6bspex-lean-messages-1 Started 
+ Container cj6bspex-lean-billing-db-1 Healthy 
+ Container cj6bspex-lean-school-1 Started 
+ Container cj6bspex-lean-identity-db-1 Healthy 
+ Container cj6bspex-lean-billing-db-1 Healthy 
+ Container cj6bspex-lean-billing-1 Starting 
+ Container cj6bspex-lean-messages-db-1 Healthy 
+ Container cj6bspex-lean-billing-1 Started 
+ Container cj6bspex-lean-web-1 Waiting 
+ Container cj6bspex-lean-identity-1 Waiting 
+ Container cj6bspex-lean-school-1 Waiting 
+ Container cj6bspex-lean-billing-1 Waiting 
+ Container cj6bspex-lean-messages-1 Waiting 
+ Container cj6bspex-lean-school-db-1 Healthy 
+ Container cj6bspex-lean-backup-1 Starting 
+ Container cj6bspex-lean-backup-1 Started 
+ Container cj6bspex-lean-web-1 Healthy 
+backup-1       | Backup made: 2026-12-06
+identity-1     | INFO:     Started server process [1]
+identity-1     | INFO:     Waiting for application startup.
+messages-1     | INFO:     Started server process [1]
+messages-1     | INFO:     Waiting for application startup.
+school-1       | INFO:     Started server process [1]
+school-1       | INFO:     Waiting for application startup.
+identity-1     | INFO:     Application startup complete.
+messages-1     | INFO:     Application startup complete.
+school-1       | INFO:     Application startup complete.
+school-1       | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+messages-1     | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+identity-1     | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+billing-1      | INFO:     Started server process [1]
+billing-1      | INFO:     Waiting for application startup.
+billing-1      | INFO:     Application startup complete.
+billing-1      | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:07:31 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:50140 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:50140 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:36304 - "GET /health HTTP/1.1" 200 OK
+ Container cj6bspex-lean-school-1 Healthy 
+billing-1      | INFO:     127.0.0.1:36320 - "GET /health HTTP/1.1" 200 OK
+ Container cj6bspex-lean-messages-1 Healthy 
+ Container cj6bspex-lean-billing-1 Healthy 
+ Container cj6bspex-lean-identity-1 Healthy 
+ Container cj6bspex-lean-gateway-1 Starting 
+gateway-1      | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+gateway-1      | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+gateway-1      | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+gateway-1      | 10-listen-on-ipv6-by-default.sh: info: can not modify /etc/nginx/conf.d/default.conf (read-only file system?)
+gateway-1      | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+gateway-1      | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+gateway-1      | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+gateway-1      | /docker-entrypoint.sh: Configuration complete; ready for start up
+ Container cj6bspex-lean-gateway-1 Started 
+gateway-1      | 2026/12/06 16:07:32 [notice] 1#1: using the "epoll" event method
+gateway-1      | 2026/12/06 16:07:32 [notice] 1#1: nginx/1.29.8
+gateway-1      | 2026/12/06 16:07:32 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0) 
+gateway-1      | 2026/12/06 16:07:32 [notice] 1#1: OS: Linux 7.1.3-200.fc44.aarch64
+gateway-1      | 2026/12/06 16:07:32 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1048576:1048576
+gateway-1      | 2026/12/06 16:07:32 [notice] 1#1: start worker processes
+gateway-1      | 2026/12/06 16:07:32 [notice] 1#1: start worker process 16
+gateway-1      | 2026/12/06 16:07:32 [notice] 1#1: start worker process 17
+gateway-1      | 2026/12/06 16:07:32 [notice] 1#1: start worker process 18
+gateway-1      | 2026/12/06 16:07:32 [notice] 1#1: start worker process 19
+gateway-1      | 2026/12/06 16:07:32 [notice] 1#1: start worker process 20
+gateway-1      | 2026/12/06 16:07:32 [notice] 1#1: start worker process 21
+gateway-1      | 2026/12/06 16:07:32 [notice] 1#1: start worker process 22
+gateway-1      | 2026/12/06 16:07:32 [notice] 1#1: start worker process 23
+gateway-1      | 2026/12/06 16:07:32 [notice] 1#1: start worker process 24
+gateway-1      | 2026/12/06 16:07:32 [notice] 1#1: start worker process 25
+gateway-1      | 2026/12/06 16:07:32 [notice] 1#1: start worker process 26
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:07:32 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+gateway-1      | 192.168.127.1 - - [06/Dec/2026:16:07:33 +0000] "GET / HTTP/1.1" 200 393 "-" "node" "-"
+web-1          | 10.89.33.3 - - [06/Dec/2026:16:07:33 +0000] "GET / HTTP/1.1" 200 393 "-" "node" "-"
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:07:36 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:36384 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:36388 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:36396 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:36408 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:07:38 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:53158 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:07:42 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:53164 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:53194 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:53178 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:07:43 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:53252 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:07:48 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:53254 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:53258 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:53260 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:07:48 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:57220 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:07:54 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:57226 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:57234 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:07:54 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:57240 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:57290 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:57302 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:07:59 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:57308 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:07:59 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:57322 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:08:05 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:41262 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:41266 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:08:06 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:41268 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:41282 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:08:11 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:41312 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:41328 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:41340 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:08:11 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:41348 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:08:17 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:08:17 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:45192 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:45204 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:45206 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:45222 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:45004 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:08:23 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:45012 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:08:23 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:45026 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:45034 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:45050 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:08:28 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:08:28 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:45060 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:45072 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:45088 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:08:34 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:55210 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:08:34 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:55234 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:55244 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:55256 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:08:40 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:55300 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:08:40 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:55324 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:55332 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:55338 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:08:45 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:38430 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:08:45 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:38446 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:38448 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:38454 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:08:51 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:38480 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:08:51 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:38482 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:38494 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:38510 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:53080 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:08:57 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:53090 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:08:57 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:53092 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:53100 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:54420 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:54428 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:54444 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:09:03 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:09:03 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:54450 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:09:09 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:54494 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:09:09 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:54504 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:54508 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:54510 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:09:15 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:49176 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:09:15 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:49188 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:49204 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:49218 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:09:21 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:49244 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:09:21 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:49250 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:49260 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:49268 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:09:27 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:09:27 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:42510 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:42516 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:42526 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:42534 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:09:32 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:09:33 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:46602 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:46592 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:46608 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:46612 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:09:38 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:09:38 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:46668 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:46678 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:46694 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:46696 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:09:43 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:09:43 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:40032 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:40048 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:40052 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:40062 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:09:48 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:09:49 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:40094 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:40104 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:40118 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:40122 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:09:54 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:09:54 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:44350 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:44360 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:44366 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:44368 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:09:59 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:10:00 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:44390 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:44402 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:44406 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:44418 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:10:05 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:10:06 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:34046 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:34054 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:34058 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:34060 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 192.168.127.1 - - [06/Dec/2026:16:10:10 +0000] "GET / HTTP/1.1" 200 393 "-" "curl/8.7.1" "-"
+web-1          | 10.89.33.3 - - [06/Dec/2026:16:10:10 +0000] "GET / HTTP/1.1" 200 393 "-" "curl/8.7.1" "-"
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:10:11 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:10:11 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+web-1          | 10.89.33.3 - - [06/Dec/2026:16:10:11 +0000] "GET / HTTP/1.1" 200 393 "-" "curl/8.7.1" "-"
+gateway-1      | 192.168.127.1 - - [06/Dec/2026:16:10:11 +0000] "GET / HTTP/1.1" 200 393 "-" "curl/8.7.1" "-"
+school-1       | INFO:     127.0.0.1:34118 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:34134 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:34150 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:34154 - "GET /health HTTP/1.1" 200 OK
+web-1          | 10.89.33.3 - - [06/Dec/2026:16:10:14 +0000] "GET / HTTP/1.1" 200 393 "-" "curl/8.7.1" "-"
+gateway-1      | 192.168.127.1 - - [06/Dec/2026:16:10:14 +0000] "GET / HTTP/1.1" 200 393 "-" "curl/8.7.1" "-"
+web-1          | 10.89.33.3 - - [06/Dec/2026:16:10:14 +0000] "GET /api/teachers HTTP/1.1" 200 393 "-" "curl/8.7.1" "-"
+gateway-1      | 192.168.127.1 - - [06/Dec/2026:16:10:14 +0000] "GET /api/teachers HTTP/1.1" 200 393 "-" "curl/8.7.1" "-"
+web-1          | 10.89.33.3 - - [06/Dec/2026:16:10:14 +0000] "GET / HTTP/1.1" 200 393 "-" "curl/8.7.1" "-"
+gateway-1      | 192.168.127.1 - - [06/Dec/2026:16:10:14 +0000] "GET / HTTP/1.1" 200 393 "-" "curl/8.7.1" "-"
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:10:16 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:10:16 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:41872 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:41880 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:41890 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:41900 - "GET /health HTTP/1.1" 200 OK
+web-1          | 10.89.33.3 - - [06/Dec/2026:16:10:20 +0000] "GET / HTTP/1.1" 200 393 "-" "curl/8.7.1" "-"
+gateway-1      | 192.168.127.1 - - [06/Dec/2026:16:10:20 +0000] "GET / HTTP/1.1" 200 393 "-" "curl/8.7.1" "-"
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:10:22 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:10:22 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:55082 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:55088 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:55090 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:55096 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:10:27 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:10:27 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:55126 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:55124 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:55150 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:55134 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:10:33 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:10:33 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:48896 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:48906 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:48912 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:48920 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:10:38 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:10:38 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:48960 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:48962 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:48966 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:48974 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:10:44 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:10:44 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:38028 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:38030 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:38044 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:38046 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:10:50 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:10:50 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:59680 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:59696 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:59700 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:59714 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:10:55 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:10:56 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:59734 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:59750 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:59752 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:11:02 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:11:02 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:54518 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:54522 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:54536 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:54546 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:11:07 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:11:08 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:54556 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:54566 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:54570 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:54578 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:11:13 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:11:14 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:45672 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:45680 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:45682 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:45708 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:11:19 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:11:19 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:45734 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:45750 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:49278 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:49288 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:11:28 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:49330 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:11:28 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:49344 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:49356 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:49358 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:11:34 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:57998 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:58012 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:11:34 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:58016 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:58028 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:11:39 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:11:41 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:58044 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:58056 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:58060 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:58068 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:11:45 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:11:48 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:45310 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:45324 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:45328 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:45330 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:11:51 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:11:56 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:11:58 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:12:02 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:50422 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:50432 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:50440 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:50442 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:12:04 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:12:07 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:50472 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:50478 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:50484 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:50498 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:12:09 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:12:12 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:58562 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:58578 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:58590 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:58592 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:12:16 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:12:18 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:56992 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:57008 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:57010 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:57020 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:12:23 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:12:24 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-db-1  | 2026-12-06 16:12:25.651 UTC [21] LOG:  checkpoint starting: time
+identity-db-1  | 2026-12-06 16:12:25.662 UTC [22] LOG:  checkpoint starting: time
+school-db-1    | 2026-12-06 16:12:25.662 UTC [22] LOG:  checkpoint starting: time
+billing-db-1   | 2026-12-06 16:12:25.711 UTC [22] LOG:  checkpoint starting: time
+school-1       | INFO:     127.0.0.1:57022 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:57030 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:57026 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:57038 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:12:29 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+messages-db-1  | 2026-12-06 16:12:30.028 UTC [21] LOG:  checkpoint complete: wrote 46 buffers (0.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=4.345 s, sync=0.013 s, total=4.378 s; sync files=15, longest=0.005 s, average=0.001 s; distance=139 kB, estimate=139 kB; lsn=0/19F0C98, redo lsn=0/19F0C08
+identity-db-1  | 2026-12-06 16:12:30.258 UTC [22] LOG:  checkpoint complete: wrote 48 buffers (0.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=4.546 s, sync=0.015 s, total=4.597 s; sync files=16, longest=0.006 s, average=0.001 s; distance=139 kB, estimate=139 kB; lsn=0/19F2048, redo lsn=0/19F1FD8
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:12:30 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+billing-db-1   | 2026-12-06 16:12:31.280 UTC [22] LOG:  checkpoint complete: wrote 58 buffers (0.4%); 0 WAL file(s) added, 0 removed, 0 recycled; write=5.543 s, sync=0.012 s, total=5.570 s; sync files=19, longest=0.002 s, average=0.001 s; distance=173 kB, estimate=173 kB; lsn=0/1A5CAB0, redo lsn=0/1A5CA20
+school-db-1    | 2026-12-06 16:12:31.353 UTC [22] LOG:  checkpoint complete: wrote 59 buffers (0.4%); 0 WAL file(s) added, 0 removed, 0 recycled; write=5.655 s, sync=0.012 s, total=5.692 s; sync files=16, longest=0.003 s, average=0.001 s; distance=183 kB, estimate=183 kB; lsn=0/1AC4978, redo lsn=0/1AC48E8
+school-1       | INFO:     127.0.0.1:37738 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:37740 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:12:35 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:37748 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:37770 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:12:36 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:37796 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:37812 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:12:41 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:37814 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:12:41 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:37824 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:12:48 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:12:48 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:54512 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:54528 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:54532 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:54538 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:12:53 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:12:56 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:35780 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:35792 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:35798 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:35812 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:13:00 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:13:02 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:49318 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:49334 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:49340 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:49346 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:13:05 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:13:07 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:49364 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:49378 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:49380 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:49398 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:13:11 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:13:13 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:36344 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:36360 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:36362 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:36374 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:13:16 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:13:18 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:36402 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:36414 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:36424 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:36426 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:13:21 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:13:23 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:55824 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:55834 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:55840 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:55858 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:13:27 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:13:29 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:55894 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:55900 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:55912 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:55926 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:13:32 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:13:34 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:35506 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:35522 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:35536 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:35546 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:13:39 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:13:40 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:56414 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:56430 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:56438 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:56446 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:13:44 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:13:45 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+billing-1      | INFO:     127.0.0.1:56490 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:56492 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:13:50 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:13:51 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:56504 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:56510 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:38522 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:38536 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:13:55 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:13:56 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:38544 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:38546 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:38572 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:38594 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:14:01 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:14:02 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:46178 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:46190 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:46196 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:14:06 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:46212 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:14:09 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:46226 - "GET /health HTTP/1.1" 200 OK
+messages-1     | INFO:     127.0.0.1:46238 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:46278 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:14:12 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:55000 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:14:14 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:55024 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:55028 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:55042 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:14:18 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+identity-1     | INFO:     127.0.0.1:55054 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:14:21 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:55066 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:55072 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:40492 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:40510 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:14:24 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:14:27 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:40522 - "GET /health HTTP/1.1" 200 OK
+school-1       | INFO:     127.0.0.1:40526 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:40538 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:40554 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:14:30 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:41298 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:14:32 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:41314 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:41316 - "GET /health HTTP/1.1" 200 OK
+identity-1     | INFO:     127.0.0.1:41336 - "GET /health HTTP/1.1" 200 OK
+gateway-1      | 127.0.0.1 - - [06/Dec/2026:16:14:35 +0000] "GET /healthz HTTP/1.1" 200 3 "-" "Wget" "-"
+messages-1     | INFO:     127.0.0.1:41340 - "GET /health HTTP/1.1" 200 OK
+web-1          | 127.0.0.1 - - [06/Dec/2026:16:14:38 +0000] "GET / HTTP/1.1" 200 393 "-" "Wget" "-"
+school-1       | INFO:     127.0.0.1:41346 - "GET /health HTTP/1.1" 200 OK
+billing-1      | INFO:     127.0.0.1:41354 - "GET /health HTTP/1.1" 200 OK

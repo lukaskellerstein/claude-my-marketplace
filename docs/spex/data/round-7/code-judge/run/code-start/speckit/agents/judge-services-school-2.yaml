@@ -1,0 +1,20 @@
+unit: services/school
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: migrations/versions/school_setup.py, line: 12, why: "table definitions copied from the billing and identity migrations" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/domain/journal.py, line: 30, why: "a module-level DIRECTORY set from main.py; the journal module mixes file writing, queries and restore rules" }
+      - { file: app/db/makeup.py, line: 1, why: "the db module holds booking rules and offer filtering as well as queries" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/domain/journal.py, line: 74, why: "_put_back_lessons is long and needs a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/db/timetable.py, line: 1, why: "a 625-line module with many jobs" }
+  technologies: { level: 5, reasons: [] }

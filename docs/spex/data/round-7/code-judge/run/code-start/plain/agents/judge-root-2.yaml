@@ -1,0 +1,25 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: deploy/backup.sh, line: 78, why: "prune runs every minute in nightly although backup already prunes after each backup" }
+  solid:
+    level: 4
+    reasons:
+      - { file: deploy/backup.sh, line: 66, why: "nightly mixes scheduling, catch-up marker files and backup calls in one loop" }
+      - { file: deploy/restore-k8s.sh, line: 32, why: "restore script also resets NATS storage, a second job beyond restoring databases" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "one very long python one-liner that edits the job JSON is hard to follow" }
+      - { file: deploy/backup.sh, line: 18, why: "indirect variable expansion with ${!password} needs a second read" }
+      - { file: deploy/backup.sh, line: 69, why: "the 2 hours ago trick and nightly-done marker files hide the schedule logic" }
+  simple:
+    level: 4
+    reasons:
+      - { file: deploy/backup.sh, line: 70, why: "marker-file catch-up scheme is heavier than a plain nightly schedule" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "python3 embedded in a shell script is an extra tool; kubectl patch or a manifest would do" }

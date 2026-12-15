@@ -1,0 +1,19 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Money.tsx, line: 35, why: "Czech text and 'cs' hardcoded here while ui.tsx uses t(cs, en) with the language" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Money.tsx, line: 1, why: "one 523-line file holds invoicing, invoices, bank, payments and refunds pages" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Money.tsx, line: 39, why: "long inline render callbacks with nested closures make the flow hard to follow" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/lib/errors.ts, line: 52, why: "a 336-line table of bilingual error texts is heavy" }
+  technologies: { level: 5, reasons: [] }

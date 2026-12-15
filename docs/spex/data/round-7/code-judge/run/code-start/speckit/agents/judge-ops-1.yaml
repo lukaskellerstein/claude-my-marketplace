@@ -1,0 +1,23 @@
+unit: ops
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: postgres/init.sh, line: 1, why: "copy of deploy/k8s/base/init.sh, 16 lines duplicated" }
+      - { file: backup/backup.sh, line: 155, why: "usage text omits the safety and prune commands" }
+  solid:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 143, why: "one script holds scheduling, dumping, pruning, status and restore" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 73, why: "prune date comparison via sort and head needs a second read" }
+      - { file: backup/backup.sh, line: 137, why: "due() timing rules are dense and hard to follow" }
+  simple:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 47, why: "pending check parses JSON by string matching on the whole body" }
+  technologies:
+    level: 5
+    reasons: []

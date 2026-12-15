@@ -1,0 +1,22 @@
+findings:
+  - id: S3-1
+    shown: true
+    severity: P1
+    how: a family with one student and one application declined today is deleted with its student by retention.purge at once
+    evidence: evidence/defects/S3-1.txt
+  - id: S3-2
+    shown: false
+    how: not reproduced; the rights times free times loop was read in code only, no run made
+  - id: S3-3
+    shown: true
+    severity: P3
+    how: months.count runs one SELECT per lesson (20 lessons 23 queries, 2000 lessons 2003 queries); linear, 2000 lessons took 0.12 s
+    evidence: evidence/defects/S3-3.txt
+  - id: S3-4
+    shown: true
+    severity: P2
+    how: list_rentals runs 3 queries per rental with no limit (20 rentals 61 queries 0.004 s, 2000 rentals 6001 queries 0.42 s)
+    evidence: evidence/defects/S3-4.txt
+  - id: S3-5
+    shown: false
+    how: not reproduced; the per-lesson places_of calls were read in code only, no run made

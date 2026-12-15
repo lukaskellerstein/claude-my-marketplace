@@ -1,0 +1,6 @@
+findings:
+  - id: S5-1
+    shown: true
+    severity: P2
+    how: with billing receiving the month-closed event 4 s after close, the page fetches billing/pay once at 2 s, never again; after 9 s the new month still shows "Soubor se připravuje, otevřete stránku znovu." (billing API mocked in the real bundle)
+    evidence: evidence/defects/S5-1.txt

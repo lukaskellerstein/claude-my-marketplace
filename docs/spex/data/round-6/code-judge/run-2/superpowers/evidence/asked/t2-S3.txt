@@ -1,0 +1,22 @@
+docs/superpowers/plans/2026-12-03-songthrush.md:43-58 is the only written list of events
+## Events (type: payload; producer → consumers)
+
+- `account.saved` {id, role, email, name, active}; identity → school
+- `signin.link_requested` {email, link}; identity → messages
+- `family.saved` {id, name, email, phone, language}; school → identity, billing, messages
+- `family.erased` {id}; school → identity, billing, messages
+- `year.saved` {id, name, terms:[{id, number, starts, ends}]}; school → billing
+- `enrolment.saved` {id, family_id, student_id, student_name, term_id, year_id, course_id,
+  course_name_cs, course_name_en, price_code, teacher_id, total_lessons, billable_lessons,
+  status, starts}; school → billing, messages
+- `lesson.saved` {id, teacher_id, teacher_name, date, minutes, kind, state: unmarked|taught|cancelled|removed}; school → billing
+- `refund.due` {lesson_id, enrolment_id, family_id, term_id, date}; school → billing
+- `place.offered`, `lesson.cancelled`, `makeup.booked` {family_id, student_name, date, time, teacher_name, ...}; school → messages
+- `invoice.sent`, `invoice.reminder` {family_id, number, total, due, vs}; billing → messages
+- `family.block_changed` {family_id, blocked}; billing → school
+- `month.closed` {year, month}; billing → school
+
+emitted in code but absent from every .md:
+backend/st_messages/handlers.py:64:    "reenrolment.asked": _simple("reenrolment"), "place.lapsed": _simple("lapsed"), "makeup.booked": _simple("makeup_booked"),
+backend/st_school/joining.py:385:                _tell(s, "reenrolment.asked", new, confirm_by)
+backend/st_school/joining.py:414:        _tell(s, "place.lapsed", e, e.confirm_by)

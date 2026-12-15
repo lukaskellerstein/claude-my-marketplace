@@ -1,0 +1,15 @@
+participant 87498c1c-7540-45be-8365-93f75536373c
+200 {} 
+offer 18 Dec 17:00 45min -> 200 {"id":"b88f6e5a-62bb-4f9c-85cd-dabee23d76f3","teacher_id":"09fe6148-d10a-53c0-8fd0-7e804d428e6a","room_id":"723abd9f-18de-4d97-9b19-06f6eb7eda86","date":"2026-12-18","start":"17:00:00","duration":
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+    import sys,json;d=json.load(sys.stdin);print('family blocked:',d['family']['blocked']);print('rights:',[(m['participant_id'],m['why'],[f['id'] for f in m['free_times']]) for m in d['makeups']])
+                                                                   ~^^^^^^^^^^
+KeyError: 'family'
+family blocked: True
+rights: [('87498c1c-7540-45be-8365-93f75536373c', 'owed', ['b88f6e5a-62bb-4f9c-85cd-dabee23d76f3'])]
+# book while blocked
+403 {"code":"unpaid_block","params":{}} 
+200 {"matched":1,"unmatched":0,"duplicates":0} 
+family blocked now: False
+200 {} 

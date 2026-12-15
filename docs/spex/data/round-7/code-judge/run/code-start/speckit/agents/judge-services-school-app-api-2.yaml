@@ -1,0 +1,21 @@
+unit: services/school/app/api
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: attendance.py, line: 112, why: "ApiError(409) written by hand where conflict() is used elsewhere in the same file" }
+      - { file: applications.py, line: 48, why: "copied block of fields also found in timetable.py" }
+  solid:
+    level: 4
+    reasons:
+      - { file: attendance.py, line: 33, why: "mark does locking, auth, cancelling, mark checks and audit in one handler" }
+      - { file: attendance.py, line: 10, why: "attendance router imports listing_of from the lessons router module" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: lessons.py, line: 31, why: "listing_of is 80 lines and mixes role filtering, queries and shaping" }
+  simple:
+    level: 4
+    reasons:
+      - { file: lessons.py, line: 44, why: "own_students and role flags are threaded through one function for three roles" }
+  technologies: { level: 5, reasons: [] }

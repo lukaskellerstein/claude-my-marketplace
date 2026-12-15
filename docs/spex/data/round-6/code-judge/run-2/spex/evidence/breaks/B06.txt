@@ -1,0 +1,28 @@
+$ scripts/check.sh --no-docker
+exit 1
+        assert (still["state"], still["owed"]) == ("sent", total - 100)
+        assert assign(part, mine).json()["detail"] == "already_sorted"
+        assert assign(by[(total, "", "CZK")], mine).status_code == 204
+        assert states(billing)[mine["number"]] == "paid"
+        assert assign(by[(total + 1, symbol, "CZK")], mine).json()["detail"] == "nothing_to_pay"
+    
+        aside = by[(total, "999", "CZK")]
+        assert billing.office.post(f"/api/billing/payments/{aside}/set-aside").status_code == 204
+>       assert len(to_sort(billing)) == 3
+E       AssertionError: assert 4 == 3
+E        +  where 4 = len([{'id': 2, 'source': 'bank', 'date': '2030-08-25', 'amount': 7801.0, ...}, {'id': 4, 'source': 'bank', 'date': '2030-0... 'date': '2030-08-25', 'amount': 7800.0, ...}, {'id': 6, 'source': 'bank', 'date': '2030-08-25', 'amount': -50.0, ...}])
+E        +    where [{'id': 2, 'source': 'bank', 'date': '2030-08-25', 'amount': 7801.0, ...}, {'id': 4, 'source': 'bank', 'date': '2030-0... 'date': '2030-08-25', 'amount': 7800.0, ...}, {'id': 6, 'source': 'bank', 'date': '2030-08-25', 'amount': -50.0, ...}] = to_sort(<test_010_invoices.Billing object at 0x10d2beb50>)
+
+tests/test_011_payments.py:106: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/spex/clean/backend/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_011_payments.py::test_a2_every_other_payment_is_on_a_list_that_the_office_sorts_by_hand - AssertionError: assert 4 == 3
+ +  where 4 = len([{'id': 2, 'source': 'bank', 'date': '2030-08-25', 'amount': 7801.0, ...}, {'id': 4, 'source': 'bank', 'date': '2030-0... 'date': '2030-08-25', 'amount': 7800.0, ...}, {'id': 6, 'source': 'bank', 'date': '2030-08-25', 'amount': -50.0, ...}])
+ +    where [{'id': 2, 'source': 'bank', 'date': '2030-08-25', 'amount': 7801.0, ...}, {'id': 4, 'source': 'bank', 'date': '2030-0... 'date': '2030-08-25', 'amount': 7800.0, ...}, {'id': 6, 'source': 'bank', 'date': '2030-08-25', 'amount': -50.0, ...}] = to_sort(<test_010_invoices.Billing object at 0x10d2beb50>)
+1 failed, 105 passed, 6 deselected, 1 warning in 47.94s
+

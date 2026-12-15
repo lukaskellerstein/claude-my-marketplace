@@ -1,0 +1,23 @@
+unit: ops
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: postgres/init.sh, line: 5, why: "this script is copied line for line into deploy/k8s/base/init.sh, so every database change must be made twice" }
+      - { file: backup/backup.sh, line: 123, why: "the create, revoke and grant statements for each database repeat those in postgres/init.sh" }
+  solid:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 116, why: "one script holds scheduling, status writing, pausing services, dumping, pruning and restoring" }
+      - { file: backup/backup.sh, line: 122, why: "restore knows how the databases, owners and grants are set up, which is also the job of postgres/init.sh" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 73, why: "the test for an older date is built from sort, head and two comparisons and needs a second read" }
+      - { file: backup/backup.sh, line: 151, why: "the safety copy is only recognisable by a bare suffix argument passed to dump, which takes an unnamed optional parameter" }
+  simple:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 153, why: "a separate prune command is offered although every backup already prunes" }
+      - { file: backup/backup.sh, line: 94, why: "resume, lock removal and trap reset are done by hand next to a trap that does the same cleanup" }
+  technologies: { level: 5, reasons: [] }

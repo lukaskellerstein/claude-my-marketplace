@@ -1,0 +1,5 @@
+Run in the billing container (podman exec -w /srv cj6bplain-billing-1 env PYTHONPATH=/srv python /tmp/perf.py <scratch postgres url> <id> <n>); scratch database cj_scratch, not the product data. Script: evidence/defects/perf.py
+GET /office/invoices handler (routes.invoices) with n issued invoices
+issued_invoices=100 rows=100 queries=102 seconds=0.062
+issued_invoices=1000 rows=1000 queries=1003 seconds=0.360
+WRONG: one query per issued invoice (n+2 queries), no limit.

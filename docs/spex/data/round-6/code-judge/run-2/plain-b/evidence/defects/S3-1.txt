@@ -1,0 +1,12 @@
+Command (helper evidence/defects/h/test_s3_1.py, real app routes, SQLite, one teacher "eva" with 1 current student;
+all other enrolments belong to teacher "jan" and ended 2026-09-02, i.e. none are eva's):
+  PYTHONPATH=backend/{tests,common,identity,school,billing,messages} venv/bin/python -m pytest -s h/test_s3_1.py
+  (GET /teacher/students as eva, counting Enrolment ORM loads, tracemalloc peak)
+
+Output:
+RESULT enrolments_in_db=102   students_returned=1 enrolment_rows_loaded=102   time=0.032s peak_mem=1.2MB
+RESULT enrolments_in_db=10002 students_returned=1 enrolment_rows_loaded=10002 time=0.641s peak_mem=60.0MB
+
+100x the data: about 20x the time, about 50x the memory (linear, not worse; below the 1000x slow-path line).
+Why wrong: the answer is the same 1 student, but every enrolment of every teacher (with joined slot, term, child, room)
+is loaded and filtered in Python (teacher.py:67-72, select(Enrolment) with no filter), so cost grows with the whole school's history.

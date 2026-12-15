@@ -1,0 +1,28 @@
+$ scripts/check.sh
+exit 1
+=========================== short test summary info ============================
+FAILED tests/test_000_migrations.py::test_migrations_match_the_models[school] - AssertionError: assert [[('modify_ty...gth=8), ...)]] == []
+  
+  Left contains one more item: [('modify_type', None, 'confirmations', 'course_id', {'existing_nullable': False, 'existing_server_default': False, 'existing_comment': None}, VARCHAR(length=8), ...)]
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+  - []
+  + [
+  +     [
+  +         (
+  +             'modify_type',
+  +             None,
+  +             'confirmations',
+  +             'course_id',
+  +             {
+  +                 'existing_nullable': False,
+  +                 'existing_server_default': False,
+  +                 'existing_comment': None,
+  +             },
+  +             VARCHAR(length=8),
+  +             String(length=36),
+  +         ),
+  +     ],
+  + ]
+1 failed, 144 passed, 1 warning in 42.36s
+

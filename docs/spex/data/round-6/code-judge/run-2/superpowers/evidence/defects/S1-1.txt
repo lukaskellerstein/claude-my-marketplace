@@ -1,0 +1,18 @@
+# S1-1: anonymous caller floods /api/identity/link for victim@example.com
+POST /api/identity/link #1 -> {"sent":true}
+POST /api/identity/link #2 -> {"sent":true}
+POST /api/identity/link #3 -> {"sent":true}
+POST /api/identity/link #4 -> {"sent":true}
+POST /api/identity/link #5 -> {"sent":true}
+POST /api/identity/link #6 -> {"sent":true}
+POST /api/identity/link #7 -> {"sent":true}
+link tokens now live for the parent:
+ kind | count |            min             
+------+-------+----------------------------
+ link |     5 | 2026-12-06 13:27:53.700699
+(1 row)
+
+emails (link_requested events) emitted:
+     5
+
+WRONG: 5 anonymous calls fill the cap of 5 live links; every later request (the parent's own) silently sends nothing for 30 min, and the response still says sent:true.

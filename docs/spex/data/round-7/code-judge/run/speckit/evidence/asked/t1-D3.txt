@@ -1,0 +1,9 @@
+services/school/app/jobs/erasure.py: KEPT = timedelta(days=365); due_families() selects left_on <= today-KEPT; erase() publishes family_erased
+29:KEPT = timedelta(days=365)
+43:        Family.left_on <= clock.today() - KEPT,
+79:            Application.closed_at <= clock.now() - KEPT,
+
+services/billing/app/events/privacy.py: INVOICE_YEARS = 10
+32:INVOICE_YEARS = 10
+187:    limit = date(today.year - INVOICE_YEARS, today.month, min(today.day, 28))
+204:    limit = date(today.year - INVOICE_YEARS, today.month, min(today.day, 28))

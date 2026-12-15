@@ -1,0 +1,50 @@
+unit: .
+findings:
+  - id: S1-1
+    severity: P2
+    kind: slow
+    title: Deleting a family scans every lesson record, once per deleted family
+    file: backend/billing/billing_app/events.py
+    line: 42
+    when: many school.family.deleted events arrive (for example a clean-up of families that left) while billing holds years of lesson records
+    effect: each event loads every LessonRecord row with its marks JSON into memory, so families deleted times lessons stored grows as a product (100x both costs 10000x) and the single consumer stalls behind it
+  - id: S1-2
+    severity: P2
+    kind: slow
+    title: Invoice list and unpaid list run one query per issued invoice
+    file: backend/billing/billing_app/routes.py
+    line: 187
+    when: the office opens GET /office/invoices or /office/unpaid when many invoices have status issued
+    effect: invoice_view calls payments.unpaid_remainder, a separate SUM query for each issued invoice, and the invoices list has no limit, so the request does one query per row
+  - id: S1-3
+    severity: P2
+    kind: slow
+    title: Instrument list runs a deposit query for every rental ever made
+    file: backend/billing/billing_app/routes.py
+    line: 300
+    when: the office opens GET /office/instruments after years of rentals
+    effect: rental_view runs deposit_paid, one query per rental, over all rentals with no limit
+  - id: S1-4
+    severity: P2
+    kind: slow
+    title: Daily job runs queries for each family and each old invoice
+    file: backend/billing/billing_app/invoicing.py
+    line: 246
+    when: the daily job runs with many families that have invoices
+    effect: update_block does a flush, a Family get and an overdue query for each family, and the reminder and purge loops do a Family get for each invoice, so the job costs several queries per row
+  - id: S1-5
+    severity: P2
+    kind: defect
+    title: A long bank message or name makes the whole statement import fail with a server error
+    file: backend/billing/billing_app/bank.py
+    line: 45
+    when: upload a statement where one row has a name plus message of about 650 characters or more (the key column is String(700)); name and message are cut to 200 and 300 for storage but the key uses the full text
+    effect: the insert fails with a data-too-long database error, which is not an IntegrityError, so the user gets a 500 and no row of the file is imported
+  - id: S1-6
+    severity: P2
+    kind: defect
+    title: A month spelled without the leading zero is a different month
+    file: backend/billing/billing_app/pay.py
+    line: 19
+    when: call POST /office/pay/2026-5/close after, or before, closing 2026-05
+    effect: bounds accepts 2026-5, but MonthClose is keyed by the raw string, so the same month can be closed twice with two sets of numbers, and the view for 2026-05 shows live numbers instead of the closed ones

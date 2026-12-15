@@ -1,0 +1,8 @@
+command: /Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/speckit/evidence/helpers/school3/run3.sh /Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/speckit/evidence/helpers/school3/test_s3.py -k s35  (pytest against the school service, throw-away postgres)
+mark attended (lesson in the past) -> 200 {'state': 'planned', 'marks': {'58d49b85-8cd0-45bb-a225-0874dace6d1f': 'attended'}}
+school cancel of past held lesson -> 200 {"cancelled":true,"lessons":[{"lesson_id":"784ab931-1cb5-48c5-8d20-88b90c6dc0af","day":"2026-12-07","start":"15:00","course_cs":"Klavír 45","course_en":"Piano 45","teacher":"Učitelka A","students":[{"
+lesson state: cancelled_school participant mark: cancelled_school active: False
+outbox events: ['school']
+1 passed, 4 deselected in 1.02s
+
+WHY: the office cancel turned a held lesson with an attended mark into cancelled_school, the mark into cancelled_school, active false, and published a lessons_cancelled event (families get the email).

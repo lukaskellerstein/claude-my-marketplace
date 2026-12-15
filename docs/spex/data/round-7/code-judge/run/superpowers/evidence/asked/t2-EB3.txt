@@ -1,0 +1,52 @@
+== EB3 fixture: move first day to 2026-12-14 (5 days ahead = past "a week before"), run the decision job
+UPDATE 1
+decide job run
+  status   
+-----------
+ cancelled
+(1 row)
+
+  status  
+----------
+ paying
+ returned
+(2 rows)
+
+                       Table "public.summer_payment"
+   Column    |            Type             | Collation | Nullable | Default 
+-------------+-----------------------------+-----------+----------+---------
+ booking_id  | character varying(36)       |           | not null | 
+ family_id   | character varying(36)       |           | not null | 
+ family_name | character varying           |           | not null | 
+ email       | character varying           |           | not null | 
+ amount      | integer                     |           | not null | 
+ expires     | timestamp without time zone |           | not null | 
+ status      | character varying(10)       |           | not null | 
+ paid_on     | date                        |           |          | 
+ refunded_on | date                        |           |          | 
+Indexes:
+    "summer_payment_pkey" PRIMARY KEY, btree (booking_id)
+    "ix_summer_payment_family_id" btree (family_id)
+
+              booking_id              |              family_id               | family_name |        email        | amount |          expires           |  status  |  paid_on   | refunded_on 
+--------------------------------------+--------------------------------------+-------------+---------------------+--------+----------------------------+----------+------------+-------------
+ 87e8d877-2afc-4eda-9fd8-2e42b2b60407 | 91a8a597-4436-5053-9434-00cf827ef63e | Novák Jan   | parent1@example.com |   2400 | 2026-12-09 14:16:29.149317 | open     |            | 
+ 7f609796-616e-4323-a813-84ed1afc343b | 91a8a597-4436-5053-9434-00cf827ef63e | Novák Jan   | parent1@example.com |   2400 | 2026-12-09 14:16:09.67163  | refunded | 2026-12-09 | 2026-12-09
+(2 rows)
+
+To: parent1@example.com	Subject: Letní kurz je zrušen
+To: parent1@example.com	Subject: Letní kurz: místo je rezervované
+-- outbox/email/1a0d1642-4d20-4b75-987c-70fcacdde687.eml
+To: parent1@example.com
+Subject: Letní kurz je zrušen
+Content-Type: text/plain; charset=utf-8
+
+Letní kurz od 14. 12. 2026 se bohužel nekoná, přihlásilo se méně než 6 dětí.
+2 400 CZK za místo pro Sofie Letní vracíme na kartu, kterou jste platili.
+-- outbox/email/9c598981-039f-4fd9-afff-5adc643dce6f.eml
+To: parent1@example.com
+Subject: Letní kurz: místo je rezervované
+Content-Type: text/plain; charset=utf-8
+
+Sofie Letní má místo v letním kurzu od 5. 7. 2027 do 9. 7. 2027, každý den 9:00–12:00 v sále. Zaplatili jste 2 400 CZK kartou.
+Kurz se koná, když bude týden před začátkem přihlášeno aspoň 6 dětí. Jinak ho zrušíme a peníze vrátíme na kartu.

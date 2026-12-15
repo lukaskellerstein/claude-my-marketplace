@@ -1,0 +1,25 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: deploy/backup.sh, line: 78, why: "the nightly loop calls prune every pass although a successful backup already calls it at line 36" }
+      - { file: deploy/backup.sh, line: 26, why: "the loop variable service is not declared local here or in restore, unlike the other functions that declare their variables" }
+  solid:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "the job helper rewrites the internal structure of the backup CronJob spec (restart policy, command, labels), so it depends on the insides of that manifest" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "a whole JSON rewrite is packed into one long python -c line with one-letter names j, s and p" }
+      - { file: deploy/restore-k8s.sh, line: 16, why: "the shared failure message says the services are left stopped, which misleads when the job only lists backups and nothing was stopped" }
+      - { file: deploy/backup.sh, line: 13, why: "the function name on does not say that it runs a command with one database's connection settings; it needs its comment" }
+  simple:
+    level: 4
+    reasons:
+      - { file: deploy/backup.sh, line: 78, why: "a second pruning path in the nightly loop adds nothing needed beyond the prune after each backup" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: deploy/restore-k8s.sh, line: 12, why: "an inline Python program patches the generated Job JSON, an extra tool on the operator's machine where a Job manifest or kubectl's own patching would fit Kubernetes better" }

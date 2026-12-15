@@ -1,0 +1,5 @@
+--- a/web/src/pages/parent.tsx
++++ b/web/src/pages/parent.tsx
+@@ -49 +49 @@
+-          <ul>{open.map((a: any) => <li key={a.id}>{student(a.student_id)}: {name(a)} — {tr(`status.${a.status}`)}</li>)}</ul>
++          <ul>{open.slice(1).map((a: any) => <li key={a.id}>{student(a.student_id)}: {name(a)} — {tr(`status.${a.status}`)}</li>)}</ul>

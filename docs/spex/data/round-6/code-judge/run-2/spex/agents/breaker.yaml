@@ -1,0 +1,53 @@
+breaks:
+  - id: B01
+    new: "        select(Rental, RentalInstrument).limit(1)"
+    change: added a limit of one row
+    user_sees: a data download lists only the first instrument rental, even when there are more
+  - id: B02
+    new: "    if lesson.teacher_id == principal.id:"
+    change: turned the condition around
+    user_sees: a teacher gets not found when marking attendance for their own lesson
+  - id: B03
+    new: "      <Title order={6}>{t(props.title)}</Title>"
+    change: changed a constant
+    user_sees: every page heading shows as a very small heading
+  - id: B04
+    new: "            <Text fw={700}>{t('buildings.new')}</Text>"
+    change: changed a constant
+    user_sees: the form for a new room is labelled as a new building
+  - id: B05
+    new: "      void run(() => Promise.resolve())"
+    change: skipped a call
+    user_sees: confirming to close a staff account leaves the account open
+  - id: B06
+    new: "        pass"
+    change: skipped a call
+    user_sees: a payment that was set aside stays in the list of payments to sort
+  - id: B07
+    new: "        .order_by(Room.name, Building.name)"
+    change: changed the sort order
+    user_sees: the teacher's room choices are sorted by room name instead of by building
+  - id: B08
+    new: "        query = query.where(WeeklyLesson.id == weekly.id)"
+    change: turned the condition around
+    user_sees: a changed weekly lesson clashes with itself, and clashes with other weekly lessons are not noticed
+  - id: B09
+    new: ""
+    change: skipped a call
+    user_sees: a new instrument rental is not saved and is gone from the list afterwards
+  - id: B10
+    new: "def _unconfirmed(slot: WeeklyLesson, student_id: int) -> Busy:\n    return Busy(slot.teacher_id, 0, slot.start, slot.end, {student_id})"
+    change: returned early with a changed constant
+    user_sees: a room held for a place that waits for confirmation can be booked by another lesson
+  - id: S01
+    new: "    <Page title=\"nav.buildings\" error={error} notice={notice}>"
+    change: changed a constant
+    user_sees: the courses page is headed with the buildings title
+  - id: S02
+    new: "  [ -d \"$3\" ] || return 1"
+    change: changed a constant
+    user_sees: on the very first start no backup copy is ever made
+  - id: S04
+    new: "  if (year && lists && term === 1) {"
+    change: added a condition on a constant
+    user_sees: the timetable of the second term does not show

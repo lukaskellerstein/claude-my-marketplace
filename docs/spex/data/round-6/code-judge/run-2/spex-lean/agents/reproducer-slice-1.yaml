@@ -1,0 +1,9 @@
+findings:
+  - id: S1-3
+    shown: false
+    how: the 500 needs PostgreSQL to enforce String(10)/String(200); no Postgres or Docker daemon here and the product at 4716 is not running, SQLite accepts long values. The code has no max_length on size, condition or note, but that is a reading only.
+  - id: S1-5
+    shown: true
+    severity: P2
+    how: GET /rentals with 20 rentals and families takes 0.01 s, with 2000 takes 16.4 s (100x data, about 1600x time); 1000 takes 3.6 s; /instruments the same
+    evidence: evidence/defects/S1-5.txt

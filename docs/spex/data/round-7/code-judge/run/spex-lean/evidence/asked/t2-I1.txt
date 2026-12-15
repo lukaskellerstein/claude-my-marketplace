@@ -1,0 +1,19 @@
+repair flag on CE-01 200
+rent instrument in repair: (422, {'detail': 'in_repair'})
+rent good CE-02 to Kid3: (201, {'id': 'd622c22c-607f-4c3a-a0b4-95bcc8d79a05', 'instrument_id': '59662f16-beba-407c-a511-db6f021dceec', 'student_id': '8c3bae2e-47c6-403c-9a58-d84c95a92009', 'family_id': 'ac2e7b26-7083-4115-8c6d-bb394f546962', 'term_id': 'c2cdd577-1d37-41f2-8537-37620777349a', 'start_date': '2026-12-09', 'renewed_from_id': None, 'renewed': False, 'returned_on': None, 'return_good': None, 'return_note': '', 'deposit_returned_on': None, 'student': 'Kid3 Testovi', 'number': 'CE-02', 'kind': 'cello'})
+rent same again to Kid4: (422, {'detail': 'already_rented'})
+{"id": "d622c22c-607f-4c3a-a0b4-95bcc8d79a05", "instrument_id": "59662f16-beba-407c-a511-db6f021dceec", "student_id": "8c3bae2e-47c6-403c-9a58-d84c95a92009", "family_id": "ac2e7b26-7083-4115-8c6d-bb394f546962", "term_id": "c2cdd577-1d37-41f2-8537-37620777349a", "start_date": "2026-12-09", "renewed_from_id": null, "renewed": false, "returned_on": null, "return_good": null, "return_note": "", "depos
+rentals list: [{'id': 'd622c22c-607f-4c3a-a0b4-95bcc8d79a05', 'instrument_id': '59662f16-beba-407c-a511-db6f021dceec', 'student_id': '8c3bae2e-47c6-403c-9a58-d84c95a92009', 'family_id': 'ac2e7b26-7083-4115-8c6d-bb394f546962', 'term_id': 'c2cdd577-1d37-41f2-8537-37620777349a', 'start_date': '2026-12-09', 'renewed_from_id': None, 'renewed': False, 'returned_on': None, 'return_good': None, 'return_note': '', 'deposit_returned_on': None, 'student': 'Kid3 Testovi', 'number': 'CE-02', 'kind': 'cello'}]
+deposit before return: (422, {'detail': 'not_returned_in_good_condition'})
+return damaged? (good false)
+return good: (200, {'id': 'd622c22c-607f-4c3a-a0b4-95bcc8d79a05', 'instrument_id': '59662f16-beba-407c-a511-db6f021dceec', 'student_id': '8c3bae2e-47c6-403c-9a58-d84c95a92009', 'family_id': 'ac2e7b26-7083-4115-8c6d-bb394f546962', 'term_id': 'c2cdd577-1d37-41f2-8537-37620777349a', 'start_date': '2026-12-09', 'renewed_from_id': None, 'renewed': False, 'returned_on': '2026-12-09', 'return_good': True, 'return_note': 'v pořádku', 'deposit_returned_on': None, 'student': 'Kid3 Testovi', 'number': 'CE-02', 'kind': 'cello'})
+deposit returned: (200, {'id': 'd622c22c-607f-4c3a-a0b4-95bcc8d79a05', 'instrument_id': '59662f16-beba-407c-a511-db6f021dceec', 'student_id': '8c3bae2e-47c6-403c-9a58-d84c95a92009', 'family_id': 'ac2e7b26-7083-4115-8c6d-bb394f546962', 'term_id': 'c2cdd577-1d37-41f2-8537-37620777349a', 'start_date': '2026-12-09', 'renewed_from_id': None, 'renewed': False, 'returned_on': '2026-12-09', 'return_good': True, 'return_note': 'v pořádku', 'deposit_returned_on': '2026-12-09', 'student': 'Kid3 Testovi', 'number': 'CE-02', 'kind': 'cello'})
+second deposit: (422, {'detail': 'deposit_already_returned'})
+rent c3 201
+return damaged: 200
+deposit after damaged: (422, {'detail': 'not_returned_in_good_condition'})
+c3 now in repair? rent again: (422, {'detail': 'in_repair'})
+rent|900|Kid3 Testovi|CE-02
+deposit|2000|Kid3 Testovi|CE-02
+rent|900|Kid4 Testovi|CE-03
+deposit|2000|Kid4 Testovi|CE-03

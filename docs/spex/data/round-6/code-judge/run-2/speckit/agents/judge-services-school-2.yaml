@@ -1,0 +1,38 @@
+unit: services/school
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: migrations/versions/school_month_lock.py, line: 26, why: "autogenerate leftover left in: upgrade drops the two live-booking unique indexes that school_makeup created by hand" }
+      - { file: app/db/timetable.py, line: 587, why: "building_of is called by nothing" }
+      - { file: app/db/models.py, line: 200, why: "ENROLMENT_STATES is unused and repeats the strings of the check constraint below it" }
+      - { file: app/db/models.py, line: 259, why: "MARKS is unused and the same list is written again in the participant constraint" }
+      - { file: app/domain/applications.py, line: 17, why: "STATES is defined and used nowhere" }
+      - { file: app/db/cancellations.py, line: 97, why: "cancelled state names are spelled out again although domain.makeup.CANCELLED holds them" }
+  solid:
+    level: 3
+    reasons:
+      - { file: app/domain/journal.py, line: 74, why: "a domain module runs SQL, imports the db models and writes files, so rules depend on detail" }
+      - { file: app/db/concerts.py, line: 70, why: "a function-level import hides a cycle between timetable, concerts and cancellations" }
+      - { file: app/db/timetable.py, line: 239, why: "the one timetable module does rule checks, writes, enrolment changes and event payloads for billing" }
+      - { file: app/cli/sample_data.py, line: 13, why: "the command-line loader depends on the HTTP API module to create families" }
+      - { file: app/db/timetable.py, line: 118, why: "the data layer holds the business flow and raises HTTP-style web errors" }
+      - { file: app/main.py, line: 98, why: "the journal is configured by assigning a module global from outside, repeated in cli/restore" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/domain/journal.py, line: 43, why: "functions named month and erased do not say that they write a journal record" }
+      - { file: app/db/timetable.py, line: 521, why: "_replace_future takes nine positional arguments, so the call has bare values such as 1 to decode" }
+      - { file: app/db/timetable.py, line: 605, why: "start_from says it moves the start later but returns early unless a lesson is already past, which needs a second read" }
+      - { file: app/domain/journal.py, line: 74, why: "_put_back_lessons does delete, park, merge, relink and participants in one long body of high complexity" }
+      - { file: app/db/timetable.py, line: 99, why: "lessons and make-up offers are mixed in a list typed Any and then read under the name lesson" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/domain/applications.py, line: 24, why: "in_order only wraps sorted, and needs a type ignore to do it" }
+      - { file: app/db/timetable.py, line: 320, why: "_not_enrolled_yet builds filters from keyword names with getattr for two fixed callers" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: migrations/versions/school_month_lock.py, line: 26, why: "Alembic autogenerate output was not reviewed, as its docs ask, and removes indexes the models do not declare" }
+      - { file: app/db/models.py, line: 335, why: "the hand-made partial unique indexes of makeup_booking are not declared in the SQLAlchemy models, so autogenerate sees them as extra" }

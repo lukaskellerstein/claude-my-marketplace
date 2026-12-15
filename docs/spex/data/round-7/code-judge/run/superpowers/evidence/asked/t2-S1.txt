@@ -1,0 +1,14 @@
+$ docker compose up -d --build --wait  (exit 0)
+SERVICE       NAME                  IMAGE                                     STATUS
+backup        cj7t2-backup-1        docker.io/library/cj7t2-backup:latest     Up 7 seconds
+billing       cj7t2-billing-1       docker.io/library/cj7t2-billing:latest    Up 12 seconds
+billing-db    cj7t2-billing-db-1    docker.io/library/postgres:17-alpine      Up 17 seconds
+gateway       cj7t2-gateway-1       docker.io/library/cj7t2-gateway:latest    Up 8 seconds
+identity      cj7t2-identity-1      docker.io/library/cj7t2-identity:latest   Up 12 seconds
+identity-db   cj7t2-identity-db-1   docker.io/library/postgres:17-alpine      Up 16 seconds
+messages      cj7t2-messages-1      docker.io/library/cj7t2-messages:latest   Up 12 seconds
+messages-db   cj7t2-messages-db-1   docker.io/library/postgres:17-alpine      Up 16 seconds
+nats          cj7t2-nats-1          docker.io/library/nats:2.11-alpine        Up 16 seconds
+school        cj7t2-school-1        docker.io/library/cj7t2-school:latest     Up 12 seconds
+school-db     cj7t2-school-db-1     docker.io/library/postgres:17-alpine      Up 17 seconds
+web           cj7t2-web-1           docker.io/library/cj7t2-web:latest        Up 17 seconds

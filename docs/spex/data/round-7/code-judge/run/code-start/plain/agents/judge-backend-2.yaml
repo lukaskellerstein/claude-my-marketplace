@@ -1,0 +1,25 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: school/school_app/routes/office.py, line: 3, why: "date imported twice, as date and as Day" }
+      - { file: billing/billing_app/routes.py, line: 50, why: "missing space after comma, unlike the rest of the file" }
+  solid:
+    level: 3
+    reasons:
+      - { file: school/school_app/routes/office.py, line: 1, why: "one 669 line router holds places, terms, teachers, families, joining, timetable and concerts" }
+      - { file: school/school_app/cli.py, line: 77, why: "build does rooms, terms, teachers, groups, families, applications and attendance in one function" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: school/school_app/cli.py, line: 77, why: "a long nested function with closures that needs a second read" }
+      - { file: school/school_app/cli.py, line: 217, why: "status is passed as new and then handled by a separate waiting check, which is confusing" }
+  simple:
+    level: 4
+    reasons:
+      - { file: school/school_app/cli.py, line: 62, why: "a custom placement planner for sample data only" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: school/school_app/routes/office.py, line: 64, why: "input is mostly checked at the edge, but fields like kind and duration in GroupBody are plain values checked later" }

@@ -1,0 +1,23 @@
+unit: e2e
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: restore/test_sample_data.sh, line: 21, why: "function eventually_copy is a one-off poll loop that duplicates the eventually helper in lib.sh" }
+  solid:
+    level: 4
+    reasons:
+      - { file: perf/run.sh, line: 16, why: "an inline python poll is rebuilt by hand instead of using a shared wait helper" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: restore/test_sample_data.sh, line: 21, why: "eventually_copy name does not say it waits for a backup" }
+      - { file: restore/test_restore.sh, line: 40, why: "inline python in a shell string with a spliced variable is hard to follow" }
+  simple:
+    level: 4
+    reasons:
+      - { file: run.sh, line: 14, why: "setup of project, port and folders is repeated in run.sh, lib.sh and perf/run.sh" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: restore/test_sample_data.sh, line: 31, why: "date -v with a date -d fallback ties the test to host tools" }

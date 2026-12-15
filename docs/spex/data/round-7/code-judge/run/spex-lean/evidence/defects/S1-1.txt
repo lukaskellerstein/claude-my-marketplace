@@ -1,0 +1,6 @@
+Command: pytest of helper evidence/defects/h/test_s11.py (summer course booked, place held, NO card ever entered;
+unauthenticated visitor POSTs /public/summer/{booking_id}/finish {"answer":"success"})
+Output:
+finish response: {'status': 'paid'}
+bookings: [(True, 'paid', 3000)]
+Why wrong: cards.provider is hard-wired to FakeCardProvider (answer == "success"), so any visitor marks a 3000 CZK booking paid with no money.

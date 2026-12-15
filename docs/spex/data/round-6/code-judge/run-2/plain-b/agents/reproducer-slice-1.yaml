@@ -1,0 +1,31 @@
+findings:
+  - id: S1-1
+    shown: true
+    severity: P2
+    how: each family deleted loads all lesson rows; 10x lessons and 10x families (100x product) took 35x the time (0.028s to 0.979s), queries 35 to 350
+    evidence: evidence/defects/S1-1.txt
+  - id: S1-2
+    shown: true
+    severity: P2
+    how: invoice list with 1000 issued invoices runs 1003 queries, 100 gives 102
+    evidence: evidence/defects/S1-2.txt
+  - id: S1-3
+    shown: true
+    severity: P2
+    how: instrument list with 1000 rentals runs 1003 queries, one deposit query per rental
+    evidence: evidence/defects/S1-3.txt
+  - id: S1-4
+    shown: true
+    severity: P2
+    how: daily job runs 8 queries per family with an old invoice (4006 queries for 500)
+    evidence: evidence/defects/S1-4.txt
+  - id: S1-5
+    shown: true
+    severity: P2
+    how: a 700 char message makes import_statement raise DataError value too long varchar(700) and the valid rows are not stored either
+    evidence: evidence/defects/S1-5.txt
+  - id: S1-6
+    shown: true
+    severity: P2
+    how: closing 2026-05 and then 2026-5 both succeed and give two MonthClose rows for one month
+    evidence: evidence/defects/S1-6.txt

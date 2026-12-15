@@ -1,0 +1,19 @@
+unit: libs/common
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: songthrush_common/events.py, line: 109, why: "clear_stream repeats the connect options and connect-then-close wrapper already written in delete_stream at line 92" }
+      - { file: songthrush_common/db.py, line: 30, why: "an __all__ list only in this module, which also re-exports SQLAlchemy's Mapped, a style no other module follows" }
+  solid:
+    level: 4
+    reasons:
+      - { file: songthrush_common/outbox.py, line: 76, why: "the generic outbox also carries family export and erasure rules and knows the payload fields family_id and families, although the package says no domain rules live here" }
+      - { file: songthrush_common/app.py, line: 48, why: "the app factory module also queries pg_database for the backup tool's restore marker, a second job that couples it to ops/backup" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: songthrush_common/erasure.py, line: 37, why: "erased reads like a pure check but also takes an advisory lock held until the transaction ends" }
+      - { file: songthrush_common/events.py, line: 62, why: "the predicate named goes has to be decoded from the docstring; it means should_delete" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

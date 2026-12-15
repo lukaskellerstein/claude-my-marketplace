@@ -1,0 +1,49 @@
+breaks:
+  - id: B01
+    new: "  const body = (v: FormValues) => course ? {} : ({"
+    change: returned early with an empty body when editing
+    user_sees: editing a group course says saved but nothing changes
+  - id: B02
+    new: "    return (Invoice.status == \"issued\") & (Invoice.due_on < today - timedelta(days=BLOCK_DAYS))"
+    change: moved the limit by one
+    user_sees: an unpaid invoice shows as overdue and blocks the family one day late
+  - id: B03
+    new: "    sa.Column('status', sa.String(length=5), nullable=False),"
+    change: changed a constant
+    user_sees: on a new installation, opening the continuation of students into the next term fails with an error
+  - id: B04
+    new: "    pass"
+    change: skipped a call
+    user_sees: every identity command line command, such as create-director, crashes
+  - id: B05
+    new: "      <div className=\"table-wrap no-print\">"
+    change: changed a constant
+    user_sees: a printed invoice has no items and no total
+  - id: B06
+    new: "                <button type=\"button\" onClick={() => {}}>"
+    change: skipped a call
+    user_sees: the Print button on an invoice does nothing
+  - id: B08
+    new: "            Lesson.original_lesson_id == original.id, Lesson.cancelled_by.is_not(None))):"
+    change: turned a condition around
+    user_sees: a cancelled group lesson can be replaced more than once
+  - id: B09
+    new: "      <Field label=\"Pololetí\" hint=\"Např. 2026/27\">"
+    change: changed a constant
+    user_sees: the school year field of a term is labelled as the semester
+  - id: B10
+    new: "        <Field label=\"Učitel\">"
+    change: changed a constant
+    user_sees: the pupil choice in the concert programme is labelled as teacher
+  - id: S01
+    new: "        teacher = db.get(Teacher, data[\"id\"]) or Teacher(id=str(i))"
+    change: changed a constant
+    user_sees: with sample data, teacher accounts are not linked to their teacher records, so a teacher who signs in does not see their own lessons
+  - id: S03
+    new: "  const places = useGet<Places>('school/teacher/places')"
+    change: changed a constant
+    user_sees: the teacher availability page shows an error instead of the buildings and the editor
+  - id: S04
+    new: "    return first, date(year, number % 12 + 1, 1)"
+    change: removed the year carry
+    user_sees: the teacher pay overview for December shows no lessons

@@ -1,0 +1,114 @@
+{
+  "units": [
+    {
+      "path": ".",
+      "adapter": "generic",
+      "kind": "infra",
+      "stack": {
+        "language": "unknown",
+        "frameworks": [],
+        "data": [],
+        "dependencies": []
+      },
+      "codeLines": 0,
+      "testLines": 0,
+      "share": 0
+    },
+    {
+      "path": "backend",
+      "adapter": "python",
+      "kind": "api",
+      "stack": {
+        "language": "Python",
+        "frameworks": [
+          "fastapi"
+        ],
+        "data": [
+          "sqlalchemy",
+          "psycopg"
+        ],
+        "dependencies": [
+          "fastapi",
+          "uvicorn",
+          "sqlalchemy",
+          "psycopg"
+        ],
+        "runtime": "Python >=3.12,<3.13"
+      },
+      "codeLines": 1885,
+      "testLines": 1154,
+      "share": 0.3258426966292135
+    },
+    {
+      "path": "backend/st_school",
+      "adapter": "python",
+      "kind": "library",
+      "stack": {
+        "language": "Python",
+        "frameworks": [],
+        "data": [],
+        "dependencies": []
+      },
+      "codeLines": 2077,
+      "testLines": 0,
+      "share": 0.35903197925669833
+    },
+    {
+      "path": "gateway",
+      "adapter": "generic",
+      "kind": "infra",
+      "stack": {
+        "language": "unknown",
+        "frameworks": [],
+        "data": [],
+        "dependencies": []
+      },
+      "codeLines": 0,
+      "testLines": 0,
+      "share": 0
+    },
+    {
+      "path": "ops",
+      "adapter": "generic",
+      "kind": "unknown",
+      "stack": {
+        "language": ".sh",
+        "frameworks": [],
+        "data": [],
+        "dependencies": []
+      },
+      "codeLines": 243,
+      "testLines": 0,
+      "share": 0.042005185825410546
+    },
+    {
+      "path": "web",
+      "adapter": "node",
+      "kind": "ui",
+      "stack": {
+        "language": "TypeScript",
+        "frameworks": [
+          "react",
+          "react-dom"
+        ],
+        "data": [],
+        "dependencies": [
+          "react",
+          "react-dom",
+          "react-router-dom",
+          "@types/node",
+          "@types/react",
+          "@types/react-dom",
+          "@vitejs/plugin-react",
+          "typescript",
+          "vite",
+          "vitest"
+        ],
+        "runtime": "Node"
+      },
+      "codeLines": 1580,
+      "testLines": 30,
+      "share": 0.2731201382886776
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+findings:
+  - id: S2-1
+    shown: true
+    severity: P2
+    how: cancel a Tuesday lesson, then add a day off for that date; lesson stays cancelled, run_refunds after term end emits refund.due for 2026-09-08
+    evidence: evidence/defects/S2-1.txt
+  - id: S2-2
+    shown: true
+    severity: P2
+    how: after mark_left, a new application (status new) is added via the office path; erase_departed a year later deletes the family and emits family.erased
+    evidence: evidence/defects/S2-2.txt

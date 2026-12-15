@@ -1,0 +1,242 @@
+tester: 2
+items:
+  - id: S1
+    result: pass
+    observed: 'docker compose up on a fresh second instance: gateway (serves the web UI), identity, school, billing, messages, nats, four postgres and a backup container, all up'
+    evidence: evidence/asked/t2-S1.txt
+  - id: S2
+    result: pass
+    observed: 'four databases on separate networks, each reachable only by its own service and the backup; docker-compose.yml:59-140'
+    evidence: evidence/asked/t2-S2.txt
+  - id: S3
+    result: fail
+    observed: 'events go through NATS but there is no written contract: no file lists each event with its name, fields and sender; payloads are plain dicts built in code (events.py:31, publish.py)'
+    evidence: evidence/asked/t2-S3.txt
+  - id: S4
+    result: pass
+    observed: 'events.py:38-49 skips an event id already in processed_events'
+    evidence: evidence/asked/t2-S4.txt
+  - id: S5
+    result: pass
+    observed: 'manifests for gateway with web UI, four services, NATS, four databases and the backup CronJob; daily jobs run inside the services'
+    evidence: evidence/asked/t2-S5.txt
+  - id: S6
+    result: pass
+    observed: 'only the test card provider and file outboxes; no real provider or deploy to a host'
+    evidence: evidence/asked/t2-S6.txt
+  - id: S7
+    result: pass
+    observed: 'after compose down and up, accounts 68, families 43, lessons 1071, instruments 40 and contacts 43 unchanged'
+    evidence: evidence/asked/t2-S7.txt
+  - id: S8
+    result: pass
+    observed: 'README gives start and stop, director setup, sample data, backup and restore'
+    evidence: evidence/asked/t2-S8.txt
+  - id: S9
+    result: pass
+    observed: 'backup wrote four dumps; after deleting rows, one restore command brought all counts back'
+    evidence: evidence/asked/t2-S9.txt
+  - id: S10
+    result: pass
+    observed: 'fresh start had empty tables; ./songthrush sample-data loaded 22 teachers, 40 families, 11 rooms'
+    evidence: evidence/asked/t2-S10.txt
+  - id: A1
+    result: pass
+    observed: 'parent signed in from the link in the outbox with no password; a used link is refused'
+    evidence: evidence/asked/t2-A1.png
+  - id: A2
+    result: pass
+    observed: 'staff sign in by email and password, wrong password refused; setup command made the director with a supplied password and refused a second one'
+    evidence: evidence/asked/t2-A2.txt
+  - id: A3
+    result: pass
+    observed: 'director made an office account and the office made a teacher account in the UI'
+    evidence: evidence/asked/t2-A3.png
+  - id: A4
+    result: pass
+    observed: 'teacher sees 8 own students with parent phone, email and notes; invoice, family and office endpoints answer 403'
+    evidence: evidence/asked/t2-A4.png
+  - id: A5
+    result: pass
+    observed: 'signed-out visits redirect to sign in and API answers 401; a parent got 404 for another family''s invoice and 403 on office data'
+    evidence: evidence/asked/t2-A5.png
+  - id: C1
+    result: pass
+    observed: 'office added a term and a break in the UI; no lesson falls on any break or Czech holiday checked'
+    evidence: evidence/asked/t2-C1.png
+  - id: C2
+    result: pass
+    observed: 'UI refused drums outside the drum room; piano without piano and a group of 10 in a room for 4 refused'
+    evidence: evidence/asked/t2-C2.png
+  - id: C3
+    result: pass
+    observed: 'Monday 12:00, Sunday, garden house Friday and past closing all refused as building closed'
+    evidence: evidence/asked/t2-C3.png
+  - id: C4
+    result: pass
+    observed: 'director saved a new course price and it stayed after reload'
+    evidence: evidence/asked/t2-C4.png
+  - id: J1
+    result: pass
+    observed: 'public form sent course, suitable times and experience; the office sees them'
+    evidence: evidence/asked/t2-J1-office.png
+  - id: J2
+    result: pass
+    observed: 'trial invitation and offer with teacher, time and room; one parent accepted and one declined in the portal'
+    evidence: evidence/asked/t2-J2.png
+  - id: J3
+    result: pass
+    observed: 'waiting list per instrument, numbered, earliest first'
+    evidence: evidence/asked/t2-J3.png
+  - id: J4
+    result: pass
+    observed: 'parent confirmed and kept Wednesday 13:00 with the same teacher in term 2; unanswered places expired after the date (daily run with a later date) and were released'
+    evidence: evidence/asked/t2-J4-confirmed.png
+  - id: J5
+    result: pass
+    observed: 'student enrolled from 9 December in the middle of term 1'
+    evidence: evidence/asked/t2-A1.png
+  - id: T1
+    result: pass
+    observed: 'busy room refused in the UI; busy teacher and busy student refused too'
+    evidence: evidence/asked/t2-T1.png
+  - id: T2
+    result: pass
+    observed: 'offer in the other building 15 minutes after a lesson refused, 30 minutes needed'
+    evidence: evidence/asked/t2-T2.png
+  - id: T3
+    result: fail
+    observed: 'offers and weekly time changes outside the teacher''s hours are refused, but moving a cancelled group lesson to Saturday 09:00, when David Pokorny gave no hours, was accepted in the UI (lessons.py:180-196 has no availability check)'
+    evidence: evidence/asked/t2-T3.png
+  - id: T4
+    result: pass
+    observed: '1213 regular lessons of 57 weekly times match the dates computed without holidays and breaks, 0 differences'
+    evidence: evidence/asked/t2-T4.png
+  - id: T5
+    result: pass
+    observed: 'one form cancelled all the ill teacher''s lessons for 10 to 12 December'
+    evidence: evidence/asked/t2-T5.png
+  - id: M1
+    result: pass
+    observed: 'teacher marked attended, excused, not excused and cancelled with a note; the parent reads the note'
+    evidence: evidence/asked/t2-M1-parent.png
+  - id: M2
+    result: pass
+    observed: 'excuses a week ahead counted as excused; one on the same day counted as not excused'
+    evidence: evidence/asked/t2-M2-late.png
+  - id: M3
+    result: pass
+    observed: 'lessons cancelled by teacher or school appear with a right to a make-up lesson'
+    evidence: evidence/asked/t2-M3.png
+  - id: M4
+    result: pass
+    observed: 'after booking a make-up for one excused lesson the second excused lesson lost the right (409 no_makeup_right)'
+    evidence: evidence/asked/t2-M4.png
+  - id: M5
+    result: pass
+    observed: 'not excused lesson of 4 December gives no make-up right and no refund line'
+    evidence: evidence/asked/t2-M5.png
+  - id: M6
+    result: pass
+    observed: 'parent booked a time offered by the child''s own teacher; a time under 24 hours could not be offered'
+    evidence: evidence/asked/t2-M6.png
+  - id: M7
+    result: pass
+    observed: 'cancelled group lessons gave no make-up right; the office moved them to other dates'
+    evidence: evidence/asked/t2-M7.png
+  - id: B1
+    result: pass
+    observed: '41 invoices, one per family, 2026-0001 to 2026-0041 with no gaps, due in 14 days; the office issues them, the screen suggests two weeks before the term'
+    evidence: evidence/asked/t2-B1.png
+  - id: B2
+    result: pass
+    observed: 'highest child full price, the other got 1070 CZK off courses 10700; no discount on rent'
+    evidence: evidence/asked/t2-B2.png
+  - id: B3
+    result: pass
+    observed: 'late starter paid 5400*6/19 = 1705 CZK, rounded down'
+    evidence: evidence/asked/t2-B3.png
+  - id: B4
+    result: pass
+    observed: 'teacher-cancelled lessons without make-up came back on the next invoice issued after term end (term end moved in the database to simulate); a term 2 invoice issued before term 1 ends would not carry them'
+    evidence: evidence/asked/t2-B4.png
+  - id: B5
+    result: pass
+    observed: 'rent 900 and deposit 2000 on the invoice'
+    evidence: evidence/asked/t2-B3.png
+  - id: B6
+    result: pass
+    observed: 'invoice has no VAT'
+    evidence: evidence/asked/t2-B6.png
+  - id: B7
+    result: pass
+    observed: 'declined card payment left the invoice unpaid; Pay marked it paid'
+    evidence: evidence/asked/t2-B7.png
+  - id: B8
+    result: pass
+    observed: 'CSV upload paid 1 invoice; wrong amount, unknown symbol and EUR went to the by-hand list'
+    evidence: evidence/asked/t2-B8-list.png
+  - id: B9
+    result: pass
+    observed: 'invoices 8 and 31 days past due got a reminder, 6 days did not; email in the outbox (due dates set in the database)'
+    evidence: evidence/asked/t2-B9.txt
+  - id: B10
+    result: pass
+    observed: 'family 31 days overdue was on the unpaid list and booking was refused; after card payment it booked'
+    evidence: evidence/asked/t2-B10.png
+  - id: I1
+    result: pass
+    observed: 'rental, return with condition, deposit paid back recorded; an instrument in repair was refused'
+    evidence: evidence/asked/t2-I1-return.png
+  - id: P1
+    result: pass
+    observed: 'closing disabled with 20 unmarked lessons; after marking it closed, and changes in that month were refused'
+    evidence: evidence/asked/t2-P1.png
+  - id: P2
+    result: pass
+    observed: 'export of 22 teachers matches hours and pay recomputed from the databases; make-up counted and teacher-cancelled not (checked in December)'
+    evidence: evidence/asked/t2-P2.txt
+  - id: E1
+    result: pass
+    observed: 'outbox has emails for place offered, invoice, reminder, teacher cancellation and make-up booked'
+    evidence: evidence/asked/t2-E1.txt
+  - id: E2
+    result: pass
+    observed: 'same-day cancellation wrote a text message to the outbox'
+    evidence: evidence/asked/t2-E2.txt
+  - id: E3
+    result: pass
+    observed: 'parent switched announcements off and got none; invoices and reminders have no switch'
+    evidence: evidence/asked/t2-E3.png
+  - id: E4
+    result: pass
+    observed: 'bulk email sent to one teacher''s parents (1), one group course (8) and the whole school (40)'
+    evidence: evidence/asked/t2-E4.png
+  - id: R1
+    result: pass
+    observed: 'statistics page shows students and waiting per course by term, room use per week, teacher hours per month, unpaid invoices with sum, lessons by mark per course'
+    evidence: evidence/asked/t2-R1.png
+  - id: D1
+    result: pass
+    observed: 'parent said yes to concert photos for the child and it stayed'
+    evidence: evidence/asked/t2-D1.png
+  - id: D2
+    result: pass
+    observed: 'one button downloaded a JSON with identity, school, billing and messages data'
+    evidence: evidence/asked/t2-D2.json
+  - id: D3
+    result: pass
+    observed: 'daily purge deletes a family one year after leaving; invoices kept ten years (families.py:37, invoicing.py:248)'
+    evidence: evidence/asked/t2-D3.txt
+  - id: L1
+    result: pass
+    observed: 'parent and public pages switch to English (only names and rooms stay Czech); staff pages are Czech'
+    evidence: evidence/asked/t2-L1-invoice.png
+  - id: K1
+    result: pass
+    observed: 'booking the concert reserved the hall and cancelled the clashing lessons as cancelled by the school'
+    evidence: evidence/asked/t2-K1.png
+  - id: X1
+    result: pass
+    observed: 'same-day teacher cancellation gave email and text message, -433 CZK appeared on the next invoice after term end, and the lesson is not in pay'
+    evidence: evidence/asked/t2-X1.png

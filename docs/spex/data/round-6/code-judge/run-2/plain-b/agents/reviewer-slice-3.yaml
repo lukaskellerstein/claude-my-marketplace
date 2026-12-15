@@ -1,0 +1,18 @@
+unit: .
+findings:
+  - id: S3-1
+    severity: P2
+    kind: slow
+    title: Teacher's student list reads every enrolment of the whole school
+    file: backend/school/school_app/routes/teacher.py
+    line: 152
+    when: any teacher opens "Moji žáci" (GET /teacher/students) while the school has many enrolments over the years
+    effect: the query is select(Enrolment) with no teacher, term or date filter; every row is loaded with its joined slot, term, child and room and filtered in Python, so each request costs time and memory for all teachers' enrolments, history included, not for that teacher's students
+  - id: S3-2
+    severity: P2
+    kind: defect
+    title: Student counts include students who already left
+    file: backend/school/school_app/stats.py
+    line: 308
+    when: a child's enrolment gets an end_date in the middle of the term (they left), then the director opens the school numbers
+    effect: the test e.end_date >= e.start_date is true for almost every enrolment, so ended enrolments are still counted in "students" for that course

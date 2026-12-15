@@ -1,0 +1,8 @@
+command: backend/.venv/bin/python -m pytest /Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/spex-lean/evidence/defects/repro_slice2.py -s -k s2_1  (in-process test harness of the tree; helper file in evidence)
+output:
+../../../../../../../../../tmp/cjrepro ALL [('2026-10-05', '840', 'planned'), ('2026-09-26', '600', 'planned'), ('2026-10-03', '600', 'planned')]
+ILL STATUS 422 {"detail":"month_closed"}
+LESSONS [('2026-10-03', 'planned')]
+.
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+WHY WRONG: September closed, teacher ill 26 Sep-3 Oct: office gets 422 month_closed and the open-month lesson of 3 Oct stays planned; nothing was cancelled.

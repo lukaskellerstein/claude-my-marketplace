@@ -1,0 +1,28 @@
+$ scripts/check.sh --no-docker
+exit 1
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_007_next_term.NextTerm object at 0x1103956d0>, rule = 'room_busy'
+students = [2]
+changes = {'term': 2, 'teacher_id': '5b4c4427-e033-42bc-9e3a-04c4ffe7f647'}
+
+    def refused(self, rule, students=None, **changes):
+        response = self.plan(students, **changes)
+>       assert response.status_code in (409, 422), (rule, response.text)
+E       AssertionError: ('room_busy', '{"year":2030,"term":2,"weekday":0,"start":"15:00","teacher_id":"5b4c4427-e033-42bc-9e3a-04c4ffe7f647","...d":2,"length_minutes":45,"group_id":null,"id":3,"end":"15:45","students":[{"student_id":2,"starts_on":"2031-02-03"}]}')
+E       assert 201 in (409, 422)
+E        +  where 201 = <Response [201 Created]>.status_code
+
+tests/test_004_timetable.py:124: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /Users/lukaskellerstein/Projects/Github/lukaskellerstein/claude-my-marketplace/docs/spex/data/round-6/code-judge/run/spex/clean/backend/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_007_next_term.py::test_a2_a_confirmed_place_has_the_same_time_and_teacher_in_the_next_term - AssertionError: ('room_busy', '{"year":2030,"term":2,"weekday":0,"start":"15:00","teacher_id":"5b4c4427-e033-42bc-9e3a-04c4ffe7f647","...d":2,"length_minutes":45,"group_id":null,"id":3,"end":"15:45","students":[{"student_id":2,"starts_on":"2031-02-03"}]}')
+assert 201 in (409, 422)
+ +  where 201 = <Response [201 Created]>.status_code
+1 failed, 105 passed, 6 deselected, 1 warning in 44.14s
+

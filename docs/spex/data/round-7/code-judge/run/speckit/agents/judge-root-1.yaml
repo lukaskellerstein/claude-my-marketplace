@@ -1,0 +1,13 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: deploy/k8s/base/init.sh, line: 2, why: "comment refers to research notes R12 and R11 that the reader cannot see" }
+  solid: { level: 5, reasons: [] }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: deploy/k8s/base/init.sh, line: 10, why: "eval with a built variable name is hard to follow" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

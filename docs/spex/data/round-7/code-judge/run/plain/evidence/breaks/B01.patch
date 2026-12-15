@@ -1,0 +1,5 @@
+--- a/web/src/pages/office/School.tsx
++++ b/web/src/pages/office/School.tsx
+@@ -429 +429 @@
+-  const body = (v: FormValues) => ({
++  const body = (v: FormValues) => ({ name_cs: v.text('name_cs') }) || ({

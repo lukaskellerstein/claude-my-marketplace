@@ -1,0 +1,4 @@
+Harness: real components from the tree bundled in /Users/lukaskellerstein/.cache/spex-bench/round-7/judge/speckit/evidence/harness-s6 (fetch mocked, requests logged), driven in a browser.
+Steps: Summer, Edit course with teacher t1, room r1, price 1500; set teacher and room to blank, price empty; Save.
+PATCH body: {name_cs,name_en,description_cs,description_en,first_day,start,minutes,min_age,max_age,min_children,max_children} - no teacher_id, room_id, price keys.
+Why wrong: cleared fields are omitted from PATCH, so the old teacher, room and price remain; they cannot be cleared.

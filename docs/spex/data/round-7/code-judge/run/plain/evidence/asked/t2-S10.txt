@@ -1,0 +1,4 @@
+$ podman exec cj7plain-school-1 python -m school_app.cli sample-data   (on the running product that already has data)
+There is school data already; sample data was not loaded.
+rc=0
+Fresh start: clean/backups/2026-12-09_143042 is the backup made when the stack first started (before anything was loaded). Decompressing its four dumps (python zlib) gives ~35-130 bytes of row data each, with no 'rodina', 'ucitel01', 'reditel', 'Hlavní budova', 'individual-30' or invoice number in any of them: no sample data at start. Sample data was loaded later by the one command `./songthrush sample-data` (README), which now refuses: "There is school data already; sample data was not loaded."

@@ -1,0 +1,35 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: st_billing/api.py, line: 1, why: "datetime is imported as dt and never used" }
+      - { file: st_billing/api.py, line: 13, why: "LessonFact is imported and never used" }
+      - { file: st_identity/api.py, line: 5, why: "EmailStr is imported and never used" }
+      - { file: st_common/auth.py, line: 41, why: "signed_in is defined and no service uses it" }
+      - { file: st_messages/api.py, line: 17, why: "row() is a copy of the helper in st_billing/api.py, and _upsert is likewise written twice in the two handlers modules" }
+      - { file: st_messages/templates.py, line: 65, why: "the BANK_ACCOUNT default is repeated from st_billing/api.py, so the two can drift apart" }
+  solid:
+    level: 3
+    reasons:
+      - { file: st_billing/api.py, line: 173, why: "the refunds route runs its own join and builds the business view in the HTTP layer, as do the students and instruments routes" }
+      - { file: st_billing/api.py, line: 186, why: "refund_by_hand takes the lock, checks the status rules and changes the row inside the route" }
+      - { file: st_identity/api.py, line: 141, why: "the change route holds the account update rules and calls the private service._announce" }
+      - { file: st_billing/cards.py, line: 66, why: "the card module calls the private payments._settle, so it depends on the insides of another module" }
+      - { file: st_billing/payroll.py, line: 61, why: "payroll takes a general database lock that lives in the invoicing module" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: st_billing/invoicing.py, line: 57, why: "pending_lines builds course, discount, rent and deposit lines in one 54-line function with complexity 24" }
+      - { file: st_billing/invoicing.py, line: 98, why: "the chain and link walk over replaced rentals has no explanation and needs a second read" }
+      - { file: st_billing/invoicing.py, line: 139, why: "a walrus inside an and/or expression to get the student name must be decoded" }
+      - { file: st_messages/service.py, line: 51, why: "a function named text sends an SMS; the name does not say that" }
+      - { file: st_messages/templates.py, line: 10, why: "the whole message template table is named T" }
+      - { file: st_billing/payroll.py, line: 57, why: "dense one-line return with a nested sort; with one-letter names across modules, much of the code needs slow reading" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: st_billing/models.py, line: 129, why: "a money amount is stored as a String column in PostgreSQL instead of Numeric" }
+      - { file: st_billing/invoicing.py, line: 218, why: "money strings are summed through float and cut to int instead of using Decimal or a SQL sum" }
+      - { file: st_identity/api.py, line: 56, why: "email format is checked with a hand-written regex instead of the Pydantic email type" }

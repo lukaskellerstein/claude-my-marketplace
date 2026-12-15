@@ -1,0 +1,74 @@
+$ uvx ruff@0.17.6 check --isolated --select F,E9 --output-format json .
+exit 1
+[
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 32,
+      "row": 11
+    },
+    "filename": "/Users/lukaskellerstein/.cache/spex-bench/round-7/judge/plain/clean/backend/school/school_app/routes/office.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from st_common.auth import office_only",
+          "end_location": {
+            "column": 45,
+            "row": 11
+          },
+          "location": {
+            "column": 1,
+            "row": 11
+          }
+        }
+      ],
+      "message": "Remove unused import: `st_common.auth.User`"
+    },
+    "location": {
+      "column": 28,
+      "row": 11
+    },
+    "message": "`st_common.auth.User` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 11,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 33,
+      "row": 19
+    },
+    "filename": "/Users/lukaskellerstein/.cache/spex-bench/round-7/judge/plain/clean/backend/school/school_app/routes/office.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from .common import DB, Time, Weekday, lesson_view, lessons_between, slot_view, term_view",
+          "end_location": {
+            "column": 100,
+            "row": 19
+          },
+          "location": {
+            "column": 1,
+            "row": 19
+          }
+        }
+      ],
+      "message": "Remove unused import: `.common.MarkBody`"
+    },
+    "location": {
+      "column": 25,
+      "row": 19
+    },
+    "message": "`.common.MarkBody` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 19,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  }
+]

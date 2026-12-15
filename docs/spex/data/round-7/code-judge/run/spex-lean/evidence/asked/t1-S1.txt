@@ -1,0 +1,15 @@
+SERVICE       IMAGE                                         STATUS
+backup        docker.io/library/postgres:17-alpine          Up 41 seconds
+billing       docker.io/library/songthrush-backend:latest   Up 42 seconds
+billing-db    docker.io/library/postgres:17-alpine          Up 42 seconds
+gateway       docker.io/library/nginx:1.29-alpine           Up 35 seconds
+identity      docker.io/library/songthrush-backend:latest   Up 42 seconds
+identity-db   docker.io/library/postgres:17-alpine          Up 42 seconds
+messages      docker.io/library/songthrush-backend:latest   Up 42 seconds
+messages-db   docker.io/library/postgres:17-alpine          Up 42 seconds
+nats          docker.io/library/nats:2.11-alpine            Up 42 seconds
+school        docker.io/library/songthrush-backend:latest   Up 41 seconds
+school-db     docker.io/library/postgres:17-alpine          Up 42 seconds
+web           docker.io/library/cj7spex-lean-web:latest     Up 42 seconds
+
+exit 0

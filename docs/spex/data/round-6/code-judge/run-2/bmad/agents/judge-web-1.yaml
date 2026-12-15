@@ -1,0 +1,26 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/areas/buildings/BuildingsPage.tsx, line: 232, why: "a checkbox label written by hand although the shared Check component does exactly this" }
+      - { file: src/i18n/en.ts, line: 57, why: "accounts.save and accounts.cancel repeat common.save and common.cancel" }
+      - { file: src/areas/buildings/BuildingsPage.tsx, line: 69, why: "the rooms table borrows the accounts page key accounts.actions for its column header" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/areas/concerts/ConcertsPage.tsx, line: 10, why: "the general TextField lives in the joining feature folder, so unrelated areas depend on joining" }
+      - { file: src/areas/joining/ApplicationCard.tsx, line: 21, why: "the card module also loads the setup data and exports TeacherAndRoom, WeekdaySelect and useGroupLabel besides the card" }
+      - { file: src/areas/concerts/ConcertsPage.tsx, line: 30, why: "PlanForm serves both a new plan and an edit, with branches through state, preview, submit and rendering" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/areas/joining/ApplicationCard.tsx, line: 275, why: "the boolean named group means the application is for a group course, while a few lines above group means a group slot" }
+      - { file: src/areas/joining/ApplicationCard.tsx, line: 144, why: "teachers, rooms and instruments are mapped as x and i, which hides what is listed" }
+      - { file: src/areas/concerts/ConcertsPage.tsx, line: 41, why: "the value named empty holds the existing concert's data when editing" }
+      - { file: src/areas/billing/InstrumentsPage.tsx, line: 284, why: "the converter from form to request body is named data, which says nothing about what it does" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/areas/concerts/ConcertsPage.tsx, line: 129, why: "the array index is the React key of editable entries that can be removed from the middle, against React's own guidance" }

@@ -1,0 +1,64 @@
+{
+  "definitions": {
+    "dockerfiles": [
+      "gateway/Dockerfile",
+      "ops/backup/Dockerfile",
+      "services/billing/Dockerfile",
+      "services/identity/Dockerfile",
+      "services/messages/Dockerfile",
+      "services/school/Dockerfile"
+    ],
+    "compose": [
+      "compose.test.yaml",
+      "compose.yaml"
+    ],
+    "helm": [],
+    "k8s": [
+      "deploy/k8s/base/backup.yaml",
+      "deploy/k8s/base/billing.yaml",
+      "deploy/k8s/base/config.yaml",
+      "deploy/k8s/base/gateway.yaml",
+      "deploy/k8s/base/identity.yaml",
+      "deploy/k8s/base/kustomization.yaml",
+      "deploy/k8s/base/messages.yaml",
+      "deploy/k8s/base/nats.yaml",
+      "deploy/k8s/base/postgres.yaml",
+      "deploy/k8s/base/school.yaml",
+      "deploy/k8s/base/volumes.yaml",
+      "deploy/k8s/overlays/example/kustomization.yaml",
+      "deploy/k8s/overlays/example/secret.yaml"
+    ],
+    "terraform": [],
+    "host": [],
+    "ci": []
+  },
+  "checks": {
+    "ci": {
+      "status": "fail",
+      "score": 0,
+      "note": "no pipeline file"
+    },
+    "present": {
+      "status": "pass",
+      "score": 1,
+      "note": "gateway/Dockerfile, ops/backup/Dockerfile, services/billing/Dockerfile, services/identity/Dockerfile"
+    },
+    "builds": {
+      "status": "pass",
+      "score": 1,
+      "note": "gateway/Dockerfile, ops/backup/Dockerfile, services/billing/Dockerfile builds; no EXPOSE, so no answer to check"
+    },
+    "valid": {
+      "status": "pass",
+      "score": 1,
+      "note": "gateway/Dockerfile, ops/backup/Dockerfile, services/billing/Dockerfile, services/identity/Dockerfile, services/messages/Dockerfile, services/school/Dockerfile, compose.test.yaml, compose.yaml, 13 manifests pass"
+    },
+    "safe": {
+      "status": "fail",
+      "score": 0.3333333333333333,
+      "note": "missing: no secret, not root (compose.yaml:32, compose.yaml:33, compose.yaml:34)"
+    }
+  },
+  "engine": "docker",
+  "skipped": []
+}

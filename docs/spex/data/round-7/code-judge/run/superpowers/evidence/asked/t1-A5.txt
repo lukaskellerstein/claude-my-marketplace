@@ -1,0 +1,32 @@
+## A5 no sign-in
+GET /api/school/setup -> 401
+GET /api/school/families -> 401
+GET /api/school/stats -> 401
+GET /api/school/me -> 401
+GET /api/school/teacher/students -> 401
+GET /api/billing/me/invoices -> 401
+GET /api/billing/invoices -> 401
+GET /api/billing/payroll -> 401
+GET /api/messages/me/preferences -> 401
+GET /api/messages/log -> 401
+GET /api/identity/accounts -> 401
+GET /api/identity/export -> 401
+POST /api/school/lessons/x/cancel -> 401
+POST /api/billing/send -> 401
+POST /api/messages/bulk -> 401
+POST /api/billing/bank-import -> 401
+POST /api/school/me/makeups -> 401
+## office cannot make office account
+200 {"id":"44c4b119-f66d-5b40-8814-a996e580be59","email":"office1@example.com","name":"Kancelář Jana","role":"office","family_id":null,"language":"cs","active":true}
+403
+{"code":"not_allowed","params":{}}
+422
+{"code":"invalid","params":{"fields":"role"}}
+## teacher login
+200 {"id":"181a2a32-e45b-59cf-861f-1cd869e57e73","email":"teacher1@example.com","name":"Anna Dvořáková","role":"teacher","family_id":null,"language":"cs","active":true}
+## teacher hits office/billing
+teacher GET /api/school/families -> 403
+teacher GET /api/school/stats -> 403
+teacher GET /api/billing/invoices -> 403
+teacher GET /api/billing/payroll -> 403
+teacher GET /api/identity/accounts -> 403

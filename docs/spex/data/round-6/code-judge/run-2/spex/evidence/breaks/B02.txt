@@ -1,0 +1,28 @@
+$ scripts/check.sh --no-docker
+exit 1
+FAILED tests/test_013_teachers_pay.py::test_a3_a_month_closes_only_when_it_is_over_and_every_lesson_is_marked - AssertionError: assert 404 == 200
+ +  where 404 = <Response [404 Not Found]>.status_code
+ +    where <Response [404 Not Found]> = mark(<starlette.testclient.TestClient object at 0x11230fd90>, {'course': 'Housle', 'building': 'Hlavní', 'room': 'Obyčejná', 'id': 5, ...}, *[(1, 'attended', '')])
+FAILED tests/test_013_teachers_pay.py::test_a4_a_closed_month_never_changes - AssertionError: assert 404 == 200
+ +  where 404 = <Response [404 Not Found]>.status_code
+ +    where <Response [404 Not Found]> = mark(<starlette.testclient.TestClient object at 0x1124aecf0>, {'course': 'Housle', 'building': 'Hlavní', 'room': 'Obyčejná', 'id': 5, ...}, *[(1, 'attended', '')])
+FAILED tests/test_013_teachers_pay.py::test_a4_a_teacher_without_rates_gets_the_first_ones_set_and_keeps_them - AssertionError: assert 404 == 200
+ +  where 404 = <Response [404 Not Found]>.status_code
+ +    where <Response [404 Not Found]> = mark(<starlette.testclient.TestClient object at 0x1126452b0>, {'course': 'Housle', 'building': 'Hlavní', 'room': 'Obyčejná', 'id': 5, ...}, *[(1, 'attended', '')])
+FAILED tests/test_013_teachers_pay.py::test_a5_the_office_downloads_hours_and_pay_of_each_teacher_for_a_closed_month - AssertionError: assert 404 == 200
+ +  where 404 = <Response [404 Not Found]>.status_code
+ +    where <Response [404 Not Found]> = mark(<starlette.testclient.TestClient object at 0x1129098d0>, {'course': 'Housle', 'building': 'Hlavní', 'room': 'Obyčejná', 'id': 5, ...}, *[(1, 'attended', '')])
+FAILED tests/test_014_director_numbers.py::test_a3_the_hours_of_each_teacher_in_each_month_as_pay_counts_them - AssertionError: assert 404 == 200
+ +  where 404 = <Response [404 Not Found]>.status_code
+ +    where <Response [404 Not Found]> = mark(<starlette.testclient.TestClient object at 0x112b76cf0>, {'course': 'Housle', 'building': 'Hlavní', 'room': 'Obyčejná', 'id': 5, ...}, *[(1, 'attended', '')])
+FAILED tests/test_014_director_numbers.py::test_a5_for_each_course_how_many_lessons_had_each_outcome - AssertionError: assert 404 == 200
+ +  where 404 = <Response [404 Not Found]>.status_code
+ +    where <Response [404 Not Found]> = mark(<starlette.testclient.TestClient object at 0x111d0f3f0>, {'course': 'Housle', 'building': 'Hlavní', 'room': 'Obyčejná', 'id': 5, ...}, *[(1, 'attended', '')])
+FAILED tests/test_015_personal_data.py::test_a1_a_parent_downloads_all_data_that_all_services_keep_about_the_family - AssertionError: assert 404 == 200
+ +  where 404 = <Response [404 Not Found]>.status_code
+ +    where <Response [404 Not Found]> = mark(<starlette.testclient.TestClient object at 0x11303ba10>, {'id': 1, 'date': '2030-09-02', 'start': '15:00', 'end': '15:45', ...}, (1, 'attended', 'Hezky hrála.'))
+FAILED tests/test_015_personal_data.py::test_a4_one_year_after_leaving_the_data_is_deleted_and_invoices_stay_ten_years - AssertionError: assert 404 == 200
+ +  where 404 = <Response [404 Not Found]>.status_code
+ +    where <Response [404 Not Found]> = mark(<starlette.testclient.TestClient object at 0x113b31b70>, {'id': 1, 'date': '2030-09-02', 'start': '15:00', 'end': '15:45', ...}, (1, 'attended', 'Hezky hrála.'))
+16 failed, 90 passed, 6 deselected, 1 warning in 49.51s
+

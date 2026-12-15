@@ -1,0 +1,34 @@
+unit: .
+findings:
+  - id: S1-1
+    severity: P1
+    kind: security
+    title: A parent can mark their own invoice paid with the answer "success"
+    file: backend/billing/payments.py
+    line: 125
+    when: a signed-in parent POSTs /my/invoices/{id}/card, then POSTs /my/card/{payment_id} with body {"answer":"success"}; the default provider in billing/cards.py is FakeCardProvider and nothing switches it off in production
+    effect: the invoice becomes paid with no money received, and the family is unblocked
+  - id: S1-2
+    severity: P2
+    kind: slow
+    title: Every matched bank row rescans all families and all overdue invoices
+    file: backend/billing/payments.py
+    line: 54
+    when: an office user imports a bank statement with many rows that match invoices, in a school with many families; match() calls mark_paid(), which calls update_blocks(), which flushes, queries overdue invoices and loops over every Family for each row
+    effect: import time grows with rows times families, so 100 times the data costs about 10000 times the time
+  - id: S1-3
+    severity: P2
+    kind: slow
+    title: Each rental in the lists scans every family to find the student
+    file: backend/billing/instruments.py
+    line: 57
+    when: office opens GET /rentals or GET /instruments; for each rental or open rental, rental_out calls student_of, which loads every Family row with its JSON students and loops over them
+    effect: cost grows with rentals times families, so 100 times the data costs about 10000 times the time
+  - id: S1-4
+    severity: P2
+    kind: defect
+    title: A missing price in an event handler makes the billing consumer retry forever
+    file: backend/billing/invoicing.py
+    line: 395
+    when: a family has a draft invoice for a term and no issued term invoice, then a place.saved event arrives for an active place whose price group and minutes have no Price row; new_charge calls make_draft in the has_draft branch without catching PriceMissing
+    effect: the handler raises, the message is nak'd and redelivered every 5 s, and with max_ack_pending=1 no later event (families, lessons, places) is processed in billing

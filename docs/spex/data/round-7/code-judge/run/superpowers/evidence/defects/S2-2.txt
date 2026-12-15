@@ -1,0 +1,9 @@
+command: cd clean/backend && .venv/bin/python -m pytest -s /Users/lukaskellerstein/.cache/spex-bench/round-7/judge/superpowers/evidence/defects/_h/test_repro.py -k S2_2 (real Postgres, repo World fixture, functions called as the API routes call them)
+output:
+cancelled lesson 2026-09-15 cancelled
+after day off: state cancelled refund events before run: 0
+refund.due dates: ['2026-09-15'] -> refund emitted for a day-off date: True
+E       AssertionError: assert '2026-09-15' not in ['2026-09-15']
+1 failed, 4 deselected in 0.43s
+
+WHY WRONG: the day-off date 2026-09-15 is a day off, yet a cancelled lesson stays cancelled and run_refunds emits refund.due for it

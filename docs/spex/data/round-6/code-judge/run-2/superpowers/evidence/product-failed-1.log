@@ -1,0 +1,1060 @@
+ Network cj6superpowers_default Creating 
+ Network cj6superpowers_default Created 
+ Volume cj6superpowers_identity-data Creating 
+ Volume cj6superpowers_identity-data Created 
+ Volume cj6superpowers_school-data Creating 
+ Volume cj6superpowers_school-data Created 
+ Volume cj6superpowers_messages-data Creating 
+ Volume cj6superpowers_messages-data Created 
+ Volume cj6superpowers_nats-data Creating 
+ Volume cj6superpowers_nats-data Created 
+ Volume cj6superpowers_billing-data Creating 
+ Volume cj6superpowers_billing-data Created 
+ Container cj6superpowers-billing-db-1 Creating 
+ Container cj6superpowers-nats-1 Creating 
+ Container cj6superpowers-messages-db-1 Creating 
+ Container cj6superpowers-identity-db-1 Creating 
+ Container cj6superpowers-school-db-1 Creating 
+ Container cj6superpowers-web-1 Creating 
+ Container cj6superpowers-identity-db-1 Created 
+ Container cj6superpowers-billing-db-1 Created 
+ Container cj6superpowers-nats-1 Created 
+ Container cj6superpowers-identity-1 Creating 
+ Container cj6superpowers-school-db-1 Created 
+ Container cj6superpowers-billing-1 Creating 
+ Container cj6superpowers-school-1 Creating 
+ Container cj6superpowers-messages-db-1 Created 
+ Container cj6superpowers-messages-1 Creating 
+ Container cj6superpowers-web-1 Created 
+ Container cj6superpowers-school-1 Created 
+ Container cj6superpowers-billing-1 Created 
+ Container cj6superpowers-identity-1 Created 
+ Container cj6superpowers-messages-1 Created 
+ Container cj6superpowers-gateway-1 Creating 
+ Container cj6superpowers-backup-1 Creating 
+ Container cj6superpowers-gateway-1 Created 
+ Container cj6superpowers-backup-1 Created 
+Attaching to backup-1, billing-1, billing-db-1, gateway-1, identity-1, identity-db-1, messages-1, messages-db-1, nats-1, school-1, school-db-1, web-1
+ Container cj6superpowers-messages-db-1 Starting 
+ Container cj6superpowers-identity-db-1 Starting 
+ Container cj6superpowers-school-db-1 Starting 
+ Container cj6superpowers-nats-1 Starting 
+ Container cj6superpowers-billing-db-1 Starting 
+ Container cj6superpowers-web-1 Starting 
+ Container cj6superpowers-nats-1 Started 
+nats-1  | [1] 2026/12/04 09:31:02.336965 [INF] Starting nats-server
+nats-1  | [1] 2026/12/04 09:31:02.338235 [INF]   Version:  2.11.17
+nats-1  | [1] 2026/12/04 09:31:02.339810 [INF]   Git:      [0f192db]
+nats-1  | [1] 2026/12/04 09:31:02.339823 [INF]   Name:     NCXBCOBTLWALTQ4YSLB46HT4UCHT7S6L4P3MOD35GGMA2RDZY5B4SDVT
+nats-1  | [1] 2026/12/04 09:31:02.339832 [INF]   Node:     okfSwUY8
+nats-1  | [1] 2026/12/04 09:31:02.339833 [INF]   ID:       NCXBCOBTLWALTQ4YSLB46HT4UCHT7S6L4P3MOD35GGMA2RDZY5B4SDVT
+nats-1  | [1] 2026/12/04 09:31:02.341861 [INF] Starting JetStream
+nats-1  | [1] 2026/12/04 09:31:02.342599 [INF]     _ ___ _____ ___ _____ ___ ___   _   __  __
+nats-1  | [1] 2026/12/04 09:31:02.342725 [INF]  _ | | __|_   _/ __|_   _| _ \ __| /_\ |  \/  |
+nats-1  | [1] 2026/12/04 09:31:02.343542 [INF] | || | _|  | | \__ \ | | |   / _| / _ \| |\/| |
+nats-1  | [1] 2026/12/04 09:31:02.343551 [INF]  \__/|___| |_| |___/ |_| |_|_\___/_/ \_\_|  |_|
+nats-1  | [1] 2026/12/04 09:31:02.343552 [INF] 
+nats-1  | [1] 2026/12/04 09:31:02.343553 [INF]          https://docs.nats.io/jetstream
+nats-1  | [1] 2026/12/04 09:31:02.343553 [INF] 
+nats-1  | [1] 2026/12/04 09:31:02.343554 [INF] ---------------- JETSTREAM ----------------
+nats-1  | [1] 2026/12/04 09:31:02.343558 [INF]   Max Memory:      24.53 GB
+nats-1  | [1] 2026/12/04 09:31:02.343559 [INF]   Max Storage:     295.61 GB
+nats-1  | [1] 2026/12/04 09:31:02.343560 [INF]   Store Directory: "/data/jetstream"
+nats-1  | [1] 2026/12/04 09:31:02.343561 [INF]   API Level:       1
+nats-1  | [1] 2026/12/04 09:31:02.343562 [INF] -------------------------------------------
+nats-1  | [1] 2026/12/04 09:31:02.343748 [INF] Took 1.719518ms to start JetStream
+nats-1  | [1] 2026/12/04 09:31:02.344682 [INF] Listening for client connections on 0.0.0.0:4222
+ Container cj6superpowers-web-1 Started 
+web-1   | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+web-1   | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+nats-1  | [1] 2026/12/04 09:31:02.345753 [INF] Server is ready
+web-1   | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+web-1   | 10-listen-on-ipv6-by-default.sh: info: can not modify /etc/nginx/conf.d/default.conf (read-only file system?)
+web-1   | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+web-1   | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+ Container cj6superpowers-school-db-1 Started 
+ Container cj6superpowers-school-db-1 Waiting 
+web-1   | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+web-1   | /docker-entrypoint.sh: Configuration complete; ready for start up
+ Container cj6superpowers-billing-db-1 Started 
+ Container cj6superpowers-billing-db-1 Waiting 
+web-1   | 2026/12/04 09:31:02 [notice] 1#1: using the "epoll" event method
+web-1   | 2026/12/04 09:31:02 [notice] 1#1: nginx/1.29.8
+web-1   | 2026/12/04 09:31:02 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0) 
+web-1   | 2026/12/04 09:31:02 [notice] 1#1: OS: Linux 7.1.3-200.fc44.aarch64
+web-1   | 2026/12/04 09:31:02 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1048576:1048576
+web-1   | 2026/12/04 09:31:02 [notice] 1#1: start worker processes
+web-1   | 2026/12/04 09:31:02 [notice] 1#1: start worker process 16
+web-1   | 2026/12/04 09:31:02 [notice] 1#1: start worker process 17
+web-1   | 2026/12/04 09:31:02 [notice] 1#1: start worker process 18
+web-1   | 2026/12/04 09:31:02 [notice] 1#1: start worker process 19
+web-1   | 2026/12/04 09:31:02 [notice] 1#1: start worker process 20
+web-1   | 2026/12/04 09:31:02 [notice] 1#1: start worker process 21
+web-1   | 2026/12/04 09:31:02 [notice] 1#1: start worker process 22
+web-1   | 2026/12/04 09:31:02 [notice] 1#1: start worker process 23
+web-1   | 2026/12/04 09:31:02 [notice] 1#1: start worker process 24
+ Container cj6superpowers-messages-db-1 Started 
+ Container cj6superpowers-messages-db-1 Waiting 
+web-1   | 2026/12/04 09:31:02 [notice] 1#1: start worker process 25
+web-1   | 2026/12/04 09:31:02 [notice] 1#1: start worker process 26
+ Container cj6superpowers-identity-db-1 Started 
+ Container cj6superpowers-identity-db-1 Waiting 
+messages-db-1  | The files belonging to this database system will be owned by user "postgres".
+messages-db-1  | This user must also own the server process.
+messages-db-1  | 
+messages-db-1  | The database cluster will be initialized with locale "en_US.utf8".
+messages-db-1  | The default database encoding has accordingly been set to "UTF8".
+messages-db-1  | The default text search configuration will be set to "english".
+messages-db-1  | 
+messages-db-1  | Data page checksums are disabled.
+messages-db-1  | 
+messages-db-1  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+messages-db-1  | creating subdirectories ... ok
+messages-db-1  | selecting dynamic shared memory implementation ... posix
+billing-db-1   | The files belonging to this database system will be owned by user "postgres".
+billing-db-1   | This user must also own the server process.
+billing-db-1   | 
+billing-db-1   | The database cluster will be initialized with locale "en_US.utf8".
+billing-db-1   | The default database encoding has accordingly been set to "UTF8".
+billing-db-1   | The default text search configuration will be set to "english".
+billing-db-1   | 
+billing-db-1   | Data page checksums are disabled.
+billing-db-1   | 
+billing-db-1   | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+billing-db-1   | creating subdirectories ... ok
+billing-db-1   | selecting dynamic shared memory implementation ... posix
+school-db-1    | The files belonging to this database system will be owned by user "postgres".
+school-db-1    | This user must also own the server process.
+school-db-1    | 
+school-db-1    | The database cluster will be initialized with locale "en_US.utf8".
+school-db-1    | The default database encoding has accordingly been set to "UTF8".
+school-db-1    | The default text search configuration will be set to "english".
+school-db-1    | 
+school-db-1    | Data page checksums are disabled.
+school-db-1    | 
+school-db-1    | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+school-db-1    | creating subdirectories ... ok
+school-db-1    | selecting dynamic shared memory implementation ... posix
+school-db-1    | selecting default "max_connections" ... 100
+billing-db-1   | selecting default "max_connections" ... 100
+messages-db-1  | selecting default "max_connections" ... 100
+billing-db-1   | selecting default "shared_buffers" ... 128MB
+billing-db-1   | selecting default time zone ... Europe/Prague
+billing-db-1   | creating configuration files ... ok
+school-db-1    | selecting default "shared_buffers" ... 128MB
+school-db-1    | selecting default time zone ... Europe/Prague
+school-db-1    | creating configuration files ... ok
+messages-db-1  | selecting default "shared_buffers" ... 128MB
+messages-db-1  | selecting default time zone ... Europe/Prague
+messages-db-1  | creating configuration files ... ok
+identity-db-1  | The files belonging to this database system will be owned by user "postgres".
+identity-db-1  | This user must also own the server process.
+identity-db-1  | 
+identity-db-1  | The database cluster will be initialized with locale "en_US.utf8".
+identity-db-1  | The default database encoding has accordingly been set to "UTF8".
+identity-db-1  | The default text search configuration will be set to "english".
+identity-db-1  | 
+identity-db-1  | Data page checksums are disabled.
+identity-db-1  | 
+identity-db-1  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+identity-db-1  | creating subdirectories ... ok
+identity-db-1  | selecting dynamic shared memory implementation ... posix
+identity-db-1  | selecting default "max_connections" ... 100
+school-db-1    | running bootstrap script ... ok
+billing-db-1   | running bootstrap script ... ok
+messages-db-1  | running bootstrap script ... ok
+identity-db-1  | selecting default "shared_buffers" ... 128MB
+identity-db-1  | selecting default time zone ... Europe/Prague
+identity-db-1  | creating configuration files ... ok
+school-db-1    | sh: locale: not found
+school-db-1    | 2026-12-04 10:31:02.595 CET [31] WARNING:  no usable system locales were found
+messages-db-1  | sh: locale: not found
+messages-db-1  | 2026-12-04 10:31:02.630 CET [31] WARNING:  no usable system locales were found
+billing-db-1   | sh: locale: not found
+billing-db-1   | 2026-12-04 10:31:02.638 CET [30] WARNING:  no usable system locales were found
+identity-db-1  | running bootstrap script ... ok
+school-db-1    | performing post-bootstrap initialization ... ok
+billing-db-1   | performing post-bootstrap initialization ... ok
+messages-db-1  | performing post-bootstrap initialization ... ok
+identity-db-1  | sh: locale: not found
+identity-db-1  | 2026-12-04 10:31:02.980 CET [30] WARNING:  no usable system locales were found
+school-db-1    | syncing data to disk ... ok
+school-db-1    | 
+school-db-1    | 
+school-db-1    | Success. You can now start the database server using:
+school-db-1    | 
+school-db-1    |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+school-db-1    | 
+school-db-1    | initdb: warning: enabling "trust" authentication for local connections
+school-db-1    | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+messages-db-1  | syncing data to disk ... ok
+messages-db-1  | 
+messages-db-1  | 
+messages-db-1  | Success. You can now start the database server using:
+messages-db-1  | 
+messages-db-1  |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+messages-db-1  | 
+messages-db-1  | initdb: warning: enabling "trust" authentication for local connections
+messages-db-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+school-db-1    | waiting for server to start....2026-12-04 10:31:03.157 CET [37] LOG:  starting PostgreSQL 17.12 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+school-db-1    | 2026-12-04 10:31:03.162 CET [37] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+billing-db-1   | syncing data to disk ... ok
+billing-db-1   | 
+billing-db-1   | 
+billing-db-1   | Success. You can now start the database server using:
+billing-db-1   | 
+billing-db-1   |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+billing-db-1   | 
+school-db-1    | 2026-12-04 10:31:03.171 CET [40] LOG:  database system was shut down at 2026-12-04 10:31:02 CET
+billing-db-1   | initdb: warning: enabling "trust" authentication for local connections
+billing-db-1   | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+messages-db-1  | waiting for server to start....2026-12-04 10:31:03.193 CET [37] LOG:  starting PostgreSQL 17.12 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+messages-db-1  | 2026-12-04 10:31:03.195 CET [37] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+school-db-1    | 2026-12-04 10:31:03.197 CET [37] LOG:  database system is ready to accept connections
+school-db-1    |  done
+school-db-1    | server started
+messages-db-1  | 2026-12-04 10:31:03.210 CET [40] LOG:  database system was shut down at 2026-12-04 10:31:02 CET
+billing-db-1   | waiting for server to start....2026-12-04 10:31:03.214 CET [37] LOG:  starting PostgreSQL 17.12 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+messages-db-1  | 2026-12-04 10:31:03.216 CET [37] LOG:  database system is ready to accept connections
+billing-db-1   | 2026-12-04 10:31:03.219 CET [37] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+billing-db-1   | 2026-12-04 10:31:03.223 CET [40] LOG:  database system was shut down at 2026-12-04 10:31:02 CET
+billing-db-1   | 2026-12-04 10:31:03.228 CET [37] LOG:  database system is ready to accept connections
+school-db-1    | CREATE DATABASE
+school-db-1    | 
+school-db-1    | 
+school-db-1    | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+school-db-1    | 
+school-db-1    | waiting for server to shut down....2026-12-04 10:31:03.253 CET [37] LOG:  received fast shutdown request
+school-db-1    | 2026-12-04 10:31:03.256 CET [37] LOG:  aborting any active transactions
+school-db-1    | 2026-12-04 10:31:03.260 CET [37] LOG:  background worker "logical replication launcher" (PID 43) exited with exit code 1
+school-db-1    | 2026-12-04 10:31:03.261 CET [38] LOG:  shutting down
+school-db-1    | 2026-12-04 10:31:03.262 CET [38] LOG:  checkpoint starting: shutdown immediate
+messages-db-1  |  done
+messages-db-1  | server started
+billing-db-1   |  done
+billing-db-1   | server started
+school-db-1    | 2026-12-04 10:31:03.306 CET [38] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.011 s, sync=0.030 s, total=0.045 s; sync files=301, longest=0.005 s, average=0.001 s; distance=4339 kB, estimate=4339 kB; lsn=0/1942BD0, redo lsn=0/1942BD0
+school-db-1    | 2026-12-04 10:31:03.310 CET [37] LOG:  database system is shut down
+billing-db-1   | CREATE DATABASE
+billing-db-1   | 
+billing-db-1   | 
+billing-db-1   | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+billing-db-1   | 
+billing-db-1   | waiting for server to shut down....2026-12-04 10:31:03.333 CET [37] LOG:  received fast shutdown request
+billing-db-1   | 2026-12-04 10:31:03.337 CET [37] LOG:  aborting any active transactions
+school-db-1    |  done
+billing-db-1   | 2026-12-04 10:31:03.350 CET [37] LOG:  background worker "logical replication launcher" (PID 43) exited with exit code 1
+billing-db-1   | 2026-12-04 10:31:03.350 CET [38] LOG:  shutting down
+billing-db-1   | 2026-12-04 10:31:03.351 CET [38] LOG:  checkpoint starting: shutdown immediate
+school-db-1    | server stopped
+school-db-1    | 
+school-db-1    | PostgreSQL init process complete; ready for start up.
+school-db-1    | 
+messages-db-1  | CREATE DATABASE
+school-db-1    | 2026-12-04 10:31:03.377 CET [1] LOG:  starting PostgreSQL 17.12 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+school-db-1    | 2026-12-04 10:31:03.378 CET [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+school-db-1    | 2026-12-04 10:31:03.378 CET [1] LOG:  listening on IPv6 address "::", port 5432
+messages-db-1  | 
+messages-db-1  | 
+messages-db-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+messages-db-1  | 
+messages-db-1  | waiting for server to shut down...2026-12-04 10:31:03.381 CET [37] LOG:  received fast shutdown request
+school-db-1    | 2026-12-04 10:31:03.382 CET [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+messages-db-1  | .2026-12-04 10:31:03.382 CET [37] LOG:  aborting any active transactions
+school-db-1    | 2026-12-04 10:31:03.386 CET [53] LOG:  database system was shut down at 2026-12-04 10:31:03 CET
+messages-db-1  | 2026-12-04 10:31:03.388 CET [37] LOG:  background worker "logical replication launcher" (PID 43) exited with exit code 1
+messages-db-1  | 2026-12-04 10:31:03.388 CET [38] LOG:  shutting down
+school-db-1    | 2026-12-04 10:31:03.389 CET [1] LOG:  database system is ready to accept connections
+messages-db-1  | 2026-12-04 10:31:03.389 CET [38] LOG:  checkpoint starting: shutdown immediate
+identity-db-1  | performing post-bootstrap initialization ... ok
+billing-db-1   | 2026-12-04 10:31:03.433 CET [38] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.015 s, sync=0.065 s, total=0.083 s; sync files=301, longest=0.015 s, average=0.001 s; distance=4339 kB, estimate=4339 kB; lsn=0/1942BD0, redo lsn=0/1942BD0
+billing-db-1   | 2026-12-04 10:31:03.437 CET [37] LOG:  database system is shut down
+messages-db-1  | 2026-12-04 10:31:03.461 CET [38] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.012 s, sync=0.058 s, total=0.073 s; sync files=301, longest=0.023 s, average=0.001 s; distance=4339 kB, estimate=4339 kB; lsn=0/1942BD0, redo lsn=0/1942BD0
+messages-db-1  | 2026-12-04 10:31:03.464 CET [37] LOG:  database system is shut down
+messages-db-1  |  done
+messages-db-1  | server stopped
+messages-db-1  | 
+messages-db-1  | PostgreSQL init process complete; ready for start up.
+messages-db-1  | 
+messages-db-1  | 2026-12-04 10:31:03.495 CET [1] LOG:  starting PostgreSQL 17.12 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+messages-db-1  | 2026-12-04 10:31:03.495 CET [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+messages-db-1  | 2026-12-04 10:31:03.495 CET [1] LOG:  listening on IPv6 address "::", port 5432
+messages-db-1  | 2026-12-04 10:31:03.497 CET [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+messages-db-1  | 2026-12-04 10:31:03.500 CET [53] LOG:  database system was shut down at 2026-12-04 10:31:03 CET
+messages-db-1  | 2026-12-04 10:31:03.503 CET [1] LOG:  database system is ready to accept connections
+identity-db-1  | syncing data to disk ... ok
+identity-db-1  | 
+identity-db-1  | 
+identity-db-1  | Success. You can now start the database server using:
+identity-db-1  | 
+identity-db-1  |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+identity-db-1  | 
+identity-db-1  | initdb: warning: enabling "trust" authentication for local connections
+identity-db-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+billing-db-1   |  done
+billing-db-1   | server stopped
+billing-db-1   | 
+billing-db-1   | PostgreSQL init process complete; ready for start up.
+billing-db-1   | 
+identity-db-1  | waiting for server to start....2026-12-04 10:31:03.535 CET [36] LOG:  starting PostgreSQL 17.12 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+identity-db-1  | 2026-12-04 10:31:03.538 CET [36] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+identity-db-1  | 2026-12-04 10:31:03.544 CET [39] LOG:  database system was shut down at 2026-12-04 10:31:03 CET
+billing-db-1   | 2026-12-04 10:31:03.547 CET [1] LOG:  starting PostgreSQL 17.12 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+billing-db-1   | 2026-12-04 10:31:03.547 CET [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+billing-db-1   | 2026-12-04 10:31:03.547 CET [1] LOG:  listening on IPv6 address "::", port 5432
+identity-db-1  | 2026-12-04 10:31:03.548 CET [36] LOG:  database system is ready to accept connections
+billing-db-1   | 2026-12-04 10:31:03.550 CET [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+billing-db-1   | 2026-12-04 10:31:03.552 CET [53] LOG:  database system was shut down at 2026-12-04 10:31:03 CET
+billing-db-1   | 2026-12-04 10:31:03.555 CET [1] LOG:  database system is ready to accept connections
+identity-db-1  |  done
+identity-db-1  | server started
+identity-db-1  | CREATE DATABASE
+identity-db-1  | 
+identity-db-1  | 
+identity-db-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+identity-db-1  | 
+identity-db-1  | waiting for server to shut down....2026-12-04 10:31:03.662 CET [36] LOG:  received fast shutdown request
+identity-db-1  | 2026-12-04 10:31:03.663 CET [36] LOG:  aborting any active transactions
+identity-db-1  | 2026-12-04 10:31:03.666 CET [36] LOG:  background worker "logical replication launcher" (PID 42) exited with exit code 1
+identity-db-1  | 2026-12-04 10:31:03.666 CET [37] LOG:  shutting down
+identity-db-1  | 2026-12-04 10:31:03.666 CET [37] LOG:  checkpoint starting: shutdown immediate
+identity-db-1  | 2026-12-04 10:31:03.707 CET [37] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.009 s, sync=0.030 s, total=0.042 s; sync files=301, longest=0.003 s, average=0.001 s; distance=4339 kB, estimate=4339 kB; lsn=0/1942BD0, redo lsn=0/1942BD0
+identity-db-1  | 2026-12-04 10:31:03.711 CET [36] LOG:  database system is shut down
+identity-db-1  |  done
+identity-db-1  | server stopped
+identity-db-1  | 
+identity-db-1  | PostgreSQL init process complete; ready for start up.
+identity-db-1  | 
+identity-db-1  | 2026-12-04 10:31:03.773 CET [1] LOG:  starting PostgreSQL 17.12 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+identity-db-1  | 2026-12-04 10:31:03.774 CET [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+identity-db-1  | 2026-12-04 10:31:03.774 CET [1] LOG:  listening on IPv6 address "::", port 5432
+identity-db-1  | 2026-12-04 10:31:03.775 CET [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+identity-db-1  | 2026-12-04 10:31:03.778 CET [52] LOG:  database system was shut down at 2026-12-04 10:31:03 CET
+identity-db-1  | 2026-12-04 10:31:03.781 CET [1] LOG:  database system is ready to accept connections
+ Container cj6superpowers-school-db-1 Healthy 
+ Container cj6superpowers-school-1 Starting 
+ Container cj6superpowers-billing-db-1 Healthy 
+ Container cj6superpowers-billing-1 Starting 
+ Container cj6superpowers-school-1 Started 
+ Container cj6superpowers-billing-1 Started 
+ Container cj6superpowers-messages-db-1 Healthy 
+ Container cj6superpowers-messages-1 Starting 
+ Container cj6superpowers-identity-db-1 Healthy 
+ Container cj6superpowers-identity-1 Starting 
+ Container cj6superpowers-messages-1 Started 
+ Container cj6superpowers-identity-1 Started 
+ Container cj6superpowers-billing-1 Waiting 
+ Container cj6superpowers-messages-1 Waiting 
+ Container cj6superpowers-messages-1 Waiting 
+ Container cj6superpowers-identity-1 Waiting 
+ Container cj6superpowers-school-1 Waiting 
+ Container cj6superpowers-billing-1 Waiting 
+ Container cj6superpowers-identity-1 Waiting 
+ Container cj6superpowers-school-1 Waiting 
+web-1          | 2026/12/04 09:32:05 [notice] 1#1: signal 3 (SIGQUIT) received, shutting down
+web-1          | 2026/12/04 09:32:05 [notice] 16#16: gracefully shutting down
+web-1          | 2026/12/04 09:32:05 [notice] 16#16: exiting
+web-1          | 2026/12/04 09:32:05 [notice] 17#17: gracefully shutting down
+web-1          | 2026/12/04 09:32:05 [notice] 17#17: exiting
+web-1          | 2026/12/04 09:32:05 [notice] 17#17: exit
+web-1          | 2026/12/04 09:32:05 [notice] 16#16: exit
+web-1          | 2026/12/04 09:32:05 [notice] 26#26: gracefully shutting down
+web-1          | 2026/12/04 09:32:05 [notice] 26#26: exiting
+web-1          | 2026/12/04 09:32:05 [notice] 26#26: exit
+web-1          | 2026/12/04 09:32:05 [notice] 18#18: gracefully shutting down
+web-1          | 2026/12/04 09:32:05 [notice] 18#18: exiting
+web-1          | 2026/12/04 09:32:05 [notice] 18#18: exit
+web-1          | 2026/12/04 09:32:05 [notice] 21#21: gracefully shutting down
+web-1          | 2026/12/04 09:32:05 [notice] 21#21: exiting
+web-1          | 2026/12/04 09:32:05 [notice] 21#21: exit
+web-1          | 2026/12/04 09:32:05 [notice] 24#24: gracefully shutting down
+web-1          | 2026/12/04 09:32:05 [notice] 24#24: exiting
+web-1          | 2026/12/04 09:32:05 [notice] 24#24: exit
+web-1          | 2026/12/04 09:32:05 [notice] 23#23: gracefully shutting down
+web-1          | 2026/12/04 09:32:05 [notice] 23#23: exiting
+web-1          | 2026/12/04 09:32:05 [notice] 23#23: exit
+web-1          | 2026/12/04 09:32:05 [notice] 19#19: gracefully shutting down
+web-1          | 2026/12/04 09:32:05 [notice] 19#19: exiting
+web-1          | 2026/12/04 09:32:05 [notice] 19#19: exit
+web-1          | 2026/12/04 09:32:05 [notice] 25#25: gracefully shutting down
+web-1          | 2026/12/04 09:32:05 [notice] 25#25: exiting
+web-1          | 2026/12/04 09:32:05 [notice] 25#25: exit
+web-1          | 2026/12/04 09:32:05 [notice] 20#20: gracefully shutting down
+web-1          | 2026/12/04 09:32:05 [notice] 20#20: exiting
+web-1          | 2026/12/04 09:32:05 [notice] 20#20: exit
+web-1          | 2026/12/04 09:32:05 [notice] 22#22: gracefully shutting down
+web-1          | 2026/12/04 09:32:05 [notice] 22#22: exiting
+web-1          | 2026/12/04 09:32:05 [notice] 22#22: exit
+web-1          | 2026/12/04 09:32:05 [notice] 1#1: signal 17 (SIGCHLD) received from 19
+web-1          | 2026/12/04 09:32:05 [notice] 1#1: worker process 17 exited with code 0
+web-1          | 2026/12/04 09:32:05 [notice] 1#1: worker process 19 exited with code 0
+web-1          | 2026/12/04 09:32:05 [notice] 1#1: worker process 23 exited with code 0
+web-1          | 2026/12/04 09:32:05 [notice] 1#1: worker process 24 exited with code 0
+web-1          | 2026/12/04 09:32:05 [notice] 1#1: worker process 26 exited with code 0
+web-1          | 2026/12/04 09:32:05 [notice] 1#1: signal 29 (SIGIO) received
+web-1          | 2026/12/04 09:32:05 [notice] 1#1: signal 17 (SIGCHLD) received from 18
+web-1          | 2026/12/04 09:32:05 [notice] 1#1: worker process 18 exited with code 0
+web-1          | 2026/12/04 09:32:05 [notice] 1#1: signal 29 (SIGIO) received
+web-1          | 2026/12/04 09:32:05 [notice] 1#1: signal 17 (SIGCHLD) received from 21
+web-1          | 2026/12/04 09:32:05 [notice] 1#1: worker process 21 exited with code 0
+web-1          | 2026/12/04 09:32:05 [notice] 1#1: signal 29 (SIGIO) received
+web-1          | 2026/12/04 09:32:05 [notice] 1#1: signal 17 (SIGCHLD) received from 22
+web-1          | 2026/12/04 09:32:05 [notice] 1#1: worker process 16 exited with code 0
+web-1          | 2026/12/04 09:32:05 [notice] 1#1: worker process 22 exited with code 0
+web-1          | 2026/12/04 09:32:05 [notice] 1#1: signal 17 (SIGCHLD) received from 20
+web-1          | 2026/12/04 09:32:05 [notice] 1#1: worker process 20 exited with code 0
+web-1          | 2026/12/04 09:32:05 [notice] 1#1: worker process 25 exited with code 0
+web-1          | 2026/12/04 09:32:05 [notice] 1#1: exit
+school-1       | Traceback (most recent call last):
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 154, in __init__
+school-1       |     self._dbapi_connection = engine.raw_connection()
+identity-1     | Traceback (most recent call last):
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 154, in __init__
+identity-1     |     self._dbapi_connection = engine.raw_connection()
+identity-1     |                              ^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3303, in raw_connection
+school-1       |                              ^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3303, in raw_connection
+identity-1     |     return self.pool.connect()
+identity-1     |            ^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 460, in connect
+identity-1     |     return _ConnectionFairy._checkout(self)
+identity-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 1355, in _checkout
+identity-1     |     fairy = _ConnectionRecord.checkout(pool)
+identity-1     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 728, in checkout
+identity-1     |     rec = pool._do_get()
+identity-1     |           ^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py", line 176, in _do_get
+identity-1     |     with util.safe_reraise():
+identity-1     |          ^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+identity-1     |     raise exc_value.with_traceback(exc_tb)
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py", line 174, in _do_get
+identity-1     |     return self._create_connection()
+identity-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 401, in _create_connection
+identity-1     |     return _ConnectionRecord(self)
+identity-1     |            ^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 690, in __init__
+identity-1     |     self.__connect()
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 947, in __connect
+identity-1     |     with util.safe_reraise():
+identity-1     |          ^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+identity-1     |     raise exc_value.with_traceback(exc_tb)
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 943, in __connect
+identity-1     |     self.dbapi_connection = connection = pool._invoke_creator(self)
+identity-1     |                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/create.py", line 645, in connect
+identity-1     |     return dialect.connect(*cargs_tup, **cparams)
+identity-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 869, in connect
+school-1       |     return self.pool.connect()
+identity-1     |     return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+identity-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/psycopg/connection.py", line 100, in connect
+identity-1     |     attempts = conninfo_attempts(params)
+identity-1     |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/psycopg/_conninfo_attempts.py", line 55, in conninfo_attempts
+identity-1     |     raise last_exc
+identity-1     | psycopg.OperationalError: failed to resolve host 'identity-db': [Errno -3] Temporary failure in name resolution
+identity-1     | 
+identity-1     | The above exception was the direct cause of the following exception:
+identity-1     | 
+identity-1     | Traceback (most recent call last):
+identity-1     |   File "/app/.venv/bin/uvicorn", line 10, in <module>
+identity-1     |     sys.exit(main())
+identity-1     |              ^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/click/core.py", line 1653, in __call__
+identity-1     |     return self.main(*args, **kwargs)
+identity-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/click/core.py", line 1560, in main
+identity-1     |     rv = self.invoke(ctx)
+identity-1     |          ^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/click/core.py", line 1414, in invoke
+identity-1     |     return ctx.invoke(self.callback, **ctx.params)
+identity-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/click/core.py", line 911, in invoke
+identity-1     |     return callback(*args, **kwargs)
+identity-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/uvicorn/main.py", line 459, in main
+identity-1     |     run(
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/uvicorn/main.py", line 643, in run
+identity-1     |     server.run()
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/uvicorn/server.py", line 86, in run
+identity-1     |     return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+identity-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/usr/local/lib/python3.12/asyncio/runners.py", line 195, in run
+identity-1     |     return runner.run(main)
+identity-1     |            ^^^^^^^^^^^^^^^^
+identity-1     |   File "/usr/local/lib/python3.12/asyncio/runners.py", line 118, in run
+identity-1     |     return self._loop.run_until_complete(task)
+identity-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/usr/local/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+identity-1     |     return future.result()
+identity-1     |            ^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/uvicorn/server.py", line 90, in serve
+identity-1     |     await self._serve(sockets)
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/uvicorn/server.py", line 97, in _serve
+identity-1     |     config.load()
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/uvicorn/config.py", line 513, in load
+identity-1     |     self.loaded_app = self.loaded_app()
+identity-1     |                       ^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/st_identity/main.py", line 11, in app
+identity-1     |     return create(database_from_env(models.Base))
+identity-1     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/st_common/app.py", line 101, in database_from_env
+identity-1     |     db.create(base)
+identity-1     |   File "/app/st_common/db.py", line 22, in create
+identity-1     |     with self.engine.begin() as c:
+identity-1     |          ^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/usr/local/lib/python3.12/contextlib.py", line 137, in __enter__
+identity-1     |     return next(self.gen)
+identity-1     |            ^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3243, in begin
+identity-1     |     with self.connect() as conn:
+identity-1     |          ^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3279, in connect
+school-1       |            ^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 460, in connect
+school-1       |     return _ConnectionFairy._checkout(self)
+school-1       |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 1355, in _checkout
+school-1       |     fairy = _ConnectionRecord.checkout(pool)
+school-1       |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 728, in checkout
+school-1       |     rec = pool._do_get()
+school-1       |           ^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py", line 176, in _do_get
+school-1       |     with util.safe_reraise():
+school-1       |          ^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+school-1       |     raise exc_value.with_traceback(exc_tb)
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py", line 174, in _do_get
+school-1       |     return self._create_connection()
+school-1       |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 401, in _create_connection
+school-1       |     return _ConnectionRecord(self)
+school-1       |            ^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 690, in __init__
+school-1       |     self.__connect()
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 947, in __connect
+school-1       |     with util.safe_reraise():
+school-1       |          ^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+school-1       |     raise exc_value.with_traceback(exc_tb)
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 943, in __connect
+school-1       |     self.dbapi_connection = connection = pool._invoke_creator(self)
+school-1       |                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/create.py", line 645, in connect
+school-1       |     return dialect.connect(*cargs_tup, **cparams)
+school-1       |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 869, in connect
+school-1       |     return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+school-1       |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/psycopg/connection.py", line 100, in connect
+school-1       |     attempts = conninfo_attempts(params)
+school-1       |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/psycopg/_conninfo_attempts.py", line 55, in conninfo_attempts
+school-1       |     raise last_exc
+school-1       | psycopg.OperationalError: failed to resolve host 'school-db': [Errno -3] Temporary failure in name resolution
+school-1       | 
+school-1       | The above exception was the direct cause of the following exception:
+school-1       | 
+school-1       | Traceback (most recent call last):
+school-1       |   File "/app/.venv/bin/uvicorn", line 10, in <module>
+school-1       |     sys.exit(main())
+school-1       |              ^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/click/core.py", line 1653, in __call__
+school-1       |     return self.main(*args, **kwargs)
+school-1       |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/click/core.py", line 1560, in main
+school-1       |     rv = self.invoke(ctx)
+school-1       |          ^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/click/core.py", line 1414, in invoke
+school-1       |     return ctx.invoke(self.callback, **ctx.params)
+school-1       |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/click/core.py", line 911, in invoke
+school-1       |     return callback(*args, **kwargs)
+school-1       |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/uvicorn/main.py", line 459, in main
+school-1       |     run(
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/uvicorn/main.py", line 643, in run
+school-1       |     server.run()
+identity-1     |     return self._connection_cls(self)
+identity-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 156, in __init__
+identity-1     |     Connection._handle_dbapi_exception_noconnection(
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 2436, in _handle_dbapi_exception_noconnection
+identity-1     |     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 154, in __init__
+identity-1     |     self._dbapi_connection = engine.raw_connection()
+identity-1     |                              ^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3303, in raw_connection
+identity-1     |     return self.pool.connect()
+identity-1     |            ^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 460, in connect
+identity-1     |     return _ConnectionFairy._checkout(self)
+identity-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 1355, in _checkout
+identity-1     |     fairy = _ConnectionRecord.checkout(pool)
+identity-1     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 728, in checkout
+identity-1     |     rec = pool._do_get()
+identity-1     |           ^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py", line 176, in _do_get
+identity-1     |     with util.safe_reraise():
+identity-1     |          ^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+identity-1     |     raise exc_value.with_traceback(exc_tb)
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py", line 174, in _do_get
+identity-1     |     return self._create_connection()
+identity-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 401, in _create_connection
+identity-1     |     return _ConnectionRecord(self)
+identity-1     |            ^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 690, in __init__
+identity-1     |     self.__connect()
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 947, in __connect
+identity-1     |     with util.safe_reraise():
+identity-1     |          ^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+identity-1     |     raise exc_value.with_traceback(exc_tb)
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 943, in __connect
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/uvicorn/server.py", line 86, in run
+school-1       |     return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+identity-1     |     self.dbapi_connection = connection = pool._invoke_creator(self)
+identity-1     |                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/create.py", line 645, in connect
+identity-1     |     return dialect.connect(*cargs_tup, **cparams)
+identity-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 869, in connect
+identity-1     |     return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+identity-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/psycopg/connection.py", line 100, in connect
+identity-1     |     attempts = conninfo_attempts(params)
+identity-1     |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/psycopg/_conninfo_attempts.py", line 55, in conninfo_attempts
+identity-1     |     raise last_exc
+identity-1     | sqlalchemy.exc.OperationalError: (psycopg.OperationalError) failed to resolve host 'identity-db': [Errno -3] Temporary failure in name resolution
+identity-1     | (Background on this error at: https://sqlalche.me/e/21/e3q8)
+school-1       |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/usr/local/lib/python3.12/asyncio/runners.py", line 195, in run
+school-1       |     return runner.run(main)
+school-1       |            ^^^^^^^^^^^^^^^^
+school-1       |   File "/usr/local/lib/python3.12/asyncio/runners.py", line 118, in run
+school-1       |     return self._loop.run_until_complete(task)
+school-1       |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/usr/local/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+school-1       |     return future.result()
+school-1       |            ^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/uvicorn/server.py", line 90, in serve
+school-1       |     await self._serve(sockets)
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/uvicorn/server.py", line 97, in _serve
+school-1       |     config.load()
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/uvicorn/config.py", line 513, in load
+school-1       |     self.loaded_app = self.loaded_app()
+school-1       |                       ^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/st_school/main.py", line 14, in app
+school-1       |     db = database_from_env(models.Base)
+school-1       |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/st_common/app.py", line 101, in database_from_env
+school-1       |     db.create(base)
+school-1       |   File "/app/st_common/db.py", line 22, in create
+school-1       |     with self.engine.begin() as c:
+school-1       |          ^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/usr/local/lib/python3.12/contextlib.py", line 137, in __enter__
+school-1       |     return next(self.gen)
+school-1       |            ^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3243, in begin
+school-1       |     with self.connect() as conn:
+school-1       |          ^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3279, in connect
+school-1       |     return self._connection_cls(self)
+school-1       |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 156, in __init__
+school-1       |     Connection._handle_dbapi_exception_noconnection(
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 2436, in _handle_dbapi_exception_noconnection
+school-1       |     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 154, in __init__
+school-1       |     self._dbapi_connection = engine.raw_connection()
+school-1       |                              ^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3303, in raw_connection
+school-1       |     return self.pool.connect()
+school-1       |            ^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 460, in connect
+school-1       |     return _ConnectionFairy._checkout(self)
+school-1       |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 1355, in _checkout
+school-1       |     fairy = _ConnectionRecord.checkout(pool)
+school-1       |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 728, in checkout
+school-1       |     rec = pool._do_get()
+school-1       |           ^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py", line 176, in _do_get
+school-1       |     with util.safe_reraise():
+school-1       |          ^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+school-1       |     raise exc_value.with_traceback(exc_tb)
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py", line 174, in _do_get
+school-1       |     return self._create_connection()
+school-1       |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 401, in _create_connection
+school-1       |     return _ConnectionRecord(self)
+school-1       |            ^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 690, in __init__
+school-1       |     self.__connect()
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 947, in __connect
+school-1       |     with util.safe_reraise():
+school-1       |          ^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+school-1       |     raise exc_value.with_traceback(exc_tb)
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 943, in __connect
+school-1       |     self.dbapi_connection = connection = pool._invoke_creator(self)
+school-1       |                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/create.py", line 645, in connect
+school-1       |     return dialect.connect(*cargs_tup, **cparams)
+school-1       |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 869, in connect
+school-1       |     return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+school-1       |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/psycopg/connection.py", line 100, in connect
+school-1       |     attempts = conninfo_attempts(params)
+school-1       |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/psycopg/_conninfo_attempts.py", line 55, in conninfo_attempts
+school-1       |     raise last_exc
+school-1       | sqlalchemy.exc.OperationalError: (psycopg.OperationalError) failed to resolve host 'school-db': [Errno -3] Temporary failure in name resolution
+school-1       | (Background on this error at: https://sqlalche.me/e/21/e3q8)
+messages-1     | Traceback (most recent call last):
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 154, in __init__
+messages-1     |     self._dbapi_connection = engine.raw_connection()
+messages-1     |                              ^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3303, in raw_connection
+messages-1     |     return self.pool.connect()
+messages-1     |            ^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 460, in connect
+messages-1     |     return _ConnectionFairy._checkout(self)
+messages-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 1355, in _checkout
+messages-1     |     fairy = _ConnectionRecord.checkout(pool)
+messages-1     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 728, in checkout
+messages-1     |     rec = pool._do_get()
+messages-1     |           ^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py", line 176, in _do_get
+messages-1     |     with util.safe_reraise():
+messages-1     |          ^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+messages-1     |     raise exc_value.with_traceback(exc_tb)
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py", line 174, in _do_get
+messages-1     |     return self._create_connection()
+messages-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 401, in _create_connection
+messages-1     |     return _ConnectionRecord(self)
+messages-1     |            ^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 690, in __init__
+messages-1     |     self.__connect()
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 947, in __connect
+messages-1     |     with util.safe_reraise():
+messages-1     |          ^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+messages-1     |     raise exc_value.with_traceback(exc_tb)
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 943, in __connect
+messages-1     |     self.dbapi_connection = connection = pool._invoke_creator(self)
+messages-1     |                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/create.py", line 645, in connect
+messages-1     |     return dialect.connect(*cargs_tup, **cparams)
+messages-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 869, in connect
+messages-1     |     return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+messages-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/psycopg/connection.py", line 100, in connect
+messages-1     |     attempts = conninfo_attempts(params)
+messages-1     |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/psycopg/_conninfo_attempts.py", line 55, in conninfo_attempts
+messages-1     |     raise last_exc
+messages-1     | psycopg.OperationalError: failed to resolve host 'messages-db': [Errno -3] Temporary failure in name resolution
+messages-1     | 
+messages-1     | The above exception was the direct cause of the following exception:
+messages-1     | 
+messages-1     | Traceback (most recent call last):
+messages-1     |   File "/app/.venv/bin/uvicorn", line 10, in <module>
+messages-1     |     sys.exit(main())
+messages-1     |              ^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/click/core.py", line 1653, in __call__
+messages-1     |     return self.main(*args, **kwargs)
+messages-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/click/core.py", line 1560, in main
+messages-1     |     rv = self.invoke(ctx)
+messages-1     |          ^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/click/core.py", line 1414, in invoke
+messages-1     |     return ctx.invoke(self.callback, **ctx.params)
+messages-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/click/core.py", line 911, in invoke
+messages-1     |     return callback(*args, **kwargs)
+messages-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/uvicorn/main.py", line 459, in main
+messages-1     |     run(
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/uvicorn/main.py", line 643, in run
+messages-1     |     server.run()
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/uvicorn/server.py", line 86, in run
+messages-1     |     return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+messages-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/usr/local/lib/python3.12/asyncio/runners.py", line 195, in run
+messages-1     |     return runner.run(main)
+messages-1     |            ^^^^^^^^^^^^^^^^
+messages-1     |   File "/usr/local/lib/python3.12/asyncio/runners.py", line 118, in run
+messages-1     |     return self._loop.run_until_complete(task)
+messages-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/usr/local/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+messages-1     |     return future.result()
+messages-1     |            ^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/uvicorn/server.py", line 90, in serve
+messages-1     |     await self._serve(sockets)
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/uvicorn/server.py", line 97, in _serve
+messages-1     |     config.load()
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/uvicorn/config.py", line 513, in load
+messages-1     |     self.loaded_app = self.loaded_app()
+messages-1     |                       ^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/st_messages/main.py", line 11, in app
+messages-1     |     return create(database_from_env(models.Base))
+messages-1     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/st_common/app.py", line 101, in database_from_env
+messages-1     |     db.create(base)
+messages-1     |   File "/app/st_common/db.py", line 22, in create
+messages-1     |     with self.engine.begin() as c:
+messages-1     |          ^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/usr/local/lib/python3.12/contextlib.py", line 137, in __enter__
+messages-1     |     return next(self.gen)
+messages-1     |            ^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3243, in begin
+messages-1     |     with self.connect() as conn:
+messages-1     |          ^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3279, in connect
+messages-1     |     return self._connection_cls(self)
+messages-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 156, in __init__
+messages-1     |     Connection._handle_dbapi_exception_noconnection(
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 2436, in _handle_dbapi_exception_noconnection
+messages-1     |     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+billing-1      | Traceback (most recent call last):
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 154, in __init__
+billing-1      |     self._dbapi_connection = engine.raw_connection()
+billing-1      |                              ^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3303, in raw_connection
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 154, in __init__
+billing-1      |     return self.pool.connect()
+billing-1      |            ^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 460, in connect
+billing-1      |     return _ConnectionFairy._checkout(self)
+billing-1      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 1355, in _checkout
+billing-1      |     fairy = _ConnectionRecord.checkout(pool)
+billing-1      |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 728, in checkout
+billing-1      |     rec = pool._do_get()
+billing-1      |           ^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py", line 176, in _do_get
+billing-1      |     with util.safe_reraise():
+billing-1      |          ^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+billing-1      |     raise exc_value.with_traceback(exc_tb)
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py", line 174, in _do_get
+billing-1      |     return self._create_connection()
+billing-1      |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 401, in _create_connection
+billing-1      |     return _ConnectionRecord(self)
+billing-1      |            ^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 690, in __init__
+billing-1      |     self.__connect()
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 947, in __connect
+billing-1      |     with util.safe_reraise():
+billing-1      |          ^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+billing-1      |     raise exc_value.with_traceback(exc_tb)
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 943, in __connect
+messages-1     |     self._dbapi_connection = engine.raw_connection()
+billing-1      |     self.dbapi_connection = connection = pool._invoke_creator(self)
+billing-1      |                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/create.py", line 645, in connect
+billing-1      |     return dialect.connect(*cargs_tup, **cparams)
+billing-1      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 869, in connect
+billing-1      |     return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+billing-1      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/psycopg/connection.py", line 100, in connect
+billing-1      |     attempts = conninfo_attempts(params)
+billing-1      |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/psycopg/_conninfo_attempts.py", line 55, in conninfo_attempts
+billing-1      |     raise last_exc
+billing-1      | psycopg.OperationalError: failed to resolve host 'billing-db': [Errno -3] Temporary failure in name resolution
+billing-1      | 
+billing-1      | The above exception was the direct cause of the following exception:
+billing-1      | 
+billing-1      | Traceback (most recent call last):
+messages-1     |                              ^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3303, in raw_connection
+messages-1     |     return self.pool.connect()
+messages-1     |            ^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 460, in connect
+messages-1     |     return _ConnectionFairy._checkout(self)
+messages-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 1355, in _checkout
+billing-1      |   File "/app/.venv/bin/uvicorn", line 10, in <module>
+messages-1     |     fairy = _ConnectionRecord.checkout(pool)
+billing-1      |     sys.exit(main())
+billing-1      |              ^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/click/core.py", line 1653, in __call__
+billing-1      |     return self.main(*args, **kwargs)
+billing-1      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/click/core.py", line 1560, in main
+billing-1      |     rv = self.invoke(ctx)
+billing-1      |          ^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/click/core.py", line 1414, in invoke
+billing-1      |     return ctx.invoke(self.callback, **ctx.params)
+billing-1      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/click/core.py", line 911, in invoke
+billing-1      |     return callback(*args, **kwargs)
+billing-1      |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/uvicorn/main.py", line 459, in main
+billing-1      |     run(
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/uvicorn/main.py", line 643, in run
+billing-1      |     server.run()
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/uvicorn/server.py", line 86, in run
+billing-1      |     return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+billing-1      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/usr/local/lib/python3.12/asyncio/runners.py", line 195, in run
+billing-1      |     return runner.run(main)
+billing-1      |            ^^^^^^^^^^^^^^^^
+billing-1      |   File "/usr/local/lib/python3.12/asyncio/runners.py", line 118, in run
+billing-1      |     return self._loop.run_until_complete(task)
+billing-1      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/usr/local/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+billing-1      |     return future.result()
+billing-1      |            ^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/uvicorn/server.py", line 90, in serve
+billing-1      |     await self._serve(sockets)
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/uvicorn/server.py", line 97, in _serve
+billing-1      |     config.load()
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/uvicorn/config.py", line 513, in load
+billing-1      |     self.loaded_app = self.loaded_app()
+billing-1      |                       ^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/st_billing/main.py", line 11, in app
+billing-1      |     return create(database_from_env(models.Base))
+billing-1      |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/st_common/app.py", line 101, in database_from_env
+billing-1      |     db.create(base)
+billing-1      |   File "/app/st_common/db.py", line 22, in create
+billing-1      |     with self.engine.begin() as c:
+billing-1      |          ^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/usr/local/lib/python3.12/contextlib.py", line 137, in __enter__
+billing-1      |     return next(self.gen)
+billing-1      |            ^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3243, in begin
+billing-1      |     with self.connect() as conn:
+billing-1      |          ^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3279, in connect
+billing-1      |     return self._connection_cls(self)
+billing-1      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 156, in __init__
+billing-1      |     Connection._handle_dbapi_exception_noconnection(
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 2436, in _handle_dbapi_exception_noconnection
+billing-1      |     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 154, in __init__
+billing-1      |     self._dbapi_connection = engine.raw_connection()
+billing-1      |                              ^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3303, in raw_connection
+billing-1      |     return self.pool.connect()
+billing-1      |            ^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 460, in connect
+billing-1      |     return _ConnectionFairy._checkout(self)
+billing-1      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 1355, in _checkout
+billing-1      |     fairy = _ConnectionRecord.checkout(pool)
+billing-1      |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 728, in checkout
+billing-1      |     rec = pool._do_get()
+billing-1      |           ^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py", line 176, in _do_get
+billing-1      |     with util.safe_reraise():
+billing-1      |          ^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+billing-1      |     raise exc_value.with_traceback(exc_tb)
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py", line 174, in _do_get
+billing-1      |     return self._create_connection()
+billing-1      |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 401, in _create_connection
+billing-1      |     return _ConnectionRecord(self)
+billing-1      |            ^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 690, in __init__
+billing-1      |     self.__connect()
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 947, in __connect
+billing-1      |     with util.safe_reraise():
+billing-1      |          ^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+billing-1      |     raise exc_value.with_traceback(exc_tb)
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 943, in __connect
+billing-1      |     self.dbapi_connection = connection = pool._invoke_creator(self)
+billing-1      |                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/create.py", line 645, in connect
+billing-1      |     return dialect.connect(*cargs_tup, **cparams)
+billing-1      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 869, in connect
+messages-1     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 728, in checkout
+messages-1     |     rec = pool._do_get()
+messages-1     |           ^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py", line 176, in _do_get
+messages-1     |     with util.safe_reraise():
+messages-1     |          ^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+messages-1     |     raise exc_value.with_traceback(exc_tb)
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py", line 174, in _do_get
+messages-1     |     return self._create_connection()
+messages-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 401, in _create_connection
+messages-1     |     return _ConnectionRecord(self)
+messages-1     |            ^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 690, in __init__
+messages-1     |     self.__connect()
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 947, in __connect
+messages-1     |     with util.safe_reraise():
+messages-1     |          ^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+messages-1     |     raise exc_value.with_traceback(exc_tb)
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 943, in __connect
+messages-1     |     self.dbapi_connection = connection = pool._invoke_creator(self)
+messages-1     |                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/create.py", line 645, in connect
+messages-1     |     return dialect.connect(*cargs_tup, **cparams)
+messages-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 869, in connect
+messages-1     |     return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+messages-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/psycopg/connection.py", line 100, in connect
+messages-1     |     attempts = conninfo_attempts(params)
+messages-1     |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/psycopg/_conninfo_attempts.py", line 55, in conninfo_attempts
+messages-1     |     raise last_exc
+messages-1     | sqlalchemy.exc.OperationalError: (psycopg.OperationalError) failed to resolve host 'messages-db': [Errno -3] Temporary failure in name resolution
+messages-1     | (Background on this error at: https://sqlalche.me/e/21/e3q8)
+billing-1      |     return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+billing-1      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/psycopg/connection.py", line 100, in connect
+billing-1      |     attempts = conninfo_attempts(params)
+billing-1      |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/psycopg/_conninfo_attempts.py", line 55, in conninfo_attempts
+billing-1      |     raise last_exc
+billing-1      | sqlalchemy.exc.OperationalError: (psycopg.OperationalError) failed to resolve host 'billing-db': [Errno -3] Temporary failure in name resolution
+billing-1      | (Background on this error at: https://sqlalche.me/e/21/e3q8)
+ Container cj6superpowers-school-1 Error dependency school failed to start
+ Container cj6superpowers-identity-1 Error dependency identity failed to start
+ Container cj6superpowers-billing-1 Error dependency billing failed to start
+ Container cj6superpowers-messages-1 Error dependency messages failed to start
+ Container cj6superpowers-identity-1 Error dependency identity failed to start
+ Container cj6superpowers-billing-1 Error dependency billing failed to start
+ Container cj6superpowers-messages-1 Error dependency messages failed to start
+ Container cj6superpowers-school-1 Error dependency school failed to start
+dependency failed to start: container cj6superpowers-school-1 exited (1)

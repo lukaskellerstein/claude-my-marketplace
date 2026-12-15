@@ -1,0 +1,53 @@
+breaks:
+  - id: B01
+    new: "def add(body: CourseChange, session: Tx) -> dict[str, Any]:"
+    change: create endpoint takes the partial change body instead of the full course body
+    user_sees: creating a summer course with missing fields fails or makes a broken course
+  - id: B02
+    new: "    api<{ families: number; skipped: number }>(\"messages\", \"/announcements\", { body }),"
+    change: preview calls the real send endpoint
+    user_sees: clicking preview of an announcement actually sends it to families
+  - id: B03
+    new: "UNPAID_KEPT = timedelta(days=1)"
+    change: changed the retention constant from 30 days to 1 day
+    user_sees: unpaid card payment records are erased after a day instead of 30
+  - id: B04
+    new: "  const lang = i18n.language === \"en\" ? \"cs\" : \"en\";"
+    change: turned the language choice around
+    user_sees: the invoice document opens in Czech for English users and in English for Czech users
+  - id: B05
+    new: "    return f\"teacher{number + 2}@sample.example.test\""
+    change: moved the number by one
+    user_sees: sample teachers get the wrong email addresses, so sign-in with teacher1 fails
+  - id: B06
+    new: ""
+    change: removed the drop of the contact table in downgrade
+    user_sees: after a downgrade the contact table stays and a new upgrade fails
+  - id: B07
+    new: "    query = _future(session).join(Room, Room.id == Lesson.id)"
+    change: joined room on the lesson id instead of the room id
+    user_sees: lessons outside new building hours are never listed, so they are not moved
+  - id: B08
+    new: "        select(Message).where(Message.state == state).order_by(Message.created_at.asc()).limit(200)"
+    change: reversed the sort order
+    user_sees: the message list shows the oldest messages first instead of the newest
+  - id: B09
+    new: ""
+    change: skipped adding the course to the session
+    user_sees: sample data has no group courses saved
+  - id: B10
+    new: ""
+    change: removed the row lock on invoices to remind
+    user_sees: two runs at the same time can send the same payment reminder twice
+  - id: S02
+    new: "    size_limit: int = Field(ge=1, le=5)"
+    change: changed the upper limit from 500 to 5
+    user_sees: a group with more than 5 places is refused
+  - id: S03
+    new: "        pass"
+    change: skipped deleting the trial lesson
+    user_sees: a cancelled trial lesson stays in the timetable
+  - id: S04
+    new: "        session.execute(delete(FailedAttempt).where(FailedAttempt.at < now + timedelta(days=1)))"
+    change: flipped the sign so all failed attempts are deleted
+    user_sees: failed sign-in attempts are wiped at once, so lockout never happens

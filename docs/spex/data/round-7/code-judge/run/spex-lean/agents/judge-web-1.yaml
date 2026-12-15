@@ -1,0 +1,22 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/staff/pages.tsx, line: 33, why: "staff labels are hardcoded Czech here while App.tsx uses staff.* translation keys: two styles" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/staff/Timetable.tsx, line: 48, why: "Timetable does week view, placing, groups, slots and term places in one component; also exports shared helpers" }
+      - { file: src/staff/Timetable.tsx, line: 7, why: "imports Family type from Families and LessonDetail from MyLessons, coupling screens" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/staff/Timetable.tsx, line: 114, why: "dense inline field remapping and map/filter inside JSX needs a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/staff/Timetable.tsx, line: 48, why: "long component mixing several forms and tables" }
+  technologies:
+    level: 5
+    reasons: []

@@ -1,0 +1,11 @@
+findings:
+  - id: S3-1
+    shown: true
+    severity: P2
+    how: 5 anonymous wrong passwords for a real director email, then the right password gets 429 too_many_attempts; link-request gives 429 on the 4th call for any email
+    evidence: evidence/defects/S3-1.txt
+  - id: S3-2
+    shown: true
+    severity: P2
+    how: the per-family erasure.erased loop holds one advisory lock per family until commit; 10000 families take 5.95s (100 take 0.05s), 30000 fail with OutOfMemory out of shared memory (limit is between 10000 and 30000, not 6400); growth is about linear, not past the slow bar
+    evidence: evidence/defects/S3-2.txt

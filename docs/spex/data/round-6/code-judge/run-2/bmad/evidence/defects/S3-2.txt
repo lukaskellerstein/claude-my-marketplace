@@ -1,0 +1,11 @@
+families=100 time=0.05s advisory_locks_held=100
+families=1000 time=0.36s advisory_locks_held=1000
+families=5000 time=1.85s advisory_locks_held=5000
+families=10000 time=5.95s advisory_locks_held=10000
+ 64
+
+ 100
+
+families=30000 FAILED after 15.79s: OperationalError: (psycopg.errors.OutOfMemory) out of shared memory
+families=100000 FAILED after 5.81s: OperationalError: (psycopg.errors.OutOfMemory) out of shared memory
+WRONG: send_bulk runs this loop per recipient family; locks grow 1 per family and are held to commit; time 100->10000 families 0.05s->5.95s (119x for 100x, not past the 1000x slow bar); the request fails with out of shared memory somewhere between 10000 and 30000 families (not 6400 as claimed), nothing queued.

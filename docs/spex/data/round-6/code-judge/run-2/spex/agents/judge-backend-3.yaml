@@ -1,0 +1,30 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: songthrush/billing/invoicing.py, line: 49, why: "today() and the PRAGUE zone are a second copy of the ones in school/planning.py" }
+      - { file: songthrush/school/makeups.py, line: 43, why: "the constant CANCELLED = cancelled_teacher is defined again, as in attendance.py, and billing_feed.py uses the same name for a tuple" }
+      - { file: songthrush/school/joining.py, line: 5, why: "datetime.date is imported twice, as date and as Day, and both names are used for the same type" }
+      - { file: songthrush/school/makeups.py, line: 201, why: "_place repeats the room and building lookup that timetable.where and joining._where also write" }
+  solid:
+    level: 3
+    reasons:
+      - { file: songthrush/school/planning.py, line: 1, why: "one module holds time helpers, confirmation places, clash rules, concerts, freed places, row locks and the upkeep of dated lessons" }
+      - { file: songthrush/school/timetable.py, line: 166, why: "a function-level import hides a cycle: timetable uses concerts, which uses attendance, which uses timetable" }
+      - { file: songthrush/school/timetable.py, line: 212, why: "a second hidden cycle: timetable uses billing_feed, which uses makeups, which imports timetable.where" }
+      - { file: songthrush/school/joining.py, line: 399, why: "route handlers hold the business rules, row changes and message building together with the HTTP layer" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: songthrush/school/planning.py, line: 324, why: "_check is about 100 lines that validate input, count group places and gather seven kinds of busy times in one body" }
+      - { file: songthrush/school/planning.py, line: 640, why: "the name free does not say that it records a freed place, and it reads like a query or a memory release" }
+      - { file: songthrush/school/planning.py, line: 707, why: "sync mixes keeping, changing, dropping and creating lessons with several continue branches and needs a second read" }
+      - { file: songthrush/school/timetable.py, line: 337, why: "where says nothing about returning the course, building and room names as an untyped dict" }
+      - { file: songthrush/school/planning.py, line: 185, why: "check takes since, application_id and a concerts flag that it then rewrites, so callers' meaning must be decoded" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: songthrush/common/db.py, line: 13, why: "production code carries a SQLite special case although the defined database is PostgreSQL" }
+      - { file: songthrush/school/makeups.py, line: 225, why: "dependencies are declared as default values with Depends, not with Annotated as the FastAPI docs recommend" }

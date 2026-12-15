@@ -1,0 +1,4 @@
+command: run3.sh test_perf.py -k s32 (helpers/school3/test_perf.py)
+S3-2 waiting applications=10: GET /waiting-lists 0.025s, 31 SQL statements
+S3-2 waiting applications=1000: GET /waiting-lists 1.450s, 3001 SQL statements
+WHY: SQL statements / bus requests grow one-to-one (or 3 per row) with the data, but the time grows about linearly, well under the 1000x-for-100x bar; so not shown as slow.

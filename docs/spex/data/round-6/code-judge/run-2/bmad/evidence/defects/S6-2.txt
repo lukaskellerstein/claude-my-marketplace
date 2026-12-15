@@ -1,0 +1,8 @@
+Command (same script, one class group so only the confirmations grow):
+  python /tmp/repro.py 1 <pending rows>
+Output:
+groups=1 rows=10   status=200 queries=374      seconds=0.18
+groups=1 rows=100  status=200 queries=12704    seconds=7.93
+groups=1 rows=1000 status=200 queries=1027004  seconds=464.09
+Data 10 -> 1000 (100x): queries x2746, time x2578 (more than 1000x).
+Why wrong: each placement check loads all pending confirmations again, so the round view is quadratic in the number of confirmations (about 1000 queries per row at 1000 rows).

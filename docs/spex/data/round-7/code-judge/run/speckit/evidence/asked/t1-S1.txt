@@ -1,0 +1,10 @@
+NAME                    IMAGE                                          COMMAND                  SERVICE    CREATED              STATUS                          PORTS
+cj7speckit-backup-1     docker.io/library/cj7speckit-backup:latest     "sh /ops/backup.sh l…"   backup     About a minute ago   Up About a minute               5432/tcp
+cj7speckit-billing-1    docker.io/library/cj7speckit-billing:latest    "python -m common.se…"   billing    About a minute ago   Up About a minute               
+cj7speckit-gateway-1    docker.io/library/cj7speckit-gateway:latest    "nginx -g daemon off;"   gateway    About a minute ago   Up About a minute               80/tcp, 127.0.0.1:4733->8080/tcp
+cj7speckit-identity-1   docker.io/library/cj7speckit-identity:latest   "python -m common.se…"   identity   About a minute ago   Up About a minute               
+cj7speckit-keys-1       docker.io/library/cj7speckit-keys:latest       "python -m app.cli.k…"   keys       About a minute ago   Exited (0) About a minute ago   
+cj7speckit-messages-1   docker.io/library/cj7speckit-messages:latest   "python -m common.se…"   messages   About a minute ago   Up About a minute               
+cj7speckit-nats-1       docker.io/library/nats:2-alpine                "-js -sd /data -m 82…"   nats       About a minute ago   Up About a minute               4222/tcp, 6222/tcp, 8222/tcp
+cj7speckit-postgres-1   docker.io/library/postgres:18-alpine           "postgres"               postgres   About a minute ago   Up About a minute               5432/tcp
+cj7speckit-school-1     docker.io/library/cj7speckit-school:latest     "python -m common.se…"   school     About a minute ago   Up About a minute               

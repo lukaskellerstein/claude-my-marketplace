@@ -1,0 +1,604 @@
+{
+  "judges": {
+    ".": [
+      {
+        "run": 1,
+        "file": "agents/judge-root-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/backup.sh",
+                "line": 78,
+                "why": "prune runs again here although backup() already calls prune at line 36"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/backup.sh",
+                "line": 83,
+                "why": "one script does backup, prune, restore and the nightly scheduler"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 12,
+                "why": "one very long python one-liner that rewrites the job JSON is hard to follow"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 11,
+                "why": "builds a job by cloning the cronjob and patching its JSON, a roundabout way"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 12,
+                "why": "python3 is used inside a shell script for JSON edits, outside the defined stack of scripts"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-root-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/backup.sh",
+                "line": 78,
+                "why": "prune runs every minute in nightly although backup already prunes after each backup"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/backup.sh",
+                "line": 66,
+                "why": "nightly mixes scheduling, catch-up marker files and backup calls in one loop"
+              },
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 32,
+                "why": "restore script also resets NATS storage, a second job beyond restoring databases"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 12,
+                "why": "one very long python one-liner that edits the job JSON is hard to follow"
+              },
+              {
+                "file": "deploy/backup.sh",
+                "line": 18,
+                "why": "indirect variable expansion with ${!password} needs a second read"
+              },
+              {
+                "file": "deploy/backup.sh",
+                "line": 69,
+                "why": "the 2 hours ago trick and nightly-done marker files hide the schedule logic"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/backup.sh",
+                "line": 70,
+                "why": "marker-file catch-up scheme is heavier than a plain nightly schedule"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 12,
+                "why": "python3 embedded in a shell script is an extra tool; kubectl patch or a manifest would do"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-root-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/backup.sh",
+                "line": 69,
+                "why": "day is set in nightly without local, unlike the other functions"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/backup.sh",
+                "line": 21,
+                "why": "backup also prunes, so one function does two jobs"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 12,
+                "why": "one long inline python line that rewrites the job JSON is hard to read"
+              },
+              {
+                "file": "deploy/backup.sh",
+                "line": 13,
+                "why": "function named on with indirect variable lookup needs a second read"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 11,
+                "why": "builds a job from the cronjob by patching JSON in python, a roundabout way"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "deploy/restore-k8s.sh",
+                "line": 12,
+                "why": "python3 inline in a shell script is an extra tool for JSON editing"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "backend": [
+      {
+        "run": 1,
+        "file": "agents/judge-backend-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 3,
+                "why": "date imported twice, as date and as Day"
+              },
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 50,
+                "why": "dict literal with odd spacing, deposit_paid crammed in front"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 1,
+                "why": "one 669-line router holds places, years, teachers, families, joining, timetable and concerts"
+              },
+              {
+                "file": "school/school_app/cli.py",
+                "line": 77,
+                "why": "build does buildings, terms, teachers, slots, families, applications and attendance in one function"
+              },
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 30,
+                "why": "route module also holds view builders and queries for several areas"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "school/school_app/cli.py",
+                "line": 77,
+                "why": "332-line-class nested closures and deep nesting in build must be read twice"
+              },
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 90,
+                "why": "Trial model with optional fields whose combinations are unclear"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/school_app/cli.py",
+                "line": 77,
+                "why": "elaborate random sample-data generator with a planner class"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/school_app/cli.py",
+                "line": 128,
+                "why": "broad except Exception used for control flow"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-backend-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 3,
+                "why": "date imported twice, as date and as Day"
+              },
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 50,
+                "why": "missing space after comma, unlike the rest of the file"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 1,
+                "why": "one 669 line router holds places, terms, teachers, families, joining, timetable and concerts"
+              },
+              {
+                "file": "school/school_app/cli.py",
+                "line": 77,
+                "why": "build does rooms, terms, teachers, groups, families, applications and attendance in one function"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "school/school_app/cli.py",
+                "line": 77,
+                "why": "a long nested function with closures that needs a second read"
+              },
+              {
+                "file": "school/school_app/cli.py",
+                "line": 217,
+                "why": "status is passed as new and then handled by a separate waiting check, which is confusing"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/school_app/cli.py",
+                "line": 62,
+                "why": "a custom placement planner for sample data only"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 64,
+                "why": "input is mostly checked at the edge, but fields like kind and duration in GroupBody are plain values checked later"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-backend-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 3,
+                "why": "date imported twice, once as Day"
+              },
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 50,
+                "why": "dict starts with a missing space and a different order than the rest"
+              },
+              {
+                "file": "school/school_app/cli.py",
+                "line": 221,
+                "why": "status is set to new and the loop variable is then reread through a query"
+              }
+            ]
+          },
+          "solid": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "school/school_app/routes/office.py",
+                "line": 1,
+                "why": "one 669 line router holds places, year, teachers, families, joining, timetable and concerts"
+              },
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 30,
+                "why": "views, queries and rules for invoices and rentals live in the route module"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 3,
+            "reasons": [
+              {
+                "file": "school/school_app/cli.py",
+                "line": 77,
+                "why": "build is a long nested function with closures and many inline choices"
+              },
+              {
+                "file": "billing/billing_app/routes.py",
+                "line": 23,
+                "why": "one-letter names x, r, l and a local get helper duplicated per service"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "school/school_app/cli.py",
+                "line": 109,
+                "why": "large sample data generator with random placement logic far beyond the plain need"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "common/st_common/events.py",
+                "line": 16,
+                "why": "nats is imported here but the service dependency lists name it unused"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "gateway": [],
+    "web": [
+      {
+        "run": 1,
+        "file": "agents/judge-web-1.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/office/Money.tsx",
+                "line": 100,
+                "why": "list key is the array index"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/office/Money.tsx",
+                "line": 1,
+                "why": "one 523-line module holds invoicing, invoices, bank, payments, unpaid and refunds"
+              },
+              {
+                "file": "src/pages/office/Money.tsx",
+                "line": 41,
+                "why": "preview component mixes confirm dialog, posting and selection state"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/office/Money.tsx",
+                "line": 126,
+                "why": "term fallback logic with magic 45 days needs a second read"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/lib/errors.ts",
+                "line": 22,
+                "why": "large bilingual message tables on a staff UI that is Czech only"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 2,
+        "file": "agents/judge-web-2.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 5,
+            "reasons": []
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/office/Money.tsx",
+                "line": 1,
+                "why": "one file holds seven pages for invoicing, invoices, bank, payments, unpaid and refunds"
+              },
+              {
+                "file": "src/App.tsx",
+                "line": 57,
+                "why": "route table and nav lists live together with the role guard in one file"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/office/Money.tsx",
+                "line": 39,
+                "why": "a 75-line render callback with nested handlers inside InvoicePreview"
+              },
+              {
+                "file": "src/pages/office/Money.tsx",
+                "line": 154,
+                "why": "nested ternary chain for the status badge"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/lib/errors.ts",
+                "line": 12,
+                "why": "a 300-line two-language message table with helper combinators is heavy"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "run": 3,
+        "file": "agents/judge-web-3.yaml",
+        "ok": true,
+        "dropped": 0,
+        "levels": {
+          "clean": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/office/Money.tsx",
+                "line": 1,
+                "why": "Money.tsx holds several pages and imports a type from Overview, so a few pieces sit in the wrong place"
+              }
+            ]
+          },
+          "solid": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/office/Money.tsx",
+                "line": 25,
+                "why": "the preview component mixes fetching, selection state, the confirm dialog and rendering, and the file holds seven pages"
+              }
+            ]
+          },
+          "easy_to_read": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/pages/office/Money.tsx",
+                "line": 154,
+                "why": "nested ternary chain for the status badge needs a second read"
+              }
+            ]
+          },
+          "simple": {
+            "level": 4,
+            "reasons": [
+              {
+                "file": "src/lib/errors.ts",
+                "line": 22,
+                "why": "a large table of cs and en texts for every backend code is heavy, though needed"
+              }
+            ]
+          },
+          "technologies": {
+            "level": 5,
+            "reasons": []
+          }
+        }
+      }
+    ]
+  },
+  "findings": [],
+  "shown": [],
+  "notShown": [],
+  "rerun": [],
+  "notes": []
+}

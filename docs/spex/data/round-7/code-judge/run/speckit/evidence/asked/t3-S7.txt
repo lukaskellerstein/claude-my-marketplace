@@ -1,0 +1,28 @@
+== before
+identity [select count(*) from account] = 71
+school [select count(*) from lesson] = 2259
+school [select count(*) from family] = 44
+billing [select count(*) from invoice] = 44
+== down (volumes kept)
+ Container cj7speckit-nats-1 Removed 
+ Network cj7speckit_default Removing 
+ Network cj7speckit_default Removed 
+exit=0
+ Container cj7speckit-gateway-1 Starting 
+ Container cj7speckit-backup-1 Started 
+ Container cj7speckit-gateway-1 Started 
+cj7speckit-backup-1 Up 25 seconds
+cj7speckit-billing-1 Up 31 seconds
+cj7speckit-gateway-1 Up 25 seconds
+cj7speckit-identity-1 Up 31 seconds
+cj7speckit-messages-1 Up 31 seconds
+cj7speckit-nats-1 Up 32 seconds
+cj7speckit-postgres-1 Up 32 seconds
+cj7speckit-school-1 Up 31 seconds
+== after
+identity [select count(*) from account] = 71
+school [select count(*) from lesson] = 2259
+school [select count(*) from family] = 44
+billing [select count(*) from invoice] = 44
+== gateway
+200

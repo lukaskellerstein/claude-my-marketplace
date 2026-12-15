@@ -1,0 +1,35 @@
+findings:
+  - id: S3-1
+    shown: true
+    severity: P2
+    how: POST /applications/{id}/wait on a trial_booked application gives state waiting, but trial_lesson_id, the trial Lesson (planned) and the child's Participant remain
+    evidence: evidence/defects/S3-1.txt
+  - id: S3-2
+    shown: false
+    how: queries are 3 per application (31 at 10, 3001 at 1000) but time is linear (0.025s to 1.45s, 58x for 100x), under the slow-path bar
+    evidence: evidence/defects/S3-2.txt
+  - id: S3-3
+    shown: false
+    how: 2 queries per family (21 at 10, 2001 at 1000), time 0.010s to 1.357s, linear, under the slow-path bar
+    evidence: evidence/defects/S3-3.txt
+  - id: S3-4
+    shown: false
+    how: one bus request per due family (10 to 500) and time linear (0.26s to 12s with a 20 ms stub), under the slow-path bar; the stub latency is assumed
+    evidence: evidence/defects/S3-4.txt
+  - id: S3-5
+    shown: true
+    severity: P2
+    how: a past lesson with an attended mark cancelled by POST /lessons/cancel confirm true became cancelled_school, mark cancelled_school, active false, and a lessons_cancelled event was published
+    evidence: evidence/defects/S3-5.txt
+  - id: S3-6
+    shown: false
+    how: re-marking the old lesson while the slot is taken is refused 409 by the DB exclusion constraint ex_lesson_teacher_id, no double booking
+    evidence: evidence/defects/S3-6.txt
+  - id: S3-7
+    shown: false
+    how: inverted term is refused 409 by DB constraint ck_term_order
+    evidence: evidence/defects/S3-7.txt
+  - id: S3-8
+    shown: false
+    how: inverted opening hours are refused 409 by DB constraint ck_opening_hours_order; open_minutes stays 0
+    evidence: evidence/defects/S3-8.txt

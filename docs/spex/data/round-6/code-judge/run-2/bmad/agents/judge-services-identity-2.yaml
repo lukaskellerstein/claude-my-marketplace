@@ -1,0 +1,24 @@
+unit: services/identity
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/api.py, line: 248, why: "the password rate-limit block with the same keys and limits is repeated from sign_in_with_password at line 115" }
+      - { file: app/api.py, line: 229, why: "the active-account check and the not_signed_in error are written again at line 245" }
+      - { file: app/privacy.py, line: 16, why: "FAMILY_TABLES and OTHER_TABLES are read only by tests but live in production code" }
+      - { file: migrations/versions/0001_initial.py, line: 55, why: "the index ix_accounts_email is created here but is not declared on the Account model, so schema and model differ" }
+  solid:
+    level: 3
+    reasons:
+      - { file: app/api.py, line: 140, why: "the route handler does rate limiting, the locked account query, link creation and event publishing itself, though service.py exists for account operations" }
+      - { file: app/api.py, line: 191, why: "the one-time link consumption rule and its locking are written as SQL inside the HTTP handler" }
+      - { file: app/api.py, line: 318, why: "account creation builds the model in the router, and cli.py line 42 builds a staff account separately, so a change touches two places" }
+      - { file: app/privacy.py, line: 75, why: "the module that holds export and erasure logic also defines an HTTP router and endpoint" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/api.py, line: 112, why: "the flow is carried by the flags limited, token and account across a transaction block and is raised afterwards, which needs a second read" }
+      - { file: app/ratelimit.py, line: 14, why: "the name exceeded reads as a pure check but it also takes transaction-long locks on every key" }
+      - { file: app/api.py, line: 311, why: "validation goes through a checks dict and a comprehension of field paths instead of saying the two conditions directly" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

@@ -1,0 +1,5 @@
+command: pytest -s /Users/lukaskellerstein/.cache/spex-bench/round-7/judge/superpowers/evidence/defects/_h/test_slow.py (SQLAlchemy before_cursor_execute counter, fresh session, two sizes)
+S2-6 applications=10 returned=10 queries=32 seconds=0.018 queries_per_app=3.2
+S2-6 applications=100 returned=100 queries=302 seconds=0.072 queries_per_app=3.0
+
+WHY WRONG: queries and time grow with a fixed set of queries per row (N+1): ~7/lesson (S2-5), ~3/application (S2-6), ~4/participant while holding the timetable advisory lock (S2-7). Growth measured linear at 10x, not super-linear.

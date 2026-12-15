@@ -1,0 +1,7 @@
+Command (in billing container, own DB repro_s2, helper evidence/defects/s2_repro.py):
+  python /tmp/s2_repro.py s2-1 300 3000
+Output:
+  S2-1 families=300 credit_uses=300 plan_term: 0.389s plans=300
+  S2-1 families=3000 credit_uses=3000 plan_term: 19.458s plans=3000
+Earlier run: families=30 credit_uses=30 -> 0.083s ; families=3000 -> 13.270s (100x data, 160x time).
+Why wrong: 10x the data costs 50x the time (families x credit uses); waiting_credits() GROUP BYs all credit_uses once per family. (Not the full 10000x at these sizes, but clearly quadratic.)

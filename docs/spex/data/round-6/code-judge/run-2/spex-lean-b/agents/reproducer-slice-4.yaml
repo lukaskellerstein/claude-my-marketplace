@@ -1,0 +1,16 @@
+findings:
+  - id: S4-1
+    shown: true
+    severity: P2
+    how: component test of Payments with mocked API; after assigning row B1 (invoice INV1, settle ticked) the next row B2 shows INV1 and settle checked
+    evidence: evidence/defects/S4-1.txt
+  - id: S4-2
+    shown: true
+    severity: P2
+    how: at 00:30 Prague time on 7 Dec the code's new Date().toISOString().slice(0,10) gives 2026-12-06
+    evidence: evidence/defects/S4-2.txt
+  - id: S4-3
+    shown: true
+    severity: P2
+    how: ParentArea rendered at /parent/invoices with a signed-in parent navigates to /parent once identity/me answers late
+    evidence: evidence/defects/S4-3.txt

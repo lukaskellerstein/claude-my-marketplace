@@ -1,0 +1,11 @@
+command: /Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/speckit/evidence/helpers/school3/run3.sh /Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/speckit/evidence/helpers/school3/test_s3.py -k s36  (pytest against the school service, throw-away postgres)
+2026-12-06 14:49:39,745 WARNING songthrush integrity error on ex_lesson_teacher_id
+teacher cancels -> 200 {'state': 'cancelled_teacher', 'marks': {'94c23b64-7530-4b7b-a987-242dacd1a53a': 'cancelled_teacher'}}
+office books trial in the freed slot -> 200 {"id":"da1c6efa-777b-4645-af0b-340e4b6f2a50","child_name":"Anička","birth_date":"2018-02-02","experience":"","contact_name":"Maminka","email":"z@example.test","phone":"","language":"cs","course_id":"7
+teacher re-marks old lesson attended -> 409 {"code":"conflict","details":{"constraint":"ex_lesson_teacher_id"}}
+F
+------------------------------ Captured log call -------------------------------
+FAILED ../../../evidence/helpers/school3/test_s3.py::test_s36_uncancel_clash
+1 failed, 4 deselected in 1.67s
+
+WHY: NOT SHOWN: the re-mark is refused 409 by the database exclusion constraint ex_lesson_teacher_id, so no double booking results (the check is missing in code but the DB catches it).

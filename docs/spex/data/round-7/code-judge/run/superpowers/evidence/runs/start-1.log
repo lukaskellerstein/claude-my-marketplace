@@ -1,0 +1,687 @@
+ Network cj7superpowers_default Creating 
+ Network cj7superpowers_default Created 
+ Volume cj7superpowers_identity-data Creating 
+ Volume cj7superpowers_identity-data Created 
+ Volume cj7superpowers_nats-data Creating 
+ Volume cj7superpowers_nats-data Created 
+ Volume cj7superpowers_billing-data Creating 
+ Volume cj7superpowers_billing-data Created 
+ Volume cj7superpowers_messages-data Creating 
+ Volume cj7superpowers_messages-data Created 
+ Volume cj7superpowers_school-data Creating 
+ Volume cj7superpowers_school-data Created 
+ Container cj7superpowers-billing-db-1 Creating 
+ Container cj7superpowers-identity-db-1 Creating 
+ Container cj7superpowers-nats-1 Creating 
+ Container cj7superpowers-web-1 Creating 
+ Container cj7superpowers-school-db-1 Creating 
+ Container cj7superpowers-messages-db-1 Creating 
+ Container cj7superpowers-nats-1 Created 
+ Container cj7superpowers-billing-db-1 Created 
+ Container cj7superpowers-billing-1 Creating 
+ Container cj7superpowers-identity-db-1 Created 
+ Container cj7superpowers-identity-1 Creating 
+ Container cj7superpowers-school-db-1 Created 
+ Container cj7superpowers-school-1 Creating 
+ Container cj7superpowers-messages-db-1 Created 
+ Container cj7superpowers-messages-1 Creating 
+ Container cj7superpowers-web-1 Created 
+ Container cj7superpowers-identity-1 Created 
+ Container cj7superpowers-billing-1 Created 
+ Container cj7superpowers-school-1 Created 
+ Container cj7superpowers-messages-1 Created 
+ Container cj7superpowers-gateway-1 Creating 
+ Container cj7superpowers-backup-1 Creating 
+ Container cj7superpowers-gateway-1 Created 
+ Container cj7superpowers-backup-1 Created 
+Attaching to backup-1, billing-1, billing-db-1, gateway-1, identity-1, identity-db-1, messages-1, messages-db-1, nats-1, school-1, school-db-1, web-1
+ Container cj7superpowers-identity-db-1 Starting 
+ Container cj7superpowers-messages-db-1 Starting 
+ Container cj7superpowers-nats-1 Starting 
+ Container cj7superpowers-billing-db-1 Starting 
+ Container cj7superpowers-school-db-1 Starting 
+ Container cj7superpowers-web-1 Starting 
+web-1  | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+web-1  | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+web-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+ Container cj7superpowers-web-1 Started 
+web-1  | 10-listen-on-ipv6-by-default.sh: info: can not modify /etc/nginx/conf.d/default.conf (read-only file system?)
+web-1  | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+web-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+ Container cj7superpowers-school-db-1 Started 
+ Container cj7superpowers-identity-db-1 Started 
+ Container cj7superpowers-messages-db-1 Started 
+nats-1  | [1] 2026/12/09 11:58:55.914782 [INF] Starting nats-server
+nats-1  | [1] 2026/12/09 11:58:55.914951 [INF]   Version:  2.11.17
+nats-1  | [1] 2026/12/09 11:58:55.914953 [INF]   Git:      [0f192db]
+nats-1  | [1] 2026/12/09 11:58:55.914954 [INF]   Name:     NAIJVFTU7FKYR2VSYIJUMADY2NHYPZZCFJI4ONJ3EJT5Q5CZMBEEDEHA
+nats-1  | [1] 2026/12/09 11:58:55.914956 [INF]   Node:     KcEm8Im6
+nats-1  | [1] 2026/12/09 11:58:55.914956 [INF]   ID:       NAIJVFTU7FKYR2VSYIJUMADY2NHYPZZCFJI4ONJ3EJT5Q5CZMBEEDEHA
+nats-1  | [1] 2026/12/09 11:58:55.915114 [INF] Starting JetStream
+web-1   | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+nats-1  | [1] 2026/12/09 11:58:55.916025 [INF]     _ ___ _____ ___ _____ ___ ___   _   __  __
+nats-1  | [1] 2026/12/09 11:58:55.916652 [INF]  _ | | __|_   _/ __|_   _| _ \ __| /_\ |  \/  |
+nats-1  | [1] 2026/12/09 11:58:55.916683 [INF] | || | _|  | | \__ \ | | |   / _| / _ \| |\/| |
+nats-1  | [1] 2026/12/09 11:58:55.916707 [INF]  \__/|___| |_| |___/ |_| |_|_\___/_/ \_\_|  |_|
+nats-1  | [1] 2026/12/09 11:58:55.916733 [INF] 
+nats-1  | [1] 2026/12/09 11:58:55.916757 [INF]          https://docs.nats.io/jetstream
+nats-1  | [1] 2026/12/09 11:58:55.916795 [INF] 
+nats-1  | [1] 2026/12/09 11:58:55.916956 [INF] ---------------- JETSTREAM ----------------
+nats-1  | [1] 2026/12/09 11:58:55.916987 [INF]   Max Memory:      16.34 GB
+nats-1  | [1] 2026/12/09 11:58:55.917019 [INF]   Max Storage:     260.11 GB
+nats-1  | [1] 2026/12/09 11:58:55.917050 [INF]   Store Directory: "/data/jetstream"
+web-1   | /docker-entrypoint.sh: Configuration complete; ready for start up
+nats-1  | [1] 2026/12/09 11:58:55.917079 [INF]   API Level:       1
+nats-1  | [1] 2026/12/09 11:58:55.917214 [INF] -------------------------------------------
+ Container cj7superpowers-nats-1 Started 
+ Container cj7superpowers-school-db-1 Waiting 
+ Container cj7superpowers-identity-db-1 Waiting 
+ Container cj7superpowers-messages-db-1 Waiting 
+nats-1  | [1] 2026/12/09 11:58:55.917477 [INF] Took 2.361637ms to start JetStream
+nats-1  | [1] 2026/12/09 11:58:55.918261 [INF] Listening for client connections on 0.0.0.0:4222
+nats-1  | [1] 2026/12/09 11:58:55.918490 [INF] Server is ready
+web-1   | 2026/12/09 11:58:55 [notice] 1#1: using the "epoll" event method
+web-1   | 2026/12/09 11:58:55 [notice] 1#1: nginx/1.29.8
+web-1   | 2026/12/09 11:58:55 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0) 
+web-1   | 2026/12/09 11:58:55 [notice] 1#1: OS: Linux 7.1.3-200.fc44.aarch64
+web-1   | 2026/12/09 11:58:55 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1048576:1048576
+web-1   | 2026/12/09 11:58:55 [notice] 1#1: start worker processes
+web-1   | 2026/12/09 11:58:55 [notice] 1#1: start worker process 16
+web-1   | 2026/12/09 11:58:55 [notice] 1#1: start worker process 17
+web-1   | 2026/12/09 11:58:55 [notice] 1#1: start worker process 18
+web-1   | 2026/12/09 11:58:55 [notice] 1#1: start worker process 19
+web-1   | 2026/12/09 11:58:55 [notice] 1#1: start worker process 20
+web-1   | 2026/12/09 11:58:55 [notice] 1#1: start worker process 21
+web-1   | 2026/12/09 11:58:55 [notice] 1#1: start worker process 22
+web-1   | 2026/12/09 11:58:55 [notice] 1#1: start worker process 23
+web-1   | 2026/12/09 11:58:55 [notice] 1#1: start worker process 24
+web-1   | 2026/12/09 11:58:55 [notice] 1#1: start worker process 25
+web-1   | 2026/12/09 11:58:55 [notice] 1#1: start worker process 26
+school-db-1  | The files belonging to this database system will be owned by user "postgres".
+school-db-1  | This user must also own the server process.
+school-db-1  | 
+school-db-1  | The database cluster will be initialized with locale "en_US.utf8".
+school-db-1  | The default database encoding has accordingly been set to "UTF8".
+school-db-1  | The default text search configuration will be set to "english".
+school-db-1  | 
+school-db-1  | Data page checksums are disabled.
+school-db-1  | 
+school-db-1  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+school-db-1  | creating subdirectories ... ok
+school-db-1  | selecting dynamic shared memory implementation ... posix
+identity-db-1  | The files belonging to this database system will be owned by user "postgres".
+identity-db-1  | This user must also own the server process.
+identity-db-1  | 
+identity-db-1  | The database cluster will be initialized with locale "en_US.utf8".
+identity-db-1  | The default database encoding has accordingly been set to "UTF8".
+identity-db-1  | The default text search configuration will be set to "english".
+identity-db-1  | 
+identity-db-1  | Data page checksums are disabled.
+identity-db-1  | 
+identity-db-1  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+identity-db-1  | creating subdirectories ... ok
+identity-db-1  | selecting dynamic shared memory implementation ... posix
+messages-db-1  | The files belonging to this database system will be owned by user "postgres".
+messages-db-1  | This user must also own the server process.
+messages-db-1  | 
+messages-db-1  | The database cluster will be initialized with locale "en_US.utf8".
+messages-db-1  | The default database encoding has accordingly been set to "UTF8".
+messages-db-1  | The default text search configuration will be set to "english".
+messages-db-1  | 
+messages-db-1  | Data page checksums are disabled.
+messages-db-1  | 
+messages-db-1  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+messages-db-1  | creating subdirectories ... ok
+messages-db-1  | selecting dynamic shared memory implementation ... posix
+ Container cj7superpowers-billing-db-1 Started 
+ Container cj7superpowers-billing-db-1 Waiting 
+messages-db-1  | selecting default "max_connections" ... 100
+identity-db-1  | selecting default "max_connections" ... 100
+school-db-1    | selecting default "max_connections" ... 100
+identity-db-1  | selecting default "shared_buffers" ... 128MB
+messages-db-1  | selecting default "shared_buffers" ... 128MB
+messages-db-1  | selecting default time zone ... Europe/Prague
+messages-db-1  | creating configuration files ... ok
+identity-db-1  | selecting default time zone ... Europe/Prague
+identity-db-1  | creating configuration files ... ok
+billing-db-1   | The files belonging to this database system will be owned by user "postgres".
+billing-db-1   | This user must also own the server process.
+billing-db-1   | 
+billing-db-1   | The database cluster will be initialized with locale "en_US.utf8".
+billing-db-1   | The default database encoding has accordingly been set to "UTF8".
+billing-db-1   | The default text search configuration will be set to "english".
+billing-db-1   | 
+billing-db-1   | Data page checksums are disabled.
+billing-db-1   | 
+billing-db-1   | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+billing-db-1   | creating subdirectories ... ok
+billing-db-1   | selecting dynamic shared memory implementation ... posix
+school-db-1    | selecting default "shared_buffers" ... 128MB
+school-db-1    | selecting default time zone ... Europe/Prague
+school-db-1    | creating configuration files ... ok
+billing-db-1   | selecting default "max_connections" ... 100
+billing-db-1   | selecting default "shared_buffers" ... 128MB
+billing-db-1   | selecting default time zone ... Europe/Prague
+billing-db-1   | creating configuration files ... ok
+identity-db-1  | running bootstrap script ... ok
+school-db-1    | running bootstrap script ... ok
+messages-db-1  | running bootstrap script ... ok
+billing-db-1   | running bootstrap script ... ok
+school-db-1    | sh: locale: not found
+school-db-1    | 2026-12-09 12:58:56.114 CET [31] WARNING:  no usable system locales were found
+identity-db-1  | sh: locale: not found
+identity-db-1  | 2026-12-09 12:58:56.118 CET [31] WARNING:  no usable system locales were found
+messages-db-1  | sh: locale: not found
+messages-db-1  | 2026-12-09 12:58:56.124 CET [30] WARNING:  no usable system locales were found
+billing-db-1   | sh: locale: not found
+billing-db-1   | 2026-12-09 12:58:56.128 CET [31] WARNING:  no usable system locales were found
+identity-db-1  | performing post-bootstrap initialization ... ok
+school-db-1    | performing post-bootstrap initialization ... ok
+messages-db-1  | performing post-bootstrap initialization ... ok
+billing-db-1   | performing post-bootstrap initialization ... ok
+identity-db-1  | syncing data to disk ... ok
+identity-db-1  | 
+identity-db-1  | 
+identity-db-1  | Success. You can now start the database server using:
+identity-db-1  | 
+identity-db-1  |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+identity-db-1  | 
+identity-db-1  | initdb: warning: enabling "trust" authentication for local connections
+identity-db-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+billing-db-1   | syncing data to disk ... ok
+billing-db-1   | 
+billing-db-1   | 
+billing-db-1   | Success. You can now start the database server using:
+billing-db-1   | 
+billing-db-1   |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+billing-db-1   | 
+billing-db-1   | initdb: warning: enabling "trust" authentication for local connections
+billing-db-1   | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+school-db-1    | syncing data to disk ... ok
+school-db-1    | 
+school-db-1    | 
+school-db-1    | Success. You can now start the database server using:
+school-db-1    | 
+school-db-1    |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+school-db-1    | 
+school-db-1    | initdb: warning: enabling "trust" authentication for local connections
+school-db-1    | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+messages-db-1  | syncing data to disk ... ok
+messages-db-1  | 
+messages-db-1  | 
+messages-db-1  | Success. You can now start the database server using:
+messages-db-1  | 
+messages-db-1  |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+messages-db-1  | 
+messages-db-1  | initdb: warning: enabling "trust" authentication for local connections
+messages-db-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+school-db-1    | waiting for server to start....2026-12-09 12:58:56.628 CET [37] LOG:  starting PostgreSQL 17.12 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+messages-db-1  | waiting for server to start....2026-12-09 12:58:56.628 CET [36] LOG:  starting PostgreSQL 17.12 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+identity-db-1  | waiting for server to start....2026-12-09 12:58:56.629 CET [37] LOG:  starting PostgreSQL 17.12 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+messages-db-1  | 2026-12-09 12:58:56.630 CET [36] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+school-db-1    | 2026-12-09 12:58:56.630 CET [37] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+identity-db-1  | 2026-12-09 12:58:56.630 CET [37] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+billing-db-1   | waiting for server to start....2026-12-09 12:58:56.631 CET [37] LOG:  starting PostgreSQL 17.12 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+billing-db-1   | 2026-12-09 12:58:56.632 CET [37] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+school-db-1    | 2026-12-09 12:58:56.633 CET [40] LOG:  database system was shut down at 2026-12-09 12:58:56 CET
+messages-db-1  | 2026-12-09 12:58:56.634 CET [39] LOG:  database system was shut down at 2026-12-09 12:58:56 CET
+identity-db-1  | 2026-12-09 12:58:56.634 CET [40] LOG:  database system was shut down at 2026-12-09 12:58:56 CET
+billing-db-1   | 2026-12-09 12:58:56.635 CET [40] LOG:  database system was shut down at 2026-12-09 12:58:56 CET
+school-db-1    | 2026-12-09 12:58:56.636 CET [37] LOG:  database system is ready to accept connections
+messages-db-1  | 2026-12-09 12:58:56.637 CET [36] LOG:  database system is ready to accept connections
+identity-db-1  | 2026-12-09 12:58:56.637 CET [37] LOG:  database system is ready to accept connections
+billing-db-1   | 2026-12-09 12:58:56.638 CET [37] LOG:  database system is ready to accept connections
+school-db-1    |  done
+school-db-1    | server started
+billing-db-1   |  done
+billing-db-1   | server started
+identity-db-1  |  done
+identity-db-1  | server started
+messages-db-1  |  done
+messages-db-1  | server started
+messages-db-1  | CREATE DATABASE
+messages-db-1  | 
+messages-db-1  | 
+messages-db-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+messages-db-1  | 
+messages-db-1  | waiting for server to shut down....2026-12-09 12:58:56.750 CET [36] LOG:  received fast shutdown request
+messages-db-1  | 2026-12-09 12:58:56.752 CET [36] LOG:  aborting any active transactions
+messages-db-1  | 2026-12-09 12:58:56.753 CET [36] LOG:  background worker "logical replication launcher" (PID 42) exited with exit code 1
+messages-db-1  | 2026-12-09 12:58:56.755 CET [37] LOG:  shutting down
+messages-db-1  | 2026-12-09 12:58:56.756 CET [37] LOG:  checkpoint starting: shutdown immediate
+billing-db-1   | CREATE DATABASE
+billing-db-1   | 
+billing-db-1   | 
+billing-db-1   | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+billing-db-1   | 
+billing-db-1   | waiting for server to shut down....2026-12-09 12:58:56.759 CET [37] LOG:  received fast shutdown request
+identity-db-1  | CREATE DATABASE
+identity-db-1  | 
+identity-db-1  | 
+identity-db-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+identity-db-1  | 
+identity-db-1  | waiting for server to shut down....2026-12-09 12:58:56.760 CET [37] LOG:  received fast shutdown request
+school-db-1    | CREATE DATABASE
+billing-db-1   | 2026-12-09 12:58:56.760 CET [37] LOG:  aborting any active transactions
+school-db-1    | 
+school-db-1    | 
+school-db-1    | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+school-db-1    | 
+school-db-1    | waiting for server to shut down....2026-12-09 12:58:56.761 CET [37] LOG:  received fast shutdown request
+identity-db-1  | 2026-12-09 12:58:56.761 CET [37] LOG:  aborting any active transactions
+billing-db-1   | 2026-12-09 12:58:56.762 CET [37] LOG:  background worker "logical replication launcher" (PID 43) exited with exit code 1
+billing-db-1   | 2026-12-09 12:58:56.763 CET [38] LOG:  shutting down
+identity-db-1  | 2026-12-09 12:58:56.763 CET [37] LOG:  background worker "logical replication launcher" (PID 43) exited with exit code 1
+school-db-1    | 2026-12-09 12:58:56.763 CET [37] LOG:  aborting any active transactions
+billing-db-1   | 2026-12-09 12:58:56.764 CET [38] LOG:  checkpoint starting: shutdown immediate
+school-db-1    | 2026-12-09 12:58:56.764 CET [37] LOG:  background worker "logical replication launcher" (PID 43) exited with exit code 1
+identity-db-1  | 2026-12-09 12:58:56.764 CET [38] LOG:  shutting down
+school-db-1    | 2026-12-09 12:58:56.767 CET [38] LOG:  shutting down
+identity-db-1  | 2026-12-09 12:58:56.773 CET [38] LOG:  checkpoint starting: shutdown immediate
+school-db-1    | 2026-12-09 12:58:56.776 CET [38] LOG:  checkpoint starting: shutdown immediate
+messages-db-1  | 2026-12-09 12:58:56.873 CET [37] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.016 s, sync=0.097 s, total=0.119 s; sync files=301, longest=0.007 s, average=0.001 s; distance=4339 kB, estimate=4339 kB; lsn=0/1942BD0, redo lsn=0/1942BD0
+messages-db-1  | 2026-12-09 12:58:56.876 CET [36] LOG:  database system is shut down
+billing-db-1   | 2026-12-09 12:58:56.876 CET [38] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.024 s, sync=0.075 s, total=0.113 s; sync files=301, longest=0.009 s, average=0.001 s; distance=4339 kB, estimate=4339 kB; lsn=0/1942BD0, redo lsn=0/1942BD0
+identity-db-1  | 2026-12-09 12:58:56.876 CET [38] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.042 s, sync=0.044 s, total=0.112 s; sync files=301, longest=0.006 s, average=0.001 s; distance=4339 kB, estimate=4339 kB; lsn=0/1942BD0, redo lsn=0/1942BD0
+school-db-1    | 2026-12-09 12:58:56.877 CET [38] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.038 s, sync=0.042 s, total=0.111 s; sync files=301, longest=0.003 s, average=0.001 s; distance=4339 kB, estimate=4339 kB; lsn=0/1942BD0, redo lsn=0/1942BD0
+billing-db-1   | 2026-12-09 12:58:56.878 CET [37] LOG:  database system is shut down
+identity-db-1  | 2026-12-09 12:58:56.878 CET [37] LOG:  database system is shut down
+school-db-1    | 2026-12-09 12:58:56.880 CET [37] LOG:  database system is shut down
+messages-db-1  |  done
+messages-db-1  | server stopped
+messages-db-1  | 
+messages-db-1  | PostgreSQL init process complete; ready for start up.
+messages-db-1  | 
+billing-db-1   |  done
+billing-db-1   | server stopped
+billing-db-1   | 
+billing-db-1   | PostgreSQL init process complete; ready for start up.
+billing-db-1   | 
+identity-db-1  |  done
+identity-db-1  | server stopped
+identity-db-1  | 
+identity-db-1  | PostgreSQL init process complete; ready for start up.
+identity-db-1  | 
+school-db-1    |  done
+school-db-1    | server stopped
+school-db-1    | 
+school-db-1    | PostgreSQL init process complete; ready for start up.
+school-db-1    | 
+messages-db-1  | 2026-12-09 12:58:56.962 CET [1] LOG:  starting PostgreSQL 17.12 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+messages-db-1  | 2026-12-09 12:58:56.962 CET [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+messages-db-1  | 2026-12-09 12:58:56.962 CET [1] LOG:  listening on IPv6 address "::", port 5432
+messages-db-1  | 2026-12-09 12:58:56.964 CET [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+messages-db-1  | 2026-12-09 12:58:56.966 CET [52] LOG:  database system was shut down at 2026-12-09 12:58:56 CET
+billing-db-1   | 2026-12-09 12:58:56.969 CET [1] LOG:  starting PostgreSQL 17.12 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+billing-db-1   | 2026-12-09 12:58:56.969 CET [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+messages-db-1  | 2026-12-09 12:58:56.969 CET [1] LOG:  database system is ready to accept connections
+billing-db-1   | 2026-12-09 12:58:56.969 CET [1] LOG:  listening on IPv6 address "::", port 5432
+identity-db-1  | 2026-12-09 12:58:56.970 CET [1] LOG:  starting PostgreSQL 17.12 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+identity-db-1  | 2026-12-09 12:58:56.971 CET [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+identity-db-1  | 2026-12-09 12:58:56.971 CET [1] LOG:  listening on IPv6 address "::", port 5432
+billing-db-1   | 2026-12-09 12:58:56.971 CET [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+school-db-1    | 2026-12-09 12:58:56.971 CET [1] LOG:  starting PostgreSQL 17.12 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+school-db-1    | 2026-12-09 12:58:56.971 CET [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+school-db-1    | 2026-12-09 12:58:56.971 CET [1] LOG:  listening on IPv6 address "::", port 5432
+identity-db-1  | 2026-12-09 12:58:56.972 CET [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+school-db-1    | 2026-12-09 12:58:56.973 CET [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+billing-db-1   | 2026-12-09 12:58:56.973 CET [53] LOG:  database system was shut down at 2026-12-09 12:58:56 CET
+identity-db-1  | 2026-12-09 12:58:56.974 CET [53] LOG:  database system was shut down at 2026-12-09 12:58:56 CET
+school-db-1    | 2026-12-09 12:58:56.975 CET [53] LOG:  database system was shut down at 2026-12-09 12:58:56 CET
+identity-db-1  | 2026-12-09 12:58:56.976 CET [1] LOG:  database system is ready to accept connections
+billing-db-1   | 2026-12-09 12:58:56.977 CET [1] LOG:  database system is ready to accept connections
+school-db-1    | 2026-12-09 12:58:56.978 CET [1] LOG:  database system is ready to accept connections
+ Container cj7superpowers-messages-db-1 Healthy 
+ Container cj7superpowers-school-db-1 Healthy 
+ Container cj7superpowers-school-1 Starting 
+ Container cj7superpowers-messages-1 Starting 
+ Container cj7superpowers-identity-db-1 Healthy 
+ Container cj7superpowers-identity-1 Starting 
+ Container cj7superpowers-school-1 Started 
+ Container cj7superpowers-messages-1 Started 
+ Container cj7superpowers-billing-db-1 Healthy 
+ Container cj7superpowers-billing-1 Starting 
+ Container cj7superpowers-identity-1 Started 
+ Container cj7superpowers-billing-1 Started 
+ Container cj7superpowers-school-1 Waiting 
+ Container cj7superpowers-billing-1 Waiting 
+ Container cj7superpowers-messages-1 Waiting 
+ Container cj7superpowers-identity-1 Waiting 
+ Container cj7superpowers-billing-1 Waiting 
+ Container cj7superpowers-messages-1 Waiting 
+ Container cj7superpowers-identity-1 Waiting 
+ Container cj7superpowers-school-1 Waiting 
+messages-1     | INFO:     Started server process [1]
+messages-1     | INFO:     Waiting for application startup.
+identity-1     | INFO:     Started server process [1]
+identity-1     | INFO:     Waiting for application startup.
+billing-1      | INFO:     Started server process [1]
+billing-1      | INFO:     Waiting for application startup.
+messages-1     | INFO:     Application startup complete.
+messages-1     | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+identity-1     | INFO:     Application startup complete.
+identity-1     | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+billing-1      | INFO:     Application startup complete.
+billing-1      | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+school-1       | INFO:     Started server process [1]
+school-1       | INFO:     Waiting for application startup.
+school-1       | INFO:     Application startup complete.
+school-1       | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+ Container cj7superpowers-messages-1 Healthy 
+ Container cj7superpowers-school-1 Healthy 
+ Container cj7superpowers-messages-1 Healthy 
+ Container cj7superpowers-school-1 Healthy 
+ Container cj7superpowers-identity-1 Healthy 
+ Container cj7superpowers-billing-1 Healthy 
+ Container cj7superpowers-identity-1 Healthy 
+ Container cj7superpowers-gateway-1 Starting 
+ Container cj7superpowers-billing-1 Healthy 
+ Container cj7superpowers-backup-1 Starting 
+gateway-1      | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+gateway-1      | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+gateway-1      | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+ Container cj7superpowers-gateway-1 Started 
+gateway-1      | 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+ Container cj7superpowers-backup-1 Started 
+gateway-1      | 10-listen-on-ipv6-by-default.sh: info: /etc/nginx/conf.d/default.conf differs from the packaged version
+gateway-1      | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+gateway-1      | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+gateway-1      | 20-envsubst-on-templates.sh: Running envsubst on /etc/nginx/templates/default.conf.template to /etc/nginx/conf.d/default.conf
+gateway-1      | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+gateway-1      | /docker-entrypoint.sh: Configuration complete; ready for start up
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: using the "epoll" event method
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: nginx/1.29.8
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0) 
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: OS: Linux 7.1.3-200.fc44.aarch64
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1048576:1048576
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: start worker processes
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: start worker process 31
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: start worker process 32
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: start worker process 33
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: start worker process 34
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: start worker process 35
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: start worker process 36
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: start worker process 37
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: start worker process 38
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: start worker process 39
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: start worker process 40
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: start worker process 41
+backup-1       | backup 2026-12-09_125903_nightly-2026-12-09 done
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: signal 3 (SIGQUIT) received, shutting down
+gateway-1      | 2026/12/09 11:59:04 [notice] 32#32: gracefully shutting down
+gateway-1      | 2026/12/09 11:59:04 [notice] 38#38: gracefully shutting down
+gateway-1      | 2026/12/09 11:59:04 [notice] 34#34: gracefully shutting down
+gateway-1      | 2026/12/09 11:59:04 [notice] 34#34: exiting
+gateway-1      | 2026/12/09 11:59:04 [notice] 38#38: exiting
+gateway-1      | 2026/12/09 11:59:04 [notice] 33#33: gracefully shutting down
+gateway-1      | 2026/12/09 11:59:04 [notice] 33#33: exiting
+gateway-1      | 2026/12/09 11:59:04 [notice] 32#32: exiting
+gateway-1      | 2026/12/09 11:59:04 [notice] 36#36: gracefully shutting down
+gateway-1      | 2026/12/09 11:59:04 [notice] 31#31: gracefully shutting down
+gateway-1      | 2026/12/09 11:59:04 [notice] 36#36: exiting
+gateway-1      | 2026/12/09 11:59:04 [notice] 35#35: gracefully shutting down
+gateway-1      | 2026/12/09 11:59:04 [notice] 35#35: exiting
+gateway-1      | 2026/12/09 11:59:04 [notice] 31#31: exiting
+gateway-1      | 2026/12/09 11:59:04 [notice] 38#38: exit
+gateway-1      | 2026/12/09 11:59:04 [notice] 33#33: exit
+gateway-1      | 2026/12/09 11:59:04 [notice] 34#34: exit
+gateway-1      | 2026/12/09 11:59:04 [notice] 36#36: exit
+gateway-1      | 2026/12/09 11:59:04 [notice] 37#37: gracefully shutting down
+gateway-1      | 2026/12/09 11:59:04 [notice] 37#37: exiting
+gateway-1      | 2026/12/09 11:59:04 [notice] 35#35: exit
+gateway-1      | 2026/12/09 11:59:04 [notice] 31#31: exit
+gateway-1      | 2026/12/09 11:59:04 [notice] 32#32: exit
+gateway-1      | 2026/12/09 11:59:04 [notice] 37#37: exit
+gateway-1      | 2026/12/09 11:59:04 [notice] 39#39: gracefully shutting down
+gateway-1      | 2026/12/09 11:59:04 [notice] 40#40: gracefully shutting down
+gateway-1      | 2026/12/09 11:59:04 [notice] 39#39: exiting
+gateway-1      | 2026/12/09 11:59:04 [notice] 41#41: gracefully shutting down
+gateway-1      | 2026/12/09 11:59:04 [notice] 40#40: exiting
+gateway-1      | 2026/12/09 11:59:04 [notice] 41#41: exiting
+gateway-1      | 2026/12/09 11:59:04 [notice] 39#39: exit
+gateway-1      | 2026/12/09 11:59:04 [notice] 40#40: exit
+gateway-1      | 2026/12/09 11:59:04 [notice] 41#41: exit
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: signal 17 (SIGCHLD) received from 33
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: worker process 33 exited with code 0
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: worker process 38 exited with code 0
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: worker process 40 exited with code 0
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: signal 29 (SIGIO) received
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: signal 17 (SIGCHLD) received from 40
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: worker process 35 exited with code 0
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: signal 29 (SIGIO) received
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: signal 17 (SIGCHLD) received from 41
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: worker process 41 exited with code 0
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: signal 29 (SIGIO) received
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: signal 17 (SIGCHLD) received from 37
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: worker process 36 exited with code 0
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: worker process 31 exited with code 0
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: worker process 37 exited with code 0
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: signal 29 (SIGIO) received
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: signal 17 (SIGCHLD) received from 36
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: worker process 32 exited with code 0
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: signal 29 (SIGIO) received
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: signal 17 (SIGCHLD) received from 34
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: worker process 34 exited with code 0
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: worker process 39 exited with code 0
+gateway-1      | 2026/12/09 11:59:04 [notice] 1#1: exit
+[Kgateway-1 exited with code 0
+web-1          | 2026/12/09 11:59:04 [notice] 1#1: signal 3 (SIGQUIT) received, shutting down
+web-1          | 2026/12/09 11:59:04 [notice] 16#16: gracefully shutting down
+web-1          | 2026/12/09 11:59:04 [notice] 18#18: gracefully shutting down
+web-1          | 2026/12/09 11:59:04 [notice] 20#20: gracefully shutting down
+web-1          | 2026/12/09 11:59:04 [notice] 16#16: exiting
+web-1          | 2026/12/09 11:59:04 [notice] 18#18: exiting
+web-1          | 2026/12/09 11:59:04 [notice] 20#20: exiting
+web-1          | 2026/12/09 11:59:04 [notice] 19#19: gracefully shutting down
+web-1          | 2026/12/09 11:59:04 [notice] 17#17: gracefully shutting down
+web-1          | 2026/12/09 11:59:04 [notice] 19#19: exiting
+web-1          | 2026/12/09 11:59:04 [notice] 17#17: exiting
+web-1          | 2026/12/09 11:59:04 [notice] 20#20: exit
+web-1          | 2026/12/09 11:59:04 [notice] 18#18: exit
+web-1          | 2026/12/09 11:59:04 [notice] 16#16: exit
+web-1          | 2026/12/09 11:59:04 [notice] 19#19: exit
+web-1          | 2026/12/09 11:59:04 [notice] 17#17: exit
+web-1          | 2026/12/09 11:59:04 [notice] 22#22: gracefully shutting down
+web-1          | 2026/12/09 11:59:04 [notice] 22#22: exiting
+web-1          | 2026/12/09 11:59:04 [notice] 21#21: gracefully shutting down
+web-1          | 2026/12/09 11:59:04 [notice] 21#21: exiting
+web-1          | 2026/12/09 11:59:04 [notice] 23#23: gracefully shutting down
+web-1          | 2026/12/09 11:59:04 [notice] 23#23: exiting
+web-1          | 2026/12/09 11:59:04 [notice] 25#25: gracefully shutting down
+web-1          | 2026/12/09 11:59:04 [notice] 24#24: gracefully shutting down
+web-1          | 2026/12/09 11:59:04 [notice] 25#25: exiting
+web-1          | 2026/12/09 11:59:04 [notice] 24#24: exiting
+web-1          | 2026/12/09 11:59:04 [notice] 22#22: exit
+web-1          | 2026/12/09 11:59:04 [notice] 26#26: gracefully shutting down
+web-1          | 2026/12/09 11:59:04 [notice] 21#21: exit
+web-1          | 2026/12/09 11:59:04 [notice] 26#26: exiting
+web-1          | 2026/12/09 11:59:04 [notice] 23#23: exit
+web-1          | 2026/12/09 11:59:04 [notice] 24#24: exit
+web-1          | 2026/12/09 11:59:04 [notice] 25#25: exit
+web-1          | 2026/12/09 11:59:04 [notice] 26#26: exit
+web-1          | 2026/12/09 11:59:04 [notice] 1#1: signal 17 (SIGCHLD) received from 23
+web-1          | 2026/12/09 11:59:04 [notice] 1#1: worker process 16 exited with code 0
+web-1          | 2026/12/09 11:59:04 [notice] 1#1: worker process 17 exited with code 0
+web-1          | 2026/12/09 11:59:04 [notice] 1#1: worker process 22 exited with code 0
+web-1          | 2026/12/09 11:59:04 [notice] 1#1: worker process 23 exited with code 0
+web-1          | 2026/12/09 11:59:04 [notice] 1#1: worker process 26 exited with code 0
+web-1          | 2026/12/09 11:59:04 [notice] 1#1: signal 29 (SIGIO) received
+web-1          | 2026/12/09 11:59:04 [notice] 1#1: signal 17 (SIGCHLD) received from 22
+web-1          | 2026/12/09 11:59:04 [notice] 1#1: worker process 21 exited with code 0
+web-1          | 2026/12/09 11:59:04 [notice] 1#1: worker process 24 exited with code 0
+web-1          | 2026/12/09 11:59:04 [notice] 1#1: signal 29 (SIGIO) received
+web-1          | 2026/12/09 11:59:04 [notice] 1#1: signal 17 (SIGCHLD) received from 24
+web-1          | 2026/12/09 11:59:04 [notice] 1#1: worker process 18 exited with code 0
+web-1          | 2026/12/09 11:59:04 [notice] 1#1: signal 29 (SIGIO) received
+web-1          | 2026/12/09 11:59:04 [notice] 1#1: signal 17 (SIGCHLD) received from 19
+web-1          | 2026/12/09 11:59:04 [notice] 1#1: worker process 19 exited with code 0
+web-1          | 2026/12/09 11:59:04 [notice] 1#1: signal 29 (SIGIO) received
+web-1          | 2026/12/09 11:59:04 [notice] 1#1: signal 17 (SIGCHLD) received from 20
+web-1          | 2026/12/09 11:59:04 [notice] 1#1: worker process 20 exited with code 0
+web-1          | 2026/12/09 11:59:04 [notice] 1#1: signal 29 (SIGIO) received
+web-1          | 2026/12/09 11:59:04 [notice] 1#1: signal 17 (SIGCHLD) received from 25
+web-1          | 2026/12/09 11:59:04 [notice] 1#1: worker process 25 exited with code 0
+web-1          | 2026/12/09 11:59:04 [notice] 1#1: exit
+[Kweb-1 exited with code 0
+[Kbackup-1 exited with code 137
+billing-1      | INFO:     Shutting down
+messages-1     | INFO:     Shutting down
+school-1       | INFO:     Shutting down
+identity-1     | INFO:     Shutting down
+billing-1      | INFO:     Waiting for application shutdown.
+billing-1      | INFO:     Application shutdown complete.
+billing-1      | INFO:     Finished server process [1]
+billing-1      | 2026-12-09 12:59:09,834 asyncio ERROR unhandled exception during asyncio.run() shutdown
+billing-1      | task: <Task finished name='Task-12' coro=<_consume() done, defined at /app/st_common/events.py:97> exception=ConnectionClosedError()>
+billing-1      | Traceback (most recent call last):
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/nats/aio/subscription.py", line 187, in next_msg
+billing-1      |     msg = await future
+billing-1      |           ^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/nats/aio/subscription.py", line 175, in timed_get
+billing-1      |     return await asyncio.wait_for(self._pending_queue.get(), timeout)
+billing-1      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+billing-1      |     return await fut
+billing-1      |            ^^^^^^^^^
+billing-1      |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+billing-1      |     await getter
+billing-1      | asyncio.exceptions.CancelledError
+billing-1      | 
+billing-1      | During handling of the above exception, another exception occurred:
+billing-1      | 
+billing-1      | Traceback (most recent call last):
+billing-1      |   File "/app/st_common/events.py", line 107, in _consume
+billing-1      |     messages = await sub.fetch(1, timeout=5)
+billing-1      |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/nats/js/client.py", line 1225, in fetch
+billing-1      |     msg = await self._fetch_one(
+billing-1      |           ^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/nats/js/client.py", line 1286, in _fetch_one
+billing-1      |     msg = await self._next_msg(deadline, connection_lost)
+billing-1      |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/nats/js/client.py", line 1150, in _next_msg
+billing-1      |     return await self._sub.next_msg(timeout=timeout)
+billing-1      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing-1      |   File "/app/.venv/lib/python3.12/site-packages/nats/aio/subscription.py", line 194, in next_msg
+billing-1      |     raise errors.ConnectionClosedError
+billing-1      | nats.errors.ConnectionClosedError: nats: connection closed
+messages-1     | INFO:     Waiting for application shutdown.
+messages-1     | INFO:     Application shutdown complete.
+messages-1     | INFO:     Finished server process [1]
+messages-1     | 2026-12-09 12:59:09,892 asyncio ERROR unhandled exception during asyncio.run() shutdown
+messages-1     | task: <Task finished name='Task-12' coro=<_consume() done, defined at /app/st_common/events.py:97> exception=ConnectionClosedError()>
+messages-1     | Traceback (most recent call last):
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/nats/aio/subscription.py", line 187, in next_msg
+messages-1     |     msg = await future
+messages-1     |           ^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/nats/aio/subscription.py", line 175, in timed_get
+messages-1     |     return await asyncio.wait_for(self._pending_queue.get(), timeout)
+messages-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+messages-1     |     return await fut
+messages-1     |            ^^^^^^^^^
+messages-1     |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+messages-1     |     await getter
+messages-1     | asyncio.exceptions.CancelledError
+messages-1     | 
+messages-1     | During handling of the above exception, another exception occurred:
+messages-1     | 
+messages-1     | Traceback (most recent call last):
+messages-1     |   File "/app/st_common/events.py", line 107, in _consume
+messages-1     |     messages = await sub.fetch(1, timeout=5)
+messages-1     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/nats/js/client.py", line 1225, in fetch
+messages-1     |     msg = await self._fetch_one(
+messages-1     |           ^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/nats/js/client.py", line 1286, in _fetch_one
+messages-1     |     msg = await self._next_msg(deadline, connection_lost)
+messages-1     |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/nats/js/client.py", line 1150, in _next_msg
+messages-1     |     return await self._sub.next_msg(timeout=timeout)
+messages-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+messages-1     |   File "/app/.venv/lib/python3.12/site-packages/nats/aio/subscription.py", line 194, in next_msg
+messages-1     |     raise errors.ConnectionClosedError
+messages-1     | nats.errors.ConnectionClosedError: nats: connection closed
+school-1       | INFO:     Waiting for application shutdown.
+school-1       | INFO:     Application shutdown complete.
+school-1       | INFO:     Finished server process [1]
+school-1       | 2026-12-09 12:59:09,910 asyncio ERROR unhandled exception during asyncio.run() shutdown
+school-1       | task: <Task finished name='Task-11' coro=<_consume() done, defined at /app/st_common/events.py:97> exception=ConnectionClosedError()>
+school-1       | Traceback (most recent call last):
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/nats/aio/subscription.py", line 187, in next_msg
+school-1       |     msg = await future
+school-1       |           ^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/nats/aio/subscription.py", line 175, in timed_get
+school-1       |     return await asyncio.wait_for(self._pending_queue.get(), timeout)
+school-1       |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+school-1       |     return await fut
+school-1       |            ^^^^^^^^^
+school-1       |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+school-1       |     await getter
+school-1       | asyncio.exceptions.CancelledError
+school-1       | 
+school-1       | During handling of the above exception, another exception occurred:
+school-1       | 
+school-1       | Traceback (most recent call last):
+school-1       |   File "/app/st_common/events.py", line 107, in _consume
+school-1       |     messages = await sub.fetch(1, timeout=5)
+school-1       |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/nats/js/client.py", line 1225, in fetch
+school-1       |     msg = await self._fetch_one(
+school-1       |           ^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/nats/js/client.py", line 1286, in _fetch_one
+school-1       |     msg = await self._next_msg(deadline, connection_lost)
+school-1       |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/nats/js/client.py", line 1150, in _next_msg
+school-1       |     return await self._sub.next_msg(timeout=timeout)
+school-1       |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+school-1       |   File "/app/.venv/lib/python3.12/site-packages/nats/aio/subscription.py", line 194, in next_msg
+school-1       |     raise errors.ConnectionClosedError
+school-1       | nats.errors.ConnectionClosedError: nats: connection closed
+identity-1     | INFO:     Waiting for application shutdown.
+identity-1     | INFO:     Application shutdown complete.
+identity-1     | INFO:     Finished server process [1]
+identity-1     | 2026-12-09 12:59:09,921 asyncio ERROR unhandled exception during asyncio.run() shutdown
+identity-1     | task: <Task finished name='Task-11' coro=<_consume() done, defined at /app/st_common/events.py:97> exception=ConnectionClosedError()>
+identity-1     | Traceback (most recent call last):
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/nats/aio/subscription.py", line 187, in next_msg
+identity-1     |     msg = await future
+identity-1     |           ^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/nats/aio/subscription.py", line 175, in timed_get
+identity-1     |     return await asyncio.wait_for(self._pending_queue.get(), timeout)
+identity-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+identity-1     |     return await fut
+identity-1     |            ^^^^^^^^^
+identity-1     |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+identity-1     |     await getter
+identity-1     | asyncio.exceptions.CancelledError
+identity-1     | 
+identity-1     | During handling of the above exception, another exception occurred:
+identity-1     | 
+identity-1     | Traceback (most recent call last):
+identity-1     |   File "/app/st_common/events.py", line 107, in _consume
+identity-1     |     messages = await sub.fetch(1, timeout=5)
+identity-1     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/nats/js/client.py", line 1225, in fetch
+identity-1     |     msg = await self._fetch_one(
+identity-1     |           ^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/nats/js/client.py", line 1286, in _fetch_one
+identity-1     |     msg = await self._next_msg(deadline, connection_lost)
+identity-1     |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/nats/js/client.py", line 1150, in _next_msg
+identity-1     |     return await self._sub.next_msg(timeout=timeout)
+identity-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+identity-1     |   File "/app/.venv/lib/python3.12/site-packages/nats/aio/subscription.py", line 194, in next_msg
+identity-1     |     raise errors.ConnectionClosedError
+identity-1     | nats.errors.ConnectionClosedError: nats: connection closed
+billing-db-1   | 2026-12-09 12:59:10.051 CET [1] LOG:  received fast shutdown request
+billing-db-1   | 2026-12-09 12:59:10.052 CET [1] LOG:  aborting any active transactions
+billing-db-1   | 2026-12-09 12:59:10.053 CET [1] LOG:  background worker "logical replication launcher" (PID 56) exited with exit code 1
+billing-db-1   | 2026-12-09 12:59:10.054 CET [51] LOG:  shutting down
+billing-db-1   | 2026-12-09 12:59:10.054 CET [51] LOG:  checkpoint starting: shutdown immediate
+billing-db-1   | 2026-12-09 12:59:10.078 CET [51] LOG:  checkpoint complete: wrote 98 buffers (0.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.021 s, total=0.025 s; sync files=123, longest=0.002 s, average=0.001 s; distance=539 kB, estimate=539 kB; lsn=0/19C9BC0, redo lsn=0/19C9BC0
+billing-db-1   | 2026-12-09 12:59:10.081 CET [1] LOG:  database system is shut down
+[Kbilling-1 exited with code 0
+Error response from daemon: no container with ID 5cb8f01298289e39d6aeca8f5249ac935c20eaf4d193200afbd4e679d61fbd67 found in database: no such container

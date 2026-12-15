@@ -1,0 +1,14 @@
+Product was not running (port 4711 refused), so the backend raise and the real web errors.ts were run apart.
+Commands: python3 h/be.py (real st_common errors.py AppError, fastapi stubbed; same raise as joining.py:53 and routes.py:337)
+          node fe.mjs (real web/src/lib/errors.ts + format.ts errorText on that body)
+Backend body sent:
+{"detail": {"code": "application_not_open", "params": {"state": "closed"}}}
+{"detail": {"code": "instrument_not_available", "params": {"state": "rented"}}}
+Web text:
+application_not_open {"state":"closed"} 
+  cs: S přihláškou ve stavu „jiném“ to nelze udělat. 
+  en: This cannot be done with an application that is in another state.
+instrument_not_available {"state":"rented"} 
+  cs: Nástroj nelze půjčit, je nedostupný. 
+  en: The instrument is not available.
+WRONG: backend sends params {state}, errors.ts reads p.status, so the real state ("closed"/"rented") is never named.

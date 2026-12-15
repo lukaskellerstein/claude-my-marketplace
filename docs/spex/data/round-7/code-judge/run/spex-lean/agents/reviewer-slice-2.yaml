@@ -1,0 +1,18 @@
+unit: .
+findings:
+  - id: S2-1
+    severity: P2
+    kind: defect
+    title: Teacher illness cancel aborts entirely when one lesson is in a closed month
+    file: backend/school/attendance.py
+    line: 234
+    when: the office posts /teachers/{id}/ill for a range that includes a planned lesson of that teacher in a month already closed (month.closed event), e.g. a range spanning a month end
+    effect: cancel_lesson raises month_closed (HTTP 4xx) in the loop, nothing is committed, and none of the teacher's lessons in the range are cancelled or notified; the office cannot record the illness for that range at all
+  - id: S2-2
+    severity: P2
+    kind: security
+    title: Public apply adds a child to any existing family by email without proof
+    file: backend/school/joining.py
+    line: 85
+    when: an anonymous visitor posts /public/apply with the email of an existing parent and an invented child name and birth date
+    effect: the child and an application are added to the victim family, family.saved is announced to other services, and a sign-in email is triggered to the victim; the family sees a bogus student and can be flooded with applications

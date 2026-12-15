@@ -1,0 +1,7 @@
+Teacher account: a lesson today (4.12 13:00) not yet started, checked at about 11:20, has no cancel
+button; the page says marks only after the start.
+services/school/app/lessons_api.py:359-360: a teacher cancelling before the start gets 409 lesson_not_started.
+services/school/app/lessons.py:263: same_day (the text message) is true only when the lesson has not started.
+So a cancellation made by a teacher account cannot give the text message.
+Entered by the office as "cancelled by teacher": email and SMS in the outbox (t1-E2.txt),
+money back -317 CZK on invoice 2026-0038 (t1-B4-issued.png), not counted for pay.

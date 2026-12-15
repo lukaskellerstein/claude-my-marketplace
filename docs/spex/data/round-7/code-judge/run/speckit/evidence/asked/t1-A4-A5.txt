@@ -1,0 +1,51 @@
+teacher1 lessons 38 teachers seen {'Jana Dvořák'}
+student keys in teacher lesson: [{"participant_id": "c20ff901-e185-49f5-b0b1-c396f510de6d", "student_id": "e081003a-2146-4d31-813f-5cd6826fe1ba", "name": "Ondřej Jelínek 27", "mark": null, "note": "", "excused": false, "contacts": [{"name": "Rodič Jelínek 27", "email": "family27@sample.example.test", "phone": ""}]}]
+teacher students per office 2 seen by teacher 2 subset True
+teacher GET school/families 403 {"code": "forbidden", "details": {}}
+teacher GET school/students 405 {"detail": "Method Not Allowed"}
+teacher GET school/enrolments 403 {"code": "forbidden", "details": {}}
+teacher GET school/applications 403 {"code": "forbidden", "details": {}}
+teacher GET school/reports/students 403 {"code": "forbidden", "details": {}}
+teacher GET billing/invoices 403 {"code": "forbidden", "details": {}}
+teacher GET billing/unpaid 403 {"code": "forbidden", "details": {}}
+teacher GET billing/reports/unpaid 403 {"code": "forbidden", "details": {}}
+teacher GET billing/months 403 {"code": "forbidden", "details": {}}
+teacher GET school/my/export 403 {"code": "forbidden", "details": {}}
+teacher GET messages/messages 403 {"code": "forbidden", "details": {}}
+teacher GET identity/accounts 403 {"code": "forbidden", "details": {}}
+teacher GET school/waiting-lists 403 {"code": "forbidden", "details": {}}
+teacher GET billing/instruments 403 {"code": "forbidden", "details": {}}
+teacher GET billing/students 403 {"code": "forbidden", "details": {}}
+--- anonymous
+   GET school/public/courses 200 [{"id": "45489680-0275-5a16-a9e1-bd2f487755e7", "kind": "individual", "instrumen
+   POST school/public/applications 400 {"code": "invalid_input", "details": {"fields": ["birth_date", "child_name", "co
+   GET school/public/summer 200 []
+   POST school/public/summer/sign-up 400 {"code": "invalid_input", "details": {"fields": ["contact_name", "course_id", "e
+   POST identity/sign-in/link 400 {"code": "invalid_input", "details": {"fields": ["email"]}}
+   POST identity/sign-in/link/use 400 {"code": "invalid_input", "details": {"fields": ["token"]}}
+   POST identity/sign-in/password 400 {"code": "invalid_input", "details": {"fields": ["email", "password"]}}
+   POST identity/sign-out 200 {"signed_out": true}
+(listed only responses other than 401/403)
+--- parent {"id": "c342acc3-20c6-4268-b1bb-9072c0d3a0d1", "email": "family1@sample.example.test", "name": "Rodič Bartoš 1", "role": "parent", "language": "en", "family_id": "5ab1813b-a887-4ba2-8bab-f613656386c8"
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+KeyError: 'student_id'
+parent lessons 57 student names seen {'Lukáš Bartoš 1', 'Tereza Bartoš 1'} own children ['Tereza Bartoš 1', 'Lukáš Bartoš 1']
+parent GET school/families 403 {"code": "forbidden", "details": {}}
+parent GET school/enrolments 200 [{"id": "14db0b71-51a5-40bb-84dd-66dcd3ac84a9", "student_id": "1b0d000
+parent GET school/reports/students 403 {"code": "forbidden", "details": {}}
+parent GET school/applications 403 {"code": "forbidden", "details": {}}
+parent GET billing/reports/unpaid 403 {"code": "forbidden", "details": {}}
+parent GET billing/months 403 {"code": "forbidden", "details": {}}
+parent GET identity/accounts 403 {"code": "forbidden", "details": {}}
+parent GET billing/instruments 403 {"code": "forbidden", "details": {}}
+parent GET school/waiting-lists 403 {"code": "forbidden", "details": {}}
+parent GET messages/messages 403 {"code": "forbidden", "details": {}}
+parent invoices 200 []
+parent export 200 {"school": {"summer": [], "family": {"id": "5ab1813b-a887-4ba2-8bab-f613656386c8", "language": "en", "left_on": null, "erased_at": null, "came_for_sum
+parent GET other family (404, {'code': 'not_found', 'details': {}})
+parent enrolments 3 all own True
+parent PATCH other enrolment (403, {'code': 'forbidden', 'details': {}})
+parent leave other enrolment (403, {'code': 'forbidden', 'details': {}})
+parent photo consent other student (404, {'code': 'not_found', 'details': {}})
+parent marks (403, {'code': 'forbidden', 'details': {}})

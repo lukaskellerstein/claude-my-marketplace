@@ -45,6 +45,18 @@ What this score says about the rubric, for the owner to decide:
 - A count for each 1,000 lines does not repair it alone: each reviewer reports at most 8
   findings, so a very large unit then gets a high score for its size.
 - Works is 35 of the weights, so Defects at 0 moves the total more than any other line.
+- **Changed in 0.2.0 (2026-12-06, rubric 2), on the owner's word.** Round 6 of the spex
+  benchmark gave 0 of 25 to all six results. In task mode the line is now
+  `25 × (1 − penalty ÷ budget)`, with a budget of 4 for each item of the checklist, and a
+  new agent, the merger, joins the shown findings that have one cause. Project mode keeps
+  the budget of 25. Also in 0.2.0: one reviewer for each slice of about 3,000 lines of code
+  (`works.review_slice_lines`), in place of one for each unit. Each reviewer still reports at
+  most 8 findings, so with one reviewer for each unit a tree with more units showed more
+  defects (round 6: 11 reviewers for spec-kit, 4 for spex-lean). A defect count of 0.1 does
+  not compare with one of 0.2. And a fourth skill, `/code-judge:defects --out <run>`: it runs
+  only the reviewers, the reproducers and the merger of a finished run again, and computes
+  the scorecard again with every other result as it is. Measured on three round 6 scores,
+  the browser testers are 80 to 86 % of the time of a score, and they are not part of it.
 
 Where the build differs from this plan:
 

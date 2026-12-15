@@ -1,0 +1,22 @@
+unit: e2e
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: perf/run.sh, line: 7, why: "the project name, port, clock, outbox and backup settings of run.sh are copied here and on the next line" }
+      - { file: restore/test_sample_data.sh, line: 21, why: "eventually_copy repeats the retry loop that eventually in lib.sh already has" }
+      - { file: restore/test_restore.sh, line: 57, why: "the long invoice query of line 32 is written out again, as are the pay and marks queries below" }
+  solid:
+    level: 3
+    reasons:
+      - { file: restore/test_restore.sh, line: 40, why: "the test runs the school service's internal erasure job through inline Python that imports its models and domain modules" }
+      - { file: restore/test_restore.sh, line: 46, why: "the test overwrites a module global of the service, journal.DIRECTORY, so it depends on that module's insides" }
+      - { file: perf/run.sh, line: 7, why: "it calls run.sh to start the system and then has to rebuild that script's private project name and folders to use and remove it" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: restore/test_restore.sh, line: 50, why: "a bare sleep 10 with no word on what it waits for" }
+      - { file: perf/run.sh, line: 22, why: "the threshold 210 repeats the family count of generate.py without naming it, after a multi-line inline Python inside a command substitution in the loop condition" }
+      - { file: restore/test_sample_data.sh, line: 42, why: "an inline Python request piped into grep -c backup_pause and compared with 0 needs a second read to see that it means writing resumed" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

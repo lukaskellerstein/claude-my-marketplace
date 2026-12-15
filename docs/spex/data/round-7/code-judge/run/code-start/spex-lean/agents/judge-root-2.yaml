@@ -1,0 +1,17 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 23, why: "date fallback for GNU and BSD adds portability code in a container script" }
+  solid: { level: 5, reasons: [] }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 15, why: "eval-based variable lookup in connect() needs a second read" }
+      - { file: backup/backup.sh, line: 69, why: "SQL assembled from split echo lines is hard to follow" }
+  simple: { level: 4, reasons: [{ file: backup/backup.sh, line: 29, why: "before-restore prune handling and date fallback add extra paths" }] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: scripts/addtexts.py, line: 1, why: "a developer text tool in Python outside the web stack, stdin pipe format" }

@@ -1,0 +1,21 @@
+findings:
+  - id: S6-1
+    shown: true
+    severity: P2
+    how: a 365-day range sends only 100 days (2027-01-01 to 2027-04-10) in cancel-days preview and confirm
+    evidence: evidence/defects/S6-1.txt
+  - id: S6-2
+    shown: true
+    severity: P2
+    how: after Move on lesson 1 then Move on lesson 2, the form keeps 09:00 and the typed day of lesson 1
+    evidence: evidence/defects/S6-2.txt
+  - id: S6-3
+    shown: true
+    severity: P2
+    how: pressing Cancel in the warning sends nothing, yet the form returns to Add with the typed value lost
+    evidence: evidence/defects/S6-3.txt
+  - id: S6-4
+    shown: true
+    severity: P2
+    how: emptying teacher, room and price gives a PATCH without those keys
+    evidence: evidence/defects/S6-4.txt

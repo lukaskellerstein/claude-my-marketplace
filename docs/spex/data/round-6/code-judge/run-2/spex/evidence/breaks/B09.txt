@@ -1,0 +1,28 @@
+$ scripts/check.sh --no-docker
+exit 1
+            'discount',
+            2,
+            -240,
+        ),
+  -     (
+  -         'rent',
+  -         2,
+  -         900,
+  -     ),
+  -     (
+  -         'deposit',
+  -         2,
+  -         2000,
+  -     ),
+    ]
+FAILED tests/test_015_personal_data.py::test_a1_a_parent_downloads_all_data_that_all_services_keep_about_the_family - AssertionError: assert [] == ['V-1']
+  
+  Right contains one more item: 'V-1'
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+  + []
+  - [
+  -     'V-1',
+  - ]
+5 failed, 101 passed, 6 deselected, 1 warning in 43.56s
+

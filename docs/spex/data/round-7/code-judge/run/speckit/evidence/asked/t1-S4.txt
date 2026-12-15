@@ -1,0 +1,31 @@
+libs/common/common/events.py handle_once (line 71-): processed-id insert ON CONFLICT DO NOTHING in the handler's transaction, returns when already processed
+def handle_once(
+    db: Database, shared: Shared, consumer: str, message: dict[str, Any], handler: Handler
+) -> None:
+    """Runs the handler at most once per event; older versions of an object are ignored."""
+    event = Event(message["id"], message["name"], message["occurred_at"], message["data"])
+    with db.transaction() as session:
+        first = session.execute(
+            insert(shared.processed)
+            .values(id=f"{consumer}:{event.id}", processed_at=clock.now())
+            .on_conflict_do_nothing()
+            .returning(shared.processed.c.id)
+        ).first()
+        if first is None:
+            return
+        key, version = message.get("object_key"), message.get("version")
+        if key and version is not None:
+            full_key = f"{consumer}:{key}"
+            known = session.execute(
+                select(shared.versions.c.version).where(shared.versions.c.object_key == full_key)
+            ).scalar()
+            if known is not None and known >= version:
+                return
+            session.execute(
+                insert(shared.versions)
+                .values(object_key=full_key, version=version)
+                .on_conflict_do_update(index_elements=["object_key"], set_={"version": version})
+            )
+        handler(session, event)
+
+

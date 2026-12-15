@@ -1,0 +1,27 @@
+# S1-2: anonymous public form adds made-up children to existing family victim@example.com
+#1 -> {"received":true} HTTP 200
+#2 -> {"received":true} HTTP 200
+#3 -> {"received":true} HTTP 200
+#4 -> {"received":true} HTTP 200
+#5 -> {"received":true} HTTP 200
+#6 -> {"received":true} HTTP 200
+#7 -> {"received":true} HTTP 200
+#8 -> {"received":true} HTTP 200
+#9 -> {"received":true} HTTP 200
+#10 -> {"code":"too_many_applications","params":{}} HTTP 429
+#11 -> {"code":"too_many_applications","params":{}} HTTP 429
+    name    | status 
+------------+--------
+ Fake Kid 1 | new
+ Fake Kid 2 | new
+ Fake Kid 3 | new
+ Fake Kid 4 | new
+ Fake Kid 5 | new
+ Fake Kid 6 | new
+ Fake Kid 7 | new
+ Fake Kid 8 | new
+ Fake Kid 9 | new
+ Real Kid   | new
+(10 rows)
+
+WRONG: an anonymous caller attached 10 made-up children to a real family and the 11th (and the real family's own form) gets 429 too_many_applications.

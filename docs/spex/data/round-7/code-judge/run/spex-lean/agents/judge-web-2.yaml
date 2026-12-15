@@ -1,0 +1,24 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/staff/Timetable.tsx, line: 51, why: "the today-as-ISO-date expression is repeated in several screens" }
+      - { file: src/errors.ts, line: 5, why: "errorKey duplicates the error lookup in useErrorText in ui.tsx" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/staff/Timetable.tsx, line: 21, why: "useChoices and slotBody live in the Timetable screen and Applications imports them from there" }
+      - { file: src/staff/Timetable.tsx, line: 48, why: "one component holds filters, week table, lesson detail and three forms" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/staff/Timetable.tsx, line: 114, why: "dense inline field rewriting and long lines need a second read" }
+      - { file: src/ui.tsx, line: 85, why: "nested ternary picks the input kind" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/errors.ts, line: 5, why: "second error-text path next to useErrorText" }
+  technologies:
+    level: 5
+    reasons: []

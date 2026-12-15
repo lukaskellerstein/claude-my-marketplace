@@ -1,0 +1,10 @@
+unit: .
+findings:
+  - id: S5-1
+    severity: P2
+    kind: defect
+    title: Password confirmation stays invalid after the new password is corrected
+    file: web/src/pages/Password.tsx
+    line: 31
+    when: on the password page type a new password, type a different value in the repeat field (it is flagged), then edit the new password so both match
+    effect: the validity message is only re-evaluated when the repeat field changes, so it stays set and the browser blocks submit until the user retypes the repeat field

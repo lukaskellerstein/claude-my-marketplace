@@ -1,0 +1,27 @@
+unit: backend
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: school/school_app/routes/office.py, line: 3, why: "date imported twice, once as Day, so two names for one thing" }
+      - { file: billing/billing_app/migrations/versions/0001_first_schema.py, line: 106, why: "same column block copied in every service migration" }
+      - { file: school/school_app/cli.py, line: 128, why: "broad except Exception used for control flow" }
+  solid:
+    level: 3
+    reasons:
+      - { file: billing/billing_app/routes.py, line: 25, why: "routes file also holds a generic get helper, view builders and queries, many jobs in one module" }
+      - { file: school/school_app/routes/office.py, line: 22, why: "one 700 line router for places, teachers, families, joining, timetable and concerts" }
+      - { file: school/school_app/joining.py, line: 20, why: "link_family creates family and child and publishes events inside the joining flow" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: billing/billing_app/routes.py, line: 52, why: "dense dict literal with odd spacing and a deposit_paid key first" }
+      - { file: school/school_app/routes/office.py, line: 1, why: "huge file, hard to follow one feature in one pass" }
+  simple:
+    level: 4
+    reasons:
+      - { file: school/school_app/cli.py, line: 77, why: "long seeding build function with sample data, random chance and a Plan helper" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: billing/billing_app/routes.py, line: 18, why: "dependency declared by hand per module instead of one shared one; nats-py is listed but no file uses it" }

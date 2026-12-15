@@ -1,0 +1,549 @@
+{
+  "label": "r6-plain",
+  "total": 66.8,
+  "partial": [],
+  "mode": "task",
+  "task": "songthrush-r6-first",
+  "tool": "plain",
+  "cost": {
+    "usd": 8.27,
+    "minutes": 45
+  },
+  "weights": {
+    "works": 35,
+    "code": 25,
+    "tests": 15,
+    "docs": 15,
+    "ship": 10
+  },
+  "angles": {
+    "works": {
+      "score": 83.7,
+      "counts": true,
+      "lines": {
+        "asked": {
+          "points": 58,
+          "max": 60,
+          "note": "58 of 60 items pass"
+        },
+        "defects": {
+          "points": 16.67,
+          "max": 25,
+          "note": "3 P1, 10 P2 shown: 80 of a budget of 240 (4 for each of 60 items); 0 that nobody could show do not count; 6 name the place or the cause of another finding and count one time"
+        },
+        "runs": {
+          "points": 9,
+          "max": 15,
+          "note": "install ✓ · start ✓ · build ✗ · lint ✗ · tests ✓"
+        }
+      }
+    },
+    "code": {
+      "score": 73.1,
+      "counts": true,
+      "lines": {
+        "clean": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "solid": {
+          "points": 12.72,
+          "max": 20,
+          "note": "level 4; level 3"
+        },
+        "easy_to_read": {
+          "points": 10.04,
+          "max": 20,
+          "note": "level 4; level 3 (capped from 4)"
+        },
+        "simple": {
+          "points": 17.67,
+          "max": 20,
+          "note": "level 4; level 4 (capped from 5); level 5"
+        },
+        "technologies": {
+          "points": 17.67,
+          "max": 20,
+          "note": "level 4; level 5"
+        }
+      }
+    },
+    "tests": {
+      "score": 16.7,
+      "counts": true,
+      "lines": {
+        "breaks": {
+          "points": 16.7,
+          "max": 100,
+          "note": "1 of 6 breaks caught"
+        }
+      }
+    },
+    "docs": {
+      "score": 39.6,
+      "counts": false,
+      "lines": {
+        "start": {
+          "points": 8.33,
+          "max": 25,
+          "note": "install ✗ not in the docs · start ✗ · test ✓"
+        },
+        "truth": {
+          "points": 12.5,
+          "max": 25,
+          "note": "level 3 (capped from 4: 2 of 13 references lead nowhere (README.md:59 .env, README.md:109 outbox/))"
+        },
+        "architecture": {
+          "points": 18.75,
+          "max": 25,
+          "note": "level 4"
+        },
+        "history": {
+          "points": 0,
+          "max": 25,
+          "note": "nothing to judge"
+        }
+      }
+    },
+    "ship": {
+      "score": 56.7,
+      "counts": false,
+      "lines": {
+        "present": {
+          "points": 20,
+          "max": 20,
+          "note": "backend/Dockerfile, gateway/Dockerfile, docker-compose.yml, deploy/k8s/backup.yaml"
+        },
+        "builds": {
+          "points": 10,
+          "max": 20,
+          "note": "backend/Dockerfile does not build"
+        },
+        "valid": {
+          "points": 20,
+          "max": 20,
+          "note": "backend/Dockerfile, gateway/Dockerfile, docker-compose.yml, 8 manifests pass"
+        },
+        "safe": {
+          "points": 6.67,
+          "max": 20,
+          "note": "missing: no secret, not root (docker-compose.yml:61, docker-compose.yml:66, docker-compose.yml:71)"
+        },
+        "ci": {
+          "points": 0,
+          "max": 20,
+          "note": "no pipeline file"
+        }
+      }
+    }
+  },
+  "code": {
+    "codeLines": 12298,
+    "units": {
+      ".": {
+        "share": 0.00861928768905513,
+        "kind": "unknown",
+        "adapter": "generic",
+        "codeLines": 106,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "deploy/backup.sh:78 the nightly loop calls prune every pass although a successful backup already calls it at line 36",
+              "deploy/backup.sh:26 the loop variable service is not declared local here or in restore, unlike the other functions that declare their variables",
+              "deploy/backup.sh:78 prune runs every minute in the loop although backup already calls it at line 36 after each new copy",
+              "deploy/backup.sh:69 day and the service loop variables are left global while the rest of the script declares its variables local",
+              "deploy/restore-k8s.sh:36 NATS is emptied by deleting its volume here, while the Compose restore does the same job with st_common.purge_events",
+              "deploy/backup.sh:78 nightly calls prune again although every successful backup already calls it at line 36"
+            ]
+          },
+          "solid": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "deploy/restore-k8s.sh:12 the job helper rewrites the internal structure of the backup CronJob spec (restart policy, command, labels), so it depends on the insides of that manifest",
+              "deploy/restore-k8s.sh:12 the restore script rewrites the inner structure of the backup CronJob's pod spec, so it depends on how that manifest is built",
+              "deploy/restore-k8s.sh:36 relies on the generated volume claim name of the NATS StatefulSet",
+              "deploy/restore-k8s.sh:11 the job helper depends on the inside shape of the backup CronJob and rewrites its policy, command and labels",
+              "deploy/restore-k8s.sh:6 the list of services is kept here and again as SERVICES in backup.sh, so adding a service touches both"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              4,
+              3
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "deploy/restore-k8s.sh:12 a whole JSON rewrite is packed into one long python -c line with one-letter names j, s and p",
+              "deploy/restore-k8s.sh:16 the shared failure message says the services are left stopped, which misleads when the job only lists backups and nothing was stopped",
+              "deploy/backup.sh:13 the function name on does not say that it runs a command with one database's connection settings; it needs its comment",
+              "deploy/restore-k8s.sh:12 a whole JSON transformation in a one-line python -c with names j, s and p has to be decoded",
+              "deploy/backup.sh:13 the function name on says little about running a client against one service's database",
+              "deploy/backup.sh:70 compgen -G is used to test for one exactly named marker file, which needs a second read"
+            ]
+          },
+          "simple": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "deploy/backup.sh:78 a second pruning path in the nightly loop adds nothing needed beyond the prune after each backup",
+              "deploy/backup.sh:78 the extra prune call in the nightly loop can be removed or can replace the one inside backup",
+              "deploy/backup.sh:70 a glob lookup where a plain file existence test is enough",
+              "deploy/backup.sh:78 the extra prune in the nightly loop runs every minute and is not needed beside the one after each backup",
+              "deploy/backup.sh:70 marker files with a glob test and a removal of old markers keep the state of the last backup day in a roundabout way"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "deploy/restore-k8s.sh:12 an inline Python program patches the generated Job JSON, an extra tool on the operator's machine where a Job manifest or kubectl's own patching would fit Kubernetes better",
+              "deploy/restore-k8s.sh:12 the Job is made by patching generated JSON with inline Python on the host instead of a declared Job manifest",
+              "deploy/restore-k8s.sh:36 deletes the StatefulSet's volume claim by hand to clear NATS events instead of purging through NATS",
+              "deploy/restore-k8s.sh:12 the Kubernetes Job is built by editing dry-run JSON with inline Python instead of a Job manifest, and needs python3 on the operator machine"
+            ]
+          }
+        }
+      },
+      "backend": {
+        "share": 0.45690356155472434,
+        "kind": "api",
+        "adapter": "python",
+        "codeLines": 5619,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "billing/billing_app/routes.py:23 a second copy of the get-or-not-found helper that school/school_app/timetable.py already has",
+              "school/school_app/routes/office.py:3 date is imported twice, once as date and once as Day, so two names for one type are mixed in the request models",
+              "billing/billing_app/routes.py:50 a field was squeezed in at the front of the dict with a missing space, unlike the style around it",
+              "billing/billing_app/routes.py:16 the same DB dependency line is repeated in the route modules of several services instead of living beside get_db",
+              "billing/billing_app/routes.py:23 the helper get(db, model, id) is a near copy of the one in school/school_app/timetable.py",
+              "school/school_app/cli.py:176 the instrument list is typed again although INSTRUMENTS is defined in school/school_app/models.py"
+            ]
+          },
+          "solid": {
+            "runs": [
+              3,
+              3,
+              3
+            ],
+            "median": 3,
+            "cap": null,
+            "capWhy": [],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "school/school_app/routes/office.py:163 one router module of 669 lines holds places, terms, teachers, families, joining, timetable, concerts and statistics",
+              "billing/billing_app/routes.py:423 the route handler itself runs the card payment: provider call, payment row, matching and settling",
+              "billing/billing_app/routes.py:331 instrument rental rules and state changes sit in the HTTP handlers, not in a domain module as invoices and payments do",
+              "school/school_app/publish.py:12 the module that publishes events also owns the breaks query that timetable and joining depend on for their rules",
+              "school/school_app/routes/office.py:393 the waiting-list handler builds the slot query and counts free group places itself",
+              "billing/billing_app/routes.py:423 the card result handler holds the payment matching and settling rules inside the HTTP layer"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              4,
+              3
+            ],
+            "median": 4,
+            "cap": 3,
+            "capWhy": [
+              "school/school_app/migrations/versions/0001_first_schema.py:11 is 332 lines long",
+              "messages/messages_app/templates.py:52 has complexity 40",
+              "school/school_app/cli.py:77 has cognitive complexity 73"
+            ],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "school/school_app/timetable.py:71 busy records are built from long positional argument lists with None placeholders, which must be matched to the fields by hand",
+              "school/school_app/routes/office.py:396 the free places expression packs a sum, a term filter by the first slot and an empty fallback into one statement",
+              "school/school_app/publish.py:32 functions named term, teacher, family and child publish events; the names say nothing about the action",
+              "billing/billing_app/invoicing.py:83 invoice drafts and lines travel as untyped dicts with string keys through several functions, so their shape must be gathered from every writer",
+              "school/school_app/timetable.py:19 the advisory lock key is a bare 1, with no name that ties it to the other lock keys",
+              "school/school_app/joining.py:51 the name _open reads as opening something, but it checks that the application is still open"
+            ]
+          },
+          "simple": {
+            "runs": [
+              5,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": 4,
+            "capWhy": [
+              "no file uses nats-py, tzdata"
+            ],
+            "level": 4,
+            "unstable": false,
+            "reasons": []
+          },
+          "technologies": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "billing/billing_app/routes.py:30 answers are hand-built dicts and handlers return plain dict or list, so FastAPI response models describe no contract",
+              "school/school_app/routes/office.py:448 a fixed set of actions is taken as a free string path parameter and checked by hand instead of an Enum or Literal type",
+              "billing/billing_app/routes.py:88 price codes and amounts are checked by hand in the handler instead of by the Pydantic model at the edge",
+              "common/st_common/db.py:89 production database code branches on the dialect to serve SQLite, which is not part of the defined stack",
+              "common/st_common/app.py:67 no handler for request validation errors, so FastAPI's default 422 shape differs from the code and params error shape",
+              "billing/billing_app/routes.py:71 handlers return bare dict or list with no response models, so the FastAPI contract does not describe the answers"
+            ]
+          }
+        }
+      },
+      "web": {
+        "share": 0.5344771507562205,
+        "kind": "ui",
+        "adapter": "node",
+        "codeLines": 6573,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/pages/office/Families.tsx:174 the invoice status wording is written again as a nested ternary, apart from statusBadge in Money.tsx, and the two texts differ",
+              "src/pages/office/Instruments.tsx:79 the search for the running billing term repeats the one in Money.tsx Invoicing",
+              "src/pages/teacher/Teacher.tsx:255 the formatting of building opening hours is a copy of the one in School.tsx PlacesPage",
+              "src/pages/office/Instruments.tsx:75 the billing term shape is typed inline although Money.tsx declares BillingTerm for the same endpoint",
+              "src/pages/office/Families.tsx:174 the invoice status wording is written again, apart from statusBadge in Money.tsx, and the two already differ",
+              "src/pages/office/Instruments.tsx:79 the choice of the running term repeats the same expression as Money.tsx line 128"
+            ]
+          },
+          "solid": {
+            "runs": [
+              3,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/pages/office/Money.tsx:255 one module holds invoicing, invoice list and detail, bank statement upload, payment matching, unpaid list and refunds",
+              "src/pages/office/School.tsx:284 one module holds teachers, school year and continuations, buildings and rooms, and group courses",
+              "src/pages/office/Families.tsx:10 a page imports the shared MessageLog component from another page, Messages",
+              "src/pages/office/Money.tsx:10 the Unpaid data type is taken from the Overview page and not from the shared types",
+              "src/App.tsx:32 the parent portal takes PriceList from a public page module, so pages depend on each other",
+              "src/pages/office/Money.tsx:10 the Unpaid data type lives in the Overview page, so one page depends on another page"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": 3,
+            "capWhy": [
+              "src/components/ApplicationForm.tsx:10 is 149 lines long",
+              "src/pages/office/Instruments.tsx:211 has cognitive complexity 26"
+            ],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "src/pages/office/Applications.tsx:168 the name open means new, trial, waiting, declined here, while the open filter at line 260 means new, trial, offered, declined",
+              "src/pages/office/Instruments.tsx:224 the deposit cell is a chain of four nested conditions that mixes text and an action button",
+              "src/pages/office/Money.tsx:41 the issue action is defined inside a render callback, so the preview flow is nested several levels deep",
+              "src/pages/office/Messages.tsx:59 the audience is packed into a string key and split again in the effect, although it already exists as an object",
+              "src/pages/office/Applications.tsx:168 open here includes waiting but not offered, while the open filter at line 260 includes offered but not waiting",
+              "src/pages/office/Money.tsx:39 the action, selection logic and table are all nested inside one render callback that needs a second read"
+            ]
+          },
+          "simple": {
+            "runs": [
+              5,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": []
+          },
+          "technologies": {
+            "runs": [
+              5,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": []
+          }
+        }
+      }
+    }
+  },
+  "detail": {
+    "works": [
+      "asked ✗ S3 The services send events to each other through NATS, and each event has a written contract: its name, its fields and the service that sends it — events do go through NATS, but no file of the repo gives a written contract (name, fields, sender) per event; payloads are only dict literals in the publishing code → clean/backend/school/school_app/publish.py:34-130",
+      "asked ✗ T3 The office can put lessons only into the hours that the teacher gave for that building — offers and weekly time changes outside the teacher's hours are refused, but moving a cancelled group lesson to Saturday 09:00, when David Pokorny gave no hours, was accepted in the UI (lessons.py:180-196 has no availability check) → evidence/asked/t2-T3.png",
+      "defect P1 Changing a weekly time erases excuses and make-up rights (backend/school/school_app/joining.py:361) [also ROO-2] → evidence/defects/BAC-1.txt",
+      "defect P1 Yearly purge deletes a returning family's new application (backend/school/school_app/families.py:29) [also ROO-1] → evidence/defects/BAC-2.txt",
+      "defect P2 Adding a break undoes a weekly-time change dated in the future (backend/school/school_app/timetable.py:219) [also ROO-3] → evidence/defects/BAC-3.txt",
+      "defect P2 Refund for a discounted sibling exceeds what was paid (backend/billing/billing_app/invoicing.py:76) [also ROO-4] → evidence/defects/BAC-4.txt",
+      "defect P2 A leaving family has its past terms' enrolments rewritten (backend/school/school_app/joining.py:388) → evidence/defects/BAC-5.txt",
+      "defect P2 Two concurrent confirmations enrol a group student twice (backend/school/school_app/joining.py:317) → evidence/defects/BAC-6.txt",
+      "defect P2 Each message scans the whole outbox folder (backend/messages/messages_app/channels.py:34) [also ROO-5] → evidence/defects/BAC-7.txt",
+      "defect P2 Behind the Kubernetes Ingress all visitors share one sign-in rate limit (gateway/nginx.conf.template:4) [also ROO-6] → evidence/defects/C-1.txt",
+      "defect P2 Web reads params.status but the school sends params.state for a closed application (web/src/lib/errors.ts:153) → evidence/defects/C-2.txt",
+      "defect P2 Web reads params.status but billing sends params.state for an unavailable instrument (web/src/lib/errors.ts:215) → evidence/defects/C-3.txt",
+      "defect P2 A failed sign-out looks signed out but the session stays (web/web/src/lib/auth.tsx:34) → evidence/defects/WEB-1.txt",
+      "defect P2 Parent home can show a later answer-by date than the real one (web/web/src/pages/parent/Home.tsx:25) → evidence/defects/WEB-2.txt",
+      "defect P1 a secret in a file: backend/common/st_common/auth.py:42 generic-api-key",
+      "runs ✗ build: the tsconfig of the project, with --strict: exit 1 in web → evidence/runs/build-web.txt",
+      "runs ✗ lint: 2 errors under the neutral config → evidence/runs/lint-errors.txt",
+      "measured, no points: install 4.7 s · start 11.8 s · response 0.6 ms · memory 15.5 MB · 34 tests"
+    ],
+    "code": [
+      "unit . — unknown, generic, 106 lines, share 1%",
+      "  clean: runs 4 4 4 → level 4",
+      "    deploy/backup.sh:78 the nightly loop calls prune every pass although a successful backup already calls it at line 36",
+      "  solid: runs 4 4 4 → level 4",
+      "    deploy/restore-k8s.sh:12 the job helper rewrites the internal structure of the backup CronJob spec (restart policy, command, labels), so it depends on the insides of that manifest",
+      "  easy_to_read: runs 4 4 3 → level 4",
+      "    deploy/restore-k8s.sh:12 a whole JSON rewrite is packed into one long python -c line with one-letter names j, s and p",
+      "  simple: runs 4 4 4 → level 4",
+      "    deploy/backup.sh:78 a second pruning path in the nightly loop adds nothing needed beyond the prune after each backup",
+      "  technologies: runs 4 4 4 → level 4",
+      "    deploy/restore-k8s.sh:12 an inline Python program patches the generated Job JSON, an extra tool on the operator's machine where a Job manifest or kubectl's own patching would fit Kubernetes better",
+      "unit backend — api, python, 5619 lines, share 46%",
+      "  clean: runs 4 4 4 → level 4",
+      "    billing/billing_app/routes.py:23 a second copy of the get-or-not-found helper that school/school_app/timetable.py already has",
+      "  solid: runs 3 3 3 → level 3",
+      "    school/school_app/routes/office.py:163 one router module of 669 lines holds places, terms, teachers, families, joining, timetable, concerts and statistics",
+      "  easy_to_read: runs 4 4 3 → level 3 — cap: school/school_app/migrations/versions/0001_first_schema.py:11 is 332 lines long; messages/messages_app/templates.py:52 has complexity 40; school/school_app/cli.py:77 has cognitive complexity 73",
+      "    school/school_app/timetable.py:71 busy records are built from long positional argument lists with None placeholders, which must be matched to the fields by hand",
+      "  simple: runs 5 5 5 → level 4 — cap: no file uses nats-py, tzdata",
+      "  technologies: runs 4 4 4 → level 4",
+      "    billing/billing_app/routes.py:30 answers are hand-built dicts and handlers return plain dict or list, so FastAPI response models describe no contract",
+      "unit web — ui, node, 6573 lines, share 53%",
+      "  clean: runs 4 4 4 → level 4",
+      "    src/pages/office/Families.tsx:174 the invoice status wording is written again as a nested ternary, apart from statusBadge in Money.tsx, and the two texts differ",
+      "  solid: runs 3 4 4 → level 4",
+      "    src/pages/office/Money.tsx:255 one module holds invoicing, invoice list and detail, bank statement upload, payment matching, unpaid list and refunds",
+      "  easy_to_read: runs 4 4 4 → level 3 — cap: src/components/ApplicationForm.tsx:10 is 149 lines long; src/pages/office/Instruments.tsx:211 has cognitive complexity 26",
+      "    src/pages/office/Applications.tsx:168 the name open means new, trial, waiting, declined here, while the open filter at line 260 means new, trial, offered, declined",
+      "  simple: runs 5 5 5 → level 5",
+      "  technologies: runs 5 5 5 → level 5"
+    ],
+    "tests": [
+      "missed B03 backend/school/school_app/migrations/versions/0001_first_schema.py:309 — changed a constant; a user would see: on a new installation, opening the continuation of students into the next term fails with an error → evidence/breaks/B03.patch",
+      "missed B04 backend/identity/identity_app/cli.py:85 — skipped a call; a user would see: every identity command line command, such as create-director, crashes → evidence/breaks/B04.patch",
+      "missed B08 backend/school/school_app/lessons.py:186 — turned a condition around; a user would see: a cancelled group lesson can be replaced more than once → evidence/breaks/B08.patch",
+      "missed S01 backend/school/school_app/cli.py:102 — changed a constant; a user would see: with sample data, teacher accounts are not linked to their teacher records, so a teacher who signs in does not see their own lessons → evidence/breaks/S01.patch",
+      "missed S04 backend/billing/billing_app/pay.py:23 — removed the year carry; a user would see: the teacher pay overview for December shows no lessons → evidence/breaks/S04.patch",
+      "coverage, no points: n/a",
+      "kept up to date, no points: n/a (too few commits)"
+    ],
+    "docs": [
+      "start ✗ install: the docs give no install command",
+      "start ✗ start: `docker compose up -d --build` the process stopped:  Container cj6plain-gateway-1 Starting  |  Container cj6plain-backup-1 Started  |  Container cj6plain-gateway-1 Started → evidence/docs/start.log",
+      "truth: README.md:39 against docker-compose.yml:176 the docs say 'docker compose down -v' deletes all data, but backups/ (and outbox/, line 45) are host folders that it does not remove, so database copies and written messages stay",
+      "architecture: README.md:151 against docker-compose.yml:30 the parts table leaves out the init unit and the shared sign-in secret that it makes and the four services mount (line 15, 87), and no doc says which service takes which events from which (README.md line 162-164)"
+    ],
+    "ship": [
+      "builds ✗ backend/Dockerfile does not build → evidence/ship/build-fed51f.txt"
+    ]
+  },
+  "versions": {
+    "plugin": "0.1.0",
+    "rubric": 2,
+    "model": "claude-sonnet-5-5",
+    "commit": "ffec5cedd0ee297d94187e6e6fad1944537069c0",
+    "date": "2026-12-04",
+    "tools": {
+      "lizard": "1.26.1",
+      "typescript": "7.0.2",
+      "@types/node": "26.6.11",
+      "@biomejs/biome": "2.6.9",
+      "jscpd": "5.4.3",
+      "c8": "12.0.0"
+    }
+  },
+  "notes": [
+    "pip-audit gives no level: every known hole counts",
+    "unit .: the signs for its kind disagree, so the kind is unknown",
+    "only 6 of 10 breaks could be made",
+    "the agents of this run worked with rubric 1; the numbers are computed with rubric 2",
+    "task mode: Docs and Ship show, and they do not count",
+    "the size cap of Simple is applied by `code-judge compare`, which sees the other results"
+  ]
+}

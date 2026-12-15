@@ -1,0 +1,58 @@
+sign-in 200
+$ GET /api/billing/months/2026-09/pay.csv
+﻿teacher;individual_hours;individual_pay;group_hours;group_pay;total
+Alena Němec;5.00;2000;0.00;0;2000
+Druhy Ucitel;0.00;0;3.75;1125;1125
+Eva Veselý;13.75;5500;0.00;0;5500
+Eva Veselý;3.00;1200;0.00;0;1200
+Hana Horák;11.75;4700;0.00;0;4700
+Hana Horák;8.75;3500;0.00;0;3500
+Ivana Svoboda;0.00;0;6.75;3375;3375
+Ivana Svoboda;6.50;2600;0.00;0;2600
+Jan Pokorný;10.75;4300;0.00;0;4300
+Jan Pokorný;4.00;1600;0.00;0;1600
+Jana Dvořák;6.50;2600;0.00;0;2600
+Jana Dvořák;4.50;1800;0.00;0;1800
+Lucie Novák;8.00;3200;0.00;0;3200
+Lucie Novák;6.50;2600;0.00;0;2600
+Martin Procházka;2.50;1000;0.00;0;1000
+Martin Procházka;14.25;5700;0.00;0;5700
+Pavel Kučera;0.00;0;2.25;1125;1125
+Pavel Kučera;14.50;5800;0.00;0;5800
+Petr Černý;1.50;600;0.00;0;600
+Petr Černý;11.75;4700;0.00;0;4700
+Tomáš Marek;11.75;4700;0.00;0;4700
+Tomáš Marek;5.50;2200;0.00;0;2200
+Zkus Ucitel;8.25;3300;0.00;0;3300
+
+HTTP 200
+
+rates: individual 400, group 300 CZK/h (Zkus Ucitel, Druhy Ucitel)
+     name     |    day     |  kind   |       state       | minutes |       marks       | grp 
+--------------+------------+---------+-------------------+---------+-------------------+-----
+ Druhy Ucitel | 2026-09-02 | regular | planned           |      45 | attended          | t
+ Druhy Ucitel | 2026-09-09 | regular | planned           |      45 | attended          | t
+ Druhy Ucitel | 2026-09-16 | regular | moved             |      45 | cancelled_teacher | t
+ Druhy Ucitel | 2026-09-17 | regular | planned           |      45 | attended          | t
+ Druhy Ucitel | 2026-09-23 | regular | planned           |      45 | attended          | t
+ Druhy Ucitel | 2026-09-30 | regular | planned           |      45 | attended          | t
+ Zkus Ucitel  | 2026-09-01 | regular | cancelled_teacher |      45 | cancelled_teacher | f
+ Zkus Ucitel  | 2026-09-07 | regular | planned           |      45 | excused           | f
+ Zkus Ucitel  | 2026-09-07 | regular | planned           |      45 | not_excused       | f
+ Zkus Ucitel  | 2026-09-08 | regular | planned           |      45 | attended          | f
+ Zkus Ucitel  | 2026-09-08 | regular | planned           |      45 | attended          | f
+ Zkus Ucitel  | 2026-09-12 | makeup  | planned           |      45 | attended          | f
+ Zkus Ucitel  | 2026-09-14 | regular | planned           |      45 | excused           | f
+ Zkus Ucitel  | 2026-09-14 | regular | planned           |      45 | attended          | f
+ Zkus Ucitel  | 2026-09-15 | regular | planned           |      45 | attended          | f
+ Zkus Ucitel  | 2026-09-15 | regular | planned           |      45 | attended          | f
+ Zkus Ucitel  | 2026-09-19 | makeup  | planned           |      45 | attended          | f
+ Zkus Ucitel  | 2026-09-21 | regular | cancelled_teacher |      45 | cancelled_teacher | f
+ Zkus Ucitel  | 2026-09-21 | regular | cancelled_teacher |      45 | cancelled_teacher | f
+ Zkus Ucitel  | 2026-09-22 | regular | cancelled_teacher |      45 | cancelled_teacher | f
+ Zkus Ucitel  | 2026-09-22 | regular | cancelled_teacher |      45 | cancelled_teacher | f
+ Zkus Ucitel  | 2026-09-29 | regular | cancelled_teacher |      45 | cancelled_teacher | f
+ Zkus Ucitel  | 2026-09-29 | regular | planned           |      45 | attended          | f
+(23 rows)
+
+exit=0

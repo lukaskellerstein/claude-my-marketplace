@@ -1,0 +1,8 @@
+command: /Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/speckit/evidence/helpers/school3/run3.sh /Users/lukaskellerstein/.cache/spex-bench/round-6/judge-2/speckit/evidence/helpers/school3/test_s3.py -k s31  (pytest against the school service, throw-away postgres)
+after trial: trial_booked {'day': '2026-12-07', 'start': '14:00:00'} lessons: [('trial', '2026-12-07', '14:00:00')]
+after wait: waiting trial: {'day': '2026-12-07', 'start': '14:00:00'}
+lessons after wait: [('trial', '2026-12-07', '14:00:00', 'planned')]
+trial_lesson_id still: d499ef01-02d4-47a7-b390-20b3d11efef5 participants: 1
+1 passed, 4 deselected in 1.23s
+
+WHY: after POST /applications/{id}/wait the state is waiting but the trial lesson, trial_lesson_id and the child's participant are still there, so teacher and room stay blocked.

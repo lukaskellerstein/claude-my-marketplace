@@ -1,0 +1,32 @@
+unit: ops
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: e2e.py, line: 95, why: "the generator (t for t in setup['teachers']) wraps a list for no effect, a leftover" }
+      - { file: backup/restore.sh, line: 5, why: "the SERVICES list is a copy of the one in backup.sh, so a new service must be added twice" }
+      - { file: backup/restore.sh, line: 11, why: "the host is fixed to the service name while backup.sh allows a *_DB_HOST override, two styles for one setting" }
+      - { file: e2e.py, line: 177, why: "the count of sms files with its exists check is written again on line 179 instead of using one helper like mails" }
+  solid:
+    level: 3
+    reasons:
+      - { file: e2e.py, line: 66, why: "all scenarios from sign-in to rate limit run as one module-level script sharing variables, so one cannot change or run alone" }
+      - { file: backup/restore.sh, line: 17, why: "the restore script updates the services' event_outbox table directly and so depends on their internal schema" }
+      - { file: backup/restore.sh, line: 22, why: "the script removes the message bus storage folder itself and so knows the insides of the bus" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: e2e.py, line: 97, why: "four nested loops with a repeated 'if offered: break' at three depths to find one free place" }
+      - { file: e2e.py, line: 117, why: "the wait lambda builds a tuple only to run a request and then 'and's it with a list, which needs a second read" }
+      - { file: e2e.py, line: 127, why: "the preview lambda chains a list and a second identical request with 'and' across three oddly broken lines" }
+      - { file: e2e.py, line: 112, why: "teacher_account holds a teacher record from the school setup, not an account; the account is looked up later" }
+      - { file: e2e.py, line: 53, why: "a walrus inside a comprehension filter together with a sort lambda packs several steps into one line" }
+  simple:
+    level: 4
+    reasons:
+      - { file: e2e.py, line: 103, why: "failed assertions are caught as control flow to search for a free place, which adds flags and breaks a small search function would not need" }
+      - { file: backup/backup.sh, line: 14, why: "a per-service host override through built-up variable names is an option on top of the fixed service-db naming that restore.sh relies on" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: backup/restore.sh, line: 22, why: "NATS JetStream state is reset by deleting its storage directory instead of purging streams with NATS tools" }

@@ -1,0 +1,11 @@
+GET /billing/unpaid 200 39
+{"id": "a6e489c0-70b6-4acc-a0d4-c171d6be5c6a", "family_id": "b8abd630-4f3f-515b-b704-ad13ba7feec1", "term_id": "c2cdd577-1d37-41f2-8537-37620777349a", "kind": "term", "status": "issued", "number": "2026-0001", "issued_on": "2026-12-09", "due_on": "2026-12-23", "total": 8300, "customer": {"name": "Bartoš", "language": "cs", "parents": [{"name": "Rodič Bartoš", "email": "family30@families.example"}]
+offer makeup time 2027-01-26 201
+offer makeup time 2027-01-27 422
+family1 makeups: blocked= True rights 2
+right Matyáš Novák 2026-12-07 times [('2027-01-26', '18:00')]
+book while on unpaid list: (422, {'detail': 'blocked_unpaid'})
+invoice 2026-0021 18200
+bank import paying it: (200, {'paid': 1, 'to_sort': 0, 'seen_before': 0})
+after payment blocked= False
+book after payment: 200

@@ -1,0 +1,41 @@
+unit: backend
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: st_billing/api.py, line: 1, why: "datetime is imported as dt and never used; LessonFact on line 13 is also imported and unused" }
+      - { file: st_identity/api.py, line: 5, why: "EmailStr is imported and never used, while the email is checked by a hand-written pattern" }
+      - { file: st_common/auth.py, line: 41, why: "the signed_in dependency is not used anywhere" }
+      - { file: st_messages/api.py, line: 17, why: "the row() helper is a copy of the one in st_billing/api.py" }
+      - { file: st_messages/templates.py, line: 65, why: "the BANK_ACCOUNT lookup and its default are repeated from st_billing/api.py account()" }
+      - { file: st_messages/handlers.py, line: 9, why: "a second _upsert helper with a different signature from the one in st_billing/handlers.py" }
+  solid:
+    level: 3
+    reasons:
+      - { file: st_billing/cards.py, line: 66, why: "cards calls the private function payments._settle of another module" }
+      - { file: st_identity/api.py, line: 141, why: "the route applies the account change rules itself and then calls the private service._announce" }
+      - { file: st_billing/api.py, line: 184, why: "the route takes the lock, checks the refund state and changes the row, which is domain logic in the HTTP layer" }
+      - { file: st_billing/api.py, line: 173, why: "the refunds route builds its own query and derives whether a family continues" }
+      - { file: st_billing/invoicing.py, line: 19, why: "the lock for all of billing lives in the invoicing module, so payroll and instruments depend on invoicing for it" }
+      - { file: st_billing/invoicing.py, line: 57, why: "pending_lines does course lines, sibling discount, rent chains and deposits in one function" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: st_billing/invoicing.py, line: 57, why: "four kinds of invoice line with shared mutable state and a rental replacement chain need a second read" }
+      - { file: st_billing/invoicing.py, line: 139, why: "a walrus inside an and/or expression builds the student name and has to be decoded" }
+      - { file: st_messages/service.py, line: 51, why: "the name text() does not say that it queues an SMS about a cancelled lesson" }
+      - { file: st_messages/templates.py, line: 10, why: "the table of all message templates is named T" }
+      - { file: st_billing/api.py, line: 15, why: "the parents' router is named family, a name that invoicing and this domain also use for a family record" }
+      - { file: st_messages/templates.py, line: 69, why: "the due value silently overwrites date, so the templates' date means different things by message" }
+  simple:
+    level: 4
+    reasons:
+      - { file: st_billing/invoicing.py, line: 228, why: "long_unpaid only forwards to _overdue with a constant" }
+      - { file: st_billing/cards.py, line: 55, why: "record_result is split from its only caller for a webhook that does not exist" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: st_billing/models.py, line: 129, why: "a money amount is stored in PostgreSQL as a string instead of a numeric column" }
+      - { file: st_billing/invoicing.py, line: 218, why: "the string amounts are summed in Python through float, not as numbers in the database" }
+      - { file: st_common/db.py, line: 31, why: "the schema is made with create_all at start-up, with no migrations for later changes" }
+      - { file: st_common/app.py, line: 71, why: "OpenAPI is switched off and routes return plain dicts without response models, so there is no declared contract" }

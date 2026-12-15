@@ -1,0 +1,26 @@
+unit: .
+findings:
+  - id: C1
+    severity: P1
+    kind: defect
+    title: Director overview crashes when any invoice is unpaid (family is a string, web maps it)
+    file: web/src/features/director/overview/Overview.tsx
+    line: 78
+    when: sign in as office or director, have one issued invoice that is still owed, open /overview
+    effect: billing GET /reports/unpaid returns each invoice with "family" as a joined string (describe() in services/billing/app/api/invoices.py), but the page calls x.family.map(c => c.name); that throws "map is not a function" while rendering and the whole Overview page goes blank
+  - id: C2
+    severity: P1
+    kind: defect
+    title: Creating or editing a term in the setup screen is always rejected
+    file: web/src/features/office/setup/Setup.tsx
+    line: 53
+    when: as office open Setup > Years, fill the Terms form (the term number is a select with 1 or 2) and save
+    effect: the select value goes out as the JSON string "1" or "2"; Crud body() only converts type "number" fields, and TermIn.number in services/school/app/api/setup.py is Literal[1, 2], which does not accept a string, so the school service answers 400 invalid_input (fields number) and no term can be made from the UI
+  - id: C3
+    severity: P2
+    kind: defect
+    title: Parent confirmation page asks for /terms, which parents may not read
+    file: web/src/features/parent/confirmation/Confirmation.tsx
+    line: 12
+    when: a parent with an enrolment awaiting confirmation opens the confirmation page
+    effect: GET /api/school/terms is registered with read=("office","teacher") so a parent gets 403; the page does not show that error, termOf() returns undefined, and the term start and the "confirm by" deadline are shown empty or as "undefined"

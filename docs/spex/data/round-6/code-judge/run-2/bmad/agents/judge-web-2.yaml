@@ -1,0 +1,27 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/i18n/en.ts, line: 57, why: "accounts.save and accounts.cancel repeat common.save and common.cancel with the same text" }
+      - { file: src/areas/courses/CoursesPage.tsx, line: 53, why: "the course name by language is written out again here and elsewhere although useCourseName does this" }
+      - { file: src/areas/accounts/AccountsPage.tsx, line: 165, why: "a hand-written busy and error submit flow repeats what useSubmit does, a second style for the same thing" }
+      - { file: src/api/billing.ts, line: 253, why: "a DELETE builds the /billing path by hand beside the get, put and post helpers that add the prefix" }
+      - { file: src/api/billing.ts, line: 223, why: "the get, put and post prefix helpers are declared again in each API module" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/areas/billing/InstrumentsPage.tsx, line: 20, why: "general form controls live in the joining feature, so billing, concerts and other areas depend on joining" }
+      - { file: src/areas/joining/ApplicationCard.tsx, line: 123, why: "the card file also holds shared TeacherAndRoom, WeekdaySelect, useGroupLabel and loadSetup that other pages import from it" }
+      - { file: src/areas/concerts/ConcertsPage.tsx, line: 30, why: "PlanForm does both creating and editing, with the form, preview, confirmation and submission in one long component" }
+      - { file: src/api/billing.ts, line: 227, why: "one billing object holds invoices, bank rows, credits, instruments, rentals, rates, pay and the parent calls" }
+      - { file: src/api/billing.ts, line: 2, why: "the shared Language type is owned by the joining API module, so billing depends on joining for it" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/areas/joining/ApplicationCard.tsx, line: 275, why: "a boolean named group means the application is for a group course, while group elsewhere is a group slot" }
+      - { file: src/areas/concerts/ConcertsPage.tsx, line: 41, why: "the name empty holds the prefilled values of an existing concert when editing" }
+      - { file: src/areas/concerts/ConcertsPage.tsx, line: 99, why: "one component switches between create and edit by repeated concert conditionals that must be traced" }
+      - { file: src/areas/billing/InstrumentsPage.tsx, line: 284, why: "a function named data turns form values into the request body, which the name does not say" }
+  simple: { level: 5, reasons: [] }
+  technologies: { level: 5, reasons: [] }

@@ -1,0 +1,41 @@
+unit: web
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: src/ui.tsx, line: 67, why: "the Form prop onChange is declared and called but no caller passes it" }
+      - { file: src/api.ts, line: 2, why: "ApiError stores status, and nothing reads it" }
+      - { file: src/i18n.ts, line: 116, why: "text keys such as concerts here and unpaid at line 129 are used by no page" }
+      - { file: src/pages/public.tsx, line: 26, why: "the 30/45/60 lesson length options are written again in people.tsx and teacher.tsx" }
+      - { file: src/pages/office/timetable.tsx, line: 156, why: "the student option list with family name is a copy of the one in money.tsx line 123" }
+      - { file: src/pages/teacher.tsx, line: 85, why: "a second lookup of a building by id, while byId in people.tsx does the same" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/pages/office/people.tsx, line: 5, why: "an office page takes the Availability component and the days list from the teacher page module" }
+      - { file: src/pages/office/timetable.tsx, line: 6, why: "shared option helpers live inside the people page, so other pages depend on a sibling page" }
+      - { file: src/pages/office/other.tsx, line: 5, why: "messages, numbers and prices also reach into the people page for helpers" }
+      - { file: src/pages/teacher.tsx, line: 28, why: "date helpers, a week hook and the shared MarkRow sit in one role's page file" }
+      - { file: src/pages/parent.tsx, line: 170, why: "the settings page component also builds the data export from four services and triggers the file download" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: src/pages/office/people.tsx, line: 28, why: "filtering, mapping and label building for slots are packed into one very long line" }
+      - { file: src/pages/office/people.tsx, line: 14, why: "props named a, e and s with type any force the reader to guess the data shape" }
+      - { file: src/pages/parent.tsx, line: 10, why: "Home holds offers, re-enrolment, applications and per-student lessons in one 71 line function over untyped data" }
+      - { file: src/pages/office/other.tsx, line: 1, why: "the file name other says nothing about the messages, numbers and prices pages in it" }
+      - { file: src/ui.tsx, line: 81, why: "the rule for turning empty values to null or number is a dense chain of conditions" }
+      - { file: src/pages/office/money.tsx, line: 140, why: "a nested chain of ternaries mixes a toggle form, a button and text in one table cell" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/ui.tsx, line: 73, why: "the change callback of Form is an option that no page needs" }
+  technologies:
+    level: 3
+    reasons:
+      - { file: src/ui.tsx, line: 34, why: "API data defaults to any and the pages use any throughout, so TypeScript checks almost none of the data" }
+      - { file: src/pages/office/money.tsx, line: 24, why: "a select with no label, so a screen reader has no name for it" }
+      - { file: src/pages/office/timetable.tsx, line: 104, why: "the teacher filter select has no label" }
+      - { file: src/pages/teacher.tsx, line: 39, why: "the note input is named only by its placeholder" }
+      - { file: src/ui.tsx, line: 93, why: "the field name is used as the element id, so several forms on one page give duplicate ids" }
+      - { file: src/pages/office/people.tsx, line: 178, why: "the search input has a placeholder but no label" }

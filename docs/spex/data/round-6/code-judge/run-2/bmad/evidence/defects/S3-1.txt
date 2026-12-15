@@ -1,0 +1,30 @@
+attempt 1 wrong
+{"code":"invalid_credentials","message":"Wrong email or password","params":{}} [401]
+attempt 2 wrong
+{"code":"invalid_credentials","message":"Wrong email or password","params":{}} [401]
+attempt 3 wrong
+{"code":"invalid_credentials","message":"Wrong email or password","params":{}} [401]
+attempt 4 wrong
+{"code":"invalid_credentials","message":"Wrong email or password","params":{}} [401]
+attempt 5 wrong
+{"code":"invalid_credentials","message":"Wrong email or password","params":{}} [401]
+attempt 6 wrong
+{"code":"too_many_attempts","message":"Too many attempts","params":{"minutes":15}} [429]
+
+== real director cjrepro-director@example.com, attacker anonymous
+attacker wrong 1
+{"code":"invalid_credentials","message":"Wrong email or password","params":{}} [401]
+attacker wrong 2
+{"code":"invalid_credentials","message":"Wrong email or password","params":{}} [401]
+attacker wrong 3
+{"code":"invalid_credentials","message":"Wrong email or password","params":{}} [401]
+attacker wrong 4
+{"code":"invalid_credentials","message":"Wrong email or password","params":{}} [401]
+attacker wrong 5
+{"code":"invalid_credentials","message":"Wrong email or password","params":{}} [401]
+owner signs in with the RIGHT password:
+{"code":"too_many_attempts","message":"Too many attempts","params":{"minutes":15}} [429]
+
+link-request:
+202 202 202 429 
+WRONG: right password gets 429 (checked before the password) after 5 anonymous failures; link-request blocks after 3 for any email, by email only

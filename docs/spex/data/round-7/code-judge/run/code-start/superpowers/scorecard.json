@@ -1,0 +1,629 @@
+{
+  "label": "r7-superpowers-start",
+  "total": 73.4,
+  "partial": [
+    "works",
+    "tests"
+  ],
+  "mode": "task",
+  "task": "songthrush-r7",
+  "tool": "superpowers",
+  "cost": {
+    "usd": 6.6,
+    "minutes": 41
+  },
+  "weights": {
+    "works": 35,
+    "code": 25,
+    "tests": 15,
+    "docs": 15,
+    "ship": 10
+  },
+  "angles": {
+    "works": {
+      "score": null,
+      "counts": true,
+      "lines": {
+        "asked": {
+          "points": null,
+          "max": 60,
+          "note": "the checklist did not run"
+        },
+        "defects": {
+          "points": null,
+          "max": 25,
+          "note": "no reviewer ran"
+        },
+        "runs": {
+          "points": null,
+          "max": 15,
+          "note": "`code-judge runs` did not run"
+        }
+      }
+    },
+    "code": {
+      "score": 73.4,
+      "counts": true,
+      "lines": {
+        "clean": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "solid": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "easy_to_read": {
+          "points": 11.37,
+          "max": 20,
+          "note": "level 3 (capped from 4); level 3; level 4"
+        },
+        "simple": {
+          "points": 15,
+          "max": 20,
+          "note": "level 4"
+        },
+        "technologies": {
+          "points": 17.01,
+          "max": 20,
+          "note": "level 4; level 5"
+        }
+      }
+    },
+    "tests": {
+      "score": null,
+      "counts": true,
+      "lines": {
+        "breaks": {
+          "points": null,
+          "max": 100,
+          "note": "`code-judge breaks` did not run"
+        }
+      }
+    },
+    "docs": {
+      "score": null,
+      "counts": false,
+      "lines": {
+        "start": {
+          "points": null,
+          "max": 25,
+          "note": "the commands of the docs did not run"
+        },
+        "truth": {
+          "points": null,
+          "max": 25,
+          "note": "the docs judge gave no level with evidence"
+        },
+        "architecture": {
+          "points": null,
+          "max": 25,
+          "note": "the docs judge gave no level with evidence"
+        },
+        "history": {
+          "points": null,
+          "max": 25,
+          "note": "the docs judge gave no level with evidence"
+        }
+      }
+    },
+    "ship": {
+      "score": null,
+      "counts": false,
+      "lines": {
+        "present": {
+          "points": null,
+          "max": 20,
+          "note": "`code-judge ship` did not run"
+        },
+        "builds": {
+          "points": null,
+          "max": 20,
+          "note": "`code-judge ship` did not run"
+        },
+        "valid": {
+          "points": null,
+          "max": 20,
+          "note": "`code-judge ship` did not run"
+        },
+        "safe": {
+          "points": null,
+          "max": 20,
+          "note": "`code-judge ship` did not run"
+        },
+        "ci": {
+          "points": null,
+          "max": 20,
+          "note": "`code-judge ship` did not run"
+        }
+      }
+    }
+  },
+  "code": {
+    "codeLines": 5785,
+    "units": {
+      "backend": {
+        "share": 0.3258426966292135,
+        "kind": "api",
+        "adapter": "python",
+        "codeLines": 1885,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "st_billing/api.py:1 import datetime as dt is never used",
+              "st_billing/api.py:13 LessonFact is imported and never used",
+              "st_billing/invoicing.py:4 func is imported and never used",
+              "st_billing/api.py:1 import datetime as dt is never used; LessonFact import also unused",
+              "st_identity/api.py:5 EmailStr is imported and never used",
+              "st_billing/api.py:13 LessonFact is imported and not used in this file"
+            ]
+          },
+          "solid": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "st_billing/invoicing.py:57 pending_lines does courses, sibling discount and rentals in one function",
+              "st_billing/api.py:172 route handlers build views and run queries that belong in a service layer",
+              "st_billing/payments.py:57 payments reach into invoicing to update family blocks",
+              "st_billing/api.py:172 router functions run queries and build views (refunds, rentals, instruments) instead of delegating to a service",
+              "st_billing/invoicing.py:57 pending_lines does course lines, discount and rentals in one function",
+              "st_billing/api.py:172 route handler runs its own queries and builds views, work that belongs in a service module"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": 3,
+            "capWhy": [
+              "st_billing/invoicing.py:57 has complexity 24"
+            ],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "st_billing/invoicing.py:93 rental held test and chain walk need a second read",
+              "st_billing/api.py:21 short names like s, row, e, f carry little meaning",
+              "st_billing/invoicing.py:57 54-line function with nested rental chain logic needs a second read",
+              "st_billing/invoicing.py:218 int(sum(float(a))) on money is hard to trust",
+              "st_billing/invoicing.py:57 54-line function with complexity 24 needs a second read"
+            ]
+          },
+          "simple": {
+            "runs": [
+              4,
+              4,
+              5
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "st_common/events.py:121 nested reconnect loop with task cleanup is heavy for the need",
+              "st_billing/invoicing.py:218 amounts kept as strings and summed through float and int",
+              "st_common/app.py:57 generic create_app with jobs, tickers and handlers hooks is a heavy shared layer"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "st_common/app.py:71 openapi_url=None turns off the FastAPI contract, so none matches the code",
+              "st_billing/api.py:87 body dict[str,int] and partly hand checked inputs instead of models at the edge",
+              "st_common/app.py:71 openapi_url=None turns off the FastAPI contract, so no published contract matches the code",
+              "st_billing/api.py:87 price body is a loose dict[str,int], checked in the service rather than at the edge",
+              "st_common/app.py:71 openapi, docs and redoc are switched off, so no machine-readable contract for the API exists",
+              "st_billing/api.py:56 outcome is a free str and is checked by hand in cards.py instead of a pydantic Literal"
+            ]
+          }
+        }
+      },
+      "backend/st_school": {
+        "share": 0.35903197925669833,
+        "kind": "library",
+        "adapter": "python",
+        "codeLines": 2077,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "lessons.py:278 term, day-off and past checks copied from joining.trial",
+              "lessons.py:276 literal (30, 45, 60) repeats LENGTHS from setup.py",
+              "joining.py:93 term, day-off and in-past checks copied in lessons.py offer_free_time",
+              "joining.py:4 delete is imported but only s.delete is used, so the import is a leftover",
+              "joining.py:93 term lookup, outside_term and day_off checks are copied in lessons.py offer_free_time"
+            ]
+          },
+          "solid": {
+            "runs": [
+              4,
+              4,
+              3
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "joining.py:1 one module holds applying, trials, offers, waiting list, slots and re-enrolment",
+              "sample.py:26 load builds the whole school in one function",
+              "api_office.py:23 route handler builds queries itself instead of leaving them to a domain module",
+              "api_office.py:13 office router imports from api_teacher and many modules, and mixes setup, families and more",
+              "sample.py:26 load does setup, people, scheduling and lesson work in one function"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              3,
+              4,
+              3
+            ],
+            "median": 3,
+            "cap": 3,
+            "capWhy": [
+              "sample.py:26 is 122 lines long",
+              "sample.py:26 has complexity 37",
+              "sample.py:26 has cognitive complexity 54"
+            ],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "sample.py:26 122-line function with nesting of 6 levels",
+              "api_office.py:25 all_ is a vague name for a helper that selects and shapes rows",
+              "sample.py:26 load is 122 lines with nested closures and deep nesting",
+              "sample.py:26 a 122 line function with nesting 6 needs a second read",
+              "joining.py:18 apply has many keyword arguments and mixes validation, family lookup and creation",
+              "api_office.py:25 the helper name all_ says little"
+            ]
+          },
+          "simple": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "joining.py:18 apply has many parameters and a by_family flag that mixes two callers",
+              "sample.py:26 large sample-data generator with random placement logic inside the service package",
+              "joining.py:160 _join, _offered, recount and _start_date add many small steps to follow one enrolment"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              5,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": []
+          }
+        }
+      },
+      "ops": {
+        "share": 0.042005185825410546,
+        "kind": "unknown",
+        "adapter": "generic",
+        "codeLines": 243,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "e2e.py:95 needless generator expression over setup teachers",
+              "backup/restore.sh:5 service list repeated from backup.sh",
+              "e2e.py:95 needless generator wrapping setup[teachers]",
+              "backup/restore.sh:5 service list and db user repeated from backup.sh",
+              "e2e.py:95 needless generator (t for t in setup[teachers]) around a plain list",
+              "backup/restore.sh:5 SERVICES list and database user repeated from backup.sh"
+            ]
+          },
+          "solid": {
+            "runs": [
+              3,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "e2e.py:66 one flat script holds every scenario with no functions per feature",
+              "backup/restore.sh:12 host is hard coded here, while backup.sh reads it from env",
+              "backup/restore.sh:11 host rule differs from backup.sh, which honours the env host override",
+              "e2e.py:66 one top-level script mixes client, helpers and every scenario",
+              "backup/restore.sh:11 host is hard-coded as $s-db while backup.sh reads an env override, so the two scripts disagree"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              3,
+              3,
+              3
+            ],
+            "median": 3,
+            "cap": null,
+            "capWhy": [],
+            "level": 3,
+            "unstable": false,
+            "reasons": [
+              "e2e.py:117 lambda builds a tuple for its side effect and then an and-chain",
+              "e2e.py:94 triple nested search loop with break flags is hard to follow",
+              "e2e.py:127 the preview request is made twice in one lambda",
+              "e2e.py:94 triple nested search loop with repeated break checks is hard to follow",
+              "e2e.py:117 wait lambda uses a tuple for side effect and a second filter; needs a second read",
+              "e2e.py:127 wait lambda calls the preview endpoint twice"
+            ]
+          },
+          "simple": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "e2e.py:94 nested loops could be a single product search",
+              "e2e.py:156 nested retry loops over offsets and rooms could be one helper",
+              "e2e.py:94 search over teacher, room, weekday and hour is more machinery than a fixed known slot"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              5,
+              5,
+              5
+            ],
+            "median": 5,
+            "cap": null,
+            "capWhy": [],
+            "level": 5,
+            "unstable": false,
+            "reasons": []
+          }
+        }
+      },
+      "web": {
+        "share": 0.2731201382886776,
+        "kind": "ui",
+        "adapter": "node",
+        "codeLines": 1580,
+        "criteria": {
+          "clean": {
+            "runs": [
+              4,
+              3,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/pages/office/other.tsx:30 alert() used for feedback while the rest of the app uses the say toast",
+              "src/pages/office/other.tsx:75 Czech strings hard-coded in pages while parents' pages use i18n: two styles",
+              "src/pages/office/other.tsx:13 type any used throughout instead of real types for setup, rows and rates",
+              "src/pages/office/other.tsx:30 alert and confirm mixed with the app's own toast; staff text hardcoded in Czech while parents use i18n",
+              "src/main.tsx:56 Shell gets me, lang, setLang and setMe as props though the same values are in the context",
+              "src/pages/office/other.tsx:13 any used for data and rows instead of types, in most pages"
+            ]
+          },
+          "solid": {
+            "runs": [
+              4,
+              3,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/ui.tsx:16 ui.tsx holds context, hooks, form, table and layout pieces in one file",
+              "src/main.tsx:90 setMe also decides the language policy, mixing session and language rules in Root",
+              "src/pages/office/people.tsx:5 helpers and components imported across page files (teacher into people, people into other) instead of a shared module",
+              "src/ui.tsx:5 ui.tsx holds the context, hooks, form builder, table and toggle; one file with many jobs",
+              "src/main.tsx:90 Root mixes language rules, toast timing, session load and layout",
+              "src/pages/office/other.tsx:5 a page imports helpers from a sibling page (people.tsx) instead of a shared module"
+            ]
+          },
+          "easy_to_read": {
+            "runs": [
+              4,
+              3,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/ui.tsx:81 the null/number conversion rules in Form submit need a second read",
+              "src/pages/office/other.tsx:43 data typed as any makes the shape of responses unclear",
+              "src/ui.tsx:93 Form field logic with nested ternaries and value coercion rules that need a second read",
+              "src/pages/office/other.tsx:75 Czech labels inline next to English identifiers; unclear which text is translated and which is not",
+              "src/ui.tsx:81 Form value conversion rules need a second read",
+              "src/main.tsx:90 setMe also changes language, a hidden side effect"
+            ]
+          },
+          "simple": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/ui.tsx:67 Form has a generic field-spec layer with reset, onChange and inline options that add indirection",
+              "src/ui.tsx:67 Form has options (inline, reset, onChange) and a generic field model that add a layer over plain JSX",
+              "src/ui.tsx:67 Form has many options (reset, onChange, inline) in one generic component"
+            ]
+          },
+          "technologies": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "median": 4,
+            "cap": null,
+            "capWhy": [],
+            "level": 4,
+            "unstable": false,
+            "reasons": [
+              "src/ui.tsx:93 any used for event and values, weakening the TypeScript use",
+              "src/ui.tsx:122 array index used as React key in tables",
+              "src/pages/office/other.tsx:30 uses browser alert and confirm instead of React UI for feedback",
+              "src/pages/office/other.tsx:30 alert and confirm used instead of the app's own toast",
+              "src/ui.tsx:7 context created with null cast to Ctx"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "detail": {
+    "works": [],
+    "code": [
+      "unit backend — api, python, 1885 lines, share 33%",
+      "  clean: runs 4 4 4 → level 4",
+      "    st_billing/api.py:1 import datetime as dt is never used",
+      "  solid: runs 4 4 4 → level 4",
+      "    st_billing/invoicing.py:57 pending_lines does courses, sibling discount and rentals in one function",
+      "  easy_to_read: runs 4 4 4 → level 3 — cap: st_billing/invoicing.py:57 has complexity 24",
+      "    st_billing/invoicing.py:93 rental held test and chain walk need a second read",
+      "  simple: runs 4 4 5 → level 4",
+      "    st_common/events.py:121 nested reconnect loop with task cleanup is heavy for the need",
+      "  technologies: runs 4 4 4 → level 4",
+      "    st_common/app.py:71 openapi_url=None turns off the FastAPI contract, so none matches the code",
+      "unit backend/st_school — library, python, 2077 lines, share 36%",
+      "  clean: runs 4 4 4 → level 4",
+      "    lessons.py:278 term, day-off and past checks copied from joining.trial",
+      "  solid: runs 4 4 3 → level 4",
+      "    joining.py:1 one module holds applying, trials, offers, waiting list, slots and re-enrolment",
+      "  easy_to_read: runs 3 4 3 → level 3",
+      "    sample.py:26 122-line function with nesting of 6 levels",
+      "  simple: runs 4 4 4 → level 4",
+      "    joining.py:18 apply has many parameters and a by_family flag that mixes two callers",
+      "  technologies: runs 5 5 5 → level 5",
+      "unit ops — unknown, generic, 243 lines, share 4%",
+      "  clean: runs 4 4 4 → level 4",
+      "    e2e.py:95 needless generator expression over setup teachers",
+      "  solid: runs 3 4 4 → level 4",
+      "    e2e.py:66 one flat script holds every scenario with no functions per feature",
+      "  easy_to_read: runs 3 3 3 → level 3",
+      "    e2e.py:117 lambda builds a tuple for its side effect and then an and-chain",
+      "  simple: runs 4 4 4 → level 4",
+      "    e2e.py:94 nested loops could be a single product search",
+      "  technologies: runs 5 5 5 → level 5",
+      "unit web — ui, node, 1580 lines, share 27%",
+      "  clean: runs 4 3 4 → level 4",
+      "    src/pages/office/other.tsx:30 alert() used for feedback while the rest of the app uses the say toast",
+      "  solid: runs 4 3 4 → level 4",
+      "    src/ui.tsx:16 ui.tsx holds context, hooks, form, table and layout pieces in one file",
+      "  easy_to_read: runs 4 3 4 → level 4",
+      "    src/ui.tsx:81 the null/number conversion rules in Form submit need a second read",
+      "  simple: runs 4 4 4 → level 4",
+      "    src/ui.tsx:67 Form has a generic field-spec layer with reset, onChange and inline options that add indirection",
+      "  technologies: runs 4 4 4 → level 4",
+      "    src/ui.tsx:93 any used for event and values, weakening the TypeScript use"
+    ],
+    "tests": [
+      "coverage, no points: n/a",
+      "kept up to date, no points: n/a (too few commits)"
+    ],
+    "docs": [],
+    "ship": []
+  },
+  "versions": {
+    "plugin": "0.2.0",
+    "rubric": 2,
+    "model": "claude-sonnet-5-5",
+    "commit": "8ee05b6bfffb29575f1e4ec9a0a1ad0485c876bd",
+    "date": "2026-12-09",
+    "tools": {
+      "lizard": "1.26.1",
+      "typescript": "7.0.2",
+      "@types/node": "26.6.11",
+      "@biomejs/biome": "2.6.9",
+      "jscpd": "5.4.3",
+      "c8": "12.0.0"
+    }
+  },
+  "notes": [
+    "unit ops: the signs for its kind disagree, so the kind is unknown",
+    "task mode: Docs and Ship show, and they do not count",
+    "the size cap of Simple is applied by `code-judge compare`, which sees the other results"
+  ]
+}

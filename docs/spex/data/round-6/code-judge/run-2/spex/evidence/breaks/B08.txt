@@ -1,0 +1,28 @@
+$ scripts/check.sh --no-docker
+exit 1
+ +      where offer = <test_006_joining.Joining object at 0x10bdabe10>.offer
+FAILED tests/test_006_joining.py::test_a6_a_place_accepted_during_a_term_starts_on_its_date - AssertionError: assert 409 == 200
+ +  where 409 = <Response [409 Conflict]>.status_code
+ +    where <Response [409 Conflict]> = offer({'id': 2, 'status': 'waiting', 'applied_on': '2026-12-04', 'instrument_id': None, ...}, starts_on='2030-11-01', **{'weekday': 1, 'start': '17:00', 'room_id': 4, 'length_minutes': None})
+ +      where offer = <test_006_joining.Joining object at 0x10cd6d6d0>.offer
+FAILED tests/test_007_next_term.py::test_a2_a_confirmed_place_has_the_same_time_and_teacher_in_the_next_term - AssertionError: assert 409 == 204
+ +  where 409 = <Response [409 Conflict]>.status_code
+ +    where <Response [409 Conflict]> = answer(<starlette.testclient.TestClient object at 0x10e288670>, {'id': 3, 'student': 'smith 1', 'course': 'Soubor', 'weekday': 0, ...})
+ +      where answer = <test_007_next_term.NextTerm object at 0x10dfe7750>.answer
+FAILED tests/test_008_attendance.py::test_a3_an_excuse_24_hours_before_counts_as_excused_a_later_one_does_not - AssertionError: assert 409 == 200
+ +  where 409 = <Response [409 Conflict]>.status_code
+ +    where <Response [409 Conflict]> = put('/api/school/timetable/1', json={'year': 2030, 'term': 1, 'weekday': 0, 'start': '16:00', ...})
+ +      where put = <starlette.testclient.TestClient object at 0x10d27e890>.put
+ +        where <starlette.testclient.TestClient object at 0x10d27e890> = <test_008_attendance.Term object at 0x10e146e90>.api
+ +      and   {'year': 2030, 'term': 1, 'weekday': 0, 'start': '16:00', ...} = lesson(start='16:00')
+ +        where lesson = <test_008_attendance.Term object at 0x10e146e90>.lesson
+FAILED tests/test_008_attendance.py::test_a5_the_office_moves_a_cancelled_group_lesson_to_a_free_date - AssertionError: assert 409 == 200
+ +  where 409 = <Response [409 Conflict]>.status_code
+ +    where <Response [409 Conflict]> = put('/api/school/timetable/2', json={'year': 2030, 'term': 1, 'weekday': 0, 'start': '16:15', ...})
+ +      where put = <starlette.testclient.TestClient object at 0x10e913930>.put
+ +        where <starlette.testclient.TestClient object at 0x10e913930> = <test_008_attendance.Term object at 0x10c050180>.api
+FAILED tests/test_017_concerts.py::test_a3_a_lesson_of_a_program_student_and_one_planned_later_are_cancelled - AssertionError: {"detail":"teacher_busy"}
+assert 409 == 200
+ +  where 409 = <Response [409 Conflict]>.status_code
+9 failed, 97 passed, 6 deselected, 1 warning in 44.31s
+

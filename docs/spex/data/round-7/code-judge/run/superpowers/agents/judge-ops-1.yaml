@@ -1,0 +1,24 @@
+unit: ops
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: e2e.py, line: 95, why: "a generator that only copies the list: (t for t in setup[\"teachers\"])" }
+      - { file: backup/restore.sh, line: 11, why: "host is built as $s-db, while backup.sh reads a per-service env variable; two styles for one thing" }
+  solid:
+    level: 4
+    reasons:
+      - { file: e2e.py, line: 66, why: "one long top-level script mixes client, helpers and every scenario; no function per scenario" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: e2e.py, line: 117, why: "wait lambda builds a tuple to call two things, then uses 'and'; hard to follow" }
+      - { file: e2e.py, line: 94, why: "three nested loops with repeated 'if offered: break' checks hide a simple search" }
+      - { file: e2e.py, line: 127, why: "the preview is requested twice in one lambda expression" }
+  simple:
+    level: 4
+    reasons:
+      - { file: e2e.py, line: 94, why: "the search for a free place could be one helper or itertools.product instead of the nested break logic" }
+  technologies:
+    level: 5
+    reasons: []

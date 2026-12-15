@@ -1,0 +1,59 @@
+config.yaml:2:kind: ConfigMap	backup.yaml:2:kind: PersistentVolumeClaim
+backup.yaml:9:kind: CronJob	gateway.yaml:2:kind: Service
+gateway.yaml:9:kind: Deployment	gateway.yaml:24:kind: Service
+gateway.yaml:31:kind: Deployment	kustomization.yaml:3:kind: Kustomization
+databases.yaml:2:kind: Service	databases.yaml:9:kind: StatefulSet
+databases.yaml:37:kind: Service	databases.yaml:44:kind: StatefulSet
+databases.yaml:72:kind: Service	databases.yaml:79:kind: StatefulSet
+databases.yaml:107:kind: Service	databases.yaml:114:kind: StatefulSet
+ingress.yaml:2:kind: Ingress	nats.yaml:2:kind: Service
+nats.yaml:9:kind: StatefulSet	services.yaml:2:kind: Service
+services.yaml:9:kind: Deployment	services.yaml:32:kind: Service
+services.yaml:39:kind: Deployment	services.yaml:62:kind: Service
+services.yaml:69:kind: Deployment	services.yaml:92:kind: Service
+services.yaml:99:kind: Deployment	services.yaml:125:kind: PersistentVolumeClaim
+namespace.yaml:2:kind: Namespace	networkpolicy.yaml:4:kind: NetworkPolicy
+networkpolicy.yaml:13:kind: NetworkPolicy	networkpolicy.yaml:24:kind: NetworkPolicy
+networkpolicy.yaml:35:kind: NetworkPolicy	networkpolicy.yaml:46:kind: NetworkPolicy
+networkpolicy.yaml:57:kind: NetworkPolicy	
+
+9:kind: CronJob
+10-metadata: {name: backup}
+11-spec:
+12-  schedule: "0 2 * * *"
+13-  timeZone: Europe/Prague
+14-  concurrencyPolicy: Forbid
+15-  jobTemplate:
+16-    spec:
+17-      template:
+18-        metadata: {labels: {app: backup, role: backup}}
+19-        spec:
+20-          restartPolicy: OnFailure
+21-          containers:
+10-metadata: {name: identity}
+40-metadata: {name: school}
+70-metadata: {name: billing}
+100-metadata: {name: messages}
+# kubectl apply -k deploy/k8s     (see README.md in this folder first)
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: songthrush
+resources:
+  - namespace.yaml
+  - config.yaml
+  - databases.yaml
+  - nats.yaml
+  - services.yaml
+  - gateway.yaml
+  - backup.yaml
+  - networkpolicy.yaml
+  - ingress.yaml
+# Point these at the registry you push your built images to.
+images:
+  - {name: songthrush/identity, newTag: "1"}
+  - {name: songthrush/school, newTag: "1"}
+  - {name: songthrush/billing, newTag: "1"}
+  - {name: songthrush/messages, newTag: "1"}
+  - {name: songthrush/web, newTag: "1"}
+  - {name: songthrush/gateway, newTag: "1"}
+  - {name: songthrush/backup, newTag: "1"}

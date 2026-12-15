@@ -1,0 +1,25 @@
+unit: e2e
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: restore/test_sample_data.sh, line: 21, why: "function eventually_copy is called once and misnamed; a second copy of the env setup lives in perf/run.sh" }
+  solid:
+    level: 4
+    reasons:
+      - { file: perf/run.sh, line: 7, why: "repeats the environment variables that run.sh already sets instead of sharing them" }
+      - { file: restore/test_sample_data.sh, line: 20, why: "one script tests sample data and backup retention, two jobs" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: restore/test_restore.sh, line: 32, why: "long SQL and sed/grep pipelines in a 126-line script need a second read" }
+      - { file: restore/test_restore.sh, line: 50, why: "dense token extraction loop inside a command substitution" }
+      - { file: perf/run.sh, line: 16, why: "inline python polling inside a shell until loop" }
+  simple:
+    level: 4
+    reasons:
+      - { file: restore/test_restore.sh, line: 102, why: "fixed sleeps and heavy setup make the scenario larger than needed" }
+  technologies:
+    level: 4
+    reasons:
+      - { file: run.sh, line: 26, why: "uses Playwright and shell scripts, outside the listed stack, though reasonable for browser tests" }

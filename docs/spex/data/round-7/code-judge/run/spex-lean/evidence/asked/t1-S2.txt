@@ -1,0 +1,9 @@
+cross-service imports (module importing another service package):
+(end)
+DB url per service in compose:
+73:      DATABASE_URL: postgresql+psycopg://identity:${IDENTITY_DB_PASSWORD:-identity-local}@identity-db:5432/identity
+91:      DATABASE_URL: postgresql+psycopg://school:${SCHOOL_DB_PASSWORD:-school-local}@school-db:5432/school
+114:      DATABASE_URL: postgresql+psycopg://billing:${BILLING_DB_PASSWORD:-billing-local}@billing-db:5432/billing
+133:      DATABASE_URL: postgresql+psycopg://messages:${MESSAGES_DB_PASSWORD:-messages-local}@messages-db:5432/messages
+tables/ref to other db hosts:
+(eval):1: no matches found: */migrations/versions

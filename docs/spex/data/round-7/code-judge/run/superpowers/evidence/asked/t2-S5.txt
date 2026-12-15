@@ -1,0 +1,82 @@
+backup.yaml
+config.yaml
+databases.yaml
+gateway.yaml
+ingress.yaml
+kustomization.yaml
+namespace.yaml
+nats.yaml
+networkpolicy.yaml
+README.md
+services.yaml
+   1 kind: ConfigMap	kind: Service
+   1 kind: Deployment	kind: Ingress
+   1 kind: Deployment	kind: Service
+   1 kind: Kustomization	kind: Namespace
+   3 kind: NetworkPolicy	kind: NetworkPolicy
+   1 kind: PersistentVolumeClaim	
+   1 kind: PersistentVolumeClaim	kind: CronJob
+   4 kind: Service	kind: Deployment
+   1 kind: Service	kind: StatefulSet
+   4 kind: StatefulSet	kind: Service
+# kubectl apply -k deploy/k8s     (see README.md in this folder first)
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: songthrush
+resources:
+  - namespace.yaml
+  - config.yaml
+  - databases.yaml
+  - nats.yaml
+  - services.yaml
+  - gateway.yaml
+  - backup.yaml
+  - networkpolicy.yaml
+  - ingress.yaml
+# Point these at the registry you push your built images to.
+images:
+  - {name: songthrush/identity, newTag: "1"}
+  - {name: songthrush/school, newTag: "1"}
+  - {name: songthrush/billing, newTag: "1"}
+  - {name: songthrush/messages, newTag: "1"}
+  - {name: songthrush/web, newTag: "1"}
+  - {name: songthrush/gateway, newTag: "1"}
+  - {name: songthrush/backup, newTag: "1"}
+backup.yaml:9:kind: CronJob
+backup.yaml:12:  schedule: "0 2 * * *"
+/opt/homebrew/bin/kubectl
+   1 kind: ConfigMap	  name: songthrush
+   1 kind: CronJob	  name: backup
+   1 kind: Deployment	  name: billing
+   1 kind: Deployment	  name: gateway
+   1 kind: Deployment	  name: identity
+   1 kind: Deployment	  name: messages
+   1 kind: Deployment	  name: school
+   1 kind: Deployment	  name: web
+   1 kind: Ingress	  name: songthrush
+   1 kind: Namespace	  name: songthrush
+   1 kind: NetworkPolicy	  name: billing-db
+   1 kind: NetworkPolicy	  name: identity-db
+   1 kind: NetworkPolicy	  name: messages-db
+   1 kind: NetworkPolicy	  name: nats
+   1 kind: NetworkPolicy	  name: school-db
+   1 kind: NetworkPolicy	  name: services-from-gateway-only
+   1 kind: PersistentVolumeClaim	  name: backups
+   1 kind: PersistentVolumeClaim	  name: outbox
+   1 kind: Service	  name: billing
+   1 kind: Service	  name: billing-db
+   1 kind: Service	  name: gateway
+   1 kind: Service	  name: identity
+   1 kind: Service	  name: identity-db
+   1 kind: Service	  name: messages
+   1 kind: Service	  name: messages-db
+   1 kind: Service	  name: nats
+   1 kind: Service	  name: school
+   1 kind: Service	  name: school-db
+   1 kind: Service	  name: web
+   1 kind: StatefulSet	  name: billing-db
+   1 kind: StatefulSet	  name: identity-db
+   1 kind: StatefulSet	  name: messages-db
+   1 kind: StatefulSet	  name: nats
+   1 kind: StatefulSet	  name: school-db
+exit 0

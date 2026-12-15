@@ -1,0 +1,25 @@
+unit: ops
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: e2e.py, line: 95, why: "needless generator expression over setup teachers" }
+      - { file: backup/restore.sh, line: 5, why: "service list repeated from backup.sh" }
+  solid:
+    level: 3
+    reasons:
+      - { file: e2e.py, line: 66, why: "one flat script holds every scenario with no functions per feature" }
+      - { file: backup/restore.sh, line: 12, why: "host is hard coded here, while backup.sh reads it from env" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: e2e.py, line: 117, why: "lambda builds a tuple for its side effect and then an and-chain" }
+      - { file: e2e.py, line: 94, why: "triple nested search loop with break flags is hard to follow" }
+      - { file: e2e.py, line: 127, why: "the preview request is made twice in one lambda" }
+  simple:
+    level: 4
+    reasons:
+      - { file: e2e.py, line: 94, why: "nested loops could be a single product search" }
+  technologies:
+    level: 5
+    reasons: []

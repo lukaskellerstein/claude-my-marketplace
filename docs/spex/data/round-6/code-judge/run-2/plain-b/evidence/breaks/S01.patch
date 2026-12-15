@@ -1,0 +1,5 @@
+--- a/backend/school/school_app/cli.py
++++ b/backend/school/school_app/cli.py
+@@ -102 +102 @@
+-        teacher = db.get(Teacher, data["id"]) or Teacher(id=data["id"])
++        teacher = db.get(Teacher, data["id"]) or Teacher(id=str(i))

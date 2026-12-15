@@ -1,0 +1,19 @@
+before blocked= False
+  unpaid list: {"invoices": [{"id": "3a97f6bd-32e1-48f4-b699-fc74d8e17da6", "number": "2026-0001", "variable_symbol": "20260001", "family_id": "afa657f1-0239-4709-93dd-df6733b
+Done.
+day 29 after due (2027-01-21) blocked= False
+  unpaid list: {"invoices": [{"id": "3a97f6bd-32e1-48f4-b699-fc74d8e17da6", "number": "2026-0001", "variable_symbol": "20260001", "family_id": "afa657f1-0239-4709-93dd-df6733b
+Done.
+day 30 after due (2027-01-22) blocked= True
+  unpaid list: {"invoices": [{"id": "3a97f6bd-32e1-48f4-b699-fc74d8e17da6", "number": "2026-0001", "variable_symbol": "20260001", "family_id": "afa657f1-0239-4709-93dd-df6733b
+book makeup while blocked -> (409, {'detail': {'code': 'unpaid_invoice', 'params': {}}})
+2026-0006 10200
+== EA1: parent of 30-days-late family confirms next term
+confirm yes (blocked) -> (404, {'detail': {'code': 'not_found', 'params': {'what': 'continuation'}}})
+office confirm (blocked) -> (404, {'detail': {'code': 'not_found', 'params': {'what': 'answer'}}})
+office list row: {'id': '66e7cfa9-34af-4fb7-ba1f-3fe6e5fba6a2', 'child': 'Noah Walker', 'family_id': 'aecb0e3b-1dc9-4724-a571-140818a5e1f7', 'course': {'instrument': 'guitar', 'group': None, 'group_course_id': None, 'duration': 45}, 'teacher_name': 'Marie Benešová', 'weekday': 1, 'start': '15:00', 'deadline': '2027-01-15', 'status': 'pending', 'unpaid': True}
+== bank import pays 2026-0006: (200, {'paid': 1, 'to_sort': 0, 'already_loaded': 0, 'outgoing': 0})
+family blocked now: False
+office list row: {'id': '66e7cfa9-34af-4fb7-ba1f-3fe6e5fba6a2', 'child': 'Noah Walker', 'family_id': 'aecb0e3b-1dc9-4724-a571-140818a5e1f7', 'course': {'instrument': 'guitar', 'group': None, 'group_course_id': None, 'duration': 45}, 'teacher_name': 'Marie Benešová', 'weekday': 1, 'start': '15:00', 'deadline': '2027-01-15', 'status': 'pending', 'unpaid': False}
+confirm yes -> (404, {'detail': {'code': 'not_found', 'params': {'what': 'continuation'}}})
+== B10 book makeup after paying -> (200, {'id': '0383e3ed-3469-434b-b153-2124b9782f85'})

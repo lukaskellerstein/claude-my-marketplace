@@ -1,0 +1,11 @@
+backend/Dockerfile
+exit 1
+Dockerfile:9
+--------------------
+   7 |     ENV SERVICE=${SERVICE}
+   8 |     COPY common/st_common ./st_common
+   9 | >>> COPY ${SERVICE}/${SERVICE}_app ./${SERVICE}_app
+  10 |     USER app
+  11 |     EXPOSE 8000
+--------------------
+ERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref p9k8pz60n55rgpnsmkftl5bq5::87fujfvug0zwg1wboccdldbuk: "/_app": not found

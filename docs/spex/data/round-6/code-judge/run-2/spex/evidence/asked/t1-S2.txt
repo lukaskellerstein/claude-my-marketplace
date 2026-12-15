@@ -1,0 +1,2 @@
+compose.yaml:75,90,106,122  each service has its own DATABASE_URL (identity-db, school-db, billing-db, messages-db); compose.yaml:133-170 each database on its own network shared only with its service and backup
+grep over backend/songthrush: no service imports another service's package or models; common/peers.py reads other services only by HTTP GET

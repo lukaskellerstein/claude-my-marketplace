@@ -1,0 +1,11 @@
+findings:
+  - id: S1-1
+    shown: true
+    severity: P2
+    how: the same loop shape timed alone, rows equal to invoices, gives 0.0001s at 100 and 0.85s at 10000, a ratio of about 8800 for 100x data. It is quadratic, but the cost is small (about 0.1s for 2000 rows over 5000 invoices), so no stall or timeout was seen. The real upload endpoint was not run.
+    evidence: evidence/defects/S1-1.txt
+  - id: S1-2
+    shown: true
+    severity: P2
+    how: with 4 complete copies older than 30 days and the services unreachable, backup.sh now logs "backup FAILED" and still prunes all 4 copies, leaving none
+    evidence: evidence/defects/S1-2.txt

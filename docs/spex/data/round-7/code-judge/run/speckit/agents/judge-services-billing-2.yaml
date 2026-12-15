@@ -1,0 +1,20 @@
+unit: services/billing
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/api/cards.py, line: 68, why: "status endpoint nearly copied in summer.py" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/domain/journal.py, line: 163, why: "apply restores invoices, notes, months and summer in one function" }
+      - { file: app/domain/invoicing.py, line: 46, why: "number counter logic sits in the invoicing module and is used by others" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/domain/journal.py, line: 163, why: "long function with many branches needs a second read" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/domain/journal.py, line: 1, why: "a separate file journal with restore logic adds a second store beside the database" }
+  technologies: { level: 5, reasons: [] }

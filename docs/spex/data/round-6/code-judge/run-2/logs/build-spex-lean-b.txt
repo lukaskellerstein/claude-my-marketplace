@@ -1,0 +1,182 @@
+ Image songthrush-backend Building 
+ Image cj6bspex-lean-web Building 
+ Image songthrush-backend Building 
+ Image songthrush-backend Building 
+ Image songthrush-backend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.79kB done
+#1 DONE 0.0s
+
+#2 [school internal] load build definition from Dockerfile
+#2 transferring dockerfile: 586B done
+#2 DONE 0.0s
+
+#3 [web internal] load build definition from Dockerfile
+#3 transferring dockerfile: 279B done
+#3 DONE 0.0s
+
+#4 [billing internal] load metadata for docker.io/library/python:3.13-slim
+#4 DONE 0.2s
+
+#5 [web internal] load metadata for docker.io/library/nginx:1.29-alpine
+#5 DONE 0.2s
+
+#6 [identity internal] load .dockerignore
+#6 transferring context: 102B done
+#6 DONE 0.0s
+
+#7 [web internal] load metadata for docker.io/library/node:26-alpine
+#7 DONE 0.2s
+
+#8 [web internal] load .dockerignore
+#8 transferring context: 81B done
+#8 DONE 0.0s
+
+#9 [school  1/11] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#9 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 done
+#9 DONE 0.0s
+
+#10 [web build 1/6] FROM docker.io/library/node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb
+#10 resolve docker.io/library/node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb 0.0s done
+#10 DONE 0.0s
+
+#11 [web stage-1 1/3] FROM docker.io/library/nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de
+#11 resolve docker.io/library/nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de 0.0s done
+#11 DONE 0.0s
+
+#12 [web internal] load build context
+#12 transferring context: 235.37kB 0.0s done
+#12 DONE 0.0s
+
+#13 [web build 6/6] RUN npm run build
+#13 CACHED
+
+#14 [web build 2/6] WORKDIR /web
+#14 CACHED
+
+#15 [web build 5/6] COPY . .
+#15 CACHED
+
+#16 [web build 3/6] COPY package.json package-lock.json ./
+#16 CACHED
+
+#17 [web stage-1 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#17 CACHED
+
+#18 [web build 4/6] RUN npm ci
+#18 CACHED
+
+#19 [web stage-1 3/3] COPY --from=build /web/dist /usr/share/nginx/html
+#19 CACHED
+
+#20 [billing internal] load build context
+#20 transferring context: 3.39MB 0.0s done
+#20 DONE 0.0s
+
+#21 [identity  3/11] RUN pip install --no-cache-dir uv
+#21 CACHED
+
+#22 [identity  4/11] COPY pyproject.toml uv.lock ./
+#22 CACHED
+
+#23 [identity 10/11] COPY messages messages
+#23 CACHED
+
+#24 [identity  8/11] COPY school school
+#24 CACHED
+
+#25 [identity  6/11] COPY common common
+#25 CACHED
+
+#26 [identity  7/11] COPY identity identity
+#26 CACHED
+
+#27 [identity  9/11] COPY billing billing
+#27 CACHED
+
+#28 [identity  5/11] RUN uv sync --frozen --no-dev --no-cache
+#28 CACHED
+
+#29 [identity  2/11] WORKDIR /app
+#29 CACHED
+
+#30 [identity 11/11] RUN useradd --system --uid 10001 --user-group app && mkdir /outbox && chown app /outbox
+#30 CACHED
+
+#31 [identity] exporting to docker image format
+#31 exporting layers done
+#31 exporting manifest sha256:b35e9c5eaeb49e8da9ec9bd1fd8fb0f922118a05d3842e3392df39da365f1876 0.0s done
+#31 exporting config sha256:40bbdd2a3fb75fee5d0e6b18c7e9124940066e7876153713dcd3249e43b3ea97
+#31 exporting config sha256:40bbdd2a3fb75fee5d0e6b18c7e9124940066e7876153713dcd3249e43b3ea97 0.0s done
+#31 sending tarball
+#31 ...
+
+#32 [web] exporting to docker image format
+#32 exporting layers done
+#32 exporting manifest sha256:04c22bcc158506c44d237d33d76d7990a4d77de7fa4dc464cf7978890fc43b26 done
+#32 exporting config sha256:e8513c6abb06eca27153f49989451b35171464af568886df4443a5b4f91df155 done
+#32 sending tarball 1.2s done
+#32 DONE 1.2s
+
+#33 importing to docker
+#33 DONE 0.0s
+
+#34 [web] resolving provenance for metadata file
+#34 DONE 0.0s
+
+#35 [messages] exporting to docker image format
+#35 exporting layers done
+#35 exporting manifest sha256:be64e87a0bfbc35c69ae9db2b743b073d482c1092d2431374c68828d9713756d 0.0s done
+#35 exporting config sha256:ffc0dc7e79499aa7e0332636f787b721154202a65567c147d288f4e6212bbda4 0.0s done
+#35 ...
+
+#36 [school] exporting to docker image format
+#36 exporting layers done
+#36 exporting manifest sha256:9a7479fb08cbc088127407215d0775409ec4e5c93288fdce87d00a5aeec091c8 0.0s done
+#36 exporting config sha256:7c0a09017c2b3eec6d86ea8714b3c78db8c9f98504e3708fae6b5365a36249d7 0.0s done
+#36 sending tarball 4.5s done
+#36 DONE 4.6s
+
+#37 importing to docker
+#37 DONE 0.0s
+
+#38 [school] resolving provenance for metadata file
+#38 DONE 0.0s
+
+#35 [messages] exporting to docker image format
+#35 sending tarball 4.6s done
+#35 DONE 4.6s
+
+#39 importing to docker
+#39 DONE 0.0s
+
+#40 [billing] exporting to docker image format
+#40 exporting layers done
+#40 exporting manifest sha256:e8f75913ccd4117c3c8767d2781e00727d5ee0a30b1bccc174113ee389ca41bc 0.0s done
+#40 exporting config sha256:54b8d4c7b877c3aa4b32280ca50338a7d89ae1bc3f83f6df72927183a744481f 0.0s done
+#40 sending tarball 4.6s done
+#40 DONE 4.7s
+
+#41 importing to docker
+#41 DONE 0.0s
+
+#31 [identity] exporting to docker image format
+#31 sending tarball 4.6s done
+#31 DONE 4.7s
+
+#42 importing to docker
+#42 DONE 0.0s
+
+#43 [messages] resolving provenance for metadata file
+#43 DONE 0.0s
+
+#44 [billing] resolving provenance for metadata file
+#44 DONE 0.0s
+
+#45 [identity] resolving provenance for metadata file
+#45 DONE 0.0s
+ Image songthrush-backend Built 
+ Image cj6bspex-lean-web Built 
+ Image songthrush-backend Built 
+ Image songthrush-backend Built 
+ Image songthrush-backend Built 

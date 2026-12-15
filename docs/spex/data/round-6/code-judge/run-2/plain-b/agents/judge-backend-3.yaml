@@ -1,0 +1,35 @@
+unit: backend
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: school/school_app/routes/office.py, line: 19, why: "MarkBody is imported and never used in this module" }
+      - { file: school/school_app/routes/office.py, line: 11, why: "User is imported and never used in this module" }
+      - { file: billing/billing_app/routes.py, line: 23, why: "the get-or-404 helper is a second copy of the one in school/school_app/timetable.py" }
+      - { file: school/school_app/routes/office.py, line: 3, why: "date is imported a second time under the alias Day, so one module uses two names for one type" }
+  solid:
+    level: 3
+    reasons:
+      - { file: school/school_app/routes/office.py, line: 166, why: "one router module of 669 lines holds places, terms, teachers, families, joining, timetable, concerts and statistics" }
+      - { file: billing/billing_app/routes.py, line: 423, why: "the route handler holds the card payment rules: session state, payment creation, matching and settling" }
+      - { file: billing/billing_app/routes.py, line: 331, why: "rental rules and state changes are written in the HTTP handlers, mixed with views and input models" }
+      - { file: school/school_app/timetable.py, line: 22, why: "a general database lookup helper lives in the timetable rules module, and routes for families and concerts depend on it for that" }
+      - { file: school/school_app/joining.py, line: 183, why: "a stand-in class copies fields of an Offer so that publish can read it, relying on the inner attributes publish expects" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: billing/billing_app/routes.py, line: 30, why: "the invoice view takes a one-letter x and builds many fields in packed lines that need a second read" }
+      - { file: school/school_app/routes/office.py, line: 385, why: "the waiting list handler nests a query, a conditional sum over the first term and a dict merge in one block" }
+      - { file: billing/billing_app/invoicing.py, line: 153, why: "the discount lines come from a dense comprehension over two dicts with a sign flip and a sorted set union" }
+      - { file: school/school_app/joining.py, line: 232, why: "an enrolment is named e through the module, and other functions use item for lessons and offers alike" }
+      - { file: school/school_app/routes/office.py, line: 91, why: "the field name date shadows the type, so the type is written as the alias Day here only" }
+  simple:
+    level: 5
+    reasons: []
+  technologies:
+    level: 4
+    reasons:
+      - { file: school/school_app/routes/office.py, line: 335, why: "handlers return bare dict or list with no response models, so FastAPI cannot declare or check the contract" }
+      - { file: common/st_common/app.py, line: 67, why: "only IntegrityError gets the code-and-params shape; request validation errors keep the FastAPI default, so there are two error shapes" }
+      - { file: billing/billing_app/routes.py, line: 210, why: "the status query parameter is a free string with no allowed values checked at the edge" }
+      - { file: common/st_common/db.py, line: 61, why: "a one-element list is used as a mutable module global to hold the metadata base" }

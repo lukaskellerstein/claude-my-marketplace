@@ -1,0 +1,25 @@
+unit: services/messages
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: app/domain/families.py, line: 26, why: "email and sms repeat the same loop and queue call; email_once repeats it again" }
+      - { file: app/events/signin.py, line: 18, why: "builds a Message by hand, a second way beside queue()" }
+  solid:
+    level: 4
+    reasons:
+      - { file: app/api/announcements.py, line: 62, why: "the route handler holds the sending logic: builds the record, loops families, queues mail" }
+      - { file: app/adapters/sms.py, line: 6, why: "the sms adapter imports write_once from the email adapter; shared helper has no module of its own" }
+      - { file: app/events/privacy.py, line: 11, why: "retention code reaches into the email adapter for safe_key and file naming" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: app/events/lessons.py, line: 18, why: "cancelled mixes lookup, line building, same-day split and two sends in one function" }
+      - { file: app/main.py, line: 27, why: "handlers wiring is interleaved with jobs and the privacy handlers" }
+  simple:
+    level: 4
+    reasons:
+      - { file: app/adapters/email.py, line: 12, why: "Protocol interfaces and an unused html option for a single file-based implementation" }
+  technologies:
+    level: 5
+    reasons: []

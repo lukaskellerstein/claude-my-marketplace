@@ -1,0 +1,7 @@
+$ pytest helper (card flow as a signed-in parent)
+before: issued 7800
+start: {'payment_id': '3b2bc13b-74ea-4898-8654-3a2273f3acf7', 'url': ''}
+finish status: paid
+after: paid
+.
+WRONG: parent POSTs answer=success to /my/card/{id} with no payment provider; invoice 7800 CZK goes issued -> paid with no money received (FakeCardProvider.succeeded is answer=="success").

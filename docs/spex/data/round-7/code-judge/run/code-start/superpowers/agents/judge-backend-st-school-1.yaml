@@ -1,0 +1,24 @@
+unit: backend/st_school
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: lessons.py, line: 278, why: "term, day-off and past checks copied from joining.trial" }
+      - { file: lessons.py, line: 276, why: "literal (30, 45, 60) repeats LENGTHS from setup.py" }
+  solid:
+    level: 4
+    reasons:
+      - { file: joining.py, line: 1, why: "one module holds applying, trials, offers, waiting list, slots and re-enrolment" }
+      - { file: sample.py, line: 26, why: "load builds the whole school in one function" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: sample.py, line: 26, why: "122-line function with nesting of 6 levels" }
+      - { file: api_office.py, line: 25, why: "all_ is a vague name for a helper that selects and shapes rows" }
+  simple:
+    level: 4
+    reasons:
+      - { file: joining.py, line: 18, why: "apply has many parameters and a by_family flag that mixes two callers" }
+  technologies:
+    level: 5
+    reasons: []

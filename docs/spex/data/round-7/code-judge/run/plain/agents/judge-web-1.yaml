@@ -1,0 +1,19 @@
+unit: web
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Money.tsx, line: 42, why: "Czech strings and confirm text hard-coded inline, mixed with the central errors catalogue style" }
+  solid:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Money.tsx, line: 1, why: "one file holds invoicing, invoices, bank, payments, unpaid and refunds pages" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: src/pages/office/Money.tsx, line: 39, why: "long render callback defines the issue handler and the full table inline" }
+  simple:
+    level: 4
+    reasons:
+      - { file: src/lib/errors.ts, line: 22, why: "large bilingual lookup tables add weight beyond the Czech-only office screens" }
+  technologies: { level: 5, reasons: [] }

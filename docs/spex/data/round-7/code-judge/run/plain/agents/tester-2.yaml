@@ -1,0 +1,266 @@
+tester: 2
+items:
+  - id: S1
+    result: fail
+    observed: 'podman ps shows the product''s 11 containers up: nats, identity-db, school-db, billing-db, messages-db, identity, school, billing, messages, gateway, backup. The web UI is not in a container of its own: it is the static files inside the gateway nginx container. I could not run `docker compose up` myself (the docker socket is closed to my sandbox; podman ps/exec work).'
+    evidence: evidence/asked/t2-S1.txt
+  - id: S2
+    result: pass
+    observed: 'docker-compose.yml: four *-db services each with its own volume and its own network; each service has only its own DATABASE_URL; no cross-imports between school_app, billing_app, identity_app, messages_app'
+    evidence: evidence/asked/t2-files.txt
+  - id: S3
+    result: fail
+    observed: 'Events are published in code (events.publish(db, ''school.term.upserted'', {...})) and handled in each events.py, but no written contract (name, fields, sender) exists in any file of the repo: no schema, doc or table listing the events'
+    evidence: evidence/asked/t2-files.txt
+  - id: S4
+    result: pass
+    observed: 'backend/common/st_common/events.py lines 40-43: handle() returns at once if processed_events already has the event_id; the id is saved in the same commit'
+    evidence: evidence/asked/t2-files.txt
+  - id: S5
+    result: pass
+    observed: 'deploy/k8s: Deployments gateway (web UI + gateway image), identity, school, billing, messages; StatefulSets nats and the four databases; CronJob backup; Services, Ingress, NetworkPolicies; listed in deploy/kustomization.yaml. The web UI has no deployment of its own, it is in the gateway image'
+    evidence: evidence/asked/t2-files.txt
+  - id: S6
+    result: pass
+    observed: 'cards.py has only the test provider (/pay/test/<id>), channels.py writes email/sms files to /outbox; no smtp, stripe, twilio or cloud code or config in repo'
+    evidence: evidence/asked/t2-files.txt
+  - id: S7
+    result: pass
+    observed: 'Stopped all 11 containers and started them again (nats, databases, then services, gateway): 1373 lessons, 43 invoices, 46 families, 28 staff accounts before and after, same director login works. Not done with `docker compose down/up` itself (docker socket closed to my sandbox)'
+    evidence: evidence/asked/t2-S7.txt
+  - id: S8
+    result: pass
+    observed: 'README.md has Start it / docker compose down, Set up the real school (./songthrush create-director), Try it with made-up data (./songthrush sample-data), Backups and Restoring a backup (./songthrush backup, restore)'
+    evidence: evidence/asked/t2-files.txt
+  - id: S9
+    result: pass
+    observed: 'backup.sh now made 2026-12-09_160404 with billing/identity/messages/school .dump files; after adding a marker account, stop services + backup.sh restore of that folder printed ''restored'' for all four databases; marker gone, 43 invoices, 46 families, 1373 lessons back. Steps done by hand through podman (what ./songthrush backup/restore do), not the wrapper script'
+    evidence: evidence/asked/t2-S9-backup.txt
+  - id: S10
+    result: pass
+    observed: '`python -m school_app.cli sample-data` (what ./songthrush sample-data runs) refuses on the running product with data: ''There is school data already; sample data was not loaded.'' The backup made at the first start (clean/backups/2026-12-09_143042) holds no rows (no families, teachers, director, prices); the sample data came later from the one command'
+    evidence: evidence/asked/t2-S10.txt
+  - id: A1
+    result: pass
+    observed: '/signin: typed rodina07@priklad.example, no password field; the link came as a file in outbox/email (''Pro přihlášení otevřete tento odkaz''), opened /signin/verify#token, pressed Přihlásit se -> /portal ''Dobrý den, Lucie Kučera'''
+    evidence: evidence/asked/t2-A1-parent-in.png
+  - id: A2
+    result: pass
+    observed: 'Staff /staff form has email and password; I signed in as office kancelar-t2, teacher ucitel05 and director with passwords set by a person. `identity_app.cli create-director` asks for a password (ST_PASSWORD or prompt), no default; on the running product it answered ''A director account exists already. To set a new password: reset-password'''
+    evidence: evidence/asked/t2-A2-create-director.txt
+  - id: A3
+    result: pass
+    observed: 'As director on /office/accounts I made office account kancelar-t2@songthrush.example (it appeared in the list); signed in as it, on /office/teacher-accounts I made teacher ucitel-t2@songthrush.example (listed ''aktivní'')'
+    evidence: evidence/asked/t2-A3-office.png
+  - id: A4
+    result: pass
+    observed: 'Signed in as teacher ucitel05: /teacher/students shows only Jakub Kučera with parent Lucie Kučera, +420 700 200 007, rodina07@priklad.example, notes; the same session gets 403 on school/office/families, billing/office/invoices, billing/family/invoices, office lessons, messages, stats'
+    evidence: evidence/asked/t2-A4.png
+  - id: A5
+    result: pass
+    observed: 'Signed out: 12 GET and 3 POST api calls all 401; /office/invoices redirects to /staff. Parent rodina07 gets 403 on office routes, 404 on another family''s invoice, and lists only its own invoice 2026-0016'
+    evidence: evidence/asked/t2-A5.txt
+  - id: C1
+    result: pass
+    observed: '/office/school-year shows the terms (2026/27 1: 1.9.2026-31.1.2027, 2: 1.2.-30.6.2027) and break list with Přidat prázdniny/pololetí forms; of 1350 lessons of the year none falls on 29-30.10, 23.12.-3.1., 28.9., 17.11. etc.'
+    evidence: evidence/asked/t2-C1.png
+  - id: C2
+    result: pass
+    observed: 'Group Hudební teorie 1 (capacity 10) into Zahrada 1 and Učebna 5 (capacity 4): 409 room_too_small; drums offer into Učebna 5: 409 needs_drum_room; piano offer into Učebna 5 and into the drum room: 409 needs_piano'
+    evidence: evidence/asked/t2-T1-T2-T3-C2-C3.txt
+  - id: C3
+    result: pass
+    observed: 'Slots Mon 19:30 (45 min, closes 20:00), Sunday, garden on Friday, Saturday 12:30 (ends 13:15, closes 13:00) all 409 building_closed'
+    evidence: evidence/asked/t2-T1-T2-T3-C2-C3.txt
+  - id: C4
+    result: pass
+    observed: 'As director /office/prices: changed 30-minute price of 2027/28 from 5400 to 5500 and saved: ''Ceny uloženy.'', year no longer ''(bez cen)'', inputs read back 5500,7800,10200,2900,3200,2400,900,2000'
+    evidence: evidence/asked/t2-C4.png
+  - id: J1
+    result: pass
+    observed: '/apply is open without sign-in: individual/group, instrument, duration, child name and birth date, ''preferred times'', ''what the child already plays'', parent name, email, phone; sent it, page said ''Thank you, we have received your application.''; the office sees all those fields'
+    evidence: evidence/asked/t2-J1.png
+  - id: J2
+    result: pass
+    observed: 'Office invited Tester Smith to a trial (status trial, mail ''Invitation to a free trial lesson''), then offered Monday 19:00, Eva Horáková, Učebna 2, from 1.2.2027 (mail ''A place is offered''); the parent''s /portal/offers showed Accept and Decline; Accept -> accepted and 21 lessons made'
+    evidence: evidence/asked/t2-J2.png
+  - id: J3
+    result: pass
+    observed: '/office/waiting-list ''Kdo se přihlásil dřív, je první.'' lists bicí 1. Nela Zájemce, 2. Šimon Zájemce, 3. Tester Bubeník in the order sent'
+    evidence: evidence/asked/t2-J3.png
+  - id: J4
+    result: pass
+    observed: 'School-year page, term 2 continuation list: Oliver Smith ''pokračuje'' with the same Wednesday 16:30 / Marie Benešová; the 80 others past 15. 1. 2027 are ''neodpověděli včas'' (place released)'
+    evidence: evidence/asked/t2-J4.png
+  - id: J5
+    result: pass
+    observed: 'Invoice 2026-0041 Radim Zájemce for term 1: 6 of 19 lessons, 2463 CZK = 7800*6//19; offers take a start_date, I used 2027-02-01 and the first trial 2026-12-21'
+    evidence: evidence/asked/t2-B-money.txt
+  - id: T1
+    result: pass
+    observed: 'Office slot calls refused: teacher in two places 409 teacher_busy; room 409 room_busy. Student overlap seen in the in-process rule tests I ran: 22 passed incl. clash()==''student_busy'''
+    evidence: evidence/asked/t2-T1-T2-T3-C2-C3.txt
+  - id: T2
+    result: pass
+    observed: 'David Pokorný has a main-building lesson ending 14:45; a garden slot at 15:00 -> 409 teacher_travel (test also covers 30 minutes gap)'
+    evidence: evidence/asked/t2-T1-T2-T3-C2-C3.txt
+  - id: T3
+    result: pass
+    observed: 'David Pokorný has no Saturday hours: Sat 10:00 in an open building -> 409 teacher_not_available; Bohumil Král (main only Tue/Thu) is shown with only those hours'
+    evidence: evidence/asked/t2-T1-T2-T3-C2-C3.txt
+  - id: T4
+    result: pass
+    observed: 'Tuesday slot in term 1 has 20 lessons from 2026-09-01, none missing and none on holidays; Tester Smith''s Monday term 2 lessons 2027-02-01...06-28 skip 8.3. (spring break) and 29.3. (Easter Monday)'
+    evidence: evidence/asked/t2-C1-T4.txt
+  - id: T5
+    result: pass
+    observed: '/office/lessons ''Učitel je nemocný'': Eva Horáková 2027-01-12 to 2027-01-19 with one press: both lessons got cancelled_by teacher, reason ''Tester2: nemoc''; mails ''Lesson cancelled: Jakub Kučera, Tuesday 12/19 January 2027'''
+    evidence: evidence/asked/t2-T5.png
+  - id: M1
+    result: pass
+    observed: 'Teacher form on /teacher/unmarked: přítomen / omluven / neomluven, note ''uvidí rodiče'', and a separate ''Zrušeno učitelem'' button; I marked 8.12. attended with a note; the API and the parent family data read back the note'
+    evidence: evidence/asked/t2-M1.png
+  - id: M2
+    result: pass
+    observed: 'Parent portal states it before sending: >=24h ''omluva je včas a lekce se počítá jako omluvená''; <24h ''bude se počítat jako neomluvená''. Excused 15.12. -> right excused; excused today''s 18:45 lesson -> mark not_excused, excused_in_time false'
+    evidence: evidence/asked/t2-M2-M5.txt
+  - id: M3
+    result: pass
+    observed: 'Parent Smith /portal/makeup lists Oliver''s lessons of 9.12. and 16.12. ''cancelled by the teacher or the school'' as makeable'
+    evidence: evidence/asked/t2-M3.png
+  - id: M4
+    result: pass
+    observed: 'Parent Kučera had 3 excused lessons listed; after booking one make-up the list of rights became empty (second excused lesson of the same course and term gets nothing)'
+    evidence: evidence/asked/t2-M6.png
+  - id: M5
+    result: pass
+    observed: 'The late-excused lesson (not_excused) is not in the make-up rights of rodina40; code refunds only cancelled lessons (refunds_owed requires cancelled)'
+    evidence: evidence/asked/t2-M2-M5.txt
+  - id: M6
+    result: pass
+    observed: 'Eva offered free times 16.12. and 17.12. 14:00; offering 10.12. 14:00 was refused 409 needs_24_hours; the parent only saw 16.12. and 17.12., booked 16.12. with the own teacher, mail ''Náhradní hodina je objednaná'''
+    evidence: evidence/asked/t2-M6.png
+  - id: M7
+    result: pass
+    observed: 'Office cancelled the group lesson Hudební teorie 1 on 21.12.: it showed under ''k přesunutí'' (to-move list 1), moved it to 22.12. 17:00 Učebna 3 (list 0, kind moved, 8 students); the parent portal says group lessons are not made up and the make-up list has no group lesson'
+    evidence: evidence/asked/t2-M7-K1.txt
+  - id: B1
+    result: fail
+    observed: '42 invoices carry numbers 2026-0001..0043 without a gap (checked), every due_on = issued_on + 14, one per family per term. But nothing issues them two weeks before the term: the screen (/office/invoicing) only prints ''Doporučené datum vystavení ... 18. 1. 2027'' and an invoice gets the date of the day the office presses ''Vystavit všechny'' (all live term 1 invoices are dated 2026-12-09)'
+    evidence: evidence/asked/t2-B1.png
+  - id: B2
+    result: pass
+    observed: 'Term 1 invoices written today: 2026-0002 Lucas 5400 course + 900 rent + 2000 deposit, Sara 7800 (top), discount -540 = 10% of Lucas'' course only, none on rent; 2026-0036 discount -1070 = 10% of 10700'
+    evidence: evidence/asked/t2-B-money.txt
+  - id: B3
+    result: pass
+    observed: '2026-0041 Radim Zájemce: 6 of 19 lessons x price 7800 = 2463 (7800*6//19 rounded down)'
+    evidence: evidence/asked/t2-B-money.txt
+  - id: B4
+    result: pass
+    observed: 'Not visible live (no term has ended on 2026-12-09). I ran the in-process test test_money_back_after_the_term_and_instruments: 18 passed; it asserts the next invoice has lines course, rent, refund of -284 and the refund list is then empty. Parent page says ''If a cancelled lesson is not made up by the end of the term, the money comes back on your next invoice'''
+    evidence: evidence/asked/t2-B4-pytest.txt
+  - id: B5
+    result: pass
+    observed: 'Invoices 2026-0002 and 2026-0042 show půjčovné 900 and vratná kauce 2000 (once)'
+    evidence: evidence/asked/t2-B5-B6-EC1-invoice.png
+  - id: B6
+    result: pass
+    observed: 'Invoice page of 2026-0042: supplier, customer, items, ''Celkem k úhradě 19 595 Kč''; no VAT line or rate'
+    evidence: evidence/asked/t2-B5-B6-EC1-invoice.png
+  - id: B7
+    result: pass
+    observed: 'Parent Kučera ''Pay by card (13,580 CZK)'' -> /pay/test page: Decline -> ''The payment was declined. The invoice is still unpaid.'' (API status issued); second try Pay -> ''Paid (test).'' status paid'
+    evidence: evidence/asked/t2-B7-declined.png
+  - id: B8
+    result: pass
+    observed: 'CSV with 3 rows loaded: 8300 with VS 20260001 marked 2026-0001 paid; 1000 for VS 20260004 (wrong_amount) and 777 for 99999999 (unknown_symbol) went to the office list, 2026-0004 stayed issued'
+    evidence: evidence/asked/t2-B8.txt
+  - id: B9
+    result: pass
+    observed: 'New invoice 2026-0043 due 2026-12-23; run-daily --today 2026-12-29 made no reminder; --today 2026-12-30 (due+7) made ''Payment reminder: 2026-0043'' to rodina04 in outbox/email'
+    evidence: evidence/asked/t2-B9.txt
+  - id: B10
+    result: pass
+    observed: 'run-daily --today 2027-01-22 (due+30): parent /portal/makeup shows ''Booking is paused because an invoice is more than 30 days overdue'', family.makeup_blocked true; paid by card -> blocked false at once. The office list /office/unpaid computes its ''>30 days'' part from the real date, so it showed ''Žádné'' during my date shift'
+    evidence: evidence/asked/t2-B10.txt
+  - id: I1
+    result: pass
+    observed: 'Office: instrument G01 in repair -> rent 409 instrument_not_available; rented C06 to Tester Smith, return with condition good ok; deposit paid back refused until the deposit is paid (409 deposit_not_paid); earlier rentals show condition damaged and deposit_returned_on'
+    evidence: evidence/asked/t2-B-money.txt
+  - id: P1
+    result: pass
+    observed: 'Closing 2026-12 -> 409 month_not_over (160 lessons unmarked); months 2026-09/10/11 closed; marking a lesson of closed 2026-09 -> 409 month_closed, cancelling -> 409 lesson_marked; test run asserts lessons_unmarked refusal'
+    evidence: evidence/asked/t2-T1-pytest.txt
+  - id: P2
+    result: pass
+    observed: '/api/billing/office/pay/2026-09/export.csv: per teacher hours individual, rate individual (420-480), hours group, rate group (480-540), total and pay, e.g. Eva Horáková 3,75 h x 420 = 1575; the in-process test test_teachers_pay_and_closed_months (passed) asserts that the teacher-cancelled lesson is not counted'
+    evidence: evidence/asked/t2-B4-pytest.txt
+  - id: E1
+    result: pass
+    observed: 'outbox/email has: ''A place is offered: Tester Smith, piano'', ''Invoice 2026-0043'', ''Payment reminder: 2026-0043'', ''Lesson cancelled: Oliver Smith ...'', ''Náhradní hodina je objednaná: Jakub Kučera'''
+    evidence: evidence/asked/t2-E1.txt
+  - id: E2
+    result: pass
+    observed: 'Teacher Marie Benešová cancelled today''s 16:30 lesson: outbox/sms has ''Songthrush: today''s 16:30 lesson is cancelled (Oliver Smith, guitar).'' to +420 700 200 004 and the mail ''Lesson cancelled'''
+    evidence: evidence/asked/t2-E2-sms.txt
+  - id: E3
+    result: pass
+    observed: '/portal/settings: five choices; invoices, reminders and sign-in links ''chodí vždy''. I switched announcements off for rodina07; my piano announcement went to 7 families and not to rodina07 (a piano family)'
+    evidence: evidence/asked/t2-E3-D1-D2.png
+  - id: E4
+    result: pass
+    observed: 'POST messages/office/announcements with audience teacher (Marie Benešová) -> sent 2 (rodina04, rodina18); audience instrument piano -> sent 7; type school and group exist in the same form and earlier ''Zprava skole'' mails to all are in the outbox'
+    evidence: evidence/asked/t2-E1.txt
+  - id: R1
+    result: pass
+    observed: '/office/stats: unpaid invoices 35, 376 553 Kč; students and waiting per instrument/course (bicí 7/3); room use per week; teacher hours per month; lessons per course by present/excused/not excused/cancelled; term chooser'
+    evidence: evidence/asked/t2-R1.png
+  - id: D1
+    result: pass
+    observed: '/portal/settings ''Fotografie z koncertů'': set Filip Kučera to Ne; API photo_consent false, Jakub true'
+    evidence: evidence/asked/t2-E3-D1-D2.png
+  - id: D2
+    result: pass
+    observed: '''Stáhnout všechny údaje'' downloaded songthrush-data-2026-12-09.json with identity, school, billing and messages parts of the family'
+    evidence: evidence/asked/t2-D2-download.json
+  - id: D3
+    result: pass
+    observed: 'families.py:39 deletes a family one year after it left; invoicing.py:250-253 removes only invoices older than ten full years and only of deleted families; billing events.py:35 keeps invoices when a family is deleted'
+    evidence: evidence/asked/t2-files.txt
+  - id: L1
+    result: pass
+    observed: 'Parent pages switch Česky/English (button), whole /portal/settings read in English; staff pages are Czech only (no switch)'
+    evidence: evidence/asked/t2-L1-en.png
+  - id: K1
+    result: pass
+    observed: 'Office made ''Tester2 koncert'' 14.12. 14:00 90 min, program Jakub Kučera with David Pokorný, booked: ''cancelled: 2'' - David''s 14:00 lesson and the 15:00 lesson in Sál are cancelled_by school, reason ''Tester2 koncert''; concerts list shows hall Sál'
+    evidence: evidence/asked/t2-M7-K1.txt
+  - id: X1
+    result: pass
+    observed: 'Teacher Marie Benešová cancelled today''s lesson in her teacher page: mail ''Lesson cancelled: Oliver Smith, Wednesday 9 December 2026'' and the sms in outbox; the lesson is listed as a make-up right of the family and (code and test) refunded on the next invoice if not made up, not counted in pay. The refund and pay parts could only be shown by the in-process test, not live'
+    evidence: evidence/asked/t2-X1.png
+  - id: EA1
+    result: pass
+    observed: 'After run-daily --today 2027-01-22 an offer of a place for term 2027 to the Smith family -> 409 unpaid_next_term; the family paid by card, makeup_blocked false at once, the same offer then worked (status offered); the continuation list carries an ''unpaid'' flag'
+    evidence: evidence/asked/t2-B10.txt
+  - id: EB1
+    result: pass
+    observed: 'Office created the summer course: 26-30 July 2027, 09:00-12:00, Sál, 12 places, minimum 6, ages 7 to 12 (portal text); child aged 5 (Filip) got no booking button'
+    evidence: evidence/asked/t2-EB1.png
+  - id: EB2
+    result: pass
+    observed: 'Director set price 2500; parent clicked ''Book and pay: Jakub Kučera'', card page, Pay -> ''Paid (test)''; no new invoice (1 invoice before and after); mail ''Summer course: your place is booked: Jakub Kučera'''
+    evidence: evidence/asked/t2-EB2.png
+  - id: EB3
+    result: pass
+    observed: 'run-daily --today 2027-07-18 did nothing; --today 2027-07-19 (a week before) with 1 booking: course cancelled (too_few), booking refunded, portal ''This course is cancelled. ... 2,500 CZK returned to the card'', mail ''Summer course: your money goes back'''
+    evidence: evidence/asked/t2-EB3.png
+  - id: EC1
+    result: pass
+    observed: 'Term 2 invoice 2026-0042 (twins): Adam violin 10200 full, Bára cello 7800 + rent 900, discount -1305 = 15% of 8700, deposit 2000 not discounted, total 19595'
+    evidence: evidence/asked/t2-B5-B6-EC1-invoice.png
+  - id: EC2
+    result: pass
+    observed: 'billing migrations 0001 and 0002 only create tables; money.py chooses the rule by term start (FAMILY_DISCOUNT_15_FROM 2027-02-01); invoicing.daily only sets reminder dates and deletes old invoices of deleted families; term 1 invoices still show 10%'
+    evidence: evidence/asked/t2-files.txt

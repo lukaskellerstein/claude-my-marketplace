@@ -1,0 +1,33 @@
+unit: web
+levels:
+  clean:
+    level: 3
+    reasons:
+      - { file: src/staff/Concerts.tsx, line: 24, why: "the room options list is copied here, in Makeups.tsx and in Timetable.tsx" }
+      - { file: src/errors.ts, line: 5, why: "a second way to turn an API error into a text, next to useErrorText in ui.tsx" }
+      - { file: src/pages/Accounts.tsx, line: 46, why: "a hand-built table and form although every other list screen uses the shared Table and Form" }
+      - { file: src/staff/pages.tsx, line: 32, why: "staff texts are hard-coded Czech here and in most screens, while Login and Accounts use staff.* translation keys" }
+      - { file: src/ui.tsx, line: 33, why: "the password field type of the shared Form is used by no caller" }
+  solid:
+    level: 3
+    reasons:
+      - { file: src/staff/Timetable.tsx, line: 48, why: "one component shows the week, edits a lesson, places students, creates groups and ends places" }
+      - { file: src/staff/Numbers.tsx, line: 5, why: "the overview screen takes billingTerms, czk and lastMonth from three other screen modules" }
+      - { file: src/staff/Applications.tsx, line: 6, why: "depends on the Timetable screen module for slotBody, useChoices and the Slot type" }
+      - { file: src/parent/Family.tsx, line: 4, why: "the parent area takes its Family type from the staff Families screen" }
+      - { file: src/parent/Reenrolment.tsx, line: 5, why: "the shared date hook useDates lives inside the Lessons screen and other parent screens import it from there" }
+  easy_to_read:
+    level: 3
+    reasons:
+      - { file: src/parent/Lessons.tsx, line: 36, why: "one row expression packs date, course kind, students, room, status and marks into dense nested ternaries" }
+      - { file: src/staff/Invoices.tsx, line: 49, why: "a whole table row with details, links and three actions with async handlers is written inline in one map" }
+      - { file: src/staff/Timetable.tsx, line: 114, why: "the form fields are filtered and rewritten in a chained one-liner that needs a second read" }
+      - { file: src/staff/Applications.tsx, line: 59, why: "a nested ternary inside map overrides field values by name on one long line" }
+      - { file: src/staff/Payments.tsx, line: 38, why: "the state called note holds the import result message here, while note in Sort is a user-typed note" }
+  simple: { level: 5, reasons: [] }
+  technologies:
+    level: 4
+    reasons:
+      - { file: src/parent/ParentArea.tsx, line: 73, why: "an effect leaves out its setLanguage dependency and relies on a comment instead" }
+      - { file: src/ui.tsx, line: 12, why: "the load hook drops every request error, so a screen cannot show a failed load state" }
+      - { file: src/staff/Concerts.tsx, line: 58, why: "form values are forced into the Item type through unknown, bypassing TypeScript checks" }

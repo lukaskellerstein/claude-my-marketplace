@@ -1,0 +1,24 @@
+unit: .
+levels:
+  clean:
+    level: 4
+    reasons:
+      - { file: scripts/addtexts.py, line: 2, why: "a one-off developer helper that no script, config or README refers to; it looks left over from building the UI texts" }
+      - { file: scripts/restore.sh, line: 12, why: "the list of four services is written again, apart from SERVICES in backup.sh, and the completeness check repeats the one in restore()" }
+      - { file: scripts/check.sh, line: 3, why: "shell strictness differs between scripts: set -e here and in sample-data.sh, set -eu in check-k8s.sh and backup.sh, set -euo pipefail in restore.sh" }
+  solid:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 69, why: "the restore step knows the services' outbox table and its sent_at column and re-queues events, so an event schema change also touches the backup script" }
+      - { file: scripts/restore.sh, line: 13, why: "the outer script knows the file layout and naming of the copies that backup.sh owns" }
+  easy_to_read:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 15, why: "connect builds variable names with eval and sets the global host as a hidden result that once and restore then read" }
+      - { file: backup/backup.sh, line: 22, why: "the name then_ does not say that it is the cutoff time in epoch seconds" }
+  simple:
+    level: 4
+    reasons:
+      - { file: backup/backup.sh, line: 15, why: "a per-service DB_HOST override through eval that neither Compose nor the Kubernetes files set" }
+      - { file: backup/backup.sh, line: 9, why: "KEEP_DAYS, like BACKUP_HOUR, is a setting that no deployment file sets; a fixed value would keep the behavior" }
+  technologies: { level: 5, reasons: [] }

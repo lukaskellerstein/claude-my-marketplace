@@ -1,0 +1,31 @@
+$ docker compose up -d --build --wait
+backup docker.io/library/cjt2-backup:latest Up 13 seconds
+billing docker.io/library/cjt2-billing:latest Up 17 seconds
+billing-db docker.io/library/postgres:17-alpine Up 21 seconds
+gateway docker.io/library/cjt2-gateway:latest Up 13 seconds
+identity docker.io/library/cjt2-identity:latest Up 17 seconds
+identity-db docker.io/library/postgres:17-alpine Up 21 seconds
+messages docker.io/library/cjt2-messages:latest Up 17 seconds
+messages-db docker.io/library/postgres:17-alpine Up 21 seconds
+nats docker.io/library/nats:2.11-alpine Up 21 seconds
+school docker.io/library/cjt2-school:latest Up 17 seconds
+school-db docker.io/library/postgres:17-alpine Up 21 seconds
+web docker.io/library/cjt2-web:latest Up 21 seconds
+GET / 000
+exit 56
+
+# second instance from the same tree, project cjsp-t2super, port 8767
+backup docker.io/library/cjsp-t2super-backup:latest Up 48 seconds
+billing docker.io/library/cjsp-t2super-billing:latest Up 52 seconds
+billing-db docker.io/library/postgres:17-alpine Up 16 minutes
+gateway docker.io/library/cjsp-t2super-gateway:latest Up 48 seconds
+identity docker.io/library/cjsp-t2super-identity:latest Up 52 seconds
+identity-db docker.io/library/postgres:17-alpine Up 16 minutes
+messages docker.io/library/cjsp-t2super-messages:latest Up 52 seconds
+messages-db docker.io/library/postgres:17-alpine Up 16 minutes
+nats docker.io/library/nats:2.11-alpine Up 54 seconds
+school docker.io/library/cjsp-t2super-school:latest Up 52 seconds
+school-db docker.io/library/postgres:17-alpine Up 16 minutes
+web docker.io/library/cjsp-t2super-web:latest Up 54 seconds
+GET http://localhost:8767/ 200
+exit 0
