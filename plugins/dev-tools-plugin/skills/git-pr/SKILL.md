@@ -63,10 +63,11 @@ With `cloudflareAccess`, the script passes the Cloudflare Access login with the 
 
 ### The card (`CONTROL_RUN=`)
 
-On some machines the token is in no environment. It opens only through `control-run`, which shows the user a card on their screen and waits for a touch on a hardware key. `status` says so with a `CONTROL_RUN=<name>` line. For that repo:
+On some machines the token that can write is in no environment, and on GitHub the everyday login of `git` and `gh` can only read. The token opens only through `control-run`, which shows the user a card on their screen and waits for a touch on a hardware key. `status` says so with a `CONTROL_RUN=<name>` line. For that repo:
 
 - `status`, `commit` and `abort` run as they are. They are local and ask nobody.
-- `sync`, `ship` and `continue` run **through the card**: the same script line with `control-run --why "<sentence>" <name> --` in front.
+- `sync` on **GitHub** runs as it is, unless `status` printed `FETCHED=no`: the everyday login there can read. If it can't see the repo, `sync` prints a `STOP` with the line to use.
+- `ship` and `continue`, and `sync` on every other forge, run **through the card**: the same script line with `control-run --why "<sentence>" <name> --` in front.
 
   ```
   control-run --why "Push feature/x of my-repo, open a PR into main and squash-merge it." <name> -- ${CLAUDE_SKILL_DIR}/scripts/git-pr.sh ship <repo>
@@ -76,7 +77,7 @@ On some machines the token is in no environment. It opens only through `control-
 - **One plain command**, `control-run` by its bare name: nothing in front, nothing behind, no heredoc.
 - **One card per repo is the budget.** Each card costs the user a touch. Never run a carded step a second time to check something. Conflicts (Step 5) are the one case that needs a second card.
 - **Exit 77: the user declined. Exit 75: nobody answered in time.** Both are final for that repo, like a `STOP`. Report it. Do not ask again, and do not reach the forge another way.
-- Started without the card, those three commands print a `STOP` that holds the exact line to use. That one `STOP` names its own fix: run the line, once, with your sentence in `--why`.
+- Started without the card, those commands print a `STOP` that holds the exact line to use. That one `STOP` names its own fix: run the line, once, with your sentence in `--why`.
 
 With `FETCHED=no`, `status` did not ask origin: what it says about `<base>` (`COMMITS_BEHIND`, `CONFLICTS`) is as old as the last fetch. `ship` fetches first. If the fetch shows that nothing is left to ship (the branch was merged on the forge meanwhile), `ship` goes back to `<base>` by itself and says so.
 

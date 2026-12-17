@@ -71,8 +71,9 @@
 #                 answered, with the token, instead of to origin as it is
 #                 configured. For an ssh origin whose key asks for a touch on
 #                 every connection.
-#   controlRun    Forgejo only: the token is not in the environment; it opens
-#                 through `control-run <this name>` (see THE TOKEN).
+#   controlRun    the token is not in the environment; it opens through
+#                 `control-run <this name>` (see THE TOKEN). For GitHub it means
+#                 that the everyday login of git and gh can only read.
 #   cloudflareAccess  Forgejo only. true: the https url is behind a Cloudflare
 #                 Access login. The script passes it with the user's own
 #                 login, through `cloudflared` (see CLOUDFLARE ACCESS).
@@ -108,6 +109,13 @@
 # and every other command STOPs with the control-run line to use -- so one
 # /git-pr run costs one card, and nothing asks for a touch on the side.
 #
+# GitHub needs no token here: gh and git have their own login. With controlRun
+# set that login can only read, and the one that writes comes as GH_TOKEN from
+# control-run. It is taken out of the environment in the same way, and only gh
+# and the git commands that talk to origin get it. Because reading is free,
+# `status` still fetches and `sync` needs no card, for every repo that the
+# read-only login can see. For the others both behave as on Forgejo.
+#
 # USAGE
 #
 #   git-pr.sh discover [dir]
@@ -136,6 +144,13 @@ set -uo pipefail
 # Out of the environment at once -- see THE TOKEN.
 FJ_TOKEN="${FORGEJO_TOKEN:-${GITEA_TOKEN:-}}"
 unset FORGEJO_TOKEN GITEA_TOKEN
+# The GitHub token of a control-run job. Filled by forge_config, and only when
+# git-pr.controlRun is set: otherwise GH_TOKEN is gh's own business.
+GH_CARD_TOKEN=""
+
+gh() {
+  if [ -n "$GH_CARD_TOKEN" ]; then GH_TOKEN="$GH_CARD_TOKEN" command gh "$@"; else command gh "$@"; fi
+}
 
 # How long to wait for a Cloudflare Access sign-in in the browser, in seconds.
 CF_LOGIN_WAIT="${GIT_PR_CF_LOGIN_WAIT:-180}"
@@ -236,10 +251,20 @@ read_state() {
   [ "${1:-}" != "nofetch" ] || offline=1
   FETCHED=no
   if [ $offline -eq 0 ]; then
-    # Over https the address and the token come from the forge setup.
-    [ $GIT_OVER_HTTPS -eq 0 ] || forge_init || stop "$FORGE_PROBLEM"
-    out="$(gn fetch --prune origin 2>&1)" || { tail_of "$out"; stop "git fetch failed"; }
-    FETCHED=yes
+    # Over https, and with the token of a card, the address and the token come
+    # from the forge setup.
+    if [ $GIT_OVER_HTTPS -eq 1 ] || [ -n "$GH_CARD_TOKEN" ]; then forge_init || stop "$FORGE_PROBLEM"; fi
+    if out="$(gn fetch --prune origin 2>&1)"; then
+      FETCHED=yes
+    elif [ $NEEDS_CARD -eq 0 ]; then
+      tail_of "$out"
+      stop "git fetch failed"
+    elif [ "$CMD" = "sync" ]; then
+      stop "$(card_hint)"
+    else
+      # GitHub, and the read-only login does not see this repo. The card does.
+      offline=1
+    fi
   fi
 
   if [ -n "$BASE_OPT" ]; then
@@ -314,7 +339,7 @@ read_state() {
     # already squash-merged. Squash commits are new SHAs, so git alone cannot
     # tell; the forge can, and only an exact head match counts. A forge that
     # cannot be asked makes this case A, and ship says why.
-    if [ $offline -eq 0 ] && forge_init; then MERGED_PR="$(pr_merged_for_head)"; fi
+    if [ $offline -eq 0 ] && { forge_init || can_read_github; }; then MERGED_PR="$(pr_merged_for_head)"; fi
     if [ -n "$MERGED_PR" ]; then CASE="B_MERGED"; else CASE="A"; fi
   fi
 
@@ -417,7 +442,16 @@ forge_config() {
   parse_origin
   f="$(forge_cfg forge)"
   case "$f" in
-    "" | github) FORGE=github; FORGE_NAME=GitHub ;;
+    "" | github)
+      FORGE=github
+      FORGE_NAME=GitHub
+      CARD="$(forge_cfg controlRun)"
+      [ -n "$CARD" ] || return 0
+      GH_CARD_TOKEN="${GH_TOKEN:-${GITHUB_TOKEN:-}}"
+      unset GH_TOKEN GITHUB_TOKEN
+      [ -n "$GH_CARD_TOKEN" ] || NEEDS_CARD=1
+      return 0
+      ;;
     forgejo) FORGE=forgejo; FORGE_NAME=Forgejo ;;
     gitea) FORGE=forgejo; FORGE_NAME=Gitea ;;
     *)
@@ -425,7 +459,6 @@ forge_config() {
       return 0
       ;;
   esac
-  [ "$FORGE" = "forgejo" ] || return 0
   CARD="$(forge_cfg controlRun)"
   if [ -n "$CARD" ] && [ -z "$FJ_TOKEN" ]; then NEEDS_CARD=1; fi
   if forge_cfg_true gitOverHttps; then GIT_OVER_HTTPS=1; fi
@@ -501,8 +534,14 @@ forge_init() {
   FORGE_READY=1
 }
 
+# Without the card: the everyday GitHub login can still read, if it sees the
+# repo. For questions only.
+can_read_github() {
+  [ "$FORGE" = "github" ] && [ $NEEDS_CARD -eq 1 ] && github_init
+}
+
 # git, for the commands that talk to origin: fetch, push, ls-remote. With
-# gitOverHttps they go to the forge's https address instead, whatever origin
+# gitOverHttps, and on GitHub with the token of a card, they go to the forge's https address instead, whatever origin
 # says, and the token reaches git through a pipe: a credential helper, for
 # that address only, reads it from descriptor 9. Any other helper (a keychain)
 # is switched off, so the token is stored nowhere. See THE TOKEN. A Cloudflare
@@ -523,22 +562,31 @@ gn() {
         ;;
     esac
     export GIT_TERMINAL_PROMPT=0
+    # A repo that was renamed on GitHub answers with a redirect; git's default
+    # follows the first one. A forge from git config gets none.
+    redirects=false
+    [ -z "$GH_CARD_TOKEN" ] || redirects=initial
     exec git -C "$REPO" \
       -c "url.$GIT_HTTPS/$ORIGIN_OWNER/$ORIGIN_NAME.git.insteadOf=$ORIGIN_URL" \
-      -c http.followRedirects=false \
+      -c "http.followRedirects=$redirects" \
       -c credential.helper= \
       -c "credential.$GIT_HTTPS.helper="'!f() { test "$1" = get && cat <&9; return 0; }; f' \
-      "$@" 9< <(printf 'username=git-pr\npassword=%s\n' "$FJ_TOKEN")
+      "$@" 9< <(printf 'username=git-pr\npassword=%s\n' "${GH_CARD_TOKEN:-$FJ_TOKEN}")
   )
 }
 
 github_init() {
-  if ! command -v gh >/dev/null 2>&1; then
+  # type -P: the function gh, above, is always there.
+  if ! type -P gh >/dev/null; then
     FORGE_PROBLEM="gh is not installed -- https://cli.github.com"
     return 1
   fi
   REPO_NWO="$(cd "$REPO" && gh repo view --json nameWithOwner -q .nameWithOwner 2>/dev/null)"
-  [ -z "$REPO_NWO" ] || return 0
+  if [ -n "$REPO_NWO" ]; then
+    # With the token of a card, git too goes to GitHub with it (see gn).
+    if [ -n "$GH_CARD_TOKEN" ] && [ "$ORIGIN_HOST" = "github.com" ]; then GIT_HTTPS="https://github.com"; fi
+    return 0
+  fi
   FORGE_PROBLEM="gh cannot see this repo on GitHub -- run: gh auth status"
   case "$ORIGIN_HOST" in
     "" | github.com) ;;
@@ -1079,7 +1127,11 @@ fi
 # Everything below this point but `commit` and `abort` talks to origin and to
 # the forge.
 case "$CMD" in
-  sync | ship | continue) [ $NEEDS_CARD -eq 0 ] || stop "$(card_hint)" ;;
+  sync)
+    # On GitHub a sync only reads, and read_state asks for the card if it must.
+    [ $NEEDS_CARD -eq 0 ] || [ "$FORGE" = "github" ] || stop "$(card_hint)"
+    ;;
+  ship | continue) [ $NEEDS_CARD -eq 0 ] || stop "$(card_hint)" ;;
 esac
 
 # After read_state. Also where `ship` lands when the fetch shows that nothing
